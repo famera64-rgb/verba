@@ -1,0 +1,458 @@
+import fs from "node:fs";
+import path from "node:path";
+import { DatabaseSync } from "node:sqlite";
+import { SEED_ARTICLE, SEED_VOCAB } from "./seed-vocab";
+import type {
+  AppSettings,
+  Article,
+  ChatTurn,
+  ProviderConfig,
+  ProviderId,
+  SentenceAnalysis,
+  SentenceNote,
+  SpeakingFeedback,
+  SpeakingMessage,
+  SpeakingMode,
+  SpeakingSession,
+  VocabWord,
+  WordExample,
+  WordStatus,
+} from "./types";
+
+const DB_DIR = path.join(process.cwd(), "data");
+const DB_PATH = path.join(DB_DIR, "verba.db");
+
+declare global {
+  var __verbaDb: DatabaseSync | undefined;
+}
+
+export function getTodayDateStr(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+export const DEFAULT_PROVIDERS: Record<ProviderId, ProviderConfig> = {
+  deepseek: {
+    id: "deepseek",
+    name: "DeepSeek",
+    baseUrl: "https://api.deepseek.com",
+    model: "deepseek-chat",
+    availableModels: ["deepseek-chat", "deepseek-reasoner"],
+    apiKey: "",
+  },
+  kimi: {
+    id: "kimi",
+    name: "Kimi (Moonshot)",
+    baseUrl: "https://api.moonshot.cn/v1",
+    model: "kimi-k2-0711-preview",
+    availableModels: [
+      "kimi-k2-0711-preview",
+      "moonshot-v1-8k",
+      "moonshot-v1-32k",
+      "moonshot-v1-128k",
+    ],
+    apiKey: "",
+  },
+  openai: {
+    id: "openai",
+    name: "OpenAI",
+    baseUrl: "https://api.openai.com/v1",
+    model: "gpt-4o-mini",
+    availableModels: ["gpt-4o-mini", "gpt-4o", "gpt-4.1-mini"],
+    apiKey: "",
+  },
+  custom: {
+    id: "custom",
+    name: "自定义 OpenAI 兼容",
+    baseUrl: "https://openrouter.ai/api/v1",
+    model: "google/gemini-2.5-flash",
+    availableModels: ["google/gemini-2.5-flash", "anthropic/claude-3.5-sonnet"],
+    apiKey: "",
+  },
+};
+
+export const DEFAULT_SETTINGS: AppSettings = {
+  activeProvider: "deepseek",
+  providers: DEFAULT_PROVIDERS,
+  dailyWordGoal: 10,
+  speechAccent: "en-GB",
+  speechRate: 0.96,
+  autoSpeak: true,
+  targetBand: "Band 7.5",
+};
+
+function initSchema(db: DatabaseSync) {
+  db.exec(`
+    PRAGMA journal_mode = WAL;
+    PRAGMA foreign_keys = ON;
+
+    CREATE TABLE IF NOT EXISTS words (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      word TEXT NOT NULL UNIQUE,
+      phonetic TEXT NOT NULL DEFAULT '',
+      part_of_speech TEXT NOT NULL DEFAULT '',
+      meaning_zh TEXT NOT NULL,
+      meaning_en TEXT NOT NULL DEFAULT '',
+      topic TEXT NOT NULL DEFAULT 'General',
+      band TEXT NOT NULL DEFAULT 'Band 7.0',
+      collocations_json TEXT NOT NULL DEFAULT '[]',
+      examples_json TEXT NOT NULL DEFAULT '[]',
+      synonyms_json TEXT NOT NULL DEFAULT '[]',
+      status TEXT NOT NULL DEFAULT 'new',
+      ease_factor REAL NOT NULL DEFAULT 2.5,
+      interval_days INTEGER NOT NULL DEFAULT 0,
+      repetitions INTEGER NOT NULL DEFAULT 0,
+      next_review_at TEXT,
+      last_reviewed_at TEXT,
+      studied_today_date TEXT,
+      is_custom INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS articles (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      title TEXT NOT NULL,
+      content TEXT NOT NULL,
+      topic TEXT NOT NULL DEFAULT 'IELTS',
+      band TEXT NOT NULL DEFAULT 'Band 7.0',
+      target_words_json TEXT NOT NULL DEFAULT '[]',
+      source_type TEXT NOT NULL DEFAULT 'ai',
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS sentence_notes (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      article_id INTEGER,
+      sentence TEXT NOT NULL,
+      analysis_json TEXT NOT NULL,
+      chat_history_json TEXT NOT NULL DEFAULT '[]',
+      is_bookmarked INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+      FOREIGN KEY (article_id) REFERENCES articles(id) ON DELETE SET NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS speaking_sessions (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      title TEXT NOT NULL,
+      mode TEXT NOT NULL DEFAULT 'daily_vocab',
+      topic TEXT NOT NULL DEFAULT 'Daily Discussion',
+      target_words_json TEXT NOT NULL DEFAULT '[]',
+      article_id INTEGER,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+      FOREIGN KEY (article_id) REFERENCES articles(id) ON DELETE SET NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS speaking_messages (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      session_id INTEGER NOT NULL,
+      role TEXT NOT NULL,
+      content TEXT NOT NULL,
+      reply_zh TEXT,
+      feedback_json TEXT,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      FOREIGN KEY (session_id) REFERENCES speaking_sessions(id) ON DELETE CASCADE
+    );
+
+    CREATE TABLE IF NOT EXISTS settings (
+      key TEXT PRIMARY KEY,
+      value TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS daily_logs (
+      date TEXT PRIMARY KEY,
+      words_reviewed INTEGER NOT NULL DEFAULT 0,
+      articles_read INTEGER NOT NULL DEFAULT 0,
+      speaking_turns INTEGER NOT NULL DEFAULT 0,
+      sentences_analyzed INTEGER NOT NULL DEFAULT 0
+    );
+  `);
+
+  // Seed vocabulary if empty
+  const wordCount = db
+    .prepare("SELECT COUNT(*) as count FROM words")
+    .get() as { count: number };
+
+  if (wordCount.count === 0) {
+    const insertWord = db.prepare(`
+      INSERT INTO words (
+        word, phonetic, part_of_speech, meaning_zh, meaning_en,
+        topic, band, collocations_json, examples_json, synonyms_json, status
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new')
+    `);
+
+    for (const item of SEED_VOCAB) {
+      insertWord.run(
+        item.word,
+        item.phonetic,
+        item.partOfSpeech,
+        item.meaningZh,
+        item.meaningEn,
+        item.topic,
+        item.band,
+        JSON.stringify(item.collocations),
+        JSON.stringify(item.examples),
+        JSON.stringify(item.synonyms)
+      );
+    }
+  }
+
+  // Seed starter article if empty
+  const articleCount = db
+    .prepare("SELECT COUNT(*) as count FROM articles")
+    .get() as { count: number };
+
+  if (articleCount.count === 0) {
+    db.prepare(`
+      INSERT INTO articles (title, content, topic, band, target_words_json, source_type)
+      VALUES (?, ?, ?, ?, ?, 'seed')
+    `).run(
+      SEED_ARTICLE.title,
+      SEED_ARTICLE.content,
+      SEED_ARTICLE.topic,
+      SEED_ARTICLE.band,
+      JSON.stringify(SEED_ARTICLE.targetWords)
+    );
+  }
+
+  // Seed default settings if empty
+  const settingRow = db
+    .prepare("SELECT value FROM settings WHERE key = 'app_settings'")
+    .get() as { value: string } | undefined;
+
+  if (!settingRow) {
+    db.prepare("INSERT INTO settings (key, value) VALUES ('app_settings', ?)").run(
+      JSON.stringify(DEFAULT_SETTINGS)
+    );
+  }
+}
+
+export function getDb(): DatabaseSync {
+  if (!global.__verbaDb) {
+    if (!fs.existsSync(DB_DIR)) {
+      fs.mkdirSync(DB_DIR, { recursive: true });
+    }
+    const db = new DatabaseSync(DB_PATH);
+    initSchema(db);
+    global.__verbaDb = db;
+  }
+  return global.__verbaDb;
+}
+
+function safeJsonParse<T>(raw: unknown, fallback: T): T {
+  if (typeof raw !== "string" || !raw) return fallback;
+  try {
+    return JSON.parse(raw) as T;
+  } catch {
+    return fallback;
+  }
+}
+
+export function mapWordRow(row: Record<string, unknown>): VocabWord {
+  return {
+    id: Number(row.id),
+    word: String(row.word),
+    phonetic: String(row.phonetic ?? ""),
+    partOfSpeech: String(row.part_of_speech ?? ""),
+    meaningZh: String(row.meaning_zh ?? ""),
+    meaningEn: String(row.meaning_en ?? ""),
+    topic: String(row.topic ?? "General"),
+    band: String(row.band ?? "Band 7.0"),
+    collocations: safeJsonParse<string[]>(row.collocations_json, []),
+    examples: safeJsonParse<WordExample[]>(row.examples_json, []),
+    synonyms: safeJsonParse<string[]>(row.synonyms_json, []),
+    status: (row.status as WordStatus) ?? "new",
+    easeFactor: Number(row.ease_factor ?? 2.5),
+    intervalDays: Number(row.interval_days ?? 0),
+    repetitions: Number(row.repetitions ?? 0),
+    nextReviewAt: row.next_review_at ? String(row.next_review_at) : null,
+    lastReviewedAt: row.last_reviewed_at ? String(row.last_reviewed_at) : null,
+    studiedTodayDate: row.studied_today_date ? String(row.studied_today_date) : null,
+    isCustom: Boolean(row.is_custom),
+    createdAt: String(row.created_at ?? ""),
+  };
+}
+
+export function mapArticleRow(row: Record<string, unknown>): Article {
+  return {
+    id: Number(row.id),
+    title: String(row.title),
+    content: String(row.content),
+    topic: String(row.topic ?? "IELTS"),
+    band: String(row.band ?? "Band 7.0"),
+    targetWords: safeJsonParse<string[]>(row.target_words_json, []),
+    sourceType: (row.source_type as Article["sourceType"]) ?? "ai",
+    createdAt: String(row.created_at ?? ""),
+  };
+}
+
+export function mapSentenceNoteRow(row: Record<string, unknown>): SentenceNote {
+  return {
+    id: Number(row.id),
+    articleId: row.article_id ? Number(row.article_id) : null,
+    articleTitle: row.article_title ? String(row.article_title) : undefined,
+    sentence: String(row.sentence),
+    analysis: safeJsonParse<SentenceAnalysis>(row.analysis_json, {
+      translation: "",
+      skeleton: { subject: "", verb: "", objectOrComplement: "", summary: "" },
+      clauses: [],
+      grammarPoints: [],
+      keyPhrases: [],
+    }),
+    chatHistory: safeJsonParse<ChatTurn[]>(row.chat_history_json, []),
+    isBookmarked: Boolean(row.is_bookmarked),
+    createdAt: String(row.created_at ?? ""),
+    updatedAt: String(row.updated_at ?? ""),
+  };
+}
+
+export function mapSpeakingSessionRow(
+  row: Record<string, unknown>
+): SpeakingSession {
+  return {
+    id: Number(row.id),
+    title: String(row.title),
+    mode: (row.mode as SpeakingMode) ?? "daily_vocab",
+    topic: String(row.topic ?? ""),
+    targetWords: safeJsonParse<string[]>(row.target_words_json, []),
+    articleId: row.article_id ? Number(row.article_id) : null,
+    createdAt: String(row.created_at ?? ""),
+    updatedAt: String(row.updated_at ?? ""),
+    messageCount:
+      row.message_count !== undefined ? Number(row.message_count) : undefined,
+  };
+}
+
+export function mapSpeakingMessageRow(
+  row: Record<string, unknown>
+): SpeakingMessage {
+  return {
+    id: Number(row.id),
+    sessionId: Number(row.session_id),
+    role: row.role === "user" ? "user" : "assistant",
+    content: String(row.content),
+    replyZh: row.reply_zh ? String(row.reply_zh) : null,
+    feedback: row.feedback_json
+      ? safeJsonParse<SpeakingFeedback | null>(row.feedback_json, null)
+      : null,
+    createdAt: String(row.created_at ?? ""),
+  };
+}
+
+export function getRawSettings(): AppSettings {
+  const db = getDb();
+  const row = db
+    .prepare("SELECT value FROM settings WHERE key = 'app_settings'")
+    .get() as { value: string } | undefined;
+
+  if (!row) return structuredClone(DEFAULT_SETTINGS);
+  const parsed = safeJsonParse<Partial<AppSettings>>(row.value, {});
+
+  const mergedProviders: Record<ProviderId, ProviderConfig> = {
+    deepseek: { ...DEFAULT_PROVIDERS.deepseek, ...(parsed.providers?.deepseek ?? {}) },
+    kimi: { ...DEFAULT_PROVIDERS.kimi, ...(parsed.providers?.kimi ?? {}) },
+    openai: { ...DEFAULT_PROVIDERS.openai, ...(parsed.providers?.openai ?? {}) },
+    custom: { ...DEFAULT_PROVIDERS.custom, ...(parsed.providers?.custom ?? {}) },
+  };
+
+  return {
+    ...DEFAULT_SETTINGS,
+    ...parsed,
+    providers: mergedProviders,
+  };
+}
+
+export function maskApiKey(key?: string): string {
+  if (!key || key.length < 8) return key ? "••••••" : "";
+  return `${key.slice(0, 4)}••••${key.slice(-4)}`;
+}
+
+export function getPublicSettings(): AppSettings {
+  const raw = getRawSettings();
+  const providers = {} as Record<ProviderId, ProviderConfig>;
+  (Object.keys(raw.providers) as ProviderId[]).forEach((id) => {
+    const p = raw.providers[id];
+    providers[id] = {
+      ...p,
+      hasKey: Boolean(p.apiKey && p.apiKey.trim().length > 0),
+      maskedKey: maskApiKey(p.apiKey),
+      apiKey: undefined,
+    };
+  });
+  return {
+    ...raw,
+    providers,
+  };
+}
+
+export function saveSettings(next: AppSettings): AppSettings {
+  const db = getDb();
+  db.prepare(
+    `INSERT INTO settings (key, value) VALUES ('app_settings', ?)
+     ON CONFLICT(key) DO UPDATE SET value = excluded.value`
+  ).run(JSON.stringify(next));
+  return getPublicSettings();
+}
+
+export function incrementDailyLog(
+  field: "words_reviewed" | "articles_read" | "speaking_turns" | "sentences_analyzed",
+  amount = 1
+) {
+  const db = getDb();
+  const today = getTodayDateStr();
+  db.prepare(
+    `INSERT INTO daily_logs (date, ${field}) VALUES (?, ?)
+     ON CONFLICT(date) DO UPDATE SET ${field} = ${field} + ?`
+  ).run(today, amount, amount);
+}
+
+/**
+ * Lightweight SM-2 Spaced Repetition calculation
+ * rating: 'unfamiliar' (1), 'fuzzy' (3), 'mastered' (5)
+ */
+export function computeSM2(
+  current: {
+    easeFactor: number;
+    intervalDays: number;
+    repetitions: number;
+  },
+  rating: "unfamiliar" | "fuzzy" | "mastered"
+) {
+  let { easeFactor, intervalDays, repetitions } = current;
+  let status: WordStatus = "learning";
+
+  if (rating === "unfamiliar") {
+    repetitions = 0;
+    intervalDays = 0;
+    easeFactor = Math.max(1.3, easeFactor - 0.2);
+    status = "learning";
+  } else if (rating === "fuzzy") {
+    repetitions = Math.max(1, repetitions);
+    intervalDays = Math.max(1, Math.round((intervalDays || 1) * 1.2));
+    easeFactor = Math.max(1.3, easeFactor - 0.08);
+    status = "fuzzy";
+  } else {
+    repetitions += 1;
+    if (repetitions === 1) intervalDays = 1;
+    else if (repetitions === 2) intervalDays = 4;
+    else intervalDays = Math.round(intervalDays * easeFactor);
+    easeFactor = Math.min(3.0, easeFactor + 0.1);
+    status = "mastered";
+  }
+
+  const nextDate = new Date();
+  nextDate.setDate(nextDate.getDate() + Math.max(1, intervalDays));
+  const nextReviewAt = nextDate.toISOString();
+
+  return {
+    status,
+    easeFactor: Number(easeFactor.toFixed(2)),
+    intervalDays,
+    repetitions,
+    nextReviewAt,
+  };
+}

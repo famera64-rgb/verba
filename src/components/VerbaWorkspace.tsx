@@ -1,0 +1,307 @@
+"use client";
+
+import React, { useCallback, useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  BookOpen,
+  Compass,
+  Layers,
+  Mic,
+  Settings,
+} from "lucide-react";
+import { apiFetch } from "@/lib/api";
+import type {
+  AppSettings,
+  Article,
+  DashboardData,
+  SpeakingMode,
+  VocabWord,
+} from "@/lib/types";
+import { DailyOverview } from "./DailyOverview";
+import { ReadingGrammarLab } from "./ReadingGrammarLab";
+import { SettingsStudio } from "./SettingsStudio";
+import { SpeakingStudio } from "./SpeakingStudio";
+import { ToastProvider } from "./ToastProvider";
+import { VocabStudio } from "./VocabStudio";
+
+type NavTab = "today" | "vocab" | "reading" | "speaking" | "settings";
+
+const NAV_ITEMS: Array<{
+  id: NavTab;
+  label: string;
+  shortLabel: string;
+  icon: React.ComponentType<{ size?: number }>;
+}> = [
+  { id: "today", label: "今日闭环", shortLabel: "今日", icon: Compass },
+  { id: "vocab", label: "词库记忆", shortLabel: "单词", icon: Layers },
+  { id: "reading", label: "阅读与语法", shortLabel: "语法", icon: BookOpen },
+  { id: "speaking", label: "AI 口语教练", shortLabel: "口语", icon: Mic },
+  { id: "settings", label: "模型与设置", shortLabel: "设置", icon: Settings },
+];
+
+export function VerbaWorkspace() {
+  const [activeTab, setActiveTab] = useState<NavTab>("today");
+  const [dashboard, setDashboard] = useState<DashboardData | null>(null);
+  const [settings, setSettings] = useState<AppSettings | null>(null);
+  const [loadingDash, setLoadingDash] = useState(true);
+
+  // Cross-module handoff states
+  const [inspectWord, setInspectWord] = useState<VocabWord | null>(null);
+  const [pendingGenWords, setPendingGenWords] = useState<string[] | null>(null);
+  const [pendingSpeakingLaunch, setPendingSpeakingLaunch] = useState<{
+    mode: SpeakingMode;
+    topic?: string;
+    targetWords?: string[];
+    articleId?: number | null;
+    articleTitle?: string;
+  } | null>(null);
+
+  const refreshDashboard = useCallback(async () => {
+    try {
+      const res = await apiFetch("/api/dashboard");
+      if (res.ok) {
+        const data = (await res.json()) as DashboardData;
+        setDashboard(data);
+      }
+    } finally {
+      setLoadingDash(false);
+    }
+  }, []);
+
+  const refreshSettings = useCallback(async () => {
+    try {
+      const res = await apiFetch("/api/settings");
+      if (res.ok) {
+        const data = (await res.json()) as AppSettings;
+        setSettings(data);
+      }
+    } catch {
+      // ignore transient error
+    }
+  }, []);
+
+  useEffect(() => {
+    void refreshDashboard();
+    void refreshSettings();
+  }, [refreshDashboard, refreshSettings]);
+
+  const accent = settings?.speechAccent ?? "en-GB";
+  const speechRate = settings?.speechRate ?? 0.96;
+  const autoSpeak = settings?.autoSpeak ?? true;
+
+  const handleGenerateTodayArticle = (words: string[]) => {
+    setPendingGenWords(words);
+    setActiveTab("reading");
+  };
+
+  const handleStartTodaySpeaking = (words: string[], articleId?: number | null) => {
+    setPendingSpeakingLaunch({
+      mode: "daily_vocab",
+      targetWords: words,
+      articleId: articleId ?? null,
+    });
+    setActiveTab("speaking");
+  };
+
+  const handleStartSpeakingFromArticle = (article: Article) => {
+    setPendingSpeakingLaunch({
+      mode: "daily_vocab",
+      topic: article.topic,
+      targetWords: article.targetWords,
+      articleId: article.id,
+      articleTitle: article.title,
+    });
+    setActiveTab("speaking");
+  };
+
+  const handleInspectWord = (word: VocabWord) => {
+    setInspectWord(word);
+    setActiveTab("vocab");
+  };
+
+  return (
+    <ToastProvider>
+      <div className="app-shell">
+        {/* Desktop Persistent Sidebar */}
+        <aside className="sidebar" aria-label="主导航">
+          <div className="brand-header">
+            <div className="brand-mark">V</div>
+            <div>
+              <div className="brand-title">Verba</div>
+              <div className="brand-sub">IELTS Context Studio</div>
+            </div>
+          </div>
+
+          <nav className="nav-list">
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const isActive = activeTab === item.id;
+              let badge: string | null = null;
+              if (item.id === "vocab" && dashboard) {
+                badge = `${dashboard.todayStudiedCount}/${dashboard.dailyGoal}`;
+              } else if (item.id === "reading" && dashboard) {
+                badge = String(dashboard.recentArticlesCount);
+              } else if (item.id === "speaking" && dashboard && dashboard.todaySpeakingTurns > 0) {
+                badge = `${dashboard.todaySpeakingTurns}`;
+              }
+
+              return (
+                <motion.button
+                  key={item.id}
+                  whileTap={{ scale: 0.98 }}
+                  type="button"
+                  id={`nav-${item.id}`}
+                  className={`nav-item ${isActive ? "active" : ""}`}
+                  onClick={() => setActiveTab(item.id)}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="sidebar-active-pill"
+                      className="nav-active-pill"
+                      transition={{ type: "spring", stiffness: 460, damping: 34 }}
+                    >
+                      <span className="nav-active-bar" />
+                    </motion.span>
+                  )}
+                  <Icon size={18} />
+                  <span>{item.label}</span>
+                  {badge && <span className="nav-badge">{badge}</span>}
+                </motion.button>
+              );
+            })}
+          </nav>
+
+          <div className="sidebar-footer">
+            <motion.button
+              whileTap={{ scale: 0.97 }}
+              type="button"
+              className="model-status-card"
+              onClick={() => setActiveTab("settings")}
+            >
+              <span
+                className={`status-dot ${
+                  dashboard?.hasConfiguredProvider ? "connected" : "warn"
+                }`}
+              />
+              <div style={{ minWidth: 0, flex: 1 }}>
+                <div
+                  style={{
+                    fontSize: 12.5,
+                    fontWeight: 700,
+                    whiteSpace: "nowrap",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                  }}
+                >
+                  {dashboard?.activeProviderName ?? "DeepSeek"}
+                </div>
+                <div
+                  className="mono"
+                  style={{
+                    fontSize: 11,
+                    color: "var(--ink-muted)",
+                    whiteSpace: "nowrap",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                  }}
+                >
+                  {dashboard?.hasConfiguredProvider
+                    ? dashboard.activeModel
+                    : "待填入 API Key"}
+                </div>
+              </div>
+            </motion.button>
+          </div>
+        </aside>
+
+        {/* Main Animated Viewport */}
+        <main className="main-viewport">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTab}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {activeTab === "today" && (
+                <DailyOverview
+                  data={dashboard}
+                  loading={loadingDash}
+                  accent={accent}
+                  onNavigate={setActiveTab}
+                  onGenerateTodayArticle={handleGenerateTodayArticle}
+                  onStartTodaySpeaking={handleStartTodaySpeaking}
+                  onInspectWord={handleInspectWord}
+                />
+              )}
+
+              {activeTab === "vocab" && (
+                <VocabStudio
+                  accent={accent}
+                  initialInspectWord={inspectWord}
+                  onClearInspectWord={() => setInspectWord(null)}
+                  onDataChanged={() => void refreshDashboard()}
+                  onOpenSettings={() => setActiveTab("settings")}
+                  onGenerateWithWords={handleGenerateTodayArticle}
+                />
+              )}
+
+              {activeTab === "reading" && (
+                <ReadingGrammarLab
+                  accent={accent}
+                  pendingGenerateWords={pendingGenWords}
+                  onClearPendingGenerate={() => setPendingGenWords(null)}
+                  onStartSpeakingFromArticle={handleStartSpeakingFromArticle}
+                  onDataChanged={() => void refreshDashboard()}
+                  onOpenSettings={() => setActiveTab("settings")}
+                />
+              )}
+
+              {activeTab === "speaking" && (
+                <SpeakingStudio
+                  accent={accent}
+                  speechRate={speechRate}
+                  defaultAutoSpeak={autoSpeak}
+                  pendingLaunch={pendingSpeakingLaunch}
+                  onClearPendingLaunch={() => setPendingSpeakingLaunch(null)}
+                  onDataChanged={() => void refreshDashboard()}
+                  onOpenSettings={() => setActiveTab("settings")}
+                />
+              )}
+
+              {activeTab === "settings" && (
+                <SettingsStudio
+                  settings={settings}
+                  onSettingsUpdated={(next) => {
+                    setSettings(next);
+                    void refreshDashboard();
+                  }}
+                />
+              )}
+            </motion.div>
+          </AnimatePresence>
+        </main>
+
+        {/* Mobile Floating Bottom Nav */}
+        <nav className="mobile-nav" aria-label="移动端导航">
+          {NAV_ITEMS.map((item) => {
+            const Icon = item.icon;
+            const isActive = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                className={`mobile-nav-item ${isActive ? "active" : ""}`}
+                onClick={() => setActiveTab(item.id)}
+              >
+                <Icon size={18} />
+                <span>{item.shortLabel}</span>
+              </button>
+            );
+          })}
+        </nav>
+      </div>
+    </ToastProvider>
+  );
+}

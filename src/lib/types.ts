@@ -1,0 +1,186 @@
+export type WordStatus = "new" | "learning" | "fuzzy" | "mastered";
+
+export interface WordExample {
+  en: string;
+  zh: string;
+  context?: string;
+}
+
+export interface VocabWord {
+  id: number;
+  word: string;
+  phonetic: string;
+  partOfSpeech: string;
+  meaningZh: string;
+  meaningEn: string;
+  topic: string;
+  band: string;
+  collocations: string[];
+  examples: WordExample[];
+  synonyms: string[];
+  status: WordStatus;
+  easeFactor: number;
+  intervalDays: number;
+  repetitions: number;
+  nextReviewAt: string | null;
+  lastReviewedAt: string | null;
+  studiedTodayDate: string | null;
+  isCustom: boolean;
+  createdAt: string;
+}
+
+export interface Article {
+  id: number;
+  title: string;
+  content: string;
+  topic: string;
+  band: string;
+  targetWords: string[];
+  sourceType: "ai" | "custom" | "seed";
+  createdAt: string;
+}
+
+export interface GrammarClause {
+  segment: string;
+  role: string;
+  explanation: string;
+}
+
+export interface GrammarPoint {
+  title: string;
+  level: string;
+  explanation: string;
+  ieltsTip: string;
+}
+
+export interface GrammarKeyPhrase {
+  phrase: string;
+  meaning: string;
+}
+
+export interface SentenceAnalysis {
+  translation: string;
+  skeleton: {
+    subject: string;
+    verb: string;
+    objectOrComplement: string;
+    summary: string;
+  };
+  clauses: GrammarClause[];
+  grammarPoints: GrammarPoint[];
+  keyPhrases: GrammarKeyPhrase[];
+}
+
+export interface ChatTurn {
+  role: "user" | "assistant";
+  content: string;
+  timestamp: string;
+}
+
+export interface SentenceNote {
+  id: number;
+  articleId: number | null;
+  articleTitle?: string;
+  sentence: string;
+  analysis: SentenceAnalysis;
+  chatHistory: ChatTurn[];
+  isBookmarked: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type SpeakingMode =
+  | "daily_vocab"
+  | "ielts_part1"
+  | "ielts_part2"
+  | "ielts_part3"
+  | "free";
+
+export interface SpeakingGrammarNote {
+  original: string;
+  fix: string;
+  reason: string;
+}
+
+export interface SpeakingFeedback {
+  hasError: boolean;
+  corrected: string;
+  grammarNotes: SpeakingGrammarNote[];
+  bandUpgrade: {
+    expression: string;
+    reason: string;
+    estimatedBand: string;
+  };
+  usedTargetWords: string[];
+  encouragement: string;
+}
+
+export interface SpeakingSession {
+  id: number;
+  title: string;
+  mode: SpeakingMode;
+  topic: string;
+  targetWords: string[];
+  articleId: number | null;
+  createdAt: string;
+  updatedAt: string;
+  messageCount?: number;
+}
+
+export interface SpeakingMessage {
+  id: number;
+  sessionId: number;
+  role: "user" | "assistant";
+  content: string;
+  replyZh?: string | null;
+  feedback?: SpeakingFeedback | null;
+  createdAt: string;
+}
+
+export type ProviderId = "deepseek" | "kimi" | "openai" | "custom";
+
+export interface ProviderConfig {
+  id: ProviderId;
+  name: string;
+  baseUrl: string;
+  model: string;
+  availableModels: string[];
+  apiKey?: string;
+  hasKey?: boolean;
+  maskedKey?: string;
+}
+
+export interface AppSettings {
+  activeProvider: ProviderId;
+  providers: Record<ProviderId, ProviderConfig>;
+  dailyWordGoal: number;
+  speechAccent: "en-GB" | "en-US";
+  speechRate: number;
+  autoSpeak: boolean;
+  targetBand: string;
+}
+
+export interface DashboardData {
+  today: string;
+  dailyGoal: number;
+  todayStudiedCount: number;
+  dueReviewCount: number;
+  totalWords: number;
+  masteredWords: number;
+  todayTargetWords: VocabWord[];
+  latestArticle: Article | null;
+  recentArticlesCount: number;
+  bookmarkedSentencesCount: number;
+  todaySpeakingTurns: number;
+  streakDays: number;
+  hasConfiguredProvider: boolean;
+  activeProviderName: string;
+  activeModel: string;
+  weeklyActivity: Array<{
+    date: string;
+    label: string;
+    words: number;
+    speaking: number;
+    sentences: number;
+  }>;
+}
