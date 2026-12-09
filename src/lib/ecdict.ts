@@ -202,3 +202,42 @@ export function getExamTagCounts(tags: string[]): Record<string, number> {
   global.__verbaCatalogCounts = result;
   return result;
 }
+
+const EXCHANGE_LABELS: Record<string, string> = {
+  p: "过去式",
+  d: "过去分词",
+  i: "现在分词",
+  "3": "三单",
+  s: "复数",
+  r: "比较级",
+  t: "最高级",
+};
+
+export interface WordInflection {
+  label: string;
+  form: string;
+}
+
+export function getWordInflections(rawWord: string): WordInflection[] {
+  const db = getEcdictDb();
+  if (!db) return [];
+  const sw = rawWord.trim().toLowerCase();
+  if (!sw || sw.includes(" ")) return [];
+
+  const row = db
+    .prepare("SELECT exchange FROM stardict WHERE sw = ? LIMIT 1")
+    .get(sw) as { exchange?: string } | undefined;
+
+  const raw = String(row?.exchange ?? "").trim();
+  if (!raw) return [];
+
+  const result: WordInflection[] = [];
+  for (const part of raw.split("/")) {
+    const [code, form] = part.split(":");
+    const label = EXCHANGE_LABELS[code];
+    if (label && form && form.trim()) {
+      result.push({ label, form: form.trim() });
+    }
+  }
+  return result;
+}

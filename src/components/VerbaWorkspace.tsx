@@ -44,6 +44,7 @@ const NAV_ITEMS: Array<{
 export function VerbaWorkspace() {
   const [activeTab, setActiveTab] = useState<NavTab>("today");
   const [isReadingCanvasOpen, setIsReadingCanvasOpen] = useState(false);
+  const [dailyExtraGoal, setDailyExtraGoal] = useState(0);
   const [dashboard, setDashboard] = useState<DashboardData | null>(null);
   const [settings, setSettings] = useState<AppSettings | null>(null);
   const [loadingDash, setLoadingDash] = useState(true);
@@ -86,6 +87,32 @@ export function VerbaWorkspace() {
   useEffect(() => {
     void refreshDashboard();
     void refreshSettings();
+
+    // Sync today's extra goal from localStorage & custom event so sidebar badge stays in lockstep
+    const now = new Date();
+    const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(
+      now.getDate()
+    ).padStart(2, "0")}`;
+    try {
+      const raw = localStorage.getItem("verba_daily_extra");
+      if (raw) {
+        const parsed = JSON.parse(raw) as { date?: string; extraGoal?: number };
+        if (parsed.date === todayStr && typeof parsed.extraGoal === "number") {
+          setDailyExtraGoal(parsed.extraGoal);
+        }
+      }
+    } catch {
+      // ignore
+    }
+
+    const onExtraChanged = (e: Event) => {
+      const detail = (e as CustomEvent<{ extraGoal?: number }>).detail;
+      if (typeof detail?.extraGoal === "number") {
+        setDailyExtraGoal(detail.extraGoal);
+      }
+    };
+    window.addEventListener("verba:daily-extra-changed", onExtraChanged);
+    return () => window.removeEventListener("verba:daily-extra-changed", onExtraChanged);
   }, [refreshDashboard, refreshSettings]);
 
   const accent = settings?.speechAccent ?? "en-GB";
@@ -141,7 +168,7 @@ export function VerbaWorkspace() {
               const isActive = activeTab === item.id;
               let badge: string | null = null;
               if (item.id === "vocab" && dashboard) {
-                badge = `${dashboard.todayStudiedCount}/${dashboard.dailyGoal}`;
+                badge = `${dashboard.todayStudiedCount}/${dashboard.dailyGoal + dailyExtraGoal}`;
               } else if (item.id === "reading" && dashboard) {
                 badge = String(dashboard.recentArticlesCount);
               } else if (item.id === "speaking" && dashboard && dashboard.todaySpeakingTurns > 0) {

@@ -41,13 +41,26 @@ export async function GET(req: NextRequest) {
       const unlimited = searchParams.get("unlimited") === "1";
       const targetLimit = unlimited ? 100 : dailyGoal + extra;
 
-      const todayStudiedCount = (
-        db
-          .prepare("SELECT COUNT(*) as c FROM words WHERE studied_today_date = ?")
-          .get(today) as { c: number }
-      ).c;
+      const todayStudiedCount = filterBookId
+        ? (
+            db
+              .prepare(
+                `SELECT COUNT(*) as c FROM words w
+                 INNER JOIN wordbook_words ww ON w.id = ww.word_id
+                 WHERE ww.wordbook_id = ? AND w.studied_today_date = ?`
+              )
+              .get(filterBookId, today) as { c: number }
+          ).c
+        : (
+            db
+              .prepare("SELECT COUNT(*) as c FROM words WHERE studied_today_date = ?")
+              .get(today) as { c: number }
+          ).c;
 
-      // Strictly follow Word List order (id ASC), skipping mastered words so mastered words are removed and replaced by the next word
+      // Strictly follow Word List order (id ASC):
+      // - Skip mastered words
+      // - Skip words already marked fuzzy today (scheduled for tomorrow)
+      // - Put unstudied words before today's 'learning' words so refreshes never replay already-reviewed words first
       const rows = filterBookId
         ? (db
             .prepare(
@@ -55,18 +68,24 @@ export async function GET(req: NextRequest) {
                INNER JOIN wordbook_words ww ON w.id = ww.word_id
                WHERE ww.wordbook_id = ?
                  AND w.status != 'mastered'
-               ORDER BY w.id ASC
+                 AND NOT (w.studied_today_date = ? AND w.status = 'fuzzy')
+               ORDER BY
+                 CASE WHEN w.studied_today_date = ? THEN 1 ELSE 0 END,
+                 w.id ASC
                LIMIT ?`
             )
-            .all(filterBookId, targetLimit) as Record<string, unknown>[])
+            .all(filterBookId, today, today, targetLimit) as Record<string, unknown>[])
         : (db
             .prepare(
               `SELECT * FROM words
                WHERE status != 'mastered'
-               ORDER BY id ASC
+                 AND NOT (studied_today_date = ? AND status = 'fuzzy')
+               ORDER BY
+                 CASE WHEN studied_today_date = ? THEN 1 ELSE 0 END,
+                 id ASC
                LIMIT ?`
             )
-            .all(targetLimit) as Record<string, unknown>[]);
+            .all(today, today, targetLimit) as Record<string, unknown>[]);
 
       return NextResponse.json({
         words: rows.map(mapWordRow),

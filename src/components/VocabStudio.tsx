@@ -45,6 +45,45 @@ const STATUS_LABELS: Record<string, { label: string; cls: string }> = {
   mastered: { label: "已掌握", cls: "tag tag-accent" },
 };
 
+function highlightWordInSentence(sentence: string, targetWord: string): React.ReactNode {
+  const clean = targetWord.trim();
+  if (!clean || clean.length < 2) return sentence;
+  const escaped = clean.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const stem = clean.length >= 4 && clean.endsWith("e")
+    ? clean.slice(0, -1).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+    : clean.length >= 4 && clean.endsWith("y")
+      ? clean.slice(0, -1).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "i"
+      : escaped;
+  const regex = new RegExp(`\\b(${escaped}(?:s|es|ed|d|ing|er|est|ly)?|${stem}(?:ed|ing|es|er|est))\\b`, "gi");
+  const parts: React.ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  while ((match = regex.exec(sentence)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(sentence.slice(lastIndex, match.index));
+    }
+    parts.push(
+      <mark
+        key={`${match.index}-${match[0]}`}
+        style={{
+          background: "var(--accent-soft)",
+          color: "var(--accent-text)",
+          fontWeight: 750,
+          padding: "0 4px",
+          borderRadius: 5,
+        }}
+      >
+        {match[0]}
+      </mark>
+    );
+    lastIndex = match.index + match[0].length;
+  }
+  if (lastIndex < sentence.length) {
+    parts.push(sentence.slice(lastIndex));
+  }
+  return parts.length > 0 ? parts : sentence;
+}
+
 function StatusRollerPill({
   status,
   onToggle,
@@ -153,6 +192,11 @@ export function VocabStudio({
           "verba_daily_extra",
           JSON.stringify({ date: todayStr, extraGoal: nextExtra, freeMode: nextFree })
         );
+        window.dispatchEvent(
+          new CustomEvent("verba:daily-extra-changed", {
+            detail: { extraGoal: nextExtra, freeMode: nextFree },
+          })
+        );
       } catch {
         // ignore
       }
@@ -257,6 +301,61 @@ export function VocabStudio({
   const [collocationZhMap, setCollocationZhMap] = useState<Record<string, string>>({});
   const [collocationLoading, setCollocationLoading] = useState<Record<string, boolean>>({});
   const [showCollocationZh, setShowCollocationZh] = useState(false);
+
+  // Word forms (inflections from local ECDICT + cached AI derivatives)
+  const [wordFormsMap, setWordFormsMap] = useState<
+    Record<
+      string,
+      {
+        inflections: Array<{ label: string; form: string }>;
+        derivatives: Array<{ pos: string; word: string; meaningZh: string }>;
+        hasDerivatives: boolean;
+      }
+    >
+  >({});
+  const [formsLoading, setFormsLoading] = useState<Record<string, boolean>>({});
+
+  const loadWordForms = useCallback(
+    async (wordText: string, fetchDerivatives = false) => {
+      const key = wordText.trim().toLowerCase();
+      if (!key) return;
+      if (!fetchDerivatives && wordFormsMap[key]) return;
+      if (fetchDerivatives && formsLoading[key]) return;
+      if (fetchDerivatives) {
+        setFormsLoading((prev) => ({ ...prev, [key]: true }));
+      }
+      try {
+        const res = await apiFetch("/api/vocab/forms", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ word: key, fetchDerivatives }),
+        });
+        const data = (await res.json()) as {
+          inflections?: Array<{ label: string; form: string }>;
+          derivatives?: Array<{ pos: string; word: string; meaningZh: string }>;
+          hasDerivatives?: boolean;
+          error?: string;
+        };
+        if (res.ok) {
+          setWordFormsMap((prev) => ({
+            ...prev,
+            [key]: {
+              inflections: data.inflections ?? [],
+              derivatives: data.derivatives ?? [],
+              hasDerivatives: Boolean(data.hasDerivatives),
+            },
+          }));
+        } else if (fetchDerivatives && data.error) {
+          pushToast(data.error, "error");
+        }
+      } finally {
+        if (fetchDerivatives) {
+          setFormsLoading((prev) => ({ ...prev, [key]: false }));
+        }
+      }
+    },
+    [wordFormsMap, formsLoading, pushToast]
+  );
 
   const lookupCollocationZh = async (phrase: string) => {
     if (/[\u4e00-\u9fa5]/.test(phrase) || collocationZhMap[phrase] || collocationLoading[phrase]) {
@@ -409,6 +508,19 @@ export function VocabStudio({
   const currentCard = queue[cardIndex] ?? null;
 
   const isGoalCompleted = !freeMode && todayStudiedCount >= dailyGoal + extraGoal;
+
+  // Auto-load 0-token local inflections + any cached derivatives when card is expanded or detail drawer opens
+  useEffect(() => {
+    if (isFlipped && currentCard) {
+      void loadWordForms(currentCard.word, false);
+    }
+  }, [isFlipped, currentCard, loadWordForms]);
+
+  useEffect(() => {
+    if (detailWord) {
+      void loadWordForms(detailWord.word, false);
+    }
+  }, [detailWord, loadWordForms]);
 
   // Reset spelling mode, auto-pronounce current card & preload next 2 cards (skip when completion card is showing)
   useEffect(() => {
@@ -756,7 +868,9 @@ export function VocabStudio({
               className="progress-fill"
               animate={{
                 width: `${
-                  dailyGoal > 0 ? Math.min(100, (todayStudiedCount / dailyGoal) * 100) : 0
+                  dailyGoal + extraGoal > 0
+                    ? Math.min(100, (todayStudiedCount / (dailyGoal + extraGoal)) * 100)
+                    : 0
                 }%`,
               }}
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
@@ -1271,6 +1385,87 @@ export function VocabStudio({
                               </div>
                             )}
 
+                            {/* Word Forms & Derivatives (Inflections 0-token + Cached AI Word Family) */}
+                            {(() => {
+                              const fKey = currentCard.word.trim().toLowerCase();
+                              const forms = wordFormsMap[fKey];
+                              const busyForms = formsLoading[fKey];
+                              return (
+                                <div>
+                                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 7 }}>
+                                    <span style={{ fontSize: 12, color: "var(--ink-muted)", fontWeight: 700 }}>
+                                      词形与派生
+                                    </span>
+                                    {(!forms || !forms.hasDerivatives) && (
+                                      <button
+                                        type="button"
+                                        className="btn btn-ghost btn-sm"
+                                        style={{ padding: "1px 6px", fontSize: 11.5 }}
+                                        disabled={busyForms}
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          void loadWordForms(currentCard.word, true);
+                                        }}
+                                      >
+                                        {busyForms ? "生成中..." : "查看词性变体"}
+                                      </button>
+                                    )}
+                                  </div>
+
+                                  {forms && forms.inflections.length > 0 && (
+                                    <div style={{ fontSize: 12.5, color: "var(--ink-muted)", marginBottom: 7, lineHeight: 1.6 }}>
+                                      {forms.inflections.map((inf, idx) => (
+                                        <span key={inf.label}>
+                                          {idx > 0 ? " · " : ""}
+                                          {inf.label}{" "}
+                                          <strong style={{ color: "var(--ink-secondary)", fontWeight: 650 }}>
+                                            {inf.form}
+                                          </strong>
+                                        </span>
+                                      ))}
+                                    </div>
+                                  )}
+
+                                  {forms && forms.derivatives.length > 0 && (
+                                    <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
+                                      {forms.derivatives.map((d) => (
+                                        <button
+                                          key={`${d.pos}-${d.word}`}
+                                          type="button"
+                                          onClick={(e) => {
+                                            e.stopPropagation();
+                                            speakEnglish(d.word, { accent });
+                                          }}
+                                          style={{
+                                            width: "100%",
+                                            textAlign: "left",
+                                            padding: "6px 10px",
+                                            borderRadius: 9,
+                                            background: "var(--bg-subtle)",
+                                            border: "1px solid var(--border-subtle)",
+                                            display: "flex",
+                                            alignItems: "center",
+                                            gap: 8,
+                                          }}
+                                          title="点击朗读派生词"
+                                        >
+                                          <span className="mono" style={{ fontSize: 11.5, color: "var(--accent-text)", fontWeight: 700, minWidth: 28 }}>
+                                            {d.pos}
+                                          </span>
+                                          <strong style={{ fontSize: 13.5, color: "var(--ink-primary)" }}>
+                                            {d.word}
+                                          </strong>
+                                          <span style={{ fontSize: 12.5, color: "var(--ink-secondary)", marginLeft: "auto" }}>
+                                            {d.meaningZh}
+                                          </span>
+                                        </button>
+                                      ))}
+                                    </div>
+                                  )}
+                                </div>
+                              );
+                            })()}
+
                             {currentCard.synonyms.length > 0 && (
                               <div>
                                 <div style={{ fontSize: 12, color: "var(--ink-muted)", fontWeight: 700, marginBottom: 8 }}>
@@ -1342,7 +1537,7 @@ export function VocabStudio({
                                   >
                                     <div style={{ display: "flex", justifyContent: "space-between", gap: 8, alignItems: "flex-start" }}>
                                       <p style={{ fontFamily: "var(--font-reading)", fontSize: 16.5, lineHeight: 1.6, color: "var(--ink-primary)" }}>
-                                        {ex.en}
+                                        {highlightWordInSentence(ex.en, currentCard.word)}
                                       </p>
                                       <button
                                         type="button"
