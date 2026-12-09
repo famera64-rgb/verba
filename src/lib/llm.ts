@@ -19,7 +19,21 @@ export class LLMConfigError extends Error {
 export function getActiveProviderConfig(overrideId?: ProviderId): ProviderConfig {
   const settings = getRawSettings();
   const id = overrideId ?? settings.activeProvider;
-  return settings.providers[id];
+  const cfg = settings.providers[id];
+
+  // Fallback to platform-level environment variable key if no personal key is configured
+  if ((!cfg.apiKey || !cfg.apiKey.trim()) && process.env.VERBA_DEFAULT_API_KEY?.trim()) {
+    const envProvider = (process.env.VERBA_DEFAULT_PROVIDER?.trim() || id) as ProviderId;
+    const baseCfg = settings.providers[envProvider] ?? cfg;
+    return {
+      ...baseCfg,
+      apiKey: process.env.VERBA_DEFAULT_API_KEY.trim(),
+      baseUrl: process.env.VERBA_DEFAULT_BASE_URL?.trim() || baseCfg.baseUrl,
+      model: process.env.VERBA_DEFAULT_MODEL?.trim() || baseCfg.model,
+    };
+  }
+
+  return cfg;
 }
 
 export function hasConfiguredActiveProvider(): boolean {

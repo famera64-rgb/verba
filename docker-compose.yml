@@ -1,0 +1,11 @@
+services:
+  verba:
+    build: .
+    container_name: verba-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data

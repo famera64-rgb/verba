@@ -6,8 +6,10 @@ import {
   BookOpen,
   Compass,
   Layers,
+  LogOut,
   Mic,
   Settings,
+  User,
 } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import type {
@@ -17,6 +19,7 @@ import type {
   SpeakingMode,
   VocabWord,
 } from "@/lib/types";
+import { AuthGate, type AuthUserInfo } from "./AuthGate";
 import { DailyOverview } from "./DailyOverview";
 import { GlobalDictBadge } from "./GlobalDictBadge";
 import { GlobalSelectionPopover } from "./GlobalSelectionPopover";
@@ -48,6 +51,10 @@ export function VerbaWorkspace() {
   const [dashboard, setDashboard] = useState<DashboardData | null>(null);
   const [settings, setSettings] = useState<AppSettings | null>(null);
   const [loadingDash, setLoadingDash] = useState(true);
+  const [authUser, setAuthUser] = useState<AuthUserInfo | null>(null);
+  const [requireAuth, setRequireAuth] = useState(false);
+  const [authChecked, setAuthChecked] = useState(false);
+  const [showAuthModal, setShowAuthModal] = useState(false);
 
   // Cross-module handoff states
   const [inspectWord, setInspectWord] = useState<VocabWord | null>(null);
@@ -87,6 +94,16 @@ export function VerbaWorkspace() {
   useEffect(() => {
     void refreshDashboard();
     void refreshSettings();
+    fetch("/api/auth/me")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { user?: AuthUserInfo | null; requireAuth?: boolean } | null) => {
+        if (data) {
+          setAuthUser(data.user ?? null);
+          setRequireAuth(Boolean(data.requireAuth));
+        }
+      })
+      .catch(() => {})
+      .finally(() => setAuthChecked(true));
 
     // Sync today's extra goal from localStorage & custom event so sidebar badge stays in lockstep
     const now = new Date();
@@ -241,6 +258,88 @@ export function VerbaWorkspace() {
                 </div>
               </div>
             </motion.button>
+
+            <div
+              style={{
+                marginTop: 8,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 6,
+                padding: "8px 10px",
+                borderRadius: 12,
+                border: "1px solid var(--border-subtle)",
+                background: "rgba(255,255,255,0.6)",
+              }}
+            >
+              {authUser ? (
+                <>
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 7,
+                      minWidth: 0,
+                    }}
+                  >
+                    <User size={14} style={{ color: "var(--ink-secondary)", flexShrink: 0 }} />
+                    <span
+                      style={{
+                        fontSize: 12,
+                        fontWeight: 600,
+                        color: "var(--ink-primary)",
+                        whiteSpace: "nowrap",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                      }}
+                    >
+                      {authUser.displayName}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    title="退出登录"
+                    onClick={async () => {
+                      await fetch("/api/auth/logout", { method: "POST" });
+                      setAuthUser(null);
+                    }}
+                    style={{
+                      border: "none",
+                      background: "transparent",
+                      color: "var(--ink-muted)",
+                      cursor: "pointer",
+                      padding: 4,
+                      borderRadius: 6,
+                      display: "flex",
+                      alignItems: "center",
+                    }}
+                  >
+                    <LogOut size={13} />
+                  </button>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setShowAuthModal(true)}
+                  style={{
+                    width: "100%",
+                    border: "none",
+                    background: "transparent",
+                    color: "var(--ink-secondary)",
+                    fontSize: 12,
+                    fontWeight: 500,
+                    cursor: "pointer",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 7,
+                    padding: 0,
+                  }}
+                >
+                  <User size={14} />
+                  <span>登录 / 注册账号</span>
+                </button>
+              )}
+            </div>
           </div>
         </aside>
 
@@ -354,6 +453,22 @@ export function VerbaWorkspace() {
           accent={accent}
           onWordAdded={() => void refreshDashboard()}
         />
+
+        <AnimatePresence>
+          {((authChecked && requireAuth && !authUser) || showAuthModal) && (
+            <AuthGate
+              required={requireAuth && !authUser}
+              onSuccess={(user) => {
+                setAuthUser(user);
+                setShowAuthModal(false);
+                void refreshDashboard();
+              }}
+              onClose={
+                requireAuth && !authUser ? undefined : () => setShowAuthModal(false)
+              }
+            />
+          )}
+        </AnimatePresence>
       </div>
     </ToastProvider>
   );
