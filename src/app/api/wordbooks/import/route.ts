@@ -1,3 +1,4 @@
+import { ensureUserDb } from '@/lib/auth';
 import { NextRequest, NextResponse } from "next/server";
 import {
   addWordToWordbook,
@@ -102,6 +103,7 @@ function parseImportContent(raw: string): ParsedImportWord[] {
 }
 
 export async function POST(req: NextRequest) {
+  await ensureUserDb();
   try {
     const db = getDb();
     const body = (await req.json()) as {

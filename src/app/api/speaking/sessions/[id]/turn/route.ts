@@ -1,3 +1,4 @@
+import { ensureUserDb } from '@/lib/auth';
 import { NextRequest, NextResponse } from "next/server";
 import {
   getDb,
@@ -20,6 +21,7 @@ export async function POST(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  await ensureUserDb();
   try {
     const { id } = await context.params;
     const sessionId = Number(id);

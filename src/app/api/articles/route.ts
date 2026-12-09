@@ -1,9 +1,11 @@
+import { ensureUserDb } from '@/lib/auth';
 import { NextRequest, NextResponse } from "next/server";
 import { getDb, incrementDailyLog, mapArticleRow } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
+  await ensureUserDb();
   try {
     const db = getDb();
     const rows = db
@@ -17,6 +19,7 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  await ensureUserDb();
   try {
     const body = (await req.json()) as {
       title?: string;

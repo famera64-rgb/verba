@@ -1,3 +1,4 @@
+import { ensureUserDb } from '@/lib/auth';
 import { NextResponse } from "next/server";
 import {
   getActiveWordbook,
@@ -13,6 +14,7 @@ import type { DashboardData } from "@/lib/types";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
+  await ensureUserDb();
   try {
     const db = getDb();
     const today = getTodayDateStr();

@@ -1,3 +1,4 @@
+import { ensureUserDb } from '@/lib/auth';
 import { NextRequest, NextResponse } from "next/server";
 import {
   getDb,
@@ -11,6 +12,7 @@ export async function GET(
   _req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  await ensureUserDb();
   const { id } = await context.params;
   const db = getDb();
   const sessionRow = db
@@ -37,6 +39,7 @@ export async function DELETE(
   _req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  await ensureUserDb();
   const { id } = await context.params;
   const db = getDb();
   db.prepare("DELETE FROM speaking_sessions WHERE id = ?").run(Number(id));

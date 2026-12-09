@@ -1,3 +1,4 @@
+import { ensureUserDb } from '@/lib/auth';
 import { NextRequest, NextResponse } from "next/server";
 import {
   getDb,
@@ -16,6 +17,7 @@ import {
 export const dynamic = "force-dynamic";
 
 export async function POST(req: NextRequest) {
+  await ensureUserDb();
   try {
     const body = (await req.json().catch(() => ({}))) as {
       words?: string[];

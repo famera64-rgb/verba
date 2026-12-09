@@ -1,3 +1,4 @@
+import { ensureUserDb } from '@/lib/auth';
 import { NextRequest, NextResponse } from "next/server";
 import {
   computeSM2,
@@ -13,6 +14,7 @@ export async function GET(
   _req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  await ensureUserDb();
   const { id } = await context.params;
   const db = getDb();
   const row = db
@@ -29,6 +31,7 @@ export async function PATCH(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  await ensureUserDb();
   try {
     const { id } = await context.params;
     const body = (await req.json()) as {
@@ -133,6 +136,7 @@ export async function DELETE(
   _req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  await ensureUserDb();
   const { id } = await context.params;
   const db = getDb();
   db.prepare("DELETE FROM words WHERE id = ?").run(Number(id));

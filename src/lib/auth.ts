@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
-import { getDb } from "./db";
+import { getAuthDb, setActiveUserDbId } from "./db";
 
 const COOKIE_NAME = "verba_session";
 const AUTH_SECRET =
@@ -73,13 +73,27 @@ export async function clearSessionCookie() {
   store.delete(COOKIE_NAME);
 }
 
+export async function ensureUserDb(): Promise<number> {
+  try {
+    const store = await cookies();
+    const token = store.get(COOKIE_NAME)?.value;
+    const uid = token ? verifySessionToken(token) : null;
+    const resolved = uid && uid > 1 ? uid : 1;
+    setActiveUserDbId(resolved);
+    return resolved;
+  } catch {
+    setActiveUserDbId(1);
+    return 1;
+  }
+}
+
 export async function getCurrentUser(): Promise<AuthUser | null> {
   const store = await cookies();
   const token = store.get(COOKIE_NAME)?.value;
   if (!token) return null;
   const uid = verifySessionToken(token);
   if (!uid) return null;
-  const db = getDb();
+  const db = getAuthDb();
   const row = db
     .prepare("SELECT id, username, display_name, role FROM users WHERE id = ?")
     .get(uid) as Record<string, unknown> | undefined;

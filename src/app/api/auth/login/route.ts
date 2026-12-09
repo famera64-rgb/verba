@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getDb } from "@/lib/db";
+import { getAuthDb } from "@/lib/db";
 import { verifyPassword, setSessionCookie } from "@/lib/auth";
 
 export async function POST(request: Request) {
@@ -18,7 +18,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const db = getDb();
+    const db = getAuthDb();
     const row = db
       .prepare(
         "SELECT id, username, password_hash, display_name, role FROM users WHERE username = ?"

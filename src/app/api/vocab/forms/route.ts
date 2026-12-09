@@ -1,3 +1,4 @@
+import { ensureUserDb } from '@/lib/auth';
 import { NextRequest, NextResponse } from "next/server";
 import { getDb, getDictCache, setDictCache } from "@/lib/db";
 import { getWordInflections } from "@/lib/ecdict";
@@ -12,6 +13,7 @@ export interface WordDerivative {
 }
 
 export async function POST(req: NextRequest) {
+  await ensureUserDb();
   try {
     const body = (await req.json()) as {
       word?: string;

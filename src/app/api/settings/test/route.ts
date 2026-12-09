@@ -1,3 +1,4 @@
+import { ensureUserDb } from '@/lib/auth';
 import { NextRequest, NextResponse } from "next/server";
 import { getRawSettings } from "@/lib/db";
 import { callLLM } from "@/lib/llm";
@@ -6,6 +7,7 @@ import type { ProviderConfig, ProviderId } from "@/lib/types";
 export const dynamic = "force-dynamic";
 
 export async function POST(req: NextRequest) {
+  await ensureUserDb();
   try {
     const body = (await req.json()) as {
       providerId?: ProviderId;

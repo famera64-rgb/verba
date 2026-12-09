@@ -1,3 +1,4 @@
+import { ensureUserDb } from '@/lib/auth';
 import { NextRequest, NextResponse } from "next/server";
 import {
   addWordToWordbook,
@@ -13,6 +14,7 @@ import type { WordExample } from "@/lib/types";
 export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
+  await ensureUserDb();
   try {
     const db = getDb();
     const { searchParams } = new URL(req.url);
@@ -157,6 +159,7 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  await ensureUserDb();
   try {
     const db = getDb();
     const body = (await req.json()) as {

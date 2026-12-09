@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from "node:async_hooks";
 import fs from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -23,12 +24,26 @@ import type {
 
 const DB_DIR = path.join(process.cwd(), "data");
 const DB_PATH = path.join(DB_DIR, "verba.db");
+const USERS_DB_DIR = path.join(DB_DIR, "users");
 
 const SCHEMA_VERSION = 3;
 
 declare global {
   var __verbaDb: DatabaseSync | undefined;
   var __verbaDbSchemaVersion: number | undefined;
+  var __verbaUserDbs: Map<number, DatabaseSync> | undefined;
+  var __verbaUserDbStorage: AsyncLocalStorage<number> | undefined;
+}
+
+function getUserDbStorage(): AsyncLocalStorage<number> {
+  if (!global.__verbaUserDbStorage) {
+    global.__verbaUserDbStorage = new AsyncLocalStorage<number>();
+  }
+  return global.__verbaUserDbStorage;
+}
+
+export function setActiveUserDbId(userId: number | null) {
+  getUserDbStorage().enterWith(userId && userId > 1 ? userId : 1);
 }
 
 export function getTodayDateStr(): string {
@@ -305,7 +320,7 @@ function initSchema(db: DatabaseSync) {
   }
 }
 
-export function getDb(): DatabaseSync {
+export function getAuthDb(): DatabaseSync {
   if (!global.__verbaDb) {
     if (!fs.existsSync(DB_DIR)) {
       fs.mkdirSync(DB_DIR, { recursive: true });
@@ -319,6 +334,27 @@ export function getDb(): DatabaseSync {
     global.__verbaDbSchemaVersion = SCHEMA_VERSION;
   }
   return global.__verbaDb;
+}
+
+export function getDb(): DatabaseSync {
+  const uid = getUserDbStorage().getStore();
+  if (!uid || uid <= 1) {
+    return getAuthDb();
+  }
+  if (!global.__verbaUserDbs) {
+    global.__verbaUserDbs = new Map<number, DatabaseSync>();
+  }
+  const cached = global.__verbaUserDbs.get(uid);
+  if (cached) return cached;
+
+  if (!fs.existsSync(USERS_DB_DIR)) {
+    fs.mkdirSync(USERS_DB_DIR, { recursive: true });
+  }
+  const userDbPath = path.join(USERS_DB_DIR, `user_${uid}.db`);
+  const db = new DatabaseSync(userDbPath);
+  initSchema(db);
+  global.__verbaUserDbs.set(uid, db);
+  return db;
 }
 
 function safeJsonParse<T>(raw: unknown, fallback: T): T {

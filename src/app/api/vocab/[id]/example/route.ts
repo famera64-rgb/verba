@@ -1,3 +1,4 @@
+import { ensureUserDb } from '@/lib/auth';
 import { NextRequest, NextResponse } from "next/server";
 import { getDb, mapWordRow } from "@/lib/db";
 import {
@@ -14,6 +15,7 @@ export async function POST(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  await ensureUserDb();
   try {
     const { id } = await context.params;
     const body = (await req.json().catch(() => ({}))) as {

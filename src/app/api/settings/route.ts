@@ -1,3 +1,4 @@
+import { ensureUserDb } from '@/lib/auth';
 import { NextRequest, NextResponse } from "next/server";
 import { getPublicSettings, getRawSettings, saveSettings } from "@/lib/db";
 import type { AppSettings, ProviderId } from "@/lib/types";
@@ -5,6 +6,7 @@ import type { AppSettings, ProviderId } from "@/lib/types";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
+  await ensureUserDb();
   try {
     return NextResponse.json(getPublicSettings());
   } catch (err) {
@@ -14,6 +16,7 @@ export async function GET() {
 }
 
 export async function PUT(req: NextRequest) {
+  await ensureUserDb();
   try {
     const body = (await req.json()) as Partial<AppSettings>;
     const current = getRawSettings();

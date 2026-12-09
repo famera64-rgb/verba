@@ -1,9 +1,11 @@
+import { ensureUserDb } from '@/lib/auth';
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
+  await ensureUserDb();
   try {
     const db = getDb();
     const payload = {
@@ -33,6 +35,7 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  await ensureUserDb();
   try {
     const body = (await req.json()) as {
       words?: Array<Record<string, unknown>>;

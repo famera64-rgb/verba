@@ -1,3 +1,4 @@
+import { ensureUserDb } from '@/lib/auth';
 import { NextRequest, NextResponse } from "next/server";
 import {
   addWordToWordbook,
@@ -209,6 +210,7 @@ function buildDemoTailoredBook(estimatedBand: string, goalTopic: string): {
 }
 
 export async function POST(req: NextRequest) {
+  await ensureUserDb();
   try {
     const body = (await req.json()) as {
       action?: "get_quiz" | "generate_book";

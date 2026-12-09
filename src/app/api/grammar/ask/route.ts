@@ -1,3 +1,4 @@
+import { ensureUserDb } from '@/lib/auth';
 import { NextRequest, NextResponse } from "next/server";
 import { getDb, mapSentenceNoteRow } from "@/lib/db";
 import {
@@ -10,6 +11,7 @@ import type { ChatTurn } from "@/lib/types";
 export const dynamic = "force-dynamic";
 
 export async function POST(req: NextRequest) {
+  await ensureUserDb();
   try {
     const body = (await req.json()) as {
       noteId?: number;

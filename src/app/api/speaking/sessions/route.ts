@@ -1,3 +1,4 @@
+import { ensureUserDb } from '@/lib/auth';
 import { NextRequest, NextResponse } from "next/server";
 import {
   getDb,
@@ -64,6 +65,7 @@ function buildFallbackOpener(
 }
 
 export async function GET() {
+  await ensureUserDb();
   try {
     const db = getDb();
     const rows = db
@@ -84,6 +86,7 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  await ensureUserDb();
   try {
     const body = (await req.json().catch(() => ({}))) as {
       mode?: SpeakingMode;
