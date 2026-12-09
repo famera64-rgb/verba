@@ -15,6 +15,8 @@ import type {
   SpeakingMode,
   SpeakingSession,
   VocabWord,
+  Wordbook,
+  WordbookSourceType,
   WordExample,
   WordStatus,
 } from "./types";
@@ -22,8 +24,11 @@ import type {
 const DB_DIR = path.join(process.cwd(), "data");
 const DB_PATH = path.join(DB_DIR, "verba.db");
 
+const SCHEMA_VERSION = 2;
+
 declare global {
   var __verbaDb: DatabaseSync | undefined;
+  var __verbaDbSchemaVersion: number | undefined;
 }
 
 export function getTodayDateStr(): string {
@@ -170,6 +175,44 @@ function initSchema(db: DatabaseSync) {
       speaking_turns INTEGER NOT NULL DEFAULT 0,
       sentences_analyzed INTEGER NOT NULL DEFAULT 0
     );
+
+    CREATE TABLE IF NOT EXISTS wordbooks (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT NOT NULL,
+      description TEXT NOT NULL DEFAULT '',
+      source_type TEXT NOT NULL DEFAULT 'builtin',
+      level TEXT NOT NULL DEFAULT 'Band 7.0',
+      is_active INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS wordbook_words (
+      wordbook_id INTEGER NOT NULL,
+      word_id INTEGER NOT NULL,
+      added_at TEXT NOT NULL DEFAULT (datetime('now')),
+      PRIMARY KEY (wordbook_id, word_id),
+      FOREIGN KEY (wordbook_id) REFERENCES wordbooks(id) ON DELETE CASCADE,
+      FOREIGN KEY (word_id) REFERENCES words(id) ON DELETE CASCADE
+    );
+
+    CREATE TABLE IF NOT EXISTS dict_cache (
+      word TEXT PRIMARY KEY,
+      entry_json TEXT NOT NULL,
+      hit_count INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS llm_usage_logs (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      provider TEXT NOT NULL,
+      model TEXT NOT NULL,
+      prompt_tokens INTEGER NOT NULL DEFAULT 0,
+      completion_tokens INTEGER NOT NULL DEFAULT 0,
+      cached_tokens INTEGER NOT NULL DEFAULT 0,
+      total_tokens INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
   `);
 
   // Seed vocabulary if empty
@@ -229,6 +272,28 @@ function initSchema(db: DatabaseSync) {
       JSON.stringify(DEFAULT_SETTINGS)
     );
   }
+
+  // Seed default wordbook if empty and link existing words
+  const bookCount = db
+    .prepare("SELECT COUNT(*) as count FROM wordbooks")
+    .get() as { count: number };
+
+  if (bookCount.count === 0) {
+    const bookRes = db
+      .prepare(
+        `INSERT INTO wordbooks (name, description, source_type, level, is_active)
+         VALUES (?, ?, 'builtin', 'Band 7.0', 1)`
+      )
+      .run(
+        "雅思核心高频词",
+        "内置精选雅思听读写高频学术与话题核心词，覆盖 Band 6.5–8.0。"
+      );
+    const defaultBookId = Number(bookRes.lastInsertRowid);
+    db.prepare(
+      `INSERT OR IGNORE INTO wordbook_words (wordbook_id, word_id)
+       SELECT ?, id FROM words`
+    ).run(defaultBookId);
+  }
 }
 
 export function getDb(): DatabaseSync {
@@ -239,6 +304,10 @@ export function getDb(): DatabaseSync {
     const db = new DatabaseSync(DB_PATH);
     initSchema(db);
     global.__verbaDb = db;
+    global.__verbaDbSchemaVersion = SCHEMA_VERSION;
+  } else if (global.__verbaDbSchemaVersion !== SCHEMA_VERSION) {
+    initSchema(global.__verbaDb);
+    global.__verbaDbSchemaVersion = SCHEMA_VERSION;
   }
   return global.__verbaDb;
 }
@@ -455,4 +524,112 @@ export function computeSM2(
     repetitions,
     nextReviewAt,
   };
+}
+
+export function mapWordbookRow(row: Record<string, unknown>): Wordbook {
+  return {
+    id: Number(row.id),
+    name: String(row.name),
+    description: String(row.description ?? ""),
+    sourceType: (row.source_type as WordbookSourceType) ?? "builtin",
+    level: String(row.level ?? "Band 7.0"),
+    isActive: Boolean(row.is_active),
+    totalWords: Number(row.total_words ?? 0),
+    masteredWords: Number(row.mastered_words ?? 0),
+    createdAt: String(row.created_at ?? ""),
+  };
+}
+
+export function listWordbooks(db = getDb()): Wordbook[] {
+  const rows = db
+    .prepare(
+      `SELECT wb.*,
+              COUNT(ww.word_id) as total_words,
+              SUM(CASE WHEN w.status = 'mastered' THEN 1 ELSE 0 END) as mastered_words
+       FROM wordbooks wb
+       LEFT JOIN wordbook_words ww ON wb.id = ww.wordbook_id
+       LEFT JOIN words w ON ww.word_id = w.id
+       GROUP BY wb.id
+       ORDER BY wb.is_active DESC, wb.id ASC`
+    )
+    .all() as Record<string, unknown>[];
+  return rows.map(mapWordbookRow);
+}
+
+export function getActiveWordbook(db = getDb()): Wordbook | null {
+  const books = listWordbooks(db);
+  return books.find((b) => b.isActive) ?? books[0] ?? null;
+}
+
+export function setActiveWordbook(wordbookId: number, db = getDb()): Wordbook | null {
+  db.prepare("UPDATE wordbooks SET is_active = 0").run();
+  db.prepare("UPDATE wordbooks SET is_active = 1 WHERE id = ?").run(wordbookId);
+  return getActiveWordbook(db);
+}
+
+export function addWordToWordbook(
+  wordbookId: number,
+  wordId: number,
+  db = getDb()
+): void {
+  db.prepare(
+    "INSERT OR IGNORE INTO wordbook_words (wordbook_id, word_id) VALUES (?, ?)"
+  ).run(wordbookId, wordId);
+}
+
+export function getDictCache(
+  word: string,
+  db = getDb()
+): Record<string, unknown> | null {
+  const row = db
+    .prepare("SELECT entry_json FROM dict_cache WHERE LOWER(word) = LOWER(?)")
+    .get(word) as { entry_json: string } | undefined;
+  if (!row) return null;
+  db.prepare(
+    "UPDATE dict_cache SET hit_count = hit_count + 1, updated_at = datetime('now') WHERE LOWER(word) = LOWER(?)"
+  ).run(word);
+  return safeJsonParse<Record<string, unknown> | null>(row.entry_json, null);
+}
+
+export function setDictCache(
+  word: string,
+  entry: Record<string, unknown>,
+  db = getDb()
+): void {
+  db.prepare(
+    `INSERT INTO dict_cache (word, entry_json, hit_count, updated_at)
+     VALUES (LOWER(?), ?, 0, datetime('now'))
+     ON CONFLICT(word) DO UPDATE SET
+       entry_json = excluded.entry_json,
+       updated_at = datetime('now')`
+  ).run(word, JSON.stringify(entry));
+}
+
+export function recordLLMUsage(
+  params: {
+    provider: string;
+    model: string;
+    promptTokens: number;
+    completionTokens: number;
+    cachedTokens: number;
+    totalTokens: number;
+  },
+  db = getDb()
+): void {
+  try {
+    db.prepare(
+      `INSERT INTO llm_usage_logs (
+        provider, model, prompt_tokens, completion_tokens, cached_tokens, total_tokens
+      ) VALUES (?, ?, ?, ?, ?, ?)`
+    ).run(
+      params.provider,
+      params.model,
+      params.promptTokens,
+      params.completionTokens,
+      params.cachedTokens,
+      params.totalTokens
+    );
+  } catch {
+    // Non-critical telemetry
+  }
 }

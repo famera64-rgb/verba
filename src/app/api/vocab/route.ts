@@ -1,5 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getDb, getTodayDateStr, mapWordRow } from "@/lib/db";
+import {
+  addWordToWordbook,
+  getActiveWordbook,
+  getDb,
+  getPublicSettings,
+  getTodayDateStr,
+  mapWordRow,
+} from "@/lib/db";
 import { callLLM, extractJSON, hasConfiguredActiveProvider } from "@/lib/llm";
 import type { WordExample } from "@/lib/types";
 
@@ -13,65 +20,116 @@ export async function GET(req: NextRequest) {
     const status = searchParams.get("status");
     const q = searchParams.get("q")?.trim();
     const mode = searchParams.get("mode"); // 'today_queue'
+    const wordbookParam = searchParams.get("wordbookId"); // 'active' | 'all' | '<id>'
+
+    const activeBook = getActiveWordbook(db);
+    let filterBookId: number | null = null;
+    if (wordbookParam === "all") {
+      filterBookId = null;
+    } else if (wordbookParam && wordbookParam !== "active") {
+      const parsed = Number(wordbookParam);
+      if (!Number.isNaN(parsed) && parsed > 0) filterBookId = parsed;
+    } else if (activeBook && activeBook.totalWords > 0) {
+      filterBookId = activeBook.id;
+    }
 
     if (mode === "today_queue") {
       const today = getTodayDateStr();
-      const nowIso = new Date().toISOString();
-      const rows = db
-        .prepare(
-          `SELECT * FROM words
-           WHERE status != 'mastered'
-              OR studied_today_date = ?
-              OR (next_review_at IS NOT NULL AND next_review_at <= ?)
-           ORDER BY
-             CASE WHEN studied_today_date = ? THEN 2
-                  WHEN next_review_at IS NOT NULL AND next_review_at <= ? THEN 0
-                  WHEN status = 'learning' OR status = 'fuzzy' THEN 1
-                  ELSE 1 END,
-             id ASC
-           LIMIT 20`
-        )
-        .all(today, nowIso, today, nowIso) as Record<string, unknown>[];
-      return NextResponse.json({ words: rows.map(mapWordRow) });
+      const settings = getPublicSettings();
+      const dailyGoal = Math.max(1, settings.dailyWordGoal || 10);
+      const extra = Math.max(0, Number(searchParams.get("extra") ?? 0) || 0);
+      const unlimited = searchParams.get("unlimited") === "1";
+      const targetLimit = unlimited ? 100 : dailyGoal + extra;
+
+      const todayStudiedCount = (
+        db
+          .prepare("SELECT COUNT(*) as c FROM words WHERE studied_today_date = ?")
+          .get(today) as { c: number }
+      ).c;
+
+      // Strictly follow Word List order (id ASC), skipping mastered words so mastered words are removed and replaced by the next word
+      const rows = filterBookId
+        ? (db
+            .prepare(
+              `SELECT w.* FROM words w
+               INNER JOIN wordbook_words ww ON w.id = ww.word_id
+               WHERE ww.wordbook_id = ?
+                 AND w.status != 'mastered'
+               ORDER BY w.id ASC
+               LIMIT ?`
+            )
+            .all(filterBookId, targetLimit) as Record<string, unknown>[])
+        : (db
+            .prepare(
+              `SELECT * FROM words
+               WHERE status != 'mastered'
+               ORDER BY id ASC
+               LIMIT ?`
+            )
+            .all(targetLimit) as Record<string, unknown>[]);
+
+      return NextResponse.json({
+        words: rows.map(mapWordRow),
+        activeWordbook: activeBook,
+        dailyGoal,
+        todayStudiedCount,
+      });
     }
 
     const conditions: string[] = [];
     const params: (string | number)[] = [];
+    let joinSql = "";
+
+    if (filterBookId) {
+      joinSql = "INNER JOIN wordbook_words ww ON w.id = ww.word_id";
+      conditions.push("ww.wordbook_id = ?");
+      params.push(filterBookId);
+    }
 
     if (topic && topic !== "All") {
-      conditions.push("topic = ?");
+      conditions.push("w.topic = ?");
       params.push(topic);
     }
     if (status && status !== "all") {
       if (status === "today") {
-        conditions.push("studied_today_date = ?");
+        conditions.push("w.studied_today_date = ?");
         params.push(getTodayDateStr());
       } else {
-        conditions.push("status = ?");
+        conditions.push("w.status = ?");
         params.push(status);
       }
     }
     if (q) {
       conditions.push(
-        "(LOWER(word) LIKE LOWER(?) OR meaning_zh LIKE ? OR LOWER(meaning_en) LIKE LOWER(?))"
+        "(LOWER(w.word) LIKE LOWER(?) OR w.meaning_zh LIKE ? OR LOWER(w.meaning_en) LIKE LOWER(?))"
       );
       params.push(`%${q}%`, `%${q}%`, `%${q}%`);
     }
 
     const where = conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
     const rows = db
-      .prepare(`SELECT * FROM words ${where} ORDER BY is_custom DESC, id ASC`)
+      .prepare(`SELECT w.* FROM words w ${joinSql} ${where} ORDER BY w.is_custom DESC, w.id ASC`)
       .all(...params) as Record<string, unknown>[];
 
     const topics = (
-      db
-        .prepare("SELECT DISTINCT topic FROM words ORDER BY topic ASC")
-        .all() as { topic: string }[]
+      filterBookId
+        ? (db
+            .prepare(
+              `SELECT DISTINCT w.topic FROM words w
+               INNER JOIN wordbook_words ww ON w.id = ww.word_id
+               WHERE ww.wordbook_id = ?
+               ORDER BY w.topic ASC`
+            )
+            .all(filterBookId) as { topic: string }[])
+        : (db
+            .prepare("SELECT DISTINCT topic FROM words ORDER BY topic ASC")
+            .all() as { topic: string }[])
     ).map((r) => r.topic);
 
     return NextResponse.json({
       words: rows.map(mapWordRow),
       topics,
+      activeWordbook: activeBook,
     });
   } catch (err) {
     console.error("GET /api/vocab error:", err);
@@ -94,6 +152,7 @@ export async function POST(req: NextRequest) {
       examples?: WordExample[];
       synonyms?: string[];
       autoFillWithAI?: boolean;
+      wordbookId?: number;
     };
 
     const word = body.word?.trim().toLowerCase();
@@ -101,11 +160,16 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "请输入英文单词" }, { status: 400 });
     }
 
+    const targetBookId = body.wordbookId ?? getActiveWordbook(db)?.id ?? null;
+
     // Check duplicate
     const existing = db
       .prepare("SELECT * FROM words WHERE LOWER(word) = LOWER(?)")
       .get(word) as Record<string, unknown> | undefined;
     if (existing) {
+      if (targetBookId) {
+        addWordToWordbook(targetBookId, Number(existing.id), db);
+      }
       return NextResponse.json({
         word: mapWordRow(existing),
         alreadyExists: true,
@@ -145,7 +209,7 @@ Return JSON with exact keys:
   "meaningEn": "clear concise English definition",
   "topic": "one of Environment, Technology, Education, Society, Economy, General",
   "band": "Band 6.5 / Band 7.0 / Band 7.5 / Band 8.0",
-  "collocations": ["collocation 1", "collocation 2", "collocation 3"],
+  "collocations": ["collocation 1（简明中文释义）", "collocation 2（简明中文释义）", "collocation 3（简明中文释义）"],
   "examples": [
     {"en": "IELTS-level sentence 1", "zh": "中文翻译1", "context": "IELTS Writing Task 2"},
     {"en": "IELTS-level sentence 2", "zh": "中文翻译2", "context": "IELTS Speaking Part 3"}
@@ -213,9 +277,14 @@ Return JSON with exact keys:
         JSON.stringify(synonyms)
       );
 
+    const newWordId = Number(res.lastInsertRowid);
+    if (targetBookId) {
+      addWordToWordbook(targetBookId, newWordId, db);
+    }
+
     const created = db
       .prepare("SELECT * FROM words WHERE id = ?")
-      .get(Number(res.lastInsertRowid)) as Record<string, unknown>;
+      .get(newWordId) as Record<string, unknown>;
 
     return NextResponse.json({ word: mapWordRow(created) }, { status: 201 });
   } catch (err) {

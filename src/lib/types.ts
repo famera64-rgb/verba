@@ -1,5 +1,19 @@
 export type WordStatus = "new" | "learning" | "fuzzy" | "mastered";
 
+export type WordbookSourceType = "builtin" | "imported" | "ai" | "custom";
+
+export interface Wordbook {
+  id: number;
+  name: string;
+  description: string;
+  sourceType: WordbookSourceType;
+  level: string;
+  isActive: boolean;
+  totalWords: number;
+  masteredWords: number;
+  createdAt: string;
+}
+
 export interface WordExample {
   en: string;
   zh: string;
@@ -176,6 +190,7 @@ export interface DashboardData {
   hasConfiguredProvider: boolean;
   activeProviderName: string;
   activeModel: string;
+  activeWordbook?: Wordbook | null;
   weeklyActivity: Array<{
     date: string;
     label: string;

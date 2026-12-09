@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import {
+  getActiveWordbook,
   getDb,
   getPublicSettings,
   getTodayDateStr,
@@ -43,18 +44,32 @@ export async function GET() {
         .get(nowIso) as { c: number }
     ).c;
 
-    // Pick today's target words: words studied today first, then fill up to dailyWordGoal with due/new words
+    const activeWordbook = getActiveWordbook(db);
+
+    // Pick today's target words: words studied today first, then fill up to dailyWordGoal with due/new words from active wordbook
     let targetRows = [...todayStudiedRows];
     if (targetRows.length < settings.dailyWordGoal) {
       const existingIds = new Set(targetRows.map((r) => Number(r.id)));
-      const filler = db
-        .prepare(
-          `SELECT * FROM words
-           WHERE status != 'mastered' OR (next_review_at IS NOT NULL AND next_review_at <= ?)
-           ORDER BY CASE WHEN next_review_at IS NOT NULL AND next_review_at <= ? THEN 0 ELSE 1 END, id ASC
-           LIMIT ?`
-        )
-        .all(nowIso, nowIso, settings.dailyWordGoal + 5) as Record<string, unknown>[];
+      const filler =
+        activeWordbook && activeWordbook.totalWords > 0
+          ? (db
+              .prepare(
+                `SELECT w.* FROM words w
+                 INNER JOIN wordbook_words ww ON w.id = ww.word_id
+                 WHERE ww.wordbook_id = ?
+                   AND (w.status != 'mastered' OR (w.next_review_at IS NOT NULL AND w.next_review_at <= ?))
+                 ORDER BY CASE WHEN w.next_review_at IS NOT NULL AND w.next_review_at <= ? THEN 0 ELSE 1 END, w.id ASC
+                 LIMIT ?`
+              )
+              .all(activeWordbook.id, nowIso, nowIso, settings.dailyWordGoal + 5) as Record<string, unknown>[])
+          : (db
+              .prepare(
+                `SELECT * FROM words
+                 WHERE status != 'mastered' OR (next_review_at IS NOT NULL AND next_review_at <= ?)
+                 ORDER BY CASE WHEN next_review_at IS NOT NULL AND next_review_at <= ? THEN 0 ELSE 1 END, id ASC
+                 LIMIT ?`
+              )
+              .all(nowIso, nowIso, settings.dailyWordGoal + 5) as Record<string, unknown>[]);
 
       for (const r of filler) {
         if (targetRows.length >= settings.dailyWordGoal) break;
@@ -148,6 +163,7 @@ export async function GET() {
       hasConfiguredProvider: hasConfiguredActiveProvider(),
       activeProviderName: activeProvider.name,
       activeModel: activeProvider.model,
+      activeWordbook,
       weeklyActivity,
     };
 

@@ -16,6 +16,8 @@ import { apiFetch } from "@/lib/api";
 import { speakEnglish } from "@/lib/speech";
 import type { AppSettings, ProviderId } from "@/lib/types";
 import { useToast } from "./ToastProvider";
+import { VerbaSelect } from "./ui/VerbaSelect";
+import { VerbaSlider } from "./ui/VerbaSlider";
 
 interface SettingsStudioProps {
   settings: AppSettings | null;
@@ -391,15 +393,13 @@ export function SettingsStudio({
               <label style={{ fontSize: 12.5, fontWeight: 700, display: "block", marginBottom: 6 }}>
                 每日背词目标：<span className="mono">{draft.dailyWordGoal}</span> 个
               </label>
-              <input
-                type="range"
+              <VerbaSlider
                 min={5}
                 max={30}
+                step={1}
                 value={draft.dailyWordGoal}
-                style={{ width: "100%", accentColor: "var(--accent)" }}
-                onChange={(e) =>
-                  setDraft({ ...draft, dailyWordGoal: Number(e.target.value) })
-                }
+                ariaLabel="每日背词目标"
+                onChange={(v) => setDraft({ ...draft, dailyWordGoal: v })}
               />
             </div>
 
@@ -407,16 +407,18 @@ export function SettingsStudio({
               <label style={{ fontSize: 12.5, fontWeight: 700, display: "block", marginBottom: 6 }}>
                 目标雅思水平
               </label>
-              <select
-                className="select"
+              <VerbaSelect
+                width="100%"
                 value={draft.targetBand}
-                onChange={(e) => setDraft({ ...draft, targetBand: e.target.value })}
-              >
-                <option value="Band 6.5">Band 6.5</option>
-                <option value="Band 7.0">Band 7.0</option>
-                <option value="Band 7.5">Band 7.5</option>
-                <option value="Band 8.0">Band 8.0+</option>
-              </select>
+                onChange={(v) => setDraft({ ...draft, targetBand: v })}
+                ariaLabel="目标雅思水平"
+                options={[
+                  { value: "Band 6.5", label: "Band 6.5" },
+                  { value: "Band 7.0", label: "Band 7.0" },
+                  { value: "Band 7.5", label: "Band 7.5" },
+                  { value: "Band 8.0", label: "Band 8.0+" },
+                ]}
+              />
             </div>
 
             <div>
@@ -457,16 +459,13 @@ export function SettingsStudio({
               <label style={{ fontSize: 12.5, fontWeight: 700, display: "block", marginBottom: 6 }}>
                 朗读语速：<span className="mono">{draft.speechRate.toFixed(2)}x</span>
               </label>
-              <input
-                type="range"
+              <VerbaSlider
                 min={0.75}
                 max={1.25}
                 step={0.05}
                 value={draft.speechRate}
-                style={{ width: "100%", accentColor: "var(--accent)" }}
-                onChange={(e) =>
-                  setDraft({ ...draft, speechRate: Number(e.target.value) })
-                }
+                ariaLabel="朗读语速"
+                onChange={(v) => setDraft({ ...draft, speechRate: v })}
               />
             </div>
           </div>

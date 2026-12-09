@@ -18,6 +18,8 @@ import type {
   VocabWord,
 } from "@/lib/types";
 import { DailyOverview } from "./DailyOverview";
+import { GlobalDictBadge } from "./GlobalDictBadge";
+import { GlobalSelectionPopover } from "./GlobalSelectionPopover";
 import { ReadingGrammarLab } from "./ReadingGrammarLab";
 import { SettingsStudio } from "./SettingsStudio";
 import { SpeakingStudio } from "./SpeakingStudio";
@@ -34,13 +36,14 @@ const NAV_ITEMS: Array<{
 }> = [
   { id: "today", label: "今日闭环", shortLabel: "今日", icon: Compass },
   { id: "vocab", label: "词库记忆", shortLabel: "单词", icon: Layers },
-  { id: "reading", label: "阅读与语法", shortLabel: "语法", icon: BookOpen },
-  { id: "speaking", label: "AI 口语教练", shortLabel: "口语", icon: Mic },
+  { id: "reading", label: "阅读与语法", shortLabel: "阅读", icon: BookOpen },
+  { id: "speaking", label: "AI 对话中心", shortLabel: "AI", icon: Mic },
   { id: "settings", label: "模型与设置", shortLabel: "设置", icon: Settings },
 ];
 
 export function VerbaWorkspace() {
   const [activeTab, setActiveTab] = useState<NavTab>("today");
+  const [isReadingCanvasOpen, setIsReadingCanvasOpen] = useState(false);
   const [dashboard, setDashboard] = useState<DashboardData | null>(null);
   const [settings, setSettings] = useState<AppSettings | null>(null);
   const [loadingDash, setLoadingDash] = useState(true);
@@ -214,11 +217,22 @@ export function VerbaWorkspace() {
           </div>
         </aside>
 
-        {/* Main Animated Viewport */}
-        <main className="main-viewport">
+        {/* Main Animated Viewport (only lock 100vh for immersive Reading Canvas & AI Chat Hub) */}
+        <main
+          className={`main-viewport ${
+            activeTab === "speaking" || (activeTab === "reading" && isReadingCanvasOpen)
+              ? "main-viewport-locked"
+              : ""
+          }`}
+        >
           <AnimatePresence mode="wait">
             <motion.div
               key={activeTab}
+              style={
+                activeTab === "speaking" || (activeTab === "reading" && isReadingCanvasOpen)
+                  ? { height: "100%" }
+                  : undefined
+              }
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
@@ -255,6 +269,7 @@ export function VerbaWorkspace() {
                   onStartSpeakingFromArticle={handleStartSpeakingFromArticle}
                   onDataChanged={() => void refreshDashboard()}
                   onOpenSettings={() => setActiveTab("settings")}
+                  onReaderModeChange={setIsReadingCanvasOpen}
                 />
               )}
 
@@ -301,6 +316,17 @@ export function VerbaWorkspace() {
             );
           })}
         </nav>
+
+        {/* Global Floating Dictionary Badge & Global Selection Lookup Popover */}
+        <GlobalDictBadge
+          accent={accent}
+          onWordAdded={() => void refreshDashboard()}
+          onInspectWord={handleInspectWord}
+        />
+        <GlobalSelectionPopover
+          accent={accent}
+          onWordAdded={() => void refreshDashboard()}
+        />
       </div>
     </ToastProvider>
   );

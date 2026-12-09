@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getDb, mapWordRow } from "@/lib/db";
+import { getDb, getDictCache, mapWordRow, setDictCache } from "@/lib/db";
+import { lookupEcdict } from "@/lib/ecdict";
 import {
   callLLM,
   extractJSON,
@@ -13,6 +14,7 @@ export async function POST(req: NextRequest) {
     const body = (await req.json()) as {
       word?: string;
       sentence?: string;
+      forceAI?: boolean;
     };
     const cleaned = body.word
       ?.trim()
@@ -32,8 +34,54 @@ export async function POST(req: NextRequest) {
     if (local) {
       return NextResponse.json({
         inVocab: true,
+        cached: true,
         entry: mapWordRow(local),
       });
+    }
+
+    // Check local AI dictionary cache (0 token)
+    if (!body.forceAI) {
+      const cachedEntry = getDictCache(cleaned, db);
+      if (
+        cachedEntry &&
+        (!cleaned.includes(" ") ||
+          String(cachedEntry.word ?? "").toLowerCase() === cleaned)
+      ) {
+        return NextResponse.json({
+          inVocab: false,
+          cached: true,
+          source: "cache",
+          entry: cachedEntry,
+        });
+      }
+
+      // Check local offline 400k-word ECDICT database (0 token, instant)
+      const ecdictEntry = lookupEcdict(cleaned);
+      if (ecdictEntry) {
+        return NextResponse.json({
+          inVocab: false,
+          cached: true,
+          source: "ecdict",
+          entry: ecdictEntry,
+        });
+      }
+
+      // If it's a multi-word phrase not found locally, return exact phrase with notFound hint instead of silently calling AI
+      if (cleaned.includes(" ")) {
+        return NextResponse.json({
+          inVocab: false,
+          notFound: true,
+          entry: {
+            word: cleaned,
+            phonetic: "",
+            partOfSpeech: "phrase",
+            meaningZh: "本地词库暂未收录该词组，可直接点击下方「问 AI 用法」获取精准解释。",
+            meaningEn: "",
+            collocations: [],
+            band: "",
+          },
+        });
+      }
     }
 
     if (!hasConfiguredActiveProvider()) {
@@ -80,8 +128,10 @@ Return JSON:
     );
 
     const parsed = extractJSON<Record<string, unknown>>(raw);
+    setDictCache(cleaned, parsed, db);
     return NextResponse.json({
       inVocab: false,
+      cached: false,
       entry: parsed,
     });
   } catch (err) {

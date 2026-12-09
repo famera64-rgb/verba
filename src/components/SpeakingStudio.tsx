@@ -14,6 +14,7 @@ import {
   Plus,
   Send,
   Sparkles,
+  Square,
   Trash2,
   Volume2,
   VolumeX,
@@ -129,7 +130,7 @@ export function SpeakingStudio({
       const data = (await res.json()) as { sessions: SpeakingSession[] };
       const list = data.sessions ?? [];
       setSessions(list);
-      if (list.length > 0 && !activeSession) {
+      if (list.length > 0) {
         await loadSessionDetail(list[0].id);
       }
     } catch {
@@ -137,7 +138,7 @@ export function SpeakingStudio({
     } finally {
       setLoading(false);
     }
-  }, [activeSession, loadSessionDetail, pushToast]);
+  }, [loadSessionDetail, pushToast]);
 
   useEffect(() => {
     void fetchSessions();
@@ -239,7 +240,7 @@ export function SpeakingStudio({
 
   const handleSendTurn = async (overrideText?: string, demoMode = false) => {
     const content = (overrideText ?? draft).trim();
-    if (!content || !activeSession || sending) return;
+    if (!content || sending) return;
 
     if (recording) {
       recognizerRef.current?.stop();
@@ -251,7 +252,31 @@ export function SpeakingStudio({
     if (!overrideText) setDraft("");
 
     try {
-      const res = await apiFetch(`/api/speaking/sessions/${activeSession.id}/turn`, {
+      let targetSession = activeSession;
+      if (!targetSession) {
+        const createRes = await apiFetch("/api/speaking/sessions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            mode: newMode,
+            topic: customTopic.trim() || undefined,
+          }),
+        });
+        const createdData = (await createRes.json()) as {
+          session?: SpeakingSession;
+          messages?: SpeakingMessage[];
+        };
+        if (!createRes.ok || !createdData.session) {
+          pushToast("创建对话失败", "error");
+          return;
+        }
+        targetSession = createdData.session;
+        setActiveSession(createdData.session);
+        setMessages(createdData.messages ?? []);
+        setSessions((prev) => [createdData.session!, ...prev]);
+      }
+
+      const res = await apiFetch(`/api/speaking/sessions/${targetSession.id}/turn`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ content, demoMode }),
@@ -321,116 +346,32 @@ export function SpeakingStudio({
   };
 
   return (
-    <div>
-      <header className="page-header" style={{ marginBottom: 18 }}>
-        <div>
-          <div className="page-eyebrow">SPEAKING STUDIO · DUAL-TRACK COACH</div>
-          <h1 className="page-title">AI 语音口语教练</h1>
-          <p className="page-desc">
-            自然对话不被打断；每轮发言下方独立生成语法纠错、Band 7.5+ 地道升级与今日词汇打卡卡。
-          </p>
-        </div>
-
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <button
-            type="button"
-            className={`btn btn-sm ${blindListening ? "btn-accent" : "btn-secondary"}`}
-            onClick={() => setBlindListening((b) => !b)}
-            title="隐藏 AI 英文回复文字，模拟真实听力"
-          >
-            {blindListening ? <EyeOff size={14} /> : <Eye size={14} />}
-            {blindListening ? "盲听模式：开" : "盲听模式"}
-          </button>
-          <button
-            type="button"
-            className={`btn btn-sm ${showZhHint ? "btn-dark" : "btn-secondary"}`}
-            onClick={() => setShowZhHint((s) => !s)}
-          >
-            中文提示 {showZhHint ? "开" : "关"}
-          </button>
-          <button
-            type="button"
-            className={`btn btn-sm ${autoSpeak ? "btn-soft-accent" : "btn-secondary"}`}
-            onClick={() => {
-              if (autoSpeak) stopSpeaking();
-              setAutoSpeak((a) => !a);
-            }}
-          >
-            {autoSpeak ? <Volume2 size={14} /> : <VolumeX size={14} />}
-            自动朗读
-          </button>
-        </div>
-      </header>
-
-      <div className="speaking-layout">
-        {/* Left Sidebar: New Session Launcher + History */}
+    <div className="speaking-fullscreen">
+        {/* Left Sidebar: Pure New Chat + History List */}
         <aside className="surface-card speaking-sidebar">
-          <div style={{ fontSize: 12, fontWeight: 700, color: "var(--ink-muted)", letterSpacing: "0.05em" }}>
-            开启新练习
-          </div>
-
-          <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-            {MODE_OPTIONS.map((m) => (
-              <button
-                key={m.id}
-                type="button"
-                onClick={() => setNewMode(m.id)}
-                style={{
-                  padding: "9px 11px",
-                  borderRadius: 11,
-                  textAlign: "left",
-                  border:
-                    newMode === m.id
-                      ? "1.5px solid var(--accent)"
-                      : "1px solid var(--border-subtle)",
-                  background:
-                    newMode === m.id ? "var(--accent-soft)" : "var(--bg-subtle)",
-                  transition: "all 0.16s",
-                }}
-              >
-                <div style={{ fontSize: 13, fontWeight: 700 }}>{m.label}</div>
-                <div style={{ fontSize: 11.5, color: "var(--ink-secondary)" }}>{m.desc}</div>
-              </button>
-            ))}
-          </div>
-
-          <input
-            className="input"
-            style={{ padding: "8px 11px", fontSize: 13 }}
-            placeholder="自定义话题（如 Remote Work）"
-            value={customTopic}
-            onChange={(e) => setCustomTopic(e.target.value)}
-          />
-
           <button
             type="button"
             id="btn-new-speaking-session"
-            disabled={creating}
             className="btn btn-accent"
-            style={{ width: "100%" }}
-            onClick={() =>
-              void createNewSession({
-                mode: newMode,
-                topic: customTopic.trim() || undefined,
-              })
-            }
+            style={{ width: "100%", marginBottom: 14 }}
+            onClick={() => {
+              stopSpeaking();
+              setActiveSession(null);
+              setMessages([]);
+              setNoKeyPendingText(null);
+            }}
           >
-            {creating ? (
-              <Loader2 size={15} className="spin" />
-            ) : (
-              <Plus size={15} />
-            )}
-            开始对话
+            <Plus size={15} /> 新建对话
           </button>
 
           <div
             style={{
-              marginTop: 6,
-              paddingTop: 12,
-              borderTop: "1px solid var(--border-subtle)",
-              fontSize: 12,
+              fontSize: 11.5,
               fontWeight: 700,
               color: "var(--ink-muted)",
+              letterSpacing: "0.04em",
+              marginBottom: 8,
+              paddingLeft: 4,
             }}
           >
             历史对话 ({sessions.length})
@@ -442,108 +383,297 @@ export function SpeakingStudio({
               overflowY: "auto",
               display: "flex",
               flexDirection: "column",
-              gap: 6,
+              gap: 5,
             }}
           >
-            {sessions.map((s) => (
-              <div
-                key={s.id}
-                onClick={() => void loadSessionDetail(s.id)}
-                style={{
-                  padding: "9px 10px",
-                  borderRadius: 10,
-                  cursor: "pointer",
-                  background:
-                    activeSession?.id === s.id ? "var(--ink-primary)" : "var(--bg-subtle)",
-                  color: activeSession?.id === s.id ? "#ffffff" : "var(--ink-primary)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: 6,
-                  transition: "background 0.16s",
-                }}
-              >
-                <div style={{ minWidth: 0 }}>
-                  <div
-                    style={{
-                      fontSize: 12.5,
-                      fontWeight: 650,
-                      whiteSpace: "nowrap",
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
-                    }}
-                  >
-                    {s.title}
-                  </div>
-                  <div style={{ fontSize: 11, opacity: 0.65 }}>{s.topic}</div>
-                </div>
-                <button
-                  type="button"
-                  aria-label="删除会话"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    void handleDeleteSession(s.id);
+            {sessions.map((s) => {
+              const isSelected = activeSession?.id === s.id;
+              return (
+                <div
+                  key={s.id}
+                  onClick={() => void loadSessionDetail(s.id)}
+                  style={{
+                    position: "relative",
+                    padding: "9px 10px 9px 13px",
+                    borderRadius: 10,
+                    cursor: "pointer",
+                    background: isSelected ? "var(--accent-soft)" : "transparent",
+                    color: "var(--ink-primary)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: 6,
+                    transition: "background 0.14s ease",
                   }}
-                  style={{ opacity: 0.6, color: "inherit", display: "flex", flexShrink: 0 }}
                 >
-                  <Trash2 size={13} />
-                </button>
-              </div>
-            ))}
+                  {isSelected && (
+                    <span
+                      style={{
+                        position: "absolute",
+                        left: 0,
+                        top: 8,
+                        bottom: 8,
+                        width: 3,
+                        borderRadius: "0 4px 4px 0",
+                        background: "var(--accent)",
+                      }}
+                    />
+                  )}
+                  <div style={{ minWidth: 0 }}>
+                    <div
+                      style={{
+                        fontSize: 13,
+                        fontWeight: isSelected ? 750 : 600,
+                        whiteSpace: "nowrap",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                      }}
+                    >
+                      {s.title}
+                    </div>
+                    <div style={{ fontSize: 11, color: "var(--ink-muted)", marginTop: 1 }}>
+                      {s.topic}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    aria-label="删除会话"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      void handleDeleteSession(s.id);
+                    }}
+                    style={{ opacity: 0.55, color: "var(--ink-muted)", display: "flex", flexShrink: 0 }}
+                  >
+                    <Trash2 size={13} />
+                  </button>
+                </div>
+              );
+            })}
           </div>
         </aside>
 
-        {/* Main Speaking Stage */}
-        <section className="surface-card speaking-stage">
+        {/* Main Full-Height AI Chat Stage */}
+        <section className="surface-card speaking-stage speaking-main">
+          {/* Compact Top Controls Bar inside Chat Stage */}
+          <div
+            style={{
+              padding: "10px 18px",
+              borderBottom: "1px solid var(--border-subtle)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 10,
+              flexShrink: 0,
+              flexWrap: "wrap",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
+              <span style={{ fontSize: 14.5, fontWeight: 800 }}>
+                {activeSession ? activeSession.title : "AI 语音口语教练"}
+              </span>
+              {activeSession && (
+                <span className="tag">{activeSession.topic}</span>
+              )}
+            </div>
+
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+              <button
+                type="button"
+                className={`btn btn-sm ${blindListening ? "btn-accent" : "btn-secondary"}`}
+                onClick={() => setBlindListening((b) => !b)}
+                title="隐藏 AI 英文回复文字，模拟真实听力"
+              >
+                {blindListening ? <EyeOff size={13} /> : <Eye size={13} />}
+                {blindListening ? "盲听：开" : "盲听"}
+              </button>
+              <button
+                type="button"
+                className={`btn btn-sm ${showZhHint ? "btn-dark" : "btn-secondary"}`}
+                onClick={() => setShowZhHint((s) => !s)}
+              >
+                中文提示 {showZhHint ? "开" : "关"}
+              </button>
+              <button
+                type="button"
+                className={`btn btn-sm ${autoSpeak ? "btn-soft-accent" : "btn-secondary"}`}
+                onClick={() => {
+                  if (autoSpeak) stopSpeaking();
+                  setAutoSpeak((a) => !a);
+                }}
+              >
+                {autoSpeak ? <Volume2 size={13} /> : <VolumeX size={13} />}
+                自动朗读
+              </button>
+            </div>
+          </div>
           {loading ? (
             <div style={{ padding: 28 }}>
               <div className="shimmer" style={{ height: 320 }} />
             </div>
           ) : !activeSession ? (
-            <div
-              style={{
-                flex: 1,
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                padding: 40,
-                textAlign: "center",
-                gap: 14,
-              }}
-            >
+            <div style={{ flex: 1, display: "flex", flexDirection: "column", minHeight: 0 }}>
               <div
                 style={{
-                  width: 58,
-                  height: 58,
-                  borderRadius: 18,
-                  background: "var(--accent-soft)",
-                  color: "var(--accent-text)",
+                  flex: 1,
                   display: "flex",
+                  flexDirection: "column",
                   alignItems: "center",
                   justifyContent: "center",
+                  padding: "28px 24px",
+                  textAlign: "center",
+                  gap: 16,
+                  overflowY: "auto",
                 }}
               >
-                <Mic size={26} />
+                <div
+                  style={{
+                    width: 54,
+                    height: 54,
+                    borderRadius: 16,
+                    background: "var(--accent-soft)",
+                    color: "var(--accent-text)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Mic size={24} />
+                </div>
+                <div>
+                  <h2 style={{ fontSize: 20, fontWeight: 800, letterSpacing: "-0.02em" }}>
+                    今天想聊点什么？
+                  </h2>
+                  <p style={{ color: "var(--ink-secondary)", maxWidth: 440, fontSize: 13.5, marginTop: 6 }}>
+                    直接在下方输入或点击麦克风即可开始对话；也可以先选一个场景模式。
+                  </p>
+                </div>
+
+                {/* Mode selector pills right inside the canvas */}
+                <div style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "center", maxWidth: 560 }}>
+                  {MODE_OPTIONS.map((m) => (
+                    <button
+                      key={m.id}
+                      type="button"
+                      className={`filter-pill ${newMode === m.id ? "active" : ""}`}
+                      onClick={() => setNewMode(m.id)}
+                    >
+                      {m.label}
+                    </button>
+                  ))}
+                </div>
+
+                {/* 3 One-click Starter Cards */}
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+                    gap: 10,
+                    width: "100%",
+                    maxWidth: 620,
+                    marginTop: 4,
+                  }}
+                >
+                  {[
+                    {
+                      title: "用今日词汇自由聊",
+                      desc: "自然带入今天刚背的词",
+                      mode: "daily_vocab" as SpeakingMode,
+                      topic: "Daily Vocabulary Activation",
+                    },
+                    {
+                      title: "雅思 Part 3 深度追问",
+                      desc: "锻炼观点展开与逻辑衔接",
+                      mode: "ielts_part3" as SpeakingMode,
+                      topic: "Technology & Modern Life",
+                    },
+                    {
+                      title: "日常流畅度闲聊",
+                      desc: "轻松聊天 + 地道表达升级",
+                      mode: "free" as SpeakingMode,
+                      topic: "Work, Study & Hobbies",
+                    },
+                  ].map((card) => (
+                    <motion.button
+                      key={card.title}
+                      whileHover={{ y: -2 }}
+                      whileTap={{ scale: 0.98 }}
+                      type="button"
+                      disabled={creating}
+                      onClick={() =>
+                        void createNewSession({ mode: card.mode, topic: card.topic })
+                      }
+                      style={{
+                        padding: "14px 16px",
+                        borderRadius: 14,
+                        textAlign: "left",
+                        background: "var(--bg-subtle)",
+                        border: "1px solid var(--border-subtle)",
+                      }}
+                    >
+                      <div style={{ fontSize: 13.5, fontWeight: 750, color: "var(--ink-primary)" }}>
+                        {card.title}
+                      </div>
+                      <div style={{ fontSize: 12, color: "var(--ink-muted)", marginTop: 4 }}>
+                        {card.desc}
+                      </div>
+                    </motion.button>
+                  ))}
+                </div>
               </div>
-              <h2 style={{ fontSize: 20, fontWeight: 750 }}>开启你的第一场 AI 口语实战</h2>
-              <p style={{ color: "var(--ink-secondary)", maxWidth: 420, fontSize: 14 }}>
-                选择左侧模式（推荐「今日词汇激活」或「雅思 Part 1-3」），用语音或文字直接开聊，AI 会实时纠正语法并教你更地道的 Band 7.5+ 表达。
-              </p>
-              <button
-                type="button"
-                className="btn btn-accent"
-                onClick={() => void createNewSession({ mode: "daily_vocab" })}
+
+              {/* Always-Ready Bottom Composer on Welcome Screen */}
+              <div
+                style={{
+                  padding: "12px 18px 16px",
+                  borderTop: "1px solid var(--border-subtle)",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 10,
+                }}
               >
-                <Sparkles size={16} /> 立即开启今日词汇对话
-              </button>
+                {speechSupported && (
+                  <motion.button
+                    whileTap={{ scale: 0.94 }}
+                    type="button"
+                    className={`btn btn-icon ${recording ? "btn-danger" : "btn-secondary"}`}
+                    style={{ width: 42, height: 42, borderRadius: 999, flexShrink: 0 }}
+                    onClick={handleToggleMic}
+                    title={recording ? "停止录音" : "点击语音输入"}
+                  >
+                    {recording ? <Square size={15} fill="currentColor" /> : <Mic size={17} />}
+                  </motion.button>
+                )}
+                <input
+                  className="input"
+                  style={{ flex: 1 }}
+                  placeholder="直接输入英文或中文开始对话，回车发送..."
+                  value={draft}
+                  onChange={(e) => setDraft(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.shiftKey) {
+                      e.preventDefault();
+                      void handleSendTurn();
+                    }
+                  }}
+                />
+                <button
+                  type="button"
+                  disabled={sending || !draft.trim()}
+                  className="btn btn-accent btn-icon"
+                  style={{ width: 42, height: 42, borderRadius: 999, flexShrink: 0 }}
+                  onClick={() => void handleSendTurn()}
+                >
+                  {sending ? <Loader2 size={16} className="spin" /> : <Send size={16} />}
+                </button>
+              </div>
             </div>
           ) : (
             <>
-              {/* Target Words Activation Strip */}
+              {/* Target Words Activation Strip (only when session has target words) */}
+              {activeSession.targetWords.length > 0 && (
               <div
                 style={{
-                  padding: "13px 20px",
+                  padding: "9px 18px",
                   borderBottom: "1px solid var(--border-subtle)",
                   display: "flex",
                   alignItems: "center",
@@ -554,11 +684,8 @@ export function SpeakingStudio({
                 }}
               >
                 <div>
-                  <div style={{ fontSize: 14.5, fontWeight: 750 }}>
-                    {activeSession.title}
-                  </div>
                   {activeSession.targetWords.length > 0 && (
-                    <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", marginTop: 6 }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
                       <span style={{ fontSize: 11.5, color: "var(--ink-muted)", fontWeight: 600 }}>
                         目标词激活：
                       </span>
@@ -587,6 +714,7 @@ export function SpeakingStudio({
                   口音：{accent === "en-GB" ? "英音 UK" : "美音 US"}
                 </button>
               </div>
+              )}
 
               {/* Conversation Messages */}
               <div className="speaking-messages">
@@ -787,7 +915,6 @@ export function SpeakingStudio({
             </>
           )}
         </section>
-      </div>
     </div>
   );
 }

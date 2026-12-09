@@ -1,0 +1,89 @@
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { NextRequest, NextResponse } from "next/server";
+import { MsEdgeTTS, OUTPUT_FORMAT } from "msedge-tts";
+
+export const dynamic = "force-dynamic";
+
+const CACHE_DIR = path.join(process.cwd(), "data", "tts-cache");
+
+const VOICE_MAP: Record<string, string> = {
+  "en-GB": "en-GB-SoniaNeural",
+  "en-US": "en-US-AriaNeural",
+};
+
+export async function GET(req: NextRequest) {
+  try {
+    const { searchParams } = new URL(req.url);
+    const rawText = searchParams.get("text")?.trim() ?? "";
+    const accent = searchParams.get("accent") === "en-US" ? "en-US" : "en-GB";
+
+    if (!rawText) {
+      return NextResponse.json({ error: "Missing text" }, { status: 400 });
+    }
+
+    const text = rawText.slice(0, 1200);
+    const voice = VOICE_MAP[accent] ?? VOICE_MAP["en-GB"];
+    const hash = crypto
+      .createHash("sha256")
+      .update(`${voice}:${text}`)
+      .digest("hex");
+
+    if (!fs.existsSync(CACHE_DIR)) {
+      fs.mkdirSync(CACHE_DIR, { recursive: true });
+    }
+
+    const cacheFile = path.join(CACHE_DIR, `${hash}.mp3`);
+
+    // 1. Instant disk cache hit (0ms)
+    if (fs.existsSync(cacheFile)) {
+      const buf = fs.readFileSync(cacheFile);
+      return new NextResponse(buf, {
+        status: 200,
+        headers: {
+          "Content-Type": "audio/mpeg",
+          "Cache-Control": "public, max-age=31536000, immutable",
+          "X-TTS-Cache": "HIT",
+        },
+      });
+    }
+
+    // 2. Synthesize via Microsoft Edge Neural TTS
+    const tts = new MsEdgeTTS();
+    await tts.setMetadata(voice, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
+
+    const { audioStream } = tts.toStream(text);
+    const chunks: Buffer[] = [];
+
+    await new Promise<void>((resolve, reject) => {
+      audioStream.on("data", (chunk: Buffer) => chunks.push(Buffer.from(chunk)));
+      audioStream.on("end", () => resolve());
+      audioStream.on("error", (err: Error) => reject(err));
+    });
+
+    const audioBuffer = Buffer.concat(chunks);
+    if (audioBuffer.length === 0) {
+      return NextResponse.json({ error: "Empty TTS audio" }, { status: 502 });
+    }
+
+    // Persist to local disk cache
+    try {
+      fs.writeFileSync(cacheFile, audioBuffer);
+    } catch {
+      // ignore disk write error
+    }
+
+    return new NextResponse(audioBuffer, {
+      status: 200,
+      headers: {
+        "Content-Type": "audio/mpeg",
+        "Cache-Control": "public, max-age=31536000, immutable",
+        "X-TTS-Cache": "MISS",
+      },
+    });
+  } catch (err) {
+    console.error("GET /api/tts error:", err);
+    return NextResponse.json({ error: "TTS synthesis failed" }, { status: 502 });
+  }
+}

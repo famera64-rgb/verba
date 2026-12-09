@@ -68,13 +68,10 @@ export function DailyOverview({
 
   return (
     <div>
-      <header className="page-header">
-        <div>
-          <div className="page-eyebrow">DAILY MASTERY LOOP · {data.today}</div>
-          <h1 className="page-title">今日英语精进闭环</h1>
-          <p className="page-desc">
-            用今天背的词生成专属短文精读语法，再在 AI 口语对话里把它们真正说出来。
-          </p>
+      <header className="page-header" style={{ marginBottom: 18 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <h1 className="page-title" style={{ fontSize: 22 }}>今日闭环</h1>
+          <span className="tag mono">{data.today}</span>
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>

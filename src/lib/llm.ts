@@ -1,5 +1,5 @@
 import OpenAI from "openai";
-import { getRawSettings } from "./db";
+import { getRawSettings, recordLLMUsage } from "./db";
 import type {
   ProviderConfig,
   ProviderId,
@@ -71,6 +71,24 @@ export async function callLLM(
     if (!content) {
       throw new LLMConfigError("模型返回为空，请重试。", "PROVIDER_ERROR");
     }
+
+    // Record real token usage & prompt cache hits (OpenAI / DeepSeek compatible)
+    if (completion.usage) {
+      const usageAny = completion.usage as unknown as Record<string, unknown>;
+      const details = usageAny.prompt_tokens_details as Record<string, unknown> | undefined;
+      const cachedTokens = Number(
+        usageAny.prompt_cache_hit_tokens ?? details?.cached_tokens ?? 0
+      );
+      recordLLMUsage({
+        provider: cfg.id,
+        model: cfg.model,
+        promptTokens: completion.usage.prompt_tokens ?? 0,
+        completionTokens: completion.usage.completion_tokens ?? 0,
+        cachedTokens,
+        totalTokens: completion.usage.total_tokens ?? 0,
+      });
+    }
+
     return content.trim();
   } catch (err: unknown) {
     if (err instanceof LLMConfigError) throw err;
