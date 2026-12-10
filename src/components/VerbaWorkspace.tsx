@@ -191,8 +191,8 @@ export function VerbaWorkspace() {
                 badge = `${dashboard.todayStudiedCount}/${dashboard.dailyGoal + dailyExtraGoal}`;
               } else if (item.id === "reading" && dashboard) {
                 badge = String(dashboard.recentArticlesCount);
-              } else if (item.id === "speaking" && dashboard && dashboard.todaySpeakingTurns > 0) {
-                badge = `${dashboard.todaySpeakingTurns}`;
+              } else if (item.id === "speaking" && dashboard && (dashboard.speakingSessionsCount ?? 0) > 0) {
+                badge = String(dashboard.speakingSessionsCount);
               }
 
               return (

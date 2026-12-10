@@ -219,6 +219,7 @@ export interface DashboardData {
   recentArticlesCount: number;
   bookmarkedSentencesCount: number;
   todaySpeakingTurns: number;
+  speakingSessionsCount?: number;
   streakDays: number;
   hasConfiguredProvider: boolean;
   activeProviderName: string;

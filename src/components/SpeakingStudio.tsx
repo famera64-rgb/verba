@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  ArrowUp,
   Camera,
   CameraOff,
   Check,
@@ -13,6 +14,7 @@ import {
   Loader2,
   Mic,
   MicOff,
+  Pencil,
   Plus,
   Send,
   Sparkles,
@@ -84,6 +86,27 @@ export function SpeakingStudio({
 
   const [sessions, setSessions] = useState<SpeakingSession[]>([]);
   const [activeSession, setActiveSession] = useState<SpeakingSession | null>(null);
+  const [editingSessionId, setEditingSessionId] = useState<number | null>(null);
+  const [editingSessionTitle, setEditingSessionTitle] = useState("");
+
+  const handleRenameSession = async (id: number) => {
+    const nextTitle = editingSessionTitle.trim();
+    setEditingSessionId(null);
+    if (!nextTitle) return;
+    const res = await apiFetch(`/api/speaking/sessions/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title: nextTitle }),
+    });
+    if (res.ok) {
+      setSessions((prev) =>
+        prev.map((s) => (s.id === id ? { ...s, title: nextTitle } : s))
+      );
+      setActiveSession((prev) =>
+        prev && prev.id === id ? { ...prev, title: nextTitle } : prev
+      );
+    }
+  };
   const [messages, setMessages] = useState<SpeakingMessage[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -104,7 +127,65 @@ export function SpeakingStudio({
   const [cefrLevel, setCefrLevel] = useState("B2");
   const [practiceMode, setPracticeMode] = useState<"practice" | "free">("practice");
   const [pronResult, setPronResult] = useState<PronunciationResult | null>(null);
+  const [pronByMsgId, setPronByMsgId] = useState<Record<number, PronunciationResult>>({});
+  const [simulatingRead, setSimulatingRead] = useState(false);
+  const [ghostDockCollapsed, setGhostDockCollapsed] = useState(false);
   const activePersona = getPersonaById(personaId);
+
+  // Latest suggested reply for Practice Mode Ghost Read-Aloud Bubble
+  const pendingGhostReply = useMemo(() => {
+    if (practiceMode !== "practice" || !activeSession) return null;
+    const lastUserWithSuggestion = [...messages]
+      .reverse()
+      .find((m) => m.role === "user" && m.feedback?.suggestedReply);
+    if (lastUserWithSuggestion?.feedback?.suggestedReply) {
+      return {
+        en: lastUserWithSuggestion.feedback.suggestedReply,
+        zh: lastUserWithSuggestion.feedback.suggestedReplyZh || "",
+      };
+    }
+    if (messages.length <= 1) {
+      const matchedScenario = SPEAKING_SCENARIOS.find((s) =>
+        activeSession.topic.toLowerCase().includes(s.topic.slice(0, 18).toLowerCase())
+      );
+      return {
+        en:
+          matchedScenario?.starters[0] ||
+          `Hi ${activePersona.name}! Nice to meet you. I'm excited to practice this topic with you today.`,
+        zh: matchedScenario
+          ? "点击麦克风照着这句话读出来，文字会随你的声音逐词亮起。"
+          : `你好 ${activePersona.name}！很高兴认识你，今天很期待和你一起练习这个话题。`,
+      };
+    }
+    return null;
+  }, [activePersona.name, activeSession, messages, practiceMode]);
+
+  const [draft, setDraft] = useState("");
+
+  // Real-time word-by-word KTV matching (fault-tolerant skip matching)
+  const ghostMatchedSet = useMemo(() => {
+    const matched = new Set<number>();
+    if (!pendingGhostReply || !draft.trim()) return matched;
+    const spokenWords = draft
+      .toLowerCase()
+      .replace(/[^a-z0-9'\s]/g, " ")
+      .split(/\s+/)
+      .filter(Boolean);
+    const spokenSet = new Set(spokenWords);
+    const refWords = pendingGhostReply.en.split(/\s+/).filter(Boolean);
+    refWords.forEach((w, idx) => {
+      const norm = w.toLowerCase().replace(/[^a-z0-9']/g, "");
+      if (!norm) {
+        matched.add(idx);
+      } else if (
+        spokenSet.has(norm) ||
+        spokenWords.some((s) => s.length >= 3 && norm.length >= 3 && norm.startsWith(s.slice(0, 3)))
+      ) {
+        matched.add(idx);
+      }
+    });
+    return matched;
+  }, [draft, pendingGhostReply]);
 
   // Video call mode (State A <-> State B) & Voice-synced ghost-to-solid reveal
   const [videoCallMode, setVideoCallMode] = useState(false);
@@ -206,7 +287,6 @@ export function SpeakingStudio({
   );
 
   // Live conversation state
-  const [draft, setDraft] = useState("");
   const [sending, setSending] = useState(false);
   const [recording, setRecording] = useState(false);
   const [speechSupported, setSpeechSupported] = useState(false);
@@ -470,10 +550,31 @@ export function SpeakingStudio({
       }
 
       if (data.userMessage && data.assistantMessage) {
-        setMessages((prev) => [...prev, data.userMessage!, data.assistantMessage!]);
-        setExpandedCards((prev) => ({ ...prev, [data.userMessage!.id]: true }));
+        const sentUserMsg = data.userMessage;
+        setMessages((prev) => [...prev, sentUserMsg, data.assistantMessage!]);
+        setExpandedCards((prev) => ({ ...prev, [sentUserMsg.id]: true }));
         setDraft("");
         onDataChanged();
+
+        // If Practice Mode had a target ghost sentence, score pronunciation word-by-word
+        if (practiceMode === "practice" && pendingGhostReply?.en) {
+          void apiFetch("/api/speaking/pronunciation", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              refText: pendingGhostReply.en,
+              transcript: content,
+            }),
+          })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((pData: { result?: PronunciationResult } | null) => {
+              if (pData?.result) {
+                setPronResult(pData.result);
+                setPronByMsgId((prev) => ({ ...prev, [sentUserMsg.id]: pData.result! }));
+              }
+            })
+            .catch(() => {});
+        }
 
         const hits = data.userMessage.feedback?.usedTargetWords ?? [];
         if (hits.length > 0) {
@@ -523,31 +624,16 @@ export function SpeakingStudio({
               exit={{ width: 0, opacity: 0, x: -12 }}
               transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
               className="surface-card speaking-sidebar"
-              style={{ overflow: "hidden", flexShrink: 0 }}
+              style={{ overflow: "hidden", flexShrink: 0, display: "flex", flexDirection: "column" }}
             >
-          <button
-            type="button"
-            id="btn-new-speaking-session"
-            className="btn btn-accent"
-            style={{ width: "100%", marginBottom: 14 }}
-            onClick={() => {
-              stopSpeaking();
-              setActiveSession(null);
-              setMessages([]);
-              setNoKeyPendingText(null);
-            }}
-          >
-            <Plus size={15} /> 新建对话
-          </button>
-
           <div
             style={{
-              fontSize: 11.5,
+              fontSize: 12,
               fontWeight: 700,
               color: "var(--ink-muted)",
-              letterSpacing: "0.04em",
-              marginBottom: 8,
-              paddingLeft: 4,
+              letterSpacing: "0.03em",
+              marginBottom: 10,
+              padding: "2px 4px 0",
             }}
           >
             历史对话 ({sessions.length})
@@ -597,34 +683,129 @@ export function SpeakingStudio({
                   )}
                   <div style={{ minWidth: 0 }}>
                     <div
+                      title={s.title}
                       style={{
-                        fontSize: 13,
-                        fontWeight: isSelected ? 750 : 600,
+                        fontSize: 12.5,
+                        fontWeight: isSelected ? 700 : 550,
                         whiteSpace: "nowrap",
                         overflow: "hidden",
                         textOverflow: "ellipsis",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 8,
                       }}
                     >
-                      {s.title}
-                    </div>
-                    <div style={{ fontSize: 11, color: "var(--ink-muted)", marginTop: 1 }}>
-                      {s.topic}
+                      <img
+                        src={getPersonaById(s.personaId).avatarUrl}
+                        alt={getPersonaById(s.personaId).name}
+                        style={{
+                          width: 22,
+                          height: 22,
+                          borderRadius: 999,
+                          objectFit: "cover",
+                          objectPosition: "center 20%",
+                          flexShrink: 0,
+                        }}
+                      />
+                      {editingSessionId === s.id ? (
+                        <input
+                          autoFocus
+                          value={editingSessionTitle}
+                          onClick={(e) => e.stopPropagation()}
+                          onChange={(e) => setEditingSessionTitle(e.target.value)}
+                          onBlur={() => void handleRenameSession(s.id)}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter") void handleRenameSession(s.id);
+                            if (e.key === "Escape") setEditingSessionId(null);
+                          }}
+                          style={{
+                            flex: 1,
+                            minWidth: 0,
+                            fontSize: 12.5,
+                            padding: "2px 6px",
+                            borderRadius: 6,
+                            border: "1px solid var(--accent)",
+                            outline: "none",
+                            background: "#fff",
+                          }}
+                        />
+                      ) : (
+                        <span
+                          onDoubleClick={(e) => {
+                            e.stopPropagation();
+                            setEditingSessionId(s.id);
+                            setEditingSessionTitle(s.title);
+                          }}
+                          title="双击或点右侧铅笔重命名"
+                          style={{ overflow: "hidden", textOverflow: "ellipsis" }}
+                        >
+                          {s.title}
+                        </span>
+                      )}
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    aria-label="删除会话"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      void handleDeleteSession(s.id);
-                    }}
-                    style={{ opacity: 0.55, color: "var(--ink-muted)", display: "flex", flexShrink: 0 }}
-                  >
-                    <Trash2 size={13} />
-                  </button>
+                  <div style={{ display: "flex", alignItems: "center", gap: 4, flexShrink: 0 }}>
+                    <button
+                      type="button"
+                      aria-label="重命名会话"
+                      title="重命名"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setEditingSessionId(s.id);
+                        setEditingSessionTitle(s.title);
+                      }}
+                      style={{ opacity: 0.45, color: "var(--ink-muted)", display: "flex", padding: 2 }}
+                    >
+                      <Pencil size={11} />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="删除会话"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        void handleDeleteSession(s.id);
+                      }}
+                      style={{ opacity: 0.45, color: "var(--ink-muted)", display: "flex", flexShrink: 0 }}
+                    >
+                      <Trash2 size={13} />
+                    </button>
+                  </div>
                 </div>
               );
             })}
+          </div>
+
+          <div style={{ paddingTop: 10, borderTop: "1px solid var(--border-subtle)", marginTop: 8 }}>
+            <motion.button
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.985 }}
+              type="button"
+              id="btn-new-speaking-session"
+              onClick={() => {
+                stopSpeaking();
+                setActiveSession(null);
+                setMessages([]);
+                setNoKeyPendingText(null);
+              }}
+              style={{
+                width: "100%",
+                padding: "9px 12px",
+                borderRadius: 12,
+                border: "1px solid var(--border-subtle)",
+                background: "#fff",
+                color: "var(--ink-primary)",
+                fontSize: 13,
+                fontWeight: 650,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 6,
+                cursor: "pointer",
+                boxShadow: "0 2px 6px rgba(15, 23, 42, 0.04)",
+              }}
+            >
+              <Plus size={14} /> 新建场景对话
+            </motion.button>
           </div>
             </motion.aside>
           )}
@@ -1251,8 +1432,18 @@ export function SpeakingStudio({
                   overflow: "hidden",
                 }}
               >
-              {/* Conversation Messages */}
+              {/* Conversation Messages (Centered 780px Reading Column like ChatGPT/Claude) */}
               <div className="speaking-messages" style={{ flex: 1 }}>
+                <div
+                  style={{
+                    maxWidth: 780,
+                    width: "100%",
+                    margin: "0 auto",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 16,
+                  }}
+                >
                 {messages.map((msg) => (
                   <motion.div
                     key={msg.id}
@@ -1315,7 +1506,21 @@ export function SpeakingStudio({
                         </button>
                       </div>
                     )}
-                    <div className={`chat-bubble ${msg.role}`}>
+                    <div
+                      className={`chat-bubble ${msg.role}`}
+                      style={
+                        msg.role === "user"
+                          ? {
+                              maxWidth: 520,
+                              minWidth: 160,
+                              background: "#f1f5f9",
+                              color: "var(--ink-primary)",
+                              border: "1px solid #e2e8f0",
+                              boxShadow: "none",
+                            }
+                          : { maxWidth: 520, minWidth: 200 }
+                      }
+                    >
                       {msg.role === "assistant" && blindListening ? (
                         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                           <span style={{ fontSize: 13.5, color: "var(--ink-secondary)", fontStyle: "italic" }}>
@@ -1343,6 +1548,63 @@ export function SpeakingStudio({
                               </span>
                             );
                           })}
+                        </div>
+                      ) : msg.role === "user" && pronByMsgId[msg.id] ? (
+                        <div>
+                          <div style={{ lineHeight: 1.7 }}>
+                            {pronByMsgId[msg.id].words.map((w, wIdx) => (
+                              <span
+                                key={wIdx}
+                                onClick={() => {
+                                  if (w.status === "missing" || w.status === "poor") {
+                                    speakEnglish(w.word, { accent: activePersona.accent || accent });
+                                  }
+                                }}
+                                title={
+                                  w.status === "missing" || w.status === "poor"
+                                    ? `读音偏弱/漏读 (${w.accuracy}分)，点击听标准音`
+                                    : `发音准确 (${w.accuracy}分)`
+                                }
+                                style={{
+                                  display: "inline-block",
+                                  marginRight: 5,
+                                  padding: w.status === "missing" || w.status === "poor" ? "0 3px" : 0,
+                                  borderRadius: 4,
+                                  color:
+                                    w.status === "missing" || w.status === "poor"
+                                      ? "#dc2626"
+                                      : w.status === "fair"
+                                        ? "#d97706"
+                                        : "var(--ink-primary)",
+                                  textDecoration:
+                                    w.status === "missing" || w.status === "poor"
+                                      ? "underline wavy #ef4444"
+                                      : "none",
+                                  cursor:
+                                    w.status === "missing" || w.status === "poor"
+                                      ? "pointer"
+                                      : "default",
+                                }}
+                              >
+                                {w.word}
+                              </span>
+                            ))}
+                          </div>
+                          <div
+                            style={{
+                              marginTop: 6,
+                              paddingTop: 5,
+                              borderTop: "1px solid rgba(255,255,255,0.16)",
+                              fontSize: 11,
+                              opacity: 0.88,
+                              display: "flex",
+                              gap: 10,
+                            }}
+                          >
+                            <span>发音 {pronByMsgId[msg.id].overallScore}</span>
+                            <span>准确 {pronByMsgId[msg.id].accuracyScore}</span>
+                            <span>流利 {pronByMsgId[msg.id].fluencyScore}</span>
+                          </div>
                         </div>
                       ) : (
                         <div>{msg.content}</div>
@@ -1402,10 +1664,154 @@ export function SpeakingStudio({
                 )}
 
                 <div ref={messagesEndRef} />
+                </div>
               </div>
 
-              {/* Voice + Text Composer */}
+              {/* Voice + Text Composer (Centered 780px Dock + Practice Read-Aloud Card right above input) */}
               <div className="speaking-composer">
+                <div
+                  style={{
+                    maxWidth: 780,
+                    width: "100%",
+                    margin: "0 auto",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 10,
+                  }}
+                >
+                {pendingGhostReply && !sending && (
+                  <motion.div
+                    layout
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    style={{
+                      width: "100%",
+                      padding: ghostDockCollapsed ? "5px 12px" : "8px 13px",
+                      borderRadius: 13,
+                      background: "rgba(47, 111, 94, 0.05)",
+                      border: "1px solid rgba(47, 111, 94, 0.2)",
+                    }}
+                  >
+                    {ghostDockCollapsed ? (
+                      <div
+                        onClick={() => setGhostDockCollapsed(false)}
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                          cursor: "pointer",
+                          fontSize: 12,
+                          fontWeight: 600,
+                          color: "var(--accent)",
+                        }}
+                      >
+                        <span>🎙 展开练习跟读提词</span>
+                        <ChevronUp size={14} />
+                      </div>
+                    ) : (
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "flex-start",
+                          justifyContent: "space-between",
+                          gap: 10,
+                        }}
+                      >
+                        <div style={{ flex: 1, minWidth: 0 }}>
+                          <div style={{ fontSize: 13.5, fontWeight: 600, lineHeight: 1.55 }}>
+                            <span style={{ marginRight: 6, fontSize: 12 }}>🎙</span>
+                            {pendingGhostReply.en.split(/\s+/).filter(Boolean).map((word, idx) => {
+                              const lit = ghostMatchedSet.has(idx);
+                              return (
+                                <span
+                                  key={idx}
+                                  style={{
+                                    display: "inline-block",
+                                    marginRight: 4,
+                                    color: lit ? "var(--ink-primary)" : "var(--ink-secondary)",
+                                    opacity: lit ? 1 : 0.34,
+                                    transform: lit ? "translateY(0)" : "translateY(1px)",
+                                    transition: "all 0.16s ease",
+                                  }}
+                                >
+                                  {word}
+                                </span>
+                              );
+                            })}
+                          </div>
+                          {showZhHint && pendingGhostReply.zh && (
+                            <div
+                              style={{
+                                fontSize: 11.5,
+                                color: "var(--ink-muted)",
+                                marginTop: 2,
+                                whiteSpace: "nowrap",
+                                overflow: "hidden",
+                                textOverflow: "ellipsis",
+                              }}
+                            >
+                              {pendingGhostReply.zh}
+                            </div>
+                          )}
+                        </div>
+
+                        <div style={{ display: "flex", alignItems: "center", gap: 4, flexShrink: 0 }}>
+                          <button
+                            type="button"
+                            title="听示范发音"
+                            className="btn btn-ghost btn-sm"
+                            style={{ padding: "4px 6px", height: 26 }}
+                            onClick={() =>
+                              speakEnglish(pendingGhostReply.en, {
+                                accent: activePersona.accent || accent,
+                                rate: speechRate,
+                              })
+                            }
+                          >
+                            <Volume2 size={13} />
+                          </button>
+                          <button
+                            type="button"
+                            disabled={simulatingRead}
+                            title="模拟跟读（免开麦测试）"
+                            className="btn btn-ghost btn-sm"
+                            style={{ padding: "4px 6px", height: 26, fontSize: 11 }}
+                            onClick={() => {
+                              if (simulatingRead) return;
+                              setSimulatingRead(true);
+                              const words = pendingGhostReply.en.split(/\s+/).filter(Boolean);
+                              const skipIdx = words.length > 4 ? Math.floor(words.length / 2) : -1;
+                              let step = 0;
+                              const built: string[] = [];
+                              const timer = setInterval(() => {
+                                if (step < words.length) {
+                                  if (step !== skipIdx) built.push(words[step]);
+                                  setDraft(built.join(" "));
+                                  step++;
+                                } else {
+                                  clearInterval(timer);
+                                  setSimulatingRead(false);
+                                  void handleSendTurn(built.join(" "));
+                                }
+                              }, 160);
+                            }}
+                          >
+                            <Sparkles size={12} />
+                          </button>
+                          <button
+                            type="button"
+                            title="收起跟读提词"
+                            className="btn btn-ghost btn-sm"
+                            style={{ padding: "4px 6px", height: 26 }}
+                            onClick={() => setGhostDockCollapsed(true)}
+                          >
+                            <ChevronDown size={13} />
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </motion.div>
+                )}
                 {noKeyPendingText && (
                   <div
                     style={{
@@ -1476,42 +1882,25 @@ export function SpeakingStudio({
                   style={{
                     display: "flex",
                     alignItems: "center",
-                    gap: 10,
+                    gap: 8,
                     background: "#fff",
-                    border: "1px solid var(--border-subtle)",
+                    border: "1px solid #e2e8f0",
                     borderRadius: 18,
-                    padding: "6px 10px",
-                    boxShadow: "0 4px 16px rgba(15,23,42,0.04)",
+                    padding: "6px 8px 6px 16px",
+                    boxShadow: "0 4px 18px rgba(15,23,42,0.04)",
                   }}
                 >
-                  <motion.button
-                    whileTap={{ scale: 0.92 }}
-                    type="button"
-                    id="btn-speaking-mic"
-                    className={`mic-btn ${recording ? "recording" : ""}`}
-                    onClick={handleToggleMic}
-                    title={
-                      speechSupported
-                        ? recording
-                          ? "停止录音"
-                          : "点击开始语音转文字"
-                        : "当前浏览器不支持 Web Speech API，请直接输入文字"
-                    }
-                  >
-                    {recording ? <MicOff size={20} /> : <Mic size={20} />}
-                  </motion.button>
-
-                  <textarea
-                    className="input"
-                    rows={2}
+                  <input
+                    type="text"
                     style={{
-                      resize: "none",
-                      minHeight: 48,
-                      maxHeight: 120,
-                      paddingTop: 12,
-                      paddingBottom: 12,
+                      flex: 1,
+                      border: "none",
+                      outline: "none",
+                      fontSize: 14,
+                      background: "transparent",
+                      padding: "6px 0",
                     }}
-                    placeholder="点击左侧亮绿麦克风直接用英语说，或在这里打字回复（Enter 发送）..."
+                    placeholder="输入英文回复，或点右侧麦克风直接说（Enter 发送）..."
                     value={draft}
                     onChange={(e) => setDraft(e.target.value)}
                     onKeyDown={(e) => {
@@ -1522,15 +1911,59 @@ export function SpeakingStudio({
                     }}
                   />
 
+                  <motion.button
+                    whileTap={{ scale: 0.92 }}
+                    type="button"
+                    id="btn-speaking-mic"
+                    onClick={handleToggleMic}
+                    title={
+                      speechSupported
+                        ? recording
+                          ? "停止录音"
+                          : "点击开始语音对话"
+                        : "当前浏览器不支持语音识别，请直接打字"
+                    }
+                    style={{
+                      width: 34,
+                      height: 34,
+                      borderRadius: 999,
+                      border: "none",
+                      background: recording ? "#ef4444" : "#f1f5f9",
+                      color: recording ? "#fff" : "#475569",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      cursor: "pointer",
+                      flexShrink: 0,
+                      boxShadow: recording ? "0 0 0 4px rgba(239,68,68,0.22)" : "none",
+                      transition: "all 0.18s ease",
+                    }}
+                  >
+                    {recording ? <Square size={12} fill="currentColor" /> : <Mic size={16} />}
+                  </motion.button>
+
                   <button
                     type="submit"
                     disabled={sending || !draft.trim()}
-                    className="btn btn-dark"
-                    style={{ height: 48, padding: "0 18px", borderRadius: 14 }}
+                    style={{
+                      width: 34,
+                      height: 34,
+                      borderRadius: 999,
+                      border: "none",
+                      background: draft.trim() ? "#0f172a" : "#e2e8f0",
+                      color: draft.trim() ? "#fff" : "#94a3b8",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      cursor: sending || !draft.trim() ? "not-allowed" : "pointer",
+                      flexShrink: 0,
+                      transition: "all 0.16s ease",
+                    }}
                   >
-                    <Send size={16} />
+                    {sending ? <Loader2 size={15} className="spin" /> : <ArrowUp size={16} strokeWidth={2.5} />}
                   </button>
                 </form>
+                </div>
               </div>
               </motion.div>
               </div>

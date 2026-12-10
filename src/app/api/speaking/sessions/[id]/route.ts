@@ -49,3 +49,23 @@ export async function DELETE(
 
   });
 }
+
+
+export async function PATCH(
+  req: NextRequest,
+  context: { params: Promise<{ id: string }> }
+) {
+  return withUserDb(async () => {
+    const { id } = await context.params;
+    const body = (await req.json().catch(() => ({}))) as { title?: string };
+    const title = (body.title || "").trim();
+    if (!title) {
+      return NextResponse.json({ error: "标题不能为空" }, { status: 400 });
+    }
+    const db = getDb();
+    db.prepare(
+      "UPDATE speaking_sessions SET title = ?, updated_at = datetime('now') WHERE id = ?"
+    ).run(title.slice(0, 80), Number(id));
+    return NextResponse.json({ ok: true, title: title.slice(0, 80) });
+  });
+}

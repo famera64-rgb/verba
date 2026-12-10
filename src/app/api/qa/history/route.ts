@@ -313,3 +313,30 @@ export async function DELETE(request: NextRequest) {
     return NextResponse.json({ ok: true });
   });
 }
+
+
+export async function PATCH(request: NextRequest) {
+  return withUserDb(async () => {
+    const body = (await request.json().catch(() => ({}))) as {
+      uid?: string;
+      title?: string;
+    };
+    const uid = (body.uid || "").trim();
+    const title = (body.title || "").trim();
+    if (!uid || !title) {
+      return NextResponse.json({ error: "缺少 uid 或标题" }, { status: 400 });
+    }
+    const db = getDb();
+    if (uid.startsWith("qa_")) {
+      db.prepare("UPDATE qa_history SET selected_text = ? WHERE id = ?").run(
+        title.slice(0, 80),
+        Number(uid.replace("qa_", ""))
+      );
+    } else if (uid.startsWith("note_")) {
+      db.prepare(
+        "UPDATE sentence_notes SET sentence = ?, updated_at = datetime('now') WHERE id = ?"
+      ).run(title.slice(0, 120), Number(uid.replace("note_", "")));
+    }
+    return NextResponse.json({ ok: true, title: title.slice(0, 80) });
+  });
+}

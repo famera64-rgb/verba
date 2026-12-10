@@ -161,6 +161,7 @@ export async function GET() {
       recentArticlesCount,
       bookmarkedSentencesCount,
       todaySpeakingTurns: Number(todayLog?.speaking_turns ?? 0),
+      speakingSessionsCount: Number((db.prepare('SELECT COUNT(*) as c FROM speaking_sessions').get() as { c: number } | undefined)?.c ?? 0),
       streakDays,
       hasConfiguredProvider: hasConfiguredActiveProvider(),
       activeProviderName: activeProvider.name,

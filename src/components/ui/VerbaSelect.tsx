@@ -142,13 +142,20 @@ export function VerbaSelect({
               zIndex: 90,
             }}
           >
-            {options.map((opt) => {
+            {options.map((opt, idx) => {
               const isSelected = opt.value === value;
               const isHovered = hoveredValue === opt.value;
               return (
-                <button
+                <motion.button
                   key={opt.value}
                   type="button"
+                  initial={{ opacity: 0, x: -6 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{
+                    duration: 0.16,
+                    delay: Math.min(idx * 0.022, 0.16),
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   onMouseEnter={() => setHoveredValue(opt.value)}
                   onClick={() => {
                     onChange(opt.value);
@@ -166,20 +173,25 @@ export function VerbaSelect({
                     textAlign: "left",
                     fontSize: 13,
                     fontWeight: isSelected ? 700 : 550,
-                    color: isSelected
-                      ? "var(--ink-primary)"
-                      : isHovered
-                        ? "var(--ink-primary)"
-                        : "var(--ink-secondary)",
-                    background: isSelected
-                      ? "var(--accent-soft)"
-                      : isHovered
-                        ? "rgba(16, 18, 20, 0.075)"
-                        : "transparent",
-                    transition: "background 0.12s ease, color 0.12s ease",
+                    color: isSelected || isHovered ? "var(--ink-primary)" : "var(--ink-secondary)",
+                    background: isSelected ? "var(--accent-soft)" : "transparent",
+                    transition: "color 0.14s ease",
                   }}
                 >
-                  <div style={{ minWidth: 0, flex: 1 }}>
+                  {isHovered && !isSelected && (
+                    <motion.span
+                      layoutId="verba-select-hover-pill"
+                      transition={{ type: "spring", stiffness: 520, damping: 36 }}
+                      style={{
+                        position: "absolute",
+                        inset: 0,
+                        borderRadius: 9,
+                        background: "rgba(15, 23, 42, 0.06)",
+                        zIndex: 0,
+                      }}
+                    />
+                  )}
+                  <div style={{ minWidth: 0, flex: 1, position: "relative", zIndex: 1 }}>
                     <div
                       style={{
                         overflow: "hidden",
@@ -196,9 +208,9 @@ export function VerbaSelect({
                     )}
                   </div>
                   {isSelected && (
-                    <Check size={14} style={{ color: "var(--accent-text)", flexShrink: 0 }} />
+                    <Check size={14} style={{ color: "var(--accent-text)", flexShrink: 0, position: "relative", zIndex: 1 }} />
                   )}
-                </button>
+                </motion.button>
               );
             })}
           </motion.div>

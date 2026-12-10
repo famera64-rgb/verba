@@ -3,10 +3,11 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
+  ArrowUp,
   Loader2,
   MessageSquarePlus,
+  Pencil,
   Search,
-  Send,
   Sparkles,
   Trash2,
   Volume2,
@@ -15,6 +16,7 @@ import { apiFetch } from "@/lib/api";
 import { speakEnglish } from "@/lib/speech";
 import type { ChatTurn } from "@/lib/types";
 import { FormattedAIText } from "./ui/FormattedAIText";
+import { ShinyText } from "./ui/ShinyText";
 import { useToast } from "./ToastProvider";
 
 interface UnifiedQAItem {
@@ -47,7 +49,25 @@ export function QANotesStudio({ accent }: QANotesStudioProps) {
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
   const [activeUid, setActiveUid] = useState<string | null>(null);
+  const [editingUid, setEditingUid] = useState<string | null>(null);
+  const [editingTitle, setEditingTitle] = useState("");
   const [input, setInput] = useState("");
+
+  const handleRename = async (uid: string) => {
+    const nextTitle = editingTitle.trim();
+    setEditingUid(null);
+    if (!nextTitle) return;
+    const res = await apiFetch("/api/qa/history", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ uid, title: nextTitle }),
+    });
+    if (res.ok) {
+      setItems((prev) =>
+        prev.map((item) => (item.uid === uid ? { ...item, title: nextTitle } : item))
+      );
+    }
+  };
   const [sending, setSending] = useState(false);
   const endRef = useRef<HTMLDivElement | null>(null);
 
@@ -139,16 +159,19 @@ export function QANotesStudio({ accent }: QANotesStudioProps) {
           overflow: "hidden",
         }}
       >
-        <div style={{ padding: "16px 14px 12px", borderBottom: "1px solid var(--border-subtle)" }}>
-          <button
-            type="button"
-            onClick={() => setActiveUid(null)}
-            className="btn btn-primary"
-            style={{ width: "100%", justifyContent: "center", gap: 6, marginBottom: 10 }}
+        <div style={{ padding: "14px 12px 10px", borderBottom: "1px solid var(--border-subtle)" }}>
+          <div
+            style={{
+              fontSize: 12,
+              fontWeight: 700,
+              color: "var(--ink-muted)",
+              letterSpacing: "0.03em",
+              marginBottom: 8,
+              paddingLeft: 2,
+            }}
           >
-            <MessageSquarePlus size={15} />
-            <span>新建 AI 问答</span>
-          </button>
+            历史问答 ({items.length})
+          </div>
 
           <div
             style={{
@@ -207,35 +230,115 @@ export function QANotesStudio({ accent }: QANotesStudioProps) {
                   }}
                 >
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6 }}>
-                    <span
-                      style={{
-                        fontSize: 12.5,
-                        fontWeight: selected ? 700 : 550,
-                        color: "var(--ink-primary)",
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                        whiteSpace: "nowrap",
-                      }}
-                    >
-                      {item.title}
-                    </span>
-                    <span
-                      style={{
-                        fontSize: 10,
-                        padding: "2px 6px",
-                        borderRadius: 999,
-                        background: item.kind === "reading" ? "rgba(59,130,246,0.1)" : "var(--bg-subtle)",
-                        color: item.kind === "reading" ? "#1d4ed8" : "var(--ink-muted)",
-                        flexShrink: 0,
-                      }}
-                    >
-                      {item.sourcePage}
-                    </span>
+                    {editingUid === item.uid ? (
+                      <input
+                        autoFocus
+                        value={editingTitle}
+                        onClick={(e) => e.stopPropagation()}
+                        onChange={(e) => setEditingTitle(e.target.value)}
+                        onBlur={() => void handleRename(item.uid)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") void handleRename(item.uid);
+                          if (e.key === "Escape") setEditingUid(null);
+                        }}
+                        style={{
+                          flex: 1,
+                          minWidth: 0,
+                          fontSize: 12.5,
+                          padding: "2px 6px",
+                          borderRadius: 6,
+                          border: "1px solid var(--accent)",
+                          outline: "none",
+                          background: "#fff",
+                        }}
+                      />
+                    ) : (
+                      <span
+                        onDoubleClick={(e) => {
+                          e.stopPropagation();
+                          setEditingUid(item.uid);
+                          setEditingTitle(item.title);
+                        }}
+                        title="双击或点右侧铅笔重命名"
+                        style={{
+                          fontSize: 12.5,
+                          fontWeight: selected ? 700 : 550,
+                          color: "var(--ink-primary)",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                          whiteSpace: "nowrap",
+                          flex: 1,
+                        }}
+                      >
+                        {item.title}
+                      </span>
+                    )}
+                    <div style={{ display: "flex", alignItems: "center", gap: 4, flexShrink: 0 }}>
+                      <button
+                        type="button"
+                        title="重命名"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setEditingUid(item.uid);
+                          setEditingTitle(item.title);
+                        }}
+                        style={{
+                          border: "none",
+                          background: "transparent",
+                          color: "var(--ink-muted)",
+                          opacity: 0.55,
+                          cursor: "pointer",
+                          padding: 2,
+                          display: "flex",
+                        }}
+                      >
+                        <Pencil size={11} />
+                      </button>
+                      <span
+                        style={{
+                          fontSize: 10,
+                          padding: "2px 6px",
+                          borderRadius: 999,
+                          background: item.kind === "reading" ? "rgba(59,130,246,0.1)" : "var(--bg-subtle)",
+                          color: item.kind === "reading" ? "#1d4ed8" : "var(--ink-muted)",
+                        }}
+                      >
+                        {item.sourcePage}
+                      </span>
+                    </div>
                   </div>
                 </div>
               );
             })
           )}
+        </div>
+
+        <div style={{ padding: "10px 12px 14px", borderTop: "1px solid var(--border-subtle)" }}>
+          <motion.button
+            whileHover={{ y: -1 }}
+            whileTap={{ scale: 0.985 }}
+            type="button"
+            onClick={() => setActiveUid(null)}
+            style={{
+              width: "100%",
+              padding: "9px 12px",
+              borderRadius: 12,
+              border: "1px solid var(--border-subtle)",
+              background: "#fff",
+              color: "var(--ink-primary)",
+              fontSize: 13,
+              fontWeight: 650,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 6,
+              cursor: "pointer",
+              boxShadow: "0 2px 6px rgba(15, 23, 42, 0.04)",
+            }}
+          >
+            <MessageSquarePlus size={14} />
+            <span>新建 AI 问答</span>
+          </motion.button>
         </div>
       </aside>
 
@@ -372,9 +475,9 @@ export function QANotesStudio({ accent }: QANotesStudioProps) {
                       maxWidth: turn.role === "user" ? "76%" : "90%",
                       padding: turn.role === "user" ? "11px 15px" : "14px 18px",
                       borderRadius: 16,
-                      background: turn.role === "user" ? "var(--accent)" : "#fff",
-                      color: turn.role === "user" ? "#fff" : "var(--ink-primary)",
-                      border: turn.role === "user" ? "none" : "1px solid var(--border-subtle)",
+                      background: turn.role === "user" ? "#f1f5f9" : "#fff",
+                      color: "var(--ink-primary)",
+                      border: turn.role === "user" ? "1px solid #e2e8f0" : "1px solid var(--border-subtle)",
                       fontSize: 14,
                       lineHeight: 1.7,
                     }}
@@ -388,8 +491,8 @@ export function QANotesStudio({ accent }: QANotesStudioProps) {
                 </div>
               ))}
               {sending && (
-                <div style={{ display: "flex", alignItems: "center", gap: 8, color: "var(--ink-muted)", fontSize: 13 }}>
-                  <Loader2 size={15} className="spin" /> 思考中...
+                <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "4px 2px" }}>
+                  <ShinyText text="正在构思回答..." />
                 </div>
               )}
               <div ref={endRef} />
@@ -405,12 +508,12 @@ export function QANotesStudio({ accent }: QANotesStudioProps) {
               margin: "0 auto",
               display: "flex",
               alignItems: "center",
-              gap: 10,
+              gap: 8,
               background: "#fff",
-              border: "1px solid var(--border-subtle)",
-              borderRadius: 999,
-              padding: "6px 8px 6px 18px",
-              boxShadow: "0 4px 18px rgba(15,23,42,0.05)",
+              border: "1px solid #e2e8f0",
+              borderRadius: 18,
+              padding: "6px 8px 6px 16px",
+              boxShadow: "0 4px 18px rgba(15,23,42,0.04)",
             }}
           >
             <input
@@ -430,6 +533,7 @@ export function QANotesStudio({ accent }: QANotesStudioProps) {
                 outline: "none",
                 fontSize: 14,
                 background: "transparent",
+                padding: "6px 0",
               }}
             />
             <button
@@ -437,20 +541,20 @@ export function QANotesStudio({ accent }: QANotesStudioProps) {
               disabled={sending || !input.trim()}
               onClick={() => void handleSend()}
               style={{
-                width: 36,
-                height: 36,
+                width: 34,
+                height: 34,
                 borderRadius: 999,
                 border: "none",
-                background: "var(--accent)",
-                color: "#fff",
+                background: input.trim() ? "#0f172a" : "#e2e8f0",
+                color: input.trim() ? "#fff" : "#94a3b8",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 cursor: sending || !input.trim() ? "not-allowed" : "pointer",
-                opacity: sending || !input.trim() ? 0.5 : 1,
+                transition: "all 0.16s ease",
               }}
             >
-              {sending ? <Loader2 size={15} className="spin" /> : <Send size={15} />}
+              {sending ? <Loader2 size={15} className="spin" /> : <ArrowUp size={16} strokeWidth={2.5} />}
             </button>
           </div>
         </div>
