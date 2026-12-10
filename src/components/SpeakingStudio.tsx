@@ -3,6 +3,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  Camera,
+  CameraOff,
   Check,
   ChevronDown,
   ChevronUp,
@@ -16,6 +18,8 @@ import {
   Sparkles,
   Square,
   Trash2,
+  Video,
+  VideoOff,
   Volume2,
   VolumeX,
 } from "lucide-react";
@@ -41,6 +45,7 @@ import type {
   SpeakingSession,
 } from "@/lib/types";
 import { useToast } from "./ToastProvider";
+import { SimliAvatarStage, type SimliAvatarHandle } from "./ui/SimliAvatarStage";
 
 interface SpeakingStudioProps {
   accent: "en-GB" | "en-US";
@@ -86,11 +91,119 @@ export function SpeakingStudio({
   const [newMode, setNewMode] = useState<SpeakingMode>("free");
   const [customTopic, setCustomTopic] = useState("");
   const [creating, setCreating] = useState(false);
-  const [personaId, setPersonaId] = useState("emma");
+  const [personaId, setPersonaId] = useState("anna");
+  const [previewingPersonaId, setPreviewingPersonaId] = useState<string | null>(null);
+
+  // Sync persona, CEFR level & practice mode from DB-backed activeSession (Single Source of Truth)
+  useEffect(() => {
+    if (!activeSession) return;
+    if (activeSession.personaId) setPersonaId(activeSession.personaId);
+    if (activeSession.cefrLevel) setCefrLevel(activeSession.cefrLevel);
+    if (activeSession.practiceMode) setPracticeMode(activeSession.practiceMode);
+  }, [activeSession]);
   const [cefrLevel, setCefrLevel] = useState("B2");
   const [practiceMode, setPracticeMode] = useState<"practice" | "free">("practice");
   const [pronResult, setPronResult] = useState<PronunciationResult | null>(null);
   const activePersona = getPersonaById(personaId);
+
+  // Video call mode (State A <-> State B) & Voice-synced ghost-to-solid reveal
+  const [videoCallMode, setVideoCallMode] = useState(false);
+  const [cameraOn, setCameraOn] = useState(true);
+  const localVideoRef = useRef<HTMLVideoElement | null>(null);
+  const simliRef = useRef<SimliAvatarHandle | null>(null);
+  const [speakingMsgId, setSpeakingMsgId] = useState<number | null>(null);
+  const [revealedWordCount, setRevealedWordCount] = useState<number>(9999);
+  const revealTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  useEffect(() => {
+    let stream: MediaStream | null = null;
+    if (videoCallMode && cameraOn && typeof navigator !== "undefined" && navigator.mediaDevices?.getUserMedia) {
+      navigator.mediaDevices
+        .getUserMedia({ video: true, audio: false })
+        .then((s) => {
+          stream = s;
+          if (localVideoRef.current) {
+            localVideoRef.current.srcObject = s;
+          }
+        })
+        .catch(() => {
+          setCameraOn(false);
+        });
+    }
+    return () => {
+      if (stream) {
+        stream.getTracks().forEach((t) => t.stop());
+      }
+      if (localVideoRef.current) {
+        localVideoRef.current.srcObject = null;
+      }
+    };
+  }, [videoCallMode, cameraOn]);
+
+  const speakWithSync = useCallback(
+    (msgId: number, text: string) => {
+      // Clicking again while this message is speaking stops playback immediately
+      if (speakingMsgId === msgId) {
+        stopSpeaking();
+        simliRef.current?.stopAudio();
+        if (revealTimerRef.current) {
+          clearInterval(revealTimerRef.current);
+          revealTimerRef.current = null;
+        }
+        setSpeakingMsgId(null);
+        setRevealedWordCount(9999);
+        return;
+      }
+
+      if (revealTimerRef.current) clearInterval(revealTimerRef.current);
+      const words = text.trim().split(/\s+/).filter(Boolean);
+      setSpeakingMsgId(msgId);
+      setRevealedWordCount(1);
+      const msPerWord = Math.max(150, Math.round(270 / (speechRate || 1)));
+      let idx = 1;
+      revealTimerRef.current = setInterval(() => {
+        idx += 1;
+        setRevealedWordCount(idx);
+        if (idx >= words.length && revealTimerRef.current) {
+          clearInterval(revealTimerRef.current);
+          revealTimerRef.current = null;
+        }
+      }, msPerWord);
+
+      const finishReveal = () => {
+        if (revealTimerRef.current) {
+          clearInterval(revealTimerRef.current);
+          revealTimerRef.current = null;
+        }
+        setRevealedWordCount(words.length + 5);
+        setSpeakingMsgId((cur) => (cur === msgId ? null : cur));
+      };
+
+      // If Simli video is connected, feed 16kHz PCM16 audio directly to Simli for real-time lip-sync!
+      if (videoCallMode && simliRef.current?.isConnected()) {
+        void simliRef.current.speakText(text, activePersona.accent || accent).then((ok) => {
+          if (ok) {
+            const estMs = Math.max(2000, words.length * msPerWord + 1200);
+            setTimeout(finishReveal, estMs);
+          } else {
+            speakEnglish(text, {
+              accent: activePersona.accent || accent,
+              rate: speechRate,
+              onEnd: finishReveal,
+            });
+          }
+        });
+        return;
+      }
+
+      speakEnglish(text, {
+        accent: activePersona.accent || accent,
+        rate: speechRate,
+        onEnd: finishReveal,
+      });
+    },
+    [accent, activePersona.accent, speakingMsgId, speechRate, videoCallMode]
+  );
 
   // Live conversation state
   const [draft, setDraft] = useState("");
@@ -169,7 +282,12 @@ export function SpeakingStudio({
         const res = await apiFetch("/api/speaking/sessions", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(opts),
+          body: JSON.stringify({
+            ...opts,
+            personaId,
+            cefrLevel,
+            practiceMode,
+          }),
         });
         const data = (await res.json()) as {
           session?: SpeakingSession;
@@ -193,7 +311,7 @@ export function SpeakingStudio({
         setCreating(false);
       }
     },
-    [accent, autoSpeak, pushToast, speechRate]
+    [accent, autoSpeak, cefrLevel, personaId, practiceMode, pushToast, speechRate]
   );
 
   // Handle cross-module launch (from Home or Reading Lab)
@@ -220,8 +338,15 @@ export function SpeakingStudio({
     return set;
   }, [messages]);
 
+  const voiceAutoSendTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const latestVoiceTextRef = useRef("");
+
   const handleToggleMic = () => {
     if (recording) {
+      if (voiceAutoSendTimerRef.current) {
+        clearTimeout(voiceAutoSendTimerRef.current);
+        voiceAutoSendTimerRef.current = null;
+      }
       recognizerRef.current?.stop();
       recognizerRef.current = null;
       setRecording(false);
@@ -229,11 +354,31 @@ export function SpeakingStudio({
     }
 
     stopSpeaking();
+    latestVoiceTextRef.current = "";
     setRecording(true);
+    const scheduleAutoSend = (spoken: string) => {
+      latestVoiceTextRef.current = spoken.trim();
+      setDraft(spoken);
+      if (voiceAutoSendTimerRef.current) {
+        clearTimeout(voiceAutoSendTimerRef.current);
+      }
+      if (spoken.trim().length >= 2) {
+        voiceAutoSendTimerRef.current = setTimeout(() => {
+          const finalText = latestVoiceTextRef.current.trim();
+          if (finalText) {
+            recognizerRef.current?.stop();
+            recognizerRef.current = null;
+            setRecording(false);
+            void handleSendTurn(finalText);
+          }
+        }, 1500);
+      }
+    };
+
     const handle = startSpeechRecognition({
-      accent,
-      onInterim: (text) => setDraft(text),
-      onFinal: (text) => setDraft(text),
+      accent: activePersona.accent || accent,
+      onInterim: (text) => scheduleAutoSend(text),
+      onFinal: (text) => scheduleAutoSend(text),
       onError: (errMsg) => {
         pushToast(errMsg, "info");
         setRecording(false);
@@ -272,6 +417,9 @@ export function SpeakingStudio({
           body: JSON.stringify({
             mode: newMode,
             topic: customTopic.trim() || undefined,
+            personaId,
+            cefrLevel,
+            practiceMode,
           }),
         });
         const createdData = (await createRes.json()) as {
@@ -332,7 +480,7 @@ export function SpeakingStudio({
           pushToast(`太棒了！激活今日词汇：${hits.join(", ")}`, "success");
         }
         if (autoSpeak) {
-          speakEnglish(data.assistantMessage.content, { accent, rate: speechRate });
+          speakWithSync(data.assistantMessage.id, data.assistantMessage.content);
         }
       }
     } catch {
@@ -365,8 +513,18 @@ export function SpeakingStudio({
 
   return (
     <div className="speaking-fullscreen">
-        {/* Left Sidebar: Pure New Chat + History List */}
-        <aside className="surface-card speaking-sidebar">
+        {/* Left Sidebar: Auto-collapses smoothly when entering Video Call Mode */}
+        <AnimatePresence initial={false}>
+          {!videoCallMode && (
+            <motion.aside
+              key="speaking-history-sidebar"
+              initial={{ width: 0, opacity: 0, x: -12 }}
+              animate={{ width: 256, opacity: 1, x: 0 }}
+              exit={{ width: 0, opacity: 0, x: -12 }}
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              className="surface-card speaking-sidebar"
+              style={{ overflow: "hidden", flexShrink: 0 }}
+            >
           <button
             type="button"
             id="btn-new-speaking-session"
@@ -468,7 +626,9 @@ export function SpeakingStudio({
               );
             })}
           </div>
-        </aside>
+            </motion.aside>
+          )}
+        </AnimatePresence>
 
         {/* Main Full-Height AI Chat Stage */}
         <section className="surface-card speaking-stage speaking-main">
@@ -485,16 +645,48 @@ export function SpeakingStudio({
               flexWrap: "wrap",
             }}
           >
-            <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
-              <span style={{ fontSize: 14.5, fontWeight: 800 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0, flex: 1, overflow: "hidden" }}>
+              <span
+                title={activeSession ? activeSession.title : "AI 语音口语教练"}
+                style={{
+                  fontSize: 14.5,
+                  fontWeight: 800,
+                  maxWidth: 260,
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  flexShrink: 1,
+                }}
+              >
                 {activeSession ? activeSession.title : "AI 语音口语教练"}
               </span>
               {activeSession && (
-                <span className="tag">{activeSession.topic}</span>
+                <span
+                  className="tag"
+                  title={activeSession.topic}
+                  style={{
+                    maxWidth: 200,
+                    whiteSpace: "nowrap",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    display: "inline-block",
+                  }}
+                >
+                  {activeSession.topic}
+                </span>
               )}
             </div>
 
-            <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+              <button
+                type="button"
+                className={`btn btn-sm ${videoCallMode ? "btn-accent" : "btn-secondary"}`}
+                onClick={() => setVideoCallMode((v) => !v)}
+                title="切换视频通话分屏模式"
+              >
+                {videoCallMode ? <VideoOff size={13} /> : <Video size={13} />}
+                {videoCallMode ? "退出视频" : "视频通话"}
+              </button>
               <button
                 type="button"
                 className={`btn btn-sm ${blindListening ? "btn-accent" : "btn-secondary"}`}
@@ -566,47 +758,180 @@ export function SpeakingStudio({
                   </p>
                 </div>
 
-                {/* Persona Avatar Selector */}
-                <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center", maxWidth: 640 }}>
+                {/* Full-Bleed Animated Portrait Character Cards */}
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+                    gap: 12,
+                    width: "100%",
+                    maxWidth: 700,
+                  }}
+                >
                   {SPEAKING_PERSONAS.map((p) => {
                     const selected = personaId === p.id;
+                    const isPreviewing = previewingPersonaId === p.id;
                     return (
-                      <button
+                      <motion.div
                         key={p.id}
-                        type="button"
+                        whileHover={{ y: -4 }}
+                        whileTap={{ scale: 0.98 }}
                         onClick={() => setPersonaId(p.id)}
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") setPersonaId(p.id);
+                        }}
                         style={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: 8,
-                          padding: "6px 12px 6px 6px",
-                          borderRadius: 999,
-                          border: selected ? "1.5px solid var(--accent)" : "1px solid var(--border-subtle)",
-                          background: selected ? "var(--accent-soft)" : "#fff",
+                          height: 192,
+                          borderRadius: 18,
+                          overflow: "hidden",
+                          position: "relative",
                           cursor: "pointer",
+                          border: selected
+                            ? "2px solid var(--accent)"
+                            : "1px solid var(--border-subtle)",
+                          boxShadow: isPreviewing
+                            ? "0 0 0 4px rgba(47, 111, 94, 0.35), 0 14px 28px rgba(15, 23, 42, 0.18)"
+                            : selected
+                              ? "0 12px 26px rgba(47, 111, 94, 0.22)"
+                              : "0 4px 14px rgba(15, 23, 42, 0.08)",
+                          transition: "box-shadow 0.25s ease, border-color 0.2s ease",
                         }}
                       >
-                        <span
+                        {/* Full-bleed portrait with smooth hover zoom & speaking breath */}
+                        <motion.img
+                          src={p.avatarUrl}
+                          alt={p.name}
+                          animate={
+                            isPreviewing
+                              ? { scale: [1.03, 1.08, 1.03] }
+                              : { scale: selected ? 1.03 : 1 }
+                          }
+                          whileHover={{ scale: 1.08 }}
+                          transition={
+                            isPreviewing
+                              ? { repeat: Infinity, duration: 1.6, ease: "easeInOut" }
+                              : { duration: 0.35, ease: [0.22, 1, 0.36, 1] }
+                          }
                           style={{
-                            width: 26,
-                            height: 26,
-                            borderRadius: 999,
-                            background: p.avatarBg,
+                            position: "absolute",
+                            inset: 0,
+                            width: "100%",
+                            height: "100%",
+                            objectFit: "cover",
+                            objectPosition: "center 18%",
+                          }}
+                        />
+
+                        {/* Top-right selected checkmark badge */}
+                        {selected && (
+                          <motion.div
+                            initial={{ scale: 0.6, opacity: 0 }}
+                            animate={{ scale: 1, opacity: 1 }}
+                            style={{
+                              position: "absolute",
+                              top: 9,
+                              right: 9,
+                              width: 22,
+                              height: 22,
+                              borderRadius: 999,
+                              background: "var(--accent)",
+                              color: "#fff",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              boxShadow: "0 2px 8px rgba(0,0,0,0.25)",
+                            }}
+                          >
+                            <Check size={13} strokeWidth={3} />
+                          </motion.div>
+                        )}
+
+                        {/* Bottom glass gradient overlay */}
+                        <div
+                          style={{
+                            position: "absolute",
+                            inset: 0,
+                            background:
+                              "linear-gradient(to top, rgba(15, 23, 42, 0.86) 0%, rgba(15, 23, 42, 0.28) 42%, transparent 70%)",
+                            pointerEvents: "none",
+                          }}
+                        />
+
+                        {/* Bottom info & voice preview pill */}
+                        <div
+                          style={{
+                            position: "absolute",
+                            left: 10,
+                            right: 10,
+                            bottom: 10,
+                            display: "flex",
+                            alignItems: "flex-end",
+                            justifyContent: "space-between",
+                            gap: 6,
                             color: "#fff",
-                            fontSize: 11,
-                            fontWeight: 700,
-                            display: "inline-flex",
-                            alignItems: "center",
-                            justifyContent: "center",
+                            textAlign: "left",
                           }}
                         >
-                          {p.initials}
-                        </span>
-                        <span style={{ fontSize: 12.5, fontWeight: 650, color: "var(--ink-primary)" }}>
-                          {p.name}
-                        </span>
-                        <span style={{ fontSize: 11, color: "var(--ink-muted)" }}>{p.role}</span>
-                      </button>
+                          <div style={{ minWidth: 0 }}>
+                            <div style={{ fontSize: 14.5, fontWeight: 800, lineHeight: 1.2 }}>
+                              {p.name}
+                            </div>
+                            <div
+                              style={{
+                                fontSize: 11,
+                                color: "rgba(255,255,255,0.82)",
+                                marginTop: 2,
+                                whiteSpace: "nowrap",
+                                overflow: "hidden",
+                                textOverflow: "ellipsis",
+                              }}
+                            >
+                              {p.role}
+                            </div>
+                          </div>
+
+                          <button
+                            type="button"
+                            title={p.accent === "en-GB" ? "英音试听" : "美音试听"}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setPersonaId(p.id);
+                              if (isPreviewing) {
+                                stopSpeaking();
+                                setPreviewingPersonaId(null);
+                                return;
+                              }
+                              setPreviewingPersonaId(p.id);
+                              speakEnglish(`Hi! I'm ${p.name}. Ready to practice English together?`, {
+                                accent: p.accent,
+                                rate: speechRate,
+                                onEnd: () =>
+                                  setPreviewingPersonaId((cur) => (cur === p.id ? null : cur)),
+                              });
+                            }}
+                            style={{
+                              width: 28,
+                              height: 28,
+                              borderRadius: 999,
+                              border: "1px solid rgba(255,255,255,0.35)",
+                              background: isPreviewing
+                                ? "var(--accent)"
+                                : "rgba(255,255,255,0.2)",
+                              backdropFilter: "blur(8px)",
+                              color: "#fff",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              cursor: "pointer",
+                              flexShrink: 0,
+                            }}
+                          >
+                            {isPreviewing ? <Square size={10} fill="currentColor" /> : <Volume2 size={13} />}
+                          </button>
+                        </div>
+                      </motion.div>
                     );
                   })}
                 </div>
@@ -659,7 +984,6 @@ export function SpeakingStudio({
                       type="button"
                       disabled={creating}
                       onClick={() => {
-                        setPersonaId(sc.defaultPersonaId);
                         void createNewSession({ mode: "free", topic: sc.topic });
                       }}
                       style={{
@@ -777,8 +1101,158 @@ export function SpeakingStudio({
               </div>
               )}
 
+              {/* Conversation Body: Smooth Animated State A <-> State B (Video Call Split) */}
+              <div style={{ display: "flex", flex: 1, minHeight: 0, overflow: "hidden" }}>
+                <AnimatePresence initial={false}>
+                  {videoCallMode && (
+                    <motion.div
+                      key="video-call-cinema-stage"
+                      initial={{ width: 0, opacity: 0, x: -16 }}
+                      animate={{ width: "42%", opacity: 1, x: 0 }}
+                      exit={{ width: 0, opacity: 0, x: -16 }}
+                      transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+                      style={{
+                        flexShrink: 0,
+                        minWidth: 340,
+                        maxWidth: 480,
+                        borderRight: "1px solid var(--border-subtle)",
+                        background: "var(--bg-subtle)",
+                        padding: 18,
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: 14,
+                        overflow: "hidden",
+                      }}
+                    >
+                      {/* Top: Symmetrical 16:10 Simli Digital Human Card */}
+                      <div
+                        style={{
+                          flex: 1,
+                          minHeight: 0,
+                          position: "relative",
+                          borderRadius: 18,
+                          overflow: "hidden",
+                          background: "#e2e8f0",
+                          boxShadow: "0 10px 28px rgba(15, 23, 42, 0.08)",
+                          border: "1px solid rgba(15, 23, 42, 0.06)",
+                          display: "flex",
+                        }}
+                      >
+                        <SimliAvatarStage
+                          ref={simliRef}
+                          persona={activePersona}
+                          cefrLevel={cefrLevel}
+                          isSpeaking={Boolean(speakingMsgId)}
+                          onVideoReady={() => {
+                            // Auto-greet / read the opening line once video connects
+                            const firstAi = messages.find((m) => m.role === "assistant");
+                            if (messages.length <= 1 && firstAi) {
+                              speakWithSync(firstAi.id, firstAi.content);
+                            } else {
+                              void simliRef.current?.speakText(
+                                `Hey! It's ${activePersona.name}. Great to see you on video! Let's keep going.`,
+                                activePersona.accent || accent
+                              );
+                            }
+                          }}
+                        />
+                      </div>
+
+                      {/* Bottom: Symmetrical 16:10 User Webcam Card */}
+                      <div
+                        style={{
+                          flex: 1,
+                          minHeight: 0,
+                          position: "relative",
+                          borderRadius: 18,
+                          overflow: "hidden",
+                          background: "#1e293b",
+                          boxShadow: "0 10px 28px rgba(15, 23, 42, 0.08)",
+                          border: "1px solid rgba(15, 23, 42, 0.06)",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          color: "#cbd5e1",
+                        }}
+                      >
+                        {cameraOn ? (
+                          <video
+                            ref={localVideoRef}
+                            autoPlay
+                            muted
+                            playsInline
+                            style={{
+                              width: "100%",
+                              height: "100%",
+                              objectFit: "cover",
+                              transform: "scaleX(-1)",
+                            }}
+                          />
+                        ) : (
+                          <div style={{ textAlign: "center", fontSize: 13 }}>
+                            <CameraOff size={24} style={{ marginBottom: 6, opacity: 0.7 }} />
+                            <div>摄像头已关闭</div>
+                          </div>
+                        )}
+
+                        <div
+                          style={{
+                            position: "absolute",
+                            top: 10,
+                            left: 10,
+                            fontSize: 10.5,
+                            padding: "3px 8px",
+                            borderRadius: 999,
+                            background: "rgba(0,0,0,0.38)",
+                            backdropFilter: "blur(6px)",
+                            color: "#fff",
+                          }}
+                        >
+                          我
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => setCameraOn((c) => !c)}
+                          title={cameraOn ? "关闭摄像头" : "开启摄像头"}
+                          style={{
+                            position: "absolute",
+                            top: 10,
+                            right: 10,
+                            width: 30,
+                            height: 30,
+                            borderRadius: 999,
+                            border: "1px solid rgba(255,255,255,0.28)",
+                            background: "rgba(15, 23, 42, 0.45)",
+                            backdropFilter: "blur(8px)",
+                            color: "#fff",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            cursor: "pointer",
+                          }}
+                        >
+                          {cameraOn ? <Camera size={13} /> : <CameraOff size={13} />}
+                        </button>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+              {/* Right Column: Messages + Composer move together smoothly */}
+              <motion.div
+                layout
+                style={{
+                  flex: 1,
+                  minWidth: 0,
+                  display: "flex",
+                  flexDirection: "column",
+                  height: "100%",
+                  overflow: "hidden",
+                }}
+              >
               {/* Conversation Messages */}
-              <div className="speaking-messages">
+              <div className="speaking-messages" style={{ flex: 1 }}>
                 {messages.map((msg) => (
                   <motion.div
                     key={msg.id}
@@ -787,12 +1261,88 @@ export function SpeakingStudio({
                     transition={{ type: "spring", stiffness: 400, damping: 32 }}
                     className={`chat-row ${msg.role}`}
                   >
+                    {msg.role === "assistant" && (
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: 8,
+                          marginBottom: 4,
+                        }}
+                      >
+                        <img
+                          src={activePersona.avatarUrl}
+                          alt={activePersona.name}
+                          style={{
+                            width: 26,
+                            height: 26,
+                            borderRadius: 999,
+                            objectFit: "cover",
+                            objectPosition: "center 20%",
+                            border: "1px solid var(--border-subtle)",
+                          }}
+                        />
+                        <span style={{ fontSize: 12, fontWeight: 700, color: "var(--ink-secondary)" }}>
+                          {activePersona.name}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => speakWithSync(msg.id, msg.content)}
+                          style={{
+                            border: "none",
+                            background: "transparent",
+                            color: speakingMsgId === msg.id ? "var(--accent)" : "var(--ink-muted)",
+                            cursor: "pointer",
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: 4,
+                            fontSize: 11.5,
+                            padding: "2px 6px",
+                            borderRadius: 6,
+                          }}
+                        >
+                          {speakingMsgId === msg.id ? (
+                            <>
+                              <Square size={11} fill="currentColor" />
+                              <span>停止朗读</span>
+                            </>
+                          ) : (
+                            <>
+                              <Volume2 size={13} />
+                              <span>同步朗读</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    )}
                     <div className={`chat-bubble ${msg.role}`}>
                       {msg.role === "assistant" && blindListening ? (
                         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                           <span style={{ fontSize: 13.5, color: "var(--ink-secondary)", fontStyle: "italic" }}>
-                            盲听模式已隐藏文本，点击右侧重听语音
+                            盲听模式已隐藏文本，点击上方按钮收听语音
                           </span>
+                        </div>
+                      ) : msg.role === "assistant" && speakingMsgId === msg.id ? (
+                        <div style={{ lineHeight: 1.65 }}>
+                          {msg.content.split(/(\s+)/).map((token, tIdx) => {
+                            if (/^\s+$/.test(token)) return token;
+                            const wordOrdinal = Math.floor(tIdx / 2) + 1;
+                            const isRevealed = wordOrdinal <= revealedWordCount;
+                            return (
+                              <span
+                                key={tIdx}
+                                style={{
+                                  display: "inline-block",
+                                  opacity: isRevealed ? 1 : 0.25,
+                                  filter: isRevealed ? "none" : "blur(0.5px)",
+                                  transform: isRevealed ? "translateY(0)" : "translateY(2px)",
+                                  transition: "opacity 0.22s ease, filter 0.22s ease, transform 0.22s ease",
+                                }}
+                              >
+                                {token}
+                              </span>
+                            );
+                          })}
                         </div>
                       ) : (
                         <div>{msg.content}</div>
@@ -923,7 +1473,16 @@ export function SpeakingStudio({
                     e.preventDefault();
                     void handleSendTurn();
                   }}
-                  style={{ display: "flex", alignItems: "flex-end", gap: 10 }}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 10,
+                    background: "#fff",
+                    border: "1px solid var(--border-subtle)",
+                    borderRadius: 18,
+                    padding: "6px 10px",
+                    boxShadow: "0 4px 16px rgba(15,23,42,0.04)",
+                  }}
                 >
                   <motion.button
                     whileTap={{ scale: 0.92 }}
@@ -972,6 +1531,8 @@ export function SpeakingStudio({
                     <Send size={16} />
                   </button>
                 </form>
+              </div>
+              </motion.div>
               </div>
             </>
           )}

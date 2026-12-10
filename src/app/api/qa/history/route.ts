@@ -1,88 +1,315 @@
 import { NextRequest, NextResponse } from "next/server";
 import { withUserDb } from "@/lib/auth";
-import { getDb } from "@/lib/db";
-import type { QANote } from "@/lib/types";
+import { getDb, mapSentenceNoteRow } from "@/lib/db";
+import { callLLM, hasConfiguredActiveProvider, LLMConfigError } from "@/lib/llm";
+import type { ChatTurn } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
-function mapQARow(row: Record<string, unknown>): QANote {
-  return {
-    id: Number(row.id),
-    selectedText: String(row.selected_text ?? ""),
-    contextSentence: String(row.context_sentence ?? ""),
-    question: String(row.question ?? ""),
-    answer: String(row.answer ?? ""),
-    sourcePage: String(row.source_page ?? ""),
-    createdAt: String(row.created_at ?? ""),
-  };
+export interface UnifiedQAItem {
+  uid: string; // "qa_12" | "note_5"
+  kind: "qa" | "reading";
+  rawId: number;
+  title: string;
+  selectedText: string;
+  contextSentence: string;
+  sourcePage: string;
+  turns: ChatTurn[];
+  createdAt: string;
+  updatedAt: string;
 }
 
 export async function GET(request: NextRequest) {
   return withUserDb(async () => {
     const db = getDb();
-    const q = (request.nextUrl.searchParams.get("q") || "").trim();
-    const rows = q
-      ? (db
-          .prepare(
-            `SELECT * FROM qa_history
-             WHERE selected_text LIKE ? OR question LIKE ? OR answer LIKE ? OR context_sentence LIKE ?
-             ORDER BY id DESC LIMIT 100`
-          )
-          .all(`%${q}%`, `%${q}%`, `%${q}%`, `%${q}%`) as Record<string, unknown>[])
-      : (db
-          .prepare("SELECT * FROM qa_history ORDER BY id DESC LIMIT 100")
-          .all() as Record<string, unknown>[]);
+    const q = (request.nextUrl.searchParams.get("q") || "").trim().toLowerCase();
 
-    return NextResponse.json({ notes: rows.map(mapQARow) });
+    const qaRows = db
+      .prepare("SELECT * FROM qa_history ORDER BY id DESC LIMIT 100")
+      .all() as Record<string, unknown>[];
+
+    const qaItems: UnifiedQAItem[] = qaRows.map((row) => {
+      const selected = String(row.selected_text ?? "");
+      const question = String(row.question ?? "");
+      const answer = String(row.answer ?? "");
+      const createdAt = String(row.created_at ?? "");
+      let turns: ChatTurn[] = [];
+      try {
+        const parsed = JSON.parse(answer);
+        if (Array.isArray(parsed)) {
+          turns = parsed as ChatTurn[];
+        }
+      } catch {
+        // plain text answer
+      }
+      if (turns.length === 0) {
+        turns = [
+          { role: "user", content: question, timestamp: createdAt },
+          { role: "assistant", content: answer, timestamp: createdAt },
+        ];
+      }
+      return {
+        uid: `qa_${Number(row.id)}`,
+        kind: "qa",
+        rawId: Number(row.id),
+        title: selected || question.slice(0, 40),
+        selectedText: selected,
+        contextSentence: String(row.context_sentence ?? ""),
+        sourcePage: String(row.source_page ?? "") || "自由提问",
+        turns,
+        createdAt,
+        updatedAt: createdAt,
+      };
+    });
+
+    // Also include all Reading & Grammar sentence_notes so the user's 14+ reading Q&As appear seamlessly
+    const noteRows = db
+      .prepare("SELECT * FROM sentence_notes ORDER BY updated_at DESC, id DESC LIMIT 100")
+      .all() as Record<string, unknown>[];
+
+    const readingItems: UnifiedQAItem[] = noteRows.map((row) => {
+      const note = mapSentenceNoteRow(row);
+      const initialSummary = [
+        note.analysis.translation ? `**译文**：${note.analysis.translation}` : "",
+        note.analysis.skeleton?.summary
+          ? `**核心结构**：${note.analysis.skeleton.summary}`
+          : "",
+      ]
+        .filter(Boolean)
+        .join("\n\n");
+
+      const turns: ChatTurn[] = [
+        {
+          role: "user",
+          content: `解析句子：${note.sentence}`,
+          timestamp: note.createdAt,
+        },
+        ...(initialSummary
+          ? [{ role: "assistant" as const, content: initialSummary, timestamp: note.createdAt }]
+          : []),
+        ...note.chatHistory,
+      ];
+
+      return {
+        uid: `note_${note.id}`,
+        kind: "reading",
+        rawId: note.id,
+        title: note.sentence.slice(0, 48),
+        selectedText: note.sentence,
+        contextSentence: "",
+        sourcePage: "阅读解析",
+        turns,
+        createdAt: note.createdAt,
+        updatedAt: note.updatedAt || note.createdAt,
+      };
+    });
+
+    let all = [...qaItems, ...readingItems].sort((a, b) =>
+      (b.updatedAt || b.createdAt).localeCompare(a.updatedAt || a.createdAt)
+    );
+
+    if (q) {
+      all = all.filter(
+        (item) =>
+          item.title.toLowerCase().includes(q) ||
+          item.selectedText.toLowerCase().includes(q) ||
+          item.contextSentence.toLowerCase().includes(q) ||
+          item.turns.some((t) => t.content.toLowerCase().includes(q))
+      );
+    }
+
+    return NextResponse.json({ items: all });
   });
 }
 
 export async function POST(request: NextRequest) {
   return withUserDb(async () => {
-    const body = (await request.json()) as {
-      selectedText?: string;
-      contextSentence?: string;
-      question?: string;
-      answer?: string;
-      sourcePage?: string;
-    };
+    try {
+      const body = (await request.json()) as {
+        // Archive mode (from GlobalSelectionPopover)
+        selectedText?: string;
+        contextSentence?: string;
+        question?: string;
+        answer?: string;
+        sourcePage?: string;
+        // Interactive AI Chat mode (from AI 问答 page)
+        askAI?: boolean;
+        uid?: string;
+      };
 
-    const question = (body.question || "").trim();
-    const answer = (body.answer || "").trim();
-    if (!question || !answer) {
-      return NextResponse.json({ error: "问题和回答不能为空" }, { status: 400 });
-    }
+      const db = getDb();
 
-    const db = getDb();
-    const result = db
-      .prepare(
-        `INSERT INTO qa_history (selected_text, context_sentence, question, answer, source_page)
-         VALUES (?, ?, ?, ?, ?)`
-      )
-      .run(
-        (body.selectedText || "").trim(),
-        (body.contextSentence || "").trim(),
-        question,
-        answer,
-        (body.sourcePage || "").trim()
+      // Mode 1: Direct AI Q&A or Follow-up
+      if (body.askAI) {
+        const question = (body.question || "").trim();
+        if (!question) {
+          return NextResponse.json({ error: "请输入你的问题" }, { status: 400 });
+        }
+
+        if (!hasConfiguredActiveProvider()) {
+          return NextResponse.json(
+            { error: "尚未配置大模型 API Key，请前往「模型与设置」配置" },
+            { status: 400 }
+          );
+        }
+
+        const now = new Date().toISOString();
+
+        // Follow-up on an existing reading sentence_note
+        if (body.uid?.startsWith("note_")) {
+          const noteId = Number(body.uid.replace("note_", ""));
+          const row = db
+            .prepare("SELECT * FROM sentence_notes WHERE id = ?")
+            .get(noteId) as Record<string, unknown> | undefined;
+          if (!row) {
+            return NextResponse.json({ error: "未找到该阅读记录" }, { status: 404 });
+          }
+          const note = mapSentenceNoteRow(row);
+          const historyMsgs = note.chatHistory.slice(-8).map((t) => ({
+            role: t.role,
+            content: t.content,
+          }));
+          const answer = await callLLM(
+            [
+              {
+                role: "system",
+                content:
+                  "You are a clear, sharp English tutor for Chinese learners. Answer concisely in Chinese with natural English examples.",
+              },
+              {
+                role: "user",
+                content: `Target sentence: "${note.sentence}"\nSummary: ${note.analysis.skeleton.summary}`,
+              },
+              ...historyMsgs,
+              { role: "user", content: question },
+            ],
+            { temperature: 0.55, maxTokens: 1000 }
+          );
+          const updated: ChatTurn[] = [
+            ...note.chatHistory,
+            { role: "user", content: question, timestamp: now },
+            { role: "assistant", content: answer, timestamp: now },
+          ];
+          db.prepare(
+            "UPDATE sentence_notes SET chat_history_json = ?, updated_at = datetime('now') WHERE id = ?"
+          ).run(JSON.stringify(updated), noteId);
+          return NextResponse.json({ uid: body.uid, answer });
+        }
+
+        // Follow-up on an existing qa_history item
+        if (body.uid?.startsWith("qa_")) {
+          const qaId = Number(body.uid.replace("qa_", ""));
+          const row = db
+            .prepare("SELECT * FROM qa_history WHERE id = ?")
+            .get(qaId) as Record<string, unknown> | undefined;
+          if (!row) {
+            return NextResponse.json({ error: "未找到该问答记录" }, { status: 404 });
+          }
+          let prevTurns: ChatTurn[] = [];
+          const rawAnswer = String(row.answer ?? "");
+          try {
+            const parsed = JSON.parse(rawAnswer);
+            if (Array.isArray(parsed)) prevTurns = parsed as ChatTurn[];
+          } catch {
+            prevTurns = [
+              { role: "user", content: String(row.question ?? ""), timestamp: String(row.created_at ?? now) },
+              { role: "assistant", content: rawAnswer, timestamp: String(row.created_at ?? now) },
+            ];
+          }
+          const answer = await callLLM(
+            [
+              {
+                role: "system",
+                content:
+                  "You are a clear, sharp English learning assistant for Chinese learners. Answer concisely in Chinese with practical English examples.",
+              },
+              ...prevTurns.slice(-8).map((t) => ({ role: t.role, content: t.content })),
+              { role: "user", content: question },
+            ],
+            { temperature: 0.55, maxTokens: 1000 }
+          );
+          const nextTurns: ChatTurn[] = [
+            ...prevTurns,
+            { role: "user", content: question, timestamp: now },
+            { role: "assistant", content: answer, timestamp: now },
+          ];
+          db.prepare("UPDATE qa_history SET answer = ? WHERE id = ?").run(
+            JSON.stringify(nextTurns),
+            qaId
+          );
+          return NextResponse.json({ uid: body.uid, answer });
+        }
+
+        // Brand-new standalone AI Q&A conversation
+        const answer = await callLLM(
+          [
+            {
+              role: "system",
+              content:
+                "You are Verba AI, a sharp, friendly English learning assistant (vocabulary, grammar, writing, translation, nuances) for Chinese learners. Answer clearly in Chinese with crisp English examples.",
+            },
+            { role: "user", content: question },
+          ],
+          { temperature: 0.6, maxTokens: 1100 }
+        );
+        const turns: ChatTurn[] = [
+          { role: "user", content: question, timestamp: now },
+          { role: "assistant", content: answer, timestamp: now },
+        ];
+        const result = db
+          .prepare(
+            `INSERT INTO qa_history (selected_text, context_sentence, question, answer, source_page)
+             VALUES (?, '', ?, ?, '自由提问')`
+          )
+          .run(question.slice(0, 40), question, JSON.stringify(turns));
+
+        return NextResponse.json({
+          uid: `qa_${Number(result.lastInsertRowid)}`,
+          answer,
+        });
+      }
+
+      // Mode 2: Archive from GlobalSelectionPopover
+      const question = (body.question || "").trim();
+      const answer = (body.answer || "").trim();
+      if (!question || !answer) {
+        return NextResponse.json({ error: "问题和回答不能为空" }, { status: 400 });
+      }
+      const result = db
+        .prepare(
+          `INSERT INTO qa_history (selected_text, context_sentence, question, answer, source_page)
+           VALUES (?, ?, ?, ?, ?)`
+        )
+        .run(
+          (body.selectedText || "").trim(),
+          (body.contextSentence || "").trim(),
+          question,
+          answer,
+          (body.sourcePage || "全站浮窗").trim()
+        );
+
+      return NextResponse.json({ uid: `qa_${Number(result.lastInsertRowid)}` });
+    } catch (err) {
+      if (err instanceof LLMConfigError) {
+        return NextResponse.json({ error: err.message }, { status: 400 });
+      }
+      return NextResponse.json(
+        { error: err instanceof Error ? err.message : "问答请求失败" },
+        { status: 500 }
       );
-
-    const row = db
-      .prepare("SELECT * FROM qa_history WHERE id = ?")
-      .get(Number(result.lastInsertRowid)) as Record<string, unknown>;
-
-    return NextResponse.json({ note: mapQARow(row) });
+    }
   });
 }
 
 export async function DELETE(request: NextRequest) {
   return withUserDb(async () => {
-    const id = Number(request.nextUrl.searchParams.get("id"));
-    if (!id) {
-      return NextResponse.json({ error: "缺少 id" }, { status: 400 });
-    }
+    const uid = request.nextUrl.searchParams.get("uid") || "";
     const db = getDb();
-    db.prepare("DELETE FROM qa_history WHERE id = ?").run(id);
+    if (uid.startsWith("qa_")) {
+      db.prepare("DELETE FROM qa_history WHERE id = ?").run(Number(uid.replace("qa_", "")));
+    } else if (uid.startsWith("note_")) {
+      db.prepare("DELETE FROM sentence_notes WHERE id = ?").run(Number(uid.replace("note_", "")));
+    }
     return NextResponse.json({ ok: true });
   });
 }

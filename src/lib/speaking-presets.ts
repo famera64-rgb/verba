@@ -5,6 +5,8 @@ export interface SpeakingPersona {
   tagline: string;
   accent: "en-GB" | "en-US";
   voice: string;
+  simliFaceId: string;
+  avatarUrl: string;
   avatarBg: string;
   initials: string;
   stylePrompt: string;
@@ -60,48 +62,56 @@ export const CEFR_LEVELS: CEFRLevelOption[] = [
 
 export const SPEAKING_PERSONAS: SpeakingPersona[] = [
   {
-    id: "emma",
-    name: "Emma",
+    id: "anna",
+    name: "Anna",
     role: "温柔英音导师",
     tagline: "耐心引导 · 擅长纠错与润色",
     accent: "en-GB",
     voice: "en-GB-SoniaNeural",
+    simliFaceId: "14c60d62-6ebf-424d-b626-1f4f91c33b04",
+    avatarUrl: "/avatars/anna.jpg",
     avatarBg: "linear-gradient(135deg, #2f6f5e 0%, #52a38b 100%)",
-    initials: "EM",
-    stylePrompt: "You are Emma, a warm, patient British English coach. Speak naturally in British English and gently guide the learner.",
+    initials: "AN",
+    stylePrompt: "You are Anna, a warm, patient British English coach. Speak naturally in British English and gently guide the learner.",
   },
   {
-    id: "liam",
-    name: "Liam",
-    role: "美式职场面试官",
-    tagline: "专业干练 · 商务与面试实战",
+    id: "lukas",
+    name: "Lukas",
+    role: "美式职场导师",
+    tagline: "轻松专业 · 商务与生活实战",
     accent: "en-US",
     voice: "en-US-GuyNeural",
+    simliFaceId: "a36d66df-a23d-4569-996b-d0e990019857",
+    avatarUrl: "/avatars/lukas.jpg",
     avatarBg: "linear-gradient(135deg, #1e3a5f 0%, #3b6ea5 100%)",
-    initials: "LI",
-    stylePrompt: "You are Liam, a sharp, friendly American hiring manager and workplace mentor. Keep responses concise and professional.",
+    initials: "LU",
+    stylePrompt: "You are Lukas, a sharp, friendly American workplace mentor and conversational partner. Keep responses concise and natural.",
   },
   {
-    id: "chloe",
-    name: "Chloe",
+    id: "sara",
+    name: "Sara",
     role: "活泼美音朋友",
-    tagline: "轻松闲聊 · 地道美式口语",
+    tagline: "自然闲聊 · 地道美式表达",
     accent: "en-US",
     voice: "en-US-AriaNeural",
+    simliFaceId: "f735e62c-dce7-4c0b-8e85-1c7e21774c45",
+    avatarUrl: "/avatars/sara.jpg",
     avatarBg: "linear-gradient(135deg, #b45309 0%, #e08e45 100%)",
-    initials: "CH",
-    stylePrompt: "You are Chloe, an upbeat, expressive American friend. Use casual, authentic everyday expressions and keep the chat fun.",
+    initials: "SA",
+    stylePrompt: "You are Sara, an upbeat, expressive American friend. Use casual, authentic everyday expressions and keep the chat fun.",
   },
   {
-    id: "oliver",
-    name: "Oliver",
-    role: "学术思辨伙伴",
-    tagline: "深度讨论 · 逻辑与观点拓展",
+    id: "jordan",
+    name: "Jordan",
+    role: "面试与思辨伙伴",
+    tagline: "逻辑清晰 · 面试与深度讨论",
     accent: "en-GB",
     voice: "en-GB-RyanNeural",
+    simliFaceId: "3dcb9c78-8822-4e6e-913f-b629c602524a",
+    avatarUrl: "/avatars/jordan.jpg",
     avatarBg: "linear-gradient(135deg, #4c1d95 0%, #7c3aed 100%)",
-    initials: "OL",
-    stylePrompt: "You are Oliver, a thoughtful British academic tutor who loves exploring ideas, technology, and society in depth.",
+    initials: "JO",
+    stylePrompt: "You are Jordan, a thoughtful, articulate English interviewer and discussion partner who helps learners express ideas clearly.",
   },
 ];
 
@@ -111,7 +121,7 @@ export const SPEAKING_SCENARIOS: SpeakingScenario[] = [
     title: "咖啡店点单",
     subtitle: "日常高频 · 轻松热身",
     topic: "Ordering coffee and pastries at a cozy café, customizing milk and sweetness",
-    defaultPersonaId: "chloe",
+    defaultPersonaId: "sara",
     starters: [
       "Hi! Could I get an iced oat latte with less ice, please?",
       "What's your most popular drink here today?",
@@ -123,7 +133,7 @@ export const SPEAKING_SCENARIOS: SpeakingScenario[] = [
     title: "外企英文面试",
     subtitle: "自我介绍 · 项目亮点",
     topic: "A friendly English job interview covering self-introduction, strengths, and teamwork",
-    defaultPersonaId: "liam",
+    defaultPersonaId: "jordan",
     starters: [
       "Hi, thanks for having me! I'd love to briefly introduce my background.",
       "One project I'm really proud of is when I led a cross-team launch.",
@@ -135,7 +145,7 @@ export const SPEAKING_SCENARIOS: SpeakingScenario[] = [
     title: "出国旅行 · 酒店入住",
     subtitle: "机场海关 · 办理入住",
     topic: "Checking into a hotel abroad, asking about Wi-Fi, breakfast, and local recommendations",
-    defaultPersonaId: "emma",
+    defaultPersonaId: "anna",
     starters: [
       "Hello, I have a reservation under my name for three nights.",
       "Could you let me know what time breakfast is served?",
@@ -147,7 +157,7 @@ export const SPEAKING_SCENARIOS: SpeakingScenario[] = [
     title: "周末日常闲聊",
     subtitle: "兴趣爱好 · 电影与生活",
     topic: "Casual weekend catch-up with a friend about movies, hobbies, and plans",
-    defaultPersonaId: "chloe",
+    defaultPersonaId: "sara",
     starters: [
       "Hey! How was your weekend? Did you do anything fun?",
       "I just watched a great movie last night and I can't stop thinking about it.",
@@ -159,7 +169,7 @@ export const SPEAKING_SCENARIOS: SpeakingScenario[] = [
     title: "职场站会同步",
     subtitle: "进度汇报 · 提出建议",
     topic: "A short workplace team sync discussing progress, blockers, and next steps",
-    defaultPersonaId: "liam",
+    defaultPersonaId: "lukas",
     starters: [
       "Quick update from my side: I finished the main draft this morning.",
       "I ran into a small blocker and would love your input on it.",
@@ -171,7 +181,7 @@ export const SPEAKING_SCENARIOS: SpeakingScenario[] = [
     title: "科技与 AI 观点讨论",
     subtitle: "深度表达 · 逻辑思辨",
     topic: "Discussing how AI is changing learning, work, and creativity",
-    defaultPersonaId: "oliver",
+    defaultPersonaId: "jordan",
     starters: [
       "I think AI is a great assistant, as long as we keep thinking critically.",
       "Do you think AI will replace more jobs or create new ones?",

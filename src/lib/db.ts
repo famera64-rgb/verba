@@ -26,7 +26,7 @@ const DB_DIR = path.join(process.cwd(), "data");
 const DB_PATH = path.join(DB_DIR, "verba.db");
 const USERS_DB_DIR = path.join(DB_DIR, "users");
 
-const SCHEMA_VERSION = 4;
+const SCHEMA_VERSION = 5;
 
 declare global {
   var __verbaDb: DatabaseSync | undefined;
@@ -249,6 +249,21 @@ function initSchema(db: DatabaseSync) {
     );
   `);
 
+  // Safe column migrations for speaking_sessions
+  const speakingCols = db
+    .prepare("PRAGMA table_info(speaking_sessions)")
+    .all() as Array<{ name: string }>;
+  const colNames = new Set(speakingCols.map((c) => c.name));
+  if (!colNames.has("persona_id")) {
+    db.exec("ALTER TABLE speaking_sessions ADD COLUMN persona_id TEXT NOT NULL DEFAULT 'anna'");
+  }
+  if (!colNames.has("cefr_level")) {
+    db.exec("ALTER TABLE speaking_sessions ADD COLUMN cefr_level TEXT NOT NULL DEFAULT 'B2'");
+  }
+  if (!colNames.has("practice_mode")) {
+    db.exec("ALTER TABLE speaking_sessions ADD COLUMN practice_mode TEXT NOT NULL DEFAULT 'practice'");
+  }
+
   // Seed vocabulary if empty
   const wordCount = db
     .prepare("SELECT COUNT(*) as count FROM words")
@@ -444,6 +459,9 @@ export function mapSpeakingSessionRow(
     topic: String(row.topic ?? ""),
     targetWords: safeJsonParse<string[]>(row.target_words_json, []),
     articleId: row.article_id ? Number(row.article_id) : null,
+    personaId: String(row.persona_id || "anna"),
+    cefrLevel: String(row.cefr_level || "B2"),
+    practiceMode: row.practice_mode === "free" ? "free" : "practice",
     createdAt: String(row.created_at ?? ""),
     updatedAt: String(row.updated_at ?? ""),
     messageCount:

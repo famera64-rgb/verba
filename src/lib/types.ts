@@ -166,6 +166,9 @@ export interface SpeakingSession {
   topic: string;
   targetWords: string[];
   articleId: number | null;
+  personaId?: string;
+  cefrLevel?: string;
+  practiceMode?: "practice" | "free";
   createdAt: string;
   updatedAt: string;
   messageCount?: number;

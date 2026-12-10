@@ -132,17 +132,40 @@ Return ONLY valid JSON matching this exact schema:
             ...recentTurns,
             { role: "user", content: userText },
           ],
-          { jsonMode: true, temperature: 0.65, maxTokens: 1200 }
+          { jsonMode: true, temperature: 0.65, maxTokens: 1800 }
         );
 
-        const parsed = extractJSON<{
-          reply: string;
+        let parsed: {
+          reply?: string;
           replyZh?: string;
-          feedback: SpeakingFeedback;
-        }>(raw);
+          feedback?: SpeakingFeedback;
+        } = {};
+        try {
+          parsed = extractJSON<{
+            reply?: string;
+            replyZh?: string;
+            feedback?: SpeakingFeedback;
+          }>(raw);
+        } catch {
+          // Rescue fields via regex if the LLM produced slightly malformed JSON
+          const replyMatch = raw.match(/"reply"\s*:\s*"((?:[^"\\]|\\.)*)"/);
+          const replyZhMatch = raw.match(/"replyZh"\s*:\s*"((?:[^"\\]|\\.)*)"/);
+          parsed = {
+            reply: replyMatch
+              ? replyMatch[1].replace(/\\"/g, '"').replace(/\\n/g, "\n")
+              : raw.replace(/```[\s\S]*?```/g, "").replace(/[{}"]/g, "").trim(),
+            replyZh: replyZhMatch
+              ? replyZhMatch[1].replace(/\\"/g, '"').replace(/\\n/g, "\n")
+              : "",
+          };
+        }
 
-        reply = parsed.reply?.trim() || "Interesting perspective! Could you elaborate a bit more on that?";
-        replyZh = parsed.replyZh?.trim() || "";
+        reply =
+          parsed.reply?.trim() ||
+          "I'm doing great, thanks for asking! What would you like to talk about today?";
+        replyZh =
+          parsed.replyZh?.trim() ||
+          (parsed.reply ? "" : "我很好，谢谢关心！今天你想聊点什么？");
         feedback = parsed.feedback ?? {
           hasError: false,
           corrected: userText,

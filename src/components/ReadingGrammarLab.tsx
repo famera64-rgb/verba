@@ -145,10 +145,26 @@ export function ReadingGrammarLab({
 
   // Modals & Drawers
   const [genOpen, setGenOpen] = useState(false);
-  const [genTopic, setGenTopic] = useState("Technology, Urban Life & Sustainability");
-  const [genBand, setGenBand] = useState("Band 7.5");
+  const [genTopic, setGenTopic] = useState("Artificial Intelligence & Future of Work");
+  const [genCustomTopicOpen, setGenCustomTopicOpen] = useState(false);
+  const [genBand, setGenBand] = useState("B2");
+  const [genWordCount, setGenWordCount] = useState<"150" | "280" | "450">("280");
+  const [selectedGenWords, setSelectedGenWords] = useState<string[]>([]);
+  const [availableGenWords, setAvailableGenWords] = useState<string[]>([]);
   const [genWordsText, setGenWordsText] = useState("");
   const [genBusy, setGenBusy] = useState(false);
+
+  useEffect(() => {
+    if (!genOpen) return;
+    apiFetch("/api/vocab?limit=16")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { words?: Array<{ word: string }> } | null) => {
+        if (data?.words && data.words.length > 0) {
+          setAvailableGenWords(data.words.slice(0, 14).map((w) => w.word));
+        }
+      })
+      .catch(() => {});
+  }, [genOpen]);
 
   const [pasteOpen, setPasteOpen] = useState(false);
   const [pasteTitle, setPasteTitle] = useState("");
@@ -555,17 +571,18 @@ export function ReadingGrammarLab({
   const handleGenerateArticle = async (demoMode = false) => {
     setGenBusy(true);
     try {
-      const words = genWordsText
+      const extraWords = genWordsText
         .split(/[,，\n]+/)
         .map((w) => w.trim())
         .filter(Boolean);
+      const words = Array.from(new Set([...selectedGenWords, ...extraWords]));
 
       const res = await apiFetch("/api/articles/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           words,
-          topic: genTopic,
+          topic: `${genTopic} (target length around ${genWordCount} words)`,
           band: genBand,
           demoMode,
         }),
@@ -769,16 +786,16 @@ export function ReadingGrammarLab({
             <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
               <VerbaSelect
                 size="sm"
-                width={118}
+                width={126}
                 value={libraryBandFilter}
                 onChange={setLibraryBandFilter}
                 ariaLabel="按难度筛选文章"
                 options={[
                   { value: "all", label: "全部难度" },
-                  { value: "Band 6.5", label: "Band 6.5" },
-                  { value: "Band 7.0", label: "Band 7.0" },
-                  { value: "Band 7.5", label: "Band 7.5" },
-                  { value: "Band 8.0", label: "Band 8.0" },
+                  { value: "A1-A2", label: "A1–A2 入门" },
+                  { value: "B1", label: "B1 进阶" },
+                  { value: "B2", label: "B2 流利" },
+                  { value: "C1-C2", label: "C1–C2 精通" },
                 ]}
               />
               <div style={{ position: "relative", width: 200 }}>
@@ -2068,42 +2085,43 @@ export function ReadingGrammarLab({
 
               <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
                 <div>
-                  <label style={{ fontSize: 13, fontWeight: 650, display: "block", marginBottom: 6 }}>
-                    指定融入的词汇（可点选或手动补充，留空则自动读取今日已学词）
-                  </label>
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 8 }}>
-                    {["sustainable", "ubiquitous", "mitigate", "foster", "resilience", "pragmatic", "catalyst", "nuance"].map(
-                      (w) => {
-                        const selected = genWordsText
-                          .split(/[,，\s]+/)
-                          .map((s) => s.trim().toLowerCase())
-                          .includes(w);
-                        return (
-                          <button
-                            key={w}
-                            type="button"
-                            className={`filter-pill ${selected ? "active" : ""}`}
-                            style={{ fontSize: 12, padding: "4px 10px" }}
-                            onClick={() => {
-                              const list = genWordsText
-                                .split(/[,，\s]+/)
-                                .map((s) => s.trim())
-                                .filter(Boolean);
-                              const next = selected
-                                ? list.filter((item) => item.toLowerCase() !== w)
-                                : [...list, w];
-                              setGenWordsText(next.join(", "));
-                            }}
-                          >
-                            {selected ? `✓ ${w}` : `+ ${w}`}
-                          </button>
-                        );
-                      }
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
+                    <label style={{ fontSize: 13, fontWeight: 650 }}>
+                      选择融入的词汇（不选则自动用今日已学词）
+                    </label>
+                    {selectedGenWords.length > 0 && (
+                      <span style={{ fontSize: 11.5, color: "var(--accent)", fontWeight: 600 }}>
+                        已选 {selectedGenWords.length} 词
+                      </span>
                     )}
+                  </div>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 8 }}>
+                    {(availableGenWords.length > 0
+                      ? availableGenWords
+                      : ["sustainable", "ubiquitous", "mitigate", "foster", "resilience", "pragmatic"]
+                    ).map((w) => {
+                      const selected = selectedGenWords.includes(w);
+                      return (
+                        <button
+                          key={w}
+                          type="button"
+                          className={`filter-pill ${selected ? "active" : ""}`}
+                          style={{ fontSize: 12, padding: "4px 10px" }}
+                          onClick={() =>
+                            setSelectedGenWords((prev) =>
+                              selected ? prev.filter((item) => item !== w) : [...prev, w]
+                            )
+                          }
+                        >
+                          {selected ? `✓ ${w}` : w}
+                        </button>
+                      );
+                    })}
                   </div>
                   <input
                     className="input"
-                    placeholder="例如：mitigate, sustainable, ubiquitous, foster"
+                    style={{ fontSize: 12.5, padding: "7px 11px" }}
+                    placeholder="+ 额外手动补充词汇（可选，用逗号隔开）"
                     value={genWordsText}
                     onChange={(e) => setGenWordsText(e.target.value)}
                   />
@@ -2111,9 +2129,9 @@ export function ReadingGrammarLab({
 
                 <div>
                   <label style={{ fontSize: 13, fontWeight: 650, display: "block", marginBottom: 6 }}>
-                    文章话题方向（点选或自定义）
+                    文章话题方向
                   </label>
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 8 }}>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                     {[
                       { label: "科技与 AI", value: "Artificial Intelligence & Future of Work" },
                       { label: "职场沟通", value: "Workplace Communication & Productivity" },
@@ -2126,38 +2144,82 @@ export function ReadingGrammarLab({
                       <button
                         key={t.label}
                         type="button"
-                        className={`filter-pill ${genTopic === t.value ? "active" : ""}`}
-                        style={{ fontSize: 12, padding: "4px 10px" }}
-                        onClick={() => setGenTopic(t.value)}
+                        className={`filter-pill ${!genCustomTopicOpen && genTopic === t.value ? "active" : ""}`}
+                        style={{ fontSize: 12, padding: "5px 11px" }}
+                        onClick={() => {
+                          setGenCustomTopicOpen(false);
+                          setGenTopic(t.value);
+                        }}
                       >
                         {t.label}
                       </button>
                     ))}
+                    <button
+                      type="button"
+                      className={`filter-pill ${genCustomTopicOpen ? "active" : ""}`}
+                      style={{ fontSize: 12, padding: "5px 11px" }}
+                      onClick={() => setGenCustomTopicOpen((v) => !v)}
+                    >
+                      + 自定义
+                    </button>
                   </div>
-                </div>
-
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 160px", gap: 10 }}>
-                  <div>
+                  {genCustomTopicOpen && (
                     <input
                       className="input"
-                      placeholder="也可输入任意自定义话题..."
+                      style={{ marginTop: 8, fontSize: 13 }}
+                      placeholder="输入你想读的任意英文或中文话题..."
                       value={genTopic}
                       onChange={(e) => setGenTopic(e.target.value)}
                     />
-                  </div>
+                  )}
+                </div>
+
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
                   <div>
-                    <VerbaSelect
-                      width="100%"
-                      value={genBand}
-                      onChange={setGenBand}
-                      ariaLabel="选择文章英语难度"
-                      options={[
-                        { value: "A1-A2", label: "A1–A2 入门" },
-                        { value: "B1", label: "B1 进阶" },
-                        { value: "B2", label: "B2 流利" },
-                        { value: "C1-C2", label: "C1–C2 精通" },
-                      ]}
-                    />
+                    <label style={{ fontSize: 13, fontWeight: 650, display: "block", marginBottom: 6 }}>
+                      英语难度
+                    </label>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                      {[
+                        { value: "A1-A2", label: "A1–A2" },
+                        { value: "B1", label: "B1" },
+                        { value: "B2", label: "B2" },
+                        { value: "C1-C2", label: "C1–C2" },
+                      ].map((lvl) => (
+                        <button
+                          key={lvl.value}
+                          type="button"
+                          className={`filter-pill ${genBand === lvl.value ? "active" : ""}`}
+                          style={{ fontSize: 12, padding: "5px 10px" }}
+                          onClick={() => setGenBand(lvl.value)}
+                        >
+                          {lvl.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label style={{ fontSize: 13, fontWeight: 650, display: "block", marginBottom: 6 }}>
+                      文章字数
+                    </label>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                      {[
+                        { value: "150" as const, label: "短篇 ~150词" },
+                        { value: "280" as const, label: "标准 ~280词" },
+                        { value: "450" as const, label: "长篇 ~450词" },
+                      ].map((wc) => (
+                        <button
+                          key={wc.value}
+                          type="button"
+                          className={`filter-pill ${genWordCount === wc.value ? "active" : ""}`}
+                          style={{ fontSize: 12, padding: "5px 10px" }}
+                          onClick={() => setGenWordCount(wc.value)}
+                        >
+                          {wc.label}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
 

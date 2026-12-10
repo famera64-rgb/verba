@@ -201,15 +201,15 @@ Return JSON:
 
     const res = db
       .prepare(
-        `INSERT INTO speaking_sessions (title, mode, topic, target_words_json, article_id)
-         VALUES (?, ?, ?, ?, ?)`
+        `INSERT INTO speaking_sessions (title, mode, topic, target_words_json, article_id, persona_id, cefr_level, practice_mode)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
       )
       .run(
         title,
         mode,
         topic,
         JSON.stringify(targetWords),
-        body.articleId ?? null
+        body.articleId ?? null, String((body as Record<string, unknown>).personaId || 'anna'), String((body as Record<string, unknown>).cefrLevel || 'B2'), (body as Record<string, unknown>).practiceMode === 'free' ? 'free' : 'practice'
       );
 
     const sessionId = Number(res.lastInsertRowid);

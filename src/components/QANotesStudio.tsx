@@ -1,46 +1,69 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
-  BookMarked,
   Loader2,
-  MessageSquareText,
+  MessageSquarePlus,
   Search,
+  Send,
+  Sparkles,
   Trash2,
   Volume2,
 } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import { speakEnglish } from "@/lib/speech";
-import type { QANote } from "@/lib/types";
+import type { ChatTurn } from "@/lib/types";
 import { FormattedAIText } from "./ui/FormattedAIText";
 import { useToast } from "./ToastProvider";
+
+interface UnifiedQAItem {
+  uid: string;
+  kind: "qa" | "reading";
+  rawId: number;
+  title: string;
+  selectedText: string;
+  contextSentence: string;
+  sourcePage: string;
+  turns: ChatTurn[];
+  createdAt: string;
+  updatedAt: string;
+}
 
 interface QANotesStudioProps {
   accent: "en-GB" | "en-US";
 }
 
+const QUICK_PROMPTS = [
+  "affect 和 effect 在实际句子里怎么快速区分？",
+  "帮我用 B2 水平润色一句英文邮件表达",
+  "英语里虚拟语气最常用的 3 种句型是什么？",
+  "recommend 后面什么时候用 doing，什么时候用 that 从句？",
+];
+
 export function QANotesStudio({ accent }: QANotesStudioProps) {
   const { pushToast } = useToast();
-  const [notes, setNotes] = useState<QANote[]>([]);
+  const [items, setItems] = useState<UnifiedQAItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
-  const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [activeUid, setActiveUid] = useState<string | null>(null);
+  const [input, setInput] = useState("");
+  const [sending, setSending] = useState(false);
+  const endRef = useRef<HTMLDivElement | null>(null);
 
-  const loadNotes = useCallback(async (q = "") => {
-    setLoading(true);
+  const loadItems = useCallback(async (q = "", keepUid?: string | null) => {
     try {
       const url = q.trim()
         ? `/api/qa/history?q=${encodeURIComponent(q.trim())}`
         : "/api/qa/history";
       const res = await apiFetch(url);
       if (res.ok) {
-        const data = (await res.json()) as { notes?: QANote[] };
-        const list = data.notes ?? [];
-        setNotes(list);
-        setSelectedId((prev) =>
-          prev && list.some((n) => n.id === prev) ? prev : list[0]?.id ?? null
-        );
+        const data = (await res.json()) as { items?: UnifiedQAItem[] };
+        const list = data.items ?? [];
+        setItems(list);
+        if (keepUid !== undefined) {
+          setActiveUid(keepUid);
+        }
       }
     } finally {
       setLoading(false);
@@ -48,326 +71,390 @@ export function QANotesStudio({ accent }: QANotesStudioProps) {
   }, []);
 
   useEffect(() => {
-    void loadNotes();
-  }, [loadNotes]);
+    void loadItems();
+  }, [loadItems]);
 
-  const handleDelete = async (id: number) => {
-    const res = await apiFetch(`/api/qa/history?id=${id}`, { method: "DELETE" });
-    if (res.ok) {
-      setNotes((prev) => {
-        const next = prev.filter((n) => n.id !== id);
-        if (selectedId === id) setSelectedId(next[0]?.id ?? null);
-        return next;
+  const activeItem = items.find((i) => i.uid === activeUid) ?? null;
+
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [activeItem?.turns.length]);
+
+  const handleSend = async (overrideText?: string) => {
+    const q = (overrideText ?? input).trim();
+    if (!q || sending) return;
+    setSending(true);
+    setInput("");
+    try {
+      const res = await apiFetch("/api/qa/history", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          askAI: true,
+          uid: activeUid ?? undefined,
+          question: q,
+        }),
       });
-      pushToast("已删除该条问答记录", "info");
+      const data = (await res.json()) as { uid?: string; error?: string };
+      if (!res.ok) {
+        pushToast(data.error || "提问失败，请检查模型配置", "error");
+        setInput(q);
+        return;
+      }
+      await loadItems(query, data.uid ?? activeUid);
+    } finally {
+      setSending(false);
     }
   };
 
-  const activeNote = notes.find((n) => n.id === selectedId) ?? null;
+  const handleDelete = async (uid: string) => {
+    const res = await apiFetch(`/api/qa/history?uid=${encodeURIComponent(uid)}`, {
+      method: "DELETE",
+    });
+    if (res.ok) {
+      setItems((prev) => prev.filter((i) => i.uid !== uid));
+      if (activeUid === uid) setActiveUid(null);
+      pushToast("已删除该条问答", "info");
+    }
+  };
 
   return (
-    <div style={{ maxWidth: 1120, margin: "0 auto", padding: "28px 24px 64px" }}>
-      <div
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "272px minmax(0, 1fr)",
+        height: "100%",
+        minHeight: "calc(100vh - 24px)",
+        background: "var(--bg-canvas)",
+      }}
+    >
+      {/* Left History Sidebar */}
+      <aside
         style={{
+          borderRight: "1px solid var(--border-subtle)",
+          background: "rgba(255,255,255,0.65)",
           display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          flexWrap: "wrap",
-          gap: 14,
-          marginBottom: 22,
+          flexDirection: "column",
+          height: "100%",
+          overflow: "hidden",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <MessageSquareText size={22} style={{ color: "var(--accent)" }} />
-          <h1
+        <div style={{ padding: "16px 14px 12px", borderBottom: "1px solid var(--border-subtle)" }}>
+          <button
+            type="button"
+            onClick={() => setActiveUid(null)}
+            className="btn btn-primary"
+            style={{ width: "100%", justifyContent: "center", gap: 6, marginBottom: 10 }}
+          >
+            <MessageSquarePlus size={15} />
+            <span>新建 AI 问答</span>
+          </button>
+
+          <div
             style={{
-              fontFamily: "var(--font-display)",
-              fontSize: 24,
-              fontWeight: 700,
-              color: "var(--ink-primary)",
-              margin: 0,
+              display: "flex",
+              alignItems: "center",
+              gap: 6,
+              background: "#fff",
+              border: "1px solid var(--border-subtle)",
+              borderRadius: 10,
+              padding: "6px 10px",
             }}
           >
-            AI 问答笔记
-          </h1>
-          <span
-            style={{
-              fontSize: 12,
-              fontWeight: 600,
-              color: "var(--ink-muted)",
-              background: "var(--bg-subtle)",
-              padding: "3px 9px",
-              borderRadius: 999,
-            }}
-          >
-            {notes.length} 条记录
-          </span>
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 8,
-            background: "#fff",
-            border: "1px solid var(--border-subtle)",
-            borderRadius: 12,
-            padding: "7px 12px",
-            minWidth: 260,
-          }}
-        >
-          <Search size={15} style={{ color: "var(--ink-muted)" }} />
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              void loadNotes(e.target.value);
-            }}
-            placeholder="搜索划词、句子或提问内容..."
-            style={{
-              border: "none",
-              outline: "none",
-              fontSize: 13,
-              width: "100%",
-              background: "transparent",
-            }}
-          />
-        </div>
-      </div>
-
-      {loading ? (
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: 8,
-            padding: 80,
-            color: "var(--ink-muted)",
-          }}
-        >
-          <Loader2 size={18} className="spin" />
-          <span>加载问答笔记...</span>
-        </div>
-      ) : notes.length === 0 ? (
-        <div
-          style={{
-            textAlign: "center",
-            padding: "72px 24px",
-            borderRadius: 20,
-            border: "1px dashed var(--border-subtle)",
-            background: "rgba(255,255,255,0.6)",
-          }}
-        >
-          <BookMarked size={32} style={{ color: "var(--ink-muted)", marginBottom: 12 }} />
-          <div style={{ fontSize: 15, fontWeight: 600, color: "var(--ink-primary)" }}>
-            还没有问答记录
-          </div>
-          <div style={{ fontSize: 13, color: "var(--ink-muted)", marginTop: 6 }}>
-            在全站任意页面用鼠标选中英文单词或句子，在浮窗中向 AI 提问，回答会自动归档到这里。
+            <Search size={13} style={{ color: "var(--ink-muted)" }} />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                void loadItems(e.target.value);
+              }}
+              placeholder="搜索全部问答与阅读解析..."
+              style={{
+                border: "none",
+                outline: "none",
+                fontSize: 12.5,
+                width: "100%",
+                background: "transparent",
+              }}
+            />
           </div>
         </div>
-      ) : (
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "minmax(260px, 340px) minmax(0, 1fr)",
-            gap: 20,
-            alignItems: "start",
-          }}
-        >
-          {/* Left list */}
-          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-            {notes.map((item) => {
-              const isSelected = item.id === activeNote?.id;
+
+        <div style={{ flex: 1, overflowY: "auto", padding: "10px 10px 20px", display: "flex", flexDirection: "column", gap: 4 }}>
+          {loading ? (
+            <div style={{ padding: 24, textAlign: "center", color: "var(--ink-muted)", fontSize: 12.5 }}>
+              <Loader2 size={16} className="spin" />
+            </div>
+          ) : items.length === 0 ? (
+            <div style={{ padding: 20, textAlign: "center", color: "var(--ink-muted)", fontSize: 12 }}>
+              暂无历史问答
+            </div>
+          ) : (
+            items.map((item) => {
+              const selected = item.uid === activeUid;
               return (
-                <motion.button
-                  key={item.id}
-                  type="button"
-                  whileHover={{ y: -1 }}
-                  onClick={() => setSelectedId(item.id)}
+                <div
+                  key={item.uid}
+                  onClick={() => setActiveUid(item.uid)}
                   style={{
-                    textAlign: "left",
-                    padding: "13px 15px",
-                    borderRadius: 14,
-                    border: isSelected
-                      ? "1.5px solid var(--accent)"
-                      : "1px solid var(--border-subtle)",
-                    background: isSelected ? "rgba(47, 111, 94, 0.05)" : "#fff",
+                    padding: "10px 11px",
+                    borderRadius: 11,
                     cursor: "pointer",
-                    transition: "all 0.16s ease",
+                    background: selected ? "var(--accent-soft)" : "transparent",
+                    border: selected ? "1px solid rgba(47,111,94,0.22)" : "1px solid transparent",
+                    transition: "all 0.15s ease",
                   }}
                 >
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      gap: 8,
-                      marginBottom: 4,
-                    }}
-                  >
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6 }}>
                     <span
                       style={{
-                        fontSize: 13.5,
-                        fontWeight: 700,
+                        fontSize: 12.5,
+                        fontWeight: selected ? 700 : 550,
                         color: "var(--ink-primary)",
                         overflow: "hidden",
                         textOverflow: "ellipsis",
                         whiteSpace: "nowrap",
                       }}
                     >
-                      {item.selectedText || item.question}
+                      {item.title}
                     </span>
                     <span
                       style={{
-                        fontSize: 11,
-                        color: "var(--ink-muted)",
+                        fontSize: 10,
+                        padding: "2px 6px",
+                        borderRadius: 999,
+                        background: item.kind === "reading" ? "rgba(59,130,246,0.1)" : "var(--bg-subtle)",
+                        color: item.kind === "reading" ? "#1d4ed8" : "var(--ink-muted)",
                         flexShrink: 0,
                       }}
                     >
-                      {item.sourcePage || "浮窗"}
+                      {item.sourcePage}
                     </span>
                   </div>
-                  <div
-                    style={{
-                      fontSize: 12,
-                      color: "var(--ink-secondary)",
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
-                      whiteSpace: "nowrap",
-                    }}
-                  >
-                    {item.question}
-                  </div>
-                </motion.button>
+                </div>
               );
-            })}
-          </div>
+            })
+          )}
+        </div>
+      </aside>
 
-          {/* Right detail */}
-          {activeNote && (
-            <div
+      {/* Right ChatGPT-Style Main Area */}
+      <div style={{ display: "flex", flexDirection: "column", height: "100%", overflow: "hidden" }}>
+        {activeItem && (
+          <div
+            style={{
+              padding: "12px 24px",
+              borderBottom: "1px solid var(--border-subtle)",
+              background: "rgba(255,255,255,0.72)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 12,
+            }}
+          >
+            <div style={{ minWidth: 0 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <span style={{ fontSize: 14, fontWeight: 700, color: "var(--ink-primary)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                  {activeItem.title}
+                </span>
+                {activeItem.selectedText && (
+                  <button
+                    type="button"
+                    onClick={() => speakEnglish(activeItem.selectedText, { accent })}
+                    style={{ border: "none", background: "var(--bg-subtle)", borderRadius: 7, padding: 5, cursor: "pointer", color: "var(--ink-secondary)", display: "flex" }}
+                  >
+                    <Volume2 size={13} />
+                  </button>
+                )}
+              </div>
+              <div style={{ fontSize: 11.5, color: "var(--ink-muted)", marginTop: 2 }}>
+                来源：{activeItem.sourcePage} · 共 {activeItem.turns.length} 条对话
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => void handleDelete(activeItem.uid)}
               style={{
-                background: "#fff",
                 border: "1px solid var(--border-subtle)",
-                borderRadius: 18,
-                padding: "22px 24px",
+                background: "#fff",
+                borderRadius: 8,
+                padding: "5px 9px",
+                cursor: "pointer",
+                color: "var(--ink-muted)",
+                display: "flex",
+                alignItems: "center",
+                gap: 4,
+                fontSize: 12,
               }}
             >
+              <Trash2 size={13} /> 删除
+            </button>
+          </div>
+        )}
+
+        {/* Messages Stream */}
+        <div style={{ flex: 1, overflowY: "auto", padding: "24px 28px" }}>
+          {!activeItem ? (
+            <div style={{ maxWidth: 640, margin: "48px auto 0", textAlign: "center" }}>
               <div
                 style={{
-                  display: "flex",
-                  alignItems: "flex-start",
-                  justifyContent: "space-between",
-                  gap: 12,
+                  width: 48,
+                  height: 48,
+                  borderRadius: 16,
+                  background: "var(--accent-soft)",
+                  color: "var(--accent)",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
                   marginBottom: 14,
                 }}
               >
-                <div>
-                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                    <span
-                      style={{
-                        fontFamily: "var(--font-display)",
-                        fontSize: 20,
-                        fontWeight: 700,
-                        color: "var(--ink-primary)",
-                      }}
-                    >
-                      {activeNote.selectedText || "问答详情"}
-                    </span>
-                    {activeNote.selectedText && (
-                      <button
-                        type="button"
-                        onClick={() => speakEnglish(activeNote.selectedText, { accent })}
-                        style={{
-                          border: "none",
-                          background: "var(--bg-subtle)",
-                          borderRadius: 8,
-                          padding: 6,
-                          cursor: "pointer",
-                          color: "var(--ink-secondary)",
-                          display: "flex",
-                        }}
-                      >
-                        <Volume2 size={14} />
-                      </button>
-                    )}
-                  </div>
-                  <div style={{ fontSize: 12, color: "var(--ink-muted)", marginTop: 4 }}>
-                    {activeNote.sourcePage || "全站浮窗"} · {activeNote.createdAt}
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => void handleDelete(activeNote.id)}
-                  title="删除记录"
-                  style={{
-                    border: "1px solid var(--border-subtle)",
-                    background: "#fff",
-                    borderRadius: 9,
-                    padding: "6px 10px",
-                    cursor: "pointer",
-                    color: "var(--ink-muted)",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 5,
-                    fontSize: 12,
-                  }}
-                >
-                  <Trash2 size={13} />
-                  <span>删除</span>
-                </button>
+                <Sparkles size={22} />
               </div>
-
-              {activeNote.contextSentence &&
-                activeNote.contextSentence !== activeNote.selectedText && (
-                  <div
+              <h2 style={{ fontFamily: "var(--font-display)", fontSize: 22, fontWeight: 750, margin: 0 }}>
+                Verba AI 问答
+              </h2>
+              <p style={{ fontSize: 13.5, color: "var(--ink-muted)", marginTop: 8 }}>
+                直接提问任何英语词汇、语法、写作或翻译问题；左侧已自动同步你全站浮窗与阅读解析的全部历史对话。
+              </p>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginTop: 24, textAlign: "left" }}>
+                {QUICK_PROMPTS.map((p) => (
+                  <motion.button
+                    key={p}
+                    whileHover={{ y: -2 }}
+                    type="button"
+                    onClick={() => void handleSend(p)}
                     style={{
-                      background: "var(--bg-subtle)",
-                      borderRadius: 12,
-                      padding: "10px 14px",
+                      padding: "13px 15px",
+                      borderRadius: 14,
+                      border: "1px solid var(--border-subtle)",
+                      background: "#fff",
+                      cursor: "pointer",
                       fontSize: 13,
-                      color: "var(--ink-secondary)",
-                      marginBottom: 14,
-                      lineHeight: 1.6,
+                      color: "var(--ink-primary)",
+                      lineHeight: 1.5,
                     }}
                   >
-                    <div
-                      style={{
-                        fontSize: 11,
-                        fontWeight: 600,
-                        color: "var(--ink-muted)",
-                        marginBottom: 4,
-                      }}
-                    >
-                      所在原句语境
-                    </div>
-                    {activeNote.contextSentence}
+                    {p}
+                  </motion.button>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div style={{ maxWidth: 760, margin: "0 auto", display: "flex", flexDirection: "column", gap: 16 }}>
+              {activeItem.contextSentence &&
+                activeItem.contextSentence !== activeItem.selectedText && (
+                  <div
+                    style={{
+                      padding: "10px 14px",
+                      borderRadius: 12,
+                      background: "var(--bg-subtle)",
+                      fontSize: 12.5,
+                      color: "var(--ink-secondary)",
+                    }}
+                  >
+                    <strong style={{ color: "var(--ink-muted)", marginRight: 6 }}>原句语境：</strong>
+                    {activeItem.contextSentence}
                   </div>
                 )}
 
-              <div
-                style={{
-                  fontSize: 13.5,
-                  fontWeight: 600,
-                  color: "var(--ink-primary)",
-                  marginBottom: 12,
-                  paddingBottom: 10,
-                  borderBottom: "1px solid var(--border-subtle)",
-                }}
-              >
-                提问：{activeNote.question}
-              </div>
-
-              <div style={{ fontSize: 14, lineHeight: 1.75, color: "var(--ink-primary)" }}>
-                <FormattedAIText text={activeNote.answer} />
-              </div>
+              {activeItem.turns.map((turn, idx) => (
+                <div
+                  key={idx}
+                  style={{
+                    display: "flex",
+                    justifyContent: turn.role === "user" ? "flex-end" : "flex-start",
+                  }}
+                >
+                  <div
+                    style={{
+                      maxWidth: turn.role === "user" ? "76%" : "90%",
+                      padding: turn.role === "user" ? "11px 15px" : "14px 18px",
+                      borderRadius: 16,
+                      background: turn.role === "user" ? "var(--accent)" : "#fff",
+                      color: turn.role === "user" ? "#fff" : "var(--ink-primary)",
+                      border: turn.role === "user" ? "none" : "1px solid var(--border-subtle)",
+                      fontSize: 14,
+                      lineHeight: 1.7,
+                    }}
+                  >
+                    {turn.role === "assistant" ? (
+                      <FormattedAIText text={turn.content} />
+                    ) : (
+                      turn.content
+                    )}
+                  </div>
+                </div>
+              ))}
+              {sending && (
+                <div style={{ display: "flex", alignItems: "center", gap: 8, color: "var(--ink-muted)", fontSize: 13 }}>
+                  <Loader2 size={15} className="spin" /> 思考中...
+                </div>
+              )}
+              <div ref={endRef} />
             </div>
           )}
         </div>
-      )}
+
+        {/* Bottom Pill Input Bar */}
+        <div style={{ padding: "12px 24px 18px", borderTop: "1px solid var(--border-subtle)", background: "rgba(255,255,255,0.8)" }}>
+          <div
+            style={{
+              maxWidth: 760,
+              margin: "0 auto",
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+              background: "#fff",
+              border: "1px solid var(--border-subtle)",
+              borderRadius: 999,
+              padding: "6px 8px 6px 18px",
+              boxShadow: "0 4px 18px rgba(15,23,42,0.05)",
+            }}
+          >
+            <input
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey) {
+                  e.preventDefault();
+                  void handleSend();
+                }
+              }}
+              placeholder={activeItem ? "继续追问这段对话..." : "输入任何英语问题，回车发送..."}
+              style={{
+                flex: 1,
+                border: "none",
+                outline: "none",
+                fontSize: 14,
+                background: "transparent",
+              }}
+            />
+            <button
+              type="button"
+              disabled={sending || !input.trim()}
+              onClick={() => void handleSend()}
+              style={{
+                width: 36,
+                height: 36,
+                borderRadius: 999,
+                border: "none",
+                background: "var(--accent)",
+                color: "#fff",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                cursor: sending || !input.trim() ? "not-allowed" : "pointer",
+                opacity: sending || !input.trim() ? 0.5 : 1,
+              }}
+            >
+              {sending ? <Loader2 size={15} className="spin" /> : <Send size={15} />}
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

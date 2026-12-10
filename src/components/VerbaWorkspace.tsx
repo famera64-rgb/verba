@@ -43,7 +43,7 @@ const NAV_ITEMS: Array<{
   { id: "vocab", label: "词库记忆", shortLabel: "单词", icon: Layers },
   { id: "reading", label: "阅读与语法", shortLabel: "阅读", icon: BookOpen },
   { id: "speaking", label: "AI 口语练习", shortLabel: "口语", icon: Mic },
-  { id: "qa", label: "AI 问答笔记", shortLabel: "问答", icon: MessageSquareText },
+  { id: "qa", label: "AI 问答", shortLabel: "问答", icon: MessageSquareText },
   { id: "settings", label: "模型与设置", shortLabel: "设置", icon: Settings },
 ];
 
@@ -350,7 +350,7 @@ export function VerbaWorkspace() {
         {/* Main Animated Viewport (only lock 100vh for immersive Reading Canvas & AI Chat Hub) */}
         <main
           className={`main-viewport ${
-            activeTab === "speaking" || (activeTab === "reading" && isReadingCanvasOpen)
+            activeTab === "speaking" || activeTab === "qa" || (activeTab === "reading" && isReadingCanvasOpen)
               ? "main-viewport-locked"
               : ""
           }`}
@@ -359,7 +359,7 @@ export function VerbaWorkspace() {
             <motion.div
               key={activeTab}
               style={
-                activeTab === "speaking" || (activeTab === "reading" && isReadingCanvasOpen)
+                activeTab === "speaking" || activeTab === "qa" || (activeTab === "reading" && isReadingCanvasOpen)
                   ? { height: "100%" }
                   : undefined
               }
