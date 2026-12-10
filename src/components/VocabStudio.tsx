@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Check,
@@ -399,10 +399,33 @@ export function VocabStudio({
     }
   }, [initialInspectWord, onClearInspectWord]);
 
+  const [listLoading, setListLoading] = useState(false);
+  const wordsLoadedRef = useRef(false);
+
+  const fetchWordList = useCallback(async (force = false) => {
+    if (wordsLoadedRef.current && !force) return;
+    setListLoading(true);
+    try {
+      const listRes = await apiFetch("/api/vocab?wordbookId=active");
+      const listData = (await listRes.json()) as {
+        words: VocabWord[];
+        topics: string[];
+      };
+      setWords(listData.words ?? []);
+      setTopics(listData.topics ?? []);
+      wordsLoadedRef.current = true;
+    } catch {
+      pushToast("加载词表失败", "error");
+    } finally {
+      setListLoading(false);
+    }
+  }, [pushToast]);
+
   const fetchAll = useCallback(async () => {
     setLoading(true);
+    wordsLoadedRef.current = false;
     try {
-      // Fast path: load 20-word today queue & wordbooks first so Flashcards open instantly
+      // Fast path: load only today_queue & wordbooks metadata so Flashcards open instantly
       const [queueRes, booksRes] = await Promise.all([
         apiFetch("/api/vocab?mode=today_queue&wordbookId=active"),
         apiFetch("/api/wordbooks"),
@@ -424,18 +447,9 @@ export function VocabStudio({
       setWordbooks(booksData.wordbooks ?? []);
       setActiveWordbook(booksData.activeWordbook ?? null);
       setCardIndex(0);
-      setLoading(false);
-
-      // Background load full wordbook list without blocking Flashcards
-      const listRes = await apiFetch("/api/vocab?wordbookId=active");
-      const listData = (await listRes.json()) as {
-        words: VocabWord[];
-        topics: string[];
-      };
-      setWords(listData.words ?? []);
-      setTopics(listData.topics ?? []);
     } catch {
       pushToast("加载词库失败", "error");
+    } finally {
       setLoading(false);
     }
   }, [pushToast]);
@@ -443,6 +457,12 @@ export function VocabStudio({
   useEffect(() => {
     void fetchAll();
   }, [fetchAll]);
+
+  useEffect(() => {
+    if (viewMode === "list" || dictationOpen) {
+      void fetchWordList(false);
+    }
+  }, [viewMode, dictationOpen, fetchWordList]);
 
   const listUnitOptions = useMemo(() => {
     const opts = [{ value: "all", label: `全部词表 (${words.length})` }];
@@ -567,12 +587,14 @@ export function VocabStudio({
       wordObj: VocabWord,
       rating: "unfamiliar" | "fuzzy" | "mastered",
       advanceCard = false,
-      skipTodayMark = false
+      skipTodayMark = false,
+      forceAdvance = false
     ) => {
       if (ratingBusy) return;
       // In flip mode, if user clicks "unfamiliar" or "fuzzy" while still on the front,
       // flip to reveal the meaning first instead of skipping away blindly!
       if (
+        !forceAdvance &&
         advanceCard &&
         cardDisplayMode === "flip" &&
         !isFlipped &&
@@ -663,7 +685,7 @@ export function VocabStudio({
         setRatingBusy(false);
       }
     },
-    [detailWord?.id, onDataChanged, pushToast, queue.length, ratingBusy]
+    [cardDisplayMode, detailWord?.id, extraGoal, freeMode, isFlipped, onDataChanged, pushToast, queue.length, ratingBusy]
   );
 
   // Keyboard shortcuts in flashcard mode (Enter = mastered)
@@ -679,7 +701,7 @@ export function VocabStudio({
       if (pendingNextRating) {
         if (e.key === "Enter") {
           e.preventDefault();
-          void handleRate(currentCard, pendingNextRating, true);
+          void handleRate(currentCard, pendingNextRating, true, false, true);
         }
         return;
       }
@@ -1562,7 +1584,7 @@ export function VocabStudio({
                     transition={{ type: "spring", stiffness: 550, damping: 26 }}
                     type="button"
                     disabled={ratingBusy}
-                    onClick={() => void handleRate(currentCard, pendingNextRating, true)}
+                    onClick={() => void handleRate(currentCard, pendingNextRating, true, false, true)}
                     style={{
                       height: 48,
                       padding: "0 28px",

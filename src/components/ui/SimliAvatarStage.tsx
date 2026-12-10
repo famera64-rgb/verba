@@ -13,7 +13,12 @@ import type { SpeakingPersona } from "@/lib/speaking-presets";
 
 export interface SimliAvatarHandle {
   isConnected: () => boolean;
-  speakText: (text: string, accent: "en-GB" | "en-US") => Promise<boolean>;
+  speakText: (
+    text: string,
+    accent: "en-GB" | "en-US",
+    voice?: string,
+    onAudioReady?: (durationMs: number) => void
+  ) => Promise<boolean>;
   stopAudio: () => void;
 }
 
@@ -81,14 +86,20 @@ export const SimliAvatarStage = forwardRef<SimliAvatarHandle, SimliAvatarStagePr
           // ignore
         }
       },
-      speakText: async (text: string, accent: "en-GB" | "en-US") => {
+      speakText: async (
+        text: string,
+        accent: "en-GB" | "en-US",
+        voice?: string,
+        onAudioReady?: (durationMs: number) => void
+      ) => {
         if (statusRef.current !== "ready" || !clientRef.current?.sendAudioData) {
           return false;
         }
         const runId = ++streamAbortRef.current;
         try {
+          const voiceParam = voice ? `&voice=${encodeURIComponent(voice)}` : "";
           const res = await fetch(
-            `/api/tts?text=${encodeURIComponent(text)}&accent=${encodeURIComponent(accent)}`
+            `/api/tts?text=${encodeURIComponent(text)}&accent=${encodeURIComponent(accent)}${voiceParam}`
           );
           if (!res.ok || streamAbortRef.current !== runId) return false;
           const buf = await res.arrayBuffer();
@@ -98,6 +109,9 @@ export const SimliAvatarStage = forwardRef<SimliAvatarHandle, SimliAvatarStagePr
 
           clientRef.current.ClearBuffer?.();
           const sendFn = clientRef.current.sendAudioData.bind(clientRef.current);
+
+          const exactDurationMs = Math.max(800, Math.round((pcm16.length / 32000) * 1000));
+          onAudioReady?.(exactDurationMs);
 
           // Paced streaming: 6000 bytes = 187.5ms of 16kHz 16-bit mono PCM
           // Pre-buffer 2 chunks immediately, then stream smoothly at 175ms intervals
@@ -113,6 +127,8 @@ export const SimliAvatarStage = forwardRef<SimliAvatarHandle, SimliAvatarStagePr
               await new Promise((r) => setTimeout(r, 175));
             }
           }
+          // Wait briefly for the last buffered chunks (~350ms) to finish playing on the remote avatar
+          await new Promise((r) => setTimeout(r, 350));
           return true;
         } catch {
           return false;

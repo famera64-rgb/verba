@@ -28,6 +28,8 @@ import {
 import { apiFetch } from "@/lib/api";
 import {
   isSpeechRecognitionSupported,
+  preloadEnglish,
+  prepareAudio,
   speakEnglish,
   startSpeechRecognition,
   stopSpeaking,
@@ -195,8 +197,11 @@ export function SpeakingStudio({
   const localVideoRef = useRef<HTMLVideoElement | null>(null);
   const simliRef = useRef<SimliAvatarHandle | null>(null);
   const [speakingMsgId, setSpeakingMsgId] = useState<number | null>(null);
+  const [speakingPhase, setSpeakingPhase] = useState<"idle" | "loading" | "playing">("idle");
   const [revealedWordCount, setRevealedWordCount] = useState<number>(9999);
   const revealTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const revealRafRef = useRef<number | null>(null);
+  const syncPlaySeqRef = useRef(0);
 
   useEffect(() => {
     let stream: MediaStream | null = null;
@@ -223,69 +228,135 @@ export function SpeakingStudio({
     };
   }, [videoCallMode, cameraOn]);
 
+  const clearRevealLoops = useCallback(() => {
+    if (revealTimerRef.current) {
+      clearInterval(revealTimerRef.current);
+      revealTimerRef.current = null;
+    }
+    if (revealRafRef.current !== null && typeof window !== "undefined") {
+      window.cancelAnimationFrame(revealRafRef.current);
+      revealRafRef.current = null;
+    }
+  }, []);
+
   const speakWithSync = useCallback(
-    (msgId: number, text: string) => {
-      // Clicking again while this message is speaking stops playback immediately
+    (msgId: number, text: string, overridePersona?: { accent?: "en-GB" | "en-US"; voice?: string }) => {
+      // Clicking again while this message is loading or playing stops playback immediately
       if (speakingMsgId === msgId) {
+        syncPlaySeqRef.current += 1;
         stopSpeaking();
         simliRef.current?.stopAudio();
-        if (revealTimerRef.current) {
-          clearInterval(revealTimerRef.current);
-          revealTimerRef.current = null;
-        }
+        clearRevealLoops();
         setSpeakingMsgId(null);
+        setSpeakingPhase("idle");
         setRevealedWordCount(9999);
         return;
       }
 
-      if (revealTimerRef.current) clearInterval(revealTimerRef.current);
+      clearRevealLoops();
+      const mySeq = ++syncPlaySeqRef.current;
       const words = text.trim().split(/\s+/).filter(Boolean);
-      setSpeakingMsgId(msgId);
-      setRevealedWordCount(1);
-      const msPerWord = Math.max(150, Math.round(270 / (speechRate || 1)));
-      let idx = 1;
-      revealTimerRef.current = setInterval(() => {
-        idx += 1;
-        setRevealedWordCount(idx);
-        if (idx >= words.length && revealTimerRef.current) {
-          clearInterval(revealTimerRef.current);
-          revealTimerRef.current = null;
+      // Precompute weighted cumulative progress thresholds (word length + punctuation pause)
+      const weights = words.map((w) => {
+        const base = Math.max(2, w.replace(/[^a-zA-Z0-9]/g, "").length);
+        const punctPause = /[.!?]$/.test(w) ? 5 : /[,;:]$/.test(w) ? 3 : 0;
+        return base + punctPause;
+      });
+      const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
+      const cumFractions: number[] = [];
+      let acc = 0;
+      for (const w of weights) {
+        acc += w;
+        cumFractions.push(acc / totalWeight);
+      }
+
+      const mapProgressToCount = (ratio: number) => {
+        const clamped = Math.max(0, Math.min(1, ratio));
+        for (let i = 0; i < cumFractions.length; i += 1) {
+          if (clamped < cumFractions[i]) return i + 1;
         }
-      }, msPerWord);
+        return words.length;
+      };
+
+      const targetAccent = overridePersona?.accent || activePersona.accent || accent;
+      const targetVoice = overridePersona?.voice || activePersona.voice;
+
+      setSpeakingMsgId(msgId);
+      setSpeakingPhase("loading");
+      setRevealedWordCount(0);
 
       const finishReveal = () => {
-        if (revealTimerRef.current) {
-          clearInterval(revealTimerRef.current);
-          revealTimerRef.current = null;
-        }
+        if (syncPlaySeqRef.current !== mySeq) return;
+        clearRevealLoops();
         setRevealedWordCount(words.length + 5);
+        setSpeakingPhase("idle");
         setSpeakingMsgId((cur) => (cur === msgId ? null : cur));
       };
 
       // If Simli video is connected, feed 16kHz PCM16 audio directly to Simli for real-time lip-sync!
       if (videoCallMode && simliRef.current?.isConnected()) {
-        void simliRef.current.speakText(text, activePersona.accent || accent).then((ok) => {
-          if (ok) {
-            const estMs = Math.max(2000, words.length * msPerWord + 1200);
-            setTimeout(finishReveal, estMs);
-          } else {
-            speakEnglish(text, {
-              accent: activePersona.accent || accent,
-              rate: speechRate,
-              onEnd: finishReveal,
-            });
-          }
-        });
+        void simliRef.current
+          .speakText(text, targetAccent, targetVoice, (durationMs) => {
+            if (syncPlaySeqRef.current !== mySeq) return;
+            setSpeakingPhase("playing");
+            setRevealedWordCount(1);
+            const startTs = performance.now();
+            const tick = () => {
+              if (syncPlaySeqRef.current !== mySeq) return;
+              const elapsed = performance.now() - startTs;
+              setRevealedWordCount(mapProgressToCount(elapsed / Math.max(400, durationMs)));
+              if (elapsed < durationMs) {
+                revealRafRef.current = window.requestAnimationFrame(tick);
+              }
+            };
+            revealRafRef.current = window.requestAnimationFrame(tick);
+          })
+          .then((ok) => {
+            if (syncPlaySeqRef.current !== mySeq) return;
+            if (ok) {
+              finishReveal();
+            } else {
+              speakEnglish(text, {
+                accent: targetAccent,
+                voice: targetVoice,
+                rate: speechRate,
+                onPlayStart: () => {
+                  if (syncPlaySeqRef.current !== mySeq) return;
+                  setSpeakingPhase("playing");
+                  setRevealedWordCount(1);
+                },
+                onProgress: (ct, dur) => {
+                  if (syncPlaySeqRef.current !== mySeq) return;
+                  if (dur > 0) {
+                    setRevealedWordCount(mapProgressToCount(ct / dur));
+                  }
+                },
+                onEnd: finishReveal,
+              });
+            }
+          });
         return;
       }
 
       speakEnglish(text, {
-        accent: activePersona.accent || accent,
+        accent: targetAccent,
+        voice: targetVoice,
         rate: speechRate,
+        onPlayStart: () => {
+          if (syncPlaySeqRef.current !== mySeq) return;
+          setSpeakingPhase("playing");
+          setRevealedWordCount(1);
+        },
+        onProgress: (ct, dur) => {
+          if (syncPlaySeqRef.current !== mySeq) return;
+          if (dur > 0) {
+            setRevealedWordCount(mapProgressToCount(ct / dur));
+          }
+        },
         onEnd: finishReveal,
       });
     },
-    [accent, activePersona.accent, speakingMsgId, speechRate, videoCallMode]
+    [accent, activePersona.accent, activePersona.voice, clearRevealLoops, speakingMsgId, speechRate, videoCallMode]
   );
 
   // Live conversation state
@@ -382,20 +453,34 @@ export function SpeakingStudio({
           pushToast(data.error ?? "创建对话失败", "error");
           return;
         }
+        const openingMsg = data.messages?.[0];
+        const sessionPersona =
+          SPEAKING_PERSONAS.find((p) => p.id === (data.session?.personaId || personaId)) ??
+          activePersona;
+        if (autoSpeak && openingMsg?.content) {
+          await prepareAudio(openingMsg.content, {
+            accent: sessionPersona.accent || accent,
+            voice: sessionPersona.voice,
+            timeoutMs: 4000,
+          });
+        }
         setSessions((prev) => [data.session!, ...prev]);
         setActiveSession(data.session);
         setMessages(data.messages ?? []);
         setCustomTopic("");
         setNoKeyPendingText(null);
-        if (autoSpeak && data.messages?.[0]?.content) {
-          speakEnglish(data.messages[0].content, { accent, rate: speechRate });
+        if (autoSpeak && openingMsg?.content) {
+          speakWithSync(openingMsg.id, openingMsg.content, {
+            accent: sessionPersona.accent || accent,
+            voice: sessionPersona.voice,
+          });
         }
         pushToast("新口语练习已开启，点击麦克风直接开口说吧！", "success");
       } finally {
         setCreating(false);
       }
     },
-    [accent, autoSpeak, cefrLevel, personaId, practiceMode, pushToast, speechRate]
+    [accent, activePersona, autoSpeak, cefrLevel, personaId, practiceMode, pushToast, speakWithSync]
   );
 
   // Handle cross-module launch (from Home or Reading Lab)
@@ -653,7 +738,19 @@ export function SpeakingStudio({
 
       if (data.userMessage && data.assistantMessage) {
         const sentUserMsg = data.userMessage;
-        setMessages((prev) => [...prev, sentUserMsg, data.assistantMessage!]);
+        const assistantMsg = data.assistantMessage;
+        const nextSuggested = sentUserMsg.feedback?.suggestedReply;
+        if (nextSuggested) {
+          preloadEnglish(nextSuggested, activePersona.accent || accent, activePersona.voice);
+        }
+        if (autoSpeak && assistantMsg.content) {
+          await prepareAudio(assistantMsg.content, {
+            accent: activePersona.accent || accent,
+            voice: activePersona.voice,
+            timeoutMs: 4000,
+          });
+        }
+        setMessages((prev) => [...prev, sentUserMsg, assistantMsg]);
         setExpandedCards((prev) => ({ ...prev, [sentUserMsg.id]: true }));
         setDraft("");
         onDataChanged();
@@ -705,7 +802,7 @@ export function SpeakingStudio({
           pushToast(`太棒了！激活今日词汇：${hits.join(", ")}`, "success");
         }
         if (autoSpeak) {
-          speakWithSync(data.assistantMessage.id, data.assistantMessage.content);
+          speakWithSync(assistantMsg.id, assistantMsg.content);
         }
       }
     } catch {
@@ -1277,6 +1374,7 @@ export function SpeakingStudio({
                               setPreviewingPersonaId(p.id);
                               speakEnglish(`Hi! I'm ${p.name}. Ready to practice English together?`, {
                                 accent: p.accent,
+                                voice: p.voice,
                                 rate: speechRate,
                                 onEnd: () =>
                                   setPreviewingPersonaId((cur) => (cur === p.id ? null : cur)),
@@ -1684,10 +1782,17 @@ export function SpeakingStudio({
                           }}
                         >
                           {speakingMsgId === msg.id ? (
-                            <>
-                              <Square size={11} fill="currentColor" />
-                              <span>停止朗读</span>
-                            </>
+                            speakingPhase === "loading" ? (
+                              <>
+                                <Loader2 size={11} className="spin" />
+                                <span>加载语音中...</span>
+                              </>
+                            ) : (
+                              <>
+                                <Square size={11} fill="currentColor" />
+                                <span>停止朗读</span>
+                              </>
+                            )
                           ) : (
                             <>
                               <Volume2 size={13} />
@@ -1987,6 +2092,7 @@ export function SpeakingStudio({
                             onClick={() =>
                               speakEnglish(pendingGhostReply.en, {
                                 accent: activePersona.accent || accent,
+                                voice: activePersona.voice,
                                 rate: speechRate,
                               })
                             }
@@ -2362,46 +2468,6 @@ function CoachFeedbackCard({
                       </button>
                     </div>
                   ))}
-                </div>
-              )}
-
-              {feedback.suggestedReply && (
-                <div
-                  style={{
-                    padding: "10px 12px",
-                    borderRadius: 11,
-                    border: "1px dashed var(--accent)",
-                    background: "rgba(47, 111, 94, 0.04)",
-                  }}
-                >
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      marginBottom: 4,
-                    }}
-                  >
-                    <span style={{ fontSize: 11.5, fontWeight: 750, color: "var(--accent-text)" }}>
-                      🎙 练习模式 · 下一句示范跟读
-                    </span>
-                    <button
-                      type="button"
-                      className="btn btn-secondary btn-sm"
-                      style={{ padding: "3px 8px", fontSize: 11.5 }}
-                      onClick={() => onSpeak(feedback.suggestedReply!)}
-                    >
-                      <Volume2 size={12} /> 听示范
-                    </button>
-                  </div>
-                  <div style={{ fontWeight: 650, color: "var(--ink-primary)", lineHeight: 1.5 }}>
-                    {feedback.suggestedReply}
-                  </div>
-                  {feedback.suggestedReplyZh && (
-                    <div style={{ fontSize: 12, color: "var(--ink-muted)", marginTop: 3 }}>
-                      {feedback.suggestedReplyZh}
-                    </div>
-                  )}
                 </div>
               )}
 
