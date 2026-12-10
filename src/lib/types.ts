@@ -122,11 +122,41 @@ export interface SpeakingFeedback {
   grammarNotes: SpeakingGrammarNote[];
   bandUpgrade: {
     expression: string;
+    expressionZh?: string;
     reason: string;
     estimatedBand: string;
   };
+  nativeAlternatives?: Array<{ en: string; zh: string }>;
+  suggestedReply?: string;
+  suggestedReplyZh?: string;
   usedTargetWords: string[];
   encouragement: string;
+}
+
+export interface QANote {
+  id: number;
+  selectedText: string;
+  contextSentence: string;
+  question: string;
+  answer: string;
+  sourcePage: string;
+  createdAt: string;
+}
+
+export interface PronunciationWordScore {
+  word: string;
+  accuracy: number; // 0-100
+  status: "good" | "fair" | "poor" | "missing";
+}
+
+export interface PronunciationResult {
+  engine: "tencent_soe" | "browser_align";
+  overallScore: number;
+  accuracyScore: number;
+  fluencyScore: number;
+  completenessScore: number;
+  words: PronunciationWordScore[];
+  transcript?: string;
 }
 
 export interface SpeakingSession {

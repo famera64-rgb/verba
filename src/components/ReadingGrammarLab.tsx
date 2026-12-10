@@ -2069,8 +2069,38 @@ export function ReadingGrammarLab({
               <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
                 <div>
                   <label style={{ fontSize: 13, fontWeight: 650, display: "block", marginBottom: 6 }}>
-                    指定融入的词汇（留空则自动读取你今天背的词）
+                    指定融入的词汇（可点选或手动补充，留空则自动读取今日已学词）
                   </label>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 8 }}>
+                    {["sustainable", "ubiquitous", "mitigate", "foster", "resilience", "pragmatic", "catalyst", "nuance"].map(
+                      (w) => {
+                        const selected = genWordsText
+                          .split(/[,，\s]+/)
+                          .map((s) => s.trim().toLowerCase())
+                          .includes(w);
+                        return (
+                          <button
+                            key={w}
+                            type="button"
+                            className={`filter-pill ${selected ? "active" : ""}`}
+                            style={{ fontSize: 12, padding: "4px 10px" }}
+                            onClick={() => {
+                              const list = genWordsText
+                                .split(/[,，\s]+/)
+                                .map((s) => s.trim())
+                                .filter(Boolean);
+                              const next = selected
+                                ? list.filter((item) => item.toLowerCase() !== w)
+                                : [...list, w];
+                              setGenWordsText(next.join(", "));
+                            }}
+                          >
+                            {selected ? `✓ ${w}` : `+ ${w}`}
+                          </button>
+                        );
+                      }
+                    )}
+                  </div>
                   <input
                     className="input"
                     placeholder="例如：mitigate, sustainable, ubiquitous, foster"
@@ -2079,31 +2109,53 @@ export function ReadingGrammarLab({
                   />
                 </div>
 
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 140px", gap: 10 }}>
+                <div>
+                  <label style={{ fontSize: 13, fontWeight: 650, display: "block", marginBottom: 6 }}>
+                    文章话题方向（点选或自定义）
+                  </label>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 8 }}>
+                    {[
+                      { label: "科技与 AI", value: "Artificial Intelligence & Future of Work" },
+                      { label: "职场沟通", value: "Workplace Communication & Productivity" },
+                      { label: "日常生活", value: "Modern Daily Life & Habits" },
+                      { label: "商业财经", value: "Global Economy & Business Innovation" },
+                      { label: "心理成长", value: "Psychology, Focus & Personal Growth" },
+                      { label: "考研阅读风", value: "Academic Reading on Society & Culture" },
+                      { label: "故事小说", value: "A Short Engaging Story with Twist" },
+                    ].map((t) => (
+                      <button
+                        key={t.label}
+                        type="button"
+                        className={`filter-pill ${genTopic === t.value ? "active" : ""}`}
+                        style={{ fontSize: 12, padding: "4px 10px" }}
+                        onClick={() => setGenTopic(t.value)}
+                      >
+                        {t.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 160px", gap: 10 }}>
                   <div>
-                    <label style={{ fontSize: 13, fontWeight: 650, display: "block", marginBottom: 6 }}>
-                      文章话题方向
-                    </label>
                     <input
                       className="input"
+                      placeholder="也可输入任意自定义话题..."
                       value={genTopic}
                       onChange={(e) => setGenTopic(e.target.value)}
                     />
                   </div>
                   <div>
-                    <label style={{ fontSize: 13, fontWeight: 650, display: "block", marginBottom: 6 }}>
-                      目标雅思难度
-                    </label>
                     <VerbaSelect
                       width="100%"
                       value={genBand}
                       onChange={setGenBand}
-                      ariaLabel="选择目标雅思难度"
+                      ariaLabel="选择文章英语难度"
                       options={[
-                        { value: "Band 6.5", label: "Band 6.5" },
-                        { value: "Band 7.0", label: "Band 7.0" },
-                        { value: "Band 7.5", label: "Band 7.5" },
-                        { value: "Band 8.0", label: "Band 8.0" },
+                        { value: "A1-A2", label: "A1–A2 入门" },
+                        { value: "B1", label: "B1 进阶" },
+                        { value: "B2", label: "B2 流利" },
+                        { value: "C1-C2", label: "C1–C2 精通" },
                       ]}
                     />
                   </div>

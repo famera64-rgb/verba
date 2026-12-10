@@ -7,6 +7,7 @@ import {
   Compass,
   Layers,
   LogOut,
+  MessageSquareText,
   Mic,
   Settings,
   User,
@@ -23,13 +24,14 @@ import { AuthGate, type AuthUserInfo } from "./AuthGate";
 import { DailyOverview } from "./DailyOverview";
 import { GlobalDictBadge } from "./GlobalDictBadge";
 import { GlobalSelectionPopover } from "./GlobalSelectionPopover";
+import { QANotesStudio } from "./QANotesStudio";
 import { ReadingGrammarLab } from "./ReadingGrammarLab";
 import { SettingsStudio } from "./SettingsStudio";
 import { SpeakingStudio } from "./SpeakingStudio";
 import { ToastProvider } from "./ToastProvider";
 import { VocabStudio } from "./VocabStudio";
 
-type NavTab = "today" | "vocab" | "reading" | "speaking" | "settings";
+type NavTab = "today" | "vocab" | "reading" | "speaking" | "qa" | "settings";
 
 const NAV_ITEMS: Array<{
   id: NavTab;
@@ -40,7 +42,8 @@ const NAV_ITEMS: Array<{
   { id: "today", label: "今日闭环", shortLabel: "今日", icon: Compass },
   { id: "vocab", label: "词库记忆", shortLabel: "单词", icon: Layers },
   { id: "reading", label: "阅读与语法", shortLabel: "阅读", icon: BookOpen },
-  { id: "speaking", label: "AI 对话中心", shortLabel: "AI", icon: Mic },
+  { id: "speaking", label: "AI 口语练习", shortLabel: "口语", icon: Mic },
+  { id: "qa", label: "AI 问答笔记", shortLabel: "问答", icon: MessageSquareText },
   { id: "settings", label: "模型与设置", shortLabel: "设置", icon: Settings },
 ];
 
@@ -411,6 +414,8 @@ export function VerbaWorkspace() {
                   onOpenSettings={() => setActiveTab("settings")}
                 />
               )}
+
+              {activeTab === "qa" && <QANotesStudio accent={accent} />}
 
               {activeTab === "settings" && (
                 <SettingsStudio

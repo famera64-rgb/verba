@@ -27,7 +27,14 @@ import {
   stopSpeaking,
   type SpeechRecognizerHandle,
 } from "@/lib/speech";
+import {
+  CEFR_LEVELS,
+  SPEAKING_PERSONAS,
+  SPEAKING_SCENARIOS,
+  getPersonaById,
+} from "@/lib/speaking-presets";
 import type {
+  PronunciationResult,
   SpeakingFeedback,
   SpeakingMessage,
   SpeakingMode,
@@ -76,9 +83,14 @@ export function SpeakingStudio({
   const [loading, setLoading] = useState(true);
 
   // Launcher state
-  const [newMode, setNewMode] = useState<SpeakingMode>("daily_vocab");
+  const [newMode, setNewMode] = useState<SpeakingMode>("free");
   const [customTopic, setCustomTopic] = useState("");
   const [creating, setCreating] = useState(false);
+  const [personaId, setPersonaId] = useState("emma");
+  const [cefrLevel, setCefrLevel] = useState("B2");
+  const [practiceMode, setPracticeMode] = useState<"practice" | "free">("practice");
+  const [pronResult, setPronResult] = useState<PronunciationResult | null>(null);
+  const activePersona = getPersonaById(personaId);
 
   // Live conversation state
   const [draft, setDraft] = useState("");
@@ -279,7 +291,13 @@ export function SpeakingStudio({
       const res = await apiFetch(`/api/speaking/sessions/${targetSession.id}/turn`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ content, demoMode }),
+        body: JSON.stringify({
+          content,
+          demoMode,
+          cefrLevel,
+          personaId,
+          practiceMode,
+        }),
       });
       const data = (await res.json()) as {
         userMessage?: SpeakingMessage;
@@ -548,73 +566,116 @@ export function SpeakingStudio({
                   </p>
                 </div>
 
-                {/* Mode selector pills right inside the canvas */}
-                <div style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "center", maxWidth: 560 }}>
-                  {MODE_OPTIONS.map((m) => (
-                    <button
-                      key={m.id}
-                      type="button"
-                      className={`filter-pill ${newMode === m.id ? "active" : ""}`}
-                      onClick={() => setNewMode(m.id)}
-                    >
-                      {m.label}
-                    </button>
-                  ))}
+                {/* Persona Avatar Selector */}
+                <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center", maxWidth: 640 }}>
+                  {SPEAKING_PERSONAS.map((p) => {
+                    const selected = personaId === p.id;
+                    return (
+                      <button
+                        key={p.id}
+                        type="button"
+                        onClick={() => setPersonaId(p.id)}
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: 8,
+                          padding: "6px 12px 6px 6px",
+                          borderRadius: 999,
+                          border: selected ? "1.5px solid var(--accent)" : "1px solid var(--border-subtle)",
+                          background: selected ? "var(--accent-soft)" : "#fff",
+                          cursor: "pointer",
+                        }}
+                      >
+                        <span
+                          style={{
+                            width: 26,
+                            height: 26,
+                            borderRadius: 999,
+                            background: p.avatarBg,
+                            color: "#fff",
+                            fontSize: 11,
+                            fontWeight: 700,
+                            display: "inline-flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                          }}
+                        >
+                          {p.initials}
+                        </span>
+                        <span style={{ fontSize: 12.5, fontWeight: 650, color: "var(--ink-primary)" }}>
+                          {p.name}
+                        </span>
+                        <span style={{ fontSize: 11, color: "var(--ink-muted)" }}>{p.role}</span>
+                      </button>
+                    );
+                  })}
                 </div>
 
-                {/* 3 One-click Starter Cards */}
+                {/* CEFR Level + Practice/Free Mode Toggles */}
+                <div style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "center", maxWidth: 640 }}>
+                  {CEFR_LEVELS.map((lvl) => (
+                    <button
+                      key={lvl.value}
+                      type="button"
+                      className={`filter-pill ${cefrLevel === lvl.value ? "active" : ""}`}
+                      onClick={() => setCefrLevel(lvl.value)}
+                    >
+                      {lvl.shortLabel}
+                    </button>
+                  ))}
+                  <span style={{ width: 1, background: "var(--border-subtle)", margin: "0 4px" }} />
+                  <button
+                    type="button"
+                    className={`filter-pill ${practiceMode === "practice" ? "active" : ""}`}
+                    onClick={() => setPracticeMode("practice")}
+                  >
+                    练习跟读模式
+                  </button>
+                  <button
+                    type="button"
+                    className={`filter-pill ${practiceMode === "free" ? "active" : ""}`}
+                    onClick={() => setPracticeMode("free")}
+                  >
+                    自由对话模式
+                  </button>
+                </div>
+
+                {/* Scenario Cards */}
                 <div
                   style={{
                     display: "grid",
-                    gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+                    gridTemplateColumns: "repeat(auto-fit, minmax(185px, 1fr))",
                     gap: 10,
                     width: "100%",
-                    maxWidth: 620,
+                    maxWidth: 660,
                     marginTop: 4,
                   }}
                 >
-                  {[
-                    {
-                      title: "用今日词汇自由聊",
-                      desc: "自然带入今天刚背的词",
-                      mode: "daily_vocab" as SpeakingMode,
-                      topic: "Daily Vocabulary Activation",
-                    },
-                    {
-                      title: "雅思 Part 3 深度追问",
-                      desc: "锻炼观点展开与逻辑衔接",
-                      mode: "ielts_part3" as SpeakingMode,
-                      topic: "Technology & Modern Life",
-                    },
-                    {
-                      title: "日常流畅度闲聊",
-                      desc: "轻松聊天 + 地道表达升级",
-                      mode: "free" as SpeakingMode,
-                      topic: "Work, Study & Hobbies",
-                    },
-                  ].map((card) => (
+                  {SPEAKING_SCENARIOS.map((sc) => (
                     <motion.button
-                      key={card.title}
+                      key={sc.id}
                       whileHover={{ y: -2 }}
                       whileTap={{ scale: 0.98 }}
                       type="button"
                       disabled={creating}
-                      onClick={() =>
-                        void createNewSession({ mode: card.mode, topic: card.topic })
-                      }
+                      onClick={() => {
+                        setPersonaId(sc.defaultPersonaId);
+                        void createNewSession({ mode: "free", topic: sc.topic });
+                      }}
                       style={{
-                        padding: "14px 16px",
+                        padding: "13px 15px",
                         borderRadius: 14,
                         textAlign: "left",
                         background: "var(--bg-subtle)",
                         border: "1px solid var(--border-subtle)",
+                        cursor: "pointer",
                       }}
                     >
                       <div style={{ fontSize: 13.5, fontWeight: 750, color: "var(--ink-primary)" }}>
-                        {card.title}
+                        {sc.title}
                       </div>
-                      <div style={{ fontSize: 12, color: "var(--ink-muted)", marginTop: 4 }}>
-                        {card.desc}
+                      <div style={{ fontSize: 11.5, color: "var(--ink-muted)", marginTop: 4 }}>
+                        {sc.subtitle}
                       </div>
                     </motion.button>
                   ))}
@@ -1033,9 +1094,93 @@ function CoachFeedbackCard({
                   <div style={{ fontWeight: 650, color: "var(--accent-ink)", lineHeight: 1.5 }}>
                     {feedback.bandUpgrade.expression}
                   </div>
-                  <div style={{ fontSize: 12, color: "var(--ink-secondary)", marginTop: 4 }}>
+                  {feedback.bandUpgrade.expressionZh && (
+                    <div style={{ fontSize: 12.5, color: "var(--ink-secondary)", marginTop: 3 }}>
+                      {feedback.bandUpgrade.expressionZh}
+                    </div>
+                  )}
+                  <div style={{ fontSize: 12, color: "var(--ink-muted)", marginTop: 4 }}>
                     {feedback.bandUpgrade.reason}
                   </div>
+                </div>
+              )}
+
+              {feedback.nativeAlternatives && feedback.nativeAlternatives.length > 0 && (
+                <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                  <div style={{ fontSize: 11.5, fontWeight: 700, color: "var(--ink-muted)" }}>
+                    更多地道说法
+                  </div>
+                  {feedback.nativeAlternatives.map((alt, idx) => (
+                    <div
+                      key={idx}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        gap: 8,
+                        padding: "8px 10px",
+                        borderRadius: 10,
+                        background: "var(--bg-subtle)",
+                      }}
+                    >
+                      <div>
+                        <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink-primary)" }}>
+                          {alt.en}
+                        </div>
+                        <div style={{ fontSize: 12, color: "var(--ink-muted)", marginTop: 2 }}>
+                          {alt.zh}
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        style={{ padding: "3px 8px", fontSize: 11.5, flexShrink: 0 }}
+                        onClick={() => onSpeak(alt.en)}
+                      >
+                        <Volume2 size={12} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {feedback.suggestedReply && (
+                <div
+                  style={{
+                    padding: "10px 12px",
+                    borderRadius: 11,
+                    border: "1px dashed var(--accent)",
+                    background: "rgba(47, 111, 94, 0.04)",
+                  }}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      marginBottom: 4,
+                    }}
+                  >
+                    <span style={{ fontSize: 11.5, fontWeight: 750, color: "var(--accent-text)" }}>
+                      🎙 练习模式 · 下一句示范跟读
+                    </span>
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      style={{ padding: "3px 8px", fontSize: 11.5 }}
+                      onClick={() => onSpeak(feedback.suggestedReply!)}
+                    >
+                      <Volume2 size={12} /> 听示范
+                    </button>
+                  </div>
+                  <div style={{ fontWeight: 650, color: "var(--ink-primary)", lineHeight: 1.5 }}>
+                    {feedback.suggestedReply}
+                  </div>
+                  {feedback.suggestedReplyZh && (
+                    <div style={{ fontSize: 12, color: "var(--ink-muted)", marginTop: 3 }}>
+                      {feedback.suggestedReplyZh}
+                    </div>
+                  )}
                 </div>
               )}
 

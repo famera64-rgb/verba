@@ -405,18 +405,18 @@ export function SettingsStudio({
 
             <div>
               <label style={{ fontSize: 12.5, fontWeight: 700, display: "block", marginBottom: 6 }}>
-                目标雅思水平
+                目标英语水平（CEFR 通用等级）
               </label>
               <VerbaSelect
                 width="100%"
                 value={draft.targetBand}
                 onChange={(v) => setDraft({ ...draft, targetBand: v })}
-                ariaLabel="目标雅思水平"
+                ariaLabel="目标英语水平"
                 options={[
-                  { value: "Band 6.5", label: "Band 6.5" },
-                  { value: "Band 7.0", label: "Band 7.0" },
-                  { value: "Band 7.5", label: "Band 7.5" },
-                  { value: "Band 8.0", label: "Band 8.0+" },
+                  { value: "A1-A2", label: "A1–A2 基础入门（日常交流）" },
+                  { value: "B1", label: "B1 进阶表达（四级 / 旅游生活）" },
+                  { value: "B2", label: "B2 流利沟通（六级 / 考研 / 职场）" },
+                  { value: "C1-C2", label: "C1–C2 深度精通（学术 / 雅思 7.5+）" },
                 ]}
               />
             </div>

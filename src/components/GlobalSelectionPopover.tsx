@@ -44,6 +44,7 @@ export function GlobalSelectionPopover({
   const { pushToast } = useToast();
   const [mode, setMode] = useState<"word" | "sentence" | "chat" | null>(null);
   const [selectedText, setSelectedText] = useState("");
+  const [contextSentence, setContextSentence] = useState("");
   const [fromReadingCanvas, setFromReadingCanvas] = useState(false);
   const [entry, setEntry] = useState<LookupEntry | null>(null);
   const [busy, setBusy] = useState(false);
@@ -74,6 +75,28 @@ export function GlobalSelectionPopover({
         const rect = range.getBoundingClientRect();
         if (rect.width === 0 && rect.height === 0) return;
 
+        // Auto-capture surrounding sentence context for word/phrase lookups
+        let capturedContext = "";
+        try {
+          const anchorNode = range.startContainer;
+          const blockEl =
+            anchorNode.nodeType === Node.ELEMENT_NODE
+              ? (anchorNode as HTMLElement).closest("p, li, blockquote, div")
+              : anchorNode.parentElement?.closest("p, li, blockquote, div");
+          const fullText = (blockEl?.textContent || anchorNode.textContent || "")
+            .replace(/\s+/g, " ")
+            .trim();
+          if (fullText.length > raw.length + 6) {
+            const sentences = fullText.split(/(?<=[.!?。！？])\s+/);
+            const matched = sentences.find((s) =>
+              s.toLowerCase().includes(raw.toLowerCase())
+            );
+            capturedContext = (matched || fullText).slice(0, 320);
+          }
+        } catch {
+          // ignore DOM context extraction failure
+        }
+
         const wordCount = raw.split(/\s+/).filter(Boolean).length;
         const isShortWord = wordCount <= 2 && /^[a-zA-Z][a-zA-Z\s-]{1,28}$/.test(raw);
 
@@ -85,6 +108,7 @@ export function GlobalSelectionPopover({
         }
 
         setSelectedText(raw);
+        setContextSentence(capturedContext);
         setFromReadingCanvas(inReader);
         setQuestionInput("");
 
@@ -180,12 +204,14 @@ export function GlobalSelectionPopover({
     setQuestionInput("");
 
     try {
+      const effectiveSentence =
+        contextSentence && excerpt.split(/\s+/).length <= 3 ? contextSentence : excerpt;
       let note = chatNote;
-      if (!note || note.sentence !== excerpt) {
+      if (!note || note.sentence !== effectiveSentence) {
         const res = await apiFetch("/api/grammar/analyze", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ sentence: excerpt }),
+          body: JSON.stringify({ sentence: effectiveSentence }),
         });
         const data = (await res.json()) as { note?: SentenceNote; error?: string };
         if (!res.ok || !data.note) {
@@ -196,18 +222,56 @@ export function GlobalSelectionPopover({
         setChatNote(note);
       }
 
-      if (q && note) {
+      const effectiveQuestion =
+        q ||
+        (contextSentence && excerpt.split(/\s+/).length <= 3
+          ? `结合原句语境，详细解释「${excerpt}」在这里的意思、用法和搭配`
+          : "");
+
+      if (effectiveQuestion && note) {
         const askRes = await apiFetch("/api/grammar/ask", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ noteId: note.id, question: q }),
+          body: JSON.stringify({
+            noteId: note.id,
+            question: effectiveQuestion,
+            context: contextSentence || undefined,
+          }),
         });
         const askData = (await askRes.json()) as { note?: SentenceNote; error?: string };
         if (askRes.ok && askData.note) {
           setChatNote(askData.note);
+          const lastAssistant = [...askData.note.chatHistory]
+            .reverse()
+            .find((t) => t.role === "assistant");
+          if (lastAssistant) {
+            void apiFetch("/api/qa/history", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                selectedText: excerpt,
+                contextSentence,
+                question: effectiveQuestion,
+                answer: lastAssistant.content,
+                sourcePage: fromReadingCanvas ? "阅读与语法" : "全站浮窗",
+              }),
+            });
+          }
         } else if (askData.error) {
           pushToast(askData.error, "error");
         }
+      } else if (note) {
+        void apiFetch("/api/qa/history", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            selectedText: excerpt,
+            contextSentence,
+            question: "句法与语义解析",
+            answer: `${note.analysis.translation}\n\n${note.analysis.skeleton.summary}`,
+            sourcePage: fromReadingCanvas ? "阅读与语法" : "全站浮窗",
+          }),
+        });
       }
     } finally {
       setChatBusy(false);

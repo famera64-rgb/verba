@@ -26,7 +26,7 @@ const DB_DIR = path.join(process.cwd(), "data");
 const DB_PATH = path.join(DB_DIR, "verba.db");
 const USERS_DB_DIR = path.join(DB_DIR, "users");
 
-const SCHEMA_VERSION = 3;
+const SCHEMA_VERSION = 4;
 
 declare global {
   var __verbaDb: DatabaseSync | undefined;
@@ -235,6 +235,16 @@ function initSchema(db: DatabaseSync) {
       password_hash TEXT NOT NULL,
       display_name TEXT NOT NULL DEFAULT '',
       role TEXT NOT NULL DEFAULT 'user',
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS qa_history (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      selected_text TEXT NOT NULL DEFAULT '',
+      context_sentence TEXT NOT NULL DEFAULT '',
+      question TEXT NOT NULL,
+      answer TEXT NOT NULL,
+      source_page TEXT NOT NULL DEFAULT '',
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
   `);
