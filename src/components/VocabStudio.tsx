@@ -550,16 +550,24 @@ export function VocabStudio({
     }
   }, [detailWord, loadWordForms]);
 
+  const lastSpokenCardKeyRef = useRef<string | null>(null);
+
   // Reset spelling mode, auto-pronounce current card & preload next 2 cards (skip when completion card is showing)
   useEffect(() => {
     setSpellingActive(false);
     setSpellingInitChar(null);
     if (viewMode === "flashcards" && currentCard && !dictationOpen && !isGoalCompleted) {
-      speakEnglish(currentCard.word, { accent });
+      const speakKey = `${currentCard.id}:${accent}`;
+      if (lastSpokenCardKeyRef.current !== speakKey) {
+        lastSpokenCardKeyRef.current = speakKey;
+        speakEnglish(currentCard.word, { accent });
+      }
       const next1 = queue[cardIndex + 1];
       const next2 = queue[cardIndex + 2];
       if (next1) preloadEnglish(next1.word, accent);
       if (next2) preloadEnglish(next2.word, accent);
+    } else if (viewMode !== "flashcards" || isGoalCompleted) {
+      lastSpokenCardKeyRef.current = null;
     }
   }, [currentCard?.id, cardIndex, queue, viewMode, dictationOpen, isGoalCompleted, accent]);
 
@@ -830,7 +838,7 @@ export function VocabStudio({
           {(
             [
               { id: "flashcards", label: "今日学习" },
-              { id: "list", label: `单词表 (${words.length})` },
+              { id: "list", label: `单词表 (${words.length || activeWordbook?.totalWords || 0})` },
               { id: "books", label: `单词书 (${wordbooks.length})` },
             ] as const
           ).map((tab) => (

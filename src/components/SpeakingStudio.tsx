@@ -263,6 +263,7 @@ export function SpeakingStudio({
         return base + punctPause;
       });
       const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
+      const estimatedDurationSec = Math.max(0.9, (totalWeight * 0.058) / (speechRate || 1));
       const cumFractions: number[] = [];
       let acc = 0;
       for (const w of weights) {
@@ -276,6 +277,12 @@ export function SpeakingStudio({
           if (clamped < cumFractions[i]) return i + 1;
         }
         return words.length;
+      };
+
+      const applyAudioProgress = (ct: number, dur: number) => {
+        const effectiveDur = dur > 0 ? dur : estimatedDurationSec;
+        const nextCount = mapProgressToCount(ct / effectiveDur);
+        setRevealedWordCount((prev) => Math.max(prev, nextCount));
       };
 
       const targetAccent = overridePersona?.accent || activePersona.accent || accent;
@@ -304,7 +311,8 @@ export function SpeakingStudio({
             const tick = () => {
               if (syncPlaySeqRef.current !== mySeq) return;
               const elapsed = performance.now() - startTs;
-              setRevealedWordCount(mapProgressToCount(elapsed / Math.max(400, durationMs)));
+              const nextCount = mapProgressToCount(elapsed / Math.max(400, durationMs));
+              setRevealedWordCount((prev) => Math.max(prev, nextCount));
               if (elapsed < durationMs) {
                 revealRafRef.current = window.requestAnimationFrame(tick);
               }
@@ -327,9 +335,7 @@ export function SpeakingStudio({
                 },
                 onProgress: (ct, dur) => {
                   if (syncPlaySeqRef.current !== mySeq) return;
-                  if (dur > 0) {
-                    setRevealedWordCount(mapProgressToCount(ct / dur));
-                  }
+                  applyAudioProgress(ct, dur);
                 },
                 onEnd: finishReveal,
               });
@@ -349,9 +355,7 @@ export function SpeakingStudio({
         },
         onProgress: (ct, dur) => {
           if (syncPlaySeqRef.current !== mySeq) return;
-          if (dur > 0) {
-            setRevealedWordCount(mapProgressToCount(ct / dur));
-          }
+          applyAudioProgress(ct, dur);
         },
         onEnd: finishReveal,
       });
