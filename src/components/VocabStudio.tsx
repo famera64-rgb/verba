@@ -287,6 +287,7 @@ export function VocabStudio({
   const [isFlipped, setIsFlipped] = useState(false);
   const [cardDisplayMode, setCardDisplayMode] = useState<"flip" | "direct">("flip");
   const [pendingNextRating, setPendingNextRating] = useState<"unfamiliar" | "fuzzy" | null>(null);
+  const [hoveredRatingKey, setHoveredRatingKey] = useState<string | null>(null);
   const [lastRatedSnapshot, setLastRatedSnapshot] = useState<{
     word: VocabWord;
     prevStatus: VocabWord["status"];
@@ -1520,41 +1521,55 @@ export function VocabStudio({
                 </motion.div>
               </AnimatePresence>
 
-              {/* Tactile Mastery Rating Dock (Slim Apple/Linear Keycap Buttons) */}
+              {/* Tactile Mastery Floating Pill Island (Apple / Figma + Linear Semantic Dots) */}
               {pendingNextRating ? (
-                <div className="rating-dock" style={{ gridTemplateColumns: "1fr" }}>
+                <div style={{ display: "flex", justifyContent: "center", marginTop: 18 }}>
                   <motion.button
-                    initial={{ opacity: 0, y: 6, scale: 0.98 }}
+                    initial={{ opacity: 0, y: 6, scale: 0.96 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                    whileHover={{ y: -2, boxShadow: "0 10px 24px rgba(47, 111, 94, 0.28)" }}
-                    whileTap={{ scale: 0.965, y: 1 }}
-                    transition={{ type: "spring", stiffness: 600, damping: 24 }}
+                    whileHover={{ y: -2, boxShadow: "0 12px 30px rgba(15, 23, 42, 0.12)" }}
+                    whileTap={{ scale: 0.96 }}
+                    transition={{ type: "spring", stiffness: 550, damping: 26 }}
                     type="button"
                     disabled={ratingBusy}
                     onClick={() => void handleRate(currentCard, pendingNextRating, true)}
                     style={{
-                      height: 52,
-                      borderRadius: 14,
-                      border: "none",
-                      background: "var(--accent)",
-                      color: "#fff",
-                      fontSize: 14.5,
+                      height: 48,
+                      padding: "0 28px",
+                      borderRadius: 999,
+                      border: "1px solid rgba(15, 23, 42, 0.09)",
+                      background: "rgba(255, 255, 255, 0.92)",
+                      backdropFilter: "blur(16px)",
+                      color: "var(--ink-primary)",
+                      fontSize: 14,
                       fontWeight: 700,
-                      display: "flex",
+                      display: "inline-flex",
                       alignItems: "center",
-                      justifyContent: "center",
                       gap: 10,
                       cursor: "pointer",
-                      boxShadow: "0 4px 14px rgba(26, 127, 90, 0.22)",
+                      boxShadow: "0 8px 24px rgba(15, 23, 42, 0.08), inset 0 1px 0 #fff",
                     }}
                   >
+                    <span
+                      style={{
+                        width: 7,
+                        height: 7,
+                        borderRadius: 999,
+                        background: "var(--accent)",
+                        boxShadow: "0 0 8px rgba(26, 127, 90, 0.45)",
+                      }}
+                    />
                     <span>下一个 →</span>
                     <kbd
                       style={{
-                        fontSize: 11,
-                        padding: "2px 7px",
-                        borderRadius: 6,
-                        background: "rgba(255,255,255,0.18)",
+                        fontSize: 10,
+                        fontWeight: 700,
+                        padding: "2px 6px",
+                        borderRadius: 5,
+                        background: "#f8fafc",
+                        border: "1px solid #cbd5e1",
+                        boxShadow: "0 1.5px 0 #cbd5e1",
+                        color: "#64748b",
                         fontFamily: "var(--font-mono)",
                       }}
                     >
@@ -1563,120 +1578,142 @@ export function VocabStudio({
                   </motion.button>
                 </div>
               ) : (
-                <div className="rating-dock" style={{ gap: 10 }}>
-                  <motion.button
-                    whileHover={{ y: -2, borderColor: "rgba(220, 38, 38, 0.35)", background: "rgba(254, 242, 242, 0.7)" }}
-                    whileTap={{ scale: 0.96, y: 1 }}
-                    transition={{ type: "spring", stiffness: 600, damping: 24 }}
-                    type="button"
-                    disabled={ratingBusy}
-                    onClick={() => void handleRate(currentCard, "unfamiliar", true)}
+                <div style={{ display: "flex", justifyContent: "center", marginTop: 18 }}>
+                  <div
+                    onMouseLeave={() => setHoveredRatingKey(null)}
                     style={{
-                      height: 52,
-                      borderRadius: 14,
-                      border: "1px solid var(--border-subtle)",
-                      background: "#fff",
-                      color: "var(--ink-primary)",
-                      fontSize: 14,
-                      fontWeight: 650,
-                      display: "flex",
+                      display: "inline-flex",
                       alignItems: "center",
-                      justifyContent: "center",
-                      gap: 8,
-                      cursor: "pointer",
-                      boxShadow: "0 2px 8px rgba(15, 23, 42, 0.04)",
+                      padding: 5,
+                      borderRadius: 999,
+                      background: "rgba(255, 255, 255, 0.9)",
+                      backdropFilter: "blur(18px)",
+                      border: "1px solid rgba(15, 23, 42, 0.08)",
+                      boxShadow:
+                        "0 10px 30px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.03), inset 0 1px 0 #fff",
                     }}
                   >
-                    <span>不认识</span>
-                    <kbd
-                      style={{
-                        fontSize: 11,
-                        padding: "2px 6px",
-                        borderRadius: 6,
-                        background: "var(--bg-subtle)",
-                        color: "var(--ink-muted)",
-                        fontFamily: "var(--font-mono)",
-                      }}
-                    >
-                      1
-                    </kbd>
-                  </motion.button>
-
-                  <motion.button
-                    whileHover={{ y: -2, borderColor: "rgba(217, 119, 6, 0.38)", background: "rgba(255, 251, 235, 0.8)" }}
-                    whileTap={{ scale: 0.96, y: 1 }}
-                    transition={{ type: "spring", stiffness: 600, damping: 24 }}
-                    type="button"
-                    disabled={ratingBusy}
-                    onClick={() => void handleRate(currentCard, "fuzzy", true)}
-                    style={{
-                      height: 52,
-                      borderRadius: 14,
-                      border: "1px solid var(--border-subtle)",
-                      background: "#fff",
-                      color: "var(--ink-primary)",
-                      fontSize: 14,
-                      fontWeight: 650,
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      gap: 8,
-                      cursor: "pointer",
-                      boxShadow: "0 2px 8px rgba(15, 23, 42, 0.04)",
-                    }}
-                  >
-                    <span>有点模糊</span>
-                    <kbd
-                      style={{
-                        fontSize: 11,
-                        padding: "2px 6px",
-                        borderRadius: 6,
-                        background: "var(--bg-subtle)",
-                        color: "var(--ink-muted)",
-                        fontFamily: "var(--font-mono)",
-                      }}
-                    >
-                      2
-                    </kbd>
-                  </motion.button>
-
-                  <motion.button
-                    whileHover={{ y: -2, boxShadow: "0 10px 26px rgba(47, 111, 94, 0.3)" }}
-                    whileTap={{ scale: 0.96, y: 1 }}
-                    transition={{ type: "spring", stiffness: 600, damping: 24 }}
-                    type="button"
-                    disabled={ratingBusy}
-                    onClick={() => void handleRate(currentCard, "mastered", true)}
-                    style={{
-                      height: 52,
-                      borderRadius: 14,
-                      border: "none",
-                      background: "var(--accent)",
-                      color: "#fff",
-                      fontSize: 14.5,
-                      fontWeight: 700,
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      gap: 8,
-                      cursor: "pointer",
-                      boxShadow: "0 4px 14px rgba(26, 127, 90, 0.22)",
-                    }}
-                  >
-                    <Check size={15} strokeWidth={2.8} />
-                    <span>已掌握</span>
-                    <kbd
-                      style={{
-                        fontSize: 11,
-                        padding: "2px 6px",
-                        borderRadius: 6,
-                        background: "rgba(255,255,255,0.18)",
-                        fontFamily: "var(--font-mono)",
-                      }}
-                    >
-                      ↵
-                    </kbd>
-                  </motion.button>
+                    {[
+                      {
+                        key: "unfamiliar" as const,
+                        label: "不认识",
+                        kbd: "1",
+                        dot: "#ef4444",
+                        glow: "rgba(239, 68, 68, 0.5)",
+                      },
+                      {
+                        key: "fuzzy" as const,
+                        label: "有点模糊",
+                        kbd: "2",
+                        dot: "#f59e0b",
+                        glow: "rgba(245, 158, 11, 0.5)",
+                      },
+                      {
+                        key: "mastered" as const,
+                        label: "已掌握",
+                        kbd: "↵",
+                        dot: "#16a34a",
+                        glow: "rgba(22, 163, 74, 0.5)",
+                      },
+                    ].map((btn, idx) => {
+                      const isHov = hoveredRatingKey === btn.key;
+                      return (
+                        <React.Fragment key={btn.key}>
+                          {idx > 0 && (
+                            <span
+                              style={{
+                                width: 1,
+                                height: 16,
+                                background: "rgba(15, 23, 42, 0.08)",
+                                margin: "0 2px",
+                                opacity: hoveredRatingKey ? 0.35 : 1,
+                                transition: "opacity 0.2s ease",
+                              }}
+                            />
+                          )}
+                          <motion.button
+                            onMouseEnter={() => setHoveredRatingKey(btn.key)}
+                            whileTap={{ scale: 0.95 }}
+                            transition={{ type: "spring", stiffness: 600, damping: 28 }}
+                            type="button"
+                            disabled={ratingBusy}
+                            onClick={() => void handleRate(currentCard, btn.key, true)}
+                            style={{
+                              position: "relative",
+                              height: 40,
+                              padding: "0 20px",
+                              borderRadius: 999,
+                              border: "none",
+                              background: "transparent",
+                              color: isHov ? "#0f172a" : "var(--ink-primary)",
+                              fontSize: 13.5,
+                              fontWeight: btn.key === "mastered" || isHov ? 700 : 600,
+                              display: "inline-flex",
+                              alignItems: "center",
+                              gap: 8,
+                              cursor: "pointer",
+                              transition: "color 0.18s ease",
+                            }}
+                          >
+                            {isHov && (
+                              <motion.span
+                                layoutId="rating-island-hover-pill"
+                                transition={{ type: "spring", stiffness: 520, damping: 34 }}
+                                style={{
+                                  position: "absolute",
+                                  inset: 0,
+                                  borderRadius: 999,
+                                  background: "rgba(15, 23, 42, 0.055)",
+                                  boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.8)",
+                                  zIndex: 0,
+                                }}
+                              />
+                            )}
+                            <motion.span
+                              animate={{
+                                scale: isHov ? 1.3 : 1,
+                                boxShadow: isHov ? `0 0 10px ${btn.glow}` : "none",
+                              }}
+                              transition={{ type: "spring", stiffness: 500, damping: 25 }}
+                              style={{
+                                position: "relative",
+                                zIndex: 1,
+                                width: 6.5,
+                                height: 6.5,
+                                borderRadius: 999,
+                                background: btn.dot,
+                                flexShrink: 0,
+                              }}
+                            />
+                            <span style={{ position: "relative", zIndex: 1 }}>{btn.label}</span>
+                            <motion.kbd
+                              animate={{ y: isHov ? -1 : 0 }}
+                              transition={{ type: "spring", stiffness: 500, damping: 25 }}
+                              style={{
+                                position: "relative",
+                                zIndex: 1,
+                                fontSize: 10,
+                                fontWeight: 700,
+                                minWidth: 18,
+                                padding: "1.5px 5px",
+                                borderRadius: 5,
+                                background: "#fff",
+                                border: "1px solid #cbd5e1",
+                                boxShadow: isHov
+                                  ? "0 2.5px 0 #94a3b8, inset 0 1px 0 #fff"
+                                  : "0 1.5px 0 #cbd5e1, inset 0 1px 0 #fff",
+                                color: isHov ? "#0f172a" : "#64748b",
+                                fontFamily: "var(--font-mono)",
+                                lineHeight: 1.2,
+                              }}
+                            >
+                              {btn.kbd}
+                            </motion.kbd>
+                          </motion.button>
+                        </React.Fragment>
+                      );
+                    })}
+                  </div>
                 </div>
               )}
             </>
