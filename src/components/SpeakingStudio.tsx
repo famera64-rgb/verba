@@ -1637,6 +1637,7 @@ export function SpeakingStudio({
                 {messages.map((msg) => (
                   <motion.div
                     key={msg.id}
+                    data-word-lookup="true"
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ type: "spring", stiffness: 400, damping: 32 }}

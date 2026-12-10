@@ -1384,7 +1384,20 @@ export function VocabStudio({
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ duration: 0.2 }}
-                        style={{ padding: "20px 30px 24px" }}
+                        onClick={() => {
+                          if (cardDisplayMode === "flip" && !pendingNextRating) {
+                            const sel = window.getSelection();
+                            if (sel && !sel.isCollapsed) return;
+                            setIsFlipped(false);
+                          }
+                        }}
+                        style={{
+                          padding: "20px 30px 24px",
+                          cursor:
+                            cardDisplayMode === "flip" && !pendingNextRating
+                              ? "pointer"
+                              : "default",
+                        }}
                       >
                         <div style={{ display: "flex", justifyContent: "flex-end", gap: 6, marginBottom: 4 }}>
                           <button
@@ -1482,13 +1495,21 @@ export function VocabStudio({
                             {currentCard.meaningZh}
                           </div>
                           {currentCard.meaningEn && (
-                            <div style={{ fontSize: 13, color: "var(--ink-muted)", marginTop: 4 }}>
+                            <div
+                              data-word-lookup="true"
+                              onClick={(e) => e.stopPropagation()}
+                              style={{ fontSize: 13, color: "var(--ink-muted)", marginTop: 4, cursor: "text" }}
+                            >
                               {currentCard.meaningEn}
                             </div>
                           )}
                         </div>
 
-                        <div style={{ borderTop: "1px solid var(--border-subtle)", paddingTop: 16 }}>
+                        <div
+                          data-word-lookup="true"
+                          onClick={(e) => e.stopPropagation()}
+                          style={{ borderTop: "1px solid var(--border-subtle)", paddingTop: 16, cursor: "text" }}
+                        >
                           {currentCard.examples.length > 0 ? (
                             <div
                               style={{
@@ -2357,7 +2378,10 @@ export function VocabStudio({
                     {detailWord.meaningZh}
                   </div>
                   {detailWord.meaningEn && (
-                    <div style={{ fontSize: 12.5, color: "var(--ink-muted)", marginTop: 3 }}>
+                    <div
+                      data-word-lookup="true"
+                      style={{ fontSize: 12.5, color: "var(--ink-muted)", marginTop: 3, cursor: "text" }}
+                    >
                       {detailWord.meaningEn}
                     </div>
                   )}
@@ -2579,7 +2603,7 @@ export function VocabStudio({
                   </button>
                 </div>
 
-                <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                <div data-word-lookup="true" style={{ display: "flex", flexDirection: "column", gap: 10, cursor: "text" }}>
                   {detailWord.examples.map((ex, i) => (
                     <div
                       key={`${ex.en.slice(0, 20)}-${i}`}

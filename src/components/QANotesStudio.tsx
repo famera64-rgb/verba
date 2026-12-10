@@ -483,7 +483,9 @@ export function QANotesStudio({ accent }: QANotesStudioProps) {
                     }}
                   >
                     {turn.role === "assistant" ? (
-                      <FormattedAIText text={turn.content} />
+                      <div data-word-lookup="true" style={{ cursor: "text" }}>
+                        <FormattedAIText text={turn.content} />
+                      </div>
                     ) : (
                       turn.content
                     )}

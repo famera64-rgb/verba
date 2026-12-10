@@ -959,6 +959,7 @@ export function ReadingGrammarLab({
         >
           {/* Left: Pure Article Canvas */}
           <article
+            data-word-lookup="true"
             className={`notion-reader-article ${panelOpen ? "with-split" : ""}`}
           >
             <div

@@ -50,6 +50,18 @@ export function GlobalSelectionPopover({
   const [busy, setBusy] = useState(false);
   const [pinned, setPinned] = useState(false);
   const [pos, setPos] = useState({ x: 280, y: 180 });
+  const [hoverRect, setHoverRect] = useState<{
+    left: number;
+    top: number;
+    width: number;
+    height: number;
+  } | null>(null);
+  const [activeRect, setActiveRect] = useState<{
+    left: number;
+    top: number;
+    width: number;
+    height: number;
+  } | null>(null);
 
   // Floating AI Chat Window state
   const [chatNote, setChatNote] = useState<SentenceNote | null>(null);
@@ -57,23 +69,120 @@ export function GlobalSelectionPopover({
   const [chatBusy, setChatBusy] = useState(false);
 
   const cardRef = useRef<HTMLDivElement | null>(null);
+  const mouseDownPosRef = useRef<{ x: number; y: number } | null>(null);
+  const isMouseDownRef = useRef(false);
+  const hoverRafRef = useRef<number | null>(null);
 
   useEffect(() => {
+    const extractWordAtPoint = (
+      clientX: number,
+      clientY: number
+    ): { word: string; range: Range; rect: DOMRect } | null => {
+      let node: Node | null = null;
+      let offset = 0;
+
+      const docAny = document as Document & {
+        caretRangeFromPoint?: (x: number, y: number) => Range | null;
+        caretPositionFromPoint?: (
+          x: number,
+          y: number
+        ) => { offsetNode: Node; offset: number } | null;
+      };
+
+      if (typeof docAny.caretRangeFromPoint === "function") {
+        const r = docAny.caretRangeFromPoint(clientX, clientY);
+        if (r) {
+          node = r.startContainer;
+          offset = r.startOffset;
+        }
+      } else if (typeof docAny.caretPositionFromPoint === "function") {
+        const pos = docAny.caretPositionFromPoint(clientX, clientY);
+        if (pos) {
+          node = pos.offsetNode;
+          offset = pos.offset;
+        }
+      }
+
+      if (!node || node.nodeType !== Node.TEXT_NODE) return null;
+      const text = node.textContent || "";
+      if (!text.trim()) return null;
+
+      const isWordChar = (ch: string) => /[a-zA-Z'-]/.test(ch);
+      let idx = Math.min(offset, text.length - 1);
+      if (idx < 0) return null;
+      if (!isWordChar(text[idx]) && idx > 0 && isWordChar(text[idx - 1])) {
+        idx -= 1;
+      }
+      if (!isWordChar(text[idx])) return null;
+
+      let start = idx;
+      while (start > 0 && isWordChar(text[start - 1])) start--;
+      let end = idx + 1;
+      while (end < text.length && isWordChar(text[end])) end++;
+
+      while (start < end && (text[start] === "'" || text[start] === "-")) start++;
+      while (end > start && (text[end - 1] === "'" || text[end - 1] === "-")) end--;
+
+      const word = text.slice(start, end);
+      if (!/^[a-zA-Z][a-zA-Z'-]{1,28}$/.test(word)) return null;
+
+      const range = document.createRange();
+      range.setStart(node, start);
+      range.setEnd(node, end);
+      const rect = range.getBoundingClientRect();
+      if (rect.width === 0 && rect.height === 0) return null;
+
+      // Guard against clicking empty line whitespace far from the word
+      const pad = 6;
+      if (
+        clientX < rect.left - pad ||
+        clientX > rect.right + pad ||
+        clientY < rect.top - pad ||
+        clientY > rect.bottom + pad
+      ) {
+        return null;
+      }
+
+      return { word, range, rect };
+    };
+
     const onMouseUp = (e: MouseEvent) => {
+      isMouseDownRef.current = false;
+      if (e.button !== 0) return;
       if (cardRef.current && cardRef.current.contains(e.target as Node)) return;
       const targetEl = e.target as HTMLElement | null;
-      if (targetEl?.closest("input, textarea, select, button")) return;
+      if (targetEl?.closest("input, textarea, select, button, a, [role='button']")) return;
       const inReader = Boolean(targetEl?.closest(".notion-reader-canvas"));
+      const inWordLookupZone = Boolean(targetEl?.closest("[data-word-lookup='true']"));
+      const downPos = mouseDownPosRef.current;
+      const isClick =
+        downPos !== null &&
+        Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) < 6;
+      const clickX = e.clientX;
+      const clickY = e.clientY;
 
       setTimeout(async () => {
         const sel = window.getSelection();
-        if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
-        const raw = sel.toString().trim();
-        if (raw.length < 2 || !/[a-zA-Z]/.test(raw)) return;
+        let raw = "";
+        let range: Range | null = null;
+        let rect: DOMRect | null = null;
 
-        const range = sel.getRangeAt(0);
-        const rect = range.getBoundingClientRect();
-        if (rect.width === 0 && rect.height === 0) return;
+        if (sel && !sel.isCollapsed && sel.rangeCount > 0) {
+          raw = sel.toString().trim();
+          if (raw.length < 2 || !/[a-zA-Z]/.test(raw)) return;
+          range = sel.getRangeAt(0);
+          rect = range.getBoundingClientRect();
+        } else if (isClick && inWordLookupZone) {
+          const hit = extractWordAtPoint(clickX, clickY);
+          if (!hit) return;
+          raw = hit.word;
+          range = hit.range;
+          rect = hit.rect;
+        } else {
+          return;
+        }
+
+        if (!range || !rect || (rect.width === 0 && rect.height === 0)) return;
 
         // Auto-capture surrounding sentence context for word/phrase lookups
         let capturedContext = "";
@@ -111,6 +220,13 @@ export function GlobalSelectionPopover({
         setContextSentence(capturedContext);
         setFromReadingCanvas(inReader);
         setQuestionInput("");
+        setHoverRect(null);
+        setActiveRect({
+          left: rect.left - 2,
+          top: rect.top - 1,
+          width: rect.width + 4,
+          height: rect.height + 2,
+        });
 
         if (isShortWord) {
           setMode("word");
@@ -145,16 +261,83 @@ export function GlobalSelectionPopover({
     };
 
     const onMouseDown = (e: MouseEvent) => {
+      isMouseDownRef.current = true;
+      setHoverRect(null);
+      mouseDownPosRef.current = { x: e.clientX, y: e.clientY };
       if (pinned || mode === "chat") return;
       if (cardRef.current && cardRef.current.contains(e.target as Node)) return;
       setMode(null);
+      setActiveRect(null);
+    };
+
+    const onMouseMove = (e: MouseEvent) => {
+      if (isMouseDownRef.current) return;
+      const targetEl = e.target as HTMLElement | null;
+      if (
+        (cardRef.current && cardRef.current.contains(targetEl)) ||
+        targetEl?.closest("input, textarea, select, button, a, [role='button']") ||
+        !targetEl?.closest("[data-word-lookup='true']")
+      ) {
+        if (hoverRafRef.current) {
+          cancelAnimationFrame(hoverRafRef.current);
+          hoverRafRef.current = null;
+        }
+        setHoverRect((prev) => (prev ? null : prev));
+        return;
+      }
+
+      const cx = e.clientX;
+      const cy = e.clientY;
+      if (hoverRafRef.current) cancelAnimationFrame(hoverRafRef.current);
+      hoverRafRef.current = requestAnimationFrame(() => {
+        hoverRafRef.current = null;
+        const hit = extractWordAtPoint(cx, cy);
+        if (!hit) {
+          setHoverRect((prev) => (prev ? null : prev));
+          return;
+        }
+        const next = {
+          left: Math.round(hit.rect.left) - 2,
+          top: Math.round(hit.rect.top) - 1,
+          width: Math.round(hit.rect.width) + 4,
+          height: Math.round(hit.rect.height) + 2,
+        };
+        setHoverRect((prev) =>
+          prev &&
+          prev.left === next.left &&
+          prev.top === next.top &&
+          prev.width === next.width &&
+          prev.height === next.height
+            ? prev
+            : next
+        );
+      });
+    };
+
+    const onScroll = () => {
+      setHoverRect(null);
+      setActiveRect(null);
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && mode && !pinned) {
+        setMode(null);
+        setActiveRect(null);
+      }
     };
 
     document.addEventListener("mouseup", onMouseUp);
     document.addEventListener("mousedown", onMouseDown);
+    document.addEventListener("mousemove", onMouseMove, { passive: true });
+    document.addEventListener("keydown", onKeyDown);
+    window.addEventListener("scroll", onScroll, true);
     return () => {
+      if (hoverRafRef.current) cancelAnimationFrame(hoverRafRef.current);
       document.removeEventListener("mouseup", onMouseUp);
       document.removeEventListener("mousedown", onMouseDown);
+      document.removeEventListener("mousemove", onMouseMove);
+      document.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("scroll", onScroll, true);
     };
   }, [pinned, mode]);
 
@@ -283,10 +466,48 @@ export function GlobalSelectionPopover({
     setMode(null);
     setChatNote(null);
     setEntry(null);
+    setActiveRect(null);
   };
 
   return (
-    <AnimatePresence>
+    <>
+      {hoverRect && (
+        <div
+          aria-hidden="true"
+          style={{
+            position: "fixed",
+            left: hoverRect.left,
+            top: hoverRect.top,
+            width: hoverRect.width,
+            height: hoverRect.height,
+            borderRadius: 4,
+            background: "rgba(26, 127, 90, 0.08)",
+            borderBottom: "1.5px dashed rgba(26, 127, 90, 0.55)",
+            pointerEvents: "none",
+            zIndex: 88,
+            transition: "left 0.07s ease-out, top 0.07s ease-out, width 0.07s ease-out, height 0.07s ease-out",
+          }}
+        />
+      )}
+      {mode && activeRect && (
+        <div
+          aria-hidden="true"
+          style={{
+            position: "fixed",
+            left: activeRect.left,
+            top: activeRect.top,
+            width: activeRect.width,
+            height: activeRect.height,
+            borderRadius: 5,
+            background: "rgba(26, 127, 90, 0.14)",
+            border: "1px solid rgba(26, 127, 90, 0.48)",
+            boxShadow: "0 0 0 2px rgba(26, 127, 90, 0.08)",
+            pointerEvents: "none",
+            zIndex: 89,
+          }}
+        />
+      )}
+      <AnimatePresence>
       {mode && (
         <motion.div
           ref={cardRef}
@@ -598,5 +819,6 @@ export function GlobalSelectionPopover({
         </motion.div>
       )}
     </AnimatePresence>
+    </>
   );
 }
