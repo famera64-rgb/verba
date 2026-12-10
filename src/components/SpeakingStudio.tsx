@@ -132,17 +132,19 @@ export function SpeakingStudio({
   const [ghostDockCollapsed, setGhostDockCollapsed] = useState(false);
   const activePersona = getPersonaById(personaId);
 
-  // Latest suggested reply for Practice Mode Ghost Read-Aloud Bubble
+  // Latest suggested reply for Practice Mode Ghost Read-Aloud Bubble (ONLY from the latest user turn, never reuse stale turns!)
   const pendingGhostReply = useMemo(() => {
     if (practiceMode !== "practice" || !activeSession) return null;
-    const lastUserWithSuggestion = [...messages]
-      .reverse()
-      .find((m) => m.role === "user" && m.feedback?.suggestedReply);
-    if (lastUserWithSuggestion?.feedback?.suggestedReply) {
-      return {
-        en: lastUserWithSuggestion.feedback.suggestedReply,
-        zh: lastUserWithSuggestion.feedback.suggestedReplyZh || "",
-      };
+    const userMsgs = messages.filter((m) => m.role === "user");
+    if (userMsgs.length > 0) {
+      const latestUser = userMsgs[userMsgs.length - 1];
+      if (latestUser.feedback?.suggestedReply) {
+        return {
+          en: latestUser.feedback.suggestedReply,
+          zh: latestUser.feedback.suggestedReplyZh || "",
+        };
+      }
+      return null;
     }
     if (messages.length <= 1) {
       const matchedScenario = SPEAKING_SCENARIOS.find((s) =>
@@ -298,6 +300,7 @@ export function SpeakingStudio({
   const [autoSendVoice, setAutoSendVoice] = useState(false);
   const [blindListening, setBlindListening] = useState(false);
   const [showZhHint, setShowZhHint] = useState(false);
+  const [prefsOpen, setPrefsOpen] = useState(false);
   const [expandedCards, setExpandedCards] = useState<Record<number, boolean>>({});
   const [noKeyPendingText, setNoKeyPendingText] = useState<string | null>(null);
 
@@ -866,7 +869,7 @@ export function SpeakingStudio({
               )}
             </div>
 
-            <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center", position: "relative" }}>
               <button
                 type="button"
                 className={`btn btn-sm ${videoCallMode ? "btn-accent" : "btn-secondary"}`}
@@ -878,39 +881,97 @@ export function SpeakingStudio({
               </button>
               <button
                 type="button"
-                className={`btn btn-sm ${blindListening ? "btn-accent" : "btn-secondary"}`}
-                onClick={() => setBlindListening((b) => !b)}
-                title="隐藏 AI 英文回复文字，模拟真实听力"
+                className={`btn btn-sm ${prefsOpen ? "btn-dark" : "btn-secondary"}`}
+                onClick={() => setPrefsOpen((o) => !o)}
+                title="对话偏好设置（盲听、中文提示、自动朗读、自动发送）"
               >
-                {blindListening ? <EyeOff size={13} /> : <Eye size={13} />}
-                {blindListening ? "盲听：开" : "盲听"}
+                偏好设置
+                <ChevronDown size={13} style={{ transform: prefsOpen ? "rotate(180deg)" : "none", transition: "transform 0.16s ease" }} />
               </button>
-              <button
-                type="button"
-                className={`btn btn-sm ${showZhHint ? "btn-dark" : "btn-secondary"}`}
-                onClick={() => setShowZhHint((s) => !s)}
-              >
-                中文提示 {showZhHint ? "开" : "关"}
-              </button>
-              <button
-                type="button"
-                className={`btn btn-sm ${autoSendVoice ? "btn-soft-accent" : "btn-secondary"}`}
-                onClick={() => setAutoSendVoice((v) => !v)}
-                title="开启后停顿 3.2 秒自动发送；关闭时说完可先看清文字再手动点发送"
-              >
-                自动发送 {autoSendVoice ? "开" : "关"}
-              </button>
-              <button
-                type="button"
-                className={`btn btn-sm ${autoSpeak ? "btn-soft-accent" : "btn-secondary"}`}
-                onClick={() => {
-                  if (autoSpeak) stopSpeaking();
-                  setAutoSpeak((a) => !a);
-                }}
-              >
-                {autoSpeak ? <Volume2 size={13} /> : <VolumeX size={13} />}
-                自动朗读
-              </button>
+
+              <AnimatePresence>
+                {prefsOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -6, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -4, scale: 0.96 }}
+                    transition={{ duration: 0.15 }}
+                    style={{
+                      position: "absolute",
+                      top: "calc(100% + 8px)",
+                      right: 0,
+                      width: 230,
+                      padding: 10,
+                      borderRadius: 14,
+                      background: "rgba(255,255,255,0.92)",
+                      backdropFilter: "blur(18px)",
+                      border: "1px solid var(--border-subtle)",
+                      boxShadow: "0 14px 36px rgba(15,23,42,0.12)",
+                      zIndex: 40,
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: 6,
+                    }}
+                  >
+                    {[
+                      {
+                        label: "自动朗读 AI 回复",
+                        active: autoSpeak,
+                        toggle: () => {
+                          if (autoSpeak) stopSpeaking();
+                          setAutoSpeak((a) => !a);
+                        },
+                      },
+                      {
+                        label: "显示中文提示",
+                        active: showZhHint,
+                        toggle: () => setShowZhHint((s) => !s),
+                      },
+                      {
+                        label: "盲听模式（隐藏英文）",
+                        active: blindListening,
+                        toggle: () => setBlindListening((b) => !b),
+                      },
+                      {
+                        label: "语音停顿 3 秒自动发",
+                        active: autoSendVoice,
+                        toggle: () => setAutoSendVoice((v) => !v),
+                      },
+                    ].map((pref) => (
+                      <button
+                        key={pref.label}
+                        type="button"
+                        onClick={pref.toggle}
+                        style={{
+                          width: "100%",
+                          padding: "7px 10px",
+                          borderRadius: 9,
+                          border: "none",
+                          background: pref.active ? "rgba(47,111,94,0.09)" : "transparent",
+                          color: "var(--ink-primary)",
+                          fontSize: 12.5,
+                          fontWeight: 600,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                          cursor: "pointer",
+                        }}
+                      >
+                        <span>{pref.label}</span>
+                        <span
+                          style={{
+                            fontSize: 11,
+                            fontWeight: 700,
+                            color: pref.active ? "var(--accent)" : "var(--ink-muted)",
+                          }}
+                        >
+                          {pref.active ? "开" : "关"}
+                        </span>
+                      </button>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           </div>
           {loading ? (
