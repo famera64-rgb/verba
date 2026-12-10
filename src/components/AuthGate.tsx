@@ -19,7 +19,13 @@ interface AuthGateProps {
 
 export function AuthGate({ required = false, onSuccess, onClose }: AuthGateProps) {
   const [mode, setMode] = useState<"login" | "register">("login");
-  const [username, setUsername] = useState("");
+  const [username, setUsername] = useState(() => {
+    if (typeof window !== "undefined") {
+      return localStorage.getItem("verba_remembered_username") || "";
+    }
+    return "";
+  });
+  const [rememberUsername, setRememberUsername] = useState(true);
   const [displayName, setDisplayName] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -44,6 +50,11 @@ export function AuthGate({ required = false, onSuccess, onClose }: AuthGateProps
       if (!res.ok || !data.user) {
         setError(data.error || "操作失败，请重试");
         return;
+      }
+      if (rememberUsername) {
+        localStorage.setItem("verba_remembered_username", username.trim().toLowerCase());
+      } else {
+        localStorage.removeItem("verba_remembered_username");
       }
       onSuccess(data.user);
     } catch {
@@ -258,6 +269,28 @@ export function AuthGate({ required = false, onSuccess, onClose }: AuthGateProps
               }}
             />
           </div>
+
+          {mode === "login" && (
+            <label
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 7,
+                fontSize: 12.5,
+                color: "var(--ink-secondary)",
+                cursor: "pointer",
+                userSelect: "none",
+              }}
+            >
+              <input
+                type="checkbox"
+                checked={rememberUsername}
+                onChange={(e) => setRememberUsername(e.target.checked)}
+                style={{ accentColor: "var(--accent)", width: 14, height: 14, cursor: "pointer" }}
+              />
+              <span>记住账号（登录态默认保持 30 天）</span>
+            </label>
+          )}
 
           {error && (
             <div

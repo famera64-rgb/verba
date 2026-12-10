@@ -425,6 +425,93 @@ export function SpeakingStudio({
   const voiceAutoSendTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const latestVoiceTextRef = useRef("");
   const voiceConsumedRef = useRef(false);
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const audioChunksRef = useRef<Blob[]>([]);
+  const pendingAudioBlobRef = useRef<Blob | null>(null);
+  const playbackAudioRef = useRef<HTMLAudioElement | null>(null);
+  const [playingUserAudioId, setPlayingUserAudioId] = useState<number | null>(null);
+
+  const stopUserAudioPlayback = useCallback(() => {
+    if (playbackAudioRef.current) {
+      playbackAudioRef.current.pause();
+      playbackAudioRef.current = null;
+    }
+    setPlayingUserAudioId(null);
+  }, []);
+
+  const togglePlayUserAudio = useCallback(
+    (msgId: number, url: string) => {
+      if (playingUserAudioId === msgId) {
+        stopUserAudioPlayback();
+        return;
+      }
+      stopSpeaking();
+      stopUserAudioPlayback();
+      const audio = new Audio(url);
+      playbackAudioRef.current = audio;
+      setPlayingUserAudioId(msgId);
+      audio.onended = () => {
+        if (playbackAudioRef.current === audio) {
+          playbackAudioRef.current = null;
+          setPlayingUserAudioId(null);
+        }
+      };
+      audio.onerror = () => {
+        setPlayingUserAudioId(null);
+      };
+      void audio.play().catch(() => setPlayingUserAudioId(null));
+    },
+    [playingUserAudioId, stopUserAudioPlayback]
+  );
+
+  const stopMediaRecorder = useCallback(() => {
+    const rec = mediaRecorderRef.current;
+    if (rec && rec.state !== "inactive") {
+      try {
+        rec.stop();
+      } catch {
+        // ignore
+      }
+    }
+    mediaRecorderRef.current = null;
+  }, []);
+
+  const startMediaRecorder = useCallback(() => {
+    pendingAudioBlobRef.current = null;
+    audioChunksRef.current = [];
+    if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
+      return;
+    }
+    navigator.mediaDevices
+      .getUserMedia({ audio: true })
+      .then((stream) => {
+        const mimeType = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
+          ? "audio/webm;codecs=opus"
+          : MediaRecorder.isTypeSupported("audio/mp4")
+            ? "audio/mp4"
+            : "";
+        const rec = new MediaRecorder(stream, {
+          ...(mimeType ? { mimeType } : {}),
+          audioBitsPerSecond: 32000,
+        });
+        mediaRecorderRef.current = rec;
+        rec.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) audioChunksRef.current.push(ev.data);
+        };
+        rec.onstop = () => {
+          stream.getTracks().forEach((t) => t.stop());
+          if (audioChunksRef.current.length > 0) {
+            pendingAudioBlobRef.current = new Blob(audioChunksRef.current, {
+              type: rec.mimeType || "audio/webm",
+            });
+          }
+        };
+        rec.start();
+      })
+      .catch(() => {
+        // ignore if mic denied
+      });
+  }, []);
 
   const handleToggleMic = () => {
     if (recording) {
@@ -435,14 +522,17 @@ export function SpeakingStudio({
       }
       recognizerRef.current?.stop();
       recognizerRef.current = null;
+      stopMediaRecorder();
       setRecording(false);
       return;
     }
 
     stopSpeaking();
+    stopUserAudioPlayback();
     latestVoiceTextRef.current = "";
     voiceConsumedRef.current = false;
     setRecording(true);
+    startMediaRecorder();
     const scheduleAutoSend = (spoken: string) => {
       if (voiceConsumedRef.current) return;
       latestVoiceTextRef.current = spoken.trim();
@@ -492,6 +582,7 @@ export function SpeakingStudio({
 
     if (recording) {
       recognizerRef.current?.stop();
+      stopMediaRecorder();
       setRecording(false);
     }
 
@@ -566,6 +657,28 @@ export function SpeakingStudio({
         setExpandedCards((prev) => ({ ...prev, [sentUserMsg.id]: true }));
         setDraft("");
         onDataChanged();
+
+        // Persist recorded user voice audio to disk and attach audioUrl to message
+        setTimeout(() => {
+          const blob = pendingAudioBlobRef.current;
+          if (!blob || blob.size === 0) return;
+          pendingAudioBlobRef.current = null;
+          const fd = new FormData();
+          fd.append("audio", blob, "recording.webm");
+          fd.append("messageId", String(sentUserMsg.id));
+          void apiFetch("/api/speaking/audio", { method: "POST", body: fd })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((aData: { audioUrl?: string } | null) => {
+              if (aData?.audioUrl) {
+                setMessages((prev) =>
+                  prev.map((m) =>
+                    m.id === sentUserMsg.id ? { ...m, audioUrl: aData.audioUrl } : m
+                  )
+                );
+              }
+            })
+            .catch(() => {});
+        }, 180);
 
         // If Practice Mode had a target ghost sentence, score pronunciation word-by-word
         if (practiceMode === "practice" && pendingGhostReply?.en) {
@@ -1685,6 +1798,38 @@ export function SpeakingStudio({
                         </div>
                       ) : (
                         <div>{msg.content}</div>
+                      )}
+
+                      {msg.role === "user" && msg.audioUrl && (
+                        <div style={{ marginTop: 6, display: "flex", justifyContent: "flex-end" }}>
+                          <button
+                            type="button"
+                            onClick={() => togglePlayUserAudio(msg.id, msg.audioUrl!)}
+                            style={{
+                              border: "1px solid rgba(15,23,42,0.1)",
+                              background: playingUserAudioId === msg.id ? "var(--accent)" : "#fff",
+                              color: playingUserAudioId === msg.id ? "#fff" : "var(--ink-secondary)",
+                              borderRadius: 999,
+                              padding: "3px 9px",
+                              fontSize: 11,
+                              fontWeight: 600,
+                              display: "inline-flex",
+                              alignItems: "center",
+                              gap: 4,
+                              cursor: "pointer",
+                            }}
+                          >
+                            {playingUserAudioId === msg.id ? (
+                              <>
+                                <Square size={9} fill="currentColor" /> 停止原声
+                              </>
+                            ) : (
+                              <>
+                                <Volume2 size={11} /> 听我的原声
+                              </>
+                            )}
+                          </button>
+                        </div>
                       )}
 
                       {msg.role === "assistant" && showZhHint && msg.replyZh && (

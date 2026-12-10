@@ -26,7 +26,7 @@ const DB_DIR = path.join(process.cwd(), "data");
 const DB_PATH = path.join(DB_DIR, "verba.db");
 const USERS_DB_DIR = path.join(DB_DIR, "users");
 
-const SCHEMA_VERSION = 5;
+const SCHEMA_VERSION = 6;
 
 declare global {
   var __verbaDb: DatabaseSync | undefined;
@@ -264,6 +264,13 @@ function initSchema(db: DatabaseSync) {
     db.exec("ALTER TABLE speaking_sessions ADD COLUMN practice_mode TEXT NOT NULL DEFAULT 'practice'");
   }
 
+  const msgCols = db
+    .prepare("PRAGMA table_info(speaking_messages)")
+    .all() as Array<{ name: string }>;
+  if (!msgCols.some((c) => c.name === "audio_url")) {
+    db.exec("ALTER TABLE speaking_messages ADD COLUMN audio_url TEXT");
+  }
+
   // Seed vocabulary if empty
   const wordCount = db
     .prepare("SELECT COUNT(*) as count FROM words")
@@ -481,6 +488,7 @@ export function mapSpeakingMessageRow(
     feedback: row.feedback_json
       ? safeJsonParse<SpeakingFeedback | null>(row.feedback_json, null)
       : null,
+    audioUrl: row.audio_url ? String(row.audio_url) : null,
     createdAt: String(row.created_at ?? ""),
   };
 }

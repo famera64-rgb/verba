@@ -285,6 +285,13 @@ export function VocabStudio({
   // Flashcard state
   const [cardIndex, setCardIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
+  const [cardDisplayMode, setCardDisplayMode] = useState<"flip" | "direct">("flip");
+  const [pendingNextRating, setPendingNextRating] = useState<"unfamiliar" | "fuzzy" | null>(null);
+  const [lastRatedSnapshot, setLastRatedSnapshot] = useState<{
+    word: VocabWord;
+    prevStatus: VocabWord["status"];
+    wasCountedToday: boolean;
+  } | null>(null);
   const [ratingBusy, setRatingBusy] = useState(false);
   const [exitDirection, setExitDirection] = useState<"left" | "right" | "up">("right");
   const [spellingActive, setSpellingActive] = useState(false);
@@ -562,7 +569,28 @@ export function VocabStudio({
       skipTodayMark = false
     ) => {
       if (ratingBusy) return;
+      // In flip mode, if user clicks "unfamiliar" or "fuzzy" while still on the front,
+      // flip to reveal the meaning first instead of skipping away blindly!
+      if (
+        advanceCard &&
+        cardDisplayMode === "flip" &&
+        !isFlipped &&
+        (rating === "unfamiliar" || rating === "fuzzy")
+      ) {
+        setPendingNextRating(rating);
+        setIsFlipped(true);
+        return;
+      }
+      setPendingNextRating(null);
       setRatingBusy(true);
+
+      if (advanceCard) {
+        setLastRatedSnapshot({
+          word: wordObj,
+          prevStatus: wordObj.status,
+          wasCountedToday: !skipTodayMark,
+        });
+      }
 
       // Trigger directional card swipe-out immediately (optimistic UX)
       if (advanceCard) {
@@ -826,7 +854,76 @@ export function VocabStudio({
                 ? `无目标自由学 · 今日已学 ${todayStudiedCount} 词`
                 : `今日进度 ${todayStudiedCount} / ${dailyGoal + extraGoal}`}
             </span>
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+              {lastRatedSnapshot && (
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm"
+                  style={{ fontSize: 12, color: "var(--ink-secondary)" }}
+                  title={`撤回上一个词：${lastRatedSnapshot.word.word}`}
+                  onClick={async () => {
+                    const snap = lastRatedSnapshot;
+                    setLastRatedSnapshot(null);
+                    setPendingNextRating(null);
+                    setIsFlipped(false);
+                    // Put word back at current position in queue
+                    setQueue((prev) => {
+                      const without = prev.filter((w) => w.id !== snap.word.id);
+                      const copy = [...without];
+                      copy.splice(Math.min(cardIndex, copy.length), 0, {
+                        ...snap.word,
+                        status: snap.prevStatus,
+                      });
+                      return copy;
+                    });
+                    if (snap.wasCountedToday) {
+                      setTodayStudiedCount((c) => Math.max(0, c - 1));
+                    }
+                    await apiFetch(`/api/vocab/${snap.word.id}`, {
+                      method: "PATCH",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({ status: snap.prevStatus }),
+                    });
+                    onDataChanged();
+                    pushToast(`已撤回「${snap.word.word}」`, "info");
+                  }}
+                >
+                  ↶ 撤回
+                </button>
+              )}
+              <div
+                style={{
+                  display: "inline-flex",
+                  padding: 2,
+                  borderRadius: 999,
+                  background: "var(--bg-subtle)",
+                  border: "1px solid var(--border-subtle)",
+                }}
+              >
+                {(["flip", "direct"] as const).map((m) => (
+                  <button
+                    key={m}
+                    type="button"
+                    onClick={() => {
+                      setCardDisplayMode(m);
+                      if (m === "flip") setIsFlipped(false);
+                    }}
+                    style={{
+                      border: "none",
+                      borderRadius: 999,
+                      padding: "4px 10px",
+                      fontSize: 12,
+                      fontWeight: 650,
+                      cursor: "pointer",
+                      background: cardDisplayMode === m ? "#fff" : "transparent",
+                      color: cardDisplayMode === m ? "var(--ink-primary)" : "var(--ink-muted)",
+                      boxShadow: cardDisplayMode === m ? "0 1px 3px rgba(15,23,42,0.08)" : "none",
+                    }}
+                  >
+                    {m === "flip" ? "翻转" : "直显"}
+                  </button>
+                ))}
+              </div>
               <button
                 type="button"
                 className="btn btn-secondary btn-sm"
@@ -1156,16 +1253,18 @@ export function VocabStudio({
                   transition={{ type: "spring", stiffness: 360, damping: 28, mass: 0.9 }}
                 >
                   <div
-                    className={`progressive-card ${isFlipped ? "expanded" : "compact"}`}
+                    className={`progressive-card ${cardDisplayMode === "direct" || isFlipped ? "expanded" : "compact"}`}
+                    style={{ cursor: cardDisplayMode === "direct" || isFlipped ? "default" : "pointer" }}
                     onClick={() => {
+                      if (cardDisplayMode === "direct" || isFlipped) return;
                       const sel = window.getSelection();
                       if (sel && !sel.isCollapsed && sel.toString().trim().length > 0) {
                         return;
                       }
-                      if (!isFlipped) setIsFlipped(true);
+                      setIsFlipped(true);
                     }}
                   >
-                    {!isFlipped ? (
+                    {cardDisplayMode === "flip" && !isFlipped ? (
                       /* ---------- State 1: Focused Compact Prompt Card ---------- */
                       <div style={{ padding: "24px 28px 22px", display: "flex", flexDirection: "column", minHeight: 296, justifyContent: "space-between" }}>
                         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -1254,315 +1353,166 @@ export function VocabStudio({
                           <button
                             type="button"
                             className="btn btn-ghost btn-sm"
-                            style={{ padding: "2px 8px", fontSize: 12 }}
+                            style={{
+                              fontSize: 12.5,
+                              color: "var(--ink-muted)",
+                              fontWeight: 600,
+                              padding: "4px 9px",
+                            }}
                             onClick={(e) => {
                               e.stopPropagation();
                               setDetailWord(currentCard);
                             }}
                           >
-                            完整详情
+                            详情 ↗
                           </button>
                         </div>
                       </div>
                     ) : (
-                      /* ---------- State 2: Expanded 880px 3-Zone Learning Canvas ---------- */
+                      /* ---------- State 2: Unified Focused Single-Column Learning Card (Direct & Flipped) ---------- */
                       <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ duration: 0.2 }}
+                        style={{ padding: "20px 30px 24px" }}
                       >
-                        {/* Top Anchor Zone: Word + Meaning */}
-                        <div style={{ padding: "22px 26px 18px", display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16 }}>
-                          <div style={{ minWidth: 0, flex: 1 }}>
-                            <div style={{ display: "flex", alignItems: "baseline", gap: 10, flexWrap: "wrap" }}>
-                              <span style={{ fontSize: 30, fontWeight: 800, letterSpacing: "-0.03em", color: "var(--ink-primary)" }}>
-                                {currentCard.word}
-                              </span>
-                              <span className="mono" style={{ fontSize: 13.5, color: "var(--ink-muted)" }}>
-                                {currentCard.partOfSpeech} {currentCard.phonetic}
-                              </span>
-                              <button
-                                type="button"
-                                className="btn btn-ghost btn-icon"
-                                style={{ width: 28, height: 28 }}
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  speakEnglish(currentCard.word, { accent });
-                                }}
-                                title="朗读单词"
-                              >
-                                <Volume2 size={15} />
-                              </button>
-                            </div>
-                            <div style={{ fontSize: 20, fontWeight: 750, color: "var(--ink-primary)", marginTop: 8 }}>
-                              {currentCard.meaningZh}
-                            </div>
-                            {currentCard.meaningEn && (
-                              <div style={{ fontSize: 14, color: "var(--ink-secondary)", marginTop: 4, lineHeight: 1.55 }}>
-                                {currentCard.meaningEn}
-                              </div>
-                            )}
-                          </div>
-
+                        <div style={{ display: "flex", justifyContent: "flex-end", gap: 6, marginBottom: 4 }}>
                           <button
                             type="button"
                             className="btn btn-ghost btn-sm"
-                            style={{ flexShrink: 0 }}
+                            style={{
+                              fontSize: 12.5,
+                              color: "var(--ink-muted)",
+                              fontWeight: 600,
+                              padding: "4px 9px",
+                            }}
                             onClick={(e) => {
                               e.stopPropagation();
-                              setIsFlipped(false);
+                              setDetailWord(currentCard);
                             }}
                           >
-                            <RotateCw size={13} /> 收起
+                            详情 ↗
                           </button>
+                          {cardDisplayMode === "flip" && !pendingNextRating && (
+                            <button
+                              type="button"
+                              className="btn btn-ghost btn-sm"
+                              style={{ fontSize: 12, padding: "4px 8px" }}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setIsFlipped(false);
+                              }}
+                            >
+                              <RotateCw size={12} /> 收起
+                            </button>
+                          )}
                         </div>
 
-                        {/* Bottom 1px Two-Column Body (Auto-height, Zero Scroll) */}
-                        <div className="progressive-card-split">
-                          {/* Left Column: Collocations + Multi-sense Synonyms */}
-                          <div className="progressive-card-col-left">
-                            {currentCard.collocations.length > 0 && (
-                              <div>
-                                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
-                                  <span style={{ fontSize: 12, color: "var(--ink-muted)", fontWeight: 700 }}>
-                                    高频搭配
-                                  </span>
-                                  <button
-                                    type="button"
-                                    className="btn btn-ghost btn-sm"
-                                    style={{ padding: "1px 6px", fontSize: 11.5 }}
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      const next = !showCollocationZh;
-                                      setShowCollocationZh(next);
-                                      if (next) {
-                                        for (const col of currentCard.collocations) {
-                                          void lookupCollocationZh(col);
-                                        }
-                                      }
-                                    }}
-                                  >
-                                    {showCollocationZh ? "隐藏中文" : "显示中文"}
-                                  </button>
-                                </div>
-                                <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
-                                  {currentCard.collocations.map((col) => {
-                                    const zh = collocationZhMap[col];
-                                    const loadingZh = collocationLoading[col];
-                                    return (
-                                      <button
-                                        key={col}
-                                        type="button"
-                                        onClick={(e) => {
-                                          e.stopPropagation();
-                                          speakEnglish(col.replace(/（.*）/, ""), { accent });
-                                        }}
-                                        style={{
-                                          width: "100%",
-                                          textAlign: "left",
-                                          padding: "8px 12px",
-                                          borderRadius: 10,
-                                          background: "var(--bg-subtle)",
-                                          border: "1px solid var(--border-subtle)",
-                                          display: "flex",
-                                          flexDirection: "column",
-                                          alignItems: "flex-start",
-                                          gap: 3,
-                                        }}
-                                      >
-                                        <span style={{ fontSize: 14, fontWeight: 650, color: "var(--ink-primary)", lineHeight: 1.4 }}>
-                                          {col}
-                                        </span>
-                                        {showCollocationZh && (
-                                          <span style={{ fontSize: 13, color: "var(--ink-secondary)", lineHeight: 1.45 }}>
-                                            {loadingZh ? "查询中..." : zh || ""}
-                                          </span>
-                                        )}
-                                      </button>
-                                    );
-                                  })}
-                                </div>
-                              </div>
-                            )}
-
-                            {/* Word Forms & Derivatives (Inflections 0-token + Cached AI Word Family) */}
-                            {(() => {
-                              const fKey = currentCard.word.trim().toLowerCase();
-                              const forms = wordFormsMap[fKey];
-                              const busyForms = formsLoading[fKey];
-                              return (
-                                <div>
-                                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 7 }}>
-                                    <span style={{ fontSize: 12, color: "var(--ink-muted)", fontWeight: 700 }}>
-                                      词形与派生
-                                    </span>
-                                    {(!forms || !forms.hasDerivatives) && (
-                                      <button
-                                        type="button"
-                                        className="btn btn-ghost btn-sm"
-                                        style={{ padding: "1px 6px", fontSize: 11.5 }}
-                                        disabled={busyForms}
-                                        onClick={(e) => {
-                                          e.stopPropagation();
-                                          void loadWordForms(currentCard.word, true);
-                                        }}
-                                      >
-                                        {busyForms ? "生成中..." : "查看词性变体"}
-                                      </button>
-                                    )}
-                                  </div>
-
-                                  {forms && forms.inflections.length > 0 && (
-                                    <div style={{ fontSize: 12.5, color: "var(--ink-muted)", marginBottom: 7, lineHeight: 1.6 }}>
-                                      {forms.inflections.map((inf, idx) => (
-                                        <span key={inf.label}>
-                                          {idx > 0 ? " · " : ""}
-                                          {inf.label}{" "}
-                                          <strong style={{ color: "var(--ink-secondary)", fontWeight: 650 }}>
-                                            {inf.form}
-                                          </strong>
-                                        </span>
-                                      ))}
-                                    </div>
-                                  )}
-
-                                  {forms && forms.derivatives.length > 0 && (
-                                    <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
-                                      {forms.derivatives.map((d) => (
-                                        <button
-                                          key={`${d.pos}-${d.word}`}
-                                          type="button"
-                                          onClick={(e) => {
-                                            e.stopPropagation();
-                                            speakEnglish(d.word, { accent });
-                                          }}
-                                          style={{
-                                            width: "100%",
-                                            textAlign: "left",
-                                            padding: "6px 10px",
-                                            borderRadius: 9,
-                                            background: "var(--bg-subtle)",
-                                            border: "1px solid var(--border-subtle)",
-                                            display: "flex",
-                                            alignItems: "center",
-                                            gap: 8,
-                                          }}
-                                          title="点击朗读派生词"
-                                        >
-                                          <span className="mono" style={{ fontSize: 11.5, color: "var(--accent-text)", fontWeight: 700, minWidth: 28 }}>
-                                            {d.pos}
-                                          </span>
-                                          <strong style={{ fontSize: 13.5, color: "var(--ink-primary)" }}>
-                                            {d.word}
-                                          </strong>
-                                          <span style={{ fontSize: 12.5, color: "var(--ink-secondary)", marginLeft: "auto" }}>
-                                            {d.meaningZh}
-                                          </span>
-                                        </button>
-                                      ))}
-                                    </div>
-                                  )}
-                                </div>
-                              );
-                            })()}
-
-                            {currentCard.synonyms.length > 0 && (
-                              <div>
-                                <div style={{ fontSize: 12, color: "var(--ink-muted)", fontWeight: 700, marginBottom: 8 }}>
-                                  近义辨析
-                                </div>
-                                <div
-                                  style={{
-                                    padding: "10px 12px",
-                                    borderRadius: 12,
-                                    background: "var(--bg-subtle)",
-                                    border: "1px solid var(--border-subtle)",
-                                  }}
-                                >
-                                  <div style={{ fontSize: 13.5, fontWeight: 700, color: "var(--ink-secondary)", marginBottom: 8 }}>
-                                    {currentCard.meaningZh.split(/[；;，,]/)[0]}
-                                  </div>
-                                  <div style={{ display: "flex", gap: 7, flexWrap: "wrap" }}>
-                                    {currentCard.synonyms.map((s) => (
-                                      <button
-                                        key={s}
-                                        type="button"
-                                        className="tag"
-                                        style={{ cursor: "pointer", background: "var(--bg-surface)", fontSize: 13.5, padding: "4px 10px" }}
-                                        onClick={(e) => {
-                                          e.stopPropagation();
-                                          speakEnglish(s, { accent });
-                                        }}
-                                        title="点击朗读，划选可查释义"
-                                      >
-                                        {s}
-                                      </button>
-                                    ))}
-                                  </div>
-                                </div>
-                              </div>
-                            )}
+                        <div style={{ textAlign: "center", padding: "6px 0 18px" }}>
+                          <div
+                            style={{
+                              fontSize: 42,
+                              fontWeight: 850,
+                              letterSpacing: "-0.03em",
+                              color: "var(--ink-primary)",
+                              lineHeight: 1.15,
+                            }}
+                          >
+                            {currentCard.word}
                           </div>
 
-                          {/* Right Column: Context Examples + AI Generate */}
-                          <div className="progressive-card-col-right">
-                            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                              <span style={{ fontSize: 12, color: "var(--ink-muted)", fontWeight: 700 }}>
-                                语境例句
-                              </span>
-                              <button
-                                type="button"
-                                className="btn btn-soft-accent btn-sm"
-                                style={{ padding: "3px 9px", fontSize: 11.5 }}
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  setDetailWord(currentCard);
+                          <div
+                            style={{
+                              display: "inline-flex",
+                              alignItems: "center",
+                              gap: 8,
+                              marginTop: 8,
+                              color: "var(--ink-muted)",
+                              fontSize: 14.5,
+                            }}
+                          >
+                            {currentCard.partOfSpeech && (
+                              <span
+                                style={{
+                                  fontSize: 12,
+                                  fontWeight: 650,
+                                  color: "var(--accent)",
+                                  background: "var(--accent-soft)",
+                                  padding: "1px 8px",
+                                  borderRadius: 999,
                                 }}
                               >
-                                <Sparkles size={12} /> 详情 / AI 造句
-                              </button>
-                            </div>
-
-                            {currentCard.examples.length > 0 ? (
-                              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                                {currentCard.examples.slice(0, 2).map((ex, i) => (
-                                  <div
-                                    key={i}
-                                    style={{
-                                      padding: "12px 14px",
-                                      borderRadius: 13,
-                                      background: "var(--bg-subtle)",
-                                      border: "1px solid var(--border-subtle)",
-                                    }}
-                                  >
-                                    <div style={{ display: "flex", justifyContent: "space-between", gap: 8, alignItems: "flex-start" }}>
-                                      <p style={{ fontFamily: "var(--font-reading)", fontSize: 16.5, lineHeight: 1.6, color: "var(--ink-primary)" }}>
-                                        {highlightWordInSentence(ex.en, currentCard.word)}
-                                      </p>
-                                      <button
-                                        type="button"
-                                        className="btn btn-ghost btn-icon"
-                                        style={{ width: 26, height: 26, flexShrink: 0 }}
-                                        onClick={(e) => {
-                                          e.stopPropagation();
-                                          speakEnglish(ex.en, { accent });
-                                        }}
-                                      >
-                                        <Volume2 size={14} />
-                                      </button>
-                                    </div>
-                                    <p style={{ fontSize: 14, color: "var(--ink-secondary)", marginTop: 7, lineHeight: 1.55 }}>
-                                      {ex.zh}
-                                    </p>
-                                  </div>
-                                ))}
-                              </div>
-                            ) : (
-                              <div style={{ fontSize: 13, color: "var(--ink-muted)" }}>
-                                暂无例句，点击右上角「详情 / AI 造句」生成专属例句。
-                              </div>
+                                {currentCard.partOfSpeech}
+                              </span>
                             )}
+                            <span className="phonetic">{currentCard.phonetic}</span>
+                            <button
+                              type="button"
+                              className="btn btn-ghost btn-icon"
+                              style={{ width: 28, height: 28 }}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                speakEnglish(currentCard.word, { accent });
+                              }}
+                              title="朗读发音"
+                            >
+                              <Volume2 size={15} />
+                            </button>
                           </div>
+
+                          <div
+                            style={{
+                              fontSize: 19,
+                              fontWeight: 700,
+                              color: "var(--ink-primary)",
+                              marginTop: 14,
+                              lineHeight: 1.45,
+                            }}
+                          >
+                            {currentCard.meaningZh}
+                          </div>
+                          {currentCard.meaningEn && (
+                            <div style={{ fontSize: 13, color: "var(--ink-muted)", marginTop: 4 }}>
+                              {currentCard.meaningEn}
+                            </div>
+                          )}
+                        </div>
+
+                        <div style={{ borderTop: "1px solid var(--border-subtle)", paddingTop: 16 }}>
+                          {currentCard.examples.length > 0 ? (
+                            <div
+                              style={{
+                                padding: "14px 16px",
+                                borderRadius: 14,
+                                background: "var(--bg-subtle)",
+                                border: "1px solid var(--border-subtle)",
+                              }}
+                            >
+                              <div style={{ display: "flex", justifyContent: "space-between", gap: 10, alignItems: "flex-start" }}>
+                                <p style={{ fontFamily: "var(--font-reading)", fontSize: 16, lineHeight: 1.6, color: "var(--ink-primary)", margin: 0 }}>
+                                  {highlightWordInSentence(currentCard.examples[0].en, currentCard.word)}
+                                </p>
+                                <button
+                                  type="button"
+                                  className="btn btn-ghost btn-icon"
+                                  style={{ width: 26, height: 26, flexShrink: 0 }}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    speakEnglish(currentCard.examples[0].en, { accent });
+                                  }}
+                                >
+                                  <Volume2 size={14} />
+                                </button>
+                              </div>
+                              <p style={{ fontSize: 13.5, color: "var(--ink-secondary)", marginTop: 6, marginBottom: 0, lineHeight: 1.5 }}>
+                                {currentCard.examples[0].zh}
+                              </p>
+                            </div>
+                          ) : (
+                            <div style={{ textAlign: "center", fontSize: 13, color: "var(--ink-muted)" }}>
+                              暂无例句，点击右上角「详情」可使用 AI 生成专属例句。
+                            </div>
+                          )}
                         </div>
                       </motion.div>
                     )}
@@ -1570,44 +1520,165 @@ export function VocabStudio({
                 </motion.div>
               </AnimatePresence>
 
-              {/* Tactile Mastery Rating Dock */}
-              <div className="rating-dock">
-                <button
-                  type="button"
-                  disabled={ratingBusy}
-                  className="rating-btn unfamiliar"
-                  onClick={() => void handleRate(currentCard, "unfamiliar", true)}
-                >
-                  <span style={{ fontWeight: 750, fontSize: 15 }}>不认识</span>
-                  <span className="mono" style={{ fontSize: 11.5, color: "var(--ink-muted)" }}>
-                    快捷键 1 · 今日重练
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  disabled={ratingBusy}
-                  className="rating-btn fuzzy"
-                  onClick={() => void handleRate(currentCard, "fuzzy", true)}
-                >
-                  <span style={{ fontWeight: 750, fontSize: 15 }}>有点模糊</span>
-                  <span className="mono" style={{ fontSize: 11.5, color: "var(--ink-muted)" }}>
-                    快捷键 2 · 明日复习
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  disabled={ratingBusy}
-                  className="rating-btn mastered"
-                  onClick={() => void handleRate(currentCard, "mastered", true)}
-                >
-                  <span style={{ fontWeight: 800, fontSize: 15 }}>
-                    <Check size={15} style={{ display: "inline", verticalAlign: "-2px" }} /> 已掌握
-                  </span>
-                  <span className="mono" style={{ fontSize: 11.5, opacity: 0.8 }}>
-                    Enter · 拉长间隔
-                  </span>
-                </button>
-              </div>
+              {/* Tactile Mastery Rating Dock (Slim Apple/Linear Keycap Buttons) */}
+              {pendingNextRating ? (
+                <div className="rating-dock" style={{ gridTemplateColumns: "1fr" }}>
+                  <motion.button
+                    initial={{ opacity: 0, y: 6, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    whileHover={{ y: -2, boxShadow: "0 10px 24px rgba(47, 111, 94, 0.28)" }}
+                    whileTap={{ scale: 0.965, y: 1 }}
+                    transition={{ type: "spring", stiffness: 600, damping: 24 }}
+                    type="button"
+                    disabled={ratingBusy}
+                    onClick={() => void handleRate(currentCard, pendingNextRating, true)}
+                    style={{
+                      height: 52,
+                      borderRadius: 14,
+                      border: "none",
+                      background: "var(--accent)",
+                      color: "#fff",
+                      fontSize: 14.5,
+                      fontWeight: 700,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: 10,
+                      cursor: "pointer",
+                      boxShadow: "0 4px 14px rgba(26, 127, 90, 0.22)",
+                    }}
+                  >
+                    <span>下一个 →</span>
+                    <kbd
+                      style={{
+                        fontSize: 11,
+                        padding: "2px 7px",
+                        borderRadius: 6,
+                        background: "rgba(255,255,255,0.18)",
+                        fontFamily: "var(--font-mono)",
+                      }}
+                    >
+                      Space
+                    </kbd>
+                  </motion.button>
+                </div>
+              ) : (
+                <div className="rating-dock" style={{ gap: 10 }}>
+                  <motion.button
+                    whileHover={{ y: -2, borderColor: "rgba(220, 38, 38, 0.35)", background: "rgba(254, 242, 242, 0.7)" }}
+                    whileTap={{ scale: 0.96, y: 1 }}
+                    transition={{ type: "spring", stiffness: 600, damping: 24 }}
+                    type="button"
+                    disabled={ratingBusy}
+                    onClick={() => void handleRate(currentCard, "unfamiliar", true)}
+                    style={{
+                      height: 52,
+                      borderRadius: 14,
+                      border: "1px solid var(--border-subtle)",
+                      background: "#fff",
+                      color: "var(--ink-primary)",
+                      fontSize: 14,
+                      fontWeight: 650,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: 8,
+                      cursor: "pointer",
+                      boxShadow: "0 2px 8px rgba(15, 23, 42, 0.04)",
+                    }}
+                  >
+                    <span>不认识</span>
+                    <kbd
+                      style={{
+                        fontSize: 11,
+                        padding: "2px 6px",
+                        borderRadius: 6,
+                        background: "var(--bg-subtle)",
+                        color: "var(--ink-muted)",
+                        fontFamily: "var(--font-mono)",
+                      }}
+                    >
+                      1
+                    </kbd>
+                  </motion.button>
+
+                  <motion.button
+                    whileHover={{ y: -2, borderColor: "rgba(217, 119, 6, 0.38)", background: "rgba(255, 251, 235, 0.8)" }}
+                    whileTap={{ scale: 0.96, y: 1 }}
+                    transition={{ type: "spring", stiffness: 600, damping: 24 }}
+                    type="button"
+                    disabled={ratingBusy}
+                    onClick={() => void handleRate(currentCard, "fuzzy", true)}
+                    style={{
+                      height: 52,
+                      borderRadius: 14,
+                      border: "1px solid var(--border-subtle)",
+                      background: "#fff",
+                      color: "var(--ink-primary)",
+                      fontSize: 14,
+                      fontWeight: 650,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: 8,
+                      cursor: "pointer",
+                      boxShadow: "0 2px 8px rgba(15, 23, 42, 0.04)",
+                    }}
+                  >
+                    <span>有点模糊</span>
+                    <kbd
+                      style={{
+                        fontSize: 11,
+                        padding: "2px 6px",
+                        borderRadius: 6,
+                        background: "var(--bg-subtle)",
+                        color: "var(--ink-muted)",
+                        fontFamily: "var(--font-mono)",
+                      }}
+                    >
+                      2
+                    </kbd>
+                  </motion.button>
+
+                  <motion.button
+                    whileHover={{ y: -2, boxShadow: "0 10px 26px rgba(47, 111, 94, 0.3)" }}
+                    whileTap={{ scale: 0.96, y: 1 }}
+                    transition={{ type: "spring", stiffness: 600, damping: 24 }}
+                    type="button"
+                    disabled={ratingBusy}
+                    onClick={() => void handleRate(currentCard, "mastered", true)}
+                    style={{
+                      height: 52,
+                      borderRadius: 14,
+                      border: "none",
+                      background: "var(--accent)",
+                      color: "#fff",
+                      fontSize: 14.5,
+                      fontWeight: 700,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: 8,
+                      cursor: "pointer",
+                      boxShadow: "0 4px 14px rgba(26, 127, 90, 0.22)",
+                    }}
+                  >
+                    <Check size={15} strokeWidth={2.8} />
+                    <span>已掌握</span>
+                    <kbd
+                      style={{
+                        fontSize: 11,
+                        padding: "2px 6px",
+                        borderRadius: 6,
+                        background: "rgba(255,255,255,0.18)",
+                        fontFamily: "var(--font-mono)",
+                      }}
+                    >
+                      ↵
+                    </kbd>
+                  </motion.button>
+                </div>
+              )}
             </>
           ) : (
             <div
@@ -2212,12 +2283,38 @@ export function VocabStudio({
                       {STATUS_LABELS[detailWord.status]?.label}
                     </span>
                   </div>
-                  <h2 style={{ fontSize: 32, fontWeight: 800, letterSpacing: "-0.03em" }}>
-                    {detailWord.word}
-                  </h2>
-                  <div className="mono" style={{ color: "var(--ink-muted)", marginTop: 4 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+                    <h2 style={{ fontSize: 30, fontWeight: 800, letterSpacing: "-0.03em", margin: 0 }}>
+                      {detailWord.word}
+                    </h2>
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      style={{ padding: "3px 8px", fontSize: 11.5 }}
+                      onClick={() => speakEnglish(detailWord.word, { accent: "en-GB" })}
+                    >
+                      <Volume2 size={12} /> UK
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      style={{ padding: "3px 8px", fontSize: 11.5 }}
+                      onClick={() => speakEnglish(detailWord.word, { accent: "en-US" })}
+                    >
+                      <Volume2 size={12} /> US
+                    </button>
+                  </div>
+                  <div className="phonetic" style={{ color: "var(--ink-muted)", marginTop: 4, fontSize: 14 }}>
                     {detailWord.partOfSpeech} {detailWord.phonetic}
                   </div>
+                  <div style={{ fontSize: 17, fontWeight: 700, color: "var(--ink-primary)", marginTop: 10, lineHeight: 1.45 }}>
+                    {detailWord.meaningZh}
+                  </div>
+                  {detailWord.meaningEn && (
+                    <div style={{ fontSize: 12.5, color: "var(--ink-muted)", marginTop: 3 }}>
+                      {detailWord.meaningEn}
+                    </div>
+                  )}
                 </div>
 
                 <button
@@ -2229,50 +2326,99 @@ export function VocabStudio({
                 </button>
               </div>
 
-              {/* Dual Accent Pronunciation */}
-              <div style={{ display: "flex", gap: 8 }}>
-                <button
-                  type="button"
-                  className="btn btn-secondary btn-sm"
-                  onClick={() => speakEnglish(detailWord.word, { accent: "en-GB" })}
-                >
-                  <Volume2 size={14} /> 英音 UK
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-secondary btn-sm"
-                  onClick={() => speakEnglish(detailWord.word, { accent: "en-US" })}
-                >
-                  <Volume2 size={14} /> 美音 US
-                </button>
-                {detailWord.isCustom && (
+              {/* Word Forms & Derivatives in Detail Drawer */}
+              {(() => {
+                const fKey = detailWord.word.trim().toLowerCase();
+                const forms = wordFormsMap[fKey];
+                const items = forms?.derivatives ?? [];
+                if (items.length === 0) return null;
+                return (
+                  <div>
+                    <div style={{ fontSize: 12, fontWeight: 700, color: "var(--ink-muted)", letterSpacing: "0.05em", marginBottom: 8 }}>
+                      词形与派生
+                    </div>
+                    <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                      {items.map((f) => (
+                        <button
+                          key={`${f.pos}-${f.word}`}
+                          type="button"
+                          onClick={() => speakEnglish(f.word, { accent })}
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                            gap: 8,
+                            padding: "7px 11px",
+                            borderRadius: 10,
+                            background: "var(--bg-subtle)",
+                            border: "1px solid var(--border-subtle)",
+                            textAlign: "left",
+                            cursor: "pointer",
+                          }}
+                        >
+                          <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                            <span className="mono" style={{ fontSize: 11, fontWeight: 700, color: "var(--accent)", minWidth: 28 }}>
+                              {f.pos}
+                            </span>
+                            <span style={{ fontSize: 13.5, fontWeight: 650, color: "var(--ink-primary)" }}>
+                              {f.word}
+                            </span>
+                          </div>
+                          <span style={{ fontSize: 12, color: "var(--ink-muted)" }}>{f.meaningZh}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
+
+              {/* Synonyms in Detail Drawer */}
+              {detailWord.synonyms.length > 0 && (
+                <div>
+                  <div style={{ fontSize: 12, fontWeight: 700, color: "var(--ink-muted)", letterSpacing: "0.05em", marginBottom: 8 }}>
+                    近义辨析
+                  </div>
+                  <div
+                    style={{
+                      padding: "10px 12px",
+                      borderRadius: 12,
+                      background: "var(--bg-subtle)",
+                      border: "1px solid var(--border-subtle)",
+                    }}
+                  >
+                    <div style={{ fontSize: 12.5, fontWeight: 700, color: "var(--ink-secondary)", marginBottom: 7 }}>
+                      {detailWord.meaningZh.split(/[；;，,]/)[0]}
+                    </div>
+                    <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                      {detailWord.synonyms.map((s) => (
+                        <button
+                          key={s}
+                          type="button"
+                          className="tag"
+                          style={{ fontSize: 12.5, padding: "4px 10px", background: "#fff", color: "var(--ink-primary)", fontWeight: 600 }}
+                          onClick={() => speakEnglish(s, { accent })}
+                        >
+                          {s}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Delete custom word action if applicable */}
+              {detailWord.isCustom && (
+                <div style={{ display: "flex", justifyContent: "flex-end" }}>
                   <button
                     type="button"
                     className="btn btn-ghost btn-sm"
-                    style={{ marginLeft: "auto", color: "var(--danger)" }}
+                    style={{ color: "var(--danger)" }}
                     onClick={() => void handleDeleteWord(detailWord)}
                   >
-                    <Trash2 size={14} /> 删除
+                    <Trash2 size={14} /> 删除自定义词
                   </button>
-                )}
-              </div>
-
-              {/* Definitions */}
-              <div
-                style={{
-                  padding: 16,
-                  borderRadius: 14,
-                  background: "var(--bg-subtle)",
-                  border: "1px solid var(--border-subtle)",
-                }}
-              >
-                <div style={{ fontSize: 17, fontWeight: 700 }}>{detailWord.meaningZh}</div>
-                {detailWord.meaningEn && (
-                  <div style={{ fontSize: 13.5, color: "var(--ink-secondary)", marginTop: 6 }}>
-                    {detailWord.meaningEn}
-                  </div>
-                )}
-              </div>
+                </div>
+              )}
 
               {/* Collocations */}
               {detailWord.collocations.length > 0 && (

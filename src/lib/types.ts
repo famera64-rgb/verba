@@ -181,6 +181,7 @@ export interface SpeakingMessage {
   content: string;
   replyZh?: string | null;
   feedback?: SpeakingFeedback | null;
+  audioUrl?: string | null;
   createdAt: string;
 }
 

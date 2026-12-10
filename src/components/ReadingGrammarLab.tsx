@@ -907,11 +907,36 @@ export function ReadingGrammarLab({
                       paddingTop: 6,
                     }}
                   >
-                    <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
-                      <span className="tag tag-accent mono">{art.band}</span>
-                      <span className="tag">{art.topic}</span>
+                    <div style={{ display: "flex", gap: 6, alignItems: "center", minWidth: 0, flex: 1, overflow: "hidden" }}>
+                      <span
+                        className="tag tag-accent mono"
+                        style={{ whiteSpace: "nowrap", flexShrink: 0 }}
+                      >
+                        {art.band}
+                      </span>
+                      <span
+                        className="tag"
+                        title={art.topic}
+                        style={{
+                          minWidth: 0,
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                          whiteSpace: "nowrap",
+                          display: "inline-block",
+                        }}
+                      >
+                        {art.topic}
+                      </span>
                     </div>
-                    <span style={{ fontSize: 12, color: "var(--ink-muted)", fontWeight: 600 }}>
+                    <span
+                      style={{
+                        fontSize: 12,
+                        color: "var(--ink-muted)",
+                        fontWeight: 600,
+                        whiteSpace: "nowrap",
+                        flexShrink: 0,
+                      }}
+                    >
                       {art.targetWords.length > 0 ? `${art.targetWords.length} 目标词` : "精读"}
                     </span>
                   </div>

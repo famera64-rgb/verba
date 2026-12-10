@@ -76,6 +76,10 @@
   padding: 0;
 }
 
+html {
+  scrollbar-gutter: stable;
+}
+
 html,
 body {
   height: 100%;
@@ -2094,4 +2098,19 @@ a {
     width: 100%;
     height: auto;
   }
+}
+
+.phonetic {
+  font-family: "Segoe UI", "Inter", "Lucida Sans Unicode", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 450;
+  letter-spacing: 0.01em;
+}
+
+button:focus {
+  outline: none;
+}
+
+button:focus-visible {
+  outline: 2px solid rgba(47, 111, 94, 0.35);
+  outline-offset: 2px;
 }
