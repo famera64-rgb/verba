@@ -1,4 +1,4 @@
-import { ensureUserDb } from '@/lib/auth';
+import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
 import { getDb, getDictCache, mapWordRow, setDictCache } from "@/lib/db";
 import { lookupEcdict } from "@/lib/ecdict";
@@ -11,7 +11,7 @@ import {
 export const dynamic = "force-dynamic";
 
 export async function POST(req: NextRequest) {
-  await ensureUserDb();
+  return withUserDb(async () => {
   try {
     const body = (await req.json()) as {
       word?: string;
@@ -140,4 +140,6 @@ Return JSON:
     const msg = err instanceof Error ? err.message : "查词失败";
     return NextResponse.json({ error: msg }, { status: 500 });
   }
+
+  });
 }

@@ -1,4 +1,4 @@
-import { ensureUserDb } from '@/lib/auth';
+import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
 import {
   addWordToWordbook,
@@ -14,7 +14,7 @@ import type { WordExample } from "@/lib/types";
 export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
-  await ensureUserDb();
+  return withUserDb(async () => {
   try {
     const db = getDb();
     const { searchParams } = new URL(req.url);
@@ -156,10 +156,12 @@ export async function GET(req: NextRequest) {
     console.error("GET /api/vocab error:", err);
     return NextResponse.json({ error: "加载词库失败" }, { status: 500 });
   }
+
+  });
 }
 
 export async function POST(req: NextRequest) {
-  await ensureUserDb();
+  return withUserDb(async () => {
   try {
     const db = getDb();
     const body = (await req.json()) as {
@@ -313,4 +315,6 @@ Return JSON with exact keys:
     console.error("POST /api/vocab error:", err);
     return NextResponse.json({ error: "添加单词失败" }, { status: 500 });
   }
+
+  });
 }

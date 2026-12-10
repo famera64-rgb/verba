@@ -302,6 +302,7 @@ export function VerbaWorkspace() {
                     onClick={async () => {
                       await fetch("/api/auth/logout", { method: "POST" });
                       setAuthUser(null);
+                      window.location.reload();
                     }}
                     style={{
                       border: "none",
@@ -461,7 +462,7 @@ export function VerbaWorkspace() {
               onSuccess={(user) => {
                 setAuthUser(user);
                 setShowAuthModal(false);
-                void refreshDashboard();
+                window.location.reload();
               }}
               onClose={
                 requireAuth && !authUser ? undefined : () => setShowAuthModal(false)

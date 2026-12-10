@@ -1,4 +1,4 @@
-import { ensureUserDb } from '@/lib/auth';
+import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
 import {
   getDb,
@@ -21,7 +21,7 @@ export async function POST(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
-  await ensureUserDb();
+  return withUserDb(async () => {
   try {
     const { id } = await context.params;
     const sessionId = Number(id);
@@ -194,4 +194,6 @@ Return ONLY valid JSON matching this exact schema:
     const msg = err instanceof Error ? err.message : "口语对话请求失败";
     return NextResponse.json({ error: msg }, { status: 500 });
   }
+
+  });
 }

@@ -1,4 +1,4 @@
-import { ensureUserDb } from '@/lib/auth';
+import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
 import {
   addWordToWordbook,
@@ -103,7 +103,7 @@ function parseImportContent(raw: string): ParsedImportWord[] {
 }
 
 export async function POST(req: NextRequest) {
-  await ensureUserDb();
+  return withUserDb(async () => {
   try {
     const db = getDb();
     const body = (await req.json()) as {
@@ -229,4 +229,6 @@ export async function POST(req: NextRequest) {
     console.error("POST /api/wordbooks/import error:", err);
     return NextResponse.json({ error: "导入单词书失败" }, { status: 500 });
   }
+
+  });
 }

@@ -1,4 +1,4 @@
-import { ensureUserDb } from '@/lib/auth';
+import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
 import { getDb, mapSentenceNoteRow } from "@/lib/db";
 import {
@@ -11,7 +11,7 @@ import type { ChatTurn } from "@/lib/types";
 export const dynamic = "force-dynamic";
 
 export async function POST(req: NextRequest) {
-  await ensureUserDb();
+  return withUserDb(async () => {
   try {
     const body = (await req.json()) as {
       noteId?: number;
@@ -108,4 +108,6 @@ Initial grammar summary: ${note.analysis.skeleton.summary}`,
     const msg = err instanceof Error ? err.message : "追问解析失败";
     return NextResponse.json({ error: msg }, { status: 500 });
   }
+
+  });
 }

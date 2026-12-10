@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
-import { getAuthDb, setActiveUserDbId } from "./db";
+import { NextResponse } from "next/server";
+import { getAuthDb, runWithUserDbId } from "./db";
 
 const COOKIE_NAME = "verba_session";
 const AUTH_SECRET =
@@ -73,18 +74,19 @@ export async function clearSessionCookie() {
   store.delete(COOKIE_NAME);
 }
 
-export async function ensureUserDb(): Promise<number> {
-  try {
-    const store = await cookies();
-    const token = store.get(COOKIE_NAME)?.value;
-    const uid = token ? verifySessionToken(token) : null;
-    const resolved = uid && uid > 1 ? uid : 1;
-    setActiveUserDbId(resolved);
-    return resolved;
-  } catch {
-    setActiveUserDbId(1);
-    return 1;
+export async function withUserDb<T extends Response>(
+  fn: () => Promise<T>
+): Promise<Response> {
+  const store = await cookies();
+  const token = store.get(COOKIE_NAME)?.value;
+  const uid = token ? verifySessionToken(token) : null;
+
+  if (process.env.VERBA_REQUIRE_AUTH === "true" && !uid) {
+    return NextResponse.json({ error: "请先登录账号" }, { status: 401 });
   }
+
+  const resolved = uid && uid > 1 ? uid : 1;
+  return runWithUserDbId(resolved, fn);
 }
 
 export async function getCurrentUser(): Promise<AuthUser | null> {

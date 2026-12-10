@@ -1,11 +1,11 @@
-import { ensureUserDb } from '@/lib/auth';
+import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
 import { getDb, mapSentenceNoteRow } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
-  await ensureUserDb();
+  return withUserDb(async () => {
   try {
     const db = getDb();
     const { searchParams } = new URL(req.url);
@@ -28,10 +28,12 @@ export async function GET(req: NextRequest) {
     console.error("GET /api/grammar/notes error:", err);
     return NextResponse.json({ error: "加载难句本失败" }, { status: 500 });
   }
+
+  });
 }
 
 export async function PATCH(req: NextRequest) {
-  await ensureUserDb();
+  return withUserDb(async () => {
   try {
     const body = (await req.json()) as { noteId?: number; isBookmarked?: boolean };
     if (!body.noteId) {
@@ -54,4 +56,6 @@ export async function PATCH(req: NextRequest) {
     console.error("PATCH /api/grammar/notes error:", err);
     return NextResponse.json({ error: "更新收藏状态失败" }, { status: 500 });
   }
+
+  });
 }

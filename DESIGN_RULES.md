@@ -27,3 +27,12 @@
 ## 5. 微交互与动效规范（参考 React Bits）
 - 统一使用 `framer-motion` 物理弹簧曲线，时长克制在 **`150ms–250ms`**。
 - 下拉菜单支持弹性展开 + 选项轻量交错渐入（Stagger）+ `layoutId` 悬停高亮跟随 + 箭头平滑旋转。
+
+
+---
+
+## P0 安全铁律：多用户数据隔离规范 (Multi-Tenant Data Isolation)
+- **严禁业务 API 直接调用无上下文的 `getDb()`**：所有非鉴权业务路由（`/api/vocab/*`、`/api/articles/*`、`/api/speaking/*`、`/api/grammar/*`、`/api/wordbooks/*`、`/api/dashboard`、`/api/settings/*`、`/api/backup` 等）的每个 HTTP Handler（`GET`/`POST`/`PATCH`/`PUT`/`DELETE`）**必须**使用 `return withUserDb(async () => { ... })` 包裹。
+- **严禁使用 `AsyncLocalStorage.enterWith()`**：在 `async` 函数中 `enterWith()` 会在 `await` 返回后丢失上下文；必须使用 `storage.run(uid, fn)`（已封装在 `withUserDb` 中）。
+- **未登录严格拦截**：当 `VERBA_REQUIRE_AUTH=true` 时，未登录请求由 `withUserDb` 直接返回 `401 Unauthorized`，绝不兜底回退到 1 号管理员主库。
+- **登出/切换账号清空前端状态**：登录成功或退出登录时必须刷新页面（`window.location.reload()`），防止旧账号的内存状态残留。

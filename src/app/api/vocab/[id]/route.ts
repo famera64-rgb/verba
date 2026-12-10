@@ -1,4 +1,4 @@
-import { ensureUserDb } from '@/lib/auth';
+import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
 import {
   computeSM2,
@@ -14,7 +14,7 @@ export async function GET(
   _req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
-  await ensureUserDb();
+  return withUserDb(async () => {
   const { id } = await context.params;
   const db = getDb();
   const row = db
@@ -25,13 +25,15 @@ export async function GET(
     return NextResponse.json({ error: "单词不存在" }, { status: 404 });
   }
   return NextResponse.json({ word: mapWordRow(row) });
+
+  });
 }
 
 export async function PATCH(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
-  await ensureUserDb();
+  return withUserDb(async () => {
   try {
     const { id } = await context.params;
     const body = (await req.json()) as {
@@ -130,15 +132,19 @@ export async function PATCH(
     console.error("PATCH /api/vocab/[id] error:", err);
     return NextResponse.json({ error: "更新单词进度失败" }, { status: 500 });
   }
+
+  });
 }
 
 export async function DELETE(
   _req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
-  await ensureUserDb();
+  return withUserDb(async () => {
   const { id } = await context.params;
   const db = getDb();
   db.prepare("DELETE FROM words WHERE id = ?").run(Number(id));
   return NextResponse.json({ ok: true });
+
+  });
 }

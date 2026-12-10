@@ -2173,7 +2173,7 @@ export function VocabStudio({
         open={dictationOpen}
         onClose={() => setDictationOpen(false)}
         accent={accent}
-        todayWords={queue}
+        todayWords={todayStudiedList.length > 0 ? todayStudiedList : queue}
         allWords={words}
         initialScope={dictationScope}
         onMarkMistake={(w) => void handleRate(w, "unfamiliar", false)}

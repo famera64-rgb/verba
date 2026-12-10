@@ -1,4 +1,4 @@
-import { ensureUserDb } from '@/lib/auth';
+import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
 import {
   getDb,
@@ -65,7 +65,7 @@ function buildFallbackOpener(
 }
 
 export async function GET() {
-  await ensureUserDb();
+  return withUserDb(async () => {
   try {
     const db = getDb();
     const rows = db
@@ -83,10 +83,12 @@ export async function GET() {
     console.error("GET /api/speaking/sessions error:", err);
     return NextResponse.json({ error: "加载口语记录失败" }, { status: 500 });
   }
+
+  });
 }
 
 export async function POST(req: NextRequest) {
-  await ensureUserDb();
+  return withUserDb(async () => {
   try {
     const body = (await req.json().catch(() => ({}))) as {
       mode?: SpeakingMode;
@@ -235,4 +237,6 @@ Return JSON:
     console.error("POST /api/speaking/sessions error:", err);
     return NextResponse.json({ error: "创建口语会话失败" }, { status: 500 });
   }
+
+  });
 }

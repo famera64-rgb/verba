@@ -1,4 +1,4 @@
-import { ensureUserDb } from '@/lib/auth';
+import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
 import { getPublicSettings, getRawSettings, saveSettings } from "@/lib/db";
 import type { AppSettings, ProviderId } from "@/lib/types";
@@ -6,17 +6,19 @@ import type { AppSettings, ProviderId } from "@/lib/types";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  await ensureUserDb();
+  return withUserDb(async () => {
   try {
     return NextResponse.json(getPublicSettings());
   } catch (err) {
     console.error("GET /api/settings error:", err);
     return NextResponse.json({ error: "读取设置失败" }, { status: 500 });
   }
+
+  });
 }
 
 export async function PUT(req: NextRequest) {
-  await ensureUserDb();
+  return withUserDb(async () => {
   try {
     const body = (await req.json()) as Partial<AppSettings>;
     const current = getRawSettings();
@@ -82,4 +84,6 @@ export async function PUT(req: NextRequest) {
     console.error("PUT /api/settings error:", err);
     return NextResponse.json({ error: "保存设置失败" }, { status: 500 });
   }
+
+  });
 }

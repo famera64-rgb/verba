@@ -1,4 +1,4 @@
-import { ensureUserDb } from '@/lib/auth';
+import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
 import {
   getActiveWordbook,
@@ -13,7 +13,7 @@ export async function PATCH(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
-  await ensureUserDb();
+  return withUserDb(async () => {
   try {
     const { id } = await context.params;
     const bookId = Number(id);
@@ -60,13 +60,15 @@ export async function PATCH(
     console.error("PATCH /api/wordbooks/[id] error:", err);
     return NextResponse.json({ error: "更新单词书失败" }, { status: 500 });
   }
+
+  });
 }
 
 export async function DELETE(
   _req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
-  await ensureUserDb();
+  return withUserDb(async () => {
   try {
     const { id } = await context.params;
     const bookId = Number(id);
@@ -101,4 +103,6 @@ export async function DELETE(
     console.error("DELETE /api/wordbooks/[id] error:", err);
     return NextResponse.json({ error: "删除单词书失败" }, { status: 500 });
   }
+
+  });
 }

@@ -42,8 +42,8 @@ function getUserDbStorage(): AsyncLocalStorage<number> {
   return global.__verbaUserDbStorage;
 }
 
-export function setActiveUserDbId(userId: number | null) {
-  getUserDbStorage().enterWith(userId && userId > 1 ? userId : 1);
+export function runWithUserDbId<T>(userId: number, fn: () => Promise<T>): Promise<T> {
+  return getUserDbStorage().run(userId > 1 ? userId : 1, fn);
 }
 
 export function getTodayDateStr(): string {

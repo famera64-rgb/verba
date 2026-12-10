@@ -1,4 +1,4 @@
-import { ensureUserDb } from '@/lib/auth';
+import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
 import {
   getDb,
@@ -17,7 +17,7 @@ import {
 export const dynamic = "force-dynamic";
 
 export async function POST(req: NextRequest) {
-  await ensureUserDb();
+  return withUserDb(async () => {
   try {
     const body = (await req.json().catch(() => ({}))) as {
       words?: string[];
@@ -133,4 +133,6 @@ Return ONLY JSON:
     const msg = err instanceof Error ? err.message : "生成短文失败";
     return NextResponse.json({ error: msg }, { status: 500 });
   }
+
+  });
 }

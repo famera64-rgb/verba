@@ -1,4 +1,4 @@
-import { ensureUserDb } from '@/lib/auth';
+import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
 import {
   addWordToWordbook,
@@ -210,7 +210,7 @@ function buildDemoTailoredBook(estimatedBand: string, goalTopic: string): {
 }
 
 export async function POST(req: NextRequest) {
-  await ensureUserDb();
+  return withUserDb(async () => {
   try {
     const body = (await req.json()) as {
       action?: "get_quiz" | "generate_book";
@@ -394,4 +394,6 @@ Return ONLY valid JSON:
     const msg = err instanceof Error ? err.message : "AI 生成单词书失败";
     return NextResponse.json({ error: msg }, { status: 500 });
   }
+
+  });
 }

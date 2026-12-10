@@ -1,4 +1,4 @@
-import { ensureUserDb } from '@/lib/auth';
+import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
 import {
   getDb,
@@ -17,7 +17,7 @@ import type { SentenceAnalysis } from "@/lib/types";
 export const dynamic = "force-dynamic";
 
 export async function POST(req: NextRequest) {
-  await ensureUserDb();
+  return withUserDb(async () => {
   try {
     const body = (await req.json()) as {
       articleId?: number | null;
@@ -154,4 +154,6 @@ Return ONLY valid JSON with this exact schema:
     const msg = err instanceof Error ? err.message : "句子语法解析失败";
     return NextResponse.json({ error: msg }, { status: 500 });
   }
+
+  });
 }

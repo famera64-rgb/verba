@@ -1,11 +1,11 @@
-import { ensureUserDb } from '@/lib/auth';
+import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  await ensureUserDb();
+  return withUserDb(async () => {
   try {
     const db = getDb();
     const payload = {
@@ -32,10 +32,12 @@ export async function GET() {
     console.error("GET /api/backup error:", err);
     return NextResponse.json({ error: "导出备份失败" }, { status: 500 });
   }
+
+  });
 }
 
 export async function POST(req: NextRequest) {
-  await ensureUserDb();
+  return withUserDb(async () => {
   try {
     const body = (await req.json()) as {
       words?: Array<Record<string, unknown>>;
@@ -91,4 +93,6 @@ export async function POST(req: NextRequest) {
     console.error("POST /api/backup error:", err);
     return NextResponse.json({ error: "导入数据失败，请检查 JSON 格式" }, { status: 400 });
   }
+
+  });
 }

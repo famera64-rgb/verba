@@ -1,11 +1,11 @@
-import { ensureUserDb } from '@/lib/auth';
+import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
 import { getDb, incrementDailyLog, mapArticleRow } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  await ensureUserDb();
+  return withUserDb(async () => {
   try {
     const db = getDb();
     const rows = db
@@ -16,10 +16,12 @@ export async function GET() {
     console.error("GET /api/articles error:", err);
     return NextResponse.json({ error: "加载文章列表失败" }, { status: 500 });
   }
+
+  });
 }
 
 export async function POST(req: NextRequest) {
-  await ensureUserDb();
+  return withUserDb(async () => {
   try {
     const body = (await req.json()) as {
       title?: string;
@@ -64,4 +66,6 @@ export async function POST(req: NextRequest) {
     console.error("POST /api/articles error:", err);
     return NextResponse.json({ error: "保存自定义文章失败" }, { status: 500 });
   }
+
+  });
 }

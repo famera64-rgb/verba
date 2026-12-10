@@ -1,4 +1,4 @@
-import { ensureUserDb } from '@/lib/auth';
+import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
 import { getDb, mapWordRow } from "@/lib/db";
 import {
@@ -15,7 +15,7 @@ export async function POST(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
-  await ensureUserDb();
+  return withUserDb(async () => {
   try {
     const { id } = await context.params;
     const body = (await req.json().catch(() => ({}))) as {
@@ -91,4 +91,6 @@ Return JSON:
     const msg = err instanceof Error ? err.message : "生成新例句失败";
     return NextResponse.json({ error: msg }, { status: 500 });
   }
+
+  });
 }

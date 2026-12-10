@@ -1,4 +1,4 @@
-import { ensureUserDb } from '@/lib/auth';
+import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
 import { getDb, getDictCache, setDictCache } from "@/lib/db";
 import { getWordInflections } from "@/lib/ecdict";
@@ -13,7 +13,7 @@ export interface WordDerivative {
 }
 
 export async function POST(req: NextRequest) {
-  await ensureUserDb();
+  return withUserDb(async () => {
   try {
     const body = (await req.json()) as {
       word?: string;
@@ -101,4 +101,6 @@ Return ONLY JSON:
     const msg = err instanceof Error ? err.message : "获取词形派生失败";
     return NextResponse.json({ error: msg }, { status: 500 });
   }
+
+  });
 }
