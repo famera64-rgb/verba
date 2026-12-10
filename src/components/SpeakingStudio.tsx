@@ -420,9 +420,11 @@ export function SpeakingStudio({
 
   const voiceAutoSendTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const latestVoiceTextRef = useRef("");
+  const voiceConsumedRef = useRef(false);
 
   const handleToggleMic = () => {
     if (recording) {
+      voiceConsumedRef.current = true;
       if (voiceAutoSendTimerRef.current) {
         clearTimeout(voiceAutoSendTimerRef.current);
         voiceAutoSendTimerRef.current = null;
@@ -435,8 +437,10 @@ export function SpeakingStudio({
 
     stopSpeaking();
     latestVoiceTextRef.current = "";
+    voiceConsumedRef.current = false;
     setRecording(true);
     const scheduleAutoSend = (spoken: string) => {
+      if (voiceConsumedRef.current) return;
       latestVoiceTextRef.current = spoken.trim();
       setDraft(spoken);
       if (voiceAutoSendTimerRef.current) {
@@ -444,8 +448,11 @@ export function SpeakingStudio({
       }
       if (spoken.trim().length >= 2) {
         voiceAutoSendTimerRef.current = setTimeout(() => {
+          if (voiceConsumedRef.current) return;
           const finalText = latestVoiceTextRef.current.trim();
           if (finalText) {
+            voiceConsumedRef.current = true;
+            latestVoiceTextRef.current = "";
             recognizerRef.current?.stop();
             recognizerRef.current = null;
             setRecording(false);
