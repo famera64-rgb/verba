@@ -1,6 +1,7 @@
 import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
-import { getDb, mapSentenceNoteRow } from "@/lib/db";
+import { getDb, getRawSettings, mapSentenceNoteRow } from "@/lib/db";
+import { getCEFRLevel } from "@/lib/speaking-presets";
 import {
   callLLM,
   hasConfiguredActiveProvider,
@@ -51,11 +52,12 @@ export async function POST(req: NextRequest) {
         content: turn.content,
       }));
 
+      const userLevel = getCEFRLevel(getRawSettings().targetBand);
       answer = await callLLM(
         [
           {
             role: "system",
-            content: `You are a patient, sharp IELTS English grammar coach answering a Chinese learner's specific follow-up question about one exact sentence from an article.
+            content: `You are a patient, sharp English grammar coach answering a Chinese learner's follow-up question. Target Learner Level: ${userLevel.value} (${userLevel.promptHint}). Adapt explanation depth and examples to ${userLevel.value}.
 Rules:
 - Answer in clear, concise Chinese with English examples where helpful.
 - Directly target the learner's exact confusion (no generic textbook filler).

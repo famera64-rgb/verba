@@ -2,6 +2,7 @@ import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
 import {
   getDb,
+  getRawSettings,
   incrementDailyLog,
   mapSentenceNoteRow,
 } from "@/lib/db";
@@ -12,6 +13,7 @@ import {
   hasConfiguredActiveProvider,
   LLMConfigError,
 } from "@/lib/llm";
+import { getCEFRLevel } from '@/lib/speaking-presets';
 import type { SentenceAnalysis } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -58,12 +60,13 @@ export async function POST(req: NextRequest) {
       analysis = buildDemoSentenceAnalysis(sentence);
       isDemo = true;
     } else {
+      const userLevel = getCEFRLevel(getRawSettings().targetBand);
       const raw = await callLLM(
         [
           {
             role: "system",
             content:
-              "You are an elite IELTS grammar mentor for Chinese English learners with intermediate+ foundations. Break down English sentences with crystal-clear structural logic, natural Chinese explanations, and actionable IELTS Band 7-8 takeaways. Return ONLY valid JSON.",
+              `You are an elite English grammar mentor for Chinese learners. Target Learner Level: ${userLevel.value} (${userLevel.promptHint}). Tailor your grammar explanations, terminology depth, and practical takeaways specifically for a ${userLevel.value} learner. Return ONLY valid JSON.`,
           },
           {
             role: "user",

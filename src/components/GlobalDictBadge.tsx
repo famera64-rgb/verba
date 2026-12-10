@@ -20,6 +20,7 @@ interface GlobalDictBadgeProps {
   accent: "en-GB" | "en-US";
   onWordAdded?: () => void;
   onInspectWord?: (word: VocabWord) => void;
+  hideFloatingTrigger?: boolean;
 }
 
 interface LookupEntry {
@@ -37,6 +38,7 @@ export function GlobalDictBadge({
   accent,
   onWordAdded,
   onInspectWord,
+  hideFloatingTrigger = false,
 }: GlobalDictBadgeProps) {
   const { pushToast } = useToast();
   const [open, setOpen] = useState(false);
@@ -172,31 +174,47 @@ export function GlobalDictBadge({
   const isEnglishQuery = /^[a-zA-Z-]+$/.test(query.trim());
 
   return (
-    <div
-      style={{
-        position: "fixed",
-        right: 22,
-        bottom: 22,
-        zIndex: 60,
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "flex-end",
-        gap: 10,
-      }}
-    >
+    <>
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: 12, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.96 }}
-            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            key="dict-spotlight-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            onClick={() => setOpen(false)}
             style={{
-              width: "min(390px, calc(100vw - 32px))",
-              background: "var(--bg-surface)",
-              border: "1px solid var(--border-default)",
-              borderRadius: 18,
-              boxShadow: "var(--shadow-lg)",
+              position: "fixed",
+              inset: 0,
+              zIndex: 80,
+              background: "transparent",
+              display: "flex",
+              alignItems: "flex-start",
+              justifyContent: "center",
+              paddingTop: "13vh",
+              paddingLeft: 16,
+              paddingRight: 16,
+            }}
+          >
+            <motion.div
+              key="dict-spotlight-panel"
+              drag
+              dragMomentum={false}
+              initial={{ opacity: 0, y: -18, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -10, scale: 0.96 }}
+              transition={{ type: "spring", stiffness: 420, damping: 30 }}
+              onClick={(e) => e.stopPropagation()}
+            style={{
+              width: "min(440px, calc(100vw - 32px))",
+              background: "rgba(255, 255, 255, 0.56)",
+              backdropFilter: "blur(16px) saturate(180%)",
+              WebkitBackdropFilter: "blur(16px) saturate(180%)",
+              border: "1px solid rgba(15, 23, 42, 0.1)",
+              borderRadius: 20,
+              boxShadow:
+                "0 24px 60px rgba(15, 23, 42, 0.16), 0 4px 16px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
               overflow: "hidden",
             }}
           >
@@ -449,11 +467,14 @@ export function GlobalDictBadge({
                 </div>
               )}
             </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
 
       {/* Floating Glassmorphism Badge Trigger */}
+      {!hideFloatingTrigger && (
+        <div style={{ position: "fixed", right: 22, bottom: 22, zIndex: 60 }}>
       <motion.button
         whileHover={{ scale: 1.04 }}
         whileTap={{ scale: 0.96 }}
@@ -493,6 +514,8 @@ export function GlobalDictBadge({
           ⌘K
         </span>
       </motion.button>
-    </div>
+        </div>
+      )}
+    </>
   );
 }

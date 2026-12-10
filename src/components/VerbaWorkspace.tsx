@@ -9,6 +9,7 @@ import {
   LogOut,
   MessageSquareText,
   Mic,
+  Search,
   Settings,
   User,
 } from "lucide-react";
@@ -178,9 +179,49 @@ export function VerbaWorkspace() {
             <div className="brand-mark">V</div>
             <div>
               <div className="brand-title">Verba</div>
-              <div className="brand-sub">IELTS Context Studio</div>
+              <div className="brand-sub">English Context Studio</div>
             </div>
           </div>
+
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event("verba:open-dict"))}
+            title="全局词库查词 (Ctrl+K)"
+            style={{
+              margin: "0 0 12px",
+              padding: "8px 11px",
+              borderRadius: 11,
+              border: "1px solid var(--border-subtle)",
+              background: "rgba(255,255,255,0.75)",
+              color: "var(--ink-secondary)",
+              fontSize: 12.5,
+              fontWeight: 600,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 8,
+              cursor: "pointer",
+              width: "100%",
+              transition: "all 0.16s ease",
+            }}
+          >
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 7 }}>
+              <Search size={14} style={{ color: "var(--ink-muted)" }} />
+              <span>词库查词</span>
+            </span>
+            <span
+              className="mono"
+              style={{
+                fontSize: 10,
+                padding: "1px 5px",
+                borderRadius: 5,
+                background: "rgba(15,23,42,0.06)",
+                color: "var(--ink-muted)",
+              }}
+            >
+              ⌘K
+            </span>
+          </button>
 
           <nav className="nav-list">
             {NAV_ITEMS.map((item) => {
@@ -449,9 +490,10 @@ export function VerbaWorkspace() {
           })}
         </nav>
 
-        {/* Global Floating Dictionary Badge & Global Selection Lookup Popover */}
+        {/* Global Dictionary Modal (triggered from sidebar or Ctrl/Cmd+K) */}
         <GlobalDictBadge
           accent={accent}
+          hideFloatingTrigger
           onWordAdded={() => void refreshDashboard()}
           onInspectWord={handleInspectWord}
         />
