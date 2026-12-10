@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start --keepAliveTimeout 65000",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:smoke": "node scripts/smoke-test.mjs"
   },
   "dependencies": {
     "framer-motion": "^15.0.1",

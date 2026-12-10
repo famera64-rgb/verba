@@ -676,9 +676,18 @@ export function VocabStudio({
       ) {
         return;
       }
+      if (pendingNextRating) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          void handleRate(currentCard, pendingNextRating, true);
+        }
+        return;
+      }
       if (e.code === "Space") {
         e.preventDefault();
-        setIsFlipped((f) => !f);
+        if (cardDisplayMode === "flip") {
+          setIsFlipped((f) => !f);
+        }
       } else if (e.key === "1") {
         void handleRate(currentCard, "unfamiliar", true);
       } else if (e.key === "2") {
@@ -690,7 +699,7 @@ export function VocabStudio({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [addOpen, currentCard, detailWord, dictationOpen, handleRate, spellingActive, viewMode]);
+  }, [addOpen, cardDisplayMode, currentCard, detailWord, dictationOpen, handleRate, pendingNextRating, spellingActive, viewMode]);
 
   const handleGenerateExample = async (wordObj: VocabWord, demoMode = false) => {
     setGenExampleBusy(true);
@@ -1573,7 +1582,7 @@ export function VocabStudio({
                         fontFamily: "var(--font-mono)",
                       }}
                     >
-                      Space
+                      ↵
                     </kbd>
                   </motion.button>
                 </div>
