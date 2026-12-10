@@ -295,6 +295,7 @@ export function SpeakingStudio({
 
   // Audio & UX toggles
   const [autoSpeak, setAutoSpeak] = useState(defaultAutoSpeak);
+  const [autoSendVoice, setAutoSendVoice] = useState(false);
   const [blindListening, setBlindListening] = useState(false);
   const [showZhHint, setShowZhHint] = useState(false);
   const [expandedCards, setExpandedCards] = useState<Record<number, boolean>>({});
@@ -446,7 +447,7 @@ export function SpeakingStudio({
       if (voiceAutoSendTimerRef.current) {
         clearTimeout(voiceAutoSendTimerRef.current);
       }
-      if (spoken.trim().length >= 2) {
+      if (autoSendVoice && spoken.trim().length >= 2) {
         voiceAutoSendTimerRef.current = setTimeout(() => {
           if (voiceConsumedRef.current) return;
           const finalText = latestVoiceTextRef.current.trim();
@@ -458,7 +459,7 @@ export function SpeakingStudio({
             setRecording(false);
             void handleSendTurn(finalText);
           }
-        }, 1500);
+        }, 3200);
       }
     };
 
@@ -890,6 +891,14 @@ export function SpeakingStudio({
                 onClick={() => setShowZhHint((s) => !s)}
               >
                 中文提示 {showZhHint ? "开" : "关"}
+              </button>
+              <button
+                type="button"
+                className={`btn btn-sm ${autoSendVoice ? "btn-soft-accent" : "btn-secondary"}`}
+                onClick={() => setAutoSendVoice((v) => !v)}
+                title="开启后停顿 3.2 秒自动发送；关闭时说完可先看清文字再手动点发送"
+              >
+                自动发送 {autoSendVoice ? "开" : "关"}
               </button>
               <button
                 type="button"
@@ -1876,7 +1885,11 @@ export function SpeakingStudio({
                         <span className="waveform-bar" />
                         <span className="waveform-bar" />
                       </div>
-                      <span>正在聆听你的英语表达（说完点击红色按钮停止，或直接发送）...</span>
+                      <span>
+                        {autoSendVoice
+                          ? "正在聆听（停顿 3 秒自动发送，也可随时点击 ↑ 发送）"
+                          : "正在聆听（想停顿思考随时停，说完看清下方文字后点 ↑ 发送）"}
+                      </span>
                     </div>
                   </div>
                 )}
