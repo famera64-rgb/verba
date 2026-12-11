@@ -1,53 +1,45 @@
-# Verba 服务器部署指南（国内 / 香港轻量服务器）
+# Verba 线上部署指南
 
-本指南适用于阿里云、腾讯云、火山引擎等**国内或香港轻量应用服务器**（推荐配置：2核 2G 以上，Ubuntu 22.04 / Debian 12）。
+> 本文档记录 Verba 项目的标准线上部署方式，供后续开发与运维快速复用。
 
-## 1. 服务器安装 Docker（如已安装可跳过）
+## 1. 服务器环境信息
+- **代码仓库**：`https://github.com/famera64-rgb/verba.git`（主分支 `main`）
+- **服务器路径**：`/home/ubuntu/verba`（`~/verba`）
+- **运行方式**：Docker Compose（`docker-compose.yml`），容器名 `verba-app`，端口 `3000:3000`
+- **数据持久化**：宿主机 `./data` 挂载到容器 `/app/data`（SQLite 数据库、TTS 缓存、用户录音均在此目录）
+- **环境变量文件**：Docker Compose 通过 `env_file` 读取项目根目录的 **`.env`**（注意：本地开发 `next dev` 读取 `.env.local`，**线上 Docker 读取 `.env`**）
 
-```bash
-curl -fsSL https://get.docker.com | sh
-sudo systemctl enable --now docker
-```
-
-> 若国内服务器拉取 Docker 镜像较慢，可配置国内镜像源或直接使用香港节点。
-
-## 2. 拉取代码并配置环境变量
-
-```bash
-git clone https://github.com/famera64-rgb/verba.git
-cd verba
-cp .env.example .env
-nano .env
-```
-
-在 `.env` 中修改以下两项：
-- `VERBA_AUTH_SECRET`：随便改一串 32 位以上随机字符。
-- `VERBA_DEFAULT_API_KEY`：填入你的 DeepSeek / Kimi / OpenAI API Key（填好后朋友注册登录即可直接用 AI，不需要自己配 Key）。
-- `VERBA_REQUIRE_AUTH=true`：开启强制登录（第一个注册的账号自动成为管理员）。
-
-## 3. 一键启动服务
+## 2. 必备环境变量（`.env`）
+线上服务器 `~/verba/.env` 中需配置（密钥值请勿提交到 Git）：
 
 ```bash
-docker compose up -d --build
+# 鉴权与数据库隔离（线上推荐开启）
+VERBA_REQUIRE_AUTH=true
+
+# 默认大模型配置（如使用）
+VERBA_DEFAULT_PROVIDER=deepseek
+VERBA_DEFAULT_API_KEY=<your_llm_api_key>
+
+# 腾讯云智聆口语评测（新版本 soenew）
+TENCENT_SOE_SECRET_ID=<your_tencent_secret_id>
+TENCENT_SOE_SECRET_KEY=<your_tencent_secret_key>
+TENCENT_SOE_APP_ID=<your_tencent_app_id>
+
+# 可选：Simli 数字人视频通话
+SIMLI_API_KEY=<your_simli_api_key>
 ```
 
-启动后访问 `http://你的服务器IP:3000` 即可使用（请确保服务器防火墙/安全组已放行 `3000` 端口）。
-
-## 4. 可选：导入本地 40 万离线词库（秒级查词 & 词形变体）
-
-如果想在服务器上启用离线词库，任选以下一种方式：
-- **方式 A（推荐，直接上传本地已建好的文件）**：将你电脑上的 `d:\verba\verba\data\ecdict.db` 上传到服务器的 `verba/data/ecdict.db`。
-- **方式 B（在服务器自动构建）**：
-  ```bash
-  docker exec -it verba-app node scripts/build-ecdict.mjs
-  ```
-
-## 5. 后续更新代码
+## 3. 日常更新部署命令
+本地推送到 `origin/main` 后，在 Ubuntu 服务器执行：
 
 ```bash
-cd verba
-git pull
-docker compose up -d --build
+cd ~/verba
+git pull origin main
+sudo docker compose up -d --build
 ```
 
-> 所有用户数据、学习进度、词库和语音缓存都保存在宿主机 `./data` 目录中，重建容器不会丢失数据。
+## 4. 常用运维排查命令
+- **查看容器状态**：`sudo docker compose ps`
+- **查看实时日志**：`sudo docker compose logs -f --tail=100`
+- **仅重启容器（改完 `.env` 后）**：`sudo docker compose up -d`
+- **停止服务**：`sudo docker compose down`
