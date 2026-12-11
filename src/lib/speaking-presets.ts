@@ -10,6 +10,16 @@ export interface SpeakingPersona {
   avatarBg: string;
   initials: string;
   stylePrompt: string;
+  /** Optional local transparent WebM videos for LivingPortraitStage */
+  videos?: {
+    idle: string;
+    greeting?: string;
+    speaking?: string;
+    open?: string;
+    talkLoop?: string;
+    close?: string;
+    poster?: string;
+  };
 }
 
 export interface ScenarioScriptTurn {
@@ -145,6 +155,15 @@ export const SPEAKING_PERSONAS: SpeakingPersona[] = [
     avatarBg: "linear-gradient(135deg, #2f6f5e 0%, #52a38b 100%)",
     initials: "AN",
     stylePrompt: "You are Anna, a warm, patient British English coach. Speak naturally in British English and gently guide the learner.",
+    videos: {
+      idle: "/avatars/anna-idle.webm",
+      greeting: "/avatars/anna-greeting.webm",
+      speaking: "/avatars/anna-speaking.webm",
+      open: "/avatars/anna-open.webm",
+      talkLoop: "/avatars/anna-talk-loop.webm",
+      close: "/avatars/anna-close.webm",
+      poster: "/avatars/anna-transparent.png",
+    },
   },
   {
     id: "lukas",

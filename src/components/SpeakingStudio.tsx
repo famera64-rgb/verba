@@ -56,6 +56,7 @@ import type {
   SpeakingSession,
 } from "@/lib/types";
 import { useToast } from "./ToastProvider";
+import { LivingPortraitStage } from "./ui/LivingPortraitStage";
 import { SimliAvatarStage, type SimliAvatarHandle } from "./ui/SimliAvatarStage";
 import { TypingIndicatorBubble } from "./ui/TypingIndicatorBubble";
 import { VerbaActionButton } from "./ui/VerbaActionButton";
@@ -284,6 +285,7 @@ export function SpeakingStudio({
 
   // Video call mode (State A <-> State B) & Voice-synced ghost-to-solid reveal
   const [videoCallMode, setVideoCallMode] = useState(false);
+  const [stageGreetingKey, setStageGreetingKey] = useState(0);
   const [cameraOn, setCameraOn] = useState(true);
   const localVideoRef = useRef<HTMLVideoElement | null>(null);
   const simliRef = useRef<SimliAvatarHandle | null>(null);
@@ -706,6 +708,7 @@ export function SpeakingStudio({
 
         setIntroTyping(false);
         setMessages([greetingMsg]);
+        setStageGreetingKey((k) => k + 1);
 
         if (autoSpeak && greetingMsg.content) {
           await new Promise<void>((resolve) => {
@@ -2491,23 +2494,18 @@ export function SpeakingStudio({
                           display: "flex",
                         }}
                       >
-                        <SimliAvatarStage
-                          ref={simliRef}
+                        <LivingPortraitStage
                           persona={activePersona}
-                          cefrLevel={cefrLevel}
-                          isSpeaking={Boolean(speakingMsgId)}
-                          onVideoReady={() => {
-                            // Auto-greet / read the opening line once video connects
-                            const firstAi = messages.find((m) => m.role === "assistant");
-                            if (messages.length <= 1 && firstAi) {
-                              speakWithSync(firstAi.id, firstAi.content);
-                            } else {
-                              void simliRef.current?.speakText(
-                                `Hey! It's ${activePersona.name}. Great to see you on video! Let's keep going.`,
-                                activePersona.accent || accent
-                              );
-                            }
-                          }}
+                          greetingKey={stageGreetingKey}
+                          state={
+                            speakingMsgId
+                              ? "speaking"
+                              : recording
+                                ? "listening"
+                                : sending || introTyping || replyTyping
+                                  ? "thinking"
+                                  : "idle"
+                          }
                         />
                       </div>
 
@@ -3028,9 +3026,7 @@ export function SpeakingStudio({
                             type="button"
                             className="btn btn-secondary btn-sm"
                             style={{ padding: "4px 9px", fontSize: 12 }}
-                            onClick={() =>
-                              speakEnglish(msg.content, { accent, rate: speechRate })
-                            }
+                            onClick={() => speakWithSync(msg.id, msg.content)}
                           >
                             <Volume2 size={13} /> 重听
                           </button>
