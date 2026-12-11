@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Check,
@@ -21,7 +21,7 @@ import {
   X,
 } from "lucide-react";
 import { apiFetch } from "@/lib/api";
-import { preloadEnglish, speakEnglish } from "@/lib/speech";
+import { preloadEnglish, speakEnglish, stopSpeaking } from "@/lib/speech";
 import type { VocabWord, Wordbook } from "@/lib/types";
 import { DictationModal } from "./DictationModal";
 import { useToast } from "./ToastProvider";
@@ -31,6 +31,7 @@ import { WordbookManager } from "./WordbookManager";
 
 interface VocabStudioProps {
   accent: "en-GB" | "en-US";
+  isActive?: boolean;
   initialInspectWord?: VocabWord | null;
   onClearInspectWord?: () => void;
   onDataChanged: () => void;
@@ -136,6 +137,7 @@ function StatusRollerPill({
 
 export function VocabStudio({
   accent,
+  isActive = true,
   initialInspectWord,
   onClearInspectWord,
   onDataChanged,
@@ -399,33 +401,10 @@ export function VocabStudio({
     }
   }, [initialInspectWord, onClearInspectWord]);
 
-  const [listLoading, setListLoading] = useState(false);
-  const wordsLoadedRef = useRef(false);
-
-  const fetchWordList = useCallback(async (force = false) => {
-    if (wordsLoadedRef.current && !force) return;
-    setListLoading(true);
-    try {
-      const listRes = await apiFetch("/api/vocab?wordbookId=active");
-      const listData = (await listRes.json()) as {
-        words: VocabWord[];
-        topics: string[];
-      };
-      setWords(listData.words ?? []);
-      setTopics(listData.topics ?? []);
-      wordsLoadedRef.current = true;
-    } catch {
-      pushToast("加载词表失败", "error");
-    } finally {
-      setListLoading(false);
-    }
-  }, [pushToast]);
-
   const fetchAll = useCallback(async () => {
     setLoading(true);
-    wordsLoadedRef.current = false;
     try {
-      // Fast path: load only today_queue & wordbooks metadata so Flashcards open instantly
+      // Fast path: load 20-word today queue & wordbooks first so Flashcards open instantly
       const [queueRes, booksRes] = await Promise.all([
         apiFetch("/api/vocab?mode=today_queue&wordbookId=active"),
         apiFetch("/api/wordbooks"),
@@ -447,9 +426,18 @@ export function VocabStudio({
       setWordbooks(booksData.wordbooks ?? []);
       setActiveWordbook(booksData.activeWordbook ?? null);
       setCardIndex(0);
+      setLoading(false);
+
+      // Background load full wordbook list without blocking Flashcards
+      const listRes = await apiFetch("/api/vocab?wordbookId=active");
+      const listData = (await listRes.json()) as {
+        words: VocabWord[];
+        topics: string[];
+      };
+      setWords(listData.words ?? []);
+      setTopics(listData.topics ?? []);
     } catch {
       pushToast("加载词库失败", "error");
-    } finally {
       setLoading(false);
     }
   }, [pushToast]);
@@ -457,12 +445,6 @@ export function VocabStudio({
   useEffect(() => {
     void fetchAll();
   }, [fetchAll]);
-
-  useEffect(() => {
-    if (viewMode === "list" || dictationOpen) {
-      void fetchWordList(false);
-    }
-  }, [viewMode, dictationOpen, fetchWordList]);
 
   const listUnitOptions = useMemo(() => {
     const opts = [{ value: "all", label: `全部词表 (${words.length})` }];
@@ -550,30 +532,22 @@ export function VocabStudio({
     }
   }, [detailWord, loadWordForms]);
 
-  const lastSpokenCardKeyRef = useRef<string | null>(null);
-
-  // Reset spelling mode, auto-pronounce current card & preload next 2 cards (skip when completion card is showing)
+  // Reset spelling mode, auto-pronounce current card & preload next 2 cards (skip when hidden or completion card is showing)
   useEffect(() => {
     setSpellingActive(false);
     setSpellingInitChar(null);
-    if (viewMode === "flashcards" && currentCard && !dictationOpen && !isGoalCompleted) {
-      const speakKey = `${currentCard.id}:${accent}`;
-      if (lastSpokenCardKeyRef.current !== speakKey) {
-        lastSpokenCardKeyRef.current = speakKey;
-        speakEnglish(currentCard.word, { accent });
-      }
+    if (isActive && viewMode === "flashcards" && currentCard && !dictationOpen && !isGoalCompleted) {
+      speakEnglish(currentCard.word, { accent });
       const next1 = queue[cardIndex + 1];
       const next2 = queue[cardIndex + 2];
       if (next1) preloadEnglish(next1.word, accent);
       if (next2) preloadEnglish(next2.word, accent);
-    } else if (viewMode !== "flashcards" || isGoalCompleted) {
-      lastSpokenCardKeyRef.current = null;
     }
-  }, [currentCard?.id, cardIndex, queue, viewMode, dictationOpen, isGoalCompleted, accent]);
+  }, [isActive, currentCard?.id, cardIndex, queue, viewMode, dictationOpen, isGoalCompleted, accent]);
 
   // Press any letter A-Z on flashcard front to immediately enter muscle-memory spelling mode
   useEffect(() => {
-    if (viewMode !== "flashcards" || !currentCard || isFlipped || spellingActive || dictationOpen || addOpen || detailWord) {
+    if (!isActive || viewMode !== "flashcards" || !currentCard || isFlipped || spellingActive || dictationOpen || addOpen || detailWord) {
       return;
     }
     const onKeyDown = (e: KeyboardEvent) => {
@@ -588,21 +562,19 @@ export function VocabStudio({
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [viewMode, currentCard, isFlipped, spellingActive, dictationOpen, addOpen, detailWord]);
+  }, [isActive, viewMode, currentCard, isFlipped, spellingActive, dictationOpen, addOpen, detailWord]);
 
   const handleRate = useCallback(
     async (
       wordObj: VocabWord,
       rating: "unfamiliar" | "fuzzy" | "mastered",
       advanceCard = false,
-      skipTodayMark = false,
-      forceAdvance = false
+      skipTodayMark = false
     ) => {
       if (ratingBusy) return;
       // In flip mode, if user clicks "unfamiliar" or "fuzzy" while still on the front,
       // flip to reveal the meaning first instead of skipping away blindly!
       if (
-        !forceAdvance &&
         advanceCard &&
         cardDisplayMode === "flip" &&
         !isFlipped &&
@@ -621,6 +593,20 @@ export function VocabStudio({
           prevStatus: wordObj.status,
           wasCountedToday: !skipTodayMark,
         });
+      }
+
+      // Compute whether this rating counts toward today's goal BEFORE advancing the card,
+      // so the last word transitions atomically to the completion screen without flashing or speaking the next word!
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const willCountToday = !skipTodayMark && wordObj.studiedTodayDate !== todayStr;
+      const willCompleteGoal =
+        willCountToday && !freeMode && todayStudiedCount + 1 >= dailyGoal + extraGoal;
+
+      if (willCountToday) {
+        setTodayStudiedCount((c) => c + 1);
+      }
+      if (willCompleteGoal) {
+        stopSpeaking();
       }
 
       // Trigger directional card swipe-out immediately (optimistic UX)
@@ -643,15 +629,11 @@ export function VocabStudio({
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ rating, skipTodayMark }),
         });
+        if (!res.ok) throw new Error("PATCH failed");
         const data = (await res.json()) as { word: VocabWord };
         if (data.word) {
-          const todayStr = new Date().toISOString().slice(0, 10);
-          if (
-            !skipTodayMark &&
-            wordObj.studiedTodayDate !== todayStr &&
-            data.word.studiedTodayDate === todayStr
-          ) {
-            setTodayStudiedCount((c) => c + 1);
+          if (willCountToday && data.word.studiedTodayDate !== todayStr) {
+            setTodayStudiedCount((c) => Math.max(0, c - 1));
           }
           setWords((prev) =>
             prev.map((w) => (w.id === data.word.id ? data.word : w))
@@ -688,17 +670,32 @@ export function VocabStudio({
           pushToast(feedbackText, rating === "mastered" ? "success" : "info");
         }
       } catch {
+        if (willCountToday) {
+          setTodayStudiedCount((c) => Math.max(0, c - 1));
+        }
         pushToast("更新状态失败", "error");
       } finally {
         setRatingBusy(false);
       }
     },
-    [cardDisplayMode, detailWord?.id, extraGoal, freeMode, isFlipped, onDataChanged, pushToast, queue.length, ratingBusy]
+    [
+      cardDisplayMode,
+      dailyGoal,
+      detailWord?.id,
+      extraGoal,
+      freeMode,
+      isFlipped,
+      onDataChanged,
+      pushToast,
+      queue.length,
+      ratingBusy,
+      todayStudiedCount,
+    ]
   );
 
   // Keyboard shortcuts in flashcard mode (Enter = mastered)
   useEffect(() => {
-    if (viewMode !== "flashcards" || !currentCard || addOpen || detailWord || spellingActive || dictationOpen) return;
+    if (!isActive || viewMode !== "flashcards" || !currentCard || addOpen || detailWord || spellingActive || dictationOpen) return;
     const onKey = (e: KeyboardEvent) => {
       if (
         document.activeElement?.tagName === "INPUT" ||
@@ -709,7 +706,7 @@ export function VocabStudio({
       if (pendingNextRating) {
         if (e.key === "Enter") {
           e.preventDefault();
-          void handleRate(currentCard, pendingNextRating, true, false, true);
+          void handleRate(currentCard, pendingNextRating, true);
         }
         return;
       }
@@ -729,7 +726,7 @@ export function VocabStudio({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [addOpen, cardDisplayMode, currentCard, detailWord, dictationOpen, handleRate, pendingNextRating, spellingActive, viewMode]);
+  }, [isActive, addOpen, cardDisplayMode, currentCard, detailWord, dictationOpen, handleRate, pendingNextRating, spellingActive, viewMode]);
 
   const handleGenerateExample = async (wordObj: VocabWord, demoMode = false) => {
     setGenExampleBusy(true);
@@ -838,7 +835,7 @@ export function VocabStudio({
           {(
             [
               { id: "flashcards", label: "今日学习" },
-              { id: "list", label: `单词表 (${words.length || activeWordbook?.totalWords || 0})` },
+              { id: "list", label: `单词表 (${words.length})` },
               { id: "books", label: `单词书 (${wordbooks.length})` },
             ] as const
           ).map((tab) => (
@@ -1592,7 +1589,7 @@ export function VocabStudio({
                     transition={{ type: "spring", stiffness: 550, damping: 26 }}
                     type="button"
                     disabled={ratingBusy}
-                    onClick={() => void handleRate(currentCard, pendingNextRating, true, false, true)}
+                    onClick={() => void handleRate(currentCard, pendingNextRating, true)}
                     style={{
                       height: 48,
                       padding: "0 28px",

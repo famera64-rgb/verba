@@ -9,19 +9,20 @@ export const dynamic = "force-dynamic";
 const CACHE_DIR = path.join(process.cwd(), "data", "tts-cache");
 
 const VOICE_MAP: Record<string, string> = {
-  "en-GB": "en-GB-SoniaNeural",
-  "en-US": "en-US-AriaNeural",
+  "en-GB": "en-GB-LibbyNeural",
+  "en-US": "en-US-AvaMultilingualNeural",
 };
 
-const ALLOWED_VOICES = new Set<string>([
+const ALLOWED_VOICES = new Set([
+  "en-US-EmmaMultilingualNeural",
+  "en-GB-LibbyNeural",
   "en-GB-SoniaNeural",
   "en-GB-RyanNeural",
-  "en-GB-LibbyNeural",
-  "en-GB-ThomasNeural",
+  "en-US-AvaMultilingualNeural",
+  "en-US-AndrewMultilingualNeural",
+  "en-US-BrianMultilingualNeural",
   "en-US-AriaNeural",
   "en-US-GuyNeural",
-  "en-US-JennyNeural",
-  "en-US-ChristopherNeural",
 ]);
 
 export async function GET(req: NextRequest) {
@@ -39,7 +40,7 @@ export async function GET(req: NextRequest) {
     const voice =
       requestedVoice && ALLOWED_VOICES.has(requestedVoice)
         ? requestedVoice
-        : VOICE_MAP[accent] ?? VOICE_MAP["en-GB"];
+        : (VOICE_MAP[accent] ?? VOICE_MAP["en-GB"]);
     const hash = crypto
       .createHash("sha256")
       .update(`${voice}:${text}`)
@@ -58,71 +59,43 @@ export async function GET(req: NextRequest) {
         status: 200,
         headers: {
           "Content-Type": "audio/mpeg",
-          "Content-Length": String(buf.length),
           "Cache-Control": "public, max-age=31536000, immutable",
           "X-TTS-Cache": "HIT",
-          "X-TTS-Voice": voice,
         },
       });
     }
 
-    // 2. Stream via Microsoft Edge Neural TTS while caching to disk
+    // 2. Synthesize via Microsoft Edge Neural TTS
     const tts = new MsEdgeTTS();
     await tts.setMetadata(voice, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
 
     const { audioStream } = tts.toStream(text);
     const chunks: Buffer[] = [];
 
-    const stream = new ReadableStream<Uint8Array>({
-      start(controller) {
-        audioStream.on("data", (chunk: Buffer) => {
-          const buf = Buffer.from(chunk);
-          chunks.push(buf);
-          try {
-            controller.enqueue(new Uint8Array(buf));
-          } catch {
-            // client closed connection
-          }
-        });
-        audioStream.on("end", () => {
-          const audioBuffer = Buffer.concat(chunks);
-          if (audioBuffer.length > 0) {
-            try {
-              fs.writeFileSync(cacheFile, audioBuffer);
-            } catch {
-              // ignore disk write error
-            }
-          }
-          try {
-            controller.close();
-          } catch {
-            // already closed
-          }
-        });
-        audioStream.on("error", (err: Error) => {
-          try {
-            controller.error(err);
-          } catch {
-            // already closed
-          }
-        });
-      },
-      cancel() {
-        try {
-          audioStream.destroy();
-        } catch {
-          // ignore
-        }
-      },
+    await new Promise<void>((resolve, reject) => {
+      audioStream.on("data", (chunk: Buffer) => chunks.push(Buffer.from(chunk)));
+      audioStream.on("end", () => resolve());
+      audioStream.on("error", (err: Error) => reject(err));
     });
 
-    return new NextResponse(stream, {
+    const audioBuffer = Buffer.concat(chunks);
+    if (audioBuffer.length === 0) {
+      return NextResponse.json({ error: "Empty TTS audio" }, { status: 502 });
+    }
+
+    // Persist to local disk cache
+    try {
+      fs.writeFileSync(cacheFile, audioBuffer);
+    } catch {
+      // ignore disk write error
+    }
+
+    return new NextResponse(audioBuffer, {
       status: 200,
       headers: {
         "Content-Type": "audio/mpeg",
         "Cache-Control": "public, max-age=31536000, immutable",
         "X-TTS-Cache": "MISS",
-        "X-TTS-Voice": voice,
       },
     });
   } catch (err) {

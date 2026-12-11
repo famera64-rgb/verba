@@ -386,7 +386,7 @@ export function SettingsStudio({
 
         {/* Learning & Voice Preferences */}
         <section className="surface-card" style={{ padding: 24, display: "flex", flexDirection: "column", gap: 16 }}>
-          <h2 style={{ fontSize: 17, fontWeight: 750 }}>学习目标与语音偏好</h2>
+          <h2 style={{ fontSize: 17, fontWeight: 750 }}>学习与语音偏好</h2>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>
             <div>
@@ -400,24 +400,6 @@ export function SettingsStudio({
                 value={draft.dailyWordGoal}
                 ariaLabel="每日背词目标"
                 onChange={(v) => setDraft({ ...draft, dailyWordGoal: v })}
-              />
-            </div>
-
-            <div>
-              <label style={{ fontSize: 12.5, fontWeight: 700, display: "block", marginBottom: 6 }}>
-                目标英语水平（CEFR 通用等级）
-              </label>
-              <VerbaSelect
-                width="100%"
-                value={draft.targetBand}
-                onChange={(v) => setDraft({ ...draft, targetBand: v })}
-                ariaLabel="目标英语水平"
-                options={[
-                  { value: "A1-A2", label: "A1–A2 基础入门（日常交流）" },
-                  { value: "B1", label: "B1 进阶表达（四级 / 旅游生活）" },
-                  { value: "B2", label: "B2 流利沟通（六级 / 考研 / 职场）" },
-                  { value: "C1-C2", label: "C1–C2 深度精通（学术 / 雅思 7.5+）" },
-                ]}
               />
             </div>
 

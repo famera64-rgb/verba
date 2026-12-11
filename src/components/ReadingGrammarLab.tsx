@@ -81,7 +81,7 @@ export function ReadingGrammarLab({
   const [loadingArticles, setLoadingArticles] = useState(true);
 
   // Reading interaction mode: 'sentence' (click sentence for grammar) vs 'word' (click word to look up)
-  const [clickMode, setClickMode] = useState<"sentence" | "word">("sentence");
+  const [clickMode, setClickMode] = useState<"sentence" | "word">("word");
 
   // Two-level architecture: 'library' (Article Library) vs 'reader' (Notion Unified Canvas)
   const [readingView, setReadingView] = useState<"library" | "reader">("library");
@@ -670,27 +670,6 @@ export function ReadingGrammarLab({
   };
 
   const renderSentenceTokens = (sentence: string) => {
-    if (clickMode === "word") {
-      return sentence.split(/(\s+)/).map((token, idx) => {
-        if (/^\s+$/.test(token)) return <React.Fragment key={idx}>{token}</React.Fragment>;
-        const isTarget =
-          targetWordRegex && targetWordRegex.test(token.replace(/[^a-zA-Z-]/g, ""));
-        if (targetWordRegex) targetWordRegex.lastIndex = 0;
-        return (
-          <span
-            key={idx}
-            className={`clickable-word ${isTarget ? "target-word-mark" : ""}`}
-            onClick={(e) => {
-              e.stopPropagation();
-              void handleWordLookup(token, sentence, { x: e.clientX, y: e.clientY });
-            }}
-          >
-            {token}
-          </span>
-        );
-      });
-    }
-
     if (!targetWordRegex) return sentence;
     const parts: React.ReactNode[] = [];
     let lastIndex = 0;
@@ -1734,9 +1713,9 @@ export function ReadingGrammarLab({
                     onClick={() =>
                       setClickMode((m) => (m === "sentence" ? "word" : "sentence"))
                     }
-                    title="切换点句语法 / 点词查义"
+                    title="切换划句解析 / 单击整句解析"
                   >
-                    <Search size={13} /> {clickMode === "word" ? "点词" : "点句"}
+                    <Search size={13} /> {clickMode === "word" ? "点词 · 划句" : "点句"}
                   </button>
 
                   <button

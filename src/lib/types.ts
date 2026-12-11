@@ -149,6 +149,19 @@ export interface PronunciationWordScore {
   status: "good" | "fair" | "poor" | "missing";
 }
 
+export interface PronunciationPhonemeTip {
+  word: string;
+  phone: string;
+  accuracy: number;
+  tip: string;
+}
+
+export interface PronunciationLinkingTip {
+  phrase: string;
+  hint: string;
+  gapMs?: number;
+}
+
 export interface PronunciationResult {
   engine: "tencent_soe" | "browser_align";
   overallScore: number;
@@ -156,6 +169,8 @@ export interface PronunciationResult {
   fluencyScore: number;
   completenessScore: number;
   words: PronunciationWordScore[];
+  phonemeTips?: PronunciationPhonemeTip[];
+  linkingTips?: PronunciationLinkingTip[];
   transcript?: string;
 }
 

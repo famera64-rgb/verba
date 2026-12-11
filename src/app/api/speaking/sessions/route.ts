@@ -12,6 +12,11 @@ import {
   hasConfiguredActiveProvider,
 } from "@/lib/llm";
 import type { SpeakingMode } from "@/lib/types";
+import {
+  FREE_CHAT_TOPIC,
+  getPersonaById,
+  matchScenarioByTopic,
+} from "@/lib/speaking-presets";
 
 export const dynamic = "force-dynamic";
 
@@ -64,6 +69,28 @@ function buildFallbackOpener(
   };
 }
 
+function buildPersonaGreeting(
+  personaName: string,
+  mode: SpeakingMode
+): { content: string; zh: string } {
+  if (mode === "ielts_part1" || mode === "ielts_part2" || mode === "ielts_part3") {
+    return {
+      content: `Good to see you! I'm ${personaName}, and I'll be your speaking partner today.`,
+      zh: `你好！我是 ${personaName}，今天由我陪你进行雅思口语练习。`,
+    };
+  }
+  if (mode === "daily_vocab") {
+    return {
+      content: `Hey! I'm ${personaName}. Ready to bring your new words into real conversation?`,
+      zh: `嗨！我是 ${personaName}，准备好把今天学的词用进真实对话了吗？`,
+    };
+  }
+  return {
+    content: `Hi there! I'm ${personaName}. Great to see you today!`,
+    zh: `你好！我是 ${personaName}，很高兴今天见到你！`,
+  };
+}
+
 export async function GET() {
   return withUserDb(async () => {
   try {
@@ -101,8 +128,8 @@ export async function POST(req: NextRequest) {
     const db = getDb();
     const mode: SpeakingMode = body.mode ?? "daily_vocab";
 
-    let targetWords = (body.targetWords ?? []).map((w) => w.trim()).filter(Boolean);
-    if (targetWords.length === 0) {
+    let targetWords = mode === "free" ? [] : (body.targetWords ?? []).map((w) => w.trim()).filter(Boolean);
+    if (mode === "daily_vocab" && targetWords.length === 0) {
       const today = getTodayDateStr();
       const studied = db
         .prepare("SELECT word FROM words WHERE studied_today_date = ? LIMIT 6")
@@ -132,7 +159,7 @@ export async function POST(req: NextRequest) {
         | undefined;
       if (art) {
         articleSnippet = `${art.title}: ${art.content.slice(0, 500)}`;
-        if (targetWords.length === 0) {
+        if (mode === "daily_vocab" && targetWords.length === 0) {
           try {
             targetWords = JSON.parse(art.target_words_json) as string[];
           } catch {
@@ -160,7 +187,19 @@ export async function POST(req: NextRequest) {
     let opener = "";
     let openerZh = "";
 
-    if (hasConfiguredActiveProvider()) {
+    const matchedPreset = mode === "free" ? matchScenarioByTopic(topic) : undefined;
+    const isFreeChat = topic === FREE_CHAT_TOPIC;
+
+    if (matchedPreset) {
+      // Curated CEFR-calibrated preset scenario: 0 LLM latency, 0 token cost, 100% TTS cache hit
+      opener = matchedPreset.opener;
+      openerZh = matchedPreset.openerZh;
+    } else if (isFreeChat) {
+      opener =
+        "What's on your mind today? We can chat about your day, a movie you watched, or anything you'd like to practice!";
+      openerZh =
+        "今天想聊点什么呢？我们可以聊聊你的一天、最近看过的电影，或者任何你想练习的话题！";
+    } else if (hasConfiguredActiveProvider()) {
       try {
         const raw = await callLLM(
           [
@@ -213,6 +252,14 @@ Return JSON:
       );
 
     const sessionId = Number(res.lastInsertRowid);
+    const personaId = String((body as Record<string, unknown>).personaId || "anna");
+    const persona = getPersonaById(personaId);
+    const greeting = buildPersonaGreeting(persona.name, mode);
+
+    db.prepare(
+      `INSERT INTO speaking_messages (session_id, role, content, reply_zh)
+       VALUES (?, 'assistant', ?, ?)`
+    ).run(sessionId, greeting.content, greeting.zh);
 
     db.prepare(
       `INSERT INTO speaking_messages (session_id, role, content, reply_zh)

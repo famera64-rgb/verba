@@ -13,7 +13,7 @@ import {
   hasConfiguredActiveProvider,
   LLMConfigError,
 } from "@/lib/llm";
-import { getCEFRLevel, getPersonaById } from "@/lib/speaking-presets";
+import { getCEFRLevel, getPersonaById, matchScenarioByTopic } from "@/lib/speaking-presets";
 import type { SpeakingFeedback } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -64,8 +64,58 @@ export async function POST(
       let replyZh = "";
       let feedback: SpeakingFeedback;
       let isDemo = false;
+      let scriptCompleted = false;
 
-      if (!hasConfiguredActiveProvider() && body.demoMode) {
+      const matchedPreset =
+        isPractice && session.mode === "free"
+          ? matchScenarioByTopic(session.topic)
+          : undefined;
+
+      if (matchedPreset && matchedPreset.script.length > 0) {
+        const userTurnCount = history.filter((m) => m.role === "user").length;
+        const nextIdx = userTurnCount + 1;
+        if (nextIdx < matchedPreset.script.length) {
+          const nextTurn = matchedPreset.script[nextIdx];
+          reply = nextTurn.ai;
+          replyZh = nextTurn.aiZh;
+          feedback = {
+            hasError: false,
+            corrected: userText,
+            grammarNotes: [],
+            bandUpgrade: {
+              expression: nextTurn.user,
+              expressionZh: nextTurn.userZh,
+              reason: "",
+              estimatedBand: cefr.value,
+            },
+            nativeAlternatives: [],
+            suggestedReply: nextTurn.user,
+            suggestedReplyZh: nextTurn.userZh,
+            usedTargetWords: [],
+            encouragement: "",
+          };
+        } else {
+          scriptCompleted = true;
+          reply = "Fantastic job! You've completed all 10 turns of this scenario smoothly.";
+          replyZh = "太棒了！你已经流畅完成了本场景的全部 10 轮跟读练习。";
+          feedback = {
+            hasError: false,
+            corrected: userText,
+            grammarNotes: [],
+            bandUpgrade: {
+              expression: "",
+              expressionZh: "",
+              reason: "",
+              estimatedBand: cefr.value,
+            },
+            nativeAlternatives: [],
+            suggestedReply: "",
+            suggestedReplyZh: "",
+            usedTargetWords: [],
+            encouragement: "",
+          };
+        }
+      } else if (!hasConfiguredActiveProvider() && body.demoMode) {
         const demo = buildDemoSpeakingTurn(userText, session.targetWords);
         reply = demo.reply;
         replyZh = demo.replyZh;
@@ -77,6 +127,8 @@ export async function POST(
           content: m.content,
         }));
 
+        const hasTargetWords =
+          session.mode === "daily_vocab" && session.targetWords.length > 0;
         const raw = await callLLM(
           [
             {
@@ -85,46 +137,47 @@ export async function POST(
 You are conducting a dual-track spoken English conversation with a Chinese learner.
 
 Learner Target Level: ${cefr.value} (${cefr.promptHint})
+${cefr.strictRules}
 Mode: ${session.mode} | Practice Read-Aloud Mode: ${isPractice ? "ON" : "OFF"}
-Topic: ${session.topic}
-Target vocabulary (encourage naturally if relevant): ${session.targetWords.join(", ")}
+Scenario / Topic: ${session.topic}
+${hasTargetWords ? `Target vocabulary to activate naturally: ${session.targetWords.join(", ")}` : "No forced target vocabulary — keep words 100% natural for the learner's CEFR level."}
 
 CRITICAL DUAL-TRACK DESIGN:
-1. "reply": Respond naturally in English (2-3 sentences) matching ${cefr.value} level to keep the conversation flowing smoothly like a real partner. Do NOT lecture about grammar inside "reply".
-2. "feedback": Independently analyze the learner's latest utterance:
-   - Catch grammar, tense, article, preposition, or unnatural phrasing errors (if any).
+1. "reply": Respond naturally in English (${cefr.replyLimit}) strictly following ${cefr.value} rules and ending with ONE clear, natural follow-up question to keep the conversation flowing. Do NOT lecture about grammar inside "reply".
+2. "feedback": Independently analyze ONLY the learner's latest utterance ("${userText.replace(/"/g, "'")}"):
+   - Catch grammar, tense, article, preposition, or unnatural phrasing errors ONLY if they actually exist in this latest utterance. NEVER invent errors or quote previous turns. If there are no errors, return grammarNotes: [].
    - Provide a crisp ${cefr.value} idiomatic upgrade ("bandUpgrade") WITH Chinese translation ("expressionZh").
    - Provide 2 natural "nativeAlternatives" (each with "en" and "zh" Chinese translation).
-   - ${isPractice ? 'IMPORTANT: Because Practice Mode is ON, also provide "suggestedReply" (a natural, level-appropriate 1-2 sentence English response the learner can read aloud to reply to your "reply") and "suggestedReplyZh" (its Chinese translation).' : 'Leave suggestedReply and suggestedReplyZh as empty strings.'}
-   - Detect which words from [${session.targetWords.join(", ")}] (including inflections) the learner used in this turn.
+   - ${isPractice ? `IMPORTANT (Practice Mode ON): Provide "suggestedReply" (${cefr.suggestedReplyLimit}) and "suggestedReplyZh". "suggestedReply" MUST directly answer the exact follow-up question you just asked in "reply", matching ${cefr.value} difficulty and the "${session.topic}" scenario. NEVER repeat or paraphrase what the learner just said!` : 'Leave suggestedReply and suggestedReplyZh as empty strings.'}
+   - ${hasTargetWords ? `Detect which words from [${session.targetWords.join(", ")}] (including inflections) the learner used in this turn.` : 'Return usedTargetWords as an empty array [].'}
 
 Return ONLY valid JSON matching this exact schema:
 {
-  "reply": "Natural English conversational reply + follow-up question",
+  "reply": "Natural English conversational reply (${cefr.replyLimit}) + 1 clear follow-up question",
   "replyZh": "reply 的简洁中文翻译",
   "feedback": {
     "hasError": true,
-    "corrected": "Grammatically clean version of user's sentence",
+    "corrected": "Grammatically clean version of user's latest sentence",
     "grammarNotes": [
       {
-        "original": "exact problematic phrase from user",
+        "original": "exact problematic phrase verbatim from user's latest sentence",
         "fix": "corrected phrase",
-        "reason": "简明中文语法解释"
+        "reason": "简明中文语法解释（1句话）"
       }
     ],
     "bandUpgrade": {
-      "expression": "Natural upgraded way to say the user's idea",
+      "expression": "Natural ${cefr.value} upgraded way to say the user's idea",
       "expressionZh": "地道表达的中文翻译",
-      "reason": "中文说明为什么这样表达更地道",
+      "reason": "简明中文说明（1句话）",
       "estimatedBand": "${cefr.value}"
     },
     "nativeAlternatives": [
       { "en": "Alternative natural phrasing 1", "zh": "中文翻译 1" },
       { "en": "Alternative natural phrasing 2", "zh": "中文翻译 2" }
     ],
-    "suggestedReply": "${isPractice ? "Suggested natural reply for learner to read aloud" : ""}",
+    "suggestedReply": "${isPractice ? `Direct answer to your reply's question (${cefr.suggestedReplyLimit})` : ""}",
     "suggestedReplyZh": "${isPractice ? "示范回复的中文翻译" : ""}",
-    "usedTargetWords": ["matched target words from list, or empty array"],
+    "usedTargetWords": [],
     "encouragement": "一句话中文具体表扬或下一轮小建议"
   }
 }`,
@@ -132,7 +185,7 @@ Return ONLY valid JSON matching this exact schema:
             ...recentTurns,
             { role: "user", content: userText },
           ],
-          { jsonMode: true, temperature: 0.65, maxTokens: 1800 }
+          { jsonMode: true, temperature: cefr.temperature, maxTokens: 2600 }
         );
 
         let parsed: {
@@ -181,6 +234,25 @@ Return ONLY valid JSON matching this exact schema:
           encouragement: "继续保持流畅输出！",
         };
 
+        // Anti-hallucination guard: filter out any grammarNote whose `original`
+        // does not actually appear in this turn's `userText` (prevents LLM inventing/quoting past turns).
+        if (Array.isArray(feedback.grammarNotes) && feedback.grammarNotes.length > 0) {
+          const norm = (s: string) =>
+            s
+              .toLowerCase()
+              .replace(/[^a-z0-9'\s]/g, " ")
+              .replace(/\s+/g, " ")
+              .trim();
+          const normUser = norm(userText);
+          feedback.grammarNotes = feedback.grammarNotes.filter((note) => {
+            const orig = norm(note?.original ?? "");
+            return orig.length > 0 && normUser.includes(orig);
+          });
+          if (feedback.grammarNotes.length === 0) {
+            feedback.hasError = false;
+          }
+        }
+
         const lower = userText.toLowerCase();
         const detected = new Set<string>(
           (feedback.usedTargetWords ?? []).map((w) => w.toLowerCase())
@@ -225,6 +297,7 @@ Return ONLY valid JSON matching this exact schema:
         userMessage: mapSpeakingMessageRow(userMsgRow),
         assistantMessage: mapSpeakingMessageRow(aiMsgRow),
         isDemo,
+        scriptCompleted,
       });
     } catch (err) {
       if (err instanceof LLMConfigError && err.code === "NO_API_KEY") {

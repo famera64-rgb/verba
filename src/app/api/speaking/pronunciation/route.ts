@@ -1,9 +1,76 @@
 import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { withUserDb } from "@/lib/auth";
-import type { PronunciationResult, PronunciationWordScore } from "@/lib/types";
+import type {
+  PronunciationLinkingTip,
+  PronunciationPhonemeTip,
+  PronunciationResult,
+  PronunciationWordScore,
+} from "@/lib/types";
 
 export const dynamic = "force-dynamic";
+
+const PHONEME_HINTS: Record<string, string> = {
+  th: "舌尖轻抵上下齿间轻吹气，避免发成 /s/ 或 /z/",
+  dh: "舌尖轻抵上下齿间并振动声带，避免发成 /d/ 或 /z/",
+  r: "舌尖微卷悬空不碰上颚，双唇略收圆",
+  l: "舌尖顶住上齿龈，词尾 /l/ 保持舌尖上抬",
+  v: "上齿轻咬下唇内侧并振动声带，区分于 /w/",
+  w: "双唇收圆向前突出，避免咬唇发成 /v/",
+  ae: "嘴角向两侧拉开、下巴压低，发饱满梅花音",
+  ih: "短促放松的 /ɪ/，不要拉长成中文“衣”",
+  iy: "嘴角微拉、清晰饱满的长元音 /iː/",
+  sh: "双唇略前突，气流从舌面与硬腭间摩擦送出",
+  ch: "爆破后接摩擦，短促有力不拖音",
+  ng: "舌后部抬起抵住软腭，气流从鼻腔送出",
+};
+
+function getPhonemeTip(rawPhone: string): string {
+  const key = rawPhone.toLowerCase().replace(/[^a-z]/g, "");
+  return PHONEME_HINTS[key] ?? "注意该音节口型饱满、重音落点清晰";
+}
+
+function isConsonantEnd(word: string): boolean {
+  const w = word.toLowerCase().replace(/[^a-z]/g, "");
+  return w.length >= 2 && /[bcdfghjklmnpqrstvwxyz]$/.test(w) && !/[aeiou]e$/.test(w);
+}
+
+function isVowelStart(word: string): boolean {
+  const w = word.toLowerCase().replace(/[^a-z]/g, "");
+  return w.length >= 1 && /^[aeiou]/.test(w);
+}
+
+function detectLinkingTips(
+  words: Array<{ word: string; beginMs?: number; endMs?: number }>
+): PronunciationLinkingTip[] {
+  const tips: PronunciationLinkingTip[] = [];
+  for (let i = 0; i < words.length - 1 && tips.length < 2; i++) {
+    const a = words[i];
+    const b = words[i + 1];
+    if (!a.word || !b.word) continue;
+    if (/[,.!?;:]$/.test(a.word)) continue;
+    if (isConsonantEnd(a.word) && isVowelStart(b.word)) {
+      const hasTiming =
+        typeof a.endMs === "number" &&
+        typeof b.beginMs === "number" &&
+        b.beginMs >= a.endMs;
+      const gapMs = hasTiming ? Math.round(b.beginMs! - a.endMs!) : undefined;
+      if (gapMs === undefined || gapMs >= 80) {
+        const cleanA = a.word.replace(/[^a-zA-Z']/g, "");
+        const cleanB = b.word.replace(/[^a-zA-Z']/g, "");
+        tips.push({
+          phrase: `${cleanA} ${cleanB}`,
+          hint:
+            gapMs !== undefined
+              ? `中间停顿 ${gapMs}ms，可将尾辅音自然滑向下一词元音`
+              : "辅元相邻，可将前词尾辅音自然连到后词元音开头",
+          ...(gapMs !== undefined ? { gapMs } : {}),
+        });
+      }
+    }
+  }
+  return tips;
+}
 
 function normalizeWord(w: string): string {
   return w.toLowerCase().replace(/[^a-z0-9']/g, "");
@@ -62,6 +129,7 @@ function alignWords(refText: string, transcript: string): PronunciationResult {
     fluencyScore: fluency,
     completenessScore: completeness,
     words,
+    linkingTips: detectLinkingTips(words.map((w) => ({ word: w.word }))),
     transcript,
   };
 }
@@ -194,6 +262,174 @@ async function callTencentSOE(params: {
   };
 }
 
+async function callTencentSOENew(params: {
+  refText: string;
+  audioBase64: string;
+}): Promise<PronunciationResult | null> {
+  const secretId = process.env.TENCENT_SOE_SECRET_ID?.trim();
+  const secretKey = process.env.TENCENT_SOE_SECRET_KEY?.trim();
+  const appId = process.env.TENCENT_SOE_APP_ID?.trim();
+  if (!secretId || !secretKey || !appId) return null;
+
+  const ts = Math.floor(Date.now() / 1000);
+  const voiceId = `verba-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  const queryParams: Record<string, string> = {
+    secretid: secretId,
+    timestamp: String(ts),
+    expired: String(ts + 3600),
+    nonce: String(Math.floor(Math.random() * 1000000000)),
+    voice_id: voiceId,
+    voice_format: "2", // 2 = WAV (16kHz 16-bit mono PCM)
+    ref_text: params.refText,
+    eval_mode: "1", // 1 = sentence mode
+    score_coeff: "2.0",
+    server_engine_type: "16k_en",
+    text_mode: "0",
+  };
+
+  const sortedKeys = Object.keys(queryParams).sort();
+  const signQuery = sortedKeys.map((k) => `${k}=${queryParams[k]}`).join("&");
+  const signStr = `soe.cloud.tencent.com/soe/api/${appId}?${signQuery}`;
+  const signature = crypto
+    .createHmac("sha1", secretKey)
+    .update(signStr)
+    .digest("base64");
+
+  const urlQuery =
+    sortedKeys
+      .map((k) => `${k}=${encodeURIComponent(queryParams[k])}`)
+      .join("&") + `&signature=${encodeURIComponent(signature)}`;
+  const wsUrl = `wss://soe.cloud.tencent.com/soe/api/${appId}?${urlQuery}`;
+
+  const audioBuf = Buffer.from(params.audioBase64, "base64");
+  if (audioBuf.length === 0) return null;
+
+  return new Promise<PronunciationResult | null>((resolve) => {
+    let settled = false;
+    const finish = (val: PronunciationResult | null) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timeout);
+      try {
+        if (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING) {
+          ws.close();
+        }
+      } catch {
+        // ignore
+      }
+      resolve(val);
+    };
+
+    const ws = new WebSocket(wsUrl);
+    const timeout = setTimeout(() => finish(null), 12000);
+
+    ws.onopen = () => {
+      // Stream in 6400-byte chunks (200ms audio) every 80ms to stay safely within
+      // Tencent SOE-New's rate limit (max 3s audio per 1s wall-clock).
+      const chunkSize = 6400;
+      let offset = 0;
+      const sendNext = () => {
+        if (settled || ws.readyState !== WebSocket.OPEN) return;
+        if (offset < audioBuf.length) {
+          const slice = audioBuf.subarray(offset, offset + chunkSize);
+          offset += chunkSize;
+          ws.send(slice);
+          setTimeout(sendNext, 80);
+        } else {
+          ws.send(JSON.stringify({ type: "end" }));
+        }
+      };
+      sendNext();
+    };
+
+    ws.onmessage = (event) => {
+      try {
+        const msg = JSON.parse(String(event.data)) as {
+          code?: number;
+          final?: number;
+          result?: {
+            SuggestedScore?: number;
+            PronAccuracy?: number;
+            PronFluency?: number;
+            PronCompletion?: number;
+            Words?: Array<{
+              Word?: string;
+              PronAccuracy?: number;
+              MatchTag?: number;
+              MemBeginTime?: number;
+              MemEndTime?: number;
+              PhoneInfos?: Array<{
+                Phone?: string;
+                PronAccuracy?: number;
+              }>;
+            }>;
+          } | null;
+        };
+        if (msg.code && msg.code !== 0) {
+          finish(null);
+          return;
+        }
+        if (msg.final === 1 && msg.result) {
+          const resp = msg.result;
+          const rawWords = resp.Words || [];
+          const phonemeTips: PronunciationPhonemeTip[] = [];
+          const words: PronunciationWordScore[] = rawWords.map((w) => {
+            const acc = Math.round(Number(w.PronAccuracy ?? 0));
+            const status: PronunciationWordScore["status"] =
+              w.MatchTag === 2
+                ? "missing"
+                : acc >= 80
+                  ? "good"
+                  : acc >= 60
+                    ? "fair"
+                    : "poor";
+            if (phonemeTips.length < 3 && Array.isArray(w.PhoneInfos) && acc < 82) {
+              const weakest = w.PhoneInfos
+                .filter((p) => p.Phone && typeof p.PronAccuracy === "number")
+                .sort((a, b) => Number(a.PronAccuracy) - Number(b.PronAccuracy))[0];
+              if (weakest && Number(weakest.PronAccuracy) < 75 && weakest.Phone) {
+                phonemeTips.push({
+                  word: String(w.Word || ""),
+                  phone: weakest.Phone,
+                  accuracy: Math.round(Number(weakest.PronAccuracy)),
+                  tip: getPhonemeTip(weakest.Phone),
+                });
+              }
+            }
+            return {
+              word: String(w.Word || ""),
+              accuracy: Math.max(0, Math.min(100, acc)),
+              status,
+            };
+          });
+          const linkingTips = detectLinkingTips(
+            rawWords.map((w) => ({
+              word: String(w.Word || ""),
+              beginMs: typeof w.MemBeginTime === "number" ? w.MemBeginTime : undefined,
+              endMs: typeof w.MemEndTime === "number" ? w.MemEndTime : undefined,
+            }))
+          );
+          finish({
+            engine: "tencent_soe",
+            overallScore: Math.round(Number(resp.SuggestedScore ?? 0)),
+            accuracyScore: Math.round(Number(resp.PronAccuracy ?? 0)),
+            fluencyScore: Math.round(Number(resp.PronFluency ?? 0) * 100),
+            completenessScore: Math.round(Number(resp.PronCompletion ?? 0) * 100),
+            words,
+            phonemeTips,
+            linkingTips,
+          });
+        }
+      } catch {
+        // ignore malformed intermediate frames
+      }
+    };
+
+    ws.onerror = () => finish(null);
+    ws.onclose = () => finish(null);
+  });
+}
+
 export async function POST(request: NextRequest) {
   return withUserDb(async () => {
     const body = (await request.json()) as {
@@ -208,7 +444,22 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "缺少参考文本" }, { status: 400 });
     }
 
-    // Try Tencent Cloud SOE if audio & credentials are available
+    // 1. Try Tencent Cloud SOE-New (WebSocket) if AppID & audio are available
+    if (body.audioBase64 && process.env.TENCENT_SOE_APP_ID?.trim()) {
+      try {
+        const soeNewResult = await callTencentSOENew({
+          refText,
+          audioBase64: body.audioBase64,
+        });
+        if (soeNewResult) {
+          return NextResponse.json({ result: soeNewResult });
+        }
+      } catch {
+        // fall through to legacy SOE or browser alignment
+      }
+    }
+
+    // 2. Try legacy Tencent Cloud SOE if audio & credentials are available
     if (body.audioBase64) {
       try {
         const soeResult = await callTencentSOE({

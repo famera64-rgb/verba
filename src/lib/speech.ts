@@ -3,19 +3,86 @@
 let currentAudio: HTMLAudioElement | null = null;
 let playSeq = 0;
 let progressRafId: number | null = null;
-const preloadedAudioCache = new Map<string, HTMLAudioElement>();
+
+/**
+ * Bounded LRU cache of fully downloaded neural TTS MP3 Blob ObjectURLs.
+ * Evicted entries immediately revoke their ObjectURL to prevent memory leaks.
+ */
+const MAX_BLOB_CACHE = 40;
+const blobUrlCache = new Map<string, string>();
+const inFlightPreloads = new Map<string, Promise<string | null>>();
+
+function getCachedBlobUrl(key: string): string | undefined {
+  const existing = blobUrlCache.get(key);
+  if (!existing) return undefined;
+  // Refresh LRU recency
+  blobUrlCache.delete(key);
+  blobUrlCache.set(key, existing);
+  return existing;
+}
+
+function setCachedBlobUrl(key: string, url: string) {
+  const prev = blobUrlCache.get(key);
+  if (prev && prev !== url) {
+    URL.revokeObjectURL(prev);
+  }
+  blobUrlCache.delete(key);
+  blobUrlCache.set(key, url);
+  if (blobUrlCache.size > MAX_BLOB_CACHE) {
+    const oldestKey = blobUrlCache.keys().next().value;
+    if (oldestKey) {
+      const oldestUrl = blobUrlCache.get(oldestKey);
+      if (oldestUrl) URL.revokeObjectURL(oldestUrl);
+      blobUrlCache.delete(oldestKey);
+    }
+  }
+}
+
+function fetchTtsBlobUrl(
+  key: string,
+  text: string,
+  accent: "en-GB" | "en-US",
+  voice?: string
+): Promise<string | null> {
+  const cached = getCachedBlobUrl(key);
+  if (cached) return Promise.resolve(cached);
+
+  const inFlight = inFlightPreloads.get(key);
+  if (inFlight) return inFlight;
+
+  const task = fetch(buildTtsUrl(text, accent, voice))
+    .then(async (res) => {
+      if (!res.ok) return null;
+      const blob = await res.blob();
+      if (!blob || blob.size === 0) return null;
+      const objectUrl = URL.createObjectURL(blob);
+      setCachedBlobUrl(key, objectUrl);
+      return objectUrl;
+    })
+    .catch(() => null)
+    .finally(() => {
+      inFlightPreloads.delete(key);
+    });
+
+  inFlightPreloads.set(key, task);
+  return task;
+}
+
+function cancelProgressRaf() {
+  if (progressRafId !== null && typeof window !== "undefined") {
+    window.cancelAnimationFrame(progressRafId);
+    progressRafId = null;
+  }
+}
 
 export interface SpeakOptions {
   accent?: "en-GB" | "en-US";
   voice?: string;
   rate?: number;
-  onPlayStart?: (duration: number) => void;
+  onStart?: () => void;
   onProgress?: (currentTime: number, duration: number) => void;
+  onBoundary?: (charIndex: number) => void;
   onEnd?: () => void;
-}
-
-function buildCacheKey(text: string, accent: "en-GB" | "en-US", voice?: string): string {
-  return `${voice || accent}:${text}`;
 }
 
 function buildTtsUrl(text: string, accent: "en-GB" | "en-US", voice?: string): string {
@@ -23,14 +90,10 @@ function buildTtsUrl(text: string, accent: "en-GB" | "en-US", voice?: string): s
   return `/api/tts?accent=${encodeURIComponent(accent)}${voiceParam}&text=${encodeURIComponent(text.trim().slice(0, 1200))}`;
 }
 
-function stopProgressLoop() {
-  if (progressRafId !== null && typeof window !== "undefined") {
-    window.cancelAnimationFrame(progressRafId);
-    progressRafId = null;
-  }
-}
-
-function fallbackBrowserSpeak(text: string, options?: SpeakOptions) {
+function fallbackBrowserSpeak(
+  text: string,
+  options?: SpeakOptions
+) {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) {
     options?.onEnd?.();
     return;
@@ -41,9 +104,16 @@ function fallbackBrowserSpeak(text: string, options?: SpeakOptions) {
   utterance.lang = accent;
   utterance.rate = options?.rate ?? 0.96;
 
-  utterance.onstart = () => {
-    options?.onPlayStart?.(0);
-  };
+  if (options?.onStart) {
+    utterance.onstart = options.onStart;
+  }
+  if (options?.onBoundary) {
+    utterance.onboundary = (e) => {
+      if (typeof e.charIndex === "number") {
+        options.onBoundary?.(e.charIndex);
+      }
+    };
+  }
   if (options?.onEnd) {
     utterance.onend = options.onEnd;
     utterance.onerror = options.onEnd;
@@ -62,87 +132,34 @@ function fallbackBrowserSpeak(text: string, options?: SpeakOptions) {
   window.speechSynthesis.speak(utterance);
 }
 
-/** Silently preload upcoming word/sentence neural audio into browser memory for 0ms playback */
+/** Silently preload full neural TTS MP3 into an in-memory Blob URL for 0ms jitter-free playback */
 export function preloadEnglish(
   text: string,
   accent: "en-GB" | "en-US" = "en-GB",
+  timeoutMs = 4500,
   voice?: string
-) {
-  if (typeof window === "undefined") return;
-  const clean = text.trim();
-  if (!clean) return;
-  const key = buildCacheKey(clean, accent, voice);
-  if (preloadedAudioCache.has(key)) return;
-
-  const audio = new Audio(buildTtsUrl(clean, accent, voice));
-  audio.preload = "auto";
-  audio.load();
-  preloadedAudioCache.set(key, audio);
-
-  // Keep memory cache bounded to 60 items
-  if (preloadedAudioCache.size > 60) {
-    const firstKey = preloadedAudioCache.keys().next().value;
-    if (firstKey) preloadedAudioCache.delete(firstKey);
-  }
-}
-
-/** Pre-buffer audio until ready to play (canplay) with a safety timeout for audio+text synchronized reveal */
-export function prepareAudio(
-  text: string,
-  options?: { accent?: "en-GB" | "en-US"; voice?: string; timeoutMs?: number }
 ): Promise<boolean> {
   if (typeof window === "undefined") return Promise.resolve(false);
   const clean = text.trim();
   if (!clean) return Promise.resolve(false);
+  const key = `${voice || accent}:${clean}`;
 
-  const accent = options?.accent ?? "en-GB";
-  const voice = options?.voice;
-  const timeoutMs = options?.timeoutMs ?? 4000;
-  const key = buildCacheKey(clean, accent, voice);
-
-  let audio = preloadedAudioCache.get(key);
-  if (!audio) {
-    audio = new Audio(buildTtsUrl(clean, accent, voice));
-    audio.preload = "auto";
-    preloadedAudioCache.set(key, audio);
-    if (preloadedAudioCache.size > 60) {
-      const firstKey = preloadedAudioCache.keys().next().value;
-      if (firstKey) preloadedAudioCache.delete(firstKey);
-    }
-  }
-
-  // HAVE_FUTURE_DATA (3) or HAVE_ENOUGH_DATA (4) means ready to play immediately
-  if (audio.readyState >= 3) {
+  if (getCachedBlobUrl(key)) {
     return Promise.resolve(true);
   }
 
-  return new Promise<boolean>((resolve) => {
-    let settled = false;
-    const finish = (ok: boolean) => {
-      if (settled) return;
-      settled = true;
-      window.clearTimeout(timer);
-      audio!.removeEventListener("canplay", onReady);
-      audio!.removeEventListener("canplaythrough", onReady);
-      audio!.removeEventListener("error", onErr);
-      resolve(ok);
-    };
-    const onReady = () => finish(true);
-    const onErr = () => {
-      preloadedAudioCache.delete(key);
-      finish(false);
-    };
-    const timer = window.setTimeout(() => finish(false), timeoutMs);
-    audio!.addEventListener("canplay", onReady, { once: true });
-    audio!.addEventListener("canplaythrough", onReady, { once: true });
-    audio!.addEventListener("error", onErr, { once: true });
-    if (audio!.readyState === 0) {
-      audio!.load();
-    }
+  const fetchPromise = fetchTtsBlobUrl(key, clean, accent, voice).then((url) => Boolean(url));
+  const timeoutPromise = new Promise<boolean>((resolve) => {
+    window.setTimeout(() => resolve(false), timeoutMs);
   });
+
+  return Promise.race([fetchPromise, timeoutPromise]);
 }
 
-export function speakEnglish(text: string, options?: SpeakOptions) {
+export function speakEnglish(
+  text: string,
+  options?: SpeakOptions
+) {
   if (typeof window === "undefined") return;
   const clean = text.trim();
   if (!clean) return;
@@ -152,67 +169,85 @@ export function speakEnglish(text: string, options?: SpeakOptions) {
   const accent = options?.accent ?? "en-GB";
   const voice = options?.voice;
   const rate = options?.rate ?? 1.0;
-  const key = buildCacheKey(clean, accent, voice);
+  const key = `${voice || accent}:${clean}`;
 
-  const cached = preloadedAudioCache.get(key);
-  const audio = cached ?? new Audio(buildTtsUrl(clean, accent, voice));
-  if (!cached) {
-    preloadedAudioCache.set(key, audio);
-  }
+  const playFromUrl = (srcUrl: string) => {
+    if (playSeq !== mySeq) return;
+    const audio = new Audio(srcUrl);
+    audio.currentTime = 0;
+    audio.playbackRate = Math.max(0.5, Math.min(2.0, rate));
+    currentAudio = audio;
 
-  audio.currentTime = 0;
-  audio.playbackRate = Math.max(0.5, Math.min(2.0, rate));
-  currentAudio = audio;
+    let started = false;
+    const startClockLoop = () => {
+      cancelProgressRaf();
+      const tick = () => {
+        if (playSeq !== mySeq || !currentAudio || currentAudio !== audio) return;
+        if (!audio.paused && !audio.ended) {
+          const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
+          if (dur > 0) {
+            options?.onProgress?.(audio.currentTime, dur);
+          }
+          progressRafId = window.requestAnimationFrame(tick);
+        }
+      };
+      progressRafId = window.requestAnimationFrame(tick);
+    };
 
-  let started = false;
-  const startProgressLoop = () => {
-    stopProgressLoop();
-    const tick = () => {
-      if (playSeq !== mySeq || currentAudio !== audio) return;
-      if (!audio.paused && !audio.ended) {
-        const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
-        options?.onProgress?.(audio.currentTime, dur);
-        progressRafId = window.requestAnimationFrame(tick);
+    audio.onplaying = () => {
+      if (playSeq !== mySeq) return;
+      if (!started) {
+        started = true;
+        options?.onStart?.();
+      }
+      if (options?.onProgress) {
+        startClockLoop();
       }
     };
-    progressRafId = window.requestAnimationFrame(tick);
+
+    audio.onended = () => {
+      cancelProgressRaf();
+      if (playSeq === mySeq) {
+        options?.onEnd?.();
+      }
+    };
+
+    audio.onerror = () => {
+      cancelProgressRaf();
+      if (playSeq !== mySeq) return;
+      const stale = blobUrlCache.get(key);
+      if (stale) {
+        URL.revokeObjectURL(stale);
+        blobUrlCache.delete(key);
+      }
+      fallbackBrowserSpeak(clean, options);
+    };
+
+    void audio.play().catch(() => {
+      cancelProgressRaf();
+      if (playSeq !== mySeq) return;
+      fallbackBrowserSpeak(clean, options);
+    });
   };
 
-  audio.onplaying = () => {
+  const cachedUrl = getCachedBlobUrl(key);
+  if (cachedUrl) {
+    playFromUrl(cachedUrl);
+    return;
+  }
+
+  // Not yet cached: download full Blob first so playback never stutters mid-sentence
+  void fetchTtsBlobUrl(key, clean, accent, voice).then((blobUrl) => {
     if (playSeq !== mySeq) return;
-    if (!started) {
-      started = true;
-      const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
-      options?.onPlayStart?.(dur);
+    if (blobUrl) {
+      playFromUrl(blobUrl);
+    } else {
+      fallbackBrowserSpeak(clean, options);
     }
-    if (options?.onProgress) {
-      startProgressLoop();
-    }
-  };
-
-  audio.onended = () => {
-    if (playSeq === mySeq) {
-      stopProgressLoop();
-      options?.onEnd?.();
-    }
-  };
-
-  audio.onerror = () => {
-    if (playSeq !== mySeq) return;
-    stopProgressLoop();
-    preloadedAudioCache.delete(key);
-    fallbackBrowserSpeak(clean, options);
-  };
-
-  void audio.play().catch(() => {
-    if (playSeq !== mySeq) return;
-    stopProgressLoop();
-    fallbackBrowserSpeak(clean, options);
   });
 }
 
 export function pauseSpeaking() {
-  stopProgressLoop();
   if (currentAudio && !currentAudio.paused) {
     currentAudio.pause();
   }
@@ -232,7 +267,7 @@ export function resumeSpeaking() {
 
 export function stopSpeaking() {
   playSeq += 1;
-  stopProgressLoop();
+  cancelProgressRaf();
   if (currentAudio) {
     currentAudio.onplaying = null;
     currentAudio.onended = null;
@@ -355,4 +390,74 @@ export function startSpeechRecognition(callbacks: {
       }
     },
   };
+}
+
+/**
+ * Convert any browser-recorded audio Blob (webm/opus, mp4, etc.) into
+ * 16kHz 16-bit mono PCM WAV Base64 — the native format required by Tencent SOE.
+ */
+export async function blobToWavBase64(blob: Blob): Promise<string | null> {
+  if (typeof window === "undefined" || !blob || blob.size === 0) return null;
+  try {
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return null;
+
+    const arrayBuf = await blob.arrayBuffer();
+    const ctx = new AudioCtx();
+    let decoded: AudioBuffer;
+    try {
+      decoded = await ctx.decodeAudioData(arrayBuf.slice(0));
+    } finally {
+      void ctx.close().catch(() => {});
+    }
+
+    const targetRate = 16000;
+    const targetLength = Math.max(1, Math.round(decoded.duration * targetRate));
+    const offline = new OfflineAudioContext(1, targetLength, targetRate);
+    const source = offline.createBufferSource();
+    source.buffer = decoded;
+    source.connect(offline.destination);
+    source.start(0);
+    const rendered = await offline.startRendering();
+    const samples = rendered.getChannelData(0);
+
+    const wavBuffer = new ArrayBuffer(44 + samples.length * 2);
+    const view = new DataView(wavBuffer);
+    const writeStr = (offset: number, s: string) => {
+      for (let i = 0; i < s.length; i++) view.setUint8(offset + i, s.charCodeAt(i));
+    };
+
+    writeStr(0, "RIFF");
+    view.setUint32(4, 36 + samples.length * 2, true);
+    writeStr(8, "WAVE");
+    writeStr(12, "fmt ");
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true); // PCM
+    view.setUint16(22, 1, true); // mono
+    view.setUint32(24, targetRate, true);
+    view.setUint32(28, targetRate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, "data");
+    view.setUint32(40, samples.length * 2, true);
+
+    let offset = 44;
+    for (let i = 0; i < samples.length; i++) {
+      const clamped = Math.max(-1, Math.min(1, samples[i]));
+      view.setInt16(offset, clamped < 0 ? clamped * 0x8000 : clamped * 0x7fff, true);
+      offset += 2;
+    }
+
+    const bytes = new Uint8Array(wavBuffer);
+    let binary = "";
+    const chunkSize = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+      binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+    }
+    return btoa(binary);
+  } catch {
+    return null;
+  }
 }

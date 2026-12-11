@@ -14,6 +14,7 @@ import {
   User,
 } from "lucide-react";
 import { apiFetch } from "@/lib/api";
+import { stopSpeaking } from "@/lib/speech";
 import type {
   AppSettings,
   Article,
@@ -50,7 +51,18 @@ const NAV_ITEMS: Array<{
 
 export function VerbaWorkspace() {
   const [activeTab, setActiveTab] = useState<NavTab>("today");
+  const [visitedTabs, setVisitedTabs] = useState<Set<NavTab>>(() => new Set(["today"]));
   const [isReadingCanvasOpen, setIsReadingCanvasOpen] = useState(false);
+
+  useEffect(() => {
+    stopSpeaking();
+    setVisitedTabs((prev) => {
+      if (prev.has(activeTab)) return prev;
+      const next = new Set(prev);
+      next.add(activeTab);
+      return next;
+    });
+  }, [activeTab]);
   const [dailyExtraGoal, setDailyExtraGoal] = useState(0);
   const [dashboard, setDashboard] = useState<DashboardData | null>(null);
   const [settings, setSettings] = useState<AppSettings | null>(null);
@@ -388,7 +400,7 @@ export function VerbaWorkspace() {
           </div>
         </aside>
 
-        {/* Main Animated Viewport (only lock 100vh for immersive Reading Canvas & AI Chat Hub) */}
+        {/* Main Viewport: Keep visited tabs alive for 0ms instant switching without re-fetching */}
         <main
           className={`main-viewport ${
             activeTab === "speaking" || activeTab === "qa" || (activeTab === "reading" && isReadingCanvasOpen)
@@ -396,79 +408,94 @@ export function VerbaWorkspace() {
               : ""
           }`}
         >
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeTab}
-              style={
-                activeTab === "speaking" || activeTab === "qa" || (activeTab === "reading" && isReadingCanvasOpen)
-                  ? { height: "100%" }
-                  : undefined
-              }
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          {visitedTabs.has("today") && (
+            <div style={{ display: activeTab === "today" ? "block" : "none" }}>
+              <DailyOverview
+                data={dashboard}
+                loading={loadingDash}
+                accent={accent}
+                onNavigate={setActiveTab}
+                onGenerateTodayArticle={handleGenerateTodayArticle}
+                onStartTodaySpeaking={handleStartTodaySpeaking}
+                onInspectWord={handleInspectWord}
+              />
+            </div>
+          )}
+
+          {visitedTabs.has("vocab") && (
+            <div style={{ display: activeTab === "vocab" ? "block" : "none" }}>
+              <VocabStudio
+                accent={accent}
+                isActive={activeTab === "vocab"}
+                initialInspectWord={inspectWord}
+                onClearInspectWord={() => setInspectWord(null)}
+                onDataChanged={() => void refreshDashboard()}
+                onOpenSettings={() => setActiveTab("settings")}
+                onGenerateWithWords={handleGenerateTodayArticle}
+              />
+            </div>
+          )}
+
+          {visitedTabs.has("reading") && (
+            <div
+              style={{
+                display: activeTab === "reading" ? "block" : "none",
+                height: isReadingCanvasOpen ? "100%" : undefined,
+              }}
             >
-              {activeTab === "today" && (
-                <DailyOverview
-                  data={dashboard}
-                  loading={loadingDash}
-                  accent={accent}
-                  onNavigate={setActiveTab}
-                  onGenerateTodayArticle={handleGenerateTodayArticle}
-                  onStartTodaySpeaking={handleStartTodaySpeaking}
-                  onInspectWord={handleInspectWord}
-                />
-              )}
+              <ReadingGrammarLab
+                accent={accent}
+                pendingGenerateWords={pendingGenWords}
+                onClearPendingGenerate={() => setPendingGenWords(null)}
+                onStartSpeakingFromArticle={handleStartSpeakingFromArticle}
+                onDataChanged={() => void refreshDashboard()}
+                onOpenSettings={() => setActiveTab("settings")}
+                onReaderModeChange={setIsReadingCanvasOpen}
+              />
+            </div>
+          )}
 
-              {activeTab === "vocab" && (
-                <VocabStudio
-                  accent={accent}
-                  initialInspectWord={inspectWord}
-                  onClearInspectWord={() => setInspectWord(null)}
-                  onDataChanged={() => void refreshDashboard()}
-                  onOpenSettings={() => setActiveTab("settings")}
-                  onGenerateWithWords={handleGenerateTodayArticle}
-                />
-              )}
+          {visitedTabs.has("speaking") && (
+            <div
+              style={{
+                display: activeTab === "speaking" ? "block" : "none",
+                height: "100%",
+              }}
+            >
+              <SpeakingStudio
+                accent={accent}
+                speechRate={speechRate}
+                defaultAutoSpeak={autoSpeak}
+                pendingLaunch={pendingSpeakingLaunch}
+                onClearPendingLaunch={() => setPendingSpeakingLaunch(null)}
+                onDataChanged={() => void refreshDashboard()}
+                onOpenSettings={() => setActiveTab("settings")}
+              />
+            </div>
+          )}
 
-              {activeTab === "reading" && (
-                <ReadingGrammarLab
-                  accent={accent}
-                  pendingGenerateWords={pendingGenWords}
-                  onClearPendingGenerate={() => setPendingGenWords(null)}
-                  onStartSpeakingFromArticle={handleStartSpeakingFromArticle}
-                  onDataChanged={() => void refreshDashboard()}
-                  onOpenSettings={() => setActiveTab("settings")}
-                  onReaderModeChange={setIsReadingCanvasOpen}
-                />
-              )}
+          {visitedTabs.has("qa") && (
+            <div
+              style={{
+                display: activeTab === "qa" ? "block" : "none",
+                height: "100%",
+              }}
+            >
+              <QANotesStudio accent={accent} />
+            </div>
+          )}
 
-              {activeTab === "speaking" && (
-                <SpeakingStudio
-                  accent={accent}
-                  speechRate={speechRate}
-                  defaultAutoSpeak={autoSpeak}
-                  pendingLaunch={pendingSpeakingLaunch}
-                  onClearPendingLaunch={() => setPendingSpeakingLaunch(null)}
-                  onDataChanged={() => void refreshDashboard()}
-                  onOpenSettings={() => setActiveTab("settings")}
-                />
-              )}
-
-              {activeTab === "qa" && <QANotesStudio accent={accent} />}
-
-              {activeTab === "settings" && (
-                <SettingsStudio
-                  settings={settings}
-                  onSettingsUpdated={(next) => {
-                    setSettings(next);
-                    void refreshDashboard();
-                  }}
-                />
-              )}
-            </motion.div>
-          </AnimatePresence>
+          {visitedTabs.has("settings") && (
+            <div style={{ display: activeTab === "settings" ? "block" : "none" }}>
+              <SettingsStudio
+                settings={settings}
+                onSettingsUpdated={(next) => {
+                  setSettings(next);
+                  void refreshDashboard();
+                }}
+              />
+            </div>
+          )}
         </main>
 
         {/* Mobile Floating Bottom Nav */}
