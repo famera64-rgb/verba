@@ -1629,15 +1629,6 @@ export function ReadingGrammarLab({
 
                   <button
                     type="button"
-                    className="dock-icon-btn"
-                    onClick={() => window.dispatchEvent(new Event("verba:open-dict"))}
-                    title="打开词库查词 (Ctrl+K)"
-                  >
-                    <Search size={13} /> 查词
-                  </button>
-
-                  <button
-                    type="button"
                     className={`dock-icon-btn ${audioVisible ? "active" : ""}`}
                     onClick={() =>
                       audioVisible ? toggleArticlePause() : startArticleAudio()
@@ -1709,17 +1700,6 @@ export function ReadingGrammarLab({
 
                   <button
                     type="button"
-                    className={`dock-icon-btn ${clickMode === "word" ? "active" : ""}`}
-                    onClick={() =>
-                      setClickMode((m) => (m === "sentence" ? "word" : "sentence"))
-                    }
-                    title="切换划句解析 / 单击整句解析"
-                  >
-                    <Search size={13} /> {clickMode === "word" ? "点词 · 划句" : "点句"}
-                  </button>
-
-                  <button
-                    type="button"
                     className="dock-icon-btn"
                     onClick={() => {
                       void fetchBookmarkedNotes();
@@ -1728,15 +1708,6 @@ export function ReadingGrammarLab({
                     title="打开难句本"
                   >
                     <BookMarked size={13} /> 难句本
-                  </button>
-
-                  <button
-                    type="button"
-                    className="dock-icon-btn"
-                    onClick={() => onStartSpeakingFromArticle(activeArticle)}
-                    title="围绕本文开启口语练习"
-                  >
-                    <Mic size={13} /> 练口语
                   </button>
                 </motion.div>
               )}
