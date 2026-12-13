@@ -2,11 +2,14 @@
 
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { VerbaStatusMark } from "./VerbaMotion";
 import { Loader2 } from "lucide-react";
 
 export interface VerbaActionButtonProps {
   /** Primary button label */
   label: string;
+  variant?: "obsidian" | "study";
+  status?: "ready" | "busy" | "success" | "error";
   /** Key to trigger smooth vertical label transition when mode/context changes */
   labelKey?: string;
   /** Label shown while loading */
@@ -50,6 +53,8 @@ const SPRING_LAYOUT = {
  */
 export function VerbaActionButton({
   label,
+  variant = "obsidian",
+  status = "ready",
   labelKey,
   loadingLabel = "正在准备对话…",
   loading = false,
@@ -70,6 +75,20 @@ export function VerbaActionButton({
     onClick?.();
   };
 
+  if (variant === "study")
+    return (
+      <motion.button
+        type={type}
+        className={"btn btn-accent vb-submit " + (className ?? "")}
+        disabled={isInactive || status === "busy"}
+        aria-busy={status === "busy"}
+        whileTap={{ scale: 0.98 }}
+        onClick={onClick}
+      >
+        <VerbaStatusMark key={status} state={status} />
+        {label}
+      </motion.button>
+    );
   const activeText = loading ? loadingLabel : label;
   const activeKey = loading ? "__loading__" : (labelKey ?? label);
 
@@ -151,8 +170,7 @@ export function VerbaActionButton({
           padding: "0 28px 0 24px",
           borderRadius: 999,
           border: "1px solid rgba(255, 255, 255, 0.12)",
-          background:
-            "linear-gradient(180deg, #1b1e23 0%, #101214 100%)",
+          background: "linear-gradient(180deg, #1b1e23 0%, #101214 100%)",
           color: "#ffffff",
           fontSize: 14,
           fontWeight: 650,
@@ -246,18 +264,14 @@ export function VerbaActionButton({
                     }
               }
               transition={
-                isInactive
-                  ? { duration: 0.15 }
-                  : { duration: 2.2, repeat: Infinity, ease: "easeInOut" }
+                isInactive ? { duration: 0.15 } : { duration: 2.2, repeat: Infinity, ease: "easeInOut" }
               }
               style={{
                 width: 7,
                 height: 7,
                 borderRadius: 999,
                 background: isInactive ? "var(--ink-muted)" : "var(--accent)",
-                boxShadow: isInactive
-                  ? "none"
-                  : "0 0 8px rgba(0, 224, 101, 0.85)",
+                boxShadow: isInactive ? "none" : "0 0 8px rgba(0, 224, 101, 0.85)",
               }}
             />
           )}

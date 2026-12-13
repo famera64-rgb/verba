@@ -34,8 +34,11 @@
   /* Semantic Accents (Restrained) */
   --danger: #e5484d;
   --danger-soft: rgba(229, 72, 77, 0.09);
-  --warn: #d97706;
-  --warn-soft: rgba(217, 119, 6, 0.1);
+  --warn: #535f70;
+  --warn-soft: #eef1f4;
+  --choice-surface: #e8f8ef;
+  --choice-border: #83cda4;
+  --choice-ink: #09663b;
 
   /* Layered Subtle Shadows for Tactile Depth */
   --shadow-xs: 0 1px 2px rgba(16, 18, 20, 0.04);
@@ -872,9 +875,16 @@ a {
 }
 
 .filter-pill.active {
-  background: var(--ink-primary);
-  color: var(--ink-inverse);
-  border-color: var(--ink-primary);
+  background: var(--choice-surface);
+  color: var(--choice-ink);
+  border-color: var(--choice-border);
+}
+.filter-pill.active:enabled:hover { border-color: var(--accent-text); }
+.filter-pill:disabled {
+  background: var(--bg-canvas);
+  color: #69717c;
+  border-color: var(--border-subtle);
+  cursor: not-allowed;
 }
 
 .vocab-grid {
@@ -1577,35 +1587,8 @@ a {
 }
 
 /* ==========================================================================
-   Toast Notifications & Skeleton Shimmer
+   Skeleton Shimmer
    ========================================================================== */
-
-.toast-stack {
-  position: fixed;
-  top: 20px;
-  right: 24px;
-  z-index: 100;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  pointer-events: none;
-}
-
-.toast-item {
-  pointer-events: auto;
-  min-width: 280px;
-  max-width: 400px;
-  padding: 13px 16px;
-  border-radius: 14px;
-  background: var(--ink-primary);
-  color: var(--ink-inverse);
-  box-shadow: var(--shadow-lg);
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  font-size: 13.5px;
-  font-weight: 550;
-}
 
 .shimmer {
   background: linear-gradient(

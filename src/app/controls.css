@@ -1,0 +1,262 @@
+.vb-region {
+  isolation: isolate;
+  position: relative;
+}
+.vb-light {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  z-index: -1;
+  pointer-events: none;
+  transition: opacity 0.22s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .vb-region:enabled:hover .vb-light {
+    opacity: 1;
+    transition-duration: 0.18s;
+  }
+}
+.vb-region:focus-visible {
+  outline: 2px solid var(--ink-secondary);
+  outline-offset: 3px;
+}
+.vb-digits,
+.vb-digits > span,
+.vb-digits > span > span {
+  display: inline-block;
+  vertical-align: baseline;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.22;
+  position: relative;
+}
+.vb-digits > span {
+  overflow: visible clip;
+  letter-spacing: normal;
+  vertical-align: bottom;
+}
+.vb-segment {
+  display: inline-flex;
+  max-width: 100%;
+  overflow: auto;
+  gap: 2px;
+  background: var(--bg-muted);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  scrollbar-width: thin;
+}
+.vb-segment button {
+  isolation: isolate;
+  position: relative;
+  padding: 0 13px;
+  height: 32px;
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  font-weight: 600;
+  border-radius: 9px;
+  transition: color 0.16s;
+}
+.vb-segment button[aria-checked="true"],
+.vb-segment button:hover {
+  color: var(--ink-primary);
+}
+.vb-segment button:focus-visible {
+  outline-offset: -2px;
+}
+.vb-segment-thumb,
+.vb-segment-thumb span {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  border-radius: 9px;
+}
+.vb-segment-thumb span {
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+.vb-segment:focus-within .vb-segment-thumb span {
+  animation: vb-settle 0.24s ease-out;
+}
+@keyframes vb-settle {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.09, 0.96);
+  }
+  80% {
+    transform: scale(0.985, 1.015);
+  }
+}
+.vb-quantity {
+  width: max-content;
+  text-align: center;
+  max-width: 100%;
+}
+.vb-stepper {
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+  width: 172px;
+  margin: auto;
+  padding: 2px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  box-shadow: inset 0 0 0 1px var(--border-default);
+  transition:
+    box-shadow 0.18s,
+    background 0.18s;
+}
+.vb-stepper:focus-within {
+  background: var(--bg-surface);
+  box-shadow:
+    inset 0 0 0 1px var(--ink-muted),
+    0 0 0 3px var(--border-subtle);
+}
+.vb-stepper button {
+  display: grid;
+  place-items: center;
+  height: 40px;
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  color: var(--ink-secondary);
+}
+.vb-stepper button:before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 8px;
+  transition: background 0.16s;
+}
+.vb-stepper button:enabled:hover:before {
+  background: var(--border-subtle);
+}
+.vb-stepper button svg {
+  transition: transform 0.15s;
+}
+.vb-stepper button:enabled:active svg {
+  transform: scale(0.85);
+}
+.vb-stepper button:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+.vb-center {
+  display: grid;
+  align-items: center;
+  min-width: 0;
+  position: relative;
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.vb-center input,
+.vb-value {
+  grid-area: 1/1;
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  text-align: center;
+  font: inherit;
+  color: var(--ink-primary);
+  background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+.vb-center input {
+  z-index: 1;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.vb-stepper[data-editing="true"] input {
+  opacity: 1;
+  cursor: text;
+  touch-action: auto;
+}
+.vb-value {
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  transition: scale 0.15s;
+  pointer-events: none;
+}
+.vb-hint {
+  position: absolute;
+  top: calc(50% - 6px);
+  opacity: 0;
+  color: var(--ink-muted);
+  transition: opacity 0.16s;
+}
+.vb-left {
+  left: 0;
+}
+.vb-right {
+  right: 0;
+}
+.vb-center:hover .vb-hint,
+.vb-center:not([data-direction="0"]) .vb-hint {
+  opacity: 0.55;
+}
+.vb-center[data-direction="-1"] .vb-left,
+.vb-center[data-direction="1"] .vb-right {
+  opacity: 1;
+  color: var(--ink-primary);
+}
+.vb-center:hover .vb-value {
+  scale: 1.03;
+}
+.vb-field-note {
+  display: block;
+  font-size: 11px;
+  margin-top: 6px;
+  color: var(--ink-secondary);
+}
+.vb-stepper[data-error="true"] {
+  box-shadow: inset 0 0 0 1px var(--danger);
+}
+.vb-stepper[data-error="true"] + span {
+  color: var(--danger);
+}
+.vb-submit {
+  min-width: 196px;
+  height: 44px;
+}
+.vb-submit[aria-busy="true"] {
+  cursor: progress;
+}
+.vb-spin {
+  transform-origin: center;
+  animation: vb-spin 0.8s linear infinite;
+}
+@keyframes vb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (pointer: coarse) {
+  .vb-stepper {
+    grid-template-columns: 44px 1fr 44px;
+    width: 180px;
+  }
+  .vb-stepper button,
+  .vb-segment button {
+    height: 44px;
+  }
+  .vb-segment button {
+    padding-inline: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vb-spin,
+  .vb-segment:focus-within .vb-segment-thumb span {
+    animation: none;
+  }
+  .vb-stepper * {
+    transition: none !important;
+  }
+}

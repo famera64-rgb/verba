@@ -1,22 +1,11 @@
+import { withTask } from "@/lib/task-server";
+import { plan } from "@/lib/study";
 import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
-import {
-  getDb,
-  getTodayDateStr,
-  mapSpeakingMessageRow,
-  mapSpeakingSessionRow,
-} from "@/lib/db";
-import {
-  callLLM,
-  extractJSON,
-  hasConfiguredActiveProvider,
-} from "@/lib/llm";
+import { getDb, mapSpeakingMessageRow, mapSpeakingSessionRow } from "@/lib/db";
+import { callLLM, extractJSON, hasConfiguredActiveProvider } from "@/lib/llm";
 import type { SpeakingMode } from "@/lib/types";
-import {
-  FREE_CHAT_TOPIC,
-  getPersonaById,
-  matchScenarioByTopic,
-} from "@/lib/speaking-presets";
+import { FREE_CHAT_TOPIC, getPersonaById, matchScenarioByTopic } from "@/lib/speaking-presets";
 
 export const dynamic = "force-dynamic";
 
@@ -31,10 +20,9 @@ const MODE_LABELS: Record<SpeakingMode, string> = {
 function buildFallbackOpener(
   mode: SpeakingMode,
   topic: string,
-  targetWords: string[]
+  targetWords: string[],
 ): { opener: string; openerZh: string } {
   const firstWord = targetWords[0] ?? "sustainable";
-  const secondWord = targetWords[1] ?? "mitigate";
 
   if (mode === "ielts_part1") {
     return {
@@ -69,10 +57,7 @@ function buildFallbackOpener(
   };
 }
 
-function buildPersonaGreeting(
-  personaName: string,
-  mode: SpeakingMode
-): { content: string; zh: string } {
+function buildPersonaGreeting(personaName: string, mode: SpeakingMode): { content: string; zh: string } {
   if (mode === "ielts_part1" || mode === "ielts_part2" || mode === "ielts_part3") {
     return {
       content: `Good to see you! I'm ${personaName}, and I'll be your speaking partner today.`,
@@ -93,124 +78,105 @@ function buildPersonaGreeting(
 
 export async function GET() {
   return withUserDb(async () => {
-  try {
-    const db = getDb();
-    const rows = db
-      .prepare(
-        `SELECT s.*, (SELECT COUNT(*) FROM speaking_messages m WHERE m.session_id = s.id) as message_count
+    try {
+      const db = getDb();
+      const rows = db
+        .prepare(
+          `SELECT s.*, (SELECT COUNT(*) FROM speaking_messages m WHERE m.session_id = s.id) as message_count
          FROM speaking_sessions s
-         ORDER BY s.updated_at DESC LIMIT 30`
-      )
-      .all() as Record<string, unknown>[];
+         ORDER BY s.updated_at DESC LIMIT 30`,
+        )
+        .all() as Record<string, unknown>[];
 
-    return NextResponse.json({
-      sessions: rows.map(mapSpeakingSessionRow),
-    });
-  } catch (err) {
-    console.error("GET /api/speaking/sessions error:", err);
-    return NextResponse.json({ error: "加载口语记录失败" }, { status: 500 });
-  }
-
+      return NextResponse.json({
+        sessions: rows.map(mapSpeakingSessionRow),
+      });
+    } catch (err) {
+      console.error("GET /api/speaking/sessions error:", err);
+      return NextResponse.json({ error: "加载口语记录失败" }, { status: 500 });
+    }
   });
 }
 
 export async function POST(req: NextRequest) {
-  return withUserDb(async () => {
-  try {
-    const body = (await req.json().catch(() => ({}))) as {
-      mode?: SpeakingMode;
-      topic?: string;
-      targetWords?: string[];
-      articleId?: number | null;
-      articleTitle?: string;
-    };
+  return withTask(req, async () => {
+    try {
+      const body = (await req.json().catch(() => ({}))) as {
+        mode?: SpeakingMode;
+        topic?: string;
+        targetWords?: string[];
+        articleId?: number | null;
+        articleTitle?: string;
+      };
 
-    const db = getDb();
-    const mode: SpeakingMode = body.mode ?? "daily_vocab";
+      const db = getDb();
+      const mode: SpeakingMode = body.mode ?? "daily_vocab";
 
-    let targetWords = mode === "free" ? [] : (body.targetWords ?? []).map((w) => w.trim()).filter(Boolean);
-    if (mode === "daily_vocab" && targetWords.length === 0) {
-      const today = getTodayDateStr();
-      const studied = db
-        .prepare("SELECT word FROM words WHERE studied_today_date = ? LIMIT 6")
-        .all(today) as { word: string }[];
-      targetWords = studied.map((r) => r.word);
-      if (targetWords.length < 5) {
-        const existing = new Set(targetWords.map((w) => w.toLowerCase()));
-        const filler = db
-          .prepare("SELECT word FROM words ORDER BY id ASC LIMIT 10")
-          .all() as { word: string }[];
-        for (const r of filler) {
-          if (targetWords.length >= 6) break;
-          if (!existing.has(r.word.toLowerCase())) {
-            targetWords.push(r.word);
-            existing.add(r.word.toLowerCase());
+      let targetWords =
+        mode === "free" ? [] : (body.targetWords ?? []).map((w) => w.trim()).filter(Boolean);
+      if (mode === "daily_vocab" && !body.articleId && body.targetWords === undefined)
+        targetWords = plan()
+          .candidates.slice(0, 6)
+          .map((w) => w.word);
+      let articleSnippet = "";
+      if (body.articleId) {
+        const art = db
+          .prepare("SELECT title, content, target_words_json FROM articles WHERE id = ?")
+          .get(body.articleId) as
+          { title: string; content: string; target_words_json: string } | undefined;
+        if (art) {
+          articleSnippet = `${art.title}: ${art.content.slice(0, 500)}`;
+          if (mode === "daily_vocab" && targetWords.length === 0) {
+            try {
+              targetWords = JSON.parse(art.target_words_json) as string[];
+            } catch {
+              // ignore
+            }
           }
         }
       }
-    }
 
-    let articleSnippet = "";
-    if (body.articleId) {
-      const art = db
-        .prepare("SELECT title, content, target_words_json FROM articles WHERE id = ?")
-        .get(body.articleId) as
-        | { title: string; content: string; target_words_json: string }
-        | undefined;
-      if (art) {
-        articleSnippet = `${art.title}: ${art.content.slice(0, 500)}`;
-        if (mode === "daily_vocab" && targetWords.length === 0) {
-          try {
-            targetWords = JSON.parse(art.target_words_json) as string[];
-          } catch {
-            // ignore
-          }
-        }
-      }
-    }
+      const topic =
+        body.topic?.trim() ||
+        body.articleTitle?.trim() ||
+        (mode === "daily_vocab"
+          ? "Modern Life & Today's Vocabulary"
+          : mode === "ielts_part1"
+            ? "Work, Study & Daily Habits"
+            : mode === "ielts_part2"
+              ? "A Meaningful Technological or Urban Change"
+              : mode === "ielts_part3"
+                ? "Technology, Environment & Future Society"
+                : "Everyday Real-World English");
 
-    const topic =
-      body.topic?.trim() ||
-      body.articleTitle?.trim() ||
-      (mode === "daily_vocab"
-        ? "Modern Life & Today's Vocabulary"
-        : mode === "ielts_part1"
-          ? "Work, Study & Daily Habits"
-          : mode === "ielts_part2"
-            ? "A Meaningful Technological or Urban Change"
-            : mode === "ielts_part3"
-              ? "Technology, Environment & Future Society"
-              : "Everyday Real-World English");
+      const title = `${MODE_LABELS[mode]} · ${topic}`;
 
-    const title = `${MODE_LABELS[mode]} · ${topic}`;
+      let opener = "";
+      let openerZh = "";
 
-    let opener = "";
-    let openerZh = "";
+      const matchedPreset = mode === "free" ? matchScenarioByTopic(topic) : undefined;
+      const isFreeChat = topic === FREE_CHAT_TOPIC;
 
-    const matchedPreset = mode === "free" ? matchScenarioByTopic(topic) : undefined;
-    const isFreeChat = topic === FREE_CHAT_TOPIC;
-
-    if (matchedPreset) {
-      // Curated CEFR-calibrated preset scenario: 0 LLM latency, 0 token cost, 100% TTS cache hit
-      opener = matchedPreset.opener;
-      openerZh = matchedPreset.openerZh;
-    } else if (isFreeChat) {
-      opener =
-        "What's on your mind today? We can chat about your day, a movie you watched, or anything you'd like to practice!";
-      openerZh =
-        "今天想聊点什么呢？我们可以聊聊你的一天、最近看过的电影，或者任何你想练习的话题！";
-    } else if (hasConfiguredActiveProvider()) {
-      try {
-        const raw = await callLLM(
-          [
-            {
-              role: "system",
-              content:
-                "You are a warm, articulate IELTS speaking examiner and conversation coach. Start the session with one crisp, engaging English opening question (2-3 sentences max). Return ONLY valid JSON.",
-            },
-            {
-              role: "user",
-              content: `Mode: ${mode} (${MODE_LABELS[mode]})
+      if (matchedPreset) {
+        // Curated CEFR-calibrated preset scenario: 0 LLM latency, 0 token cost, 100% TTS cache hit
+        opener = matchedPreset.opener;
+        openerZh = matchedPreset.openerZh;
+      } else if (isFreeChat) {
+        opener =
+          "What's on your mind today? We can chat about your day, a movie you watched, or anything you'd like to practice!";
+        openerZh = "今天想聊点什么呢？我们可以聊聊你的一天、最近看过的电影，或者任何你想练习的话题！";
+      } else if (hasConfiguredActiveProvider()) {
+        try {
+          const raw = await callLLM(
+            [
+              {
+                role: "system",
+                content:
+                  "You are a warm, articulate IELTS speaking examiner and conversation coach. Start the session with one crisp, engaging English opening question (2-3 sentences max). Return ONLY valid JSON.",
+              },
+              {
+                role: "user",
+                content: `Mode: ${mode} (${MODE_LABELS[mode]})
 Topic: ${topic}
 Target words the learner wants to practice: ${targetWords.join(", ")}
 ${articleSnippet ? `Related reading passage: ${articleSnippet}` : ""}
@@ -220,70 +186,72 @@ Return JSON:
   "opener": "Natural English opening question/prompt (concise, warm, inviting)",
   "openerZh": "对应的简洁中文翻译提示"
 }`,
-            },
-          ],
-          { jsonMode: true, temperature: 0.75, maxTokens: 320 }
-        );
-        const parsed = extractJSON<{ opener: string; openerZh: string }>(raw);
-        opener = parsed.opener?.trim() ?? "";
-        openerZh = parsed.openerZh?.trim() ?? "";
-      } catch (e) {
-        console.warn("Opener AI generation fallback:", e);
+              },
+            ],
+            { jsonMode: true, temperature: 0.75, maxTokens: 320 },
+          );
+          const parsed = extractJSON<{ opener: string; openerZh: string }>(raw);
+          opener = parsed.opener?.trim() ?? "";
+          openerZh = parsed.openerZh?.trim() ?? "";
+        } catch (e) {
+          console.warn("Opener AI generation fallback:", e);
+        }
       }
-    }
 
-    if (!opener) {
-      const fb = buildFallbackOpener(mode, topic, targetWords);
-      opener = fb.opener;
-      openerZh = fb.openerZh;
-    }
+      if (!opener) {
+        const fb = buildFallbackOpener(mode, topic, targetWords);
+        opener = fb.opener;
+        openerZh = fb.openerZh;
+      }
 
-    const res = db
-      .prepare(
-        `INSERT INTO speaking_sessions (title, mode, topic, target_words_json, article_id, persona_id, cefr_level, practice_mode)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
-      )
-      .run(
-        title,
-        mode,
-        topic,
-        JSON.stringify(targetWords),
-        body.articleId ?? null, String((body as Record<string, unknown>).personaId || 'anna'), String((body as Record<string, unknown>).cefrLevel || 'B2'), (body as Record<string, unknown>).practiceMode === 'free' ? 'free' : 'practice'
+      const res = db
+        .prepare(
+          `INSERT INTO speaking_sessions (title, mode, topic, target_words_json, article_id, persona_id, cefr_level, practice_mode)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+        )
+        .run(
+          title,
+          mode,
+          topic,
+          JSON.stringify(targetWords),
+          body.articleId ?? null,
+          String((body as Record<string, unknown>).personaId || "anna"),
+          String((body as Record<string, unknown>).cefrLevel || "B2"),
+          (body as Record<string, unknown>).practiceMode === "free" ? "free" : "practice",
+        );
+
+      const sessionId = Number(res.lastInsertRowid);
+      const personaId = String((body as Record<string, unknown>).personaId || "anna");
+      const persona = getPersonaById(personaId);
+      const greeting = buildPersonaGreeting(persona.name, mode);
+
+      db.prepare(
+        `INSERT INTO speaking_messages (session_id, role, content, reply_zh)
+       VALUES (?, 'assistant', ?, ?)`,
+      ).run(sessionId, greeting.content, greeting.zh);
+
+      db.prepare(
+        `INSERT INTO speaking_messages (session_id, role, content, reply_zh)
+       VALUES (?, 'assistant', ?, ?)`,
+      ).run(sessionId, opener, openerZh);
+
+      const sessionRow = db
+        .prepare("SELECT * FROM speaking_sessions WHERE id = ?")
+        .get(sessionId) as Record<string, unknown>;
+      const msgRows = db
+        .prepare("SELECT * FROM speaking_messages WHERE session_id = ? ORDER BY id ASC")
+        .all(sessionId) as Record<string, unknown>[];
+
+      return NextResponse.json(
+        {
+          session: mapSpeakingSessionRow(sessionRow),
+          messages: msgRows.map(mapSpeakingMessageRow),
+        },
+        { status: 201 },
       );
-
-    const sessionId = Number(res.lastInsertRowid);
-    const personaId = String((body as Record<string, unknown>).personaId || "anna");
-    const persona = getPersonaById(personaId);
-    const greeting = buildPersonaGreeting(persona.name, mode);
-
-    db.prepare(
-      `INSERT INTO speaking_messages (session_id, role, content, reply_zh)
-       VALUES (?, 'assistant', ?, ?)`
-    ).run(sessionId, greeting.content, greeting.zh);
-
-    db.prepare(
-      `INSERT INTO speaking_messages (session_id, role, content, reply_zh)
-       VALUES (?, 'assistant', ?, ?)`
-    ).run(sessionId, opener, openerZh);
-
-    const sessionRow = db
-      .prepare("SELECT * FROM speaking_sessions WHERE id = ?")
-      .get(sessionId) as Record<string, unknown>;
-    const msgRows = db
-      .prepare("SELECT * FROM speaking_messages WHERE session_id = ? ORDER BY id ASC")
-      .all(sessionId) as Record<string, unknown>[];
-
-    return NextResponse.json(
-      {
-        session: mapSpeakingSessionRow(sessionRow),
-        messages: msgRows.map(mapSpeakingMessageRow),
-      },
-      { status: 201 }
-    );
-  } catch (err) {
-    console.error("POST /api/speaking/sessions error:", err);
-    return NextResponse.json({ error: "创建口语会话失败" }, { status: 500 });
-  }
-
+    } catch (err) {
+      console.error("POST /api/speaking/sessions error:", err);
+      return NextResponse.json({ error: "创建口语会话失败" }, { status: 500 });
+    }
   });
 }

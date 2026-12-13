@@ -1,4 +1,4 @@
-import { withUserDb } from "@/lib/auth";
+import { withTask } from "@/lib/task-server";
 import { NextRequest, NextResponse } from "next/server";
 import {
   getDb,
@@ -22,7 +22,7 @@ export async function POST(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
-  return withUserDb(async () => {
+  return withTask(req, async () => {
     try {
       const { id } = await context.params;
       const sessionId = Number(id);

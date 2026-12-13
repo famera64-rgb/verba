@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import type { Wordbook } from "@/lib/types";
+import { ActionError } from "./ui/VerbaConfirm";
 import { useToast } from "./ToastProvider";
 import { VerbaSelect } from "./ui/VerbaSelect";
 
@@ -87,7 +88,7 @@ export function WordbookManager({
   onJumpToStudy,
   onJumpToList,
 }: WordbookManagerProps) {
-  const { pushToast } = useToast();
+  const { pushToast, confirmAction } = useToast();
   const [switchingId, setSwitchingId] = useState<number | null>(null);
   const [catalogCounts, setCatalogCounts] = useState<Record<string, number>>({});
 
@@ -219,25 +220,26 @@ export function WordbookManager({
     }
   };
 
-  const handleDelete = async (book: Wordbook) => {
+  const handleDelete = (book: Wordbook) => {
     if (wordbooks.length <= 1) {
       pushToast("至少需要保留一本单词书", "info");
       return;
     }
-    const res = await apiFetch(`/api/wordbooks/${book.id}`, {
-      method: "DELETE",
+    confirmAction({
+      tone: "danger",
+      title: "删除这本单词书？",
+      subject: book.name,
+      detail: (book.isActive ? "删除后将自动切换到其他词书。" : "") + "共享的单词记忆会保留，词书目录无法直接恢复。",
+      action: "删除词书",
+      run: async () => {
+        const res = await apiFetch("/api/wordbooks/" + book.id, { method: "DELETE" });
+        const data = await res.json() as { wordbooks?: Wordbook[]; activeWordbook?: Wordbook; error?: string };
+        if (!res.ok || !data.wordbooks || !data.activeWordbook)
+          throw new ActionError(data.error ?? "删除失败，请稍后重试。");
+        onWordbooksChanged(data.wordbooks, data.activeWordbook);
+        return "已删除单词书《" + book.name + "》";
+      },
     });
-    const data = (await res.json()) as {
-      wordbooks?: Wordbook[];
-      activeWordbook?: Wordbook | null;
-      error?: string;
-    };
-    if (!res.ok) {
-      pushToast(data.error ?? "删除失败", "error");
-      return;
-    }
-    onWordbooksChanged(data.wordbooks ?? [], data.activeWordbook ?? null);
-    pushToast(`已删除单词书《${book.name}》`, "info");
   };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -349,11 +351,10 @@ export function WordbookManager({
       }
       onWordbooksChanged(data.wordbooks ?? [], data.activeWordbook ?? null);
       pushToast(
-        `测试完成（${data.correctCount}/${data.totalQuestions}，预估 ${data.estimatedBand}），已为你生成 ${data.targetBand} 专属单词书！`,
+        `测试完成（${data.correctCount}/${data.totalQuestions}，预估 ${data.estimatedBand}），已为你生成 ${data.targetBand} 专属单词书，可在词书列表切换。`,
         "success"
       );
       setTestOpen(false);
-      onJumpToStudy();
     } finally {
       setGeneratingBook(false);
     }

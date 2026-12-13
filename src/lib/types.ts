@@ -217,6 +217,10 @@ export interface AppSettings {
   activeProvider: ProviderId;
   providers: Record<ProviderId, ProviderConfig>;
   dailyWordGoal: number;
+  reviewLimit: number;
+  reviewMode: "cards" | "dictation" | "spelling";
+  repeats: number;
+  gap: number;
   speechAccent: "en-GB" | "en-US";
   speechRate: number;
   autoSpeak: boolean;
@@ -224,6 +228,7 @@ export interface AppSettings {
 }
 
 export interface DashboardData {
+  plan: import("./study").StudyPlan;
   today: string;
   dailyGoal: number;
   todayStudiedCount: number;

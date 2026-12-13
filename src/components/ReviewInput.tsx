@@ -1,0 +1,221 @@
+"use client";
+import { useEffect, useState, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Volume2 } from "lucide-react";
+import { speakEnglish, stopSpeaking } from "@/lib/speech";
+import { empty, typeLetter } from "@/lib/spell";
+import type { VocabWord } from "@/lib/types";
+import type { Attempt } from "@/lib/study";
+
+export function ReviewInput({
+  active = true,
+  word: w,
+  mode,
+  accent,
+  repeats,
+  gap,
+  finish,
+  busy = false,
+}: {
+  active?: boolean;
+  word: VocabWord;
+  mode: "spelling" | "dictation";
+  accent: "en-GB" | "en-US";
+  repeats: number;
+  gap: number;
+  finish: (a: Attempt) => void;
+  busy?: boolean;
+}) {
+  const [s, set] = useState(empty),
+    [play, replay] = useState(0);
+  const [saving, mark] = useState(false);
+  const [miss, setMiss] = useState(-1);
+  const input = useRef<HTMLInputElement>(null);
+  const answer = w.word.trim(),
+    done = s.typed === answer;
+  const paused = useRef(false);
+  useEffect(() => {
+    if (!active) {
+      paused.current = true;
+      return;
+    }
+    input.current?.focus({ preventScroll: true });
+    if (paused.current) {
+      paused.current = false;
+      return;
+    }
+    if (done || (mode === "spelling" && s.hint !== 2 && !play)) return;
+    let alive = true,
+      timer: ReturnType<typeof setTimeout>,
+      left = play || s.hint ? 1 : repeats;
+    const say = () => {
+      if (document.hidden || !alive) return;
+      speakEnglish(answer, {
+        accent,
+        onEnd: () => {
+          if (alive && --left > 0) timer = setTimeout(say, gap * 1000);
+        },
+      });
+    };
+    const pause = () => {
+      if (document.hidden) {
+        alive = false;
+        clearTimeout(timer);
+        stopSpeaking();
+      }
+    };
+    document.addEventListener("visibilitychange", pause);
+    say();
+    return () => {
+      document.removeEventListener("visibilitychange", pause);
+      alive = false;
+      clearTimeout(timer);
+      stopSpeaking();
+    };
+  }, [active, answer, accent, done, mode, s.hint, play, repeats, gap]);
+  const submit = async (v: typeof empty) => {
+    mark(true);
+    try {
+      await finish({ errors: v.errors, hint: v.hint, mode });
+    } finally {
+      mark(false);
+    }
+  };
+  function enter(ch: string) {
+    if (!active || done || busy || !ch) return;
+    const next = typeLetter(s, ch, answer);
+    if (next.hint === 2 && s.hint !== 2) setMiss(s.typed.length);
+    set(next);
+    if (next.typed === answer) submit(next);
+  }
+  return (
+    <motion.section
+      className="study-spell"
+      layout
+      transition={{ duration: 0.2 }}
+      onClick={() => input.current?.focus()}
+    >
+      <motion.button
+        layout
+        type="button"
+        className="btn btn-secondary"
+        onClick={() => replay((v) => v + 1)}
+      >
+        <Volume2 size={18} /> 再听一遍
+      </motion.button>
+      <AnimatePresence>
+        {s.hint === 2 && (
+          <motion.div
+            key="card"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <h2>
+              {answer.slice(0, miss)}
+              <em>{answer[miss]}</em>
+              {answer.slice(miss + 1)}
+            </h2>
+            <span>
+              {w.partOfSpeech}　{w.phonetic}
+            </span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      {(s.hint > 0 || mode === "spelling") && (
+        <motion.h3
+          layout
+          initial={{ opacity: 0, y: 4, filter: "blur(2px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          transition={{ duration: 0.18 }}
+        >
+          {w.meaningZh}
+        </motion.h3>
+      )}
+      <motion.div layout className="study-letters" aria-live="polite">
+        {Array.from(answer).map((c, i) => (
+          <motion.span
+            key={i === s.typed.length ? "at" + s.errors : i}
+            data-cursor={i === s.typed.length}
+            initial={
+              i < s.typed.length
+                ? { opacity: 0.55, y: 3 }
+                : i === s.typed.length && s.consecutive
+                  ? { x: -4, color: "var(--danger)" }
+                  : false
+            }
+            animate={{
+              y: 0,
+              opacity: 1,
+              x: 0,
+              color: i < s.typed.length ? "var(--ink-primary)" : "var(--ink-muted)",
+            }}
+            transition={{ duration: 0.16 }}
+          >
+            {s.typed[i] ?? " "}
+          </motion.span>
+        ))}
+        <input
+          ref={input}
+          aria-label="输入英文拼写"
+          autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="none"
+          spellCheck={false}
+          onPaste={(e) => e.preventDefault()}
+          onBeforeInput={(e) => {
+            if (
+              (e.nativeEvent as InputEvent).inputType === "deleteContentBackward" &&
+              !done &&
+              s.typed.length
+            )
+              set({ ...s, typed: s.typed.slice(0, -1), consecutive: 0 });
+          }}
+          onKeyDown={(e) => {
+            if (e.nativeEvent.isComposing || e.metaKey || e.altKey || e.ctrlKey) return;
+            if (e.repeat) {
+              e.preventDefault();
+              return;
+            }
+            if (e.key === "Backspace") {
+              e.preventDefault();
+              if (!done && s.typed.length) set({ ...s, typed: s.typed.slice(0, -1), consecutive: 0 });
+            } else if (e.key.length === 1) {
+              e.preventDefault();
+              if (/[a-zA-Z ’'-]/.test(e.key) || answer.includes(e.key)) enter(e.key);
+            }
+          }}
+          onChange={(e) => {
+            const v = e.target.value;
+            e.target.value = "";
+            if (
+              !(e.nativeEvent as InputEvent).isComposing &&
+              v.length === 1 &&
+              (/^[a-zA-Z ’'-]$/.test(v) || answer.includes(v))
+            )
+              enter(v);
+          }}
+        />
+      </motion.div>
+      <motion.p layout>
+        {done ? (
+          busy || saving ? (
+            "正在保存…"
+          ) : (
+            <button className="btn btn-secondary" onClick={() => submit(s)}>
+              重试保存
+            </button>
+          )
+        ) : s.hint === 2 ? (
+          "请对照上方单词，从头完整拼写一次"
+        ) : s.hint ? (
+          "根据释义继续拼写"
+        ) : mode === "spelling" ? (
+          "根据释义拼写单词"
+        ) : (
+          "听发音，输入单词"
+        )}
+      </motion.p>
+    </motion.section>
+  );
+}

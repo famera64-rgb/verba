@@ -1,0 +1,13 @@
+.git
+.next
+node_modules
+data
+.env
+.env.*
+*.pem
+*.key
+*.db
+*.db-*
+*.tsbuildinfo
+*.log
+coverage

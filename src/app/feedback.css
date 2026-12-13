@@ -1,0 +1,117 @@
+/* Operation feedback */
+.vb-dialog {
+  --signal: #202328;
+  --tint: #f2f4f6;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(400px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 40px);
+  overscroll-behavior: contain;
+  padding: 28px;
+  border: 1px solid rgb(15 23 42 / 6%);
+  border-radius: 24px;
+  color: var(--ink-primary);
+  background: var(--bg-surface);
+  box-shadow: 0 24px 80px rgb(15 23 42 / 16%), 0 4px 12px rgb(15 23 42 / 5%);
+}
+.vb-dialog[data-tone="danger"] { --signal: #c33136; --tint: #fff1f1; }
+.vb-dialog[data-tone="warning"] { --signal: var(--warn); --tint: var(--warn-soft); }
+.vb-dialog[open] { animation: vb-enter 230ms cubic-bezier(.2,.85,.25,1.08); }
+.vb-dialog::backdrop {
+  background: rgb(14 21 32 / 24%);
+  backdrop-filter: blur(5px);
+  animation: vb-veil 180ms ease-out;
+}
+.vb-dialog-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  background: var(--tint);
+  color: var(--signal);
+  border-radius: 16px;
+  animation: vb-enter 230ms 65ms backwards;
+}
+.vb-dialog h2 { margin: 20px 0 8px; font-size: 20px; font-weight: 750; }
+.vb-dialog strong, .vb-dialog p { font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
+.vb-dialog strong { font-weight: 600; }
+.vb-dialog p { color: var(--ink-secondary); margin-top: 6px; }
+.vb-dialog p[role="alert"] { color: #ad2831; margin-top: 12px; }
+.vb-dialog footer { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 26px; }
+.vb-dialog button, .toast-item button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 650;
+  transition: transform 150ms ease, filter 160ms ease, background-color 160ms ease;
+}
+.vb-dialog button { min-height: 44px; border-radius: 12px; font-size: 14px; background: var(--bg-canvas); }
+.vb-dialog button:last-child { color: white; background: var(--signal); }
+.vb-dialog button:disabled { cursor: wait; opacity: .76; }
+.vb-dialog button:enabled:hover, .toast-item button:hover { filter: brightness(.94); }
+.vb-dialog button:enabled:active, .toast-item button:active { transform: scale(.97); }
+.vb-dialog button:focus-visible { outline: 2px solid var(--ink-primary); outline-offset: 3px; }
+
+.toast-stack {
+  position: fixed;
+  z-index: 1000;
+  top: max(20px, env(safe-area-inset-top));
+  right: 24px;
+  width: min(400px, calc(100vw - 48px));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: end;
+  gap: 10px;
+  pointer-events: none;
+}
+.toast-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+  width: fit-content;
+  max-width: 100%;
+  min-width: min(280px, 100%);
+  padding: 9px 9px 9px 16px;
+  border-radius: 16px;
+  background: var(--ink-primary);
+  color: var(--ink-inverse);
+  box-shadow: var(--shadow-lg);
+  font-size: 13.5px;
+  font-weight: 550;
+}
+.vb-toast-copy { flex: 1; overflow-wrap: anywhere; max-height: 22dvh; overflow: auto; }
+.vb-toast-copy small { opacity: .75; }
+.vb-mark { display: grid; place-items: center; color: #bac2cb; min-height: 32px; }
+[data-kind="success"] .vb-mark { color: var(--accent); }
+[data-kind="error"] .vb-mark { color: #ff8689; animation: vb-enter 200ms ease-out; }
+.toast-item button { background: var(--accent); color: var(--accent-ink); min-height: 32px; padding: 0 10px; border-radius: 9px; }
+.toast-item button:last-child { width: 32px; padding: 0; background: transparent; color: #c8cdd3; }
+.toast-item button:last-child:hover { background: #ffffff1c; color: white; }
+.toast-item button:focus-visible { outline: 2px solid white; }
+.vb-wait { animation: vb-spin .8s linear infinite; }
+.vb-dialog .vb-wait { animation: vb-spin .8s 200ms linear infinite, vb-veil 100ms 200ms backwards; }
+@keyframes vb-enter { from { opacity: 0; transform: translateY(7px) scale(.96); } }
+@keyframes vb-veil { from { opacity: 0; } }
+@media (max-width: 540px) {
+  .toast-stack { right: 12px; width: calc(100vw - 24px); }
+  .toast-item { width: 100%; }
+  .vb-dialog { padding: 22px; }
+}
+@media (pointer: coarse) {
+  .toast-item button { min-width: 44px; min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vb-dialog[open], .vb-dialog::backdrop, .vb-dialog-icon, .vb-dialog .vb-wait, .vb-wait, [data-kind="error"] .vb-mark { animation: none; }
+  .vb-dialog button, .toast-item button { transition: none; }
+}
+
+.task-dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--accent-text); flex-shrink:0; }
+.task-dot.issue { background:var(--danger); }
+.task-dot.pending { width:12px; height:12px; background:none; border:2px solid var(--border-default); border-top-color:var(--accent-text); animation:vb-spin .85s linear infinite; }
+.mobile-nav-item { position:relative; }
+.mobile-nav-item .task-dot { position:absolute; top:4px; right:12%; }
+@media (prefers-reduced-motion: reduce) { .task-dot.pending { animation:none; } }

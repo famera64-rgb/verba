@@ -52,6 +52,7 @@ export function createClientForProvider(cfg: ProviderConfig): OpenAI {
     apiKey: cfg.apiKey.trim(),
     baseURL: cfg.baseUrl.trim(),
     timeout: 45000,
+    maxRetries: 0,
   });
 }
 

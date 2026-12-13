@@ -1,4 +1,10 @@
 "use client";
+import { useModuleActive, useTaskTarget, useMediaBoundary } from "./TaskProvider";
+import Image from "next/image";
+import type {SimliAvatarHandle} from "./ui/SimliAvatarStage";
+import { WordSearch } from "./ui/WordSearch";
+import {WordPicker} from "./ui/WordPicker";
+import type {StudyPlan} from "@/lib/study";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -9,11 +15,8 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
-  Eye,
-  EyeOff,
   Loader2,
   Mic,
-  MicOff,
   Pencil,
   Plus,
   Send,
@@ -23,7 +26,6 @@ import {
   Video,
   VideoOff,
   Volume2,
-  VolumeX,
 } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import {
@@ -57,11 +59,11 @@ import type {
 } from "@/lib/types";
 import { useToast } from "./ToastProvider";
 import { LivingPortraitStage } from "./ui/LivingPortraitStage";
-import { SimliAvatarStage, type SimliAvatarHandle } from "./ui/SimliAvatarStage";
 import { TypingIndicatorBubble } from "./ui/TypingIndicatorBubble";
 import { VerbaActionButton } from "./ui/VerbaActionButton";
 
 interface SpeakingStudioProps {
+  plan?:StudyPlan;
   accent: "en-GB" | "en-US";
   speechRate: number;
   defaultAutoSpeak: boolean;
@@ -77,15 +79,7 @@ interface SpeakingStudioProps {
   onOpenSettings: () => void;
 }
 
-const MODE_OPTIONS: Array<{ id: SpeakingMode; label: string; desc: string }> = [
-  { id: "daily_vocab", label: "今日词汇激活", desc: "围绕今日新词自然开聊" },
-  { id: "ielts_part1", label: "雅思 Part 1", desc: "考官日常高频问答" },
-  { id: "ielts_part2", label: "雅思 Part 2", desc: "话题卡结构化陈述" },
-  { id: "ielts_part3", label: "雅思 Part 3", desc: "抽象观点深度追问" },
-  { id: "free", label: "自由场景", desc: "面试/职场/日常对话" },
-];
-
-export function SpeakingStudio({
+export function SpeakingStudio({plan,
   accent,
   speechRate,
   defaultAutoSpeak,
@@ -123,27 +117,17 @@ export function SpeakingStudio({
   const [loading, setLoading] = useState(true);
 
   // Launcher state
-  const [newMode, setNewMode] = useState<SpeakingMode>("free");
+  const [newMode] = useState<SpeakingMode>("free");
   const [customTopic, setCustomTopic] = useState("");
   const [creating, setCreating] = useState(false);
   const [personaId, setPersonaId] = useState("anna");
   const [previewingPersonaId, setPreviewingPersonaId] = useState<string | null>(null);
 
-  // Sync persona, CEFR level & practice mode from DB-backed activeSession (Single Source of Truth)
-  useEffect(() => {
-    if (!activeSession) return;
-    if (activeSession.personaId) setPersonaId(activeSession.personaId);
-    if (activeSession.cefrLevel) setCefrLevel(activeSession.cefrLevel);
-    if (activeSession.practiceMode) setPracticeMode(activeSession.practiceMode);
-  }, [activeSession]);
   const [cefrLevel, setCefrLevel] = useState("B2");
   const [practiceMode, setPracticeMode] = useState<"practice" | "free">("practice");
   const [creatorMode, setCreatorMode] = useState<"scenario" | "vocab">("scenario");
-  const [todayCandidateWords, setTodayCandidateWords] = useState<
-    Array<{ id: number; word: string; meaningZh?: string; band?: string; studied?: boolean }>
-  >([]);
-  const [vocabPickerHint, setVocabPickerHint] = useState("今日词汇");
-  const [selectedVocabWords, setSelectedVocabWords] = useState<string[]>([]);
+  const todayCandidateWords=useMemo(()=>plan?.candidates??[],[plan]);
+  const [customSelection, saveSelection] = useState<string[]>([]);
   const [selectedScenarioId, setSelectedScenarioId] = useState(
     () => getScenariosByCefr("B2")[0]?.id ?? SPEAKING_SCENARIOS[0].id
   );
@@ -169,13 +153,8 @@ export function SpeakingStudio({
       isCompleted: completedTurns >= totalTurns,
     };
   }, [activePresetScenario, isPresetReadAloudLocked, messages]);
-  const [addingVocabOpen, setAddingVocabOpen] = useState(false);
-  const [customVocabInput, setCustomVocabInput] = useState("");
-  const [dictSuggestions, setDictSuggestions] = useState<
-    Array<{ word: string; translation?: string }>
-  >([]);
   const [prepStage, setPrepStage] = useState<{ progress: number; label: string } | null>(null);
-  const [pronResult, setPronResult] = useState<PronunciationResult | null>(null);
+  const [, setPronResult] = useState<PronunciationResult | null>(null);
   const [pronByMsgId, setPronByMsgId] = useState<Record<number, PronunciationResult>>({});
   const [retryingTarget, setRetryingTarget] = useState<{ msgId: number; refText: string } | null>(null);
   const retryingTargetRef = useRef<{ msgId: number; refText: string } | null>(null);
@@ -256,7 +235,18 @@ export function SpeakingStudio({
     return null;
   }, [activePersona.name, activeSession, cefrLevel, introInProgress, messages, practiceMode, presetScriptStatus?.isCompleted]);
 
-  const [draft, setDraft] = useState("");
+  const [drafts, setDrafts] = useState<Record<string,string>>({});
+  const draftKey=String(activeSession?.id ?? "new");
+  const draft=drafts[draftKey] ?? "";
+  const setDraft=(text:string)=>setDrafts(prev=>({...prev,[draftKey]:text}));
+  const restoreDraft=(text:string)=>setDrafts(prev=>prev[draftKey]?prev:{...prev,[draftKey]:text});
+  const owner=useRef(0);
+  const releaseCaptureRef=useRef<(()=>void)|null>(null);
+  const micRun=useRef(0);
+  const capture=useRef(0);
+  const visible=useModuleActive("speaking");
+  const epoch=useMediaBoundary(visible,releaseMedia);
+  const canPlay=useCallback((ticket:number)=>epoch()===ticket && !document.hidden,[epoch]);
 
   // Real-time word-by-word KTV matching (fault-tolerant skip matching)
   const ghostMatchedSet = useMemo(() => {
@@ -295,10 +285,13 @@ export function SpeakingStudio({
 
   useEffect(() => {
     let stream: MediaStream | null = null;
-    if (videoCallMode && cameraOn && typeof navigator !== "undefined" && navigator.mediaDevices?.getUserMedia) {
+    const video=localVideoRef.current;
+    let cancelled=false;
+    if (visible && videoCallMode && cameraOn && !document.hidden && typeof navigator !== "undefined" && navigator.mediaDevices?.getUserMedia) {
       navigator.mediaDevices
         .getUserMedia({ video: true, audio: false })
         .then((s) => {
+          if(cancelled||document.hidden){s.getTracks().forEach(t=>t.stop());return}
           stream = s;
           if (localVideoRef.current) {
             localVideoRef.current.srcObject = s;
@@ -312,14 +305,14 @@ export function SpeakingStudio({
       if (stream) {
         stream.getTracks().forEach((t) => t.stop());
       }
-      if (localVideoRef.current) {
-        localVideoRef.current.srcObject = null;
-      }
+      cancelled=true; if(video) video.srcObject=null;
     };
-  }, [videoCallMode, cameraOn]);
+  }, [visible, videoCallMode, cameraOn]);
 
   const speakWithSync = useCallback(
     (msgId: number, text: string, onFinished?: () => void) => {
+      const ticket=epoch();
+      if(!visible || document.hidden)return;
       // Clicking again while this message is speaking stops playback immediately
       if (speakingMsgId === msgId) {
         stopSpeaking();
@@ -366,7 +359,7 @@ export function SpeakingStudio({
 
       let finished = false;
       const finishReveal = () => {
-        if (finished) return;
+        if (finished || !canPlay(ticket)) return;
         finished = true;
         if (revealTimerRef.current) {
           clearInterval(revealTimerRef.current);
@@ -422,6 +415,7 @@ export function SpeakingStudio({
       if (videoCallMode && simliRef.current?.isConnected()) {
         const msPerWord = Math.max(160, Math.round(270 / (speechRate || 1)));
         void simliRef.current.speakText(cleanText, activePersona.accent || accent).then((ok) => {
+          if(!canPlay(ticket))return;
           if (ok) {
             setRevealedWordCount(1);
             let idx = 1;
@@ -444,7 +438,7 @@ export function SpeakingStudio({
 
       startAudioClockSpeak();
     },
-    [accent, activePersona.accent, activePersona.voice, speakingMsgId, speechRate, videoCallMode]
+    [accent, activePersona.accent, activePersona.voice, speakingMsgId, speechRate, videoCallMode, epoch, visible, canPlay]
   );
 
   // Live conversation state
@@ -484,14 +478,19 @@ export function SpeakingStudio({
   const [noKeyPendingText, setNoKeyPendingText] = useState<string | null>(null);
 
   useEffect(() => {
-    setSpeechSupported(isSpeechRecognitionSupported());
+    const sync=()=>setSpeechSupported(isSpeechRecognitionSupported());
+    window.addEventListener("focus",sync);
+    const frame=requestAnimationFrame(sync);
     return () => {
+      window.removeEventListener("focus",sync);cancelAnimationFrame(frame);
       recognizerRef.current?.stop();
       stopSpeaking();
     };
   }, []);
 
   const loadSessionDetail = useCallback(async (sessionId: number) => {
+    const request=++owner.current;
+    releaseCaptureRef.current?.();
     cancelIntroSequence();
     stopSpeaking();
     const res = await apiFetch(`/api/speaking/sessions/${sessionId}`);
@@ -499,8 +498,9 @@ export function SpeakingStudio({
       session: SpeakingSession;
       messages: SpeakingMessage[];
     };
-    if (data.session) {
+    if (request===owner.current && data.session) {
       setActiveSession(data.session);
+      setPersonaId(data.session.personaId||"anna");setCefrLevel(data.session.cefrLevel||"B2");setPracticeMode(data.session.practiceMode??"practice");
       setMessages(data.messages ?? []);
       setNoKeyPendingText(null);
       // Auto-expand latest user coach card
@@ -511,16 +511,21 @@ export function SpeakingStudio({
         setExpandedCards((prev) => ({ ...prev, [lastUser.id]: true }));
       }
     }
-  }, []);
+  }, [cancelIntroSequence]);
 
+  useTaskTarget("speaking",task=>{
+    if(task.target)void loadSessionDetail(Number(task.target));
+  });
+  const consumed=useRef<typeof pendingLaunch>(null);
+  const launching=useRef(!!pendingLaunch);
   const fetchSessions = useCallback(async () => {
-    setLoading(true);
+
     try {
       const res = await apiFetch("/api/speaking/sessions");
       const data = (await res.json()) as { sessions: SpeakingSession[] };
       const list = data.sessions ?? [];
       setSessions(list);
-      if (list.length > 0) {
+      if (list.length > 0&&!launching.current && owner.current===0) {
         await loadSessionDetail(list[0].id);
       }
     } catch {
@@ -531,105 +536,22 @@ export function SpeakingStudio({
   }, [loadSessionDetail, pushToast]);
 
   useEffect(() => {
-    void fetchSessions();
+    const controller=new AbortController();
+    void Promise.resolve().then(()=>{if(!controller.signal.aborted)void fetchSessions()});
+    return ()=>controller.abort();
   }, [fetchSessions]);
 
-  // Load today's vocabulary candidates strictly following daily goal & studied count:
-  // 1) studied >= goal -> show all studied today (preselect first 6)
-  // 2) 0 < studied < goal -> show studied + remaining pending up to goal (auto-check the studied ones!)
-  // 3) studied === 0 -> show pending up to goal (preselect first 6)
-  useEffect(() => {
-    if (activeSession || creatorMode !== "vocab") return;
-    let cancelled = false;
-    void (async () => {
-      try {
-        const [setRes, studiedRes, queueRes] = await Promise.all([
-          apiFetch("/api/settings"),
-          apiFetch("/api/vocab?status=today&wordbookId=active"),
-          apiFetch("/api/vocab?mode=today_queue&wordbookId=active"),
-        ]);
-        const setData = (await setRes.json()) as { settings?: { dailyWordGoal?: number } };
-        const studiedData = (await studiedRes.json()) as {
-          words?: Array<{ id: number; word: string; meaningZh?: string; band?: string }>;
-        };
-        const queueData = (await queueRes.json()) as {
-          words?: Array<{ id: number; word: string; meaningZh?: string; band?: string }>;
-        };
-        if (cancelled) return;
-
-        const dailyGoal = Math.max(1, setData.settings?.dailyWordGoal ?? 10);
-        const studied = (studiedData.words ?? []).map((w) => ({ ...w, studied: true }));
-        const studiedSet = new Set(studied.map((w) => w.word.toLowerCase()));
-        const pending = (queueData.words ?? [])
-          .filter((w) => !studiedSet.has(w.word.toLowerCase()))
-          .map((w) => ({ ...w, studied: false }));
-
-        let finalList: Array<{ id: number; word: string; meaningZh?: string; band?: string; studied?: boolean }> = [];
-        let defaultSelected: string[] = [];
-        let hint = "";
-
-        if (studied.length >= dailyGoal) {
-          finalList = studied;
-          defaultSelected = studied.slice(0, 6).map((w) => w.word);
-          hint = `今日已学 ${studied.length} 词`;
-        } else if (studied.length > 0) {
-          finalList = [...studied, ...pending].slice(0, dailyGoal);
-          defaultSelected = studied.slice(0, 8).map((w) => w.word);
-          hint = `今日已学 ${studied.length} / ${dailyGoal}（已自动勾选已学词）`;
-        } else {
-          finalList = pending.slice(0, dailyGoal);
-          defaultSelected = finalList.slice(0, 6).map((w) => w.word);
-          hint = `今日尚未打卡，展示今日待学 ${finalList.length} 词`;
-        }
-
-        setTodayCandidateWords(finalList);
-        setVocabPickerHint(hint);
-        setSelectedVocabWords((prev) => (prev.length > 0 ? prev : defaultSelected));
-      } catch {
-        // ignore
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [activeSession, creatorMode]);
-
+  const [manualDay,setManualDay]=useState("");
+  const selectedVocabWords=manualDay===plan?.day?customSelection:todayCandidateWords.slice(0,6).map(w=>w.word);
+  const setSelectedVocabWords=(v:React.SetStateAction<string[]>)=>{setManualDay(plan?.day??"");saveSelection(typeof v==="function"?v(selectedVocabWords):v)};
   const minVocabCefr = useMemo(() => {
     if (creatorMode !== "vocab") return "A1-A2";
     const picked = todayCandidateWords.filter((w) => selectedVocabWords.includes(w.word));
-    return inferMinCefrForWords(picked.length > 0 ? picked : todayCandidateWords.slice(0, 6));
+    return inferMinCefrForWords(picked);
   }, [creatorMode, selectedVocabWords, todayCandidateWords]);
 
-  // Debounced dictionary search for the inline "+ 添加词汇" pill (strictly real dictionary words)
-  useEffect(() => {
-    const q = customVocabInput.trim();
-    if (!addingVocabOpen || q.length < 1) {
-      setDictSuggestions([]);
-      return;
-    }
-    let cancelled = false;
-    const timer = setTimeout(() => {
-      void apiFetch(`/api/dict/search?q=${encodeURIComponent(q)}`)
-        .then((r) => (r.ok ? r.json() : null))
-        .then((d: { entries?: Array<{ word: string; translation?: string }> } | null) => {
-          if (!cancelled) {
-            setDictSuggestions((d?.entries ?? []).slice(0, 6));
-          }
-        })
-        .catch(() => {});
-    }, 140);
-    return () => {
-      cancelled = true;
-      clearTimeout(timer);
-    };
-  }, [addingVocabOpen, customVocabInput]);
-
   // Auto-raise CEFR level when switching to Vocab Activation if current level is below the word floor
-  useEffect(() => {
-    if (creatorMode === "vocab" && getCefrRank(cefrLevel) < getCefrRank(minVocabCefr)) {
-      setCefrLevel(minVocabCefr);
-    }
-  }, [cefrLevel, creatorMode, minVocabCefr]);
+  if (creatorMode==="vocab"&&!activeSession&&getCefrRank(cefrLevel)<getCefrRank(minVocabCefr))setCefrLevel(minVocabCefr);
 
   const createNewSession = useCallback(
     async (opts: {
@@ -639,6 +561,8 @@ export function SpeakingStudio({
       articleId?: number | null;
       articleTitle?: string;
     }) => {
+      const request=++owner.current;
+      const ticket=epoch();
       setCreating(true);
       setPrepStage({
         progress: 28,
@@ -668,6 +592,10 @@ export function SpeakingStudio({
           return;
         }
         const allMsgs = data.messages ?? [];
+        if(request!==owner.current || !canPlay(ticket)){
+          setSessions(prev=>[data.session!,...prev.filter(x=>x.id!==data.session!.id)]);
+          return;
+        }
         const greetingMsg = allMsgs[0];
         const openerMsg = allMsgs[1];
         const voiceAccent = activePersona.accent || accent;
@@ -689,6 +617,7 @@ export function SpeakingStudio({
         // Enter the conversation stage immediately with an empty message list
         setSessions((prev) => [data.session!, ...prev]);
         setActiveSession(data.session);
+      setPersonaId(data.session.personaId||"anna");setCefrLevel(data.session.cefrLevel||"B2");setPracticeMode(data.session.practiceMode??"practice");
         setMessages([]);
         setCustomTopic("");
         setNoKeyPendingText(null);
@@ -710,7 +639,7 @@ export function SpeakingStudio({
         setMessages([greetingMsg]);
         setStageGreetingKey((k) => k + 1);
 
-        if (autoSpeak && greetingMsg.content) {
+        if (canPlay(ticket) && autoSpeak && greetingMsg.content) {
           await new Promise<void>((resolve) => {
             const safetyTimer = setTimeout(resolve, 6500);
             speakWithSync(greetingMsg.id, greetingMsg.content, () => {
@@ -733,7 +662,7 @@ export function SpeakingStudio({
           setMessages([greetingMsg, openerMsg]);
           setIntroInProgress(false);
 
-          if (autoSpeak && openerMsg.content) {
+          if (canPlay(ticket) && autoSpeak && openerMsg.content) {
             speakWithSync(openerMsg.id, openerMsg.content);
           }
         } else {
@@ -744,15 +673,17 @@ export function SpeakingStudio({
         setPrepStage(null);
       }
     },
-    [accent, activePersona.accent, activePersona.name, autoSpeak, cancelIntroSequence, cefrLevel, personaId, practiceMode, pushToast, speakWithSync]
+    [epoch,canPlay,accent, activePersona.accent, activePersona.name,activePersona.voice, autoSpeak, cancelIntroSequence, cefrLevel, personaId, practiceMode, pushToast, speakWithSync]
   );
 
   // Handle cross-module launch (from Home or Reading Lab)
   useEffect(() => {
     if (pendingLaunch) {
+      if(launching.current&&consumed.current===pendingLaunch)return;
+      consumed.current=pendingLaunch;launching.current=true;
       const payload = pendingLaunch;
       onClearPendingLaunch?.();
-      void createNewSession(payload);
+      queueMicrotask(()=>{if(!payload.articleId&&payload.mode==="daily_vocab"){owner.current++;setActiveSession(null);setCreatorMode("vocab");setManualDay("")}else void createNewSession(payload)});
     }
   }, [createNewSession, onClearPendingLaunch, pendingLaunch]);
 
@@ -818,6 +749,7 @@ export function SpeakingStudio({
   );
 
   const stopMediaRecorder = useCallback(() => {
+    capture.current++;
     const rec = mediaRecorderRef.current;
     if (rec && rec.state !== "inactive") {
       try {
@@ -826,10 +758,36 @@ export function SpeakingStudio({
         // ignore
       }
     }
+    rec?.stream.getTracks().forEach(t=>t.stop());
     mediaRecorderRef.current = null;
   }, []);
 
+  function releaseMedia(){
+    micRun.current++;
+    voiceConsumedRef.current=true;
+    if(voiceAutoSendTimerRef.current)clearTimeout(voiceAutoSendTimerRef.current);
+    voiceAutoSendTimerRef.current=null;
+    recognizerRef.current?.stop();
+    recognizerRef.current=null;
+    stopMediaRecorder();
+    pendingAudioBlobRef.current=null;
+    usedVoiceForDraftRef.current=false;
+    setRecording(false);
+    retryingTargetRef.current=null;
+    setRetryingTarget(null);
+    stopUserAudioPlayback();
+    simliRef.current?.stopAudio();
+    stopSpeaking();
+    setVideoCallMode(false);
+    setCameraOn(false);
+    if(revealTimerRef.current)clearInterval(revealTimerRef.current);
+    setRevealedWordCount(9999);
+    setSpeakingMsgId(null);
+  }
+  React.useLayoutEffect(()=>{releaseCaptureRef.current=releaseMedia;});
   const startMediaRecorder = useCallback(() => {
+    const attempt=++capture.current;
+    const generation=micRun.current;
     pendingAudioBlobRef.current = null;
     audioChunksRef.current = [];
     if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
@@ -838,6 +796,11 @@ export function SpeakingStudio({
     navigator.mediaDevices
       .getUserMedia({ audio: true })
       .then((stream) => {
+        if (attempt!==capture.current || document.hidden) {
+          stream.getTracks().forEach(t=>t.stop());
+          return;
+        }
+        try {
         const mimeType = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
           ? "audio/webm;codecs=opus"
           : MediaRecorder.isTypeSupported("audio/mp4")
@@ -849,17 +812,18 @@ export function SpeakingStudio({
         });
         mediaRecorderRef.current = rec;
         rec.ondataavailable = (ev) => {
-          if (ev.data && ev.data.size > 0) audioChunksRef.current.push(ev.data);
+          if (generation===micRun.current && ev.data && ev.data.size > 0) audioChunksRef.current.push(ev.data);
         };
         rec.onstop = () => {
           stream.getTracks().forEach((t) => t.stop());
-          if (audioChunksRef.current.length > 0) {
+          if (generation===micRun.current && audioChunksRef.current.length > 0) {
             pendingAudioBlobRef.current = new Blob(audioChunksRef.current, {
               type: rec.mimeType || "audio/webm",
             });
           }
         };
         rec.start();
+        }catch{stream.getTracks().forEach(t=>t.stop());}
       })
       .catch(() => {
         // ignore if mic denied
@@ -886,9 +850,10 @@ export function SpeakingStudio({
     voiceConsumedRef.current = false;
     usedVoiceForDraftRef.current = true;
     setRecording(true);
+    const generation=++micRun.current;
     startMediaRecorder();
     const scheduleAutoSend = (spoken: string) => {
-      if (voiceConsumedRef.current) return;
+      if (generation!==micRun.current || voiceConsumedRef.current || document.hidden) return;
       latestVoiceTextRef.current = spoken.trim();
       setDraft(spoken);
       if (voiceAutoSendTimerRef.current) {
@@ -896,7 +861,7 @@ export function SpeakingStudio({
       }
       if (autoSendVoice && spoken.trim().length >= 2) {
         voiceAutoSendTimerRef.current = setTimeout(() => {
-          if (voiceConsumedRef.current) return;
+          if (generation!==micRun.current || voiceConsumedRef.current || document.hidden) return;
           const finalText = latestVoiceTextRef.current.trim();
           if (finalText) {
             voiceConsumedRef.current = true;
@@ -915,15 +880,20 @@ export function SpeakingStudio({
       onInterim: (text) => scheduleAutoSend(text),
       onFinal: (text) => scheduleAutoSend(text),
       onError: (errMsg) => {
+        if(generation!==micRun.current)return;
+        stopMediaRecorder();
         pushToast(errMsg, "info");
         setRecording(false);
       },
       onEnd: () => {
+        if(generation!==micRun.current)return;
+        stopMediaRecorder();
         setRecording(false);
         recognizerRef.current = null;
       },
     });
     if (!handle) {
+      stopMediaRecorder();
       setRecording(false);
     } else {
       recognizerRef.current = handle;
@@ -932,7 +902,12 @@ export function SpeakingStudio({
 
   const handleSendTurn = async (overrideText?: string, demoMode = false) => {
     const content = (overrideText ?? draft).trim();
-    if (!content || sending) return;
+    if (!content || sending || !visible || document.hidden) return;
+    const request=owner.current;
+    const ticket=epoch();
+    const recordingId=micRun.current;
+    voiceConsumedRef.current=true;
+    if(voiceAutoSendTimerRef.current)clearTimeout(voiceAutoSendTimerRef.current);
     cancelIntroSequence();
 
     // In-place retry flow for a specific user message in Read-Aloud mode
@@ -949,6 +924,7 @@ export function SpeakingStudio({
 
       // Give MediaRecorder a brief tick to flush final blob chunk
       setTimeout(() => {
+        if(recordingId!==micRun.current)return;
         const blob = pendingAudioBlobRef.current;
         if (blob && blob.size > 0) {
           const localUrl = URL.createObjectURL(blob);
@@ -1004,7 +980,7 @@ export function SpeakingStudio({
     setNoKeyPendingText(null);
     const isVoiceTurn = usedVoiceForDraftRef.current || Boolean(pendingAudioBlobRef.current);
     usedVoiceForDraftRef.current = false;
-    if (!overrideText) setDraft("");
+    if (!overrideText || content===draft.trim()) setDraft("");
 
     try {
       let targetSession = activeSession;
@@ -1025,9 +1001,11 @@ export function SpeakingStudio({
           messages?: SpeakingMessage[];
         };
         if (!createRes.ok || !createdData.session) {
+          restoreDraft(content);
           pushToast("创建对话失败", "error");
           return;
         }
+        if(request!==owner.current){restoreDraft(content);return;}
         targetSession = createdData.session;
         setActiveSession(createdData.session);
         setMessages(createdData.messages ?? []);
@@ -1052,16 +1030,20 @@ export function SpeakingStudio({
         code?: string;
       };
 
+      if(request!==owner.current){
+        if(!res.ok)restoreDraft(content);
+        return;
+      }
       if (!res.ok) {
         if (data.code === "NO_API_KEY") {
-          setDraft(content);
+          restoreDraft(content);
           setNoKeyPendingText(content);
           pushToast("尚未配置 API Key，可前往设置或点击演示模式体验双轨纠错", "info", {
             label: "演示回复",
             onClick: () => void handleSendTurn(content, true),
           });
         } else {
-          setDraft(content);
+          restoreDraft(content);
           pushToast(data.error ?? "发送失败", "error");
         }
         return;
@@ -1075,13 +1057,13 @@ export function SpeakingStudio({
         // 1. Show user's message immediately, keep AI behind TypingIndicatorBubble until audio is 100% ready
         setMessages((prev) => [...prev, sentUserMsg]);
         setExpandedCards((prev) => ({ ...prev, [sentUserMsg.id]: true }));
-        setDraft("");
         setReplyTyping(true);
         onDataChanged();
 
         // Persist recorded user voice audio to disk and attach audioUrl to message
         setTimeout(() => {
-          const blob = pendingAudioBlobRef.current;
+          if(recordingId!==micRun.current)return;
+        const blob = pendingAudioBlobRef.current;
           if (!blob || blob.size === 0) return;
           pendingAudioBlobRef.current = null;
           const fd = new FormData();
@@ -1124,7 +1106,7 @@ export function SpeakingStudio({
               : 0;
 
           if (overlapRatio >= 0.35) {
-            const recordedBlob = pendingAudioBlobRef.current;
+            const recordedBlob = recordingId===micRun.current ? pendingAudioBlobRef.current : null;
             void (async () => {
               const audioBase64 = recordedBlob
                 ? await blobToWavBase64(recordedBlob)
@@ -1161,7 +1143,7 @@ export function SpeakingStudio({
         const voiceAccent = activePersona.accent || accent;
         const minBreath = new Promise<void>((r) => setTimeout(r, 520));
         const audioReady =
-          autoSpeak && assistantMsg.content
+          canPlay(ticket) && autoSpeak && assistantMsg.content
             ? preloadEnglish(assistantMsg.content, voiceAccent, 4500, activePersona.voice)
             : Promise.resolve(false);
 
@@ -1170,12 +1152,12 @@ export function SpeakingStudio({
 
         setReplyTyping(false);
         setMessages((prev) => [...prev, assistantMsg]);
-        if (autoSpeak && assistantMsg.content) {
+        if (canPlay(ticket) && autoSpeak && assistantMsg.content) {
           speakWithSync(assistantMsg.id, assistantMsg.content);
         }
       }
     } catch {
-      setDraft(content);
+      restoreDraft(content);
       pushToast("网络请求异常，请重试发送", "error");
     } finally {
       setSending(false);
@@ -1190,7 +1172,7 @@ export function SpeakingStudio({
         if (next[0]) {
           void loadSessionDetail(next[0].id);
         } else {
-          setActiveSession(null);
+          owner.current++;setActiveSession(null);
           setMessages([]);
         }
       }
@@ -1285,7 +1267,7 @@ export function SpeakingStudio({
                         gap: 8,
                       }}
                     >
-                      <img
+                      <Image unoptimized width={22} height={22}
                         src={getPersonaById(s.personaId).avatarUrl}
                         alt={getPersonaById(s.personaId).name}
                         style={{
@@ -1402,10 +1384,9 @@ export function SpeakingStudio({
               type="button"
               id="btn-new-speaking-session"
               onClick={() => {
-                stopSpeaking();
+                releaseMedia();
                 cancelIntroSequence();
-                stopSpeaking();
-                setActiveSession(null);
+                owner.current++;setActiveSession(null);
                 setMessages([]);
                 setNoKeyPendingText(null);
               }}
@@ -1634,7 +1615,7 @@ export function SpeakingStudio({
                         background: "var(--accent)",
                       }}
                     />
-                    <img
+                    <Image unoptimized width={72} height={72}
                       src={activePersona.avatarUrl}
                       alt={activePersona.name}
                       style={{
@@ -1680,6 +1661,7 @@ export function SpeakingStudio({
               ) : (
               <motion.div
                 key="new-chat-canvas"
+                className={creatorMode === "vocab" ? "vb-vocab-canvas" : undefined}
                 initial={{ opacity: 0, y: 12, scale: 0.988 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
@@ -1688,7 +1670,7 @@ export function SpeakingStudio({
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "center",
-                  justifyContent: "center",
+                  justifyContent: creatorMode === "vocab" ? "safe center" : "center",
                   padding: "24px 24px",
                   textAlign: "center",
                   gap: 15,
@@ -1955,7 +1937,7 @@ export function SpeakingStudio({
                             : lvl.desc
                         }
                         className={`filter-pill ${cefrLevel === lvl.value ? "active" : ""}`}
-                        style={lockedByVocab ? { opacity: 0.38, cursor: "not-allowed" } : undefined}
+                        aria-pressed={cefrLevel === lvl.value}
                         onClick={() => {
                           setCefrLevel(lvl.value);
                           if (selectedScenarioId !== FREE_CHAT_SCENARIO_ID) {
@@ -2098,217 +2080,10 @@ export function SpeakingStudio({
                         gap: 10,
                       }}
                     >
-                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
-                        <span style={{ fontSize: 12, fontWeight: 700, color: "var(--ink-secondary)" }}>
-                          {vocabPickerHint} · 已选 {selectedVocabWords.length} / 8
-                        </span>
-                        {selectedVocabWords.length > 0 && (
-                          <button
-                            type="button"
-                            className="btn btn-ghost btn-sm"
-                            style={{ fontSize: 11.5, padding: "2px 8px" }}
-                            onClick={() => setSelectedVocabWords([])}
-                          >
-                            清空
-                          </button>
-                        )}
-                      </div>
-                      <div
-                        style={{
-                          display: "flex",
-                          flexWrap: "wrap",
-                          gap: 6,
-                          maxHeight: addingVocabOpen ? "none" : 116,
-                          overflowY: addingVocabOpen ? "visible" : "auto",
-                          paddingRight: 4,
-                        }}
-                      >
-                        {todayCandidateWords.map((w, wIdx) => {
-                          const picked = selectedVocabWords.includes(w.word);
-                          return (
-                            <motion.button
-                              key={w.id}
-                              initial={{ opacity: 0, y: 6 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              transition={{ duration: 0.18, delay: Math.min(wIdx * 0.02, 0.24) }}
-                              type="button"
-                              onClick={() => {
-                                setSelectedVocabWords((prev) => {
-                                  if (prev.includes(w.word)) return prev.filter((x) => x !== w.word);
-                                  if (prev.length >= 8) {
-                                    pushToast("单次对话最多选择 8 个目标词", "info");
-                                    return prev;
-                                  }
-                                  return [...prev, w.word];
-                                });
-                              }}
-                              className={`tag ${picked ? "tag-solid-accent" : ""}`}
-                              style={{ cursor: "pointer", padding: "4px 10px", fontSize: 12.5 }}
-                            >
-                              {picked && <Check size={11} />}
-                              {w.word}
-                            </motion.button>
-                          );
-                        })}
-                        {/* Show any manually added dictionary words not in todayCandidateWords */}
-                        {selectedVocabWords
-                          .filter((cw) => !todayCandidateWords.some((w) => w.word === cw))
-                          .map((cw) => (
-                            <button
-                              key={`custom-${cw}`}
-                              type="button"
-                              onClick={() =>
-                                setSelectedVocabWords((prev) => prev.filter((x) => x !== cw))
-                              }
-                              className="tag tag-solid-accent"
-                              style={{ cursor: "pointer", padding: "4px 10px", fontSize: 12.5 }}
-                            >
-                              <Check size={11} />
-                              {cw}
-                            </button>
-                          ))}
-
-                        {/* Inline expanding "+ 添加词汇" pill with strict dictionary dropdown */}
-                        <div style={{ position: "relative", display: "inline-flex", alignItems: "center" }}>
-                          {!addingVocabOpen ? (
-                            <button
-                              type="button"
-                              onClick={() => {
-                                if (selectedVocabWords.length >= 8) {
-                                  pushToast("单次对话最多选择 8 个目标词", "info");
-                                  return;
-                                }
-                                setAddingVocabOpen(true);
-                              }}
-                              className="tag"
-                              style={{
-                                cursor: "pointer",
-                                padding: "4px 10px",
-                                fontSize: 12.5,
-                                border: "1px dashed rgba(15, 23, 42, 0.16)",
-                                background: "rgba(255, 255, 255, 0.78)",
-                                color: "var(--ink-secondary)",
-                              }}
-                            >
-                              <Plus size={12} /> 添加词汇
-                            </button>
-                          ) : (
-                            <motion.div
-                              initial={{ width: 92, opacity: 0.85 }}
-                              animate={{ width: 170, opacity: 1 }}
-                              transition={{ type: "spring", stiffness: 480, damping: 32 }}
-                              style={{ position: "relative" }}
-                            >
-                              <input
-                                autoFocus
-                                value={customVocabInput}
-                                onChange={(e) => setCustomVocabInput(e.target.value)}
-                                onKeyDown={(e) => {
-                                  if (e.key === "Escape") {
-                                    setAddingVocabOpen(false);
-                                    setCustomVocabInput("");
-                                    setDictSuggestions([]);
-                                  }
-                                }}
-                                onBlur={() => {
-                                  setTimeout(() => {
-                                    setAddingVocabOpen(false);
-                                    setCustomVocabInput("");
-                                    setDictSuggestions([]);
-                                  }, 180);
-                                }}
-                                placeholder="输入英文查词..."
-                                style={{
-                                  width: "100%",
-                                  height: 28,
-                                  padding: "0 10px",
-                                  borderRadius: 999,
-                                  border: "1px solid rgba(26, 127, 90, 0.55)",
-                                  background: "#fff",
-                                  fontSize: 12.5,
-                                  color: "var(--ink-primary)",
-                                  outline: "none",
-                                  boxShadow: "0 0 0 2px rgba(26, 127, 90, 0.08)",
-                                }}
-                              />
-                              {dictSuggestions.length > 0 && (
-                                <div
-                                  style={{
-                                    position: "absolute",
-                                    top: "calc(100% + 6px)",
-                                    left: 0,
-                                    width: 240,
-                                    background: "rgba(255, 255, 255, 0.96)",
-                                    backdropFilter: "blur(16px)",
-                                    border: "1px solid var(--border-subtle)",
-                                    borderRadius: 12,
-                                    boxShadow: "0 12px 28px rgba(15, 23, 42, 0.12)",
-                                    padding: 4,
-                                    zIndex: 40,
-                                    maxHeight: 190,
-                                    overflowY: "auto",
-                                  }}
-                                >
-                                  {dictSuggestions.map((item) => (
-                                    <button
-                                      key={item.word}
-                                      type="button"
-                                      onMouseDown={(e) => {
-                                        e.preventDefault();
-                                        if (selectedVocabWords.length >= 8) {
-                                          pushToast("单次对话最多选择 8 个目标词", "info");
-                                          return;
-                                        }
-                                        if (!selectedVocabWords.some((w) => w.toLowerCase() === item.word.toLowerCase())) {
-                                          setSelectedVocabWords((prev) => [...prev, item.word]);
-                                        }
-                                        setAddingVocabOpen(false);
-                                        setCustomVocabInput("");
-                                        setDictSuggestions([]);
-                                      }}
-                                      style={{
-                                        width: "100%",
-                                        border: "none",
-                                        background: "transparent",
-                                        borderRadius: 8,
-                                        padding: "6px 8px",
-                                        display: "flex",
-                                        alignItems: "center",
-                                        justifyContent: "space-between",
-                                        gap: 8,
-                                        textAlign: "left",
-                                        cursor: "pointer",
-                                      }}
-                                      onMouseEnter={(e) => {
-                                        e.currentTarget.style.background = "var(--bg-subtle)";
-                                      }}
-                                      onMouseLeave={(e) => {
-                                        e.currentTarget.style.background = "transparent";
-                                      }}
-                                    >
-                                      <span style={{ fontSize: 12.5, fontWeight: 700, color: "var(--ink-primary)" }}>
-                                        {item.word}
-                                      </span>
-                                      <span
-                                        style={{
-                                          fontSize: 11,
-                                          color: "var(--ink-muted)",
-                                          whiteSpace: "nowrap",
-                                          overflow: "hidden",
-                                          textOverflow: "ellipsis",
-                                          maxWidth: 130,
-                                        }}
-                                      >
-                                        {(item.translation ?? "").split("\n")[0]}
-                                      </span>
-                                    </button>
-                                  ))}
-                                </div>
-                              )}
-                            </motion.div>
-                          )}
-                        </div>
-                      </div>
+                      <WordPicker items={todayCandidateWords} selection={selectedVocabWords} max={8}
+                        change={setSelectedVocabWords} reset={() => setManualDay("")} />
+                      <WordSearch candidates={todayCandidateWords} selection={selectedVocabWords}
+                        max={8} change={setSelectedVocabWords} />
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -2320,7 +2095,7 @@ export function SpeakingStudio({
                       ? "开始场景对话"
                       : selectedVocabWords.length > 0
                         ? `用 ${selectedVocabWords.length} 个词开始对话`
-                        : "选择词汇后开始"
+                        : "开始自由对话"
                   }
                   labelKey={
                     creatorMode === "scenario"
@@ -2329,9 +2104,7 @@ export function SpeakingStudio({
                   }
                   loading={creating}
                   loadingLabel="正在准备对话…"
-                  disabled={
-                    creatorMode === "vocab" && selectedVocabWords.length === 0
-                  }
+                  disabled={creating}
                   onClick={() => {
                     if (creatorMode === "scenario") {
                       if (selectedScenarioId === FREE_CHAT_SCENARIO_ID) {
@@ -2353,7 +2126,7 @@ export function SpeakingStudio({
                       }
                     } else {
                       void createNewSession({
-                        mode: "daily_vocab",
+                        mode: selectedVocabWords.length?"daily_vocab":"free",
                         targetWords: selectedVocabWords,
                       });
                     }
@@ -2633,7 +2406,7 @@ export function SpeakingStudio({
                           marginBottom: 4,
                         }}
                       >
-                        <img
+                        <Image unoptimized width={26} height={26}
                           src={activePersona.avatarUrl}
                           alt={activePersona.name}
                           style={{
@@ -2750,13 +2523,13 @@ export function SpeakingStudio({
                                     w.status === "missing" || w.status === "poor"
                                       ? "#dc2626"
                                       : w.status === "fair"
-                                        ? "#d97706"
+                                        ? "var(--warn)"
                                         : "var(--ink-primary)",
                                   textDecoration:
                                     w.status === "missing" || w.status === "poor"
                                       ? "underline wavy #ef4444"
                                       : w.status === "fair"
-                                        ? "underline dotted #d97706"
+                                        ? "underline dotted var(--warn)"
                                         : "none",
                                   cursor: "pointer",
                                 }}
@@ -3128,14 +2901,14 @@ export function SpeakingStudio({
                           })
                             .then(() => {
                               setSessions((prev) => prev.filter((s) => s.id !== doneId));
-                              setActiveSession(null);
+                              owner.current++;setActiveSession(null);
                               setMessages([]);
                               setPronResult(null);
                               setPronByMsgId({});
                               onDataChanged?.();
                             })
                             .catch(() => {
-                              setActiveSession(null);
+                              owner.current++;setActiveSession(null);
                               setMessages([]);
                             });
                         }}

@@ -15,13 +15,7 @@ import {
 } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import { stopSpeaking } from "@/lib/speech";
-import type {
-  AppSettings,
-  Article,
-  DashboardData,
-  SpeakingMode,
-  VocabWord,
-} from "@/lib/types";
+import type { AppSettings, Article, DashboardData, SpeakingMode, VocabWord } from "@/lib/types";
 import { AuthGate, type AuthUserInfo } from "./AuthGate";
 import { DailyOverview } from "./DailyOverview";
 import { GlobalDictBadge } from "./GlobalDictBadge";
@@ -30,6 +24,7 @@ import { QANotesStudio } from "./QANotesStudio";
 import { ReadingGrammarLab } from "./ReadingGrammarLab";
 import { SettingsStudio } from "./SettingsStudio";
 import { SpeakingStudio } from "./SpeakingStudio";
+import { TaskProvider, TaskBadge } from "./TaskProvider";
 import { ToastProvider } from "./ToastProvider";
 import { VocabStudio } from "./VocabStudio";
 
@@ -50,20 +45,11 @@ const NAV_ITEMS: Array<{
 ];
 
 export function VerbaWorkspace() {
-  const [activeTab, setActiveTab] = useState<NavTab>("today");
+  const [activeTab, selectTab] = useState<NavTab>("today");
   const [visitedTabs, setVisitedTabs] = useState<Set<NavTab>>(() => new Set(["today"]));
   const [isReadingCanvasOpen, setIsReadingCanvasOpen] = useState(false);
 
-  useEffect(() => {
-    stopSpeaking();
-    setVisitedTabs((prev) => {
-      if (prev.has(activeTab)) return prev;
-      const next = new Set(prev);
-      next.add(activeTab);
-      return next;
-    });
-  }, [activeTab]);
-  const [dailyExtraGoal, setDailyExtraGoal] = useState(0);
+  const [quick, setQuick] = useState(false);
   const [dashboard, setDashboard] = useState<DashboardData | null>(null);
   const [settings, setSettings] = useState<AppSettings | null>(null);
   const [loadingDash, setLoadingDash] = useState(true);
@@ -83,18 +69,44 @@ export function VerbaWorkspace() {
     articleTitle?: string;
   } | null>(null);
 
-  const refreshDashboard = useCallback(async () => {
+  const refreshDashboard = useCallback(async (signal?: AbortSignal) => {
     try {
-      const res = await apiFetch("/api/dashboard");
+      const res = await apiFetch("/api/dashboard", { signal });
       if (res.ok) {
         const data = (await res.json()) as DashboardData;
-        setDashboard(data);
+        if (!signal?.aborted)
+          setDashboard((prev) =>
+            prev &&
+            (prev.today > data.today ||
+              (prev.today === data.today && prev.plan.version > data.plan.version))
+              ? prev
+              : data,
+          );
       }
+    } catch {
+      /* Keep the last confirmed plan when offline. */
     } finally {
-      setLoadingDash(false);
+      if (!signal?.aborted) setLoadingDash(false);
     }
   }, []);
 
+  useEffect(() => {
+    stopSpeaking();
+    const controller = new AbortController();
+    queueMicrotask(() => {
+      if (!controller.signal.aborted) void refreshDashboard(controller.signal);
+    });
+    return () => controller.abort();
+  }, [activeTab, refreshDashboard]);
+  function setActiveTab(activeTab: NavTab) {
+    selectTab(activeTab);
+    setVisitedTabs((prev) => {
+      if (prev.has(activeTab)) return prev;
+      const next = new Set(prev);
+      next.add(activeTab);
+      return next;
+    });
+  }
   const refreshSettings = useCallback(async () => {
     try {
       const res = await apiFetch("/api/settings");
@@ -108,8 +120,7 @@ export function VerbaWorkspace() {
   }, []);
 
   useEffect(() => {
-    void refreshDashboard();
-    void refreshSettings();
+    queueMicrotask(() => void refreshSettings());
     fetch("/api/auth/me")
       .then((res) => (res.ok ? res.json() : null))
       .then((data: { user?: AuthUserInfo | null; requireAuth?: boolean } | null) => {
@@ -121,33 +132,31 @@ export function VerbaWorkspace() {
       .catch(() => {})
       .finally(() => setAuthChecked(true));
 
-    // Sync today's extra goal from localStorage & custom event so sidebar badge stays in lockstep
-    const now = new Date();
-    const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(
-      now.getDate()
-    ).padStart(2, "0")}`;
-    try {
-      const raw = localStorage.getItem("verba_daily_extra");
-      if (raw) {
-        const parsed = JSON.parse(raw) as { date?: string; extraGoal?: number };
-        if (parsed.date === todayStr && typeof parsed.extraGoal === "number") {
-          setDailyExtraGoal(parsed.extraGoal);
-        }
-      }
-    } catch {
-      // ignore
-    }
-
-    const onExtraChanged = (e: Event) => {
-      const detail = (e as CustomEvent<{ extraGoal?: number }>).detail;
-      if (typeof detail?.extraGoal === "number") {
-        setDailyExtraGoal(detail.extraGoal);
-      }
+    const refresh = () => {
+      if (!document.hidden) void refreshDashboard();
+      else stopSpeaking();
     };
-    window.addEventListener("verba:daily-extra-changed", onExtraChanged);
-    return () => window.removeEventListener("verba:daily-extra-changed", onExtraChanged);
+    const timer = setInterval(refresh, 60000);
+    document.addEventListener("visibilitychange",refresh);
+    window.addEventListener("focus", refresh);
+    window.addEventListener("online", refresh);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange",refresh);
+      window.removeEventListener("focus", refresh);
+      window.removeEventListener("online", refresh);
+    };
   }, [refreshDashboard, refreshSettings]);
 
+  const end = dashboard?.plan.end;
+  useEffect(() => {
+    if (!end) return;
+    const timer = setTimeout(
+      () => void refreshDashboard(),
+      Math.max(1000, Date.parse(end) - Date.now() + 100),
+    );
+    return () => clearTimeout(timer);
+  }, [end, refreshDashboard]);
   const accent = settings?.speechAccent ?? "en-GB";
   const speechRate = settings?.speechRate ?? 0.96;
   const autoSpeak = settings?.autoSpeak ?? true;
@@ -184,6 +193,7 @@ export function VerbaWorkspace() {
 
   return (
     <ToastProvider>
+      <TaskProvider active={activeTab} navigate={setActiveTab} enabled={authChecked && (!requireAuth || !!authUser)}>
       <div className="app-shell">
         {/* Desktop Persistent Sidebar */}
         <aside className="sidebar" aria-label="主导航">
@@ -241,10 +251,17 @@ export function VerbaWorkspace() {
               const isActive = activeTab === item.id;
               let badge: string | null = null;
               if (item.id === "vocab" && dashboard) {
-                badge = `${dashboard.todayStudiedCount}/${dashboard.dailyGoal + dailyExtraGoal}`;
+                const p = dashboard.plan;
+                badge = p.complete
+                  ? "已达成"
+                  : `复${Math.max(0, p.cap - p.review)} · 新${Math.max(0, p.target - p.learn)}`;
               } else if (item.id === "reading" && dashboard) {
                 badge = String(dashboard.recentArticlesCount);
-              } else if (item.id === "speaking" && dashboard && (dashboard.speakingSessionsCount ?? 0) > 0) {
+              } else if (
+                item.id === "speaking" &&
+                dashboard &&
+                (dashboard.speakingSessionsCount ?? 0) > 0
+              ) {
                 badge = String(dashboard.speakingSessionsCount);
               }
 
@@ -268,7 +285,15 @@ export function VerbaWorkspace() {
                   )}
                   <Icon size={18} />
                   <span>{item.label}</span>
-                  {badge && <span className="nav-badge">{badge}</span>}
+                  <TaskBadge tab={item.id} />
+                  {badge && (
+                    <span
+                      title={item.id === "vocab" ? "剩余复习与新词" : undefined}
+                      className="nav-badge"
+                    >
+                      {badge}
+                    </span>
+                  )}
                 </motion.button>
               );
             })}
@@ -282,9 +307,7 @@ export function VerbaWorkspace() {
               onClick={() => setActiveTab("settings")}
             >
               <span
-                className={`status-dot ${
-                  dashboard?.hasConfiguredProvider ? "connected" : "warn"
-                }`}
+                className={`status-dot ${dashboard?.hasConfiguredProvider ? "connected" : "warn"}`}
               />
               <div style={{ minWidth: 0, flex: 1 }}>
                 <div
@@ -308,9 +331,7 @@ export function VerbaWorkspace() {
                     textOverflow: "ellipsis",
                   }}
                 >
-                  {dashboard?.hasConfiguredProvider
-                    ? dashboard.activeModel
-                    : "待填入 API Key"}
+                  {dashboard?.hasConfiguredProvider ? dashboard.activeModel : "待填入 API Key"}
                 </div>
               </div>
             </motion.button>
@@ -403,7 +424,9 @@ export function VerbaWorkspace() {
         {/* Main Viewport: Keep visited tabs alive for 0ms instant switching without re-fetching */}
         <main
           className={`main-viewport ${
-            activeTab === "speaking" || activeTab === "qa" || (activeTab === "reading" && isReadingCanvasOpen)
+            activeTab === "speaking" ||
+            activeTab === "qa" ||
+            (activeTab === "reading" && isReadingCanvasOpen)
               ? "main-viewport-locked"
               : ""
           }`}
@@ -414,7 +437,10 @@ export function VerbaWorkspace() {
                 data={dashboard}
                 loading={loadingDash}
                 accent={accent}
-                onNavigate={setActiveTab}
+                onNavigate={(tab) => {
+                  if (tab === "vocab") setQuick(true);
+                  setActiveTab(tab);
+                }}
                 onGenerateTodayArticle={handleGenerateTodayArticle}
                 onStartTodaySpeaking={handleStartTodaySpeaking}
                 onInspectWord={handleInspectWord}
@@ -422,9 +448,25 @@ export function VerbaWorkspace() {
             </div>
           )}
 
-          {visitedTabs.has("vocab") && (
+          {visitedTabs.has("vocab") && dashboard && (
             <div style={{ display: activeTab === "vocab" ? "block" : "none" }}>
               <VocabStudio
+                key={dashboard.plan.day}
+                plan={dashboard.plan}
+                quick={quick}
+                onStarted={() => setQuick(false)}
+                onPlan={(plan) =>
+                  setDashboard((prev) =>
+                    prev && prev.today === plan.day && prev.plan.version <= plan.version
+                      ? {
+                          ...prev,
+                          plan,
+                          todayStudiedCount: plan.learn,
+                          todayTargetWords: plan.candidates.slice(0, 8),
+                        }
+                      : prev,
+                  )
+                }
                 accent={accent}
                 isActive={activeTab === "vocab"}
                 initialInspectWord={inspectWord}
@@ -444,6 +486,7 @@ export function VerbaWorkspace() {
               }}
             >
               <ReadingGrammarLab
+                plan={dashboard?.plan}
                 accent={accent}
                 pendingGenerateWords={pendingGenWords}
                 onClearPendingGenerate={() => setPendingGenWords(null)}
@@ -463,6 +506,7 @@ export function VerbaWorkspace() {
               }}
             >
               <SpeakingStudio
+                plan={dashboard?.plan}
                 accent={accent}
                 speechRate={speechRate}
                 defaultAutoSpeak={autoSpeak}
@@ -485,7 +529,7 @@ export function VerbaWorkspace() {
             </div>
           )}
 
-          {visitedTabs.has("settings") && (
+          {visitedTabs.has("settings") && settings && (
             <div style={{ display: activeTab === "settings" ? "block" : "none" }}>
               <SettingsStudio
                 settings={settings}
@@ -512,6 +556,7 @@ export function VerbaWorkspace() {
               >
                 <Icon size={18} />
                 <span>{item.shortLabel}</span>
+                <TaskBadge tab={item.id} />
               </button>
             );
           })}
@@ -524,10 +569,7 @@ export function VerbaWorkspace() {
           onWordAdded={() => void refreshDashboard()}
           onInspectWord={handleInspectWord}
         />
-        <GlobalSelectionPopover
-          accent={accent}
-          onWordAdded={() => void refreshDashboard()}
-        />
+        <GlobalSelectionPopover accent={accent} onWordAdded={() => void refreshDashboard()} />
 
         <AnimatePresence>
           {((authChecked && requireAuth && !authUser) || showAuthModal) && (
@@ -538,13 +580,12 @@ export function VerbaWorkspace() {
                 setShowAuthModal(false);
                 window.location.reload();
               }}
-              onClose={
-                requireAuth && !authUser ? undefined : () => setShowAuthModal(false)
-              }
+              onClose={requireAuth && !authUser ? undefined : () => setShowAuthModal(false)}
             />
           )}
         </AnimatePresence>
       </div>
+    </TaskProvider>
     </ToastProvider>
   );
 }

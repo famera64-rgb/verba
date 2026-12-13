@@ -1,4 +1,5 @@
 "use client";
+import { useTaskTarget } from "./TaskProvider";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
@@ -17,6 +18,7 @@ import { speakEnglish } from "@/lib/speech";
 import type { ChatTurn } from "@/lib/types";
 import { FormattedAIText } from "./ui/FormattedAIText";
 import { ShinyText } from "./ui/ShinyText";
+import { ActionError } from "./ui/VerbaConfirm";
 import { useToast } from "./ToastProvider";
 
 interface UnifiedQAItem {
@@ -44,14 +46,25 @@ const QUICK_PROMPTS = [
 ];
 
 export function QANotesStudio({ accent }: QANotesStudioProps) {
-  const { pushToast } = useToast();
+  const { pushToast, confirmAction } = useToast();
   const [items, setItems] = useState<UnifiedQAItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
   const [activeUid, setActiveUid] = useState<string | null>(null);
   const [editingUid, setEditingUid] = useState<string | null>(null);
   const [editingTitle, setEditingTitle] = useState("");
-  const [input, setInput] = useState("");
+  const [drafts, setDrafts] = useState<Record<string,string>>({});
+  const key = activeUid ?? "new";
+  const input = drafts[key] ?? "";
+  const setInput = (text:string) => setDrafts(prev=>({...prev,[key]:text}));
+  const restore = (text:string) => setDrafts(prev=>prev[key] ? prev : {...prev,[key]:text});
+  const revision = useRef(0);
+  const loadSequence = useRef(0);
+  const latestQuery = useRef("");
+  function select(uid:string|null) {
+    revision.current++;
+    setActiveUid(uid);
+  }
 
   const handleRename = async (uid: string) => {
     const nextTitle = editingTitle.trim();
@@ -72,6 +85,8 @@ export function QANotesStudio({ accent }: QANotesStudioProps) {
   const endRef = useRef<HTMLDivElement | null>(null);
 
   const loadItems = useCallback(async (q = "", keepUid?: string | null) => {
+    const seq = ++loadSequence.current;
+    const start = revision.current;
     try {
       const url = q.trim()
         ? `/api/qa/history?q=${encodeURIComponent(q.trim())}`
@@ -80,8 +95,9 @@ export function QANotesStudio({ accent }: QANotesStudioProps) {
       if (res.ok) {
         const data = (await res.json()) as { items?: UnifiedQAItem[] };
         const list = data.items ?? [];
+        if(seq!==loadSequence.current)return;
         setItems(list);
-        if (keepUid !== undefined) {
+        if (start===revision.current && keepUid !== undefined) {
           setActiveUid(keepUid);
         }
       }
@@ -94,6 +110,13 @@ export function QANotesStudio({ accent }: QANotesStudioProps) {
     void loadItems();
   }, [loadItems]);
 
+  useTaskTarget("qa",task=>{
+    latestQuery.current="";
+    setQuery("");
+    select(task.target);
+    void loadItems("");
+  });
+
   const activeItem = items.find((i) => i.uid === activeUid) ?? null;
 
   useEffect(() => {
@@ -103,6 +126,7 @@ export function QANotesStudio({ accent }: QANotesStudioProps) {
   const handleSend = async (overrideText?: string) => {
     const q = (overrideText ?? input).trim();
     if (!q || sending) return;
+    const origin=revision.current;
     setSending(true);
     setInput("");
     try {
@@ -118,24 +142,34 @@ export function QANotesStudio({ accent }: QANotesStudioProps) {
       const data = (await res.json()) as { uid?: string; error?: string };
       if (!res.ok) {
         pushToast(data.error || "提问失败，请检查模型配置", "error");
-        setInput(q);
+        restore(q);
         return;
       }
-      await loadItems(query, data.uid ?? activeUid);
+      await loadItems(latestQuery.current, origin===revision.current ? data.uid ?? activeUid : undefined);
+    } catch {
+      restore(q);
+      pushToast("请核对问答记录后重试","error");
     } finally {
       setSending(false);
     }
   };
 
-  const handleDelete = async (uid: string) => {
-    const res = await apiFetch(`/api/qa/history?uid=${encodeURIComponent(uid)}`, {
-      method: "DELETE",
+  const handleDelete = (item: UnifiedQAItem) => {
+    const reading = item.kind === "reading";
+    confirmAction({
+      tone: "danger",
+      title: reading ? "删除这条难句笔记？" : "删除这条问答？",
+      subject: item.title,
+      detail: reading ? "难句本中的原笔记和相关对话也会一并删除，无法直接撤销。" : "此问答中的全部对话将被删除，无法直接撤销。",
+      action: reading ? "删除笔记" : "删除问答",
+      run: async () => {
+        const res = await apiFetch("/api/qa/history?uid=" + encodeURIComponent(item.uid), { method: "DELETE" });
+        if (!res.ok || !(await res.json()).ok) throw new ActionError("删除失败，请稍后重试。");
+        setItems(prev => prev.filter(i => i.uid !== item.uid));
+        if(activeUid===item.uid)select(null);
+        return reading ? "已删除难句笔记" : "已删除问答";
+      },
     });
-    if (res.ok) {
-      setItems((prev) => prev.filter((i) => i.uid !== uid));
-      if (activeUid === uid) setActiveUid(null);
-      pushToast("已删除该条问答", "info");
-    }
   };
 
   return (
@@ -189,6 +223,7 @@ export function QANotesStudio({ accent }: QANotesStudioProps) {
               type="text"
               value={query}
               onChange={(e) => {
+                latestQuery.current=e.target.value;
                 setQuery(e.target.value);
                 void loadItems(e.target.value);
               }}
@@ -219,7 +254,7 @@ export function QANotesStudio({ accent }: QANotesStudioProps) {
               return (
                 <div
                   key={item.uid}
-                  onClick={() => setActiveUid(item.uid)}
+                  onClick={() => select(item.uid)}
                   style={{
                     padding: "10px 11px",
                     borderRadius: 11,
@@ -318,7 +353,7 @@ export function QANotesStudio({ accent }: QANotesStudioProps) {
             whileHover={{ y: -1 }}
             whileTap={{ scale: 0.985 }}
             type="button"
-            onClick={() => setActiveUid(null)}
+            onClick={() => select(null)}
             style={{
               width: "100%",
               padding: "9px 12px",
@@ -377,7 +412,7 @@ export function QANotesStudio({ accent }: QANotesStudioProps) {
             </div>
             <button
               type="button"
-              onClick={() => void handleDelete(activeItem.uid)}
+              onClick={() => handleDelete(activeItem)}
               style={{
                 border: "1px solid var(--border-subtle)",
                 background: "#fff",

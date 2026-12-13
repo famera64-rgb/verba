@@ -76,14 +76,14 @@ class Client {
 function cleanupLocalTestUsers() {
   if (!IS_LOCAL || createdUserIds.length === 0) return;
   try {
-    const dbPath = path.join(process.cwd(), "data", "verba.db");
+    const dbPath = path.join(process.env.VERBA_DATA_DIR || path.join(process.cwd(), "data"), "verba.db");
     if (fs.existsSync(dbPath)) {
       const db = new DatabaseSync(dbPath);
       const del = db.prepare("DELETE FROM users WHERE id = ?");
       for (const uid of createdUserIds) {
         del.run(uid);
         for (const suffix of ["", "-wal", "-shm"]) {
-          const userDb = path.join(process.cwd(), "data", "users", `user_${uid}.db${suffix}`);
+          const userDb = path.join(process.env.VERBA_DATA_DIR || path.join(process.cwd(), "data"), "users", `user_${uid}.db${suffix}`);
           try {
             if (fs.existsSync(userDb)) fs.unlinkSync(userDb);
           } catch {

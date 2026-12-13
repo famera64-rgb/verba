@@ -1,3 +1,4 @@
+import { withTask } from "@/lib/task-server";
 import { NextRequest, NextResponse } from "next/server";
 import { withUserDb } from "@/lib/auth";
 import { getDb, mapSentenceNoteRow } from "@/lib/db";
@@ -123,7 +124,7 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
-  return withUserDb(async () => {
+  return withTask(request, async () => {
     try {
       const body = (await request.json()) as {
         // Archive mode (from GlobalSelectionPopover)

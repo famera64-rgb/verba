@@ -54,15 +54,12 @@ export function DailyOverview({
     );
   }
 
-  const vocabPct = Math.min(
-    100,
-    Math.round((data.todayStudiedCount / Math.max(1, data.dailyGoal)) * 100)
-  );
-  const vocabDone = data.todayStudiedCount >= data.dailyGoal;
+  const p = data.plan,
+    vocabDone = p.complete;
   const speakingDone = data.todaySpeakingTurns >= 3;
   const maxActivity = Math.max(
     5,
-    ...data.weeklyActivity.map((d) => d.words + d.speaking * 2 + d.sentences * 2)
+    ...data.weeklyActivity.map((d) => d.words + d.speaking * 2 + d.sentences * 2),
   );
   const targetWordStrings = data.todayTargetWords.slice(0, 8).map((w) => w.word);
 
@@ -70,7 +67,9 @@ export function DailyOverview({
     <div>
       <header className="page-header" style={{ marginBottom: 18 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <h1 className="page-title" style={{ fontSize: 22 }}>今日闭环</h1>
+          <h1 className="page-title" style={{ fontSize: 22 }}>
+            今日闭环
+          </h1>
           <span className="tag mono">{data.today}</span>
         </div>
 
@@ -131,15 +130,12 @@ export function DailyOverview({
                 尚未填入大模型 API Key（当前默认：{data.activeProviderName}）
               </div>
               <div style={{ fontSize: 13, color: "var(--ink-secondary)" }}>
-                填入你的 DeepSeek 或 Kimi Key 即可解锁 AI 短文生成、点句语法深挖与双轨纠错口语（未配置也可使用演示模式预览）。
+                填入你的 DeepSeek 或 Kimi Key 即可解锁 AI
+                短文生成、点句语法深挖与双轨纠错口语（未配置也可使用演示模式预览）。
               </div>
             </div>
           </div>
-          <button
-            type="button"
-            className="btn btn-dark btn-sm"
-            onClick={() => onNavigate("settings")}
-          >
+          <button type="button" className="btn btn-dark btn-sm" onClick={() => onNavigate("settings")}>
             去配置 DeepSeek / Kimi
           </button>
         </motion.div>
@@ -159,36 +155,40 @@ export function DailyOverview({
               </span>
             ) : (
               <span className="mono" style={{ color: "var(--ink-primary)" }}>
-                {data.todayStudiedCount}/{data.dailyGoal}
+                {p.checked ? "已打卡" : "进行中"}
               </span>
             )}
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <Layers size={19} color="var(--accent-text)" />
-            <h2 className="loop-step-title">输入今日核心词</h2>
+            <h2 className="loop-step-title">今日词汇</h2>
           </div>
-          <p className="loop-step-desc">
-            已掌握 {data.masteredWords} / {data.totalWords} 个雅思词；当前有{" "}
-            <strong>{data.dueReviewCount}</strong> 个词到达复习节点。
-          </p>
-          <div className="progress-track">
-            <motion.div
-              className="progress-fill"
-              initial={{ width: 0 }}
-              animate={{ width: `${vocabPct}%` }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            />
-          </div>
+          {(
+            [
+              ["复习", p.review, p.cap],
+              ["新词", p.learn, p.target],
+            ] as const
+          ).map(([name, n, m]) => (
+            <div key={name} style={{ marginBlock: 8, fontSize: 13 }}>
+              {name} · {m ? n + "/" + m : "暂无任务"}
+              <div className="progress-track">
+                <motion.div
+                  className="progress-fill"
+                  initial={{ width: 0 }}
+                  animate={{ width: Math.min(100, (n / Math.max(1, m)) * 100) + "%" }}
+                  transition={{ duration: 0.2 }}
+                />
+              </div>
+            </div>
+          ))}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span style={{ fontSize: 12.5, color: "var(--ink-muted)" }}>
-              SM-2 间隔重复记忆
-            </span>
+            <span style={{ fontSize: 12.5, color: "var(--ink-muted)" }}>SM-2 间隔重复记忆</span>
             <button
               type="button"
               className="btn btn-secondary btn-sm"
               onClick={() => onNavigate("vocab")}
             >
-              进入背词 <ArrowRight size={14} />
+              {vocabDone ? "查看成果" : "快速开始"} <ArrowRight size={14} />
             </button>
           </div>
         </motion.div>
@@ -224,11 +224,7 @@ export function DailyOverview({
             最近：{data.latestArticle?.title ?? "暂无文章"}
           </div>
           <div style={{ display: "flex", gap: 8, justifyContent: "flex-end" }}>
-            <button
-              type="button"
-              className="btn btn-ghost btn-sm"
-              onClick={() => onNavigate("reading")}
-            >
+            <button type="button" className="btn btn-ghost btn-sm" onClick={() => onNavigate("reading")}>
               去精读
             </button>
             <button
@@ -275,9 +271,7 @@ export function DailyOverview({
               type="button"
               id="btn-home-start-speaking"
               className="btn btn-dark btn-sm"
-              onClick={() =>
-                onStartTodaySpeaking(targetWordStrings, data.latestArticle?.id)
-              }
+              onClick={() => onStartTodaySpeaking(targetWordStrings.slice(0, 6))}
             >
               <Mic size={14} /> 用今日词开聊
             </button>
@@ -303,16 +297,12 @@ export function DailyOverview({
             }}
           >
             <div>
-              <h2 style={{ fontSize: 17, fontWeight: 750, letterSpacing: "-0.02em" }}>
-                今日词汇锚点
-              </h2>
+              <h2 style={{ fontSize: 17, fontWeight: 750, letterSpacing: "-0.02em" }}>今日词汇锚点</h2>
               <p style={{ fontSize: 13, color: "var(--ink-muted)", marginTop: 2 }}>
                 点击单词听发音或看详情，生成短文与口语练习会自动联动这些词。
               </p>
             </div>
-            <span className="tag tag-accent">
-              {data.todayTargetWords.length} 个词已锁定
-            </span>
+            <span className="tag tag-accent">{data.todayTargetWords.length} 个推荐词</span>
           </div>
 
           <div className="word-chip-cloud">

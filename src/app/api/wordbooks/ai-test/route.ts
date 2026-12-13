@@ -1,18 +1,7 @@
-import { withUserDb } from "@/lib/auth";
+import { withTask } from "@/lib/task-server";
 import { NextRequest, NextResponse } from "next/server";
-import {
-  addWordToWordbook,
-  getActiveWordbook,
-  getDb,
-  listWordbooks,
-  setActiveWordbook,
-} from "@/lib/db";
-import {
-  callLLM,
-  extractJSON,
-  hasConfiguredActiveProvider,
-  LLMConfigError,
-} from "@/lib/llm";
+import { addWordToWordbook, getActiveWordbook, getDb, listWordbooks } from "@/lib/db";
+import { callLLM, extractJSON, hasConfiguredActiveProvider, LLMConfigError } from "@/lib/llm";
 import type { WordExample } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -106,7 +95,10 @@ interface GeneratedWordItem {
   synonyms: string[];
 }
 
-function buildDemoTailoredBook(estimatedBand: string, goalTopic: string): {
+function buildDemoTailoredBook(
+  estimatedBand: string,
+  goalTopic: string,
+): {
   bookName: string;
   description: string;
   words: GeneratedWordItem[];
@@ -210,78 +202,78 @@ function buildDemoTailoredBook(estimatedBand: string, goalTopic: string): {
 }
 
 export async function POST(req: NextRequest) {
-  return withUserDb(async () => {
-  try {
-    const body = (await req.json()) as {
-      action?: "get_quiz" | "generate_book";
-      goalTopic?: string;
-      answers?: Array<{ questionId: number; selectedIndex: number }>;
-      demoMode?: boolean;
-    };
+  return withTask(req, async () => {
+    try {
+      const body = (await req.json()) as {
+        action?: "get_quiz" | "generate_book";
+        goalTopic?: string;
+        answers?: Array<{ questionId: number; selectedIndex: number }>;
+        demoMode?: boolean;
+      };
 
-    if (body.action === "get_quiz") {
-      return NextResponse.json({
-        questions: DIAGNOSTIC_QUIZ.map(({ id, word, band, prompt, options }) => ({
-          id,
-          word,
-          band,
-          prompt,
-          options,
-        })),
-      });
-    }
-
-    // Evaluate diagnostic quiz
-    const answers = body.answers ?? [];
-    let correctCount = 0;
-    const missedWords: string[] = [];
-
-    for (const q of DIAGNOSTIC_QUIZ) {
-      const ans = answers.find((a) => a.questionId === q.id);
-      if (ans && ans.selectedIndex === q.correctIndex) {
-        correctCount++;
-      } else {
-        missedWords.push(`${q.word} (${q.band})`);
+      if (body.action === "get_quiz") {
+        return NextResponse.json({
+          questions: DIAGNOSTIC_QUIZ.map(({ id, word, band, prompt, options }) => ({
+            id,
+            word,
+            band,
+            prompt,
+            options,
+          })),
+        });
       }
-    }
 
-    const scoreRatio = DIAGNOSTIC_QUIZ.length > 0 ? correctCount / DIAGNOSTIC_QUIZ.length : 0.5;
-    let estimatedBand = "Band 6.5";
-    let targetBand = "Band 7.0";
-    if (scoreRatio >= 0.85) {
-      estimatedBand = "Band 7.5";
-      targetBand = "Band 8.0";
-    } else if (scoreRatio >= 0.6) {
-      estimatedBand = "Band 7.0";
-      targetBand = "Band 7.5";
-    } else if (scoreRatio < 0.35) {
-      estimatedBand = "Band 6.0";
-      targetBand = "Band 6.5";
-    }
+      // Evaluate diagnostic quiz
+      const answers = body.answers ?? [];
+      let correctCount = 0;
+      const missedWords: string[] = [];
 
-    const goalTopic = body.goalTopic?.trim() || "IELTS Academic & Daily Fluency";
+      for (const q of DIAGNOSTIC_QUIZ) {
+        const ans = answers.find((a) => a.questionId === q.id);
+        if (ans && ans.selectedIndex === q.correctIndex) {
+          correctCount++;
+        } else {
+          missedWords.push(`${q.word} (${q.band})`);
+        }
+      }
 
-    let generated: {
-      bookName: string;
-      description: string;
-      words: GeneratedWordItem[];
-    };
-    let isDemo = false;
+      const scoreRatio = DIAGNOSTIC_QUIZ.length > 0 ? correctCount / DIAGNOSTIC_QUIZ.length : 0.5;
+      let estimatedBand = "Band 6.5";
+      let targetBand = "Band 7.0";
+      if (scoreRatio >= 0.85) {
+        estimatedBand = "Band 7.5";
+        targetBand = "Band 8.0";
+      } else if (scoreRatio >= 0.6) {
+        estimatedBand = "Band 7.0";
+        targetBand = "Band 7.5";
+      } else if (scoreRatio < 0.35) {
+        estimatedBand = "Band 6.0";
+        targetBand = "Band 6.5";
+      }
 
-    if (!hasConfiguredActiveProvider() && body.demoMode) {
-      generated = buildDemoTailoredBook(targetBand, goalTopic);
-      isDemo = true;
-    } else {
-      const raw = await callLLM(
-        [
-          {
-            role: "system",
-            content:
-              "You are an expert IELTS curriculum designer. Generate a personalized vocabulary wordbook tailored to the learner's diagnostic test results. Return ONLY valid JSON.",
-          },
-          {
-            role: "user",
-            content: `Learner diagnostic result:
+      const goalTopic = body.goalTopic?.trim() || "IELTS Academic & Daily Fluency";
+
+      let generated: {
+        bookName: string;
+        description: string;
+        words: GeneratedWordItem[];
+      };
+      let isDemo = false;
+
+      if (!hasConfiguredActiveProvider() && body.demoMode) {
+        generated = buildDemoTailoredBook(targetBand, goalTopic);
+        isDemo = true;
+      } else {
+        const raw = await callLLM(
+          [
+            {
+              role: "system",
+              content:
+                "You are an expert IELTS curriculum designer. Generate a personalized vocabulary wordbook tailored to the learner's diagnostic test results. Return ONLY valid JSON.",
+            },
+            {
+              role: "user",
+              content: `Learner diagnostic result:
 - Score: ${correctCount}/${DIAGNOSTIC_QUIZ.length} (Estimated current level: ${estimatedBand}, Target level: ${targetBand})
 - Missed words: ${missedWords.length > 0 ? missedWords.join(", ") : "None"}
 - Learning focus / topic: ${goalTopic}
@@ -308,33 +300,36 @@ Return ONLY valid JSON:
     }
   ]
 }`,
-          },
-        ],
-        { jsonMode: true, temperature: 0.6, maxTokens: 2400 }
-      );
+            },
+          ],
+          { jsonMode: true, temperature: 0.6, maxTokens: 2400 },
+        );
 
-      generated = extractJSON<{
-        bookName: string;
-        description: string;
-        words: GeneratedWordItem[];
-      }>(raw);
-    }
+        generated = extractJSON<{
+          bookName: string;
+          description: string;
+          words: GeneratedWordItem[];
+        }>(raw);
+      }
 
-    const db = getDb();
-    const bookRes = db
-      .prepare(
-        `INSERT INTO wordbooks (name, description, source_type, level, is_active)
-         VALUES (?, ?, 'ai', ?, 0)`
-      )
-      .run(
-        generated.bookName?.trim() || `AI 定制 · ${targetBand} 专属词书`,
-        generated.description?.trim() || `根据摸底测试 (${correctCount}/${DIAGNOSTIC_QUIZ.length}) 生成。`,
-        targetBand
-      );
-    const wordbookId = Number(bookRes.lastInsertRowid);
+      const db = getDb();
+      db.exec("SAVEPOINT generate_book");
+      try {
+        const bookRes = db
+          .prepare(
+            `INSERT INTO wordbooks (name, description, source_type, level, is_active)
+         VALUES (?, ?, 'ai', ?, 0)`,
+          )
+          .run(
+            generated.bookName?.trim() || `AI 定制 · ${targetBand} 专属词书`,
+            generated.description?.trim() ||
+              `根据摸底测试 (${correctCount}/${DIAGNOSTIC_QUIZ.length}) 生成。`,
+            targetBand,
+          );
+        const wordbookId = Number(bookRes.lastInsertRowid);
 
-    const findWord = db.prepare("SELECT id FROM words WHERE LOWER(word) = LOWER(?)");
-    const insertWord = db.prepare(`
+        const findWord = db.prepare("SELECT id FROM words WHERE LOWER(word) = LOWER(?)");
+        const insertWord = db.prepare(`
       INSERT INTO words (
         word, phonetic, part_of_speech, meaning_zh, meaning_en,
         topic, band, collocations_json, examples_json, synonyms_json,
@@ -342,58 +337,60 @@ Return ONLY valid JSON:
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', 1)
     `);
 
-    for (const item of generated.words ?? []) {
-      const w = item.word?.trim().toLowerCase();
-      if (!w) continue;
-      const existing = findWord.get(w) as { id: number } | undefined;
-      let wordId: number;
-      if (existing) {
-        wordId = existing.id;
-      } else {
-        const r = insertWord.run(
-          w,
-          item.phonetic ?? "",
-          item.partOfSpeech ?? "",
-          item.meaningZh ?? "",
-          item.meaningEn ?? "",
-          item.topic ?? goalTopic,
-          item.band ?? targetBand,
-          JSON.stringify(item.collocations ?? []),
-          JSON.stringify(item.examples ?? []),
-          JSON.stringify(item.synonyms ?? [])
+        for (const item of generated.words ?? []) {
+          const w = item.word?.trim().toLowerCase();
+          if (!w) continue;
+          const existing = findWord.get(w) as { id: number } | undefined;
+          let wordId: number;
+          if (existing) {
+            wordId = existing.id;
+          } else {
+            const r = insertWord.run(
+              w,
+              item.phonetic ?? "",
+              item.partOfSpeech ?? "",
+              item.meaningZh ?? "",
+              item.meaningEn ?? "",
+              item.topic ?? goalTopic,
+              item.band ?? targetBand,
+              JSON.stringify(item.collocations ?? []),
+              JSON.stringify(item.examples ?? []),
+              JSON.stringify(item.synonyms ?? []),
+            );
+            wordId = Number(r.lastInsertRowid);
+          }
+          addWordToWordbook(wordbookId, wordId, db);
+        }
+
+        // Generating a book must never switch an ongoing study session.
+        const wordbooks = listWordbooks(db);
+        const activeWordbook = getActiveWordbook(db);
+
+        const response = NextResponse.json(
+          {
+            estimatedBand,
+            targetBand,
+            correctCount,
+            totalQuestions: DIAGNOSTIC_QUIZ.length,
+            wordbookId,
+            wordbooks,
+            activeWordbook,
+            isDemo,
+          },
+          { status: 201 },
         );
-        wordId = Number(r.lastInsertRowid);
+        db.exec("RELEASE generate_book");
+        return response;
+      } catch (error) {
+        db.exec("ROLLBACK TO generate_book; RELEASE generate_book");
+        throw error;
       }
-      addWordToWordbook(wordbookId, wordId, db);
+    } catch (err) {
+      if (err instanceof LLMConfigError && err.code === "NO_API_KEY") {
+        return NextResponse.json({ error: err.message, code: "NO_API_KEY" }, { status: 400 });
+      }
+      const msg = err instanceof Error ? err.message : "AI 生成单词书失败";
+      return NextResponse.json({ error: msg }, { status: 500 });
     }
-
-    setActiveWordbook(wordbookId, db);
-    const wordbooks = listWordbooks(db);
-    const activeWordbook = getActiveWordbook(db);
-
-    return NextResponse.json(
-      {
-        estimatedBand,
-        targetBand,
-        correctCount,
-        totalQuestions: DIAGNOSTIC_QUIZ.length,
-        wordbookId,
-        wordbooks,
-        activeWordbook,
-        isDemo,
-      },
-      { status: 201 }
-    );
-  } catch (err) {
-    if (err instanceof LLMConfigError && err.code === "NO_API_KEY") {
-      return NextResponse.json(
-        { error: err.message, code: "NO_API_KEY" },
-        { status: 400 }
-      );
-    }
-    const msg = err instanceof Error ? err.message : "AI 生成单词书失败";
-    return NextResponse.json({ error: msg }, { status: 500 });
-  }
-
   });
 }

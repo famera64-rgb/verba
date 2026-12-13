@@ -1,4 +1,7 @@
 "use client";
+import { useTaskTarget, useMediaBoundary } from "./TaskProvider";
+import {WordPicker} from "./ui/WordPicker";
+import type {StudyPlan} from "@/lib/study";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -8,7 +11,7 @@ import {
   BookMarked,
   Check,
   ChevronLeft,
-  ChevronRight,
+
   FilePlus2,
   GripHorizontal,
   History,
@@ -38,11 +41,13 @@ import {
   stopSpeaking,
 } from "@/lib/speech";
 import type { Article, SentenceNote } from "@/lib/types";
+import { ActionError } from "./ui/VerbaConfirm";
 import { useToast } from "./ToastProvider";
 import { FormattedAIText } from "./ui/FormattedAIText";
 import { VerbaSelect } from "./ui/VerbaSelect";
 
 interface ReadingGrammarLabProps {
+  plan?:StudyPlan;
   accent: "en-GB" | "en-US";
   pendingGenerateWords?: string[] | null;
   onClearPendingGenerate?: () => void;
@@ -65,7 +70,7 @@ const QUICK_GRAMMAR_QUESTIONS = [
   "能不能给一个日常口语里的简化说法？",
 ];
 
-export function ReadingGrammarLab({
+export function ReadingGrammarLab({plan,
   accent,
   pendingGenerateWords,
   onClearPendingGenerate,
@@ -74,10 +79,10 @@ export function ReadingGrammarLab({
   onOpenSettings,
   onReaderModeChange,
 }: ReadingGrammarLabProps) {
-  const { pushToast } = useToast();
+  const { pushToast, confirmAction } = useToast();
 
   const [articles, setArticles] = useState<Article[]>([]);
-  const [activeArticleId, setActiveArticleId] = useState<number | null>(null);
+  const [activeArticleId, commitArticle] = useState<number | null>(null);
   const [loadingArticles, setLoadingArticles] = useState(true);
 
   // Reading interaction mode: 'sentence' (click sentence for grammar) vs 'word' (click word to look up)
@@ -120,12 +125,28 @@ export function ReadingGrammarLab({
   const [proseFontSize, setProseFontSize] = useState(17);
 
   // Selected sentence & AI analysis
-  const [selectedSentence, setSelectedSentence] = useState<string | null>(null);
-  const [activeNote, setActiveNote] = useState<SentenceNote | null>(null);
+  const [selectedSentence, commitSentence] = useState<string | null>(null);
   const [analyzing, setAnalyzing] = useState(false);
+  const subject = useRef(0);
+  const articleLoad = useRef(0);
+  const setSelectedSentence = useCallback((text:string|null) => {
+    subject.current++;
+    setAnalyzing(false);
+    commitSentence(text);
+  },[]);
+  const setActiveArticleId = useCallback((id:number|null) => {
+    subject.current++;
+    commitArticle(id);
+  },[]);
+  const [activeNote, setActiveNote] = useState<SentenceNote | null>(null);
 
   // Follow-up Q&A on selected sentence
-  const [qaInput, setQaInput] = useState("");
+  const [questions,setQuestions] = useState<Record<string,string>>({});
+  const questionKey=JSON.stringify([activeArticleId,selectedSentence]);
+  const qaInput=questions[questionKey]??"";
+  const setQaInput=(text: React.SetStateAction<string>)=>setQuestions(prev=>({
+    ...prev,[questionKey]:typeof text==="function"?text(prev[questionKey]??""):text
+  }));
   const [qaBusy, setQaBusy] = useState(false);
 
   // Instant word lookup floating card (pinnable & draggable)
@@ -149,23 +170,10 @@ export function ReadingGrammarLab({
   const [genCustomTopicOpen, setGenCustomTopicOpen] = useState(false);
   const [genBand, setGenBand] = useState("B2");
   const [genWordCount, setGenWordCount] = useState<"150" | "280" | "450">("280");
-  const [selectedGenWords, setSelectedGenWords] = useState<string[]>([]);
-  const [availableGenWords, setAvailableGenWords] = useState<string[]>([]);
-  const [genWordsText, setGenWordsText] = useState("");
-  const [genBusy, setGenBusy] = useState(false);
-
-  useEffect(() => {
-    if (!genOpen) return;
-    apiFetch("/api/vocab?limit=16")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data: { words?: Array<{ word: string }> } | null) => {
-        if (data?.words && data.words.length > 0) {
-          setAvailableGenWords(data.words.slice(0, 14).map((w) => w.word));
-        }
-      })
-      .catch(() => {});
-  }, [genOpen]);
-
+  const [manual,setManual]=useState<string[]|null>(null);
+  const [genWordsText,setGenWordsText]=useState("");
+  const [genBusy,setGenBusy]=useState(false);
+  const selectedGenWords=manual??(plan?.candidates??[]).slice(0,genWordCount==="450"?8:6).map(w=>w.word);
   const [pasteOpen, setPasteOpen] = useState(false);
   const [pasteTitle, setPasteTitle] = useState("");
   const [pasteContent, setPasteContent] = useState("");
@@ -175,14 +183,16 @@ export function ReadingGrammarLab({
   const [bookmarkedNotes, setBookmarkedNotes] = useState<SentenceNote[]>([]);
 
   const fetchArticles = useCallback(async () => {
-    setLoadingArticles(true);
+    const seq = ++articleLoad.current;
+
     try {
       const res = await apiFetch("/api/articles");
       const data = (await res.json()) as { articles: Article[] };
       const list = data.articles ?? [];
+      if(seq!==articleLoad.current)return;
       setArticles(list);
       if (list.length > 0) {
-        setActiveArticleId((prev) => prev ?? list[0].id);
+        commitArticle((prev) => prev ?? list[0].id);
       }
     } catch {
       pushToast("加载文章列表失败", "error");
@@ -205,6 +215,36 @@ export function ReadingGrammarLab({
       // ignore
     }
   }, []);
+
+  const visible = useTaskTarget("reading",async task=>{
+    if(!task.target)return;
+    const ticket=++subject.current;
+    await fetchArticles();
+    if(ticket!==subject.current)return;
+    setGenOpen(false);
+    if(task.kind==="article"){
+      setActiveArticleId(Number(task.target));
+      setSelectedSentence(null);
+      setActiveNote(null);
+      setReadingView("reader");
+    }else{
+      const res=await apiFetch("/api/grammar/notes");
+      if(!res.ok)return;
+      const notes=(await res.json()).notes as SentenceNote[];
+      if(ticket!==subject.current)return;
+      const note=notes.find(n=>n.id===Number(task.target));
+      if(!note){pushToast("请在问答记录中查看解析","info");return}
+      if(note.articleId)setActiveArticleId(note.articleId);
+      setReadingView("reader");
+      setPanelOpen(true);setPanelTab("current");
+      setSelectedSentence(note.sentence);setActiveNote(note);
+    }
+  });
+  const mediaEpoch=useMediaBoundary(visible,()=>{
+    readingSessionRef.current++;
+    setAudioVisible(false);setAudioPaused(false);setReadingSentence(null);
+    stopSpeaking();
+  });
 
   // Stop speech on unmount
   useEffect(() => {
@@ -269,15 +309,15 @@ export function ReadingGrammarLab({
   };
 
   useEffect(() => {
-    void fetchArticles();
-    void fetchBookmarkedNotes();
+    let active=true;
+    queueMicrotask(()=>{if(active){void fetchArticles();void fetchBookmarkedNotes()}});
+    return ()=>{active=false};
   }, [fetchArticles, fetchBookmarkedNotes]);
 
   // Handle cross-tab trigger ("用今日词生成短文")
   useEffect(() => {
-    if (pendingGenerateWords && pendingGenerateWords.length > 0) {
-      setGenWordsText(pendingGenerateWords.join(", "));
-      setGenOpen(true);
+    if (pendingGenerateWords) {
+      queueMicrotask(()=>{setManual(null);setGenWordsText("");setGenOpen(true)});
       onClearPendingGenerate?.();
     }
   }, [pendingGenerateWords, onClearPendingGenerate]);
@@ -298,19 +338,16 @@ export function ReadingGrammarLab({
     });
   }, [articles, librarySourceFilter, libraryBandFilter, librarySearch]);
 
-  const activeArticle = useMemo(
-    () => articles.find((a) => a.id === activeArticleId) ?? articles[0] ?? null,
-    [articles, activeArticleId]
-  );
+  const activeArticle=articles.find(a=>a.id===activeArticleId)??articles[0]??null;
 
-  const targetWordRegex = useMemo(() => {
+  const targetWordRegex = (() => {
     if (!activeArticle || activeArticle.targetWords.length === 0) return null;
     const escaped = activeArticle.targetWords
       .map((w) => w.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
       .filter(Boolean);
     if (escaped.length === 0) return null;
     return new RegExp(`\\b(${escaped.join("|")})(?:s|es|ed|d|ing)?\\b`, "gi");
-  }, [activeArticle]);
+  })();
 
   const analyzeSentence = async (
     sentence: string,
@@ -320,6 +357,8 @@ export function ReadingGrammarLab({
     setPanelOpen(true);
     setPanelTab("current");
     setSelectedSentence(sentence);
+    const owner=subject.current;
+    setActiveNote(null);
     setAnalyzing(true);
     try {
       const res = await apiFetch("/api/grammar/analyze", {
@@ -339,6 +378,7 @@ export function ReadingGrammarLab({
         code?: string;
         isDemo?: boolean;
       };
+      if(owner!==subject.current)return null;
       if (!res.ok) {
         if (data.code === "NO_API_KEY") {
           setActiveNote(null);
@@ -352,7 +392,7 @@ export function ReadingGrammarLab({
         return null;
       }
       if (data.note) {
-        setActiveNote(data.note);
+        if(owner===subject.current)setActiveNote(data.note);
         void fetchBookmarkedNotes();
         onDataChanged();
         return data.note;
@@ -362,7 +402,7 @@ export function ReadingGrammarLab({
       pushToast("网络异常，解析失败", "error");
       return null;
     } finally {
-      setAnalyzing(false);
+      if(owner===subject.current)setAnalyzing(false);
     }
   };
 
@@ -378,6 +418,7 @@ export function ReadingGrammarLab({
         if (note && detail.question?.trim()) {
           setQaBusy(true);
           try {
+            const owner=subject.current;
             const res = await apiFetch("/api/grammar/ask", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
@@ -389,7 +430,7 @@ export function ReadingGrammarLab({
             });
             const data = (await res.json()) as { note?: SentenceNote; error?: string };
             if (res.ok && data.note) {
-              setActiveNote(data.note);
+              if(owner===subject.current)setActiveNote(data.note);
             }
           } finally {
             setQaBusy(false);
@@ -416,6 +457,7 @@ export function ReadingGrammarLab({
     if (note && question) {
       setQaBusy(true);
       try {
+        const owner=subject.current;
         const res = await apiFetch("/api/grammar/ask", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -427,7 +469,7 @@ export function ReadingGrammarLab({
         });
         const data = (await res.json()) as { note?: SentenceNote; error?: string };
         if (res.ok && data.note) {
-          setActiveNote(data.note);
+          if(owner===subject.current)setActiveNote(data.note);
         } else if (data.error) {
           pushToast(data.error, "error");
         }
@@ -442,6 +484,7 @@ export function ReadingGrammarLab({
     if (!q || qaBusy) return;
     setQaBusy(true);
     setQaInput("");
+    let answered=false;
     try {
       let targetNote = activeNote;
       if (!targetNote && activeArticle) {
@@ -453,6 +496,7 @@ export function ReadingGrammarLab({
       }
       if (!targetNote) return;
 
+      const owner=subject.current;
       const res = await apiFetch("/api/grammar/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -480,9 +524,11 @@ export function ReadingGrammarLab({
         return;
       }
       if (data.note) {
-        setActiveNote(data.note);
+        answered=true;
+        if(owner===subject.current)setActiveNote(data.note);
       }
     } finally {
+      if(!answered)setQaInput(prev=>prev||q);
       setQaBusy(false);
     }
   };
@@ -490,6 +536,7 @@ export function ReadingGrammarLab({
   const handleToggleBookmark = async () => {
     if (!activeNote) return;
     const nextState = !activeNote.isBookmarked;
+    const owner=subject.current;
     const res = await apiFetch("/api/grammar/notes", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -497,7 +544,7 @@ export function ReadingGrammarLab({
     });
     const data = (await res.json()) as { note?: SentenceNote };
     if (data.note) {
-      setActiveNote(data.note);
+      if(owner===subject.current)setActiveNote(data.note);
       void fetchBookmarkedNotes();
       onDataChanged();
       pushToast(nextState ? "已收藏至难句本" : "已取消收藏", nextState ? "success" : "info");
@@ -569,6 +616,8 @@ export function ReadingGrammarLab({
   };
 
   const handleGenerateArticle = async (demoMode = false) => {
+    const origin=mediaEpoch();
+    const owner=subject.current;
     setGenBusy(true);
     try {
       const extraWords = genWordsText
@@ -605,11 +654,10 @@ export function ReadingGrammarLab({
         return;
       }
       if (data.article) {
-        setArticles((prev) => [data.article!, ...prev]);
-        setActiveArticleId(data.article.id);
-        setSelectedSentence(null);
-        setActiveNote(null);
-        setGenOpen(false);
+        articleLoad.current++;
+        setArticles((prev) => [data.article!, ...prev.filter(a=>a.id!==data.article!.id)]);
+        if(owner===subject.current)setGenOpen(false);
+        if(origin!==mediaEpoch()){onDataChanged();return;}
         onDataChanged();
         pushToast(
           data.isDemo
@@ -655,18 +703,26 @@ export function ReadingGrammarLab({
     }
   };
 
-  const handleDeleteArticle = async (id: number) => {
-    await apiFetch(`/api/articles/${id}`, { method: "DELETE" });
-    setArticles((prev) => {
-      const next = prev.filter((a) => a.id !== id);
-      if (activeArticleId === id) {
-        setActiveArticleId(next[0]?.id ?? null);
-        setSelectedSentence(null);
-        setActiveNote(null);
-      }
-      return next;
+  const handleDeleteArticle = (article: Article) => {
+    const { id } = article;
+    confirmAction({
+      tone: "danger",
+      title: "删除这篇文章？",
+      subject: article.title,
+      detail: "文章将从文章库移除，删除后无法直接撤销。",
+      action: "删除文章",
+      run: async () => {
+        const res = await apiFetch("/api/articles/" + id, { method: "DELETE" });
+        if (!res.ok || !(await res.json()).ok) throw new ActionError("文章删除失败，请稍后重试。");
+        setArticles(prev => prev.filter(item => item.id !== id));
+        if (activeArticleId === id) {
+          setActiveArticleId(articles.find(item => item.id !== id)?.id ?? null);
+          setSelectedSentence(null);
+          setActiveNote(null);
+        }
+        return "文章已移除";
+      },
     });
-    pushToast("文章已移除", "info");
   };
 
   const renderSentenceTokens = (sentence: string) => {
@@ -674,8 +730,8 @@ export function ReadingGrammarLab({
     const parts: React.ReactNode[] = [];
     let lastIndex = 0;
     let match: RegExpExecArray | null;
-    targetWordRegex.lastIndex = 0;
-    while ((match = targetWordRegex.exec(sentence)) !== null) {
+    const matches=new RegExp(targetWordRegex);
+    while ((match = matches.exec(sentence)) !== null) {
       if (match.index > lastIndex) {
         parts.push(sentence.slice(lastIndex, match.index));
       }
@@ -733,7 +789,7 @@ export function ReadingGrammarLab({
                 type="button"
                 id="btn-open-generate-article"
                 className="btn btn-accent"
-                onClick={() => setGenOpen(true)}
+                onClick={() => {setManual(null);setGenWordsText("");setGenOpen(true)}}
               >
                 <Sparkles size={15} /> AI 生成短文
               </button>
@@ -852,7 +908,7 @@ export function ReadingGrammarLab({
                         aria-label="删除文章"
                         onClick={(e) => {
                           e.stopPropagation();
-                          void handleDeleteArticle(art.id);
+                          handleDeleteArticle(art);
                         }}
                       >
                         <Trash2 size={14} />
@@ -1709,6 +1765,8 @@ export function ReadingGrammarLab({
                   >
                     <BookMarked size={13} /> 难句本
                   </button>
+                  <button type="button" className="dock-icon-btn" onClick={()=>setClickMode(v=>v==="word"?"sentence":"word")}>{clickMode==="word"?"点词":"点句"}</button>
+                  <button type="button" className="dock-icon-btn" onClick={()=>onStartSpeakingFromArticle(activeArticle)}><Mic size={14}/>练口语</button>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -2061,39 +2119,7 @@ export function ReadingGrammarLab({
 
               <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
                 <div>
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
-                    <label style={{ fontSize: 13, fontWeight: 650 }}>
-                      选择融入的词汇（不选则自动用今日已学词）
-                    </label>
-                    {selectedGenWords.length > 0 && (
-                      <span style={{ fontSize: 11.5, color: "var(--accent)", fontWeight: 600 }}>
-                        已选 {selectedGenWords.length} 词
-                      </span>
-                    )}
-                  </div>
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 8 }}>
-                    {(availableGenWords.length > 0
-                      ? availableGenWords
-                      : ["sustainable", "ubiquitous", "mitigate", "foster", "resilience", "pragmatic"]
-                    ).map((w) => {
-                      const selected = selectedGenWords.includes(w);
-                      return (
-                        <button
-                          key={w}
-                          type="button"
-                          className={`filter-pill ${selected ? "active" : ""}`}
-                          style={{ fontSize: 12, padding: "4px 10px" }}
-                          onClick={() =>
-                            setSelectedGenWords((prev) =>
-                              selected ? prev.filter((item) => item !== w) : [...prev, w]
-                            )
-                          }
-                        >
-                          {selected ? `✓ ${w}` : w}
-                        </button>
-                      );
-                    })}
-                  </div>
+                  <WordPicker items={plan?.candidates??[]} selection={selectedGenWords} change={v=>{setManual(v);if(!v.length)setGenWordsText("")}} reset={()=>{setManual(null);setGenWordsText("")}}/>
                   <input
                     className="input"
                     style={{ fontSize: 12.5, padding: "7px 11px" }}

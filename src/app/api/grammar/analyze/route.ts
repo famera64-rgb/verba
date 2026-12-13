@@ -1,4 +1,4 @@
-import { withUserDb } from "@/lib/auth";
+import { withTask } from "@/lib/task-server";
 import { NextRequest, NextResponse } from "next/server";
 import {
   getDb,
@@ -19,7 +19,7 @@ import type { SentenceAnalysis } from "@/lib/types";
 export const dynamic = "force-dynamic";
 
 export async function POST(req: NextRequest) {
-  return withUserDb(async () => {
+  return withTask(req, async () => {
   try {
     const body = (await req.json()) as {
       articleId?: number | null;

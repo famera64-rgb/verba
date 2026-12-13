@@ -1,31 +1,31 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, CheckCircle2, Headphones, RotateCcw, Volume2 } from "lucide-react";
-import { speakEnglish, stopSpeaking } from "@/lib/speech";
+import { ArrowLeft, CheckCircle2, Headphones, RotateCcw } from "lucide-react";
+import { stopSpeaking } from "@/lib/speech";
 import type { VocabWord } from "@/lib/types";
-import { SpellingEngine } from "./ui/SpellingEngine";
+import { ReviewInput } from "./ReviewInput";
 import { VerbaSelect } from "./ui/VerbaSelect";
 
 interface DictationModalProps {
+  active?: boolean;
   open: boolean;
   onClose: () => void;
   accent: "en-GB" | "en-US";
   todayWords: VocabWord[];
   allWords: VocabWord[];
   initialScope?: string; // 'today' | '0' | '1' ...
-  onMarkMistake?: (word: VocabWord) => void;
 }
 
 export function DictationModal({
+  active = true,
   open,
   onClose,
   accent,
   todayWords,
   allWords,
   initialScope = "today",
-  onMarkMistake,
 }: DictationModalProps) {
   const [scope, setScope] = useState(initialScope);
   const [repeatCount, setRepeatCount] = useState("2");
@@ -33,22 +33,8 @@ export function DictationModal({
   const [index, setIndex] = useState(0);
   const [results, setResults] = useState<Array<{ word: VocabWord; clean: boolean }>>([]);
   const [finished, setFinished] = useState(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const playTokenRef = useRef(0);
 
-  useEffect(() => {
-    if (open) {
-      setScope(initialScope);
-      setIndex(0);
-      setResults([]);
-      setFinished(false);
-    } else {
-      playTokenRef.current += 1;
-      stopSpeaking();
-      if (timerRef.current) clearTimeout(timerRef.current);
-    }
-  }, [open, initialScope]);
-
+  useEffect(() => () => stopSpeaking(), []);
   const scopeOptions = useMemo(() => {
     const opts = [{ value: "today", label: `今日单词 (${todayWords.length})` }];
     const unitSize = 50;
@@ -68,63 +54,32 @@ export function DictationModal({
     return allWords.slice(unitIdx * 50, (unitIdx + 1) * 50);
   }, [scope, todayWords, allWords]);
 
-  const currentWord = targetList[index] ?? null;
-
-  const playCurrentWord = useCallback(
-    (wordText: string) => {
-      const token = ++playTokenRef.current;
-      stopSpeaking();
-      if (timerRef.current) clearTimeout(timerRef.current);
-
-      const repeats = Math.max(1, Number(repeatCount) || 2);
-      const gapMs = Math.max(500, Math.round((Number(intervalSec) || 1.5) * 1000));
-
-      const speakRound = (remaining: number) => {
-        if (playTokenRef.current !== token) return;
-        speakEnglish(wordText, {
-          accent,
-          onEnd: () => {
-            if (playTokenRef.current !== token) return;
-            if (remaining > 1) {
-              timerRef.current = setTimeout(() => speakRound(remaining - 1), gapMs);
-            }
-          },
-        });
-      };
-
-      speakRound(repeats);
-    },
-    [accent, repeatCount, intervalSec]
-  );
-
-  // Auto-read whenever currentWord changes
-  useEffect(() => {
-    if (!open || finished || !currentWord) return;
-    playCurrentWord(currentWord.word);
-    return () => {
-      playTokenRef.current += 1;
-      stopSpeaking();
-      if (timerRef.current) clearTimeout(timerRef.current);
-    };
-  }, [open, finished, currentWord, playCurrentWord]);
+  const [retry, setRetry] = useState<VocabWord[]>([]);
+  const list = retry.length ? retry : targetList;
+  const currentWord = list[index] ?? null;
 
   const handleWordComplete = useCallback(
     (hadMistake: boolean) => {
       if (!currentWord) return;
-      if (hadMistake) {
-        onMarkMistake?.(currentWord);
-      }
-      setResults((prev) => [...prev, { word: currentWord, clean: !hadMistake }]);
 
-      setTimeout(() => {
-        if (index + 1 < targetList.length) {
-          setIndex((i) => i + 1);
-        } else {
-          setFinished(true);
-        }
-      }, 650);
+      const next = [...results, { word: currentWord, clean: !hadMistake }];
+      if (!retry.length) setResults(next);
+
+      if (index + 1 < list.length) {
+        setIndex((i) => i + 1);
+      } else {
+        const mistakes = next.filter((x) => !x.clean).map((x) => x.word);
+        if (!retry.length && mistakes.length) {
+          for (let i = mistakes.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [mistakes[i], mistakes[j]] = [mistakes[j], mistakes[i]];
+          }
+          setRetry(mistakes);
+          setIndex(0);
+        } else setFinished(true);
+      }
     },
-    [currentWord, index, targetList.length, onMarkMistake]
+    [currentWord, index, list.length, results, retry.length],
   );
 
   if (!open) return null;
@@ -161,16 +116,20 @@ export function DictationModal({
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <button
-              type="button"
-              className="btn btn-ghost btn-sm"
-              onClick={onClose}
-            >
+            <button type="button" className="btn btn-ghost btn-sm" onClick={onClose}>
               <ArrowLeft size={15} /> 退出听写
             </button>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 6, fontWeight: 800, fontSize: 15 }}>
+            <div
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 6,
+                fontWeight: 800,
+                fontSize: 15,
+              }}
+            >
               <Headphones size={16} style={{ color: "var(--accent-text)" }} />
-              听写专注模式
+              自由听写 · 不计任务
             </div>
           </div>
 
@@ -183,6 +142,7 @@ export function DictationModal({
                 setScope(v);
                 setIndex(0);
                 setResults([]);
+                setRetry([]);
                 setFinished(false);
               }}
               ariaLabel="选择听写范围"
@@ -243,7 +203,7 @@ export function DictationModal({
               <CheckCircle2 size={42} style={{ color: "var(--accent-text)", marginBottom: 10 }} />
               <h2 style={{ fontSize: 22, fontWeight: 800 }}>听写完成！</h2>
               <p style={{ fontSize: 14, color: "var(--ink-secondary)", marginTop: 6 }}>
-                共听写 <strong>{results.length}</strong> 词，一次拼对{" "}
+                首轮共听写 <strong>{results.length}</strong> 词，一次拼对{" "}
                 <strong style={{ color: "var(--accent-text)" }}>{cleanCount}</strong> 词（正确率{" "}
                 {results.length > 0 ? Math.round((cleanCount / results.length) * 100) : 100}%）
               </p>
@@ -254,6 +214,7 @@ export function DictationModal({
                   onClick={() => {
                     setIndex(0);
                     setResults([]);
+                    setRetry([]);
                     setFinished(false);
                   }}
                 >
@@ -266,44 +227,37 @@ export function DictationModal({
             </motion.div>
           ) : currentWord ? (
             <div
-              className="surface-card"
               style={{
-                maxWidth: 620,
+                maxWidth: 820,
                 width: "100%",
-                padding: "36px 32px",
+                padding: "6px",
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
                 gap: 20,
               }}
             >
-              <div style={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <div
+                style={{
+                  width: "100%",
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
+              >
                 <span className="mono" style={{ fontSize: 12.5, color: "var(--ink-muted)" }}>
-                  第 {index + 1} / {targetList.length} 词
+                  {retry.length ? "错词强化 · " : ""}第 {index + 1} / {list.length} 词
                 </span>
-                <button
-                  type="button"
-                  className="btn btn-soft-accent btn-sm"
-                  onClick={() => playCurrentWord(currentWord.word)}
-                >
-                  <Volume2 size={14} /> 重听一遍
-                </button>
               </div>
-
-              <div style={{ textAlign: "center" }}>
-                <div style={{ fontSize: 18, fontWeight: 700, color: "var(--ink-primary)" }}>
-                  {currentWord.meaningZh}
-                </div>
-                <div className="mono" style={{ fontSize: 13, color: "var(--ink-muted)", marginTop: 4 }}>
-                  {currentWord.partOfSpeech} {currentWord.phonetic}
-                </div>
-              </div>
-
-              <SpellingEngine
-                word={currentWord.word}
-                active={open && !finished}
-                hideCancel
-                onComplete={handleWordComplete}
+              <ReviewInput
+                active={active}
+                key={scope + ":" + index + ":" + retry.length}
+                word={currentWord}
+                accent={accent}
+                mode="dictation"
+                repeats={Number(repeatCount)}
+                gap={Number(intervalSec)}
+                finish={(a) => handleWordComplete(a.errors > 0)}
               />
             </div>
           ) : null}

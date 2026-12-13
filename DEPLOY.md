@@ -15,6 +15,8 @@
 ```bash
 # 鉴权与数据库隔离（线上推荐开启）
 VERBA_REQUIRE_AUTH=true
+# 每个环境使用独立、稳定的随机值，禁止使用开发默认值
+VERBA_AUTH_SECRET=<server-only-random-secret>
 
 # 默认大模型配置（如使用）
 VERBA_DEFAULT_PROVIDER=deepseek
@@ -30,11 +32,15 @@ SIMLI_API_KEY=<your_simli_api_key>
 ```
 
 ## 3. 日常更新部署命令
-本地推送到 `origin/main` 后，在 Ubuntu 服务器执行：
+推送到 origin/main 只更新代码仓库。发布前核对目标提交，先在隔离环境运行 npm run build、npm run test:study 和 npm run test:tasks。生产环境手动部署，提前构建镜像。切换前等待 AI 任务结束，停止写入并对整个 data 目录做一致性备份，记录旧提交和镜像。保留服务器现有 .env。
+
+本次版本首次启动按账号创建 background_tasks 表，读取旧版数据时还会初始化词汇 V2。任务状态保留 7 天，超过 5 分钟未确认的任务需核对原始记录。服务中断不会自动补发模型请求。发布后验证账号隔离、旧学习进度、生成中刷新、未读提示与音视频释放。回滚时停止写入，恢复匹配的镜像和数据快照，先保护发布后的新增记录。
+
+在 Ubuntu 服务器执行以下更新命令：
 
 ```bash
 cd ~/verba
-git pull origin main
+git pull --ff-only origin main
 sudo docker compose up -d --build
 ```
 

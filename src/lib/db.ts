@@ -22,11 +22,11 @@ import type {
   WordStatus,
 } from "./types";
 
-const DB_DIR = path.join(process.cwd(), "data");
+const DB_DIR = process.env.VERBA_DATA_DIR || path.join(process.cwd(), "data");
 const DB_PATH = path.join(DB_DIR, "verba.db");
 const USERS_DB_DIR = path.join(DB_DIR, "users");
 
-const SCHEMA_VERSION = 6;
+const SCHEMA_VERSION = 8;
 
 declare global {
   var __verbaDb: DatabaseSync | undefined;
@@ -46,12 +46,9 @@ export function runWithUserDbId<T>(userId: number, fn: () => Promise<T>): Promis
   return getUserDbStorage().run(userId > 1 ? userId : 1, fn);
 }
 
-export function getTodayDateStr(): string {
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, "0");
-  const d = String(now.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
+export function getTodayDateStr() {
+  const zone = getDb().prepare("SELECT value FROM settings WHERE key='study_zone'").get()?.value;
+  return new Intl.DateTimeFormat("sv-SE", {timeZone: String(zone || "Asia/Shanghai")}).format(new Date());
 }
 
 export const DEFAULT_PROVIDERS: Record<ProviderId, ProviderConfig> = {
@@ -97,7 +94,7 @@ export const DEFAULT_PROVIDERS: Record<ProviderId, ProviderConfig> = {
 export const DEFAULT_SETTINGS: AppSettings = {
   activeProvider: "deepseek",
   providers: DEFAULT_PROVIDERS,
-  dailyWordGoal: 10,
+  dailyWordGoal: 10, reviewLimit: 50, reviewMode: "dictation", repeats: 2, gap: 1.5,
   speechAccent: "en-GB",
   speechRate: 0.96,
   autoSpeak: true,
@@ -109,6 +106,13 @@ function initSchema(db: DatabaseSync) {
     PRAGMA journal_mode = WAL;
     PRAGMA foreign_keys = ON;
 
+    CREATE TABLE IF NOT EXISTS background_tasks (
+      id TEXT PRIMARY KEY, kind TEXT NOT NULL, scope TEXT NOT NULL,
+      state TEXT NOT NULL, started INTEGER NOT NULL, target TEXT, seen INTEGER DEFAULT 0
+    );
+    CREATE UNIQUE INDEX IF NOT EXISTS one_active_task
+      ON background_tasks(scope) WHERE state='running';
+    CREATE TABLE IF NOT EXISTS study_days(day TEXT PRIMARY KEY, value TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS words (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       word TEXT NOT NULL UNIQUE,

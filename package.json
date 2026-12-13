@@ -7,6 +7,8 @@
     "build": "next build",
     "start": "next start --keepAliveTimeout 65000",
     "lint": "eslint",
+    "test:tasks": "node scripts/task-test.mjs",
+    "test:study": "node --experimental-strip-types scripts/study-test.mjs",
     "test:smoke": "node scripts/smoke-test.mjs"
   },
   "dependencies": {
