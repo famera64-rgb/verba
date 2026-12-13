@@ -34,10 +34,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "该用户名已被注册" }, { status: 409 });
     }
 
-    const countRow = db
-      .prepare("SELECT COUNT(*) as total FROM users")
-      .get() as { total: number };
-    const role = Number(countRow?.total || 0) === 0 ? "admin" : "user";
+    const role = "user";
 
     const passwordHash = hashPassword(password);
     const result = db

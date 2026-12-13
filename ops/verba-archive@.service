@@ -14,6 +14,8 @@ PrivateTmp=true
 ProtectSystem=strict
 # SQLite may need to create WAL sidecars even on a read-only connection.
 ReadWritePaths=/home/ubuntu/verba/data
+StateDirectory=verba-archive
+StateDirectoryMode=0700
 CacheDirectory=verba-archive
 Environment=RESTIC_CACHE_DIR=/var/cache/verba-archive
 NoNewPrivileges=true

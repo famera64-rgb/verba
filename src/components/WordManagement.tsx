@@ -1,0 +1,240 @@
+"use client";
+import { useEffect, useState } from "react";
+import { Trash2, Check } from "lucide-react";
+import { apiFetch } from "@/lib/api";
+import type { VocabWord, Wordbook, DictionaryHit } from "@/lib/types";
+import { VerbaSelect } from "./ui/VerbaSelect";
+import { useToast } from "./ToastProvider";
+import { ActionError } from "./ui/VerbaConfirm";
+
+type Book = Pick<Wordbook, "id" | "name">;
+export function WordRecord({
+  word,
+  current,
+  changed,
+}: {
+  word: VocabWord;
+  current: Book | null;
+  changed: () => void;
+}) {
+  const [info, setInfo] = useState<{ books: Book[]; studyCount: number } | null>(null);
+  const [error, setError] = useState(false);
+  const { confirmAction } = useToast();
+  useEffect(() => {
+    const controller = new AbortController();
+    void apiFetch("/api/vocab/" + word.id, { signal: controller.signal })
+      .then(async (res) => {
+        if (!res.ok) throw Error();
+        const data = await res.json();
+        if (!controller.signal.aborted) setInfo(data);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setError(true);
+      });
+    return () => controller.abort();
+  }, [word.id]);
+  function confirm(removeOnly: boolean) {
+    if (!info) return;
+    confirmAction({
+      tone: removeOnly ? "warning" : "danger",
+      title: removeOnly ? "从当前词书移除？" : "彻底删除自定义词？",
+      subject: word.word,
+      detail: removeOnly
+        ? "仅从《" + current?.name + "》移除。学习记忆和到期复习保留，其他词书不受影响。"
+        : "将从全部 " +
+          info.books.length +
+          " 本词书删除并清除该词的记忆和复习安排，已完成的任务数量保留。无法撤销。",
+      action: removeOnly ? "移出词书" : "彻底删除",
+      run: async () => {
+        const res = await apiFetch(removeOnly ? "/api/vocab/batch" : "/api/vocab/" + word.id, {
+          method: removeOnly ? "POST" : "DELETE",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(
+            removeOnly
+              ? { action: "remove", ids: [word.id], bookId: current?.id }
+              : { action: "delete-custom", word: word.word, bookIds: info.books.map((b) => b.id) },
+          ),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new ActionError(data.error || "请刷新核对词书");
+        changed();
+        return removeOnly ? "已从词书移除，记忆保留" : "自定义词已删除";
+      },
+    });
+  }
+  const date = (s: string | null) => (s ? new Date(s).toLocaleDateString("zh-CN") : "—");
+  return (
+    <section className="vb-word-record">
+      <div className="vb-record-grid">
+        <div>
+          任务学习次数<strong>{info?.studyCount ?? "—"}</strong>
+        </div>
+        <div>
+          最近学习<strong>{date(word.lastReviewedAt)}</strong>
+        </div>
+        <div>
+          下次复习<strong>{date(word.nextReviewAt)}</strong>
+        </div>
+      </div>
+      {error ? (
+        <p>无法加载词书，请重新打开。</p>
+      ) : (
+        info && (
+          <>
+            <div className="vb-book-tags">
+              {info.books.map((book) => (
+                <span key={book.id}>{book.name}</span>
+              ))}
+              {!info.books.length && "暂未加入词书"}
+            </div>
+            <div className="vb-between">
+              {info.books.some((b) => b.id === current?.id) && (
+                <button className="btn btn-ghost btn-sm" onClick={() => confirm(true)}>
+                  从当前词书移除
+                </button>
+              )}
+              {word.isCustom && (
+                <button
+                  className="btn btn-ghost btn-sm"
+                  style={{ color: "var(--danger)" }}
+                  onClick={() => confirm(false)}
+                >
+                  <Trash2 size={14} />
+                  彻底删除
+                </button>
+              )}
+            </div>
+          </>
+        )
+      )}
+    </section>
+  );
+}
+
+export function AddPreview({ query, choose }: { query: string; choose: (word: string) => void }) {
+  const [matches, setMatches] = useState<{ q: string; entries: DictionaryHit[] } | null>(null);
+  const [failed, setFailed] = useState("");
+  const q = query.trim().toLowerCase();
+  useEffect(() => {
+    if (!q) return;
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        const res = await apiFetch("/api/dict/search?q=" + encodeURIComponent(q), {
+          signal: controller.signal,
+        });
+        if (!res.ok) throw Error();
+        const { entries } = await res.json();
+        if (!controller.signal.aborted) {
+          setMatches({ q, entries });
+          setFailed("");
+        }
+      } catch {
+        if (!controller.signal.aborted) setFailed(q);
+      }
+    }, 160);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [q]);
+  if (!q) return null;
+  const first = matches?.entries[0];
+  return (
+    <div className="vb-add-preview" role="status">
+      {failed === q ? (
+        "暂时无法查词，可填写中文释义"
+      ) : matches?.q !== q ? (
+        "正在查词…"
+      ) : first && first.word.toLowerCase() === q ? (
+        <>
+          <strong>
+            {first.word}　{first.phonetic}
+          </strong>
+          <span>{first.meaningZh}</span>
+          {first.personal && <small>已有学习记录，将沿用原释义和进度，不重复建词。</small>}
+        </>
+      ) : (
+        <>
+          <span>未精确匹配，可填写自己的释义。</span>
+          <div>
+            {matches.entries.slice(0, 3).map((w) => (
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                key={w.word}
+                onClick={() => choose(w.word)}
+              >
+                {w.word}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+export function BatchTools({ books, ids, done }: { books: Wordbook[]; ids: number[]; done: () => void }) {
+  const [book, setBook] = useState("");
+  const { confirmAction } = useToast();
+  const target = books.find((b) => String(b.id) === book);
+  function change(action: "mastered" | "fuzzy" | "copy") {
+    const copy = action === "copy";
+    const label = copy ? "加入词书" : action === "mastered" ? "标为已掌握" : "标为待巩固";
+    confirmAction({
+      tone: "normal",
+      title: label + "？",
+      subject: "已选 " + ids.length + " 个词",
+      detail: copy
+        ? "加入《" + target?.name + "》，保留原词书和学习记忆，自动跳过重复项。"
+        : "同步更新各本词书的学习状态及复习安排，不增加今日任务数。",
+      action: label,
+      run: async () => {
+        const response = await apiFetch("/api/vocab/batch", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ids, action, bookId: target?.id }),
+        });
+        const data = await response.json();
+        if (!response.ok || !data.ok) throw new ActionError(data.error || "更新失败");
+        done();
+        return "已处理 " + ids.length + " 个单词";
+      },
+    });
+  }
+  return (
+    <div className="vb-batch">
+      <strong>
+        <Check size={14} />
+        已选 {ids.length} / 200
+      </strong>
+      <button
+        className="btn btn-secondary btn-sm"
+        disabled={!ids.length}
+        onClick={() => change("mastered")}
+      >
+        已掌握
+      </button>
+      <button className="btn btn-secondary btn-sm" disabled={!ids.length} onClick={() => change("fuzzy")}>
+        待巩固
+      </button>
+      <VerbaSelect
+        size="sm"
+        width={168}
+        placeholder="选择目标词书"
+        ariaLabel="选择目标词书"
+        options={books.map((b) => ({ label: b.name, value: String(b.id) }))}
+        value={book}
+        onChange={setBook}
+      />
+      <button
+        disabled={!target || !ids.length}
+        className="btn btn-soft-accent btn-sm"
+        onClick={() => change("copy")}
+      >
+        加入词书
+      </button>
+    </div>
+  );
+}

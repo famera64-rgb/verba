@@ -1,6 +1,7 @@
 [Unit]
 Description=Verba backup failure notification
 After=network-online.target
+ConditionPathExists=/etc/verba-backup/alert
 
 [Service]
 Type=oneshot

@@ -1,0 +1,459 @@
+.vb-lex-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  color: var(--ink-primary);
+  overflow: hidden;
+}
+.vb-lex-dialog[open] {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(16px, 12dvh, 132px) 12px 12px;
+}
+.vb-lex-dialog::backdrop {
+  background: rgba(19, 35, 29, 0.15);
+  backdrop-filter: blur(3px);
+}
+.vb-lex {
+  width: min(520px, 100%);
+  max-height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(24px);
+  border-radius: 24px;
+  border: 1px solid #fff;
+  box-shadow:
+    0 22px 72px -14px #0a281f35,
+    0 3px 12px #132c2110;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.vb-lex button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 10px;
+  transition:
+    background 0.16s,
+    color 0.16s,
+    opacity 0.16s;
+}
+.vb-lex button:focus-visible {
+  outline: 2px solid #237254;
+  outline-offset: -2px;
+}
+.vb-lex button:disabled {
+  cursor: default;
+}
+.vb-lex-field,
+.vb-lex-head,
+.vb-lex-meta,
+.vb-lex footer,
+.vb-lex-line,
+.vb-lex-actions,
+.vb-lex-row,
+.vb-lex-empty {
+  display: flex;
+  align-items: center;
+}
+.vb-lex-field {
+  padding: 12px 14px 12px 20px;
+  gap: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: #52635d;
+}
+.vb-lex-field input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  font: inherit;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+  background: none;
+  border: none;
+  outline: none;
+  padding: 0 3px;
+  height: 40px;
+}
+.vb-lex-field input::placeholder {
+  color: #707b77;
+  font-size: 15px;
+}
+.vb-lex-field button,
+.vb-lex .vb-lex-icon {
+  width: 34px;
+  height: 34px;
+  color: #52635d;
+  flex-shrink: 0;
+}
+.vb-lex-trailing {
+  display: flex;
+  align-items: center;
+}
+.vb-lex-trailing button {
+  background: #eef2f0;
+  border-radius: 50%;
+  height: 26px;
+  width: 26px;
+}
+.vb-lex-trailing kbd {
+  font: 500 11px system-ui;
+  padding: 4px 7px;
+  border-radius: 7px;
+  background: #f2f5f4;
+}
+.vb-lex-grow {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.vb-lex-list {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scroll-padding: 10px;
+  padding: 12px;
+}
+.vb-lex-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.vb-lex-head,
+.vb-lex-meta,
+.vb-lex footer,
+.vb-lex-error,
+.vb-lex-empty,
+.vb-lex .vb-lex-switch {
+  font-size: 12px;
+  color: #596963;
+}
+.vb-lex-head {
+  gap: 6px;
+  font-weight: 600;
+  padding: 4px 10px 8px;
+}
+.vb-lex-row + .vb-lex-head {
+  margin-top: 12px;
+}
+.vb-lex-head button,
+.vb-lex-error button {
+  margin-left: auto;
+  min-height: 32px;
+  padding: 0 8px;
+}
+.vb-lex-row {
+  isolation: isolate;
+  position: relative;
+  gap: 8px;
+  padding: 0 8px 0 12px;
+  border-radius: 14px;
+}
+.vb-lex-row.featured {
+  padding: 12px 14px;
+  align-items: flex-start;
+  background: linear-gradient(120deg, #e7f8ef, #f2fbf6);
+  box-shadow: inset 0 0 0 1px #d6eee2;
+  border-radius: 18px;
+}
+.vb-lex-hover {
+  position: absolute;
+  inset: 1px 0;
+  border-radius: 14px;
+  background: #edf7f2;
+  z-index: -1;
+  pointer-events: none;
+}
+.vb-lex .vb-lex-term {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  align-items: flex-start;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+  padding: 10px 0;
+  gap: 3px;
+}
+.vb-lex .featured .vb-lex-term {
+  padding: 2px 0;
+  gap: 6px;
+}
+.vb-lex-line {
+  flex-wrap: wrap;
+  gap: 4px 9px;
+}
+.vb-lex-line strong {
+  font-size: 16px;
+  letter-spacing: -0.018em;
+}
+.featured .vb-lex-line strong {
+  font-size: 25px;
+  letter-spacing: -0.035em;
+}
+.vb-lex mark {
+  background: none;
+  color: #096640;
+  font-weight: 700;
+}
+.vb-lex-line small,
+.vb-lex-line .mono {
+  font-size: 12px;
+  color: #53635d;
+}
+.vb-lex-line small {
+  color: #216748;
+}
+.vb-lex-meaning,
+.vb-lex-en {
+  font-size: 13px;
+  color: #43554e;
+  white-space: normal;
+}
+.vb-lex-row:not(.featured) .vb-lex-meaning {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.featured .vb-lex-meaning {
+  color: #1b3128;
+  font-size: 14px;
+}
+.vb-lex-actions {
+  gap: 4px;
+  flex-shrink: 0;
+}
+.vb-lex .vb-lex-add {
+  background: #fff;
+  color: #176343;
+  font-weight: 600;
+  font-size: 12px;
+  width: 72px;
+  height: 32px;
+  box-shadow: inset 0 0 0 1px #d1e5da;
+}
+.vb-lex-add[data-added="true"] {
+  background: transparent;
+  box-shadow: none;
+  color: #406654;
+}
+.vb-lex-add[data-added="true"] path {
+  stroke-dasharray: 28;
+  animation: vb-lex-check 0.35s ease-out;
+}
+.vb-lex-meta,
+.vb-lex footer {
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--border-subtle);
+  padding: 8px 20px;
+  flex-shrink: 0;
+}
+.vb-lex-meta span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.vb-lex-meta button {
+  color: #0d6845;
+  background: #e8f7ef;
+  min-height: 34px;
+  padding: 0 12px;
+  font-weight: 650;
+  flex-shrink: 0;
+  gap: 6px;
+}
+.vb-lex footer {
+  font-size: 11px;
+  background: #f7f9f8;
+}
+.vb-lex footer svg {
+  cursor: grab;
+  touch-action: none;
+}
+.vb-lex-empty {
+  min-height: 62px;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.vb-lex .vb-lex-switch {
+  padding: 6px 10px;
+  gap: 8px;
+}
+.vb-lex-switch span {
+  width: 28px;
+  height: 16px;
+  border-radius: 999px;
+  background: #d3dad7;
+  padding: 3px;
+}
+.vb-lex-switch span::before {
+  display: block;
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 0.2s;
+}
+.vb-lex-switch[aria-checked="true"] span {
+  background: #217b55;
+}
+.vb-lex-switch[aria-checked="true"] span::before {
+  transform: translateX(12px);
+}
+.vb-lex-error {
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+}
+.vb-lex-wave {
+  display: flex;
+  align-items: center;
+  height: 18px;
+  gap: 2px;
+}
+.vb-lex-wave i {
+  height: 14px;
+  width: 2px;
+  border-radius: 4px;
+  background: #14734c;
+  animation: vb-lex-sound 0.55s ease-in-out infinite alternate;
+}
+.vb-lex-wave i:nth-child(2) {
+  animation-delay: -0.35s;
+}
+.vb-lex-wave i:nth-child(3) {
+  animation-delay: -0.2s;
+}
+.vb-dict-trigger {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 60;
+}
+@keyframes vb-lex-sound {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes vb-lex-check {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (hover: hover) {
+  .vb-lex button:not(.vb-lex-term):enabled:hover {
+    background: #dbf1e5;
+    color: #12503c;
+  }
+}
+@media (max-width: 560px), (pointer: coarse) {
+  .vb-lex-dialog[open] {
+    padding: 16px 8px;
+  }
+  .vb-lex-trailing kbd,
+  .vb-lex footer {
+    display: none;
+  }
+  .vb-lex button:not(.vb-lex-term) {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .vb-lex-field {
+    padding: 6px 8px 6px 14px;
+    gap: 3px;
+  }
+  .vb-lex-list {
+    padding: 8px;
+  }
+  .vb-lex-row {
+    gap: 4px;
+    padding: 0 4px 0 8px;
+  }
+  .vb-lex-row.featured {
+    flex-wrap: wrap;
+    padding: 12px;
+  }
+  .featured .vb-lex-term {
+    min-width: 100%;
+  }
+  .featured .vb-lex-actions {
+    margin-left: auto;
+  }
+  .vb-lex-meta {
+    padding: 6px 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vb-lex *,
+  .vb-lex *::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.vb-lex-row.featured[data-selected="true"] {
+  box-shadow: inset 0 0 0 1px #95d6b5;
+}
+.vb-lex-field .vb-lex-close {
+  font-size: 13px;
+  font-weight: 600;
+  width: 44px;
+  color: #3d5d4e;
+}
+.vb-dict-mobile {
+  display: none;
+}
+@media (max-width: 960px) {
+  .vb-dict-mobile {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 0 10px;
+    color: #146345;
+    background: #e8f7ef;
+    border: 0;
+    border-radius: 14px;
+    margin-left: auto;
+  }
+  .page-header:has(.vb-dict-mobile) > div:first-child {
+    width: 100%;
+  }
+}
+.vb-dict-ai-opt input {
+  accent-color: #146345;
+  width: 16px;
+  height: 16px;
+}

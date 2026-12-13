@@ -1,14 +1,24 @@
-import { pack, readBackup } from "@/lib/portable-backup";
+import { pack, readBackup, jsonLimit, zipLimit } from "@/lib/portable-backup";
 import { RecordingError, cleanupRecordings, restorableRecordings } from "@/lib/recordings";
 import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
-import { getDb, getRawSettings, saveSettings } from "@/lib/db";
+import { currentOwner, getDb, getRawSettings, saveSettings } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
   return withUserDb(async () => {
     try {
+      if (
+        req.nextUrl.searchParams.has("owner") &&
+        req.nextUrl.searchParams.get("owner") !== String(currentOwner())
+      )
+        return NextResponse.json({ error: "账号已切换，请重新导出" }, { status: 409 });
+      if (req.nextUrl.searchParams.has("limits"))
+        return NextResponse.json(
+          { zipLimit, jsonLimit },
+          { headers: { "Cache-Control": "private, no-store" } },
+        );
       const db = getDb();
       db.exec("BEGIN");
       try {
@@ -49,13 +59,22 @@ export async function GET(req: NextRequest) {
         };
 
         const zip = req.nextUrl.searchParams.get("format") === "zip";
-        const output = zip ? pack(payload) : JSON.stringify(payload, null, 2);
-        if (typeof output === "string" && Buffer.byteLength(output) > 64 * 1024 * 1024)
+        const archive = zip ? pack(payload) : null;
+        const json = archive ? "" : JSON.stringify(payload, null, 2);
+        const size = archive?.size ?? Buffer.byteLength(json);
+        if (!archive && size > jsonLimit)
           throw new RecordingError("JSON 超过 64 MiB，无法生成可恢复的备份", 413);
+        if (req.nextUrl.searchParams.has("estimate"))
+          return NextResponse.json(
+            { size, owner: currentOwner() },
+            { headers: { "Cache-Control": "private, no-store" } },
+          );
+        const output = archive?.stream() ?? json;
         return new NextResponse(output, {
           status: 200,
           headers: {
             "Cache-Control": "private, no-store",
+            "Content-Length": String(size),
             "Content-Type": zip ? "application/zip" : "application/json",
             "Content-Disposition": `attachment; filename="verba-backup-${new Date()
               .toISOString()
@@ -76,9 +95,12 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   return withUserDb(async () => {
+    let dispose: (() => Promise<void>) | undefined;
     try {
       const preview = req.nextUrl.searchParams.get("preview") === "1";
-      const { body: raw, clips } = await readBackup(req);
+      const backup = await readBackup(req, preview);
+      dispose = backup.dispose;
+      const { body: raw, clips } = backup;
       const body = raw as Record<string, unknown> & { words?: Array<Record<string, unknown>> };
       if (!Array.isArray(body?.words)) throw Error("Invalid backup");
       const db = getDb();
@@ -184,8 +206,9 @@ export async function POST(req: NextRequest) {
               reviewLimit < 0 ||
               !["dictation", "spelling", "cards"].includes(reviewMode) ||
               ![1, 2, 3].includes(repeats) ||
-              !["en-US","en-GB"].includes(speechAccent) ||
-              !Number.isFinite(speechRate) || speechRate <= 0 ||
+              !["en-US", "en-GB"].includes(speechAccent) ||
+              !Number.isFinite(speechRate) ||
+              speechRate <= 0 ||
               typeof autoSpeak !== "boolean" ||
               ![1, 1.5, 2, 3].includes(gap)
             )
@@ -273,6 +296,8 @@ export async function POST(req: NextRequest) {
       if (err instanceof RecordingError)
         return NextResponse.json({ error: err.message }, { status: err.status });
       return NextResponse.json({ error: "恢复失败，请检查备份完整性、版本和可用空间" }, { status: 400 });
+    } finally {
+      await dispose?.();
     }
   });
 }

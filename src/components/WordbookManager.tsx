@@ -2,17 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  BookOpen,
-  Check,
-  CheckCircle2,
-  Loader2,
-  Plus,
-  Sparkles,
-  Trash2,
-  Upload,
-  X,
-} from "lucide-react";
+import { BookOpen, Check, Loader2, Plus, Sparkles, Trash2, Upload, X } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import type { Wordbook } from "@/lib/types";
 import { ActionError } from "./ui/VerbaConfirm";
@@ -181,7 +171,10 @@ export function WordbookManager({
         return;
       }
       onWordbooksChanged(data.wordbooks ?? [], data.activeWordbook ?? null);
-      pushToast(`已将《${item.name}》（${data.totalProcessed ?? 0} 词）导入到「我的单词书」，可随时切换使用`, "success");
+      pushToast(
+        `已将《${item.name}》（${data.totalProcessed ?? 0} 词）导入到「我的单词书」，可随时切换使用`,
+        "success",
+      );
     } finally {
       setImportingTag(null);
     }
@@ -229,11 +222,17 @@ export function WordbookManager({
       tone: "danger",
       title: "删除这本单词书？",
       subject: book.name,
-      detail: (book.isActive ? "删除后将自动切换到其他词书。" : "") + "共享的单词记忆会保留，词书目录无法直接恢复。",
+      detail:
+        (book.isActive ? "删除后将自动切换到其他词书。" : "") +
+        "共享的单词记忆会保留，词书目录无法直接恢复。",
       action: "删除词书",
       run: async () => {
         const res = await apiFetch("/api/wordbooks/" + book.id, { method: "DELETE" });
-        const data = await res.json() as { wordbooks?: Wordbook[]; activeWordbook?: Wordbook; error?: string };
+        const data = (await res.json()) as {
+          wordbooks?: Wordbook[];
+          activeWordbook?: Wordbook;
+          error?: string;
+        };
         if (!res.ok || !data.wordbooks || !data.activeWordbook)
           throw new ActionError(data.error ?? "删除失败，请稍后重试。");
         onWordbooksChanged(data.wordbooks, data.activeWordbook);
@@ -340,7 +339,7 @@ export function WordbookManager({
       };
       if (!res.ok) {
         if (data.code === "NO_API_KEY") {
-          pushToast("未配置大模型 API Key，可先用演示模式体验 AI 生成词书", "info", {
+          pushToast("AI 服务暂未启用，可先用演示模式体验 AI 生成词书", "info", {
             label: "演示生成",
             onClick: () => void handleGenerateAiBook(true),
           });
@@ -352,7 +351,7 @@ export function WordbookManager({
       onWordbooksChanged(data.wordbooks ?? [], data.activeWordbook ?? null);
       pushToast(
         `测试完成（${data.correctCount}/${data.totalQuestions}，预估 ${data.estimatedBand}），已为你生成 ${data.targetBand} 专属单词书，可在词书列表切换。`,
-        "success"
+        "success",
       );
       setTestOpen(false);
     } finally {
@@ -362,197 +361,154 @@ export function WordbookManager({
 
   const answeredCount = Object.keys(answers).length;
 
-  return (
-    <div>
-      {/* Top Action Bar */}
-      <div
-        className="surface-card"
-        style={{
-          padding: "16px 20px",
-          marginBottom: 18,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: 14,
-          flexWrap: "wrap",
-        }}
+  const [adding, setAdding] = useState(false);
+  const renderBook = (book: Wordbook) => {
+    const total = book.totalWords;
+    const learned = book.learnedWords ?? 0;
+    const pct = total ? Math.round((100 * learned) / total) : 0;
+    const mastered = total ? (100 * book.masteredWords) / total : 0;
+    const badge = SOURCE_BADGE[book.sourceType] ?? SOURCE_BADGE.custom;
+    const current = book.id === activeWordbook?.id;
+    return (
+      <motion.article
+        layout="position"
+        key={book.id}
+        className={"vb-book" + (current ? " current" : "")}
+        data-source={book.sourceType}
       >
+        <div className="vb-cover" aria-hidden="true">
+          <span>{book.level.slice(0, 14)}</span>
+          <BookOpen size={current ? 40 : 25} strokeWidth={1.35} />
+          <b>VERBA</b>
+        </div>
+        <div className="vb-book-info">
+          <div className="vb-between">
+            <small>
+              {current ? "当前学习 · " : ""}
+              {badge.label}
+            </small>
+            {wordbooks.length > 1 && (
+              <button
+                className="btn btn-ghost btn-icon"
+                title="删除词书"
+                aria-label={"删除词书 " + book.name}
+                onClick={() => handleDelete(book)}
+              >
+                <Trash2 size={15} />
+              </button>
+            )}
+          </div>
+          <h3>{book.name}</h3>
+          {book.description && <p>{book.description}</p>}
+          <div className="vb-between">
+            <span>
+              已学 {learned.toLocaleString()} / {total.toLocaleString()}
+            </span>
+            <strong>{pct}%</strong>
+          </div>
+          <div
+            className="vb-book-track"
+            role="progressbar"
+            aria-label={book.name + " 已学比例"}
+            aria-valuenow={pct}
+          >
+            <i style={{ width: (total ? (100 * learned) / total : 0) + "%" }} />
+            <b style={{ width: mastered + "%" }} />
+          </div>
+          <small>
+            已掌握 {book.masteredWords.toLocaleString()} 词 · {Math.round(mastered)}%
+            {book.sharedLearned ? "　跨书已学 " + book.sharedLearned + " 词" : ""}
+          </small>
+          <div className="vb-book-ops">
+            {current ? (
+              <>
+                <button className="btn btn-accent btn-sm" onClick={onJumpToStudy}>
+                  今日任务
+                </button>
+                <button className="btn btn-secondary btn-sm" onClick={onJumpToList}>
+                  查看单词
+                </button>
+              </>
+            ) : (
+              <button
+                className="btn btn-secondary btn-sm"
+                disabled={switchingId !== null}
+                onClick={() => void handleActivate(book)}
+              >
+                {switchingId === book.id ? "正在切换…" : "切换为在背"}
+              </button>
+            )}
+          </div>
+        </div>
+      </motion.article>
+    );
+  };
+  return (
+    <div className="vb-shelf">
+      <div className="vb-between">
         <div>
-          <div style={{ fontSize: 15, fontWeight: 700 }}>
-            我的单词书列表 ({wordbooks.length})
-          </div>
-          <div style={{ fontSize: 13, color: "var(--ink-secondary)", marginTop: 2 }}>
-            当前在背：<strong>{activeWordbook?.name ?? "未选择"}</strong> — 今日记忆卡片与单词表均自动从当前单词书抽取。
-          </div>
+          <h2>
+            我的词书 <small>{wordbooks.length}</small>
+          </h2>
+          <p>新词来自当前词书，复习与记忆跨书共享。</p>
         </div>
-
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <button
-            type="button"
-            className="btn btn-secondary"
-            onClick={() => setCreateOpen(true)}
-          >
-            <Plus size={15} /> 新建强化单词本
-          </button>
-          <button
-            type="button"
-            className="btn btn-secondary"
-            onClick={() => setImportOpen(true)}
-          >
-            <Upload size={15} /> 导入外部词表
-          </button>
-          <button
-            type="button"
-            className="btn btn-accent"
-            onClick={() => void openAiTest()}
-          >
-            <Sparkles size={15} /> AI 水平测试生成词书
-          </button>
-        </div>
+        <button
+          type="button"
+          aria-expanded={adding}
+          className="btn btn-secondary"
+          onClick={() => setAdding(!adding)}
+        >
+          {adding ? <X size={15} /> : <Plus size={15} />} {adding ? "收起" : "添加词书"}
+        </button>
       </div>
-
-      {/* Wordbook List */}
-      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-        {wordbooks.map((book) => {
-          const pct =
-            book.totalWords > 0
-              ? Math.round((book.masteredWords / book.totalWords) * 100)
-              : 0;
-          const badge = SOURCE_BADGE[book.sourceType] ?? SOURCE_BADGE.custom;
-
-          return (
-            <div
-              key={book.id}
-              className="surface-card"
-              style={{
-                padding: "18px 22px",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: 18,
-                flexWrap: "wrap",
-                border: book.isActive
-                  ? "1.5px solid var(--accent)"
-                  : "1px solid var(--border-subtle)",
-                boxShadow: book.isActive ? "var(--shadow-sm)" : undefined,
-              }}
+      <AnimatePresence>
+        {adding && (
+          <motion.div
+            className="vb-book-choices"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <button onClick={() => setCreateOpen(true)}>
+              <Plus size={18} />
+              新建强化本
+            </button>
+            <button onClick={() => setImportOpen(true)}>
+              <Upload size={18} />
+              导入外部词表
+            </button>
+            <button onClick={() => void openAiTest()} disabled={testLoading}>
+              <Sparkles size={18} />
+              AI 水平测试
+            </button>
+            <button
+              onClick={() => document.getElementById("vb-catalog")?.scrollIntoView({ block: "start" })}
             >
-              <div style={{ flex: 1, minWidth: 240 }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-                  <BookOpen
-                    size={17}
-                    style={{ color: book.isActive ? "var(--accent-text)" : "var(--ink-muted)" }}
-                  />
-                  <span style={{ fontSize: 16, fontWeight: 800, letterSpacing: "-0.02em" }}>
-                    {book.name}
-                  </span>
-                  <span className={badge.cls}>{badge.label}</span>
-                  <span className="tag">{book.level}</span>
-                  <span className="tag mono">共 {book.totalWords.toLocaleString()} 词</span>
-                  {book.isActive && (
-                    <span className="tag tag-accent">
-                      <Check size={12} /> 当前在背
-                    </span>
-                  )}
-                </div>
-
-                {book.description && (
-                  <p style={{ fontSize: 13.5, color: "var(--ink-secondary)", marginTop: 6 }}>
-                    {book.description}
-                  </p>
-                )}
-
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 12,
-                    marginTop: 12,
-                    maxWidth: 420,
-                  }}
-                >
-                  <div
-                    style={{
-                      flex: 1,
-                      height: 6,
-                      borderRadius: 999,
-                      background: "var(--bg-muted)",
-                      overflow: "hidden",
-                    }}
-                  >
-                    <div
-                      style={{
-                        width: `${pct}%`,
-                        height: "100%",
-                        background: "var(--accent)",
-                        borderRadius: 999,
-                        transition: "width 0.3s ease",
-                      }}
-                    />
-                  </div>
-                  <span className="mono" style={{ fontSize: 12, color: "var(--ink-muted)" }}>
-                    已掌握 {book.masteredWords} / {book.totalWords} ({pct}%)
-                  </span>
-                </div>
-              </div>
-
-              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                {book.isActive ? (
-                  <>
-                    <button
-                      type="button"
-                      className="btn btn-dark btn-sm"
-                      onClick={onJumpToStudy}
-                    >
-                      去背单词
-                    </button>
-                    <button
-                      type="button"
-                      className="btn btn-secondary btn-sm"
-                      onClick={onJumpToList}
-                    >
-                      查看词表
-                    </button>
-                  </>
-                ) : (
-                  <button
-                    type="button"
-                    className="btn btn-soft-accent btn-sm"
-                    disabled={switchingId === book.id}
-                    onClick={() => void handleActivate(book)}
-                  >
-                    {switchingId === book.id ? (
-                      <Loader2 size={14} className="spin" />
-                    ) : (
-                      <CheckCircle2 size={14} />
-                    )}
-                    切换为在背
-                  </button>
-                )}
-
-                {wordbooks.length > 1 && (
-                  <button
-                    type="button"
-                    className="btn btn-ghost btn-icon"
-                    aria-label="删除单词书"
-                    onClick={() => void handleDelete(book)}
-                  >
-                    <Trash2 size={15} />
-                  </button>
-                )}
-              </div>
-            </div>
-          );
-        })}
+              <BookOpen size={18} />
+              考纲词书
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      {activeWordbook && renderBook(activeWordbook)}
+      <div className="vb-books">
+        {wordbooks.filter((b) => b.id !== activeWordbook?.id).map(renderBook)}
       </div>
-
       {/* Built-in Exam Wordbook Catalog (Scalable List) */}
-      <div style={{ marginTop: 28 }}>
-        <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", marginBottom: 12 }}>
+      <div id="vb-catalog" style={{ marginTop: 28 }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "baseline",
+            justifyContent: "space-between",
+            marginBottom: 12,
+          }}
+        >
           <div>
-            <h3 style={{ fontSize: 15, fontWeight: 800 }}>官方考纲词书目录</h3>
+            <h3 style={{ fontSize: 15, fontWeight: 800 }}>考纲词书</h3>
             <p style={{ fontSize: 12.5, color: "var(--ink-muted)", marginTop: 2 }}>
-              基于本地 40 万词离线词典即时提取（0 Token），导入后即可在上方「我的单词书」中自由切换。
+              从内置词典提取，重复单词会沿用已有学习进度。
             </p>
           </div>
         </div>
@@ -578,9 +534,7 @@ export function WordbookManager({
                     <span style={{ fontSize: 14.5, fontWeight: 750 }}>{item.name}</span>
                     <span className="tag">{item.level}</span>
                     {catalogCounts[item.tag] ? (
-                      <span className="tag mono">
-                        {catalogCounts[item.tag].toLocaleString()} 词
-                      </span>
+                      <span className="tag mono">{catalogCounts[item.tag].toLocaleString()} 词</span>
                     ) : null}
                   </div>
                   <div style={{ fontSize: 12.5, color: "var(--ink-secondary)", marginTop: 3 }}>
@@ -626,13 +580,27 @@ export function WordbookManager({
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               onClick={(e) => e.stopPropagation()}
             >
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  marginBottom: 14,
+                }}
+              >
                 <h3 style={{ fontSize: 18, fontWeight: 800 }}>新建自定义强化单词本</h3>
-                <button type="button" className="btn btn-ghost btn-icon" onClick={() => setCreateOpen(false)}>
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-icon"
+                  onClick={() => setCreateOpen(false)}
+                >
                   <X size={18} />
                 </button>
               </div>
-              <form onSubmit={handleCreateCustomBook} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              <form
+                onSubmit={handleCreateCustomBook}
+                style={{ display: "flex", flexDirection: "column", gap: 12 }}
+              >
                 <input
                   className="input"
                   placeholder="单词本名称，如：考前高频错词本"
@@ -647,7 +615,11 @@ export function WordbookManager({
                   onChange={(e) => setCreateDesc(e.target.value)}
                 />
                 <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, marginTop: 4 }}>
-                  <button type="button" className="btn btn-secondary" onClick={() => setCreateOpen(false)}>
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={() => setCreateOpen(false)}
+                  >
                     取消
                   </button>
                   <button type="submit" className="btn btn-accent" disabled={createBusy}>
@@ -679,14 +651,28 @@ export function WordbookManager({
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               onClick={(e) => e.stopPropagation()}
             >
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  marginBottom: 14,
+                }}
+              >
                 <h3 style={{ fontSize: 18, fontWeight: 800 }}>导入单词书</h3>
-                <button type="button" className="btn btn-ghost btn-icon" onClick={() => setImportOpen(false)}>
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-icon"
+                  onClick={() => setImportOpen(false)}
+                >
                   <X size={18} />
                 </button>
               </div>
 
-              <form onSubmit={handleImportSubmit} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              <form
+                onSubmit={handleImportSubmit}
+                style={{ display: "flex", flexDirection: "column", gap: 12 }}
+              >
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 140px", gap: 10 }}>
                   <input
                     className="input"
@@ -735,7 +721,9 @@ export function WordbookManager({
                   <textarea
                     className="textarea"
                     rows={7}
-                    placeholder={"支持直接粘贴单词列表，每行一个，例如：\nresilient, 有韧性的\nmitigate, 缓解；减轻\npragmatic"}
+                    placeholder={
+                      "支持直接粘贴单词列表，每行一个，例如：\nresilient, 有韧性的\nmitigate, 缓解；减轻\npragmatic"
+                    }
                     value={importText}
                     onChange={(e) => setImportText(e.target.value)}
                     required
@@ -743,7 +731,11 @@ export function WordbookManager({
                 </div>
 
                 <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, marginTop: 4 }}>
-                  <button type="button" className="btn btn-secondary" onClick={() => setImportOpen(false)}>
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={() => setImportOpen(false)}
+                  >
                     取消
                   </button>
                   <button type="submit" className="btn btn-dark" disabled={importBusy}>
@@ -775,14 +767,25 @@ export function WordbookManager({
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               onClick={(e) => e.stopPropagation()}
             >
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  marginBottom: 10,
+                }}
+              >
                 <div>
                   <h3 style={{ fontSize: 18, fontWeight: 800 }}>AI 词汇水平摸底 · 定制专属单词书</h3>
                   <p style={{ fontSize: 13, color: "var(--ink-secondary)", marginTop: 2 }}>
                     快速完成 8 道语境测验，AI 将根据你的实际水平与薄弱项生成一本专属单词书。
                   </p>
                 </div>
-                <button type="button" className="btn btn-ghost btn-icon" onClick={() => setTestOpen(false)}>
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-icon"
+                  onClick={() => setTestOpen(false)}
+                >
                   <X size={18} />
                 </button>
               </div>
@@ -800,7 +803,16 @@ export function WordbookManager({
                 />
               </div>
 
-              <div style={{ overflowY: "auto", flex: 1, paddingRight: 4, display: "flex", flexDirection: "column", gap: 12 }}>
+              <div
+                style={{
+                  overflowY: "auto",
+                  flex: 1,
+                  paddingRight: 4,
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 12,
+                }}
+              >
                 {testLoading ? (
                   <div className="shimmer" style={{ height: 220, borderRadius: 14 }} />
                 ) : (
@@ -814,13 +826,27 @@ export function WordbookManager({
                         border: "1px solid var(--border-subtle)",
                       }}
                     >
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
+                      <div
+                        style={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          marginBottom: 6,
+                        }}
+                      >
                         <span style={{ fontSize: 14, fontWeight: 700 }}>
                           {idx + 1}. <span style={{ color: "var(--accent-text)" }}>{q.word}</span>
                         </span>
                         <span className="tag">{q.band}</span>
                       </div>
-                      <p style={{ fontSize: 13, color: "var(--ink-secondary)", marginBottom: 8, fontStyle: "italic" }}>
+                      <p
+                        style={{
+                          fontSize: 13,
+                          color: "var(--ink-secondary)",
+                          marginBottom: 8,
+                          fontStyle: "italic",
+                        }}
+                      >
                         &ldquo;{q.prompt}&rdquo;
                       </p>
                       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>

@@ -131,3 +131,15 @@ export async function withUserDb<T extends Response>(fn: () => Promise<T>): Prom
   }
   return runWithUserDbId(user?.id ?? 1, fn);
 }
+
+export function mayManageModels(user: AuthUser | null) {
+  return user?.role === "admin" && user.username === "sen";
+}
+
+export function withModelAdmin(fn: () => Promise<Response>) {
+  return withUserDb(async () => {
+    const user = await getCurrentUser();
+    if (!mayManageModels(user)) return NextResponse.json({ error: "需要管理员权限" }, { status: 403 });
+    return fn();
+  });
+}

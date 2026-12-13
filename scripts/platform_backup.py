@@ -132,7 +132,11 @@ def run(action, target=None, revision="latest"):
     host = os.environ["VERBA_BACKUP_HOST"]
     if not re.fullmatch(r"[a-zA-Z0-9_.-]+", host) or not os.environ.get("RESTIC_REPOSITORY"):
         raise ValueError("Missing repository or host")
-    filters = ["--host", host, "--tag", TAG]
+    profile = os.getenv("VERBA_BACKUP_PROFILE", "production")
+    if profile not in ("personal", "production"):
+        raise ValueError("Unknown backup profile")
+    personal = profile == "personal"
+    filters = ["--host", host, "--tag", TAG + "-personal" if personal else TAG]
     if action == "restore":
         if not target or not re.fullmatch(r"latest|[a-f0-9]{8,64}", revision):
             raise ValueError("Supply a fresh target and a valid snapshot")
@@ -151,12 +155,17 @@ def run(action, target=None, revision="latest"):
             restic("prune")
             return
         root = Path(os.environ["VERBA_BACKUP_SOURCE"]).resolve(strict=True)
+        if personal:
+            repo = Path(os.environ["RESTIC_REPOSITORY"])
+            if not repo.is_absolute() or repo.resolve().is_relative_to(root):
+                raise ValueError("Personal repository must be a local path outside app data")
         missing = snapshot(root, Path(tmp))
         restic("backup", *filters, "--group-by", "host,tags", "--force", ".", cwd=tmp)
         if missing:
             raise ValueError("Incomplete recording set, retention suspended")
-        restic("forget", *filters, "--group-by", "host,tags", "--keep-hourly", "24",
-               "--keep-daily", "30", "--keep-monthly", "6")
+        retention = (["--keep-daily", "7", "--prune"] if personal else
+                     ["--keep-hourly", "24", "--keep-daily", "30", "--keep-monthly", "6"])
+        restic("forget", *filters, "--group-by", "host,tags", *retention)
 
 
 def alert(action):

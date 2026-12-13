@@ -16,6 +16,9 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
+## 数据管理交接
+涉及数据保存、删除、缓存、文件、备份、恢复或内测时，先读[数据保存、清理与备份](docs/DATA_LIFECYCLE.md)，按清单检查关联影响，原位更新决策和验收状态。
+
 ## 词汇学习 V2 交接
 涉及词库、今日任务、AI 选词或数据迁移，先阅读 [产品决策、实施记录与验收](docs/VOCAB_V2.md)，变更后同步更新。
 

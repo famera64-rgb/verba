@@ -1,3 +1,4 @@
+import { lookupEcdict } from "@/lib/ecdict";
 import { plan } from "@/lib/study";
 import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
@@ -126,6 +127,11 @@ export async function POST(req: NextRequest) {
 
       const targetBookId = body.wordbookId ?? getActiveWordbook(db)?.id ?? null;
 
+      if (
+        body.wordbookId !== undefined &&
+        !db.prepare("SELECT id FROM wordbooks WHERE id=?").get(body.wordbookId)
+      )
+        return NextResponse.json({ error: "词书已变更，请重新查词" }, { status: 409 });
       // Check duplicate
       const existing = db.prepare("SELECT * FROM words WHERE LOWER(word) = LOWER(?)").get(word) as
         Record<string, unknown> | undefined;
@@ -149,7 +155,17 @@ export async function POST(req: NextRequest) {
       let examples = body.examples ?? [];
       let synonyms = body.synonyms ?? [];
 
-      if ((body.autoFillWithAI || !meaningZh) && hasConfiguredActiveProvider()) {
+      if (!meaningZh) {
+        const entry = lookupEcdict(word, true);
+        if (entry) {
+          meaningZh = entry.meaningZh;
+          meaningEn ||= entry.meaningEn;
+          phonetic ||= entry.phonetic;
+          partOfSpeech ||= entry.partOfSpeech;
+          if (!body.band) band = entry.band;
+        }
+      }
+      if (body.autoFillWithAI && hasConfiguredActiveProvider()) {
         try {
           const raw = await callLLM(
             [
@@ -213,41 +229,53 @@ Return JSON with exact keys:
       }
 
       if (!meaningZh) {
-        meaningZh = "待补充释义（配置 API Key 后可自动补全）";
+        return NextResponse.json(
+          { error: "未查到释义，请填写中文释义或选择 AI 补全。" },
+          { status: 422 },
+        );
       }
 
-      const res = db
-        .prepare(
-          `INSERT INTO words (
+      db.exec("BEGIN IMMEDIATE");
+      try {
+        if (targetBookId && !db.prepare("SELECT 1 FROM wordbooks WHERE id=?").get(targetBookId))
+          throw Error();
+        const res = db
+          .prepare(
+            `INSERT INTO words (
           word, phonetic, part_of_speech, meaning_zh, meaning_en,
           topic, band, collocations_json, examples_json, synonyms_json,
           status, is_custom
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', 1)`,
-        )
-        .run(
-          word,
-          phonetic,
-          partOfSpeech,
-          meaningZh,
-          meaningEn,
-          topic,
-          band,
-          JSON.stringify(collocations),
-          JSON.stringify(examples),
-          JSON.stringify(synonyms),
-        );
+          )
+          .run(
+            word,
+            phonetic,
+            partOfSpeech,
+            meaningZh,
+            meaningEn,
+            topic,
+            band,
+            JSON.stringify(collocations),
+            JSON.stringify(examples),
+            JSON.stringify(synonyms),
+          );
 
-      const newWordId = Number(res.lastInsertRowid);
-      if (targetBookId) {
-        addWordToWordbook(targetBookId, newWordId, db);
+        const newWordId = Number(res.lastInsertRowid);
+        if (targetBookId) {
+          addWordToWordbook(targetBookId, newWordId, db);
+        }
+
+        const created = db.prepare("SELECT * FROM words WHERE id = ?").get(newWordId) as Record<
+          string,
+          unknown
+        >;
+
+        db.exec("COMMIT");
+        return NextResponse.json({ word: mapWordRow(created) }, { status: 201 });
+      } catch (error) {
+        db.exec("ROLLBACK");
+        throw error;
       }
-
-      const created = db.prepare("SELECT * FROM words WHERE id = ?").get(newWordId) as Record<
-        string,
-        unknown
-      >;
-
-      return NextResponse.json({ word: mapWordRow(created) }, { status: 201 });
     } catch (err) {
       console.error("POST /api/vocab error:", err);
       return NextResponse.json({ error: "添加单词失败" }, { status: 500 });

@@ -1,4 +1,7 @@
 "use client";
+import {VerbaToggle} from "./ui/VerbaToggle";
+
+import { wordMatchRank } from "@/lib/word-match";
 import { useTaskTarget } from "./TaskProvider";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
@@ -16,7 +19,6 @@ import {
   Search,
   SlidersHorizontal,
   Sparkles,
-  Trash2,
   Volume2,
   X,
 } from "lucide-react";
@@ -24,6 +26,7 @@ import { apiFetch } from "@/lib/api";
 import { preloadEnglish, speakEnglish, stopSpeaking } from "@/lib/speech";
 import type { VocabWord, Wordbook } from "@/lib/types";
 import { ReviewInput } from "./ReviewInput";
+import { WordRecord, AddPreview, BatchTools } from "./WordManagement";
 import { StudyHome } from "./StudyHome";
 import type { StudyPlan, StudyAction, Kind } from "@/lib/study";
 import { DictationModal } from "./DictationModal";
@@ -34,6 +37,10 @@ import { VerbaSelect } from "./ui/VerbaSelect";
 import { WordbookManager } from "./WordbookManager";
 
 interface VocabStudioProps {
+  autoSpeak: boolean;
+  speechRate: number;
+  onPracticeWords: (words: string[]) => void;
+  bookSize?: number;
   plan: StudyPlan;
   quick: boolean;
   onStarted: () => void;
@@ -141,6 +148,10 @@ function StatusRollerPill({ status, onToggle }: { status: "new" | "familiar"; on
 }
 
 export function VocabStudio({
+  autoSpeak,
+  speechRate,
+  onPracticeWords,
+  bookSize,
   plan,
   quick,
   onStarted,
@@ -178,6 +189,9 @@ export function VocabStudio({
   const [selectedStatus, setSelectedStatus] = useState("all");
   const [selectedListUnit, setSelectedListUnit] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
+  const [batch, setBatch] = useState(false);
+  const [selected, setSelected] = useState<number[]>([]);
+  const [target, setTarget] = useState("");
   const [listLayout, setListLayout] = useState<"list" | "cards">("list");
   const [hideChinese, setHideChinese] = useState(false);
   const [visibleLimits, setVisibleLimits] = useState({
@@ -188,64 +202,6 @@ export function VocabStudio({
   // Local optimistic visual state so the mechanical roller / collapse animation finishes before the row moves groups
   const [rollingStatus, setRollingStatus] = useState<Record<number, "new" | "familiar">>({});
   const [collapsingIds, setCollapsingIds] = useState<Record<number, boolean>>({});
-
-  const handleRollerToggle = (w: VocabWord) => {
-    const currentVisual: "new" | "familiar" =
-      rollingStatus[w.id] ?? (w.status === "new" ? "new" : "familiar");
-    const nextVisual: "new" | "familiar" = currentVisual === "new" ? "familiar" : "new";
-    setRollingStatus((prev) => ({ ...prev, [w.id]: nextVisual }));
-
-    setTimeout(() => {
-      setCollapsingIds((prev) => ({ ...prev, [w.id]: true }));
-      setTimeout(() => {
-        const task =
-          nextVisual === "familiar"
-            ? handleRate(w, "fuzzy", false)
-            : (async () => {
-                const res = await apiFetch(`/api/vocab/${w.id}`, {
-                  method: "PATCH",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({ resetToNew: true }),
-                });
-                const data = (await res.json()) as { word?: VocabWord };
-                if (data.word) {
-                  setWords((prev) =>
-                    prev.map((item) => (item.id === data.word!.id ? data.word! : item)),
-                  );
-                  onDataChanged();
-                  pushToast(`已将 "${data.word.word}" 恢复为新词`, "info");
-                }
-              })();
-
-        void task.finally(() => {
-          setRollingStatus((prev) => {
-            const copy = { ...prev };
-            delete copy[w.id];
-            return copy;
-          });
-          setCollapsingIds((prev) => {
-            const copy = { ...prev };
-            delete copy[w.id];
-            return copy;
-          });
-        });
-      }, 220);
-    }, 360);
-  };
-
-  const handleMasteredToggle = (w: VocabWord) => {
-    setCollapsingIds((prev) => ({ ...prev, [w.id]: true }));
-    const nextRating = w.status === "mastered" ? "fuzzy" : "mastered";
-    setTimeout(() => {
-      void handleRate(w, nextRating, false).finally(() => {
-        setCollapsingIds((prev) => {
-          const copy = { ...prev };
-          delete copy[w.id];
-          return copy;
-        });
-      });
-    }, 220);
-  };
 
   // Flashcard state
   const [isFlipped, setIsFlipped] = useState(false);
@@ -348,6 +304,7 @@ export function VocabStudio({
   const [newWordInput, setNewWordInput] = useState("");
   const [newMeaningInput, setNewMeaningInput] = useState("");
   const [newTopicInput, setNewTopicInput] = useState("Custom");
+  const [useAiFill, setUseAiFill] = useState(false);
   const [addingBusy, setAddingBusy] = useState(false);
 
   useEffect(() => {
@@ -396,10 +353,33 @@ export function VocabStudio({
     return () => {
       active = false;
     };
-  }, [fetchAll, plan.bookId]);
+  }, [fetchAll, plan.bookId, bookSize]);
 
-  useTaskTarget("vocab", () => { setViewMode("books"); void fetchAll(); });
+  useTaskTarget("vocab", () => {
+    setViewMode("books");
+    void fetchAll();
+  });
 
+  const done = () => {
+    setBatch(false);
+    setSelected([]);
+    setDetailWord(null);
+    void fetchAll();
+    onDataChanged();
+  };
+  const selectWord = (word: VocabWord) => {
+    if (!batch) {
+      setDetailWord(word);
+      return;
+    }
+    if (selected.length >= 200 && !selected.includes(word.id)) {
+      pushToast("一次最多选择 200 个单词", "info");
+      return;
+    }
+    setSelected((prev) =>
+      prev.includes(word.id) ? prev.filter((id) => id !== word.id) : [...prev, word.id],
+    );
+  };
   const listUnitOptions = useMemo(() => {
     const opts = [{ value: "all", label: `全部词表 (${words.length})` }];
     const unitSize = 50;
@@ -416,8 +396,7 @@ export function VocabStudio({
     () =>
       plan.studied.filter(
         (w) =>
-          group === "all" ||
-          (group === "weak" ? plan.weak.some((x) => x.id === w.id) : w.kind === group),
+          group === "all" || (group === "weak" ? plan.weak.some((x) => x.id === w.id) : w.kind === group),
       ),
     [plan, group],
   );
@@ -431,18 +410,15 @@ export function VocabStudio({
         ? todayStudiedList
         : listScope === "learned"
           ? learnedWords
-          : selectedListUnit === "all"
+          : selectedListUnit === "all" || !listUnitOptions.some((o) => o.value === selectedListUnit)
             ? words
-            : words.slice(
-                Number(selectedListUnit) * unitSize,
-                (Number(selectedListUnit) + 1) * unitSize,
-              );
+            : words.slice(Number(selectedListUnit) * unitSize, (Number(selectedListUnit) + 1) * unitSize);
 
-    return baseList.filter((w) => {
+    const matches = baseList.filter((w) => {
       if (selectedTopic !== "All" && w.topic !== selectedTopic) return false;
       if (selectedStatus !== "all" && w.status !== selectedStatus) return false;
       if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase();
+        const q = searchQuery.trim().toLowerCase();
         return (
           w.word.toLowerCase().includes(q) ||
           w.meaningZh.includes(searchQuery.trim()) ||
@@ -451,12 +427,17 @@ export function VocabStudio({
       }
       return true;
     });
+    const query = searchQuery.trim().toLowerCase();
+    return query
+      ? matches.sort((a, b) => wordMatchRank(a.word, query) - wordMatchRank(b.word, query))
+      : matches;
   }, [
     words,
     todayStudiedList,
     learnedWords,
     listScope,
     selectedListUnit,
+    listUnitOptions,
     selectedTopic,
     selectedStatus,
     searchQuery,
@@ -471,7 +452,7 @@ export function VocabStudio({
       else if (w.status === "fuzzy" || w.status === "learning") familiarList.push(w);
       else newList.push(w);
     }
-    return [
+    const groups = [
       {
         key: "new" as const,
         id: "vocab-sec-new",
@@ -494,7 +475,10 @@ export function VocabStudio({
         items: masteredList,
       },
     ];
-  }, [filteredWords]);
+    const query = searchQuery.trim().toLowerCase();
+    const firstMatch = (items: VocabWord[]) => (items.length ? wordMatchRank(items[0].word, query) : 5);
+    return query ? groups.sort((a, b) => firstMatch(a.items) - firstMatch(b.items)) : groups;
+  }, [filteredWords, searchQuery]);
 
   const currentCard = queue[cardIndex] ?? null;
 
@@ -597,8 +581,15 @@ export function VocabStudio({
 
   // Reset spelling mode, auto-pronounce current card & preload next 2 cards (skip when hidden or completion card is showing)
   const pronounce = React.useEffectEvent(() => {
-    if (isActive && viewMode === "flashcards" && currentCard && !dictationOpen && !isGoalCompleted) {
-      speakEnglish(currentCard.word, { accent });
+    if (
+      autoSpeak &&
+      isActive &&
+      viewMode === "flashcards" &&
+      currentCard &&
+      !dictationOpen &&
+      !isGoalCompleted
+    ) {
+      speakEnglish(currentCard.word, { accent, rate: speechRate });
       const next1 = queue[cardIndex + 1];
       const next2 = queue[cardIndex + 2];
       if (next1) preloadEnglish(next1.word, accent);
@@ -683,6 +674,62 @@ export function VocabStudio({
     },
     [stage, send, pushToast, ratingBusy, onDataChanged, isFlipped, cardDisplayMode, setDetailWord],
   );
+  const handleRollerToggle = (w: VocabWord) => {
+    const currentVisual: "new" | "familiar" =
+      rollingStatus[w.id] ?? (w.status === "new" ? "new" : "familiar");
+    const nextVisual: "new" | "familiar" = currentVisual === "new" ? "familiar" : "new";
+    setRollingStatus((prev) => ({ ...prev, [w.id]: nextVisual }));
+
+    setTimeout(() => {
+      setCollapsingIds((prev) => ({ ...prev, [w.id]: true }));
+      setTimeout(() => {
+        const task =
+          nextVisual === "familiar"
+            ? handleRate(w, "fuzzy", false)
+            : (async () => {
+                const res = await apiFetch(`/api/vocab/${w.id}`, {
+                  method: "PATCH",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ resetToNew: true }),
+                });
+                const data = (await res.json()) as { word?: VocabWord };
+                if (data.word) {
+                  setWords((prev) => prev.map((item) => (item.id === data.word!.id ? data.word! : item)));
+                  onDataChanged();
+                  pushToast(`已将 "${data.word.word}" 恢复为新词`, "info");
+                }
+              })();
+
+        void task.finally(() => {
+          setRollingStatus((prev) => {
+            const copy = { ...prev };
+            delete copy[w.id];
+            return copy;
+          });
+          setCollapsingIds((prev) => {
+            const copy = { ...prev };
+            delete copy[w.id];
+            return copy;
+          });
+        });
+      }, 220);
+    }, 360);
+  };
+
+  const handleMasteredToggle = (w: VocabWord) => {
+    setCollapsingIds((prev) => ({ ...prev, [w.id]: true }));
+    const nextRating = w.status === "mastered" ? "fuzzy" : "mastered";
+    setTimeout(() => {
+      void handleRate(w, nextRating, false).finally(() => {
+        setCollapsingIds((prev) => {
+          const copy = { ...prev };
+          delete copy[w.id];
+          return copy;
+        });
+      });
+    }, 220);
+  };
+
   // Keyboard shortcuts in flashcard mode (Enter = mastered)
   useEffect(() => {
     if (
@@ -697,10 +744,7 @@ export function VocabStudio({
       return;
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLElement && e.target.closest('[role="radiogroup"]')) return;
-      if (
-        document.activeElement?.tagName === "INPUT" ||
-        document.activeElement?.tagName === "TEXTAREA"
-      ) {
+      if (document.activeElement?.tagName === "INPUT" || document.activeElement?.tagName === "TEXTAREA") {
         return;
       }
       if (pendingNextRating) {
@@ -754,7 +798,7 @@ export function VocabStudio({
       };
       if (!res.ok) {
         if (data.code === "NO_API_KEY") {
-          pushToast(data.error ?? "请先配置 API Key", "info", {
+          pushToast(data.error ?? "AI 服务暂未启用", "info", {
             label: "演示生成",
             onClick: () => void handleGenerateExample(wordObj, true),
           });
@@ -777,7 +821,7 @@ export function VocabStudio({
 
   const handleAddWord = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newWordInput.trim()) return;
+    if (addingBusy || !newWordInput.trim()) return;
     setAddingBusy(true);
     try {
       const res = await apiFetch("/api/vocab", {
@@ -787,7 +831,8 @@ export function VocabStudio({
           word: newWordInput.trim(),
           meaningZh: newMeaningInput.trim(),
           topic: newTopicInput,
-          autoFillWithAI: true,
+          wordbookId: Number(target),
+          autoFillWithAI: useAiFill,
         }),
       });
       const data = (await res.json()) as {
@@ -799,30 +844,25 @@ export function VocabStudio({
         pushToast(data.error ?? "添加失败", "error");
         return;
       }
-      if (data.alreadyExists) {
-        pushToast(`"${data.word.word}" 已在词库中，已为你打开详情`, "info");
-      } else {
-        setWords((prev) => [data.word!, ...prev]);
-
-        onDataChanged();
-        pushToast(`已添加 "${data.word.word}" 至个人词库`, "success");
-      }
+      const destination = wordbooks.find((b) => b.id === Number(target));
+      pushToast(
+        (data.alreadyExists ? "已沿用原有记忆 · " : "已添加 · ") +
+          data.word.word +
+          " → " +
+          (destination?.name ?? "所选词书"),
+        "success",
+      );
+      void fetchAll();
+      onDataChanged();
       setAddOpen(false);
       setNewWordInput("");
       setNewMeaningInput("");
       setDetailWord(data.word);
+    } catch {
+      pushToast("添加未确认，请重新查词核对", "error");
     } finally {
       setAddingBusy(false);
     }
-  };
-
-  const handleDeleteWord = async (w: VocabWord) => {
-    await apiFetch(`/api/vocab/${w.id}`, { method: "DELETE" });
-    setWords((prev) => prev.filter((item) => item.id !== w.id));
-
-    setDetailWord(null);
-    onDataChanged();
-    pushToast(`已移除 "${w.word}"`, "info");
   };
 
   return (
@@ -830,15 +870,25 @@ export function VocabStudio({
       <header className="page-header" style={{ marginBottom: 18 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
           <h1 className="page-title" style={{ fontSize: 22 }}>
-            {viewMode === "flashcards"
-              ? "词库记忆"
-              : activeWordbook
-                ? activeWordbook.name
-                : "单词书与记忆"}
+            {viewMode === "books"
+              ? "单词书"
+              : viewMode === "flashcards"
+                ? "词库记忆"
+                : activeWordbook
+                  ? activeWordbook.name
+                  : "单词书与记忆"}
           </h1>
-          {activeWordbook && viewMode !== "flashcards" && (
+          {activeWordbook && viewMode === "list" && (
             <span className="tag mono">{activeWordbook.totalWords.toLocaleString()} 词</span>
           )}
+          <button
+            type="button"
+            className="vb-dict-mobile"
+            onClick={() => window.dispatchEvent(new Event("verba:open-dict"))}
+          >
+            <Search size={16} />
+            查词
+          </button>
         </div>
 
         <VerbaSegmented
@@ -852,6 +902,9 @@ export function VocabStudio({
           onChange={(v) => {
             setStage(null);
             stopSpeaking();
+            setBatch(false);
+            setSelected([]);
+            if (v === "books") void fetchAll();
             setViewMode(v);
             setSpellingActive(false);
             setPendingNextRating(null);
@@ -866,6 +919,13 @@ export function VocabStudio({
           wordbooks={wordbooks}
           activeWordbook={activeWordbook}
           onWordbooksChanged={(nextBooks, nextActive) => {
+            if (nextActive?.id !== activeWordbook?.id) {
+              setSelectedListUnit("all");
+              setSelectedTopic("All");
+              setSelectedStatus("all");
+              setSearchQuery("");
+              setListScope("all");
+            }
             setWordbooks(nextBooks);
             setActiveWordbook(nextActive);
             void fetchAll();
@@ -925,6 +985,9 @@ export function VocabStudio({
                     ? "错词强化 · 剩余 " + task.length
                     : "复习旧词 · " + plan.review + " / " + plan.cap}
               </strong>
+              <button type="button" className="btn btn-ghost btn-sm" onClick={onOpenSettings}>
+                学习偏好
+              </button>
               {stage === "review" && !retrying && !!task.length && (
                 <VerbaSegmented
                   disabled={ratingBusy}
@@ -973,21 +1036,21 @@ export function VocabStudio({
             </div>
             {retrying && <small role="status">首轮已完成，重新独立拼写错词，不重复计入复习进度。</small>}
             {typing && task[0] ? (
-                <ReviewInput
-                  active={isActive}
-                  key={plan.day + ":" + task[0].id + ":" + retrying + method}
-                  word={task[0]}
-                  mode={
-                    (retrying ? plan.retry[0].method : method) === "spelling" ? "spelling" : "dictation"
-                  }
-                  accent={accent}
-                  repeats={plan.repeats}
-                  gap={plan.gap}
-                  busy={ratingBusy}
-                  finish={(attempt) =>
-                    send({ op: "answer", kind: "review", id: task[0].id, retry: retrying, attempt })
-                  }
-                />
+              <ReviewInput
+                active={isActive}
+                key={plan.day + ":" + task[0].id + ":" + retrying + method}
+                word={task[0]}
+                mode={
+                  (retrying ? plan.retry[0].method : method) === "spelling" ? "spelling" : "dictation"
+                }
+                accent={accent}
+                repeats={plan.repeats}
+                gap={plan.gap}
+                busy={ratingBusy}
+                finish={(attempt) =>
+                  send({ op: "answer", kind: "review", id: task[0].id, retry: retrying, attempt })
+                }
+              />
             ) : currentCard ? (
               <>
                 <AnimatePresence mode="popLayout" custom={exitDirection}>
@@ -1057,7 +1120,7 @@ export function VocabStudio({
                                 active={spellingActive}
                                 initialChar={spellingInitChar}
                                 onComplete={() => {
-                                  speakEnglish(currentCard.word, { accent });
+                                  speakEnglish(currentCard.word, { accent, rate: speechRate });
                                 }}
                                 onCancel={() => {
                                   setSpellingActive(false);
@@ -1105,7 +1168,7 @@ export function VocabStudio({
                                 aria-label="朗读单词"
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  speakEnglish(currentCard.word, { accent });
+                                  speakEnglish(currentCard.word, { accent, rate: speechRate });
                                 }}
                               >
                                 <Volume2 size={16} />
@@ -1243,7 +1306,7 @@ export function VocabStudio({
                                 style={{ width: 28, height: 28 }}
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  speakEnglish(currentCard.word, { accent });
+                                  speakEnglish(currentCard.word, { accent, rate: speechRate });
                                 }}
                                 title="朗读发音"
                               >
@@ -1567,6 +1630,23 @@ export function VocabStudio({
                       ? "新词学习完成"
                       : "当前词书已学完"}
                 </h2>
+                <div className="vb-totals">
+                  {[
+                    [plan.learn, "今日新学"],
+                    [plan.review, "今日复习"],
+                    [plan.weak.length, "待巩固"],
+                  ].map(([count, label], index) => (
+                    <motion.div
+                      key={label}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: index * 0.06 }}
+                    >
+                      <strong>{count}</strong>
+                      {label}
+                    </motion.div>
+                  ))}
+                </div>
                 {stage === "review" && (
                   <p>
                     已复习 {plan.review} 词　首轮独立通过 {plan.clean}　强化通过 {plan.passed}　待巩固{" "}
@@ -1581,6 +1661,44 @@ export function VocabStudio({
                       : ""}
                   </p>
                 )}
+                {!transition && (
+                  <div className="vb-next-actions">
+                    {!!plan.weak.length && (
+                      <button
+                        className="btn btn-secondary btn-sm"
+                        onClick={() => {
+                          setGroup("weak");
+                          setListScope("today");
+                          setSelectedTopic("All");
+                          setSelectedStatus("all");
+                          setSearchQuery("");
+                          setStage(null);
+                          setViewMode("list");
+                        }}
+                      >
+                        回顾待巩固词
+                      </button>
+                    )}
+                    {!!plan.candidates.length && (
+                      <>
+                        <button
+                          className="btn btn-secondary btn-sm"
+                          onClick={() =>
+                            onGenerateWithWords(plan.candidates.slice(0, 6).map((w) => w.word))
+                          }
+                        >
+                          用词阅读
+                        </button>
+                        <button
+                          className="btn btn-secondary btn-sm"
+                          onClick={() => onPracticeWords(plan.candidates.slice(0, 6).map((w) => w.word))}
+                        >
+                          练口语
+                        </button>
+                      </>
+                    )}
+                  </div>
+                )}
                 {transition ? (
                   <p>即将开始学习新词…</p>
                 ) : (
@@ -1591,7 +1709,7 @@ export function VocabStudio({
                       onDataChanged();
                     }}
                   >
-                    查看今日成果
+                    查看今日成果与加练
                   </button>
                 )}
               </motion.div>
@@ -1599,8 +1717,8 @@ export function VocabStudio({
           </div>
         )
       ) : (
-        /* ---------- Word List View (Slim Single-Row Toolbar) ---------- */
-        <div>
+        /* Word list */
+        <div className="vb-library" data-batch={batch}>
           <div
             style={{
               display: "flex",
@@ -1613,42 +1731,19 @@ export function VocabStudio({
           >
             {/* Left: All vs Today Scope + List Unit Selector + Search */}
             <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-              <div className="segmented" style={{ padding: 2 }} aria-label="切换全部词表或今日单词">
-                <button
-                  type="button"
-                  className={`segmented-item ${listScope === "all" ? "active" : ""}`}
-                  style={{ padding: "5px 10px", fontSize: 12.5 }}
-                  onClick={() => setListScope("all")}
-                >
-                  {listScope === "all" && (
-                    <motion.span layoutId="vocab-list-scope" className="segmented-bg" />
-                  )}
-                  全部词表
-                </button>
-                <button
-                  type="button"
-                  className={`segmented-item ${listScope === "today" ? "active" : ""}`}
-                  style={{ padding: "5px 10px", fontSize: 12.5 }}
-                  onClick={() => setListScope("today")}
-                >
-                  {listScope === "today" && (
-                    <motion.span layoutId="vocab-list-scope" className="segmented-bg" />
-                  )}
-                  今日学习 ({todayStudiedList.length})
-                </button>
-                <button
-                  type="button"
-                  className={`segmented-item ${listScope === "learned" ? "active" : ""}`}
-                  style={{ padding: "5px 10px", fontSize: 12.5 }}
-                  onClick={() => setListScope("learned")}
-                >
-                  {listScope === "learned" && (
-                    <motion.span layoutId="vocab-list-scope" className="segmented-bg" />
-                  )}
-                  已学单词 ({learnedWords.length})
-                </button>
-              </div>
-
+              <VerbaSegmented
+                label="单词范围"
+                value={listScope}
+                onChange={(scope) => {
+                  setListScope(scope);
+                  setSelected([]);
+                }}
+                options={[
+                  { value: "all", label: "全部单词" },
+                  { value: "today", label: "今日学习" },
+                  { value: "learned", label: "已学单词" },
+                ]}
+              />
               {listScope === "today" && (
                 <VerbaSelect
                   width={128}
@@ -1665,7 +1760,7 @@ export function VocabStudio({
                 />
               )}
 
-              {listScope === "all" && words.length > 0 && (
+              {listScope === "all" && words.length > 50 && (
                 <VerbaSelect
                   size="sm"
                   width={156}
@@ -1676,7 +1771,7 @@ export function VocabStudio({
                 />
               )}
 
-              <div style={{ position: "relative", width: 210 }}>
+              <div className="vb-word-filter">
                 <Search
                   size={14}
                   style={{
@@ -1690,7 +1785,8 @@ export function VocabStudio({
                 <input
                   className="input"
                   style={{ paddingLeft: 32, paddingTop: 6, paddingBottom: 6, fontSize: 13 }}
-                  placeholder="搜索英文或中文..."
+                  aria-label="搜索英文或中文"
+                  placeholder="搜索英文或中文…"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
@@ -1823,7 +1919,7 @@ export function VocabStudio({
 
               <button
                 type="button"
-                className={`btn btn-sm ${hideChinese ? "btn-dark" : "btn-secondary"}`}
+                className={`btn btn-sm ${hideChinese ? "btn-soft-accent" : "btn-secondary"}`}
                 onClick={() => setHideChinese((prev) => !prev)}
                 title="隐藏中文释义以自测（悬停可临时偷看）"
               >
@@ -1859,10 +1955,24 @@ export function VocabStudio({
               </div>
 
               <button
+                className="btn btn-secondary btn-sm"
+                aria-pressed={batch}
+                onClick={() => {
+                  setSelected([]);
+                  setBatch(!batch);
+                }}
+              >
+                {batch ? "取消多选" : "多选"}
+              </button>
+              <button
                 type="button"
                 id="btn-add-word"
                 className="btn btn-secondary btn-sm"
-                onClick={() => setAddOpen(true)}
+                onClick={() => {
+                  setTarget(String(activeWordbook?.id ?? ""));
+                  setUseAiFill(false);
+                  setAddOpen(true);
+                }}
                 title="添加生词"
               >
                 <Plus size={14} /> 添加
@@ -1874,11 +1984,7 @@ export function VocabStudio({
                 onClick={() => {
                   setWeakPractice(false);
                   setDictationScope(
-                    listScope === "today"
-                      ? "today"
-                      : selectedListUnit === "all"
-                        ? "0"
-                        : selectedListUnit,
+                    listScope === "today" ? "today" : selectedListUnit === "all" ? "0" : selectedListUnit,
                   );
                   setDictationOpen(true);
                 }}
@@ -1888,8 +1994,89 @@ export function VocabStudio({
             </div>
           </div>
 
+          {batch && <BatchTools books={wordbooks} ids={selected} done={done} />}
+          {!filteredWords.length && (
+            <div className="vb-library-empty">
+              {words.length ? "没有符合条件的单词" : "这本词书还没有单词"}
+              <button
+                className="btn btn-secondary btn-sm"
+                onClick={() => {
+                  setSelectedTopic("All");
+                  setSelectedStatus("all");
+                  setSearchQuery("");
+                  setSelectedListUnit("all");
+                  setListScope("all");
+                  setGroup("all");
+                  if (!words.length) {
+                    setTarget(String(activeWordbook?.id ?? ""));
+                    setUseAiFill(false);
+                    setAddOpen(true);
+                  }
+                }}
+              >
+                {words.length ? "重置筛选" : "添加第一个单词"}
+              </button>
+            </div>
+          )}
+          {/* Group navigation */}
+          <nav
+            aria-label="词表分组快速导航"
+            style={{
+              position: "fixed",
+              right: 16,
+              top: "50%",
+              transform: "translateY(-50%)",
+              zIndex: 40,
+              display: "flex",
+              flexDirection: "column",
+              gap: 4,
+              padding: "6px 5px",
+              borderRadius: 999,
+              background: "rgba(255, 255, 255, 0.78)",
+              backdropFilter: "blur(16px) saturate(160%)",
+              WebkitBackdropFilter: "blur(16px) saturate(160%)",
+              border: "1px solid var(--border-default)",
+              boxShadow: "var(--shadow-sm)",
+            }}
+          >
+            {groupedWords.map((g) => (
+              <button
+                key={g.key}
+                disabled={!g.items.length}
+                type="button"
+                onClick={() => {
+                  document
+                    .getElementById(g.id)
+                    ?.scrollIntoView({
+                      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                        ? "instant"
+                        : "smooth",
+                      block: "start",
+                    });
+                }}
+                style={{
+                  padding: "6px 8px",
+                  borderRadius: 999,
+                  fontSize: 11.5,
+                  fontWeight: 700,
+                  color: g.items.length > 0 ? "var(--ink-primary)" : "var(--ink-muted)",
+                  opacity: g.items.length > 0 ? 1 : 0.45,
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  lineHeight: 1.2,
+                }}
+                title={`跳转到${g.title} (${g.items.length})`}
+              >
+                <span>{g.key === "new" ? "新词" : g.key === "familiar" ? "熟悉" : "掌握"}</span>
+                <span className="mono" style={{ fontSize: 10, color: "var(--accent-text)" }}>
+                  {g.items.length}
+                </span>
+              </button>
+            ))}
+          </nav>
           {/* Grouped 3-Tier Word List (Chunked for 60fps with 5,000+ words) */}
-          <div style={{ display: "flex", flexDirection: "column", gap: 24, paddingRight: 44 }}>
+          <div className="vb-word-groups">
             {groupedWords.map((group) => {
               if (group.items.length === 0) return null;
               const limit = visibleLimits[group.key];
@@ -1929,10 +2116,27 @@ export function VocabStudio({
                             transform: collapsingIds[w.id] ? "scaleY(0.75)" : "scaleY(1)",
                             transition: "opacity 0.2s ease, transform 0.2s ease",
                           }}
-                          onClick={() => setDetailWord(w)}
+                          data-picked={batch && selected.includes(w.id)}
+                          onClick={() => selectWord(w)}
                         >
                           <div style={{ fontWeight: 750, fontSize: 15, color: "var(--ink-primary)" }}>
-                            {w.word}
+                            {batch && (
+                              <VerbaToggle
+                                aria-label={"选择 " + w.word}
+                                checked={selected.includes(w.id)}
+                                onClick={(e) => e.stopPropagation()}
+                                onChange={() => selectWord(w)}
+                              />
+                            )}
+                            <button
+                              className="vb-open-word"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                selectWord(w);
+                              }}
+                            >
+                              {w.word}
+                            </button>
                           </div>
                           <div className="mono" style={{ fontSize: 12, color: "var(--ink-muted)" }}>
                             {w.partOfSpeech} {w.phonetic}
@@ -1964,7 +2168,7 @@ export function VocabStudio({
                                   className="btn btn-ghost btn-icon"
                                   style={{ width: 28, height: 28, color: "var(--ink-muted)" }}
                                   onClick={() => handleMasteredToggle(w)}
-                                  title="标记已掌握（不再背诵）"
+                                  title="标记已掌握，按间隔复习"
                                   aria-label={`标记 ${w.word} 已掌握`}
                                 >
                                   <CheckCircle2 size={16} />
@@ -2014,7 +2218,8 @@ export function VocabStudio({
                             transform: collapsingIds[w.id] ? "scale(0.92)" : "scale(1)",
                             transition: "opacity 0.2s ease, transform 0.2s ease",
                           }}
-                          onClick={() => setDetailWord(w)}
+                          data-picked={batch && selected.includes(w.id)}
+                          onClick={() => selectWord(w)}
                         >
                           <div
                             style={{
@@ -2025,7 +2230,25 @@ export function VocabStudio({
                             }}
                           >
                             <div>
-                              <div className="vocab-card-word">{w.word}</div>
+                              <div className="vocab-card-word">
+                                {batch && (
+                                  <VerbaToggle
+                                    aria-label={"选择 " + w.word}
+                                    checked={selected.includes(w.id)}
+                                    onClick={(e) => e.stopPropagation()}
+                                    onChange={() => selectWord(w)}
+                                  />
+                                )}
+                                <button
+                                  className="vb-open-word"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    selectWord(w);
+                                  }}
+                                >
+                                  {w.word}
+                                </button>
+                              </div>
                               <div className="vocab-card-phonetic">
                                 {w.partOfSpeech} {w.phonetic}
                               </div>
@@ -2078,7 +2301,7 @@ export function VocabStudio({
                                     className="btn btn-ghost btn-icon"
                                     style={{ width: 26, height: 26, color: "var(--ink-muted)" }}
                                     onClick={() => handleMasteredToggle(w)}
-                                    title="标记已掌握（不再背诵）"
+                                    title="标记已掌握，按间隔复习"
                                   >
                                     <CheckCircle2 size={15} />
                                   </motion.button>
@@ -2123,56 +2346,6 @@ export function VocabStudio({
               );
             })}
           </div>
-
-          {/* Right-Edge Contacts-Style Quick Section Index */}
-          <nav
-            aria-label="词表分组快速导航"
-            style={{
-              position: "fixed",
-              right: 16,
-              top: "50%",
-              transform: "translateY(-50%)",
-              zIndex: 40,
-              display: "flex",
-              flexDirection: "column",
-              gap: 4,
-              padding: "6px 5px",
-              borderRadius: 999,
-              background: "rgba(255, 255, 255, 0.78)",
-              backdropFilter: "blur(16px) saturate(160%)",
-              WebkitBackdropFilter: "blur(16px) saturate(160%)",
-              border: "1px solid var(--border-default)",
-              boxShadow: "var(--shadow-sm)",
-            }}
-          >
-            {groupedWords.map((g) => (
-              <button
-                key={g.key}
-                type="button"
-                onClick={() => {
-                  document.getElementById(g.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-                }}
-                style={{
-                  padding: "6px 8px",
-                  borderRadius: 999,
-                  fontSize: 11.5,
-                  fontWeight: 700,
-                  color: g.items.length > 0 ? "var(--ink-primary)" : "var(--ink-muted)",
-                  opacity: g.items.length > 0 ? 1 : 0.45,
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  lineHeight: 1.2,
-                }}
-                title={`跳转到${g.title} (${g.items.length})`}
-              >
-                <span>{g.key === "new" ? "新词" : g.key === "familiar" ? "熟悉" : "掌握"}</span>
-                <span className="mono" style={{ fontSize: 10, color: "var(--accent-text)" }}>
-                  {g.items.length}
-                </span>
-              </button>
-            ))}
-          </nav>
         </div>
       )}
 
@@ -2283,6 +2456,7 @@ export function VocabStudio({
                 </button>
               </div>
 
+              <WordRecord key={detailWord.id} word={detailWord} current={activeWordbook} changed={done} />
               {/* Word Forms & Derivatives in Detail Drawer */}
               {(() => {
                 const fKey = detailWord.word.trim().toLowerCase();
@@ -2402,20 +2576,6 @@ export function VocabStudio({
                 </div>
               )}
 
-              {/* Delete custom word action if applicable */}
-              {detailWord.isCustom && (
-                <div style={{ display: "flex", justifyContent: "flex-end" }}>
-                  <button
-                    type="button"
-                    className="btn btn-ghost btn-sm"
-                    style={{ color: "var(--danger)" }}
-                    onClick={() => void handleDeleteWord(detailWord)}
-                  >
-                    <Trash2 size={14} /> 删除自定义词
-                  </button>
-                </div>
-              )}
-
               {/* Collocations */}
               {detailWord.collocations.length > 0 && (
                 <div>
@@ -2450,7 +2610,7 @@ export function VocabStudio({
                           }
                         }}
                       >
-                        显示中文释义
+                        用 AI 补全中文释义
                       </button>
                     )}
                   </div>
@@ -2472,7 +2632,6 @@ export function VocabStudio({
                           }}
                           onClick={() => {
                             speakEnglish(c.replace(/（.*）/, ""), { accent });
-                            void lookupCollocationZh(c);
                           }}
                         >
                           <span
@@ -2491,9 +2650,7 @@ export function VocabStudio({
                               </span>
                             )}
                             {isLoading && (
-                              <span style={{ fontSize: 11.5, color: "var(--ink-muted)" }}>
-                                查义中...
-                              </span>
+                              <span style={{ fontSize: 11.5, color: "var(--ink-muted)" }}>查义中...</span>
                             )}
                           </span>
                           <Volume2 size={13} opacity={0.55} style={{ flexShrink: 0 }} />
@@ -2568,9 +2725,7 @@ export function VocabStudio({
                           <Volume2 size={15} />
                         </button>
                       </div>
-                      <p style={{ fontSize: 13, color: "var(--ink-secondary)", marginTop: 6 }}>
-                        {ex.zh}
-                      </p>
+                      <p style={{ fontSize: 13, color: "var(--ink-secondary)", marginTop: 6 }}>{ex.zh}</p>
                       {ex.context && (
                         <span className="tag" style={{ marginTop: 8 }}>
                           {ex.context}
@@ -2671,18 +2826,39 @@ export function VocabStudio({
                     value={newWordInput}
                     onChange={(e) => setNewWordInput(e.target.value)}
                   />
+                  <AddPreview query={newWordInput} choose={setNewWordInput} />
+                </div>
+                <div>
+                  <label>加入词书</label>
+                  <VerbaSelect
+                    ariaLabel="加入词书"
+                    width="100%"
+                    value={target}
+                    onChange={setTarget}
+                    options={wordbooks.map((b) => ({ value: String(b.id), label: b.name }))}
+                  />
                 </div>
 
                 <div>
                   <label style={{ fontSize: 13, fontWeight: 650, display: "block", marginBottom: 6 }}>
-                    中文释义（留空时，若已配置 API 将由 AI 自动补全音标、搭配与雅思例句）
+                    中文释义（留空时查内置词典）
                   </label>
                   <input
                     className="input"
-                    placeholder="可选：手动填写释义，或留空自动补全"
+                    placeholder="可选，手动填写优先"
                     value={newMeaningInput}
                     onChange={(e) => setNewMeaningInput(e.target.value)}
                   />
+                  <label
+                    className="vb-dict-ai-opt"
+                    style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, marginTop: 12 }}
+                  >
+                    <VerbaToggle
+                      checked={useAiFill}
+                      onChange={(e) => setUseAiFill(e.target.checked)}
+                    />
+                    使用 AI 补全释义、搭配与例句（消耗额度）
+                  </label>
                 </div>
 
                 <div>
@@ -2713,25 +2889,16 @@ export function VocabStudio({
                     marginTop: 8,
                   }}
                 >
-                  <button
-                    type="button"
-                    className="btn btn-ghost btn-sm"
-                    onClick={() => {
-                      setAddOpen(false);
-                      onOpenSettings();
-                    }}
-                  >
-                    模型设置
-                  </button>
+                  <span />
                   <div style={{ display: "flex", gap: 8 }}>
-                    <button
-                      type="button"
-                      className="btn btn-secondary"
-                      onClick={() => setAddOpen(false)}
-                    >
+                    <button type="button" className="btn btn-secondary" onClick={() => setAddOpen(false)}>
                       取消
                     </button>
-                    <button type="submit" disabled={addingBusy} className="btn btn-accent">
+                    <button
+                      type="submit"
+                      disabled={addingBusy || !target || !newWordInput.trim()}
+                      className="btn btn-accent"
+                    >
                       {addingBusy ? (
                         <>
                           <Loader2 size={15} className="spin" /> 补全中...

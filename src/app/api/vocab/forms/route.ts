@@ -57,7 +57,7 @@ export async function POST(req: NextRequest) {
 
     if (!hasConfiguredActiveProvider()) {
       return NextResponse.json(
-        { error: "尚未配置大模型 API Key，请前往「模型与设置」配置" },
+        { error: "AI 服务暂未启用，请联系管理员" },
         { status: 400 }
       );
     }

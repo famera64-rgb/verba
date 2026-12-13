@@ -29,13 +29,21 @@ export function withTask(req: NextRequest, run: () => Promise<Response>) {
     if (!/^[a-zA-Z0-9-]{16,80}$/.test(id))
       return NextResponse.json({ error: "任务编号无效" }, { status: 400 });
     const session = path.split("/")[4];
+    const articleThread =
+      kind === "followup" && !body.noteId && Number.isSafeInteger(body.articleId)
+        ? db
+            .prepare("SELECT id FROM sentence_notes WHERE article_id=? AND note_scope='article'")
+            .get(body.articleId)?.id
+        : null;
     const resource =
       kind === "turn"
         ? "turn:" + session
         : kind === "qa" && body.uid
           ? "thread:" + body.uid
           : kind === "followup"
-            ? "thread:note_" + body.noteId
+            ? body.noteId || articleThread
+              ? "thread:note_" + (body.noteId || articleThread)
+              : "thread:article_" + body.articleId
             : kind === "analysis"
               ? [kind, body.articleId, body.sentence]
               : kind;
@@ -60,12 +68,7 @@ export function withTask(req: NextRequest, run: () => Promise<Response>) {
       } else {
         const data = await res.clone().json();
         const target =
-          data.article?.id ??
-          data.wordbookId ??
-          data.uid ??
-          data.session?.id ??
-          data.note?.id ??
-          session;
+          data.article?.id ?? data.wordbookId ?? data.uid ?? data.session?.id ?? data.note?.id ?? session;
         finish.run(target ? "done" : "unknown", target ? String(target) : null, id);
       }
       return res;

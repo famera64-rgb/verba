@@ -2,6 +2,7 @@
 
 let currentAudio: HTMLAudioElement | null = null;
 let playSeq = 0;
+let onInterrupted: (() => void) | undefined;
 let progressRafId: number | null = null;
 
 /**
@@ -80,6 +81,7 @@ export interface SpeakOptions {
   voice?: string;
   rate?: number;
   onStart?: () => void;
+  onInterrupted?: () => void;
   onProgress?: (currentTime: number, duration: number) => void;
   onBoundary?: (charIndex: number) => void;
   onEnd?: () => void;
@@ -166,6 +168,7 @@ export function speakEnglish(
 
   stopSpeaking();
   const mySeq = ++playSeq;
+  onInterrupted = options?.onInterrupted;
   const accent = options?.accent ?? "en-GB";
   const voice = options?.voice;
   const rate = options?.rate ?? 1.0;
@@ -267,6 +270,9 @@ export function resumeSpeaking() {
 
 export function stopSpeaking() {
   playSeq += 1;
+  const interrupted = onInterrupted;
+  onInterrupted = undefined;
+  interrupted?.();
   cancelProgressRaf();
   if (currentAudio) {
     currentAudio.onplaying = null;

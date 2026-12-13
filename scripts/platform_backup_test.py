@@ -21,7 +21,13 @@ class BackupTest(unittest.TestCase):
             self.assertEqual(send.call_args.args[0].data,
                              b'{"event": "verba_backup_failed", "action": "scheduled-job"}')
 
-    def test_round_trip(self):
+    def test_personal(self):
+        self.round_trip("personal")
+
+    def test_production(self):
+        self.round_trip("production")
+
+    def round_trip(self, profile):
         with tempfile.TemporaryDirectory() as base:
             root = Path(base)
             source = root / "live"
@@ -29,7 +35,7 @@ class BackupTest(unittest.TestCase):
             key = root / "key"
             key.write_text(secrets.token_hex(32))
             env = {k: v for k, v in os.environ.items() if not k.startswith(("RESTIC_", "VERBA_BACKUP_"))}
-            env.update(RESTIC_REPOSITORY=str(root / "repository"), RESTIC_PASSWORD_FILE=str(key),
+            env.update(VERBA_BACKUP_PROFILE=profile, RESTIC_REPOSITORY=str(root / "repository"), RESTIC_PASSWORD_FILE=str(key),
                        RESTIC_CACHE_DIR=str(root / "cache"), VERBA_BACKUP_HOST="test",
                        VERBA_BACKUP_SOURCE=str(source))
             with patch.dict(os.environ, env, clear=True):
@@ -62,6 +68,9 @@ class BackupTest(unittest.TestCase):
                     live.execute("INSERT INTO words VALUES(42)")
                     live.commit()
                     backup.run("backup")
+                    with patch.dict(os.environ, VERBA_BACKUP_PROFILE="personal" if profile=="production" else "production"):
+                        with self.assertRaises(subprocess.CalledProcessError):
+                            backup.run("restore", root / "wrong-profile")
                     backup.run("drill")
                     target = root / "restored"
                     backup.run("restore", target)

@@ -79,7 +79,7 @@ export async function GET(request: NextRequest) {
         .filter(Boolean)
         .join("\n\n");
 
-      const turns: ChatTurn[] = [
+      const turns: ChatTurn[] = note.wholeArticle ? note.chatHistory : [
         {
           role: "user",
           content: `解析句子：${note.sentence}`,
@@ -95,7 +95,7 @@ export async function GET(request: NextRequest) {
         uid: `note_${note.id}`,
         kind: "reading",
         rawId: note.id,
-        title: note.sentence.slice(0, 48),
+        title: row.thread_title ? String(row.thread_title) : note.sentence.slice(0, 48),
         selectedText: note.sentence,
         contextSentence: "",
         sourcePage: "阅读解析",
@@ -149,7 +149,7 @@ export async function POST(request: NextRequest) {
 
         if (!hasConfiguredActiveProvider()) {
           return NextResponse.json(
-            { error: "尚未配置大模型 API Key，请前往「模型与设置」配置" },
+            { error: "AI 服务暂未启用，请联系管理员" },
             { status: 400 }
           );
         }
@@ -179,7 +179,7 @@ export async function POST(request: NextRequest) {
               },
               {
                 role: "user",
-                content: `Target sentence: "${note.sentence}"\nSummary: ${note.analysis.skeleton.summary}`,
+                content: note.wholeArticle ? "Article context: "+(db.prepare("SELECT content FROM articles WHERE id=?").get(note.articleId)?.content??"Original removed") : `Target sentence: "${note.sentence}"\nSummary: ${note.analysis.skeleton.summary}`,
               },
               ...historyMsgs,
               { role: "user", content: question },
@@ -335,7 +335,7 @@ export async function PATCH(request: NextRequest) {
       );
     } else if (uid.startsWith("note_")) {
       db.prepare(
-        "UPDATE sentence_notes SET sentence = ?, updated_at = datetime('now') WHERE id = ?"
+        "UPDATE sentence_notes SET thread_title = ?, updated_at = datetime('now') WHERE id = ?"
       ).run(title.slice(0, 120), Number(uid.replace("note_", "")));
     }
     return NextResponse.json({ ok: true, title: title.slice(0, 80) });

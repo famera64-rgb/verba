@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily personal Verba snapshot
+Conflicts=verba-archive-backup.timer
+
+[Timer]
+Unit=verba-archive@backup.service
+OnCalendar=*-*-* 03:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

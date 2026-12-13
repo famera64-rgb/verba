@@ -37,9 +37,47 @@ SIMLI_API_KEY=<your_simli_api_key>
 
 首次升级须先停止旧实例和写入，完整备份原 data（包括 users、user-audio 和 SQLite 附属文件）及配置。仅启动一个新实例进行迁移。旧录音按各账号的用户消息关联移到 user-audio/账号编号。无明确归属或冲突的旧文件不对外提供，原件保留在 unassigned 或原处，查阅启动日志后人工核对。若以前自定义了 VERBA_DATA_DIR，先核对原项目 data/user-audio，旧版录音可能仍在那里。未核对归属前不要合并不同实例的数据目录。
 
-个人备份只迁移当前账号的学习数据。JSON 仅复用同一条消息仍匹配的原录音，ZIP 校验清单后将音频写入当前账号的新地址，提交后清理无引用的旧文件。两种格式均为明文，反向代理须允许 /api/backup 上传 64 MiB。回滚须恢复旧版本配套的数据目录和配置。
+个人备份只迁移当前账号的学习数据。JSON 仅复用同一条消息仍匹配的原录音，ZIP 校验清单后将音频写入当前账号的新地址，提交后清理无引用的旧文件。两种格式均为明文，JSON 及 ZIP 内学习数据上限 64 MiB。ZIP 默认 1024 MiB，应用环境变量 VERBA_BACKUP_MAX_MIB 可设 1–2048，录音最多 4096 条。仅对 /api/backup 配置匹配的上传大小、超时及流式传输，预览和正式恢复各上传一次。录音逐条处理，数据目录需另留至少两倍归档大小的临时空间，另计代理缓冲及并发。回滚须恢复旧版本配套的数据目录和配置。
 
-### 平台备份与恢复
+### 平台模型与管理员
+
+注册一律为普通用户。管理中心仅向已登录且账号为 sen、角色为 admin 的用户开放，由服务端统一计算权限。昵称和首位注册身份不授予权限。个人偏好接口不接受模型字段，模型读取、启用及连接测试都要验证权限。
+
+部署新版本后，在项目目录执行 `sudo docker compose exec verba node scripts/model-admin.mjs` 只读核对账号、编号、角色和创建时间。先通过独立渠道核实所有者。已有 admin 无需操作。仅在核实通过且角色缺失时执行 `sudo docker compose exec verba node scripts/model-admin.mjs --grant 已核实的数字编号`，会撤销该账号全部旧登录。禁止仅凭同名注册授权。上线回归应同时覆盖普通账号、无权限的同名账号、错误编号和未登录访问。
+
+首次启用可使用服务器 VERBA_DEFAULT_PROVIDER、VERBA_DEFAULT_API_KEY、VERBA_DEFAULT_BASE_URL 和 VERBA_DEFAULT_MODEL。管理中心保存后启用主库独立配置，管理员手填的密钥存入主库，环境密钥仅在同一服务和地址且没有保存密钥时使用，不写入数据库。更换地址需重新提供匹配的密钥。旧个人模型配置留存，不会自动用于全站。个人备份不含平台配置，服务器快照含数据库内凭据，须保护快照和密钥。切换前先准备平台模型并测试，未启用时仅可用非 AI 功能及已有演示能力。当前不新增 Token 管理。
+
+### 个人测试阶段（当前推荐）
+
+个人 ZIP 供单账号迁移。宿主机每日快照覆盖实例内所有账号，仅适用于当前私人测试环境。启用后每天按服务器时间 03:00 备份到本机独立加密仓库，保留最近 7 个有成功快照的日期，手动演练。与正式策略分标签管理。若机器或系统盘损坏，同盘备份可能一起丢失。每周及重要更新前将个人 ZIP 下载到受保护的另一台设备。
+
+1. 先按下文安装依赖、脚本与服务单元，暂不启用正式版定时器。创建仅 root 可访问的 /etc/verba-backup 与 /var/lib/verba-archive，使用密码管理器生成仓库密码并离线保管。将密码单独保存到 /etc/verba-backup/password，权限 0600。首次配置前确认路径没有其他实例的数据，勿覆盖已有配置。
+2. 在 /etc/verba-backup/environment 写入以下内容并设权限 0600。无需云存储凭据，未配置 alert 文件时从系统日志查看失败。
+
+```ini
+VERBA_BACKUP_PROFILE=personal
+VERBA_BACKUP_SOURCE=/home/ubuntu/verba/data
+VERBA_BACKUP_HOST=verba-personal
+RESTIC_REPOSITORY=/var/lib/verba-archive/repo
+RESTIC_PASSWORD_FILE=/etc/verba-backup/password
+```
+
+3. 首次创建空仓库时执行第一行，已有仓库跳过。逐步检查退出状态，首份备份和演练均成功才启用每日任务。演练在临时目录进行，不替换正在使用的数据。
+
+```bash
+sudo restic -r /var/lib/verba-archive/repo --password-file /etc/verba-backup/password init
+sudo systemctl start verba-archive@backup.service
+sudo systemctl start verba-archive@drill.service
+sudo systemctl enable --now verba-archive-daily.timer
+sudo systemctl list-timers verba-archive-daily.timer
+sudo journalctl -u verba-archive@backup.service -n 30
+```
+
+邀请内测的注册限制、通知与数据清理计划统一见[数据保存、清理与备份](docs/DATA_LIFECYCLE.md)。
+
+### 正式版平台备份与恢复
+
+切换前停用每日定时器，另建专用异地仓库，设置 VERBA_BACKUP_PROFILE=production，保留旧仓库独立凭据及策略记录用于恢复。新旧仓库的历史数据不会自动迁移或互相淘汰。
 
 在 Ubuntu 宿主机独立运行，应用容器不持有备份凭据。每小时使用 SQLite 在线备份逐库读取已提交数据，连同关联录音和隔离区原件做一批 Restic 加密快照。逐库一致，跨库不保证同一时刻。每次扫描全部源文件，仓库去重后增量存储。排除可再生缓存、词典和 .env，单独保管部署配置与恢复密钥。保留最近 24 个小时、30 个日历日、6 个自然月各自的代表快照，取并集。每月 1 日 03:30 检查仓库、独立恢复最新快照，成功后回收无引用数据。
 
@@ -72,15 +110,43 @@ sudo systemctl list-timers 'verba-archive*'
 ## 4. 日常更新部署命令
 推送到 origin/main 只更新代码仓库。发布前核对目标提交，先在隔离环境运行 npm run build、npm run test:study、npm run test:tasks 和 npm run test:accounts。生产环境手动部署，提前构建镜像。切换前等待 AI 任务结束，停止写入并对整个 data 目录做一致性备份，记录旧提交和镜像。保留服务器现有 .env。
 
-本次版本首次启动按账号创建 background_tasks 表，读取旧版数据时还会初始化词汇 V2。任务状态保留 7 天，超过 5 分钟未确认的任务需核对原始记录。服务中断不会自动补发模型请求。发布后验证账号隔离、旧学习进度、生成中刷新、未读提示与音视频释放。回滚时停止写入，恢复匹配的镜像和数据快照，先保护发布后的新增记录。
+词库与阅读版首次打开各账号数据库时自动补充阅读位置、问答范围及自定义标题字段和索引。无需手动改表或重新导入词典。跨版本升级还应检查第 3 节的账号和录音迁移。任务状态保留 7 天，超过 5 分钟未确认的任务需核对原始记录。服务中断不会自动补发模型请求。
 
-在 Ubuntu 服务器执行以下更新命令：
+以下步骤适用于当前 Ubuntu 单实例和默认 data 挂载。若自定义数据路径或另有写入进程，按实际路径备份并停止所有写入。先核对 .env、HTTPS、磁盘空间和运行中容器挂载，确认 git status 无未保存的部署改动。新版本使用统一的模型配置，先阅读第 3 节。注册目前没有邀请限制，个人测试时先限制外部访问再启用付费模型。每日备份须单独在宿主机启用。
 
 ```bash
 cd ~/verba
-git pull --ff-only origin main
-sudo docker compose up -d --build
+git status --short
+df -h .
+sudo du -sh data
+sudo docker inspect verba-app --format '{{json .Mounts}}'
+git rev-parse HEAD
+sudo docker inspect verba-app --format '{{.Image}}'
 ```
+
+记下旧提交和镜像 ID。逐行执行，任何一步失败都先停止后续操作。核实新提交与本次发布一致后再构建。构建期间旧容器继续运行。
+
+```bash
+git pull --ff-only origin main
+git rev-parse HEAD
+sudo docker compose build verba
+```
+
+等后台任务结束，保留旧镜像。将备份存放在构建目录外，确认归档完整再启动新容器。备份包含明文密钥，仅限管理员访问。
+
+```bash
+backup=$(sudo mktemp -d /var/backups/verba-XXXXXXXX)
+echo "$backup"
+sudo docker compose stop verba
+sudo tar -C "$PWD" -cf "$backup/pre-upgrade.tar" data .env
+sudo tar -tf "$backup/pre-upgrade.tar" >/dev/null
+sudo docker compose up -d --no-build verba
+sudo docker compose ps
+sudo docker compose logs --tail=80 verba
+sudo docker compose exec verba node scripts/model-admin.mjs
+```
+
+若归档失败且新容器尚未启动，可用 `sudo docker compose start verba` 恢复原容器。上线后核对 sen 权限、模型连接、原学习进度、完整词典查词、阅读位置恢复和旧录音。回滚时停止写入，先另存发布后的新增记录，再恢复配套的旧版本、镜像、配置及数据快照。不要用旧镜像直接连接已升级的数据。
 
 ## 5. 常用运维排查命令
 - **查看容器状态**：`sudo docker compose ps`

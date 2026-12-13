@@ -4,5 +4,8 @@ export async function register() {
     validateSessionConfig();
     const { migrateLegacyAudio } = await import("./lib/recordings");
     migrateLegacyAudio();
+    const { trimSpeechCache, recoverTemporaryStorage } = await import("./lib/storage-maintenance");
+    await recoverTemporaryStorage();
+    void trimSpeechCache();
   }
 }

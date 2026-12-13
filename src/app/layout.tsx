@@ -5,6 +5,9 @@ import "./study.css";
 import "./controls.css";
 import "./feedback.css";
 import "./word-picker.css";
+import "./dictionary.css";
+import "./library.css";
+import "./reading.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],

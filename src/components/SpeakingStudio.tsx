@@ -458,7 +458,8 @@ export function SpeakingStudio({plan,
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
   // Audio & UX toggles
-  const [autoSpeak, setAutoSpeak] = useState(defaultAutoSpeak);
+  const [autoOverride,setAutoOverride]=useState<{base:boolean;value:boolean}|null>(null);
+  const autoSpeak=autoOverride?.base===defaultAutoSpeak?autoOverride.value:defaultAutoSpeak;
 
   // Rolling N+1 audio preload for curated 10-turn Read-Aloud scripts
   useEffect(() => {
@@ -1044,7 +1045,7 @@ export function SpeakingStudio({plan,
         if (data.code === "NO_API_KEY") {
           restoreDraft(content);
           setNoKeyPendingText(content);
-          pushToast("尚未配置 API Key，可前往设置或点击演示模式体验双轨纠错", "info", {
+          pushToast("AI 服务暂未启用，可试用演示模式", "info", {
             label: "演示回复",
             onClick: () => { if (owner.current === request && canPlay(ticket)) void handleSendTurn(content, true); },
           });
@@ -1147,20 +1148,37 @@ export function SpeakingStudio({plan,
     }
   };
 
-  const handleDeleteSession = async (id: number) => {
-    await apiFetch(`/api/speaking/sessions/${id}`, { method: "DELETE" });
-    setSessions((prev) => {
-      const next = prev.filter((s) => s.id !== id);
-      if (activeSession?.id === id) {
-        if (next[0]) {
-          void loadSessionDetail(next[0].id);
-        } else {
-          owner.current++;setActiveSession(null);
-          setMessages([]);
-        }
+  const deleting = useRef(new Set<number>());
+  const handleDeleteSession = async (id: number, completed = false) => {
+    if (deleting.current.has(id)) return;
+    const request = owner.current;
+    deleting.current.add(id);
+    try {
+      const result = await apiFetch(`/api/speaking/sessions/${id}`, { method: "DELETE" });
+      if (!result.ok || !(await result.json()).ok) throw new Error("Unconfirmed deletion");
+      setSessions((prev) => prev.filter((s) => s.id !== id));
+      setDrafts((prev) => {
+        const next = { ...prev };
+        delete next[String(id)];
+        return next;
+      });
+      if (request === owner.current && activeSession?.id === id) {
+        releaseCaptureRef.current?.();
+        cancelIntroSequence();
+        owner.current++;
+        setActiveSession(null);
+        setMessages([]);
+        setPronResult(null);
+        setPronByMsgId({});
+        const next = sessions.find((s) => s.id !== id);
+        if (!completed && next) void loadSessionDetail(next.id);
       }
-      return next;
-    });
+      onDataChanged?.();
+    } catch {
+      pushToast("未能确认对话已删除，请重试或刷新核对。", "error");
+    } finally {
+      deleting.current.delete(id);
+    }
   };
 
   const toggleCoachCard = (msgId: number) => {
@@ -1345,7 +1363,8 @@ export function SpeakingStudio({plan,
                     </button>
                     <button
                       type="button"
-                      aria-label="删除会话"
+                      aria-label="删除会话和录音"
+                      title="删除本场对话和录音"
                       onClick={(e) => {
                         e.stopPropagation();
                         void handleDeleteSession(s.id);
@@ -1510,7 +1529,7 @@ export function SpeakingStudio({plan,
                         active: autoSpeak,
                         toggle: () => {
                           if (autoSpeak) stopSpeaking();
-                          setAutoSpeak((a) => !a);
+                          setAutoOverride({base:defaultAutoSpeak,value:!autoSpeak});
                         },
                       },
                       {
@@ -2868,33 +2887,14 @@ export function SpeakingStudio({plan,
                             ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length)
                             : null;
                           return avg !== null
-                            ? `本场平均发音得分 ${avg} 分，表现很棒！点击下方完成并清理本场记录。`
-                            : "你已顺利完成全部跟读轮次！点击下方完成并清理本场记录。";
+                            ? `本场平均发音得分 ${avg} 分，表现很棒！完成后将清除本场对话和录音。`
+                            : "你已顺利完成全部跟读轮次！完成后将清除本场对话和录音。";
                         })()}
                       </div>
                       <VerbaActionButton
                         label="完成并返回"
                         entranceDelay={0.05}
-                        onClick={() => {
-                          const doneId = activeSession.id;
-                          cancelIntroSequence();
-                          stopSpeaking();
-                          void apiFetch(`/api/speaking/sessions/${doneId}`, {
-                            method: "DELETE",
-                          })
-                            .then(() => {
-                              setSessions((prev) => prev.filter((s) => s.id !== doneId));
-                              owner.current++;setActiveSession(null);
-                              setMessages([]);
-                              setPronResult(null);
-                              setPronByMsgId({});
-                              onDataChanged?.();
-                            })
-                            .catch(() => {
-                              owner.current++;setActiveSession(null);
-                              setMessages([]);
-                            });
-                        }}
+                        onClick={() => void handleDeleteSession(activeSession.id, true)}
                       />
                     </motion.div>
                   )}
@@ -3065,15 +3065,8 @@ export function SpeakingStudio({plan,
                       flexWrap: "wrap",
                     }}
                   >
-                    <span>尚未配置 DeepSeek / Kimi API Key，你可以：</span>
+                    <span>AI 服务暂未启用，你可以：</span>
                     <div style={{ display: "flex", gap: 8 }}>
-                      <button
-                        type="button"
-                        className="btn btn-dark btn-sm"
-                        onClick={onOpenSettings}
-                      >
-                        去配置 API Key
-                      </button>
                       <button
                         type="button"
                         className="btn btn-accent btn-sm"

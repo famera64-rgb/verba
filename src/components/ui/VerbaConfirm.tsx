@@ -9,7 +9,7 @@ export interface Confirmation {
   subject: string;
   detail: string;
   action: string;
-  run: () => Promise<string>;
+  run: (progress: (label: string) => void) => Promise<string>;
   reload?: boolean;
 }
 
@@ -23,6 +23,7 @@ export function VerbaConfirm({ request, finish }: {
   const id = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const locked = useRef(false);
+  const [progress, setProgress] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const Icon = request.tone === "normal" ? Info : request.tone === "warning" || request.reload ? AlertTriangle : Trash2;
@@ -44,7 +45,8 @@ export function VerbaConfirm({ request, finish }: {
     setBusy(true);
     setError("");
     try {
-      const message = await request.run();
+      setProgress("");
+      const message = await request.run(setProgress);
       close(message);
     } catch (err) {
       locked.current = false;
@@ -72,7 +74,7 @@ export function VerbaConfirm({ request, finish }: {
         <button type="button" disabled={busy} onClick={() => close()}>取消</button>
         <button type="button" disabled={busy} onClick={submit}>
           {busy && <LoaderCircle size={16} className="vb-wait" />}
-          {busy ? "处理中…" : error ? "重试" : request.action}
+          {busy ? progress || "处理中…" : error ? "重试" : request.action}
         </button>
       </footer>
     </dialog>

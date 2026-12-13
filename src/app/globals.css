@@ -1790,52 +1790,6 @@ a {
   gap: 20px;
 }
 
-.article-book-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  min-height: 206px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 18px;
-  padding: 24px 28px 22px 30px;
-  cursor: pointer;
-  overflow: hidden;
-  box-shadow: var(--shadow-xs);
-  transition: transform 0.2s var(--ease-out-expo), box-shadow 0.2s, border-color 0.2s;
-}
-
-.article-book-card::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 18px;
-  bottom: 18px;
-  width: 3.5px;
-  border-radius: 0 4px 4px 0;
-  background: var(--accent);
-}
-
-.article-book-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--border-default);
-}
-
-.article-book-card .book-card-delete {
-  opacity: 0;
-  transition: opacity 0.15s;
-}
-
-.article-book-card:hover .book-card-delete {
-  opacity: 0.7;
-}
-
-.article-book-card .book-card-delete:hover {
-  opacity: 1;
-}
-
 /* Word List Table & Hide-Chinese Blur */
 .vocab-list-rows {
   display: flex;

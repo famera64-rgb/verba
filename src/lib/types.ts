@@ -10,6 +10,8 @@ export interface Wordbook {
   level: string;
   isActive: boolean;
   totalWords: number;
+  learnedWords?:number;
+  sharedLearned?:number;
   masteredWords: number;
   createdAt: string;
 }
@@ -43,7 +45,23 @@ export interface VocabWord {
   createdAt: string;
 }
 
+export interface DictionaryHit {
+  word: string;
+  phonetic?: string;
+  partOfSpeech?: string;
+  meaningZh?: string;
+  meaningEn?: string;
+  band?: string;
+  collocations?: string[];
+  source: "vocab" | "ecdict" | "ai";
+  personal?: VocabWord;
+  inBook?: boolean;
+  form?: string;
+}
+
+export interface ReadingPosition { paragraph: number; sentence: number; fraction: number; progress: number; updated: number }
 export interface Article {
+  position?: ReadingPosition;
   id: number;
   title: string;
   content: string;
@@ -92,6 +110,7 @@ export interface ChatTurn {
 }
 
 export interface SentenceNote {
+  wholeArticle?: boolean;
   id: number;
   articleId: number | null;
   articleTitle?: string;
@@ -213,6 +232,8 @@ export interface ProviderConfig {
   maskedKey?: string;
 }
 
+export type PersonalSettings=Omit<AppSettings,"providers"|"activeProvider">;
+export type ModelSettings=Pick<AppSettings,"providers"|"activeProvider">;
 export interface AppSettings {
   activeProvider: ProviderId;
   providers: Record<ProviderId, ProviderConfig>;

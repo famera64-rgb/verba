@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 
-const ECDICT_PATH = path.join(process.cwd(), "data", "ecdict.db");
+const ECDICT_PATH = process.env.VERBA_ECDICT_PATH || path.join(process.cwd(), "data", "ecdict.db");
 
 declare global {
   var __verbaEcdictDb: DatabaseSync | null | undefined;
@@ -100,7 +100,7 @@ function formatRow(row: Record<string, unknown>): EcdictEntry {
   };
 }
 
-export function lookupEcdict(rawWord: string): EcdictEntry | null {
+export function lookupEcdict(rawWord: string, exactOnly = false): EcdictEntry | null {
   const db = getEcdictDb();
   if (!db) return null;
 
@@ -111,7 +111,7 @@ export function lookupEcdict(rawWord: string): EcdictEntry | null {
   let row = stmt.get(sw) as Record<string, unknown> | undefined;
 
   // Simple inflection fallback if exact form not found
-  if (!row) {
+  if (!row && !exactOnly) {
     const candidates: string[] = [];
     if (sw.endsWith("ies") && sw.length > 4) candidates.push(sw.slice(0, -3) + "y");
     if (sw.endsWith("es") && sw.length > 3) candidates.push(sw.slice(0, -2));
@@ -137,7 +137,7 @@ export function searchEcdict(rawQuery: string, limit = 8): EcdictEntry[] {
   if (!db) return [];
 
   const q = rawQuery.trim().toLowerCase();
-  if (!q || !/^[a-z-]+$/i.test(q)) return [];
+  if (!q || !/^[a-z][a-z' -]*$/i.test(q)) return [];
 
   const rows = db
     .prepare(

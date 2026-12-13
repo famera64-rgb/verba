@@ -1,7 +1,11 @@
 "use client";
 import { useTaskTarget, useMediaBoundary } from "./TaskProvider";
-import {WordPicker} from "./ui/WordPicker";
-import type {StudyPlan} from "@/lib/study";
+import { ReadingShelf, NoteShelf, wordCount } from "./ReadingShelf";
+import { ReadingPage } from "./ReadingPage";
+import { VerbaSegmented } from "./ui/VerbaMotion";
+import { WordSearch } from "./ui/WordSearch";
+import { WordPicker } from "./ui/WordPicker";
+import type { StudyPlan } from "@/lib/study";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -11,7 +15,6 @@ import {
   BookMarked,
   Check,
   ChevronLeft,
-
   FilePlus2,
   GripHorizontal,
   History,
@@ -29,17 +32,12 @@ import {
   SlidersHorizontal,
   Sparkles,
   Square,
-  Trash2,
+  ChevronDown,
   Volume2,
   X,
 } from "lucide-react";
 import { apiFetch } from "@/lib/api";
-import {
-  pauseSpeaking,
-  resumeSpeaking,
-  speakEnglish,
-  stopSpeaking,
-} from "@/lib/speech";
+import { pauseSpeaking, resumeSpeaking, speakEnglish, stopSpeaking } from "@/lib/speech";
 import type { Article, SentenceNote } from "@/lib/types";
 import { ActionError } from "./ui/VerbaConfirm";
 import { useToast } from "./ToastProvider";
@@ -47,7 +45,8 @@ import { FormattedAIText } from "./ui/FormattedAIText";
 import { VerbaSelect } from "./ui/VerbaSelect";
 
 interface ReadingGrammarLabProps {
-  plan?:StudyPlan;
+  speechRate: number;
+  plan?: StudyPlan;
   accent: "en-GB" | "en-US";
   pendingGenerateWords?: string[] | null;
   onClearPendingGenerate?: () => void;
@@ -70,7 +69,9 @@ const QUICK_GRAMMAR_QUESTIONS = [
   "能不能给一个日常口语里的简化说法？",
 ];
 
-export function ReadingGrammarLab({plan,
+export function ReadingGrammarLab({
+  plan,
+  speechRate,
   accent,
   pendingGenerateWords,
   onClearPendingGenerate,
@@ -116,7 +117,8 @@ export function ReadingGrammarLab({plan,
   // Full-article floating audio player state (sentence-by-sentence follow highlight)
   const [audioVisible, setAudioVisible] = useState(false);
   const [audioPaused, setAudioPaused] = useState(false);
-  const [audioRate, setAudioRate] = useState(0.95);
+  const [rateOverride, setRateOverride] = useState<{ base: number; rate: number } | null>(null);
+  const audioRate = rateOverride?.base === speechRate ? rateOverride.rate : speechRate;
   const [readingSentence, setReadingSentence] = useState<string | null>(null);
   const readingSessionRef = useRef(0);
   const readingIndexRef = useRef(0);
@@ -129,24 +131,27 @@ export function ReadingGrammarLab({plan,
   const [analyzing, setAnalyzing] = useState(false);
   const subject = useRef(0);
   const articleLoad = useRef(0);
-  const setSelectedSentence = useCallback((text:string|null) => {
+  const setSelectedSentence = useCallback((text: string | null) => {
     subject.current++;
     setAnalyzing(false);
     commitSentence(text);
-  },[]);
-  const setActiveArticleId = useCallback((id:number|null) => {
+  }, []);
+  const setActiveArticleId = useCallback((id: number | null) => {
     subject.current++;
     commitArticle(id);
-  },[]);
+  }, []);
   const [activeNote, setActiveNote] = useState<SentenceNote | null>(null);
 
   // Follow-up Q&A on selected sentence
-  const [questions,setQuestions] = useState<Record<string,string>>({});
-  const questionKey=JSON.stringify([activeArticleId,selectedSentence]);
-  const qaInput=questions[questionKey]??"";
-  const setQaInput=(text: React.SetStateAction<string>)=>setQuestions(prev=>({
-    ...prev,[questionKey]:typeof text==="function"?text(prev[questionKey]??""):text
-  }));
+  const [questions, setQuestions] = useState<Record<string, string>>({});
+  const questionKey = JSON.stringify([activeArticleId, selectedSentence]);
+  const qaInput = questions[questionKey] ?? "";
+  const setQaInput = (text: React.SetStateAction<string>) =>
+    setQuestions((prev) => ({
+      ...prev,
+      [questionKey]: typeof text === "function" ? text(prev[questionKey] ?? "") : text,
+    }));
+  const answerEnd = useRef<HTMLDivElement>(null);
   const [qaBusy, setQaBusy] = useState(false);
 
   // Instant word lookup floating card (pinnable & draggable)
@@ -160,6 +165,7 @@ export function ReadingGrammarLab({plan,
     band?: string;
     inVocab?: boolean;
   } | null>(null);
+  const lookupRequest = useRef(0);
   const [lookupBusy, setLookupBusy] = useState(false);
   const [lookupPos, setLookupPos] = useState<{ x: number; y: number }>({ x: 320, y: 180 });
   const [lookupPinned, setLookupPinned] = useState(false);
@@ -170,10 +176,15 @@ export function ReadingGrammarLab({plan,
   const [genCustomTopicOpen, setGenCustomTopicOpen] = useState(false);
   const [genBand, setGenBand] = useState("B2");
   const [genWordCount, setGenWordCount] = useState<"150" | "280" | "450">("280");
-  const [manual,setManual]=useState<string[]|null>(null);
-  const [genWordsText,setGenWordsText]=useState("");
-  const [genBusy,setGenBusy]=useState(false);
-  const selectedGenWords=manual??(plan?.candidates??[]).slice(0,genWordCount==="450"?8:6).map(w=>w.word);
+  const [manual, setManual] = useState<string[] | null>(null);
+  const [customTopic, setCustomTopic] = useState("");
+  const [focus, setFocus] = useState<{ sentence: string }>();
+  const [targetsOpen, setTargetsOpen] = useState(false);
+  const [analysisError, setAnalysisError] = useState("");
+  const [historyScope, setHistoryScope] = useState<"here" | "other">("here");
+  const [genBusy, setGenBusy] = useState(false);
+  const selectedGenWords =
+    manual ?? (plan?.candidates ?? []).slice(0, genWordCount === "450" ? 8 : 6).map((w) => w.word);
   const [pasteOpen, setPasteOpen] = useState(false);
   const [pasteTitle, setPasteTitle] = useState("");
   const [pasteContent, setPasteContent] = useState("");
@@ -189,7 +200,7 @@ export function ReadingGrammarLab({plan,
       const res = await apiFetch("/api/articles");
       const data = (await res.json()) as { articles: Article[] };
       const list = data.articles ?? [];
-      if(seq!==articleLoad.current)return;
+      if (seq !== articleLoad.current) return;
       setArticles(list);
       if (list.length > 0) {
         commitArticle((prev) => prev ?? list[0].id);
@@ -216,33 +227,60 @@ export function ReadingGrammarLab({plan,
     }
   }, []);
 
-  const visible = useTaskTarget("reading",async task=>{
-    if(!task.target)return;
-    const ticket=++subject.current;
+  const visible = useTaskTarget("reading", async (task) => {
+    if (!task.target) return;
+    const ticket = ++subject.current;
     await fetchArticles();
-    if(ticket!==subject.current)return;
+    if (ticket !== subject.current) return;
     setGenOpen(false);
-    if(task.kind==="article"){
+    if (task.kind === "article") {
       setActiveArticleId(Number(task.target));
+      setFocus(undefined);
+      setPanelOpen(false);
       setSelectedSentence(null);
       setActiveNote(null);
       setReadingView("reader");
-    }else{
-      const res=await apiFetch("/api/grammar/notes");
-      if(!res.ok)return;
-      const notes=(await res.json()).notes as SentenceNote[];
-      if(ticket!==subject.current)return;
-      const note=notes.find(n=>n.id===Number(task.target));
-      if(!note){pushToast("请在问答记录中查看解析","info");return}
-      if(note.articleId)setActiveArticleId(note.articleId);
+    } else {
+      const res = await apiFetch("/api/grammar/notes");
+      if (!res.ok) return;
+      const notes = (await res.json()).notes as SentenceNote[];
+      if (ticket !== subject.current) return;
+      const note = notes.find((n) => n.id === Number(task.target));
+      if (!note?.articleId) {
+        pushToast("请在问答记录中查看解析", "info");
+        return;
+      }
+      setActiveArticleId(note.articleId);
       setReadingView("reader");
-      setPanelOpen(true);setPanelTab("current");
-      setSelectedSentence(note.sentence);setActiveNote(note);
+      setPanelOpen(true);
+      setPanelTab("current");
+      setSelectedSentence(note.wholeArticle ? null : note.sentence);
+      setFocus(note.wholeArticle ? undefined : { sentence: note.sentence });
+      setActiveNote(note);
     }
   });
-  const mediaEpoch=useMediaBoundary(visible,()=>{
+  useEffect(() => {
+    if (!visible || !(genOpen || pasteOpen || notesDrawerOpen)) return;
+    const previous = document.activeElement;
+    function escape(e: KeyboardEvent) {
+      if (e.key !== "Escape" || e.defaultPrevented || e.isComposing) return;
+      setGenOpen(false);
+      setPasteOpen(false);
+      setNotesDrawerOpen(false);
+    }
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("keydown", escape);
+      if (previous instanceof HTMLElement && previous.isConnected)
+        previous.focus({ preventScroll: true });
+    };
+  }, [genOpen, pasteOpen, notesDrawerOpen, visible]);
+
+  const mediaEpoch = useMediaBoundary(visible, () => {
     readingSessionRef.current++;
-    setAudioVisible(false);setAudioPaused(false);setReadingSentence(null);
+    setAudioVisible(false);
+    setAudioPaused(false);
+    setReadingSentence(null);
     stopSpeaking();
   });
 
@@ -284,7 +322,7 @@ export function ReadingGrammarLab({plan,
     if (sentences.length === 0) return;
 
     const sessionId = ++readingSessionRef.current;
-    setAudioRate(rate);
+    setRateOverride({ base: speechRate, rate });
     setAudioVisible(true);
     setAudioPaused(false);
     playSentenceAt(sentences, fromIndex, rate, sessionId);
@@ -309,15 +347,25 @@ export function ReadingGrammarLab({plan,
   };
 
   useEffect(() => {
-    let active=true;
-    queueMicrotask(()=>{if(active){void fetchArticles();void fetchBookmarkedNotes()}});
-    return ()=>{active=false};
+    let active = true;
+    queueMicrotask(() => {
+      if (active) {
+        void fetchArticles();
+        void fetchBookmarkedNotes();
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, [fetchArticles, fetchBookmarkedNotes]);
 
   // Handle cross-tab trigger ("用今日词生成短文")
   useEffect(() => {
     if (pendingGenerateWords) {
-      queueMicrotask(()=>{setManual(null);setGenWordsText("");setGenOpen(true)});
+      queueMicrotask(() => {
+        setManual(null);
+        setGenOpen(true);
+      });
       onClearPendingGenerate?.();
     }
   }, [pendingGenerateWords, onClearPendingGenerate]);
@@ -338,8 +386,33 @@ export function ReadingGrammarLab({plan,
     });
   }, [articles, librarySourceFilter, libraryBandFilter, librarySearch]);
 
-  const activeArticle=articles.find(a=>a.id===activeArticleId)??articles[0]??null;
+  const activeArticle = articles.find((a) => a.id === activeArticleId) ?? articles[0] ?? null;
 
+  const historyNotes = allNotes.filter(
+    (n) => (n.articleId === activeArticle?.id) === (historyScope === "here"),
+  );
+  function openArticle(art: Article, n?: SentenceNote) {
+    stopArticleAudio();
+    setActiveArticleId(art.id);
+    setSelectedSentence(n && !n.wholeArticle ? n.sentence : null);
+    setActiveNote(n ?? allNotes.find((note) => note.wholeArticle && note.articleId === art.id) ?? null);
+    setFocus(n && !n.wholeArticle ? { sentence: n.sentence } : undefined);
+    setSelectionPopover(null);
+    setPanelTab("current");
+    setPanelOpen(!!n);
+    setHistoryScope("here");
+    setNotesDrawerOpen(false);
+    setTargetsOpen(false);
+    setReadingView("reader");
+  }
+  function openNote(n: SentenceNote) {
+    const art = articles.find((a) => a.id === n.articleId);
+    if (!art) {
+      pushToast("原文已移除，请在 AI 问答中查看记录", "info");
+      return;
+    }
+    openArticle(art, n);
+  }
   const targetWordRegex = (() => {
     if (!activeArticle || activeArticle.targetWords.length === 0) return null;
     const escaped = activeArticle.targetWords
@@ -352,12 +425,13 @@ export function ReadingGrammarLab({plan,
   const analyzeSentence = async (
     sentence: string,
     demoMode = false,
-    forceRefresh = false
+    forceRefresh = false,
   ): Promise<SentenceNote | null> => {
     setPanelOpen(true);
     setPanelTab("current");
     setSelectedSentence(sentence);
-    const owner=subject.current;
+    setAnalysisError("");
+    const owner = subject.current;
     setActiveNote(null);
     setAnalyzing(true);
     try {
@@ -378,31 +452,34 @@ export function ReadingGrammarLab({plan,
         code?: string;
         isDemo?: boolean;
       };
-      if(owner!==subject.current)return null;
+      if (owner !== subject.current) return null;
       if (!res.ok) {
         if (data.code === "NO_API_KEY") {
           setActiveNote(null);
-          pushToast("未配置大模型 API Key，可去设置填写或先用演示模式体验", "info", {
+          setAnalysisError("demo");
+          pushToast("AI 服务暂未启用，可先用演示模式体验", "info", {
             label: "演示解析",
-            onClick: () => void analyzeSentence(sentence, true),
+            onClick: () => {
+              if (subject.current === owner) void analyzeSentence(sentence, true);
+            },
           });
         } else {
-          pushToast(data.error ?? "解析句子失败", "error");
+          setAnalysisError(data.error ?? "解析失败");
         }
         return null;
       }
       if (data.note) {
-        if(owner===subject.current)setActiveNote(data.note);
+        if (owner === subject.current) setActiveNote(data.note);
         void fetchBookmarkedNotes();
         onDataChanged();
         return data.note;
       }
       return null;
     } catch {
-      pushToast("网络异常，解析失败", "error");
+      if (owner === subject.current) setAnalysisError("网络异常，解析失败");
       return null;
     } finally {
-      if(owner===subject.current)setAnalyzing(false);
+      if (owner === subject.current) setAnalyzing(false);
     }
   };
 
@@ -410,15 +487,19 @@ export function ReadingGrammarLab({plan,
   useEffect(() => {
     const onReadingAsk = (e: Event) => {
       const detail = (e as CustomEvent<{ sentence: string; question?: string }>).detail;
-      if (!detail?.sentence) return;
+      if (!detail?.sentence || !visible || readingView !== "reader") return;
       setPanelOpen(true);
       setPanelTab("current");
       void (async () => {
         const note = await analyzeSentence(detail.sentence);
+        if (!note && detail.question) {
+          const key = JSON.stringify([activeArticleId, detail.sentence]);
+          setQuestions((prev) => ({ ...prev, [key]: prev[key] || detail.question || "" }));
+        }
         if (note && detail.question?.trim()) {
           setQaBusy(true);
           try {
-            const owner=subject.current;
+            const owner = subject.current;
             const res = await apiFetch("/api/grammar/ask", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
@@ -430,7 +511,12 @@ export function ReadingGrammarLab({plan,
             });
             const data = (await res.json()) as { note?: SentenceNote; error?: string };
             if (res.ok && data.note) {
-              if(owner===subject.current)setActiveNote(data.note);
+              if (owner === subject.current) setActiveNote(data.note);
+              void fetchBookmarkedNotes();
+            } else if (owner === subject.current) {
+              const key = JSON.stringify([activeArticleId, detail.sentence]);
+              setQuestions((prev) => ({ ...prev, [key]: prev[key] || detail.question || "" }));
+              pushToast(data.error ?? "提问未完成，请重试", "error");
             }
           } finally {
             setQaBusy(false);
@@ -441,7 +527,7 @@ export function ReadingGrammarLab({plan,
     window.addEventListener("verba:reading-ask", onReadingAsk);
     return () => window.removeEventListener("verba:reading-ask", onReadingAsk);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeArticle]);
+  }, [activeArticle, visible, readingView]);
 
   const handleAskFromPopover = async (e?: React.FormEvent) => {
     e?.preventDefault();
@@ -457,7 +543,7 @@ export function ReadingGrammarLab({plan,
     if (note && question) {
       setQaBusy(true);
       try {
-        const owner=subject.current;
+        const owner = subject.current;
         const res = await apiFetch("/api/grammar/ask", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -469,7 +555,7 @@ export function ReadingGrammarLab({plan,
         });
         const data = (await res.json()) as { note?: SentenceNote; error?: string };
         if (res.ok && data.note) {
-          if(owner===subject.current)setActiveNote(data.note);
+          if (owner === subject.current) setActiveNote(data.note);
         } else if (data.error) {
           pushToast(data.error, "error");
         }
@@ -484,24 +570,21 @@ export function ReadingGrammarLab({plan,
     if (!q || qaBusy) return;
     setQaBusy(true);
     setQaInput("");
-    let answered=false;
+    let answered = false;
     try {
       let targetNote = activeNote;
-      if (!targetNote && activeArticle) {
-        const anchor =
-          selectedSentence ||
-          splitIntoSentences(activeArticle.content.split(/\n+/)[0] ?? activeArticle.title)[0] ||
-          activeArticle.title;
-        targetNote = await analyzeSentence(anchor, demoMode);
+      if (!targetNote && selectedSentence) {
+        targetNote = await analyzeSentence(selectedSentence, demoMode);
+        if (!targetNote) return;
       }
-      if (!targetNote) return;
-
-      const owner=subject.current;
+      if (!activeArticle) return;
+      const owner = subject.current;
       const res = await apiFetch("/api/grammar/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          noteId: targetNote.id,
+          noteId: targetNote?.id,
+          articleId: activeArticle.id,
           question: q,
           context: activeArticle?.content ?? "",
           demoMode,
@@ -514,9 +597,11 @@ export function ReadingGrammarLab({plan,
       };
       if (!res.ok) {
         if (data.code === "NO_API_KEY") {
-          pushToast("未配置 API Key，可先试用演示追问或前往设置配置", "info", {
+          pushToast("AI 服务暂未启用，可先试用演示追问", "info", {
             label: "演示回复",
-            onClick: () => void handleAskFollowUp(q, true),
+            onClick: () => {
+              if (subject.current === owner) void handleAskFollowUp(q, true);
+            },
           });
         } else {
           pushToast(data.error ?? "追问失败", "error");
@@ -524,11 +609,17 @@ export function ReadingGrammarLab({plan,
         return;
       }
       if (data.note) {
-        answered=true;
-        if(owner===subject.current)setActiveNote(data.note);
+        answered = true;
+        void fetchBookmarkedNotes();
+        if (owner === subject.current) {
+          setActiveNote(data.note);
+          requestAnimationFrame(() => {
+            if (owner === subject.current) answerEnd.current?.scrollIntoView({ block: "nearest" });
+          });
+        }
       }
     } finally {
-      if(!answered)setQaInput(prev=>prev||q);
+      if (!answered) setQaInput((prev) => prev || q);
       setQaBusy(false);
     }
   };
@@ -536,7 +627,7 @@ export function ReadingGrammarLab({plan,
   const handleToggleBookmark = async () => {
     if (!activeNote) return;
     const nextState = !activeNote.isBookmarked;
-    const owner=subject.current;
+    const owner = subject.current;
     const res = await apiFetch("/api/grammar/notes", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -544,7 +635,7 @@ export function ReadingGrammarLab({plan,
     });
     const data = (await res.json()) as { note?: SentenceNote };
     if (data.note) {
-      if(owner===subject.current)setActiveNote(data.note);
+      if (owner === subject.current) setActiveNote(data.note);
       void fetchBookmarkedNotes();
       onDataChanged();
       pushToast(nextState ? "已收藏至难句本" : "已取消收藏", nextState ? "success" : "info");
@@ -554,7 +645,7 @@ export function ReadingGrammarLab({plan,
   const handleWordLookup = async (
     rawWord: string,
     sentence: string,
-    coords?: { x: number; y: number }
+    coords?: { x: number; y: number },
   ) => {
     const cleaned = rawWord.replace(/^[^a-zA-Z]+|[^a-zA-Z-]+$/g, "");
     if (!cleaned || cleaned.length < 2) return;
@@ -563,6 +654,7 @@ export function ReadingGrammarLab({plan,
       const y = Math.max(16, Math.min(coords.y + 14, window.innerHeight - 220));
       setLookupPos({ x, y });
     }
+    const lookupId = ++lookupRequest.current;
     setLookupBusy(true);
     setLookupResult({ word: cleaned.toLowerCase() });
     try {
@@ -583,11 +675,11 @@ export function ReadingGrammarLab({plan,
           band?: string;
         };
       };
-      if (data.entry) {
+      if (lookupId === lookupRequest.current && data.entry) {
         setLookupResult({ ...data.entry, inVocab: data.inVocab });
       }
     } finally {
-      setLookupBusy(false);
+      if (lookupId === lookupRequest.current) setLookupBusy(false);
     }
   };
 
@@ -616,22 +708,18 @@ export function ReadingGrammarLab({plan,
   };
 
   const handleGenerateArticle = async (demoMode = false) => {
-    const origin=mediaEpoch();
-    const owner=subject.current;
+    const origin = mediaEpoch();
+    const owner = subject.current;
     setGenBusy(true);
     try {
-      const extraWords = genWordsText
-        .split(/[,，\n]+/)
-        .map((w) => w.trim())
-        .filter(Boolean);
-      const words = Array.from(new Set([...selectedGenWords, ...extraWords]));
-
+      const words = selectedGenWords;
       const res = await apiFetch("/api/articles/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           words,
-          topic: `${genTopic} (target length around ${genWordCount} words)`,
+          topic: genCustomTopicOpen ? customTopic.trim() : genTopic,
+          wordCount: Number(genWordCount),
           band: genBand,
           demoMode,
         }),
@@ -644,7 +732,7 @@ export function ReadingGrammarLab({plan,
       };
       if (!res.ok) {
         if (data.code === "NO_API_KEY") {
-          pushToast("未配置 DeepSeek / Kimi API Key，可先用演示模式生成样文", "info", {
+          pushToast("AI 服务暂未启用，可先用演示模式生成样文", "info", {
             label: "演示生成",
             onClick: () => void handleGenerateArticle(true),
           });
@@ -655,15 +743,16 @@ export function ReadingGrammarLab({plan,
       }
       if (data.article) {
         articleLoad.current++;
-        setArticles((prev) => [data.article!, ...prev.filter(a=>a.id!==data.article!.id)]);
-        if(owner===subject.current)setGenOpen(false);
-        if(origin!==mediaEpoch()){onDataChanged();return;}
+        setArticles((prev) => [data.article!, ...prev.filter((a) => a.id !== data.article!.id)]);
+        if (owner === subject.current) setGenOpen(false);
+        if (origin !== mediaEpoch()) {
+          onDataChanged();
+          return;
+        }
         onDataChanged();
         pushToast(
-          data.isDemo
-            ? "已生成演示短文（配置 API Key 后可实时定制）"
-            : "AI 已为你生成专属雅思语境短文！",
-          "success"
+          data.isDemo ? "已生成演示短文（服务启用后可实时定制）" : "AI 已为你生成专属雅思语境短文！",
+          "success",
         );
       }
     } finally {
@@ -673,7 +762,7 @@ export function ReadingGrammarLab({plan,
 
   const handlePasteArticle = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!pasteContent.trim()) return;
+    if (!pasteContent.trim() || pasteBusy) return;
     setPasteBusy(true);
     try {
       const res = await apiFetch("/api/articles", {
@@ -689,15 +778,15 @@ export function ReadingGrammarLab({plan,
       const data = (await res.json()) as { article?: Article };
       if (data.article) {
         setArticles((prev) => [data.article!, ...prev]);
-        setActiveArticleId(data.article.id);
-        setSelectedSentence(null);
-        setActiveNote(null);
+        openArticle(data.article);
         setPasteOpen(false);
         setPasteTitle("");
         setPasteContent("");
         onDataChanged();
-        pushToast("自定义文章已导入，点击任意句子开始 AI 语法解析", "success");
-      }
+        pushToast("文章已导入，切换到点句模式即可解析", "success");
+      } else pushToast("导入失败，请检查正文后重试", "error");
+    } catch {
+      pushToast("网络异常，请重试", "error");
     } finally {
       setPasteBusy(false);
     }
@@ -709,14 +798,15 @@ export function ReadingGrammarLab({plan,
       tone: "danger",
       title: "删除这篇文章？",
       subject: article.title,
-      detail: "文章将从文章库移除，删除后无法直接撤销。",
+      detail: "原文和阅读位置将被移除，已有难句和问答会保留。此操作无法撤销。",
       action: "删除文章",
       run: async () => {
         const res = await apiFetch("/api/articles/" + id, { method: "DELETE" });
         if (!res.ok || !(await res.json()).ok) throw new ActionError("文章删除失败，请稍后重试。");
-        setArticles(prev => prev.filter(item => item.id !== id));
+        setArticles((prev) => prev.filter((item) => item.id !== id));
+        void fetchBookmarkedNotes();
         if (activeArticleId === id) {
-          setActiveArticleId(articles.find(item => item.id !== id)?.id ?? null);
+          setActiveArticleId(articles.find((item) => item.id !== id)?.id ?? null);
           setSelectedSentence(null);
           setActiveNote(null);
         }
@@ -730,7 +820,7 @@ export function ReadingGrammarLab({plan,
     const parts: React.ReactNode[] = [];
     let lastIndex = 0;
     let match: RegExpExecArray | null;
-    const matches=new RegExp(targetWordRegex);
+    const matches = new RegExp(targetWordRegex);
     while ((match = matches.exec(sentence)) !== null) {
       if (match.index > lastIndex) {
         parts.push(sentence.slice(lastIndex, match.index));
@@ -739,7 +829,7 @@ export function ReadingGrammarLab({plan,
       parts.push(
         <mark key={`${match.index}-${matchedText}`} className="target-word-mark">
           {matchedText}
-        </mark>
+        </mark>,
       );
       lastIndex = match.index + matchedText.length;
     }
@@ -752,1027 +842,1036 @@ export function ReadingGrammarLab({plan,
   return (
     <div className="reading-single-screen">
       <AnimatePresence mode="wait">
-      {readingView === "library" ? (
-        /* ---------- Level 1: Article Library (Management & Creation) ---------- */
-        <motion.div
-          key="reading-library-view"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          style={{ height: "100%", overflowY: "auto", paddingRight: 4 }}
-        >
-          <header className="page-header" style={{ marginBottom: 18 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <h1 className="page-title" style={{ fontSize: 22 }}>文章库</h1>
-              <span className="tag mono">{articles.length} 篇</span>
-            </div>
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-              <button
-                type="button"
-                className="btn btn-secondary"
-                onClick={() => {
-                  void fetchBookmarkedNotes();
-                  setNotesDrawerOpen(true);
-                }}
-              >
-                <BookMarked size={15} /> 难句本 ({bookmarkedNotes.length})
-              </button>
-              <button
-                type="button"
-                className="btn btn-secondary"
-                onClick={() => setPasteOpen(true)}
-              >
-                <FilePlus2 size={15} /> 导入文章
-              </button>
-              <button
-                type="button"
-                id="btn-open-generate-article"
-                className="btn btn-accent"
-                onClick={() => {setManual(null);setGenWordsText("");setGenOpen(true)}}
-              >
-                <Sparkles size={15} /> AI 生成短文
-              </button>
-            </div>
-          </header>
-
-          {/* Filter & Search Bar */}
-          <div className="vocab-toolbar" style={{ marginBottom: 16 }}>
-            <div className="filter-strip">
-              {(
-                [
-                  { id: "all", label: "全部文章" },
-                  { id: "ai", label: "✦ AI 定制" },
-                  { id: "custom", label: "外部导入" },
-                  { id: "seed", label: "精选示范" },
-                ] as const
-              ).map((f) => (
-                <button
-                  key={f.id}
-                  type="button"
-                  className={`filter-pill ${librarySourceFilter === f.id ? "active" : ""}`}
-                  onClick={() => setLibrarySourceFilter(f.id)}
-                >
-                  {f.label}
-                </button>
-              ))}
-            </div>
-
-            <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-              <VerbaSelect
-                size="sm"
-                width={126}
-                value={libraryBandFilter}
-                onChange={setLibraryBandFilter}
-                ariaLabel="按难度筛选文章"
-                options={[
-                  { value: "all", label: "全部难度" },
-                  { value: "A1-A2", label: "A1–A2 入门" },
-                  { value: "B1", label: "B1 进阶" },
-                  { value: "B2", label: "B2 流利" },
-                  { value: "C1-C2", label: "C1–C2 精通" },
-                ]}
-              />
-              <div style={{ position: "relative", width: 200 }}>
-                <Search
-                  size={14}
-                  style={{
-                    position: "absolute",
-                    left: 10,
-                    top: "50%",
-                    transform: "translateY(-50%)",
-                    color: "var(--ink-muted)",
-                  }}
-                />
-                <input
-                  className="input"
-                  style={{ paddingLeft: 32, paddingTop: 6, paddingBottom: 6, fontSize: 13 }}
-                  placeholder="搜索标题、主题或目标词..."
-                  value={librarySearch}
-                  onChange={(e) => setLibrarySearch(e.target.value)}
-                />
-              </div>
-            </div>
-          </div>
-
-          {loadingArticles ? (
-            <div className="shimmer" style={{ height: 320, borderRadius: 18 }} />
-          ) : filteredArticles.length === 0 ? (
-            <div className="surface-card" style={{ padding: 48, textAlign: "center" }}>
-              <p style={{ fontWeight: 700, fontSize: 16 }}>未找到匹配的文章</p>
-              <p style={{ color: "var(--ink-secondary)", marginTop: 6, fontSize: 13.5 }}>
-                试试切换筛选条件，或点击右上角「AI 生成短文」/「导入文章」。
-              </p>
-            </div>
-          ) : (
-            <div className="article-book-grid">
-              {filteredArticles.map((art) => (
-                <motion.div
-                  key={art.id}
-                  layout
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.988 }}
-                  className="article-book-card"
-                  onClick={() => {
-                    stopArticleAudio();
-                    setActiveArticleId(art.id);
-                    setSelectedSentence(null);
-                    setActiveNote(null);
-                    setSelectionPopover(null);
-                    setPanelOpen(false);
-                    setReadingView("reader");
-                  }}
-                >
-                  {/* Tier 1: Clean Title + Hover-only Delete */}
-                  <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 10 }}>
-                    <div
-                      style={{
-                        fontSize: 16.5,
-                        fontWeight: 800,
-                        letterSpacing: "-0.02em",
-                        lineHeight: 1.38,
-                        color: "var(--ink-primary)",
-                        display: "-webkit-box",
-                        WebkitLineClamp: 2,
-                        WebkitBoxOrient: "vertical",
-                        overflow: "hidden",
-                      }}
-                    >
-                      {art.title}
-                    </div>
-                    {articles.length > 1 && (
-                      <button
-                        type="button"
-                        className="btn btn-ghost btn-icon book-card-delete"
-                        style={{ width: 28, height: 28, flexShrink: 0 }}
-                        aria-label="删除文章"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleDeleteArticle(art);
-                        }}
-                      >
-                        <Trash2 size={14} />
-                      </button>
-                    )}
-                  </div>
-
-                  {/* Tier 2: Airy 2-line Excerpt */}
-                  <p
-                    style={{
-                      fontSize: 13.5,
-                      color: "var(--ink-secondary)",
-                      lineHeight: 1.6,
-                      display: "-webkit-box",
-                      WebkitLineClamp: 2,
-                      WebkitBoxOrient: "vertical",
-                      overflow: "hidden",
-                    }}
-                  >
-                    {art.content}
-                  </p>
-
-                  {/* Tier 3: Minimal Footer Metadata */}
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      gap: 8,
-                      marginTop: "auto",
-                      paddingTop: 6,
-                    }}
-                  >
-                    <div style={{ display: "flex", gap: 6, alignItems: "center", minWidth: 0, flex: 1, overflow: "hidden" }}>
-                      <span
-                        className="tag tag-accent mono"
-                        style={{ whiteSpace: "nowrap", flexShrink: 0 }}
-                      >
-                        {art.band}
-                      </span>
-                      <span
-                        className="tag"
-                        title={art.topic}
-                        style={{
-                          minWidth: 0,
-                          overflow: "hidden",
-                          textOverflow: "ellipsis",
-                          whiteSpace: "nowrap",
-                          display: "inline-block",
-                        }}
-                      >
-                        {art.topic}
-                      </span>
-                    </div>
-                    <span
-                      style={{
-                        fontSize: 12,
-                        color: "var(--ink-muted)",
-                        fontWeight: 600,
-                        whiteSpace: "nowrap",
-                        flexShrink: 0,
-                      }}
-                    >
-                      {art.targetWords.length > 0 ? `${art.targetWords.length} 目标词` : "精读"}
-                    </span>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          )}
-        </motion.div>
-      ) : loadingArticles || !activeArticle ? (
-        <div key="reading-loading" className="shimmer" style={{ flex: 1, borderRadius: 20 }} />
-      ) : (
-        /* ---------- Level 2: Notion-style Unified Single-Canvas Reader ---------- */
-        <motion.div
-          key="reading-canvas-view"
-          initial={{ opacity: 0, y: 12, scale: 0.992 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 8, scale: 0.992 }}
-          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          className="notion-reader-canvas"
-        >
-          {/* Left: Pure Article Canvas */}
-          <article
-            data-word-lookup="true"
-            className={`notion-reader-article ${panelOpen ? "with-split" : ""}`}
+        {readingView === "library" ? (
+          /* ---------- Level 1: Article Library (Management & Creation) ---------- */
+          <motion.div
+            key="reading-library-view"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            style={{ height: "100%", overflowY: "auto", paddingRight: 4 }}
           >
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: 10,
-                flexWrap: "wrap",
-                marginBottom: 16,
-              }}
-            >
-              <button
-                type="button"
-                className="btn btn-ghost btn-sm"
-                style={{ paddingLeft: 4, color: "var(--ink-secondary)" }}
-                onClick={() => {
-                  stopArticleAudio();
-                  setSelectionPopover(null);
-                  setReadingView("library");
-                }}
-              >
-                <ArrowLeft size={15} /> 返回文章库
-              </button>
+            <header className="page-header" style={{ marginBottom: 18 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                <h1 className="page-title" style={{ fontSize: 22 }}>
+                  文章库
+                </h1>
+                <span className="tag mono">{articles.length} 篇</span>
+                <button className="btn btn-ghost btn-sm" onClick={onOpenSettings}>
+                  <Volume2 size={15} />
+                  语音偏好
+                </button>
+              </div>
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={() => {
+                    void fetchBookmarkedNotes();
+                    setNotesDrawerOpen(true);
+                  }}
+                >
+                  <BookMarked size={15} /> 难句本 ({bookmarkedNotes.length})
+                </button>
+                <button type="button" className="btn btn-secondary" onClick={() => setPasteOpen(true)}>
+                  <FilePlus2 size={15} /> 导入文章
+                </button>
+                <button
+                  type="button"
+                  id="btn-open-generate-article"
+                  className="btn btn-accent"
+                  disabled={genBusy}
+                  onClick={() => {
+                    setManual(null);
+                    setGenOpen(true);
+                  }}
+                >
+                  <Sparkles size={15} /> AI 生成短文
+                </button>
+              </div>
+            </header>
 
-              <div style={{ display: "flex", gap: 7, flexWrap: "wrap" }}>
-                <span className="tag tag-accent">{activeArticle.band}</span>
-                <span className="tag">{activeArticle.topic}</span>
-                <span className="tag">
-                  {activeArticle.sourceType === "ai"
-                    ? "AI 词汇定制短文"
-                    : activeArticle.sourceType === "custom"
-                      ? "导入精读"
-                      : "精选示范"}
-                </span>
+            {/* Filter & Search Bar */}
+            <div className="vocab-toolbar" style={{ marginBottom: 16 }}>
+              <div className="filter-strip">
+                {(
+                  [
+                    { id: "all", label: "全部文章" },
+                    { id: "ai", label: "✦ AI 定制" },
+                    { id: "custom", label: "外部导入" },
+                    { id: "seed", label: "精选示范" },
+                  ] as const
+                ).map((f) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    className={`filter-pill ${librarySourceFilter === f.id ? "active" : ""}`}
+                    onClick={() => setLibrarySourceFilter(f.id)}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+
+              <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+                <VerbaSelect
+                  size="sm"
+                  width={126}
+                  value={libraryBandFilter}
+                  onChange={setLibraryBandFilter}
+                  ariaLabel="按难度筛选文章"
+                  options={[
+                    { value: "all", label: "全部难度" },
+                    { value: "A1-A2", label: "A1–A2 入门" },
+                    { value: "B1", label: "B1 进阶" },
+                    { value: "B2", label: "B2 流利" },
+                    { value: "C1-C2", label: "C1–C2 精通" },
+                  ]}
+                />
+                <div style={{ position: "relative", width: 200 }}>
+                  <Search
+                    size={14}
+                    style={{
+                      position: "absolute",
+                      left: 10,
+                      top: "50%",
+                      transform: "translateY(-50%)",
+                      color: "var(--ink-muted)",
+                    }}
+                  />
+                  <input
+                    className="input"
+                    style={{ paddingLeft: 32, paddingTop: 6, paddingBottom: 6, fontSize: 13 }}
+                    placeholder="搜索标题、主题或目标词..."
+                    value={librarySearch}
+                    onChange={(e) => setLibrarySearch(e.target.value)}
+                  />
+                </div>
               </div>
             </div>
 
-            <h2 className="article-title">{activeArticle.title}</h2>
-
-            {activeArticle.targetWords.length > 0 && (
+            {loadingArticles ? (
+              <div className="shimmer" style={{ height: 320, borderRadius: 18 }} />
+            ) : filteredArticles.length === 0 ? (
+              <div className="surface-card" style={{ padding: 48, textAlign: "center" }}>
+                <p style={{ fontWeight: 700, fontSize: 16 }}>未找到匹配的文章</p>
+                <p style={{ color: "var(--ink-secondary)", marginTop: 6, fontSize: 13.5 }}>
+                  试试切换筛选条件，或点击右上角「AI 生成短文」/「导入文章」。
+                </p>
+              </div>
+            ) : (
+              <ReadingShelf
+                articles={filteredArticles}
+                open={openArticle}
+                remove={handleDeleteArticle}
+                allowDelete={articles.length > 1}
+                resume={
+                  !librarySearch.trim() && libraryBandFilter === "all" && librarySourceFilter === "all"
+                }
+              />
+            )}
+          </motion.div>
+        ) : loadingArticles || !activeArticle ? (
+          <div key="reading-loading" className="shimmer" style={{ flex: 1, borderRadius: 20 }} />
+        ) : (
+          /* ---------- Level 2: Notion-style Unified Single-Canvas Reader ---------- */
+          <motion.div
+            key="reading-canvas-view"
+            initial={{ opacity: 0, y: 12, scale: 0.992 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.992 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="notion-reader-canvas"
+          >
+            {/* Left: Pure Article Canvas */}
+            <ReadingPage
+              key={activeArticle.id}
+              article={activeArticle}
+              visible={visible}
+              split={panelOpen}
+              focus={focus}
+              save={(id, position) =>
+                setArticles((prev) => prev.map((a) => (a.id === id ? { ...a, position } : a)))
+              }
+              failed={() => pushToast("阅读位置未同步，请检查网络", "error")}
+            >
               <div
+                className="rd-reader-top"
                 style={{
                   display: "flex",
                   alignItems: "center",
-                  gap: 6,
+                  justifyContent: "space-between",
+                  gap: 10,
                   flexWrap: "wrap",
-                  marginBottom: 22,
-                  paddingBottom: 18,
-                  borderBottom: "1px solid var(--border-subtle)",
+                  marginBottom: 16,
                 }}
               >
-                <span style={{ fontSize: 12, color: "var(--ink-muted)", fontWeight: 600 }}>
-                  本文目标词：
-                </span>
-                {activeArticle.targetWords.map((tw) => (
-                  <button
-                    key={tw}
-                    type="button"
-                    className="tag tag-accent"
-                    style={{ cursor: "pointer" }}
-                    onClick={() => speakEnglish(tw, { accent })}
-                  >
-                    {tw}
-                  </button>
-                ))}
-              </div>
-            )}
-
-            {/* Interactive Paragraphs & Sentences (supports mouse drag selection popover) */}
-            <div
-              ref={articleBodyRef}
-              className="article-prose"
-              style={{ fontSize: proseFontSize }}
-            >
-              {activeArticle.content
-                .split(/\n+/)
-                .map((p) => p.trim())
-                .filter(Boolean)
-                .map((paragraph, pIdx) => (
-                  <p key={pIdx}>
-                    {splitIntoSentences(paragraph).map((sentence, sIdx) => {
-                      const isSelected = selectedSentence === sentence;
-                      const isReadingNow = readingSentence === sentence;
-                      return (
-                        <React.Fragment key={`${pIdx}-${sIdx}`}>
-                          <span
-                            className={`sentence-span ${isSelected ? "selected" : ""}`}
-                            style={
-                              isReadingNow
-                                ? {
-                                    background: "var(--accent-soft)",
-                                    boxShadow: "0 0 0 3px var(--accent-soft)",
-                                    borderRadius: 6,
-                                  }
-                                : undefined
-                            }
-                            onClick={() => {
-                              // Ignore click if user just dragged to select text
-                              const sel = window.getSelection();
-                              if (sel && !sel.isCollapsed && sel.toString().trim().length >= 2) {
-                                return;
-                              }
-                              if (clickMode === "sentence") {
-                                void analyzeSentence(sentence);
-                              }
-                            }}
-                          >
-                            {renderSentenceTokens(sentence)}
-                          </span>{" "}
-                        </React.Fragment>
-                      );
-                    })}
-                  </p>
-                ))}
-            </div>
-
-            {/* End of Article Prose */}
-          </article>
-
-          {/* Right: Notion-style 1px Split-Pane AI Grammar & Q&A */}
-          <AnimatePresence initial={false}>
-            {panelOpen && (
-              <motion.aside
-                key="reading-ai-panel"
-                initial={{ width: 0, opacity: 0 }}
-                animate={{ width: 430, opacity: 1 }}
-                exit={{ width: 0, opacity: 0 }}
-                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                className="notion-reader-ai-split"
-              >
-            <div
-              style={{
-                padding: "16px 20px",
-                borderBottom: "1px solid var(--border-subtle)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: 10,
-              }}
-            >
-              <div>
-                <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                  <button
-                    type="button"
-                    onClick={() => setPanelTab("current")}
-                    style={{
-                      fontSize: 13.5,
-                      fontWeight: panelTab === "current" ? 750 : 600,
-                      color:
-                        panelTab === "current"
-                          ? "var(--ink-primary)"
-                          : "var(--ink-muted)",
-                      padding: "3px 8px",
-                      borderRadius: 8,
-                      background:
-                        panelTab === "current" ? "var(--bg-subtle)" : "transparent",
-                    }}
-                  >
-                    AI 句法解析
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      void fetchBookmarkedNotes();
-                      setPanelTab("history");
-                    }}
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 4,
-                      fontSize: 13,
-                      fontWeight: panelTab === "history" ? 750 : 600,
-                      color:
-                        panelTab === "history"
-                          ? "var(--ink-primary)"
-                          : "var(--ink-muted)",
-                      padding: "3px 8px",
-                      borderRadius: 8,
-                      background:
-                        panelTab === "history" ? "var(--bg-subtle)" : "transparent",
-                    }}
-                  >
-                    <History size={13} /> 历史对话 ({allNotes.length})
-                  </button>
-                </div>
-                <div style={{ fontSize: 11.5, color: "var(--ink-muted)", marginTop: 3, paddingLeft: 8 }}>
-                  {panelTab === "history"
-                    ? "点击任意历史记录即可恢复解析与追问"
-                    : selectedSentence
-                      ? "已锁定当前句 · 支持无限追问"
-                      : "点击左侧句子或鼠标划选片段提问"}
-                </div>
-              </div>
-
-              <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
-                {activeNote && (
-                  <>
-                    <button
-                      type="button"
-                      className="btn btn-ghost btn-icon"
-                      title="朗读本句"
-                      onClick={() => speakEnglish(activeNote.sentence, { accent })}
-                    >
-                      <Volume2 size={16} />
-                    </button>
-                    <motion.button
-                      whileTap={{ scale: 0.9 }}
-                      type="button"
-                      className={`btn btn-icon ${
-                        activeNote.isBookmarked ? "btn-accent" : "btn-secondary"
-                      }`}
-                      title={activeNote.isBookmarked ? "取消收藏" : "收藏到难句本"}
-                      onClick={() => void handleToggleBookmark()}
-                    >
-                      <Bookmark
-                        size={16}
-                        fill={activeNote.isBookmarked ? "currentColor" : "none"}
-                      />
-                    </motion.button>
-                  </>
-                )}
                 <button
                   type="button"
-                  id="btn-toggle-ai-panel"
-                  className="btn btn-ghost btn-icon"
-                  title="收起右侧 AI 栏（沉浸阅读）"
-                  onClick={() => setPanelOpen(false)}
+                  className="btn btn-ghost btn-sm"
+                  style={{ paddingLeft: 4, color: "var(--ink-secondary)" }}
+                  onClick={() => {
+                    stopArticleAudio();
+                    setSelectionPopover(null);
+                    setReadingView("library");
+                  }}
                 >
-                  <PanelRightClose size={17} />
+                  <ArrowLeft size={15} /> 返回文章库
                 </button>
-              </div>
-            </div>
 
-            <div className="grammar-panel-scroll">
-              {panelTab === "history" ? (
-                allNotes.length === 0 ? (
-                  <div style={{ padding: "36px 12px", textAlign: "center", color: "var(--ink-muted)", fontSize: 13 }}>
-                    暂无历史解析或追问记录，点击左侧句子开始吧。
-                  </div>
-                ) : (
-                  <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                    {allNotes.map((n) => (
+                <div style={{ display: "flex", gap: 7, flexWrap: "wrap" }}>
+                  <span className="tag tag-accent">{activeArticle.band}</span>
+                  <span className="tag">{activeArticle.topic}</span>
+                  <span className="tag">
+                    {activeArticle.sourceType === "ai"
+                      ? "AI 词汇定制短文"
+                      : activeArticle.sourceType === "custom"
+                        ? "导入精读"
+                        : "精选示范"}
+                  </span>
+                </div>
+              </div>
+
+              <h2 className="article-title">{activeArticle.title}</h2>
+
+              {activeArticle.targetWords.length > 0 && (
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 6,
+                    flexWrap: "wrap",
+                    marginBottom: 22,
+                    paddingBottom: 18,
+                    borderBottom: "1px solid var(--border-subtle)",
+                  }}
+                >
+                  <button
+                    className="rd-targets"
+                    aria-expanded={targetsOpen}
+                    onClick={() => setTargetsOpen((v) => !v)}
+                  >
+                    目标词 · {activeArticle.targetWords.length} <ChevronDown size={14} />
+                  </button>
+                  {targetsOpen &&
+                    activeArticle.targetWords.map((tw) => (
                       <button
-                        key={n.id}
+                        key={tw}
                         type="button"
-                        onClick={() => {
-                          setSelectedSentence(n.sentence);
-                          setActiveNote(n);
-                          setPanelTab("current");
-                        }}
-                        style={{
-                          textAlign: "left",
-                          padding: "12px 14px",
-                          borderRadius: 12,
-                          background:
-                            activeNote?.id === n.id
-                              ? "var(--accent-soft)"
-                              : "var(--bg-subtle)",
-                          border:
-                            activeNote?.id === n.id
-                              ? "1px solid var(--accent)"
-                              : "1px solid var(--border-subtle)",
-                        }}
+                        className="tag tag-accent"
+                        style={{ cursor: "pointer" }}
+                        onClick={() => speakEnglish(tw, { accent })}
                       >
-                        <div
-                          style={{
-                            fontFamily: "var(--font-reading)",
-                            fontSize: 13.5,
-                            color: "var(--ink-primary)",
-                            display: "-webkit-box",
-                            WebkitLineClamp: 2,
-                            WebkitBoxOrient: "vertical",
-                            overflow: "hidden",
-                          }}
-                        >
-                          {n.sentence}
-                        </div>
-                        <div
-                          style={{
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "space-between",
-                            gap: 8,
-                            marginTop: 6,
-                            fontSize: 11.5,
-                            color: "var(--ink-muted)",
-                          }}
-                        >
-                          <span>
-                            {n.chatHistory.length > 0
-                              ? `${Math.ceil(n.chatHistory.length / 2)} 轮追问`
-                              : "句法拆解"}
-                          </span>
-                          <span>{n.isBookmarked ? "★ 已收藏" : ""}</span>
-                        </div>
+                        {tw}
                       </button>
                     ))}
-                  </div>
-                )
-              ) : !selectedSentence ? (
-                <div style={{ padding: "36px 12px", textAlign: "center" }}>
-                  <div
-                    style={{
-                      width: 48,
-                      height: 48,
-                      borderRadius: 14,
-                      background: "var(--accent-soft)",
-                      color: "var(--accent-text)",
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      marginBottom: 14,
-                    }}
-                  >
-                    <Sparkles size={22} />
-                  </div>
-                  <div style={{ fontWeight: 700, fontSize: 15 }}>
-                    点击左侧任意一句英文
-                  </div>
-                  <p style={{ fontSize: 13.5, color: "var(--ink-secondary)", marginTop: 6, lineHeight: 1.6 }}>
-                    AI 会为你拆解主谓宾主干、从句结构与雅思高分点，你可以像问私教一样追问任何一个困惑点。
-                  </p>
                 </div>
-              ) : analyzing ? (
-                <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                  <div
-                    style={{
-                      padding: 12,
-                      borderRadius: 12,
-                      background: "var(--accent-soft)",
-                      fontFamily: "var(--font-reading)",
-                      fontSize: 15.5,
-                    }}
-                  >
-                    {selectedSentence}
-                  </div>
-                  <div className="ai-shiny-text">
-                    <Sparkles size={15} style={{ color: "var(--accent-text)" }} />
-                    AI 正在深度拆解句子结构与语法逻辑...
-                  </div>
-                  <div className="shimmer" style={{ height: 76 }} />
-                  <div className="shimmer" style={{ height: 110 }} />
-                </div>
-              ) : !activeNote ? (
-                <div style={{ padding: "20px 6px", display: "flex", flexDirection: "column", gap: 12 }}>
-                  <div
-                    style={{
-                      padding: 12,
-                      borderRadius: 12,
-                      background: "var(--bg-subtle)",
-                      fontFamily: "var(--font-reading)",
-                      fontSize: 15.5,
-                    }}
-                  >
-                    {selectedSentence}
-                  </div>
-                  <p style={{ fontSize: 13.5, color: "var(--ink-secondary)" }}>
-                    当前尚未配置大模型 API Key。你可以立即去填入 DeepSeek / Kimi Key，或先用演示模式查看解析面板效果。
-                  </p>
-                  <div style={{ display: "flex", gap: 8 }}>
-                    <button
-                      type="button"
-                      className="btn btn-dark btn-sm"
-                      onClick={onOpenSettings}
-                    >
-                      去配置 API Key
-                    </button>
-                    <button
-                      type="button"
-                      className="btn btn-soft-accent btn-sm"
-                      onClick={() => void analyzeSentence(selectedSentence, true)}
-                    >
-                      试用演示解析
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <motion.div
-                  key={activeNote.id}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  style={{ display: "flex", flexDirection: "column", gap: 16 }}
-                >
-                  {/* Selected Sentence + Translation */}
-                  <div
-                    style={{
-                      padding: 14,
-                      borderRadius: 14,
-                      background: "var(--bg-subtle)",
-                      borderLeft: "3.5px solid var(--accent)",
-                    }}
-                  >
-                    <div
-                      style={{
-                        fontFamily: "var(--font-reading)",
-                        fontSize: 16,
-                        lineHeight: 1.55,
-                        color: "var(--ink-primary)",
-                      }}
-                    >
-                      {activeNote.sentence}
-                    </div>
-                    <div
-                      style={{
-                        fontSize: 13.5,
-                        color: "var(--ink-secondary)",
-                        marginTop: 8,
-                        paddingTop: 8,
-                        borderTop: "1px solid var(--border-subtle)",
-                      }}
-                    >
-                      {activeNote.analysis.translation}
-                    </div>
-                  </div>
+              )}
 
-                  {/* Skeleton Breakdown */}
-                  <div>
-                    <div
-                      style={{
-                        fontSize: 11.5,
-                        fontWeight: 700,
-                        color: "var(--ink-muted)",
-                        letterSpacing: "0.06em",
-                        marginBottom: 8,
-                      }}
-                    >
-                      主干拆解 SKELETON
-                    </div>
-                    <div className="skeleton-grid">
-                      <div className="skeleton-box">
-                        <div className="skeleton-label">主语 S</div>
-                        <div style={{ fontSize: 13, fontWeight: 650 }}>
-                          {activeNote.analysis.skeleton.subject}
-                        </div>
-                      </div>
-                      <div className="skeleton-box">
-                        <div className="skeleton-label">谓语 V</div>
-                        <div style={{ fontSize: 13, fontWeight: 650 }}>
-                          {activeNote.analysis.skeleton.verb}
-                        </div>
-                      </div>
-                      <div className="skeleton-box">
-                        <div className="skeleton-label">宾/表 O</div>
-                        <div style={{ fontSize: 13, fontWeight: 650 }}>
-                          {activeNote.analysis.skeleton.objectOrComplement}
-                        </div>
-                      </div>
-                    </div>
-                    <p style={{ fontSize: 13, color: "var(--ink-secondary)", marginTop: 8 }}>
-                      {activeNote.analysis.skeleton.summary}
-                    </p>
-                  </div>
-
-                  {/* Clause Segments */}
-                  {activeNote.analysis.clauses.length > 0 && (
-                    <div>
-                      <div
-                        style={{
-                          fontSize: 11.5,
-                          fontWeight: 700,
-                          color: "var(--ink-muted)",
-                          letterSpacing: "0.06em",
-                          marginBottom: 8,
-                        }}
-                      >
-                        成分切片 CLAUSES
-                      </div>
-                      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                        {activeNote.analysis.clauses.map((c, idx) => (
-                          <div
-                            key={idx}
-                            style={{
-                              padding: "10px 12px",
-                              borderRadius: 11,
-                              background: "var(--bg-subtle)",
-                              border: "1px solid var(--border-subtle)",
-                            }}
-                          >
-                            <span className="tag tag-accent" style={{ marginBottom: 5 }}>
-                              {c.role}
-                            </span>
-                            <div
-                              style={{
-                                fontFamily: "var(--font-reading)",
-                                fontSize: 15,
-                                marginBottom: 3,
+              {/* Interactive Paragraphs & Sentences (supports mouse drag selection popover) */}
+              <div
+                data-word-lookup={clickMode === "word"}
+                ref={articleBodyRef}
+                className="article-prose"
+                style={{ fontSize: proseFontSize }}
+              >
+                {activeArticle.content
+                  .split(/\n+/)
+                  .map((p) => p.trim())
+                  .filter(Boolean)
+                  .map((paragraph, pIdx) => (
+                    <p key={pIdx}>
+                      {splitIntoSentences(paragraph).map((sentence, sIdx) => {
+                        const isSelected = selectedSentence === sentence;
+                        const isReadingNow = readingSentence === sentence;
+                        return (
+                          <React.Fragment key={`${pIdx}-${sIdx}`}>
+                            <span
+                              data-sentence={pIdx + "-" + sIdx}
+                              className={`sentence-span ${isSelected ? "selected" : ""}`}
+                              style={
+                                isReadingNow
+                                  ? {
+                                      background: "var(--accent-soft)",
+                                      boxShadow: "0 0 0 3px var(--accent-soft)",
+                                      borderRadius: 6,
+                                    }
+                                  : undefined
+                              }
+                              onClick={() => {
+                                // Ignore click if user just dragged to select text
+                                const sel = window.getSelection();
+                                if (sel && !sel.isCollapsed && sel.toString().trim().length >= 2) {
+                                  return;
+                                }
+                                if (clickMode === "sentence") {
+                                  void analyzeSentence(sentence);
+                                }
                               }}
                             >
-                              {c.segment}
-                            </div>
-                            <div style={{ fontSize: 12.5, color: "var(--ink-secondary)" }}>
-                              {c.explanation}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
+                              {renderSentenceTokens(sentence)}
+                            </span>{" "}
+                          </React.Fragment>
+                        );
+                      })}
+                    </p>
+                  ))}
+              </div>
 
-                  {/* IELTS Grammar Points */}
-                  {activeNote.analysis.grammarPoints.length > 0 && (
+              {/* End of Article Prose */}
+            </ReadingPage>
+
+            {/* Right: Notion-style 1px Split-Pane AI Grammar & Q&A */}
+            <AnimatePresence initial={false}>
+              {panelOpen && (
+                <motion.aside
+                  key="reading-ai-panel"
+                  initial={{ width: 0, opacity: 0 }}
+                  animate={{ width: 430, opacity: 1 }}
+                  exit={{ width: 0, opacity: 0 }}
+                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                  className="notion-reader-ai-split"
+                >
+                  <div
+                    style={{
+                      padding: "16px 20px",
+                      borderBottom: "1px solid var(--border-subtle)",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      gap: 10,
+                    }}
+                  >
                     <div>
+                      <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                        <button
+                          type="button"
+                          onClick={() => setPanelTab("current")}
+                          style={{
+                            fontSize: 13.5,
+                            fontWeight: panelTab === "current" ? 750 : 600,
+                            color: panelTab === "current" ? "var(--ink-primary)" : "var(--ink-muted)",
+                            padding: "3px 8px",
+                            borderRadius: 8,
+                            background: panelTab === "current" ? "var(--bg-subtle)" : "transparent",
+                          }}
+                        >
+                          AI 句法解析
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            void fetchBookmarkedNotes();
+                            setPanelTab("history");
+                          }}
+                          style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: 4,
+                            fontSize: 13,
+                            fontWeight: panelTab === "history" ? 750 : 600,
+                            color: panelTab === "history" ? "var(--ink-primary)" : "var(--ink-muted)",
+                            padding: "3px 8px",
+                            borderRadius: 8,
+                            background: panelTab === "history" ? "var(--bg-subtle)" : "transparent",
+                          }}
+                        >
+                          <History size={13} /> 历史对话
+                        </button>
+                      </div>
                       <div
                         style={{
                           fontSize: 11.5,
-                          fontWeight: 700,
                           color: "var(--ink-muted)",
-                          letterSpacing: "0.06em",
-                          marginBottom: 8,
+                          marginTop: 3,
+                          paddingLeft: 8,
                         }}
                       >
-                        核心语法点 & 雅思活用
+                        {panelTab === "history"
+                          ? "最近 50 条 · 选择记录回到原文"
+                          : selectedSentence
+                            ? "正在讨论当前句"
+                            : "正在讨论全文"}
                       </div>
-                      <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                        {activeNote.analysis.grammarPoints.map((gp, idx) => (
+                    </div>
+
+                    <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+                      {activeNote && !activeNote.wholeArticle && (
+                        <>
+                          <button
+                            type="button"
+                            className="btn btn-ghost btn-icon"
+                            title="朗读本句"
+                            onClick={() => speakEnglish(activeNote.sentence, { accent })}
+                          >
+                            <Volume2 size={16} />
+                          </button>
+                          <motion.button
+                            whileTap={{ scale: 0.9 }}
+                            type="button"
+                            className={`btn btn-icon ${
+                              activeNote.isBookmarked ? "btn-accent" : "btn-secondary"
+                            }`}
+                            title={activeNote.isBookmarked ? "取消收藏" : "收藏到难句本"}
+                            onClick={() => void handleToggleBookmark()}
+                          >
+                            <Bookmark
+                              size={16}
+                              fill={activeNote.isBookmarked ? "currentColor" : "none"}
+                            />
+                          </motion.button>
+                        </>
+                      )}
+                      <button
+                        type="button"
+                        id="btn-toggle-ai-panel"
+                        className="btn btn-ghost btn-icon"
+                        title="收起右侧 AI 栏（沉浸阅读）"
+                        onClick={() => setPanelOpen(false)}
+                      >
+                        <PanelRightClose size={17} />
+                      </button>
+                    </div>
+                  </div>
+
+                  {panelTab === "history" && (
+                    <div className="rd-history">
+                      <VerbaSegmented
+                        label="记录范围"
+                        value={historyScope}
+                        onChange={setHistoryScope}
+                        options={[
+                          { value: "here", label: "当前文章" },
+                          { value: "other", label: "其他文章" },
+                        ]}
+                      />
+                    </div>
+                  )}
+                  <div
+                    className="grammar-panel-scroll"
+                    key={panelTab + historyScope + (activeNote?.id ?? selectedSentence ?? "")}
+                  >
+                    {panelTab === "current" && selectedSentence && (
+                      <div className="rd-context">
+                        <button onClick={() => setFocus({ sentence: selectedSentence })}>定位原句</button>
+                        <button
+                          onClick={() => {
+                            setSelectedSentence(null);
+                            setActiveNote(
+                              allNotes.find((n) => n.wholeArticle && n.articleId === activeArticle.id) ??
+                                null,
+                            );
+                          }}
+                        >
+                          问全文
+                        </button>
+                      </div>
+                    )}
+                    {panelTab === "history" ? (
+                      historyNotes.length === 0 ? (
+                        <div
+                          style={{
+                            padding: "36px 12px",
+                            textAlign: "center",
+                            color: "var(--ink-muted)",
+                            fontSize: 13,
+                          }}
+                        >
+                          此范围内暂无记录。
+                        </div>
+                      ) : (
+                        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                          {historyNotes.map((n) => (
+                            <button
+                              key={n.id}
+                              type="button"
+                              onClick={() => openNote(n)}
+                              style={{
+                                textAlign: "left",
+                                padding: "12px 14px",
+                                borderRadius: 12,
+                                background:
+                                  activeNote?.id === n.id ? "var(--accent-soft)" : "var(--bg-subtle)",
+                                border:
+                                  activeNote?.id === n.id
+                                    ? "1px solid var(--accent)"
+                                    : "1px solid var(--border-subtle)",
+                              }}
+                            >
+                              <div
+                                style={{
+                                  fontFamily: "var(--font-reading)",
+                                  fontSize: 13.5,
+                                  color: "var(--ink-primary)",
+                                  display: "-webkit-box",
+                                  WebkitLineClamp: 2,
+                                  WebkitBoxOrient: "vertical",
+                                  overflow: "hidden",
+                                }}
+                              >
+                                {historyScope === "other" && !n.wholeArticle && (
+                                  <small style={{ display: "block", fontFamily: "var(--font-sans)" }}>
+                                    {n.articleTitle || "原文已移除"}
+                                  </small>
+                                )}
+                                {n.sentence}
+                              </div>
+                              <div
+                                style={{
+                                  display: "flex",
+                                  alignItems: "center",
+                                  justifyContent: "space-between",
+                                  gap: 8,
+                                  marginTop: 6,
+                                  fontSize: 11.5,
+                                  color: "var(--ink-muted)",
+                                }}
+                              >
+                                <span>
+                                  {n.chatHistory.length > 0
+                                    ? `${Math.ceil(n.chatHistory.length / 2)} 轮追问`
+                                    : "句法拆解"}
+                                </span>
+                                <span>{n.isBookmarked ? "★ 已收藏" : ""}</span>
+                              </div>
+                            </button>
+                          ))}
+                        </div>
+                      )
+                    ) : !selectedSentence && !activeNote ? (
+                      <div style={{ padding: "36px 12px", textAlign: "center" }}>
+                        <div
+                          style={{
+                            width: 48,
+                            height: 48,
+                            borderRadius: 14,
+                            background: "var(--accent-soft)",
+                            color: "var(--accent-text)",
+                            display: "inline-flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            marginBottom: 14,
+                          }}
+                        >
+                          <Sparkles size={22} />
+                        </div>
+                        <div style={{ fontWeight: 700, fontSize: 15 }}>想先了解文章的哪一部分？</div>
+                        <p
+                          style={{
+                            fontSize: 13.5,
+                            color: "var(--ink-secondary)",
+                            marginTop: 6,
+                            lineHeight: 1.6,
+                          }}
+                        >
+                          {clickMode === "word"
+                            ? "直接提问全文，或切换至点句模式分析句子。"
+                            : "直接提问全文，或点击左侧原句查看解析。"}
+                        </p>
+                        <div className="rd-prompts">
+                          {["概括全文", "解释文章结构", "提取重点表达"].map((q) => (
+                            <button
+                              key={q}
+                              className="filter-pill"
+                              disabled={qaBusy}
+                              onClick={() => void handleAskFollowUp(q)}
+                            >
+                              {q}
+                            </button>
+                          ))}
+                        </div>
+                        {clickMode === "word" && (
+                          <button
+                            className="btn btn-ghost btn-sm"
+                            onClick={() => setClickMode("sentence")}
+                          >
+                            切换到点句模式
+                          </button>
+                        )}
+                      </div>
+                    ) : analyzing ? (
+                      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                        <div
+                          style={{
+                            padding: 12,
+                            borderRadius: 12,
+                            background: "var(--accent-soft)",
+                            fontFamily: "var(--font-reading)",
+                            fontSize: 15.5,
+                          }}
+                        >
+                          {selectedSentence}
+                        </div>
+                        <div className="ai-shiny-text">
+                          <Sparkles size={15} style={{ color: "var(--accent-text)" }} />
+                          AI 正在深度拆解句子结构与语法逻辑...
+                        </div>
+                        <div className="shimmer" style={{ height: 76 }} />
+                        <div className="shimmer" style={{ height: 110 }} />
+                      </div>
+                    ) : !activeNote && selectedSentence ? (
+                      <div
+                        style={{ padding: "20px 6px", display: "flex", flexDirection: "column", gap: 12 }}
+                      >
+                        <div
+                          style={{
+                            padding: 12,
+                            borderRadius: 12,
+                            background: "var(--bg-subtle)",
+                            fontFamily: "var(--font-reading)",
+                            fontSize: 15.5,
+                          }}
+                        >
+                          {selectedSentence}
+                        </div>
+                        <p style={{ fontSize: 13.5, color: "var(--ink-secondary)" }}>
+                          {analysisError === "demo"
+                            ? "AI 服务暂未启用，可试用演示解析"
+                            : analysisError || "暂未取得解析结果"}
+                        </p>
+                        <div style={{ display: "flex", gap: 8 }}>
+                          <button
+                            type="button"
+                            className="btn btn-soft-accent btn-sm"
+                            onClick={() =>
+                              void analyzeSentence(selectedSentence, analysisError === "demo")
+                            }
+                          >
+                            {analysisError === "demo" ? "试用演示解析" : "重新解析"}
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      activeNote && (
+                        <motion.div
+                          key={activeNote.id}
+                          initial={{ opacity: 0, y: 8 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          style={{ display: "flex", flexDirection: "column", gap: 16 }}
+                        >
+                          {!activeNote.wholeArticle && (
+                            <>
+                              <div
+                                style={{
+                                  padding: 14,
+                                  borderRadius: 14,
+                                  background: "var(--bg-subtle)",
+                                  borderLeft: "3.5px solid var(--accent)",
+                                }}
+                              >
+                                <div
+                                  style={{
+                                    fontFamily: "var(--font-reading)",
+                                    fontSize: 16,
+                                    lineHeight: 1.55,
+                                    color: "var(--ink-primary)",
+                                  }}
+                                >
+                                  {activeNote.sentence}
+                                </div>
+                                <div
+                                  style={{
+                                    fontSize: 13.5,
+                                    color: "var(--ink-secondary)",
+                                    marginTop: 8,
+                                    paddingTop: 8,
+                                    borderTop: "1px solid var(--border-subtle)",
+                                  }}
+                                >
+                                  {activeNote.analysis.translation}
+                                </div>
+                              </div>
+
+                              {/* Skeleton Breakdown */}
+                              <div>
+                                <div
+                                  style={{
+                                    fontSize: 11.5,
+                                    fontWeight: 700,
+                                    color: "var(--ink-muted)",
+                                    letterSpacing: "0.06em",
+                                    marginBottom: 8,
+                                  }}
+                                >
+                                  主干拆解 SKELETON
+                                </div>
+                                <div className="skeleton-grid">
+                                  <div className="skeleton-box">
+                                    <div className="skeleton-label">主语 S</div>
+                                    <div style={{ fontSize: 13, fontWeight: 650 }}>
+                                      {activeNote.analysis.skeleton.subject}
+                                    </div>
+                                  </div>
+                                  <div className="skeleton-box">
+                                    <div className="skeleton-label">谓语 V</div>
+                                    <div style={{ fontSize: 13, fontWeight: 650 }}>
+                                      {activeNote.analysis.skeleton.verb}
+                                    </div>
+                                  </div>
+                                  <div className="skeleton-box">
+                                    <div className="skeleton-label">宾/表 O</div>
+                                    <div style={{ fontSize: 13, fontWeight: 650 }}>
+                                      {activeNote.analysis.skeleton.objectOrComplement}
+                                    </div>
+                                  </div>
+                                </div>
+                                <p style={{ fontSize: 13, color: "var(--ink-secondary)", marginTop: 8 }}>
+                                  {activeNote.analysis.skeleton.summary}
+                                </p>
+                              </div>
+
+                              {/* Clause Segments */}
+                              {activeNote.analysis.clauses.length > 0 && (
+                                <details className="rd-extra">
+                                  <summary>从句结构 · {activeNote.analysis.clauses.length}</summary>
+                                  <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                                    {activeNote.analysis.clauses.map((c, idx) => (
+                                      <div
+                                        key={idx}
+                                        style={{
+                                          padding: "10px 12px",
+                                          borderRadius: 11,
+                                          background: "var(--bg-subtle)",
+                                          border: "1px solid var(--border-subtle)",
+                                        }}
+                                      >
+                                        <span className="tag tag-accent" style={{ marginBottom: 5 }}>
+                                          {c.role}
+                                        </span>
+                                        <div
+                                          style={{
+                                            fontFamily: "var(--font-reading)",
+                                            fontSize: 15,
+                                            marginBottom: 3,
+                                          }}
+                                        >
+                                          {c.segment}
+                                        </div>
+                                        <div style={{ fontSize: 12.5, color: "var(--ink-secondary)" }}>
+                                          {c.explanation}
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </div>
+                                </details>
+                              )}
+
+                              {/* IELTS Grammar Points */}
+                              {activeNote.analysis.grammarPoints.length > 0 && (
+                                <details className="rd-extra">
+                                  <summary>
+                                    语法与应用 · {activeNote.analysis.grammarPoints.length}
+                                  </summary>
+                                  <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                                    {activeNote.analysis.grammarPoints.map((gp, idx) => (
+                                      <div
+                                        key={idx}
+                                        style={{
+                                          padding: 13,
+                                          borderRadius: 12,
+                                          border: "1px solid var(--border-subtle)",
+                                          background: "var(--bg-surface)",
+                                        }}
+                                      >
+                                        <div
+                                          style={{
+                                            display: "flex",
+                                            justifyContent: "space-between",
+                                            alignItems: "center",
+                                            gap: 8,
+                                          }}
+                                        >
+                                          <strong style={{ fontSize: 13.5 }}>{gp.title}</strong>
+                                          <span className="tag mono">{gp.level}</span>
+                                        </div>
+                                        <p
+                                          style={{
+                                            fontSize: 13,
+                                            color: "var(--ink-secondary)",
+                                            marginTop: 6,
+                                          }}
+                                        >
+                                          {gp.explanation}
+                                        </p>
+                                        <div
+                                          style={{
+                                            marginTop: 8,
+                                            padding: "7px 10px",
+                                            borderRadius: 9,
+                                            background: "var(--accent-soft)",
+                                            color: "var(--accent-ink)",
+                                            fontSize: 12.5,
+                                            fontWeight: 550,
+                                          }}
+                                        >
+                                          ✦ 雅思提分：{gp.ieltsTip}
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </div>
+                                </details>
+                              )}
+
+                              {!!activeNote.analysis.keyPhrases?.length && (
+                                <details className="rd-extra">
+                                  <summary>重点表达 · {activeNote.analysis.keyPhrases.length}</summary>
+                                  {activeNote.analysis.keyPhrases.map((p, i) => (
+                                    <p key={i}>
+                                      <b>{p.phrase}</b> {p.meaning}
+                                    </p>
+                                  ))}
+                                </details>
+                              )}
+                            </>
+                          )}
+
                           <div
-                            key={idx}
                             style={{
-                              padding: 13,
-                              borderRadius: 12,
-                              border: "1px solid var(--border-subtle)",
-                              background: "var(--bg-surface)",
+                              paddingTop: 14,
+                              borderTop: "1px solid var(--border-subtle)",
+                              display: "flex",
+                              flexDirection: "column",
+                              gap: 10,
                             }}
                           >
                             <div
                               style={{
                                 display: "flex",
-                                justifyContent: "space-between",
                                 alignItems: "center",
-                                gap: 8,
+                                gap: 6,
+                                fontSize: 13,
+                                fontWeight: 700,
                               }}
                             >
-                              <strong style={{ fontSize: 13.5 }}>{gp.title}</strong>
-                              <span className="tag mono">{gp.level}</span>
+                              <MessageSquare size={15} color="var(--accent-text)" />
+                              {activeNote.wholeArticle ? "全文问答" : "针对这句向 AI 追问"}
                             </div>
-                            <p style={{ fontSize: 13, color: "var(--ink-secondary)", marginTop: 6 }}>
-                              {gp.explanation}
-                            </p>
-                            <div
-                              style={{
-                                marginTop: 8,
-                                padding: "7px 10px",
-                                borderRadius: 9,
-                                background: "var(--accent-soft)",
-                                color: "var(--accent-ink)",
-                                fontSize: 12.5,
-                                fontWeight: 550,
-                              }}
-                            >
-                              ✦ 雅思提分：{gp.ieltsTip}
+
+                            <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                              {(activeNote.wholeArticle
+                                ? ["概括全文", "解释文章结构", "提取重点表达"]
+                                : QUICK_GRAMMAR_QUESTIONS
+                              ).map((q) => (
+                                <button
+                                  key={q}
+                                  type="button"
+                                  disabled={qaBusy}
+                                  className="filter-pill"
+                                  style={{ fontSize: 12, padding: "5px 10px" }}
+                                  onClick={() => void handleAskFollowUp(q)}
+                                >
+                                  {q}
+                                </button>
+                              ))}
                             </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
 
-                  {/* Targeted Follow-Up Q&A Thread */}
-                  <div
-                    style={{
-                      paddingTop: 14,
-                      borderTop: "1px solid var(--border-subtle)",
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: 10,
-                    }}
-                  >
-                    <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, fontWeight: 700 }}>
-                      <MessageSquare size={15} color="var(--accent-text)" />
-                      针对这句向 AI 追问
-                    </div>
-
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-                      {QUICK_GRAMMAR_QUESTIONS.map((q) => (
-                        <button
-                          key={q}
-                          type="button"
-                          disabled={qaBusy}
-                          className="filter-pill"
-                          style={{ fontSize: 12, padding: "5px 10px" }}
-                          onClick={() => void handleAskFollowUp(q)}
-                        >
-                          {q}
-                        </button>
-                      ))}
-                    </div>
-
-                    {activeNote.chatHistory.length > 0 && (
-                      <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 4 }}>
-                        {activeNote.chatHistory.map((turn, idx) => (
-                          <div key={idx} className={`qa-bubble ${turn.role}`}>
-                            {turn.role === "assistant" ? (
-                              <FormattedAIText text={turn.content} />
-                            ) : (
-                              turn.content
+                            {activeNote.chatHistory.length > 0 && (
+                              <div
+                                style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 4 }}
+                              >
+                                {activeNote.chatHistory.map((turn, idx) => (
+                                  <div key={idx} className={`qa-bubble ${turn.role}`}>
+                                    {turn.role === "assistant" ? (
+                                      <FormattedAIText text={turn.content} />
+                                    ) : (
+                                      turn.content
+                                    )}
+                                  </div>
+                                ))}
+                                <div ref={answerEnd} />
+                              </div>
                             )}
                           </div>
-                        ))}
-                      </div>
+                        </motion.div>
+                      )
                     )}
                   </div>
-                </motion.div>
-              )}
-            </div>
 
-            {/* Sticky Bottom Follow-up Input Footer (always available in Current tab) */}
-            {panelTab === "current" && (
-              <div className="reading-pane-right-footer">
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    void handleAskFollowUp();
-                  }}
-                  style={{ display: "flex", gap: 8 }}
-                >
-                  <input
-                    className="input"
-                    placeholder={
-                      activeNote
-                        ? "继续追问当前句，例如：为什么用 rather than..."
-                        : "直接提问关于本文的任何语法或表达问题..."
-                    }
-                    value={qaInput}
-                    onChange={(e) => setQaInput(e.target.value)}
-                  />
-                  <button
-                    type="submit"
-                    disabled={qaBusy || !qaInput.trim()}
-                    className="btn btn-accent btn-icon"
-                    style={{ width: 42, height: 42, flexShrink: 0 }}
-                    aria-label="发送追问"
-                  >
-                    {qaBusy ? (
-                      <Loader2 size={16} className="spin" />
-                    ) : (
-                      <Send size={16} />
-                    )}
-                  </button>
-                </form>
-              </div>
-            )}
-          </motion.aside>
-          )}
-          </AnimatePresence>
-
-          {/* Bottom-Left Glassmorphism Expandable Floating Dock */}
-          <div className="notion-floating-dock" role="toolbar" aria-label="阅读悬浮工具栏">
-            <motion.button
-              whileTap={{ scale: 0.94 }}
-              type="button"
-              className="dock-icon-btn"
-              style={{
-                padding: "7px 9px",
-                background: dockOpen ? "rgba(16,18,20,0.06)" : "var(--accent)",
-                color: dockOpen ? "var(--ink-primary)" : "var(--accent-ink)",
-              }}
-              onClick={() => setDockOpen((prev) => !prev)}
-              title={dockOpen ? "收起工具栏" : "展开阅读工具栏"}
-            >
-              {dockOpen ? <ChevronLeft size={15} /> : <SlidersHorizontal size={15} />}
-            </motion.button>
-
-            <AnimatePresence initial={false}>
-              {dockOpen && (
-                <motion.div
-                  key="dock-items"
-                  initial={{ width: 0, opacity: 0 }}
-                  animate={{ width: "auto", opacity: 1 }}
-                  exit={{ width: 0, opacity: 0 }}
-                  transition={{ type: "spring", stiffness: 460, damping: 36 }}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 3,
-                    paddingLeft: 6,
-                    overflow: "hidden",
-                  }}
-                >
-                  <button
-                    type="button"
-                    className={`dock-icon-btn ${panelOpen ? "active" : ""}`}
-                    onClick={() => setPanelOpen((prev) => !prev)}
-                    title="展开或收起右侧 AI 语法解析"
-                  >
-                    <Sparkles size={14} /> AI 解析
-                  </button>
-
-                  <button
-                    type="button"
-                    className={`dock-icon-btn ${audioVisible ? "active" : ""}`}
-                    onClick={() =>
-                      audioVisible ? toggleArticlePause() : startArticleAudio()
-                    }
-                    title="朗读全文"
-                  >
-                    {audioVisible && !audioPaused ? (
-                      <Pause size={14} />
-                    ) : (
-                      <Volume2 size={14} />
-                    )}
-                    {audioVisible ? (audioPaused ? "继续" : "暂停") : "朗读"}
-                  </button>
-
-                  {audioVisible && (
-                    <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
-                      {[0.75, 0.9, 1.0, 1.2].map((r) => (
-                        <button
-                          key={r}
-                          type="button"
-                          className="mono"
-                          onClick={() => startArticleAudio(r, readingIndexRef.current)}
-                          style={{
-                            fontSize: 11,
-                            padding: "3px 6px",
-                            borderRadius: 999,
-                            background:
-                              audioRate === r
-                                ? "var(--accent-soft)"
-                                : "rgba(16,18,20,0.05)",
-                            color: audioRate === r ? "var(--accent-text)" : "var(--ink-secondary)",
-                          }}
-                        >
-                          {r}x
-                        </button>
-                      ))}
-                      <button
-                        type="button"
-                        className="dock-icon-btn"
-                        style={{ padding: "5px 7px" }}
-                        onClick={stopArticleAudio}
-                        title="停止朗读"
+                  {/* Sticky Bottom Follow-up Input Footer (always available in Current tab) */}
+                  {panelTab === "current" && (
+                    <div className="reading-pane-right-footer">
+                      <form
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          void handleAskFollowUp();
+                        }}
+                        style={{ display: "flex", gap: 8 }}
                       >
-                        <Square size={11} fill="currentColor" />
-                      </button>
+                        <input
+                          className="input"
+                          placeholder={
+                            selectedSentence
+                              ? "继续追问当前句，例如：为什么用 rather than..."
+                              : "直接提问关于本文的任何语法或表达问题..."
+                          }
+                          value={qaInput}
+                          onChange={(e) => setQaInput(e.target.value)}
+                        />
+                        <button
+                          type="submit"
+                          disabled={qaBusy || analyzing || !qaInput.trim()}
+                          className="btn btn-accent btn-icon"
+                          style={{ width: 42, height: 42, flexShrink: 0 }}
+                          aria-label="发送追问"
+                        >
+                          {qaBusy ? <Loader2 size={16} className="spin" /> : <Send size={16} />}
+                        </button>
+                      </form>
                     </div>
                   )}
-
-                  <span style={{ width: 1, height: 16, background: "var(--border-default)", margin: "0 2px" }} />
-
-                  <button
-                    type="button"
-                    className="dock-icon-btn"
-                    style={{ padding: "5px 8px" }}
-                    onClick={() => setProseFontSize((s) => Math.max(14, s - 1))}
-                    title="缩小字号"
-                  >
-                    A-
-                  </button>
-                  <button
-                    type="button"
-                    className="dock-icon-btn"
-                    style={{ padding: "5px 8px" }}
-                    onClick={() => setProseFontSize((s) => Math.min(22, s + 1))}
-                    title="放大字号"
-                  >
-                    A+
-                  </button>
-
-                  <button
-                    type="button"
-                    className="dock-icon-btn"
-                    onClick={() => {
-                      void fetchBookmarkedNotes();
-                      setNotesDrawerOpen(true);
-                    }}
-                    title="打开难句本"
-                  >
-                    <BookMarked size={13} /> 难句本
-                  </button>
-                  <button type="button" className="dock-icon-btn" onClick={()=>setClickMode(v=>v==="word"?"sentence":"word")}>{clickMode==="word"?"点词":"点句"}</button>
-                  <button type="button" className="dock-icon-btn" onClick={()=>onStartSpeakingFromArticle(activeArticle)}><Mic size={14}/>练口语</button>
-                </motion.div>
+                </motion.aside>
               )}
             </AnimatePresence>
-          </div>
-        </motion.div>
-      )}
+
+            {/* Bottom-Left Glassmorphism Expandable Floating Dock */}
+            <div className="notion-floating-dock" role="toolbar" aria-label="阅读悬浮工具栏">
+              <motion.button
+                whileTap={{ scale: 0.94 }}
+                type="button"
+                className="dock-icon-btn"
+                style={{
+                  padding: "7px 9px",
+                  background: dockOpen ? "rgba(16,18,20,0.06)" : "var(--accent)",
+                  color: dockOpen ? "var(--ink-primary)" : "var(--accent-ink)",
+                }}
+                onClick={() => setDockOpen((prev) => !prev)}
+                title={dockOpen ? "收起工具栏" : "展开阅读工具栏"}
+              >
+                {dockOpen ? <ChevronLeft size={15} /> : <SlidersHorizontal size={15} />}
+              </motion.button>
+
+              <AnimatePresence initial={false}>
+                {dockOpen && (
+                  <motion.div
+                    key="dock-items"
+                    initial={{ width: 0, opacity: 0 }}
+                    animate={{ width: "auto", opacity: 1 }}
+                    exit={{ width: 0, opacity: 0 }}
+                    transition={{ type: "spring", stiffness: 460, damping: 36 }}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 3,
+                      paddingLeft: 6,
+                      overflow: "hidden",
+                    }}
+                  >
+                    <button
+                      type="button"
+                      className={`dock-icon-btn ${panelOpen ? "active" : ""}`}
+                      onClick={() => setPanelOpen((prev) => !prev)}
+                      title="展开或收起右侧 AI 语法解析"
+                    >
+                      <Sparkles size={14} /> AI 解析
+                    </button>
+
+                    <button
+                      type="button"
+                      className={`dock-icon-btn ${audioVisible ? "active" : ""}`}
+                      onClick={() => (audioVisible ? toggleArticlePause() : startArticleAudio())}
+                      title="朗读全文"
+                    >
+                      {audioVisible && !audioPaused ? <Pause size={14} /> : <Volume2 size={14} />}
+                      {audioVisible ? (audioPaused ? "继续" : "暂停") : "朗读"}
+                    </button>
+
+                    {audioVisible && (
+                      <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
+                        {[0.75, 0.9, 1.0, 1.2].map((r) => (
+                          <button
+                            key={r}
+                            type="button"
+                            className="mono"
+                            onClick={() => startArticleAudio(r, readingIndexRef.current)}
+                            style={{
+                              fontSize: 11,
+                              padding: "3px 6px",
+                              borderRadius: 999,
+                              background: audioRate === r ? "var(--accent-soft)" : "rgba(16,18,20,0.05)",
+                              color: audioRate === r ? "var(--accent-text)" : "var(--ink-secondary)",
+                            }}
+                          >
+                            {r}x
+                          </button>
+                        ))}
+                        <button
+                          type="button"
+                          className="dock-icon-btn"
+                          style={{ padding: "5px 7px" }}
+                          onClick={stopArticleAudio}
+                          title="停止朗读"
+                        >
+                          <Square size={11} fill="currentColor" />
+                        </button>
+                      </div>
+                    )}
+
+                    <span
+                      style={{
+                        width: 1,
+                        height: 16,
+                        background: "var(--border-default)",
+                        margin: "0 2px",
+                      }}
+                    />
+
+                    <button
+                      type="button"
+                      className="dock-icon-btn"
+                      style={{ padding: "5px 8px" }}
+                      onClick={() => setProseFontSize((s) => Math.max(14, s - 1))}
+                      title="缩小字号"
+                    >
+                      A-
+                    </button>
+                    <button
+                      type="button"
+                      className="dock-icon-btn"
+                      style={{ padding: "5px 8px" }}
+                      onClick={() => setProseFontSize((s) => Math.min(22, s + 1))}
+                      title="放大字号"
+                    >
+                      A+
+                    </button>
+
+                    <button
+                      type="button"
+                      className="dock-icon-btn"
+                      onClick={() => {
+                        void fetchBookmarkedNotes();
+                        setNotesDrawerOpen(true);
+                      }}
+                      title="打开难句本"
+                    >
+                      <BookMarked size={13} /> 难句本
+                    </button>
+                    <button
+                      type="button"
+                      className="dock-icon-btn"
+                      title={
+                        clickMode === "word"
+                          ? "当前点词查词，切换为点句解析"
+                          : "当前点句解析，切换为点词查词"
+                      }
+                      onClick={() => setClickMode((v) => (v === "word" ? "sentence" : "word"))}
+                    >
+                      {clickMode === "word" ? "点词" : "点句"}
+                    </button>
+                    <button
+                      type="button"
+                      className="dock-icon-btn"
+                      onClick={() => onStartSpeakingFromArticle(activeArticle)}
+                    >
+                      <Mic size={14} />
+                      练口语
+                    </button>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </motion.div>
+        )}
       </AnimatePresence>
 
       {/* Floating Full-Article Audio Player Bar */}
@@ -1823,10 +1922,7 @@ export function ReadingGrammarLab({plan,
                     fontWeight: audioRate === r ? 750 : 500,
                     padding: "3px 7px",
                     borderRadius: 999,
-                    background:
-                      audioRate === r
-                        ? "rgba(0, 224, 101, 0.22)"
-                        : "rgba(255,255,255,0.08)",
+                    background: audioRate === r ? "rgba(0, 224, 101, 0.22)" : "rgba(255,255,255,0.08)",
                     color: audioRate === r ? "var(--accent)" : "rgba(255,255,255,0.85)",
                   }}
                 >
@@ -1876,11 +1972,8 @@ export function ReadingGrammarLab({plan,
               background: "rgba(255, 255, 255, 0.84)",
               backdropFilter: "blur(20px) saturate(160%)",
               WebkitBackdropFilter: "blur(20px) saturate(160%)",
-              border: lookupPinned
-                ? "1.5px solid var(--accent)"
-                : "1px solid var(--border-default)",
-              boxShadow:
-                "0 14px 36px rgba(16, 18, 20, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9)",
+              border: lookupPinned ? "1.5px solid var(--accent)" : "1px solid var(--border-default)",
+              boxShadow: "0 14px 36px rgba(16, 18, 20, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9)",
               padding: "12px 14px 14px",
               cursor: "grab",
             }}
@@ -1896,7 +1989,16 @@ export function ReadingGrammarLab({plan,
                 borderBottom: "1px solid var(--border-subtle)",
               }}
             >
-              <div style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 11.5, color: "var(--ink-muted)", fontWeight: 600 }}>
+              <div
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 5,
+                  fontSize: 11.5,
+                  color: "var(--ink-muted)",
+                  fontWeight: 600,
+                }}
+              >
                 <GripHorizontal size={14} />
                 <span>{lookupPinned ? "已固定 · 可拖动" : "按住拖动"}</span>
               </div>
@@ -1921,6 +2023,7 @@ export function ReadingGrammarLab({plan,
                   style={{ width: 26, height: 26 }}
                   onClick={() => {
                     setLookupPinned(false);
+                    lookupRequest.current++;
                     setLookupResult(null);
                   }}
                   aria-label="关闭查词浮窗"
@@ -1931,9 +2034,7 @@ export function ReadingGrammarLab({plan,
             </div>
 
             <div style={{ display: "flex", alignItems: "center", gap: 7, flexWrap: "wrap" }}>
-              <strong style={{ fontSize: 17, color: "var(--ink-primary)" }}>
-                {lookupResult.word}
-              </strong>
+              <strong style={{ fontSize: 17, color: "var(--ink-primary)" }}>{lookupResult.word}</strong>
               {lookupResult.phonetic && (
                 <span className="mono" style={{ fontSize: 12, color: "var(--ink-muted)" }}>
                   {lookupResult.phonetic}
@@ -1956,7 +2057,9 @@ export function ReadingGrammarLab({plan,
             </div>
 
             <div style={{ fontSize: 13.5, color: "var(--ink-primary)", marginTop: 6, lineHeight: 1.5 }}>
-              {lookupBusy ? "正在查询释义..." : lookupResult.meaningZh}
+              {lookupBusy
+                ? "正在查询释义..."
+                : lookupResult.meaningZh || "暂无释义，可在词库查词中选择 AI 解析。"}
             </div>
             {lookupResult.meaningEn && !lookupBusy && (
               <div style={{ fontSize: 12, color: "var(--ink-muted)", marginTop: 4, lineHeight: 1.45 }}>
@@ -1965,6 +2068,19 @@ export function ReadingGrammarLab({plan,
             )}
 
             <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 10 }}>
+              {!lookupBusy && !lookupResult.meaningZh && (
+                <button
+                  type="button"
+                  className="btn btn-soft-accent btn-sm"
+                  onClick={() =>
+                    window.dispatchEvent(
+                      new CustomEvent("verba:open-dict", { detail: lookupResult.word }),
+                    )
+                  }
+                >
+                  打开词库查词
+                </button>
+              )}
               {!lookupBusy && !lookupResult.inVocab && lookupResult.meaningZh && (
                 <button
                   type="button"
@@ -2062,10 +2178,7 @@ export function ReadingGrammarLab({plan,
               </button>
             </div>
 
-            <form
-              onSubmit={(e) => void handleAskFromPopover(e)}
-              style={{ display: "flex", gap: 6 }}
-            >
+            <form onSubmit={(e) => void handleAskFromPopover(e)} style={{ display: "flex", gap: 6 }}>
               <input
                 value={popoverQuestion}
                 onChange={(e) => setPopoverQuestion(e.target.value)}
@@ -2107,33 +2220,51 @@ export function ReadingGrammarLab({plan,
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 8 }}
               transition={{ type: "spring", stiffness: 440, damping: 32 }}
-              className="modal-panel"
+              className="modal-panel rd-generator"
+              role="dialog"
+              aria-modal="true"
+              aria-label="生成短文"
               onClick={(e) => e.stopPropagation()}
             >
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-                <h3 style={{ fontSize: 19, fontWeight: 750 }}>AI 生成今日词汇专属短文</h3>
-                <button type="button" className="btn btn-ghost btn-icon" onClick={() => setGenOpen(false)}>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  marginBottom: 16,
+                }}
+              >
+                <h3 style={{ fontSize: 19, fontWeight: 750 }}>生成阅读短文</h3>
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-icon"
+                  aria-label="关闭"
+                  onClick={() => setGenOpen(false)}
+                >
                   <X size={18} />
                 </button>
               </div>
 
-              <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+              <div className="rd-scroll">
                 <div>
-                  <WordPicker items={plan?.candidates??[]} selection={selectedGenWords} change={v=>{setManual(v);if(!v.length)setGenWordsText("")}} reset={()=>{setManual(null);setGenWordsText("")}}/>
-                  <input
-                    className="input"
-                    style={{ fontSize: 12.5, padding: "7px 11px" }}
-                    placeholder="+ 额外手动补充词汇（可选，用逗号隔开）"
-                    value={genWordsText}
-                    onChange={(e) => setGenWordsText(e.target.value)}
+                  <WordPicker
+                    items={plan?.candidates ?? []}
+                    selection={selectedGenWords}
+                    change={setManual}
+                    reset={() => setManual(null)}
+                  />
+                  <WordSearch
+                    candidates={plan?.candidates ?? []}
+                    selection={selectedGenWords}
+                    change={setManual}
+                    max={Infinity}
                   />
                 </div>
-
                 <div>
                   <label style={{ fontSize: 13, fontWeight: 650, display: "block", marginBottom: 6 }}>
                     文章话题方向
                   </label>
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                     {[
                       { label: "科技与 AI", value: "Artificial Intelligence & Future of Work" },
                       { label: "职场沟通", value: "Workplace Communication & Productivity" },
@@ -2170,82 +2301,63 @@ export function ReadingGrammarLab({plan,
                       className="input"
                       style={{ marginTop: 8, fontSize: 13 }}
                       placeholder="输入你想读的任意英文或中文话题..."
-                      value={genTopic}
-                      onChange={(e) => setGenTopic(e.target.value)}
+                      autoFocus
+                      value={customTopic}
+                      onChange={(e) => setCustomTopic(e.target.value)}
                     />
                   )}
                 </div>
 
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+                <div className="rd-options">
                   <div>
-                    <label style={{ fontSize: 13, fontWeight: 650, display: "block", marginBottom: 6 }}>
-                      英语难度
-                    </label>
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-                      {[
-                        { value: "A1-A2", label: "A1–A2" },
-                        { value: "B1", label: "B1" },
-                        { value: "B2", label: "B2" },
-                        { value: "C1-C2", label: "C1–C2" },
-                      ].map((lvl) => (
-                        <button
-                          key={lvl.value}
-                          type="button"
-                          className={`filter-pill ${genBand === lvl.value ? "active" : ""}`}
-                          style={{ fontSize: 12, padding: "5px 10px" }}
-                          onClick={() => setGenBand(lvl.value)}
-                        >
-                          {lvl.label}
-                        </button>
-                      ))}
-                    </div>
+                    <h4>英语难度</h4>
+                    <VerbaSegmented
+                      label="英语难度"
+                      value={genBand}
+                      onChange={setGenBand}
+                      options={["A1-A2", "B1", "B2", "C1-C2"].map((value) => ({ value, label: value }))}
+                    />
                   </div>
-
                   <div>
-                    <label style={{ fontSize: 13, fontWeight: 650, display: "block", marginBottom: 6 }}>
-                      文章字数
-                    </label>
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-                      {[
-                        { value: "150" as const, label: "短篇 ~150词" },
-                        { value: "280" as const, label: "标准 ~280词" },
-                        { value: "450" as const, label: "长篇 ~450词" },
-                      ].map((wc) => (
-                        <button
-                          key={wc.value}
-                          type="button"
-                          className={`filter-pill ${genWordCount === wc.value ? "active" : ""}`}
-                          style={{ fontSize: 12, padding: "5px 10px" }}
-                          onClick={() => setGenWordCount(wc.value)}
-                        >
-                          {wc.label}
-                        </button>
-                      ))}
-                    </div>
+                    <h4>文章篇幅</h4>
+                    <VerbaSegmented
+                      label="文章篇幅"
+                      value={genWordCount}
+                      onChange={setGenWordCount}
+                      options={
+                        [
+                          { value: "150", label: "短篇" },
+                          { value: "280", label: "标准" },
+                          { value: "450", label: "长篇" },
+                        ] as const
+                      }
+                    />
                   </div>
                 </div>
-
-                <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, marginTop: 8 }}>
-                  <button type="button" className="btn btn-secondary" onClick={() => setGenOpen(false)}>
-                    取消
-                  </button>
-                  <button
-                    type="button"
-                    disabled={genBusy}
-                    className="btn btn-accent"
-                    onClick={() => void handleGenerateArticle(false)}
-                  >
-                    {genBusy ? (
-                      <>
-                        <Loader2 size={15} className="spin" /> 生成中...
-                      </>
-                    ) : (
-                      <>
-                        <Sparkles size={15} /> 立即生成短文
-                      </>
-                    )}
-                  </button>
-                </div>
+              </div>
+              <div className="rd-footer">
+                <small aria-live="polite">
+                  {selectedGenWords.length} 个目标词 · {genBand} · 约 {genWordCount} 词
+                </small>
+                <button type="button" className="btn btn-secondary" onClick={() => setGenOpen(false)}>
+                  {genBusy ? "转入后台" : "取消"}
+                </button>
+                <button
+                  type="button"
+                  disabled={genBusy || (genCustomTopicOpen && !customTopic.trim())}
+                  className="btn btn-accent"
+                  onClick={() => void handleGenerateArticle(false)}
+                >
+                  {genBusy ? (
+                    <>
+                      <Loader2 size={15} className="spin" /> 生成中...
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles size={15} /> 生成短文
+                    </>
+                  )}
+                </button>
               </div>
             </motion.div>
           </motion.div>
@@ -2270,13 +2382,27 @@ export function ReadingGrammarLab({plan,
               className="modal-panel"
               onClick={(e) => e.stopPropagation()}
             >
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-                <h3 style={{ fontSize: 19, fontWeight: 750 }}>粘贴任意英文文章精读</h3>
-                <button type="button" className="btn btn-ghost btn-icon" onClick={() => setPasteOpen(false)}>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  marginBottom: 16,
+                }}
+              >
+                <h3 style={{ fontSize: 19, fontWeight: 750 }}>导入文章</h3>
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-icon"
+                  onClick={() => setPasteOpen(false)}
+                >
                   <X size={18} />
                 </button>
               </div>
-              <form onSubmit={(e) => void handlePasteArticle(e)} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+              <form
+                onSubmit={(e) => void handlePasteArticle(e)}
+                style={{ display: "flex", flexDirection: "column", gap: 14 }}
+              >
                 <div>
                   <label style={{ fontSize: 13, fontWeight: 650, display: "block", marginBottom: 6 }}>
                     标题（可选）
@@ -2290,7 +2416,7 @@ export function ReadingGrammarLab({plan,
                 </div>
                 <div>
                   <label style={{ fontSize: 13, fontWeight: 650, display: "block", marginBottom: 6 }}>
-                    英文正文 *
+                    英文正文 · {wordCount(pasteContent)} 词
                   </label>
                   <textarea
                     className="textarea"
@@ -2305,7 +2431,11 @@ export function ReadingGrammarLab({plan,
                   <button type="button" className="btn btn-secondary" onClick={() => setPasteOpen(false)}>
                     取消
                   </button>
-                  <button type="submit" disabled={pasteBusy} className="btn btn-accent">
+                  <button
+                    type="submit"
+                    disabled={pasteBusy || !pasteContent.trim()}
+                    className="btn btn-accent"
+                  >
                     {pasteBusy ? "导入中..." : "导入并开始精读"}
                   </button>
                 </div>
@@ -2337,49 +2467,19 @@ export function ReadingGrammarLab({plan,
                 <div>
                   <h3 style={{ fontSize: 20, fontWeight: 750 }}>我的难句与句型本</h3>
                   <p style={{ fontSize: 13, color: "var(--ink-muted)" }}>
-                    点击任意收藏句子可重新调出完整语法解析与追问记录
+                    展开查看解析，或回到文章中的原句
                   </p>
                 </div>
-                <button type="button" className="btn btn-ghost btn-icon" onClick={() => setNotesDrawerOpen(false)}>
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-icon"
+                  onClick={() => setNotesDrawerOpen(false)}
+                >
                   <X size={18} />
                 </button>
               </div>
 
-              {bookmarkedNotes.length === 0 ? (
-                <div style={{ textAlign: "center", padding: "48px 16px", color: "var(--ink-muted)" }}>
-                  暂无收藏难句。解析句子后点击右上角书签即可加入复习本。
-                </div>
-              ) : (
-                <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                  {bookmarkedNotes.map((n) => (
-                    <div
-                      key={n.id}
-                      className="surface-card interactive"
-                      style={{ padding: 16, cursor: "pointer" }}
-                      onClick={() => {
-                        setSelectedSentence(n.sentence);
-                        setActiveNote(n);
-                        if (n.articleId) setActiveArticleId(n.articleId);
-                        setNotesDrawerOpen(false);
-                      }}
-                    >
-                      <div style={{ fontFamily: "var(--font-reading)", fontSize: 16, lineHeight: 1.5 }}>
-                        {n.sentence}
-                      </div>
-                      <div style={{ fontSize: 13, color: "var(--ink-secondary)", marginTop: 6 }}>
-                        {n.analysis.translation}
-                      </div>
-                      <div style={{ display: "flex", gap: 6, marginTop: 10, flexWrap: "wrap" }}>
-                        {n.analysis.grammarPoints.slice(0, 2).map((gp, i) => (
-                          <span key={i} className="tag tag-accent">
-                            {gp.title}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
+              <NoteShelf notes={bookmarkedNotes} open={openNote} />
             </motion.aside>
           </motion.div>
         )}

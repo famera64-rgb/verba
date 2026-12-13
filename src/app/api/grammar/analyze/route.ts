@@ -41,11 +41,11 @@ export async function POST(req: NextRequest) {
       const existing = body.articleId
         ? (db
             .prepare(
-              "SELECT * FROM sentence_notes WHERE article_id = ? AND sentence = ? LIMIT 1"
+              "SELECT * FROM sentence_notes WHERE note_scope IS NULL AND article_id = ? AND sentence = ? LIMIT 1"
             )
             .get(body.articleId, sentence) as Record<string, unknown> | undefined)
         : (db
-            .prepare("SELECT * FROM sentence_notes WHERE sentence = ? LIMIT 1")
+            .prepare("SELECT * FROM sentence_notes WHERE note_scope IS NULL AND sentence = ? LIMIT 1")
             .get(sentence) as Record<string, unknown> | undefined);
 
       if (existing) {
@@ -116,7 +116,7 @@ Return ONLY valid JSON with this exact schema:
     const existing = body.articleId
       ? (db
           .prepare(
-            "SELECT id FROM sentence_notes WHERE article_id = ? AND sentence = ? LIMIT 1"
+            "SELECT id FROM sentence_notes WHERE note_scope IS NULL AND article_id = ? AND sentence = ? LIMIT 1"
           )
           .get(body.articleId, sentence) as { id: number } | undefined)
       : undefined;

@@ -7,7 +7,25 @@ export function bindAccount(id: number) {
   account = id;
 }
 
-export async function apiFetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+function uploadBackup(path: string, file: File, headers: Headers, progress: (label: string) => void) {
+  return new Promise<Response>((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", path);
+    headers.forEach((value, key) => xhr.setRequestHeader(key, value));
+    xhr.upload.onprogress = (event) => {
+      if (event.lengthComputable) progress("上传 " + Math.floor(event.loaded * 100 / event.total) + "%");
+    };
+    xhr.upload.onload = () => progress(path.includes("preview") ? "校验中…" : "恢复中…");
+    xhr.onerror = xhr.onabort = () => reject(new Error("Backup upload interrupted"));
+    xhr.onload = () => resolve(new Response(xhr.responseText, {
+      status: xhr.status,
+      headers: { "X-Verba-Session": xhr.getResponseHeader("X-Verba-Session") ?? "" },
+    }));
+    xhr.send(file);
+  });
+}
+
+export async function apiFetch(input: RequestInfo | URL, init?: RequestInit, progress?: (label: string) => void): Promise<Response> {
   const headers = new Headers(init?.headers);
   headers.set("X-Study-Zone", Intl.DateTimeFormat().resolvedOptions().timeZone);
   const method = init?.method?.toUpperCase() ?? (input instanceof Request ? input.method : "GET");
@@ -15,7 +33,9 @@ export async function apiFetch(input: RequestInfo | URL, init?: RequestInit): Pr
   if (account !== null) headers.set("X-Verba-Account", String(account));
   if (path === "/api/tasks" || path === "/api/dashboard") headers.set("X-Verba-Passive", "1");
   const send = async () => {
-    const res = await fetch(input, { ...init, headers });
+    const res = progress && method === "POST" && path.startsWith("/api/backup") && init?.body instanceof File
+      ? await uploadBackup(path, init.body, headers, progress)
+      : await fetch(input, { ...init, headers });
     if (
       res.status === 401 &&
       account !== null &&

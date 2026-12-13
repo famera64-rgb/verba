@@ -1,0 +1,378 @@
+/* Reading library */
+.rd-card,
+.rd-resume {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  border-radius: 18px;
+  padding: 20px 24px;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+.rd-card {
+  flex-direction: column;
+  gap: 12px;
+}
+.rd-card:hover,
+.rd-card:focus-within,
+.rd-resume:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+  border-color: #b7d5c7;
+}
+.rd-meta,
+.rd-card footer,
+.rd-options,
+.rd-footer,
+.rd-context,
+.rd-targets,
+.rd-notes > div,
+.rd-notes label,
+.rd-resume > span:last-child,
+.rd-delete,
+.rd-prompts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rd-meta,
+.rd-card footer,
+.rd-resume small,
+.rd-footer small {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  font-weight: 550;
+}
+.rd-meta {
+  height: 24px;
+}
+.rd-menu {
+  margin-left: auto;
+  position: relative;
+  z-index: 2;
+}
+.rd-menu button {
+  cursor: pointer;
+}
+.rd-delete {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  white-space: nowrap;
+  box-shadow: var(--shadow-md);
+  background: white;
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: #b73838;
+}
+.rd-delete:hover {
+  background: #fff6f6;
+}
+.rd-card h2,
+.rd-card p {
+  margin: 0;
+}
+.rd-card h2 button,
+.rd-card p,
+.rd-resume strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.rd-card h2 button,
+.rd-resume strong {
+  font-family: var(--font-reading);
+  font-size: 22px;
+  line-height: 1.24;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+}
+.rd-card h2 button {
+  cursor: pointer;
+  padding: 0;
+}
+.rd-card h2 button:after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  border-radius: 18px;
+}
+.rd-card p {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  margin-bottom: 6px;
+}
+.rd-card footer {
+  margin-top: auto;
+}
+.rd-card footer svg {
+  margin-left: auto;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: 0.2s;
+  color: var(--choice-ink);
+}
+.rd-card:is(:hover, :focus-within) footer svg {
+  opacity: 1;
+  transform: none;
+}
+.rd-resume {
+  background: linear-gradient(105deg, #f5fbf8, white);
+  width: 100%;
+  margin-bottom: 20px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  cursor: pointer;
+  text-align: left;
+}
+.rd-resume strong {
+  margin: 6px 0 10px;
+}
+.rd-track,
+.rd-track i {
+  height: 4px;
+  display: block;
+  background: #dfece5;
+  border-radius: 10px;
+  max-width: 360px;
+}
+.rd-track i {
+  background: #309268;
+}
+.rd-resume > span:last-child {
+  color: var(--choice-ink);
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+/* Article and margin notes */
+.rd-text {
+  max-width: 740px;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+.rd-text .article-prose {
+  max-width: 76ch;
+  margin-inline: auto;
+  line-height: 1.88;
+}
+.rd-text .sentence-span.selected {
+  background: #eef3ff;
+  box-shadow: inset 0 -2px #9aaed7;
+  box-decoration-break: clone;
+}
+.rd-text .target-word-mark {
+  background: #ddf5e7;
+  color: #125e43;
+}
+.rd-text .target-word-mark:hover {
+  background: #bce9d2;
+}
+.rd-targets,
+.rd-context button {
+  font-size: 12px;
+  color: var(--choice-ink);
+  cursor: pointer;
+  padding: 5px 8px;
+  border-radius: 8px;
+  font-weight: 650;
+}
+.rd-targets:hover,
+.rd-context button:hover {
+  background: var(--choice-surface);
+}
+.rd-targets svg,
+.rd-notes svg {
+  transition: transform 0.2s;
+}
+.rd-targets[aria-expanded="true"] svg,
+.rd-notes details[open] summary svg {
+  transform: rotate(180deg);
+}
+.notion-reader-article {
+  overflow-anchor: none;
+  scrollbar-width: thin;
+  height: calc(100% - 76px);
+  padding-bottom: 24px;
+  scroll-padding-top: 68px;
+}
+.notion-reader-article.with-split {
+  padding-bottom: 24px;
+}
+.rd-reader-top {
+  position: sticky;
+  top: -24px;
+  z-index: 4;
+  background: var(--bg-surface);
+  padding: 12px 0;
+  margin-top: -12px;
+}
+.rd-reader-top > div {
+  min-width: 0;
+}
+.rd-reader-top > div .tag {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 175px;
+}
+.notion-reader-ai-split {
+  max-width: 46%;
+}
+.notion-reader-article.with-split ~ .notion-floating-dock {
+  max-width: calc(100% - min(430px, 46%) - 36px);
+}
+.notion-floating-dock {
+  transition:
+    opacity 0.24s,
+    box-shadow 0.24s;
+  scrollbar-width: none;
+}
+.notion-floating-dock:not(:hover):not(:focus-within) {
+  opacity: 0.85;
+}
+.notion-floating-dock:hover {
+  box-shadow: var(--shadow-md);
+}
+.notion-floating-dock > div,
+.notion-floating-dock button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.rd-history {
+  padding: 12px 18px 0;
+}
+.rd-context {
+  justify-content: space-between;
+}
+.rd-prompts {
+  margin: 20px 0 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.rd-extra {
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.rd-extra summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.rd-extra[open] summary {
+  margin-bottom: 10px;
+}
+.rd-extra p,
+.rd-notes p {
+  color: var(--ink-secondary);
+  margin: 8px 0;
+  line-height: 1.7;
+  font-size: 14px;
+}
+.rd-notes > div {
+  margin: 16px 0;
+  gap: 14px;
+}
+.rd-notes label {
+  white-space: nowrap;
+  font-size: 13px;
+}
+.rd-notes h4 {
+  margin: 24px 0 8px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+.rd-notes details {
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 14px 0;
+}
+.rd-notes summary {
+  list-style: none;
+  cursor: pointer;
+  line-height: 1.5;
+  font-family: var(--font-reading);
+  font-size: 18px;
+}
+.rd-notes summary svg {
+  float: right;
+  margin: 6px;
+}
+/* Sticky actions, one scrolling body */
+.modal-panel.rd-generator {
+  width: min(680px, 100%);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: 18px;
+}
+.rd-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  scrollbar-width: thin;
+  padding: 4px 10px 20px 2px;
+}
+.rd-scroll > div {
+  flex: none;
+}
+.rd-generator .word-picker {
+  overflow: visible;
+  max-height: none;
+  padding-inline: 0;
+}
+.rd-options {
+  flex-wrap: wrap;
+  gap: 16px 28px;
+}
+.rd-options h4 {
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+.rd-footer {
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+.rd-footer small {
+  margin-right: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rd-card,
+  .rd-resume,
+  .notion-floating-dock,
+  .rd-targets svg,
+  .rd-card footer svg {
+    transition: none;
+    transform: none !important;
+  }
+}
+
+.rd-options {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+}
+.rd-options .vb-segment {
+  display: flex;
+  width: 100%;
+}
+.rd-options .vb-segment button {
+  flex: 1;
+}
+@media (max-width: 620px) {
+  .rd-options {
+    grid-template-columns: 1fr;
+  }
+}

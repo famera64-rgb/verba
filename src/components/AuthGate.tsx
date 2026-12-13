@@ -1,4 +1,5 @@
 "use client";
+import {VerbaToggle} from "./ui/VerbaToggle";
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
@@ -9,6 +10,7 @@ export interface AuthUserInfo {
   username: string;
   displayName: string;
   role: string;
+  canManageModels?:boolean;
 }
 
 interface AuthGateProps {
@@ -282,11 +284,9 @@ export function AuthGate({ required = false, onSuccess, onClose }: AuthGateProps
                 userSelect: "none",
               }}
             >
-              <input
-                type="checkbox"
+              <VerbaToggle
                 checked={rememberUsername}
                 onChange={(e) => setRememberUsername(e.target.checked)}
-                style={{ accentColor: "var(--accent)", width: 14, height: 14, cursor: "pointer" }}
               />
               <span>记住账号（登录态默认保持 30 天）</span>
             </label>

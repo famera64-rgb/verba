@@ -1,11 +1,7 @@
 import OpenAI from "openai";
-import { getRawSettings, recordLLMUsage } from "./db";
-import type {
-  ProviderConfig,
-  ProviderId,
-  SentenceAnalysis,
-  SpeakingFeedback,
-} from "./types";
+import { effectiveModel, platformModels } from "./platform-models";
+import { recordLLMUsage } from "./db";
+import type { ProviderConfig, ProviderId, SentenceAnalysis, SpeakingFeedback } from "./types";
 
 export class LLMConfigError extends Error {
   code: "NO_API_KEY" | "PROVIDER_ERROR";
@@ -17,23 +13,8 @@ export class LLMConfigError extends Error {
 }
 
 export function getActiveProviderConfig(overrideId?: ProviderId): ProviderConfig {
-  const settings = getRawSettings();
-  const id = overrideId ?? settings.activeProvider;
-  const cfg = settings.providers[id];
-
-  // Fallback to platform-level environment variable key if no personal key is configured
-  if ((!cfg.apiKey || !cfg.apiKey.trim()) && process.env.VERBA_DEFAULT_API_KEY?.trim()) {
-    const envProvider = (process.env.VERBA_DEFAULT_PROVIDER?.trim() || id) as ProviderId;
-    const baseCfg = settings.providers[envProvider] ?? cfg;
-    return {
-      ...baseCfg,
-      apiKey: process.env.VERBA_DEFAULT_API_KEY.trim(),
-      baseUrl: process.env.VERBA_DEFAULT_BASE_URL?.trim() || baseCfg.baseUrl,
-      model: process.env.VERBA_DEFAULT_MODEL?.trim() || baseCfg.model,
-    };
-  }
-
-  return cfg;
+  const settings = platformModels();
+  return effectiveModel(settings.providers[overrideId ?? settings.activeProvider]);
 }
 
 export function hasConfiguredActiveProvider(): boolean {
@@ -43,10 +24,7 @@ export function hasConfiguredActiveProvider(): boolean {
 
 export function createClientForProvider(cfg: ProviderConfig): OpenAI {
   if (!cfg.apiKey || !cfg.apiKey.trim()) {
-    throw new LLMConfigError(
-      `尚未配置 ${cfg.name} 的 API Key，请前往「模型设置」填入密钥（支持 DeepSeek / Kimi / OpenAI）。`,
-      "NO_API_KEY"
-    );
+    throw new LLMConfigError(`AI 服务尚未启用，请联系管理员。`, "NO_API_KEY");
   }
   return new OpenAI({
     apiKey: cfg.apiKey.trim(),
@@ -68,7 +46,7 @@ export async function callLLM(
     maxTokens?: number;
     jsonMode?: boolean;
     providerOverride?: ProviderConfig;
-  }
+  },
 ): Promise<string> {
   const cfg = options?.providerOverride ?? getActiveProviderConfig();
   const client = createClientForProvider(cfg);
@@ -91,9 +69,7 @@ export async function callLLM(
     if (completion.usage) {
       const usageAny = completion.usage as unknown as Record<string, unknown>;
       const details = usageAny.prompt_tokens_details as Record<string, unknown> | undefined;
-      const cachedTokens = Number(
-        usageAny.prompt_cache_hit_tokens ?? details?.cached_tokens ?? 0
-      );
+      const cachedTokens = Number(usageAny.prompt_cache_hit_tokens ?? details?.cached_tokens ?? 0);
       recordLLMUsage({
         provider: cfg.id,
         model: cfg.model,
@@ -107,19 +83,22 @@ export async function callLLM(
     return content.trim();
   } catch (err: unknown) {
     if (err instanceof LLMConfigError) throw err;
-    const msg =
-      err instanceof Error ? err.message : "调用大模型接口失败，请检查配置。";
+    const msg = err instanceof Error ? err.message : "调用大模型接口失败，请检查配置。";
     // Retry once without response_format if the provider rejects json_object
     if (options?.jsonMode && msg.toLowerCase().includes("response_format")) {
-      const retry = await client.chat.completions.create({
-        model: cfg.model,
-        messages,
-        temperature: options?.temperature ?? 0.65,
-        max_tokens: options?.maxTokens ?? 1600,
-      });
+      const retry = await client.chat.completions
+        .create({
+          model: cfg.model,
+          messages,
+          temperature: options?.temperature ?? 0.65,
+          max_tokens: options?.maxTokens ?? 1600,
+        })
+        .catch(() => {
+          throw new LLMConfigError("AI 服务暂时不可用", "PROVIDER_ERROR");
+        });
       return (retry.choices[0]?.message?.content ?? "").trim();
     }
-    throw new LLMConfigError(msg, "PROVIDER_ERROR");
+    throw new LLMConfigError("AI 服务暂时不可用，请稍后重试。", "PROVIDER_ERROR");
   }
 }
 
@@ -144,7 +123,8 @@ export function extractJSON<T>(raw: string): T {
 /* ---------- Graceful local Demo Fallbacks (only when user explicitly clicks Demo Preview) ---------- */
 
 export function buildDemoArticle(targetWords: string[], topic: string, band: string) {
-  const words = targetWords.length > 0 ? targetWords : ["mitigate", "sustainable", "ubiquitous", "foster"];
+  const words =
+    targetWords.length > 0 ? targetWords : ["mitigate", "sustainable", "ubiquitous", "foster"];
   const w = (i: number, fallback: string) => words[i] ?? fallback;
 
   return {
@@ -173,12 +153,13 @@ export function buildDemoSentenceAnalysis(sentence: string): SentenceAnalysis {
 
   return {
     translation:
-      "（演示模式解析）这句话通过清晰的逻辑衔接与复合结构，准确表达了核心因果或转折关系。配置 DeepSeek / Kimi API Key 后可获取针对本句的精准逐词翻译与深度语法拆解。",
+      "（演示模式解析）这句话通过清晰的逻辑衔接与复合结构，准确表达了核心因果或转折关系。AI 服务启用后可获取针对本句的精准逐词翻译与深度语法拆解。",
     skeleton: {
       subject: subjectGuess || "主语短语",
       verb: "核心谓语动词",
       objectOrComplement: "核心宾语 / 表语成分",
-      summary: "主句采用「主语 + 谓语 + 宾语/补语」主干，外层嵌套状语或定语修饰来提升信息密度（IELTS Band 7+ 典型长难句特征）。",
+      summary:
+        "主句采用「主语 + 谓语 + 宾语/补语」主干，外层嵌套状语或定语修饰来提升信息密度（IELTS Band 7+ 典型长难句特征）。",
     },
     clauses: [
       {
@@ -202,8 +183,7 @@ export function buildDemoSentenceAnalysis(sentence: string): SentenceAnalysis {
         level: "Band 7.5",
         explanation:
           "将背景条件与主要结论合并在同一句中，既减少冗余主语，又能展示 Grammatical Range and Accuracy。",
-        ieltsTip:
-          "雅思写作与口语 Part 3 中，可以用 While / Rather than / When 引导从句来自然升级句式。",
+        ieltsTip: "雅思写作与口语 Part 3 中，可以用 While / Rather than / When 引导从句来自然升级句式。",
       },
       {
         title: "高阶词伙搭配（Lexical Collocation）",
@@ -223,11 +203,11 @@ export function buildDemoSentenceAnalysis(sentence: string): SentenceAnalysis {
 
 export function buildDemoSpeakingTurn(
   userText: string,
-  targetWords: string[]
+  targetWords: string[],
 ): { reply: string; replyZh: string; feedback: SpeakingFeedback } {
   const lower = userText.toLowerCase();
   const usedTargetWords = targetWords.filter((w) =>
-    new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "i").test(lower)
+    new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "i").test(lower),
   );
   const nextWord = targetWords.find((w) => !usedTargetWords.includes(w)) ?? "sustainable";
   const cleanedUser = userText.trim().replace(/[.!?]+$/, "");
@@ -244,13 +224,14 @@ export function buildDemoSpeakingTurn(
       grammarNotes: [
         {
           original: userText.slice(0, 42),
-          fix: "（演示模式）配置 DeepSeek / Kimi API Key 后将实时逐句定位时态、冠词与介词错误",
-          reason: "当前未配置 API Key，已展示演示版双轨纠错卡片结构。",
+          fix: "（演示模式）AI 服务启用后将实时逐句定位时态、冠词与介词错误",
+          reason: "当前 AI 服务未启用，已展示演示版双轨纠错卡片结构。",
         },
       ],
       bandUpgrade: {
         expression: `From a pragmatic standpoint, ${normalizedClause} — an approach that delivers lasting, measurable impact.`,
-        reason: "句首加入 stance marker（如 From a pragmatic standpoint）并用同位语从句收尾，可把口语流畅度与语法多样性拉到 Band 7.5。",
+        reason:
+          "句首加入 stance marker（如 From a pragmatic standpoint）并用同位语从句收尾，可把口语流畅度与语法多样性拉到 Band 7.5。",
         estimatedBand: "Band 7.5",
       },
       usedTargetWords,

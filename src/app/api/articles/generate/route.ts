@@ -17,6 +17,7 @@ export async function POST(req: NextRequest) {
     try {
       const body = (await req.json().catch(() => ({}))) as {
         words?: string[];
+        wordCount?: number;
         topic?: string;
         band?: string;
         style?: string;
@@ -32,6 +33,7 @@ export async function POST(req: NextRequest) {
           .map((w) => w.word);
       const topic = body.topic?.trim() || "Technology, Society & Sustainability";
       const band = body.band?.trim() || "Band 7.5";
+      const length = [150, 280, 450].includes(Number(body.wordCount)) ? Number(body.wordCount) : 280;
       const style = body.style?.trim() || "IELTS Academic Reading / Editorial Essay";
 
       if (!hasConfiguredActiveProvider() && body.demoMode) {
@@ -61,7 +63,7 @@ export async function POST(req: NextRequest) {
           },
           {
             role: "user",
-            content: `Write a cohesive English passage (~240-300 words, 3 paragraphs) in the style of "${style}" at ${band} level.
+            content: `Write a cohesive English passage (around ${length} words, ${length === 450 ? 5 : 3} paragraphs) in the style of "${style}" at ${band} level.
 Topic direction: ${topic}
 Target vocabulary to naturally include (use the exact word or close inflection of ALL of them): ${targetWords.join(", ")}
 
@@ -73,7 +75,7 @@ Guidelines:
 Return ONLY JSON:
 {
   "title": "compelling academic/editorial English title",
-  "content": "paragraph 1\\n\\nparagraph 2\\n\\nparagraph 3"
+  "content": "complete passage with paragraph breaks"
 }`,
           },
         ],
@@ -81,6 +83,7 @@ Return ONLY JSON:
       );
 
       const parsed = extractJSON<{ title: string; content: string }>(raw);
+      if (!parsed.content?.trim()) throw Error("未生成正文，请重试");
       const res = db
         .prepare(
           `INSERT INTO articles (title, content, topic, band, target_words_json, source_type)

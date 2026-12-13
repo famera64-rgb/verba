@@ -221,6 +221,7 @@ function initSchema(db: DatabaseSync) {
       FOREIGN KEY (word_id) REFERENCES words(id) ON DELETE CASCADE
     );
 
+    CREATE INDEX IF NOT EXISTS books_of_word ON wordbook_words(word_id,wordbook_id);
     CREATE TABLE IF NOT EXISTS dict_cache (
       word TEXT PRIMARY KEY,
       entry_json TEXT NOT NULL,
@@ -259,6 +260,14 @@ function initSchema(db: DatabaseSync) {
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
   `);
+
+  if (!db.prepare("PRAGMA table_info(articles)").all().some(c=>c.name==="reading_position"))
+    db.exec("ALTER TABLE articles ADD COLUMN reading_position TEXT");
+  if (!db.prepare("PRAGMA table_info(sentence_notes)").all().some(c=>c.name==="note_scope"))
+    db.exec("ALTER TABLE sentence_notes ADD COLUMN note_scope TEXT");
+  if (!db.prepare("PRAGMA table_info(sentence_notes)").all().some(c=>c.name==="thread_title"))
+    db.exec("ALTER TABLE sentence_notes ADD COLUMN thread_title TEXT");
+  db.exec("CREATE UNIQUE INDEX IF NOT EXISTS article_thread ON sentence_notes(article_id) WHERE note_scope='article'");
 
   // Safe column migrations for speaking_sessions
   const speakingCols = db
@@ -474,6 +483,7 @@ export function mapArticleRow(row: Record<string, unknown>): Article {
     topic: String(row.topic ?? "IELTS"),
     band: String(row.band ?? "Band 7.0"),
     targetWords: safeJsonParse<string[]>(row.target_words_json, []),
+    position: safeJsonParse<Article["position"]>(row.reading_position, undefined),
     sourceType: (row.source_type as Article["sourceType"]) ?? "ai",
     createdAt: String(row.created_at ?? ""),
   };
@@ -483,6 +493,7 @@ export function mapSentenceNoteRow(row: Record<string, unknown>): SentenceNote {
   return {
     id: Number(row.id),
     articleId: row.article_id ? Number(row.article_id) : null,
+    wholeArticle: row.note_scope === 'article',
     articleTitle: row.article_title ? String(row.article_title) : undefined,
     sentence: String(row.sentence),
     analysis: safeJsonParse<SentenceAnalysis>(row.analysis_json, {
@@ -659,6 +670,8 @@ export function mapWordbookRow(row: Record<string, unknown>): Wordbook {
     level: String(row.level ?? "Band 7.0"),
     isActive: Boolean(row.is_active),
     totalWords: Number(row.total_words ?? 0),
+    learnedWords:Number(row.learned_words??0),
+    sharedLearned:Number(row.shared_learned??0),
     masteredWords: Number(row.mastered_words ?? 0),
     createdAt: String(row.created_at ?? ""),
   };
@@ -669,6 +682,8 @@ export function listWordbooks(db = getDb()): Wordbook[] {
     .prepare(
       `SELECT wb.*,
               COUNT(ww.word_id) as total_words,
+              SUM(CASE WHEN w.status!='new' THEN 1 ELSE 0 END) AS learned_words,
+              SUM(CASE WHEN w.status!='new' AND EXISTS(SELECT 1 FROM wordbook_words other WHERE other.word_id=w.id AND other.wordbook_id!=wb.id) THEN 1 ELSE 0 END) AS shared_learned,
               SUM(CASE WHEN w.status = 'mastered' THEN 1 ELSE 0 END) as mastered_words
        FROM wordbooks wb
        LEFT JOIN wordbook_words ww ON wb.id = ww.wordbook_id

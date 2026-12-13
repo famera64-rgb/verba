@@ -46,6 +46,7 @@ export function GlobalSelectionPopover({
   const [selectedText, setSelectedText] = useState("");
   const [contextSentence, setContextSentence] = useState("");
   const [fromReadingCanvas, setFromReadingCanvas] = useState(false);
+  const dictionaryRequest=useRef(0);
   const [entry, setEntry] = useState<LookupEntry | null>(null);
   const [busy, setBusy] = useState(false);
   const [pinned, setPinned] = useState(false);
@@ -229,6 +230,7 @@ export function GlobalSelectionPopover({
         });
 
         if (isShortWord) {
+          const request=++dictionaryRequest.current;
           setMode("word");
           setBusy(true);
           setEntry({ word: raw.toLowerCase() });
@@ -242,7 +244,7 @@ export function GlobalSelectionPopover({
               inVocab?: boolean;
               entry?: LookupEntry;
             };
-            if (data.entry) {
+            if (request===dictionaryRequest.current && data.entry) {
               setEntry({
                 ...data.entry,
                 word: raw.includes(" ") ? raw : data.entry.word || raw,
@@ -250,7 +252,7 @@ export function GlobalSelectionPopover({
               });
             }
           } finally {
-            setBusy(false);
+            if(request===dictionaryRequest.current)setBusy(false);
           }
         } else {
           setMode("sentence");
@@ -619,7 +621,7 @@ export function GlobalSelectionPopover({
               </div>
 
               <div style={{ fontSize: 13.5, color: "var(--ink-primary)", marginTop: 5, lineHeight: 1.55 }}>
-                {busy ? "查询中..." : entry.meaningZh}
+                {busy ? "查询中..." : entry.meaningZh || "暂无释义，可点击下方按钮询问 AI。"}
               </div>
 
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 10, gap: 6 }}>

@@ -134,12 +134,18 @@ export function migrateLegacyAudio() {
   if (skipped) console.warn("Unmatched or ambiguous legacy recordings retained offline:", skipped);
 }
 
-export function readRecording(file: string) {
+export function recordingSource(file: string) {
   if (!keyPattern.test(file) || !linked(getDb(), prefix + file)) return null;
   const target = path.join(location(currentOwner()), file);
   if (!regular(target)) return null;
+  return { target, size: fs.statSync(target).size };
+}
+
+export function readRecording(file: string) {
+  const source = recordingSource(file);
+  if (!source) return null;
   return {
-    data: fs.readFileSync(target),
+    data: fs.readFileSync(source.target),
     type: file.endsWith(".m4a") ? "audio/mp4" : file.endsWith(".ogg") ? "audio/ogg" : "audio/webm",
   };
 }
@@ -168,8 +174,8 @@ export function recordingExtension(bytes: Buffer, type?: string) {
   return ext;
 }
 
-export function prepareRecording(bytes: Buffer, ext: string) {
-  if (recordingExtension(bytes) !== ext) throw new RecordingError("录音格式与文件名不符");
+export function prepareRecording(source: Buffer | string, ext: string) {
+  if (!["webm", "ogg", "m4a"].includes(ext)) throw new RecordingError("不支持的录音格式");
   const name = crypto.randomBytes(16).toString("hex") + "." + ext;
   const url = prefix + name,
     dir = location(currentOwner());
@@ -179,7 +185,11 @@ export function prepareRecording(bytes: Buffer, ext: string) {
       if (!getDb().prepare("SELECT 1 FROM audio_cleanup WHERE url=?").get(url))
         throw new RecordingError("录音正在更新，请重试", 409);
       fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
-      fs.writeFileSync(path.join(dir, name), bytes, { flag: "wx", mode: 0o600, flush: true });
+      if (typeof source === "string") {
+        const target = path.join(dir, name);
+        if (fs.existsSync(target)) throw new RecordingError("录音地址冲突，请重试", 409);
+        fs.renameSync(source, target);
+      } else fs.writeFileSync(path.join(dir, name), source, { flag: "wx", mode: 0o600, flush: true });
     },
   };
 }

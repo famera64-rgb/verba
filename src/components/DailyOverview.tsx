@@ -127,16 +127,16 @@ export function DailyOverview({
             </div>
             <div>
               <div style={{ fontWeight: 700, fontSize: 14 }}>
-                尚未填入大模型 API Key（当前默认：{data.activeProviderName}）
+                AI 服务暂未启用
               </div>
               <div style={{ fontSize: 13, color: "var(--ink-secondary)" }}>
-                填入你的 DeepSeek 或 Kimi Key 即可解锁 AI
+                联系管理员启用 AI
                 短文生成、点句语法深挖与双轨纠错口语（未配置也可使用演示模式预览）。
               </div>
             </div>
           </div>
           <button type="button" className="btn btn-dark btn-sm" onClick={() => onNavigate("settings")}>
-            去配置 DeepSeek / Kimi
+            个人设置
           </button>
         </motion.div>
       )}

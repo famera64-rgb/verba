@@ -1,7 +1,7 @@
 import { initZone, plan } from "@/lib/study";
 import { withUserDb } from "@/lib/auth";
 import { NextResponse } from "next/server";
-import { getActiveWordbook, getDb, getPublicSettings, getTodayDateStr, mapArticleRow } from "@/lib/db";
+import { getActiveWordbook, getDb, getTodayDateStr, mapArticleRow } from "@/lib/db";
 import { hasConfiguredActiveProvider } from "@/lib/llm";
 import type { DashboardData } from "@/lib/types";
 
@@ -13,8 +13,7 @@ export async function GET(req: Request) {
       const db = getDb();
       initZone(req);
       const today = getTodayDateStr();
-      const settings = getPublicSettings();
-      const activeProvider = settings.providers[settings.activeProvider];
+
 
       const totalWords = (db.prepare("SELECT COUNT(*) as c FROM words").get() as { c: number }).c;
 
@@ -108,8 +107,8 @@ export async function GET(req: Request) {
         ),
         streakDays,
         hasConfiguredProvider: hasConfiguredActiveProvider(),
-        activeProviderName: activeProvider.name,
-        activeModel: activeProvider.model,
+        activeProviderName: "AI 服务",
+        activeModel: "",
         activeWordbook,
         weeklyActivity,
       };

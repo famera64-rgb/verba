@@ -4,9 +4,9 @@ import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
 import { MsEdgeTTS, OUTPUT_FORMAT } from "msedge-tts";
 
-export const dynamic = "force-dynamic";
+import { speechCache as CACHE_DIR, trimSpeechCache } from "@/lib/storage-maintenance";
 
-const CACHE_DIR = path.join(process.cwd(), "data", "tts-cache");
+export const dynamic = "force-dynamic";
 
 const VOICE_MAP: Record<string, string> = {
   "en-GB": "en-GB-LibbyNeural",
@@ -41,10 +41,7 @@ export async function GET(req: NextRequest) {
       requestedVoice && ALLOWED_VOICES.has(requestedVoice)
         ? requestedVoice
         : (VOICE_MAP[accent] ?? VOICE_MAP["en-GB"]);
-    const hash = crypto
-      .createHash("sha256")
-      .update(`${voice}:${text}`)
-      .digest("hex");
+    const hash = crypto.createHash("sha256").update(`${voice}:${text}`).digest("hex");
 
     if (!fs.existsSync(CACHE_DIR)) {
       fs.mkdirSync(CACHE_DIR, { recursive: true });
@@ -86,6 +83,7 @@ export async function GET(req: NextRequest) {
     // Persist to local disk cache
     try {
       fs.writeFileSync(cacheFile, audioBuffer);
+      void trimSpeechCache();
     } catch {
       // ignore disk write error
     }
