@@ -710,8 +710,7 @@ export function SpeakingStudio({plan,
   const voiceConsumedRef = useRef(false);
   const usedVoiceForDraftRef = useRef(false);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
-  const audioChunksRef = useRef<Blob[]>([]);
-  const pendingAudioBlobRef = useRef<Blob | null>(null);
+  const recordingReady = useRef<Promise<Blob | null> | null>(null);
   const playbackAudioRef = useRef<HTMLAudioElement | null>(null);
   const [playingUserAudioId, setPlayingUserAudioId] = useState<number | null>(null);
 
@@ -770,7 +769,7 @@ export function SpeakingStudio({plan,
     recognizerRef.current?.stop();
     recognizerRef.current=null;
     stopMediaRecorder();
-    pendingAudioBlobRef.current=null;
+    recordingReady.current=null;
     usedVoiceForDraftRef.current=false;
     setRecording(false);
     retryingTargetRef.current=null;
@@ -787,9 +786,7 @@ export function SpeakingStudio({plan,
   React.useLayoutEffect(()=>{releaseCaptureRef.current=releaseMedia;});
   const startMediaRecorder = useCallback(() => {
     const attempt=++capture.current;
-    const generation=micRun.current;
-    pendingAudioBlobRef.current = null;
-    audioChunksRef.current = [];
+    recordingReady.current = null;
     if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
       return;
     }
@@ -811,19 +808,26 @@ export function SpeakingStudio({plan,
           audioBitsPerSecond: 32000,
         });
         mediaRecorderRef.current = rec;
-        rec.ondataavailable = (ev) => {
-          if (generation===micRun.current && ev.data && ev.data.size > 0) audioChunksRef.current.push(ev.data);
-        };
-        rec.onstop = () => {
-          stream.getTracks().forEach((t) => t.stop());
-          if (generation===micRun.current && audioChunksRef.current.length > 0) {
-            pendingAudioBlobRef.current = new Blob(audioChunksRef.current, {
-              type: rec.mimeType || "audio/webm",
-            });
-          }
-        };
+        const chunks: Blob[] = [];
+        recordingReady.current = new Promise<Blob | null>((resolve) => {
+          rec.ondataavailable = (ev) => {
+            if (ev.data?.size) chunks.push(ev.data);
+          };
+          rec.onerror = () => {
+            stream.getTracks().forEach(t => t.stop());
+            resolve(null);
+          };
+          rec.onstop = () => {
+            stream.getTracks().forEach(t => t.stop());
+            resolve(chunks.length ? new Blob(chunks, {type: rec.mimeType || "audio/webm"}) : null);
+          };
+        });
         rec.start();
-        }catch{stream.getTracks().forEach(t=>t.stop());}
+        } catch {
+          recordingReady.current = null;
+          mediaRecorderRef.current = null;
+          stream.getTracks().forEach(t => t.stop());
+        }
       })
       .catch(() => {
         // ignore if mic denied
@@ -900,12 +904,31 @@ export function SpeakingStudio({plan,
     }
   };
 
+  const persistRecording = async (messageId:number, blob:Blob) => {
+    const fd=new FormData();
+    fd.append("messageId",String(messageId));
+    fd.append("audio",blob,"recording");
+    try {
+      const response=await apiFetch("/api/speaking/audio",{method:"POST",body:fd});
+      const data=await response.json() as {audioUrl?:string};
+      if(!response.ok || !data.audioUrl)throw Error();
+      setMessages(prev=>prev.map(m=>m.id===messageId?{...m,audioUrl:data.audioUrl}:m));
+    } catch {
+      pushToast("录音保存未确认，请在会话记录中核对。","error");
+    }
+  };
+
   const handleSendTurn = async (overrideText?: string, demoMode = false) => {
     const content = (overrideText ?? draft).trim();
     if (!content || sending || !visible || document.hidden) return;
     const request=owner.current;
     const ticket=epoch();
-    const recordingId=micRun.current;
+    // Bind audio to this submission before any network or session change.
+    const recordingId = micRun.current;
+    const recorded = recordingReady.current;
+    recordingReady.current = null;
+    const isVoiceTurn = usedVoiceForDraftRef.current || !!recorded;
+    usedVoiceForDraftRef.current = false;
     voiceConsumedRef.current=true;
     if(voiceAutoSendTimerRef.current)clearTimeout(voiceAutoSendTimerRef.current);
     cancelIntroSequence();
@@ -922,32 +945,9 @@ export function SpeakingStudio({plan,
       retryingTargetRef.current = null;
       setRetryingTarget(null);
 
-      // Give MediaRecorder a brief tick to flush final blob chunk
-      setTimeout(() => {
-        if(recordingId!==micRun.current)return;
-        const blob = pendingAudioBlobRef.current;
-        if (blob && blob.size > 0) {
-          const localUrl = URL.createObjectURL(blob);
-          setMessages((prev) =>
-            prev.map((m) => (m.id === retryTarget.msgId ? { ...m, audioUrl: localUrl } : m))
-          );
-          const fd = new FormData();
-          fd.append("messageId", String(retryTarget.msgId));
-          fd.append("audio", blob, `turn-${retryTarget.msgId}.webm`);
-          void apiFetch("/api/speaking/audio", { method: "POST", body: fd })
-            .then((r) => (r.ok ? r.json() : null))
-            .then((aData: { audioUrl?: string } | null) => {
-              if (aData?.audioUrl) {
-                URL.revokeObjectURL(localUrl);
-                setMessages((prev) =>
-                  prev.map((m) =>
-                    m.id === retryTarget.msgId ? { ...m, audioUrl: aData.audioUrl } : m
-                  )
-                );
-              }
-            })
-            .catch(() => {});
-        }
+      const blob = await recorded;
+      if (blob?.size) void persistRecording(retryTarget.msgId, blob);
+      if (request !== owner.current) return;
         void (async () => {
           const audioBase64 = blob ? await blobToWavBase64(blob) : null;
           const r = await apiFetch("/api/speaking/pronunciation", {
@@ -966,7 +966,6 @@ export function SpeakingStudio({plan,
             pushToast(`重读完成 · 发音总分 ${pData.result.overallScore}`, "success");
           }
         })().catch(() => {});
-      }, 220);
       return;
     }
 
@@ -978,8 +977,7 @@ export function SpeakingStudio({plan,
 
     setSending(true);
     setNoKeyPendingText(null);
-    const isVoiceTurn = usedVoiceForDraftRef.current || Boolean(pendingAudioBlobRef.current);
-    usedVoiceForDraftRef.current = false;
+
     if (!overrideText || content===draft.trim()) setDraft("");
 
     try {
@@ -1030,17 +1028,25 @@ export function SpeakingStudio({plan,
         code?: string;
       };
 
+      if (res.ok && data.userMessage && recorded) {
+        const msgId = data.userMessage.id;
+        void recorded.then(blob => {
+          if (blob?.size) void persistRecording(msgId, blob);
+          else pushToast("未收到有效录音，本轮只保存文字。", "info");
+        });
+      }
       if(request!==owner.current){
         if(!res.ok)restoreDraft(content);
         return;
       }
       if (!res.ok) {
+        if (recordingId === micRun.current && recorded) recordingReady.current = recorded;
         if (data.code === "NO_API_KEY") {
           restoreDraft(content);
           setNoKeyPendingText(content);
           pushToast("尚未配置 API Key，可前往设置或点击演示模式体验双轨纠错", "info", {
             label: "演示回复",
-            onClick: () => void handleSendTurn(content, true),
+            onClick: () => { if (owner.current === request && canPlay(ticket)) void handleSendTurn(content, true); },
           });
         } else {
           restoreDraft(content);
@@ -1059,29 +1065,6 @@ export function SpeakingStudio({plan,
         setExpandedCards((prev) => ({ ...prev, [sentUserMsg.id]: true }));
         setReplyTyping(true);
         onDataChanged();
-
-        // Persist recorded user voice audio to disk and attach audioUrl to message
-        setTimeout(() => {
-          if(recordingId!==micRun.current)return;
-        const blob = pendingAudioBlobRef.current;
-          if (!blob || blob.size === 0) return;
-          pendingAudioBlobRef.current = null;
-          const fd = new FormData();
-          fd.append("audio", blob, "recording.webm");
-          fd.append("messageId", String(sentUserMsg.id));
-          void apiFetch("/api/speaking/audio", { method: "POST", body: fd })
-            .then((r) => (r.ok ? r.json() : null))
-            .then((aData: { audioUrl?: string } | null) => {
-              if (aData?.audioUrl) {
-                setMessages((prev) =>
-                  prev.map((m) =>
-                    m.id === sentUserMsg.id ? { ...m, audioUrl: aData.audioUrl } : m
-                  )
-                );
-              }
-            })
-            .catch(() => {});
-        }, 180);
 
         // Only score pronunciation when the user actually SPOKE via mic (never for typed text!)
         // AND their speech reasonably matches the practice prompt (so free replies aren't overwritten).
@@ -1106,8 +1089,8 @@ export function SpeakingStudio({plan,
               : 0;
 
           if (overlapRatio >= 0.35) {
-            const recordedBlob = recordingId===micRun.current ? pendingAudioBlobRef.current : null;
             void (async () => {
+              const recordedBlob = await recorded;
               const audioBase64 = recordedBlob
                 ? await blobToWavBase64(recordedBlob)
                 : null;

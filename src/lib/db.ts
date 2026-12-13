@@ -22,11 +22,11 @@ import type {
   WordStatus,
 } from "./types";
 
-const DB_DIR = process.env.VERBA_DATA_DIR || path.join(process.cwd(), "data");
+export const DB_DIR = process.env.VERBA_DATA_DIR || path.join(process.cwd(), "data");
 const DB_PATH = path.join(DB_DIR, "verba.db");
 const USERS_DB_DIR = path.join(DB_DIR, "users");
 
-const SCHEMA_VERSION = 8;
+const SCHEMA_VERSION = 9;
 
 declare global {
   var __verbaDb: DatabaseSync | undefined;
@@ -44,6 +44,12 @@ function getUserDbStorage(): AsyncLocalStorage<number> {
 
 export function runWithUserDbId<T>(userId: number, fn: () => Promise<T>): Promise<T> {
   return getUserDbStorage().run(userId > 1 ? userId : 1, fn);
+}
+
+export function currentOwner() {
+  const uid = getUserDbStorage().getStore();
+  if (!uid) throw new Error("Missing account context");
+  return uid;
 }
 
 export function getTodayDateStr() {
@@ -103,6 +109,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
 
 function initSchema(db: DatabaseSync) {
   db.exec(`
+    PRAGMA busy_timeout = 5000;
     PRAGMA journal_mode = WAL;
     PRAGMA foreign_keys = ON;
 
@@ -275,6 +282,19 @@ function initSchema(db: DatabaseSync) {
     db.exec("ALTER TABLE speaking_messages ADD COLUMN audio_url TEXT");
   }
 
+  db.exec(`
+    CREATE INDEX IF NOT EXISTS speaking_audio_url ON speaking_messages(audio_url) WHERE audio_url IS NOT NULL;
+    CREATE TABLE IF NOT EXISTS audio_cleanup (url TEXT PRIMARY KEY);
+    CREATE TRIGGER IF NOT EXISTS cleanup_removed_audio AFTER DELETE ON speaking_messages
+      WHEN OLD.audio_url IS NOT NULL BEGIN
+        INSERT OR IGNORE INTO audio_cleanup(url) VALUES (OLD.audio_url);
+      END;
+    CREATE TRIGGER IF NOT EXISTS cleanup_replaced_audio AFTER UPDATE OF audio_url ON speaking_messages
+      WHEN OLD.audio_url IS NOT NULL AND OLD.audio_url IS NOT NEW.audio_url BEGIN
+        INSERT OR IGNORE INTO audio_cleanup(url) VALUES (OLD.audio_url);
+      END;
+  `);
+
   // Seed vocabulary if empty
   const wordCount = db
     .prepare("SELECT COUNT(*) as count FROM words")
@@ -356,17 +376,36 @@ function initSchema(db: DatabaseSync) {
   }
 }
 
+function initAuth(db: DatabaseSync) {
+  initSchema(db);
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS login_sessions (
+      digest TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      issued INTEGER NOT NULL, last_seen INTEGER NOT NULL, expires INTEGER NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS login_owner ON login_sessions(user_id);
+    CREATE TRIGGER IF NOT EXISTS revoke_on_password_change AFTER UPDATE OF password_hash ON users
+      WHEN OLD.password_hash IS NOT NEW.password_hash BEGIN
+        DELETE FROM login_sessions WHERE user_id=OLD.id;
+      END;
+    CREATE TABLE IF NOT EXISTS login_failures (
+      account TEXT PRIMARY KEY, attempts INTEGER NOT NULL, until_ms INTEGER NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS failure_expiry ON login_failures(until_ms);
+  `);
+}
+
 export function getAuthDb(): DatabaseSync {
   if (!global.__verbaDb) {
     if (!fs.existsSync(DB_DIR)) {
       fs.mkdirSync(DB_DIR, { recursive: true });
     }
     const db = new DatabaseSync(DB_PATH);
-    initSchema(db);
+    initAuth(db);
     global.__verbaDb = db;
     global.__verbaDbSchemaVersion = SCHEMA_VERSION;
   } else if (global.__verbaDbSchemaVersion !== SCHEMA_VERSION) {
-    initSchema(global.__verbaDb);
+    initAuth(global.__verbaDb);
     global.__verbaDbSchemaVersion = SCHEMA_VERSION;
   }
   return global.__verbaDb;

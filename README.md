@@ -17,11 +17,12 @@ npm install
 # 2. 构建生产版本（推荐，响应极快且无开发模式浮标）
 npm run build
 
-# 3. 启动服务（默认监听 http://localhost:3000）
-npm start
+# 3. 仅限个人电脑预览（PowerShell）
+$env:VERBA_LOCAL_ONLY="true"
+npm start -- -H 127.0.0.1
 ```
 
-> 如果想边改代码边热更新，也可以直接运行 `npm run dev`。
+> macOS/Linux 使用 `VERBA_LOCAL_ONLY=true npm start -- -H 127.0.0.1`。开发热更新使用 `npm run dev -- -H 127.0.0.1`。本地免登录模式不可公开访问。生产部署请按 [部署指南](DEPLOY.md) 配置 HTTPS 与专用密钥。
 
 ## 配置大模型 API（DeepSeek / Kimi / OpenAI）
 
@@ -32,8 +33,8 @@ npm start
 
 ## 本地数据存储与备份
 
-- 你的词库进度、自定义生词、生成的短文、难句收藏本、口语记录与模型设置全部存储在项目目录下的 `data/verba.db`。
-- 也可以随时在「模型与设置」页面底部一键导出/导入 JSON 备份。
+- 默认数据目录为 data，可用 VERBA_DATA_DIR 指定。主库 verba.db 保存账号、登录会话和首个账号的业务数据，其余账号使用 users 下的独立库。录音在 user-audio 下按账号隔离。
+- 「模型与设置」可导入导出个人 JSON。它不包含录音文件、账号、登录会话或模型密钥，完整迁移需备份整个数据目录和独立保管的环境配置。
 
 ## 词汇学习 V2 交接
 涉及词库、今日任务、AI 选词或数据迁移，先阅读 [产品决策、实施记录与验收](docs/VOCAB_V2.md)，变更后同步更新。

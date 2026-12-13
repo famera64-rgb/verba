@@ -19,7 +19,7 @@ export async function POST(request: Request) {
         { status: 400 }
       );
     }
-    if (password.length < 6) {
+    if (typeof password !== "string" || password.length < 6) {
       return NextResponse.json(
         { error: "密码长度至少 6 位" },
         { status: 400 }
@@ -57,9 +57,9 @@ export async function POST(request: Request) {
         role,
       },
     });
-  } catch (err) {
+  } catch {
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : "注册失败" },
+      { error: "注册失败，请稍后重试" },
       { status: 500 }
     );
   }

@@ -7,5 +7,8 @@ services:
       - "3000:3000"
     env_file:
       - .env
+    environment:
+      VERBA_REQUIRE_AUTH: "true"
+      VERBA_LOCAL_ONLY: "false"
     volumes:
       - ./data:/app/data

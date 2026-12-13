@@ -1,5 +1,4 @@
-import fs from "node:fs";
-import path from "node:path";
+import {cleanupRecordings} from "@/lib/recordings";
 import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
 import {
@@ -10,7 +9,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-const AUDIO_DIR = path.join(process.cwd(), "data", "user-audio");
+
 
 export async function GET(
   _req: NextRequest,
@@ -49,24 +48,8 @@ export async function DELETE(
     const sessionId = Number(id);
     const db = getDb();
 
-    // Cascade-delete user audio files on disk to avoid orphaned files
-    const audioRows = db
-      .prepare("SELECT audio_url FROM speaking_messages WHERE session_id = ? AND audio_url IS NOT NULL")
-      .all(sessionId) as Array<{ audio_url?: string }>;
-    for (const row of audioRows) {
-      const url = row.audio_url || "";
-      const match = url.match(/file=([a-zA-Z0-9_-]+\.(?:webm|m4a|ogg))/);
-      if (match) {
-        const fullPath = path.join(AUDIO_DIR, match[1]);
-        try {
-          if (fs.existsSync(fullPath)) fs.unlinkSync(fullPath);
-        } catch {
-          // ignore disk unlink error
-        }
-      }
-    }
-
     db.prepare("DELETE FROM speaking_sessions WHERE id = ?").run(sessionId);
+    cleanupRecordings();
     return NextResponse.json({ ok: true });
   });
 }

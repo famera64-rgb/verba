@@ -1,12 +1,10 @@
 import crypto from "node:crypto";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { getAuthDb, runWithUserDbId } from "./db";
+import { fingerprint, idleMs, lifetime, requireAuth, secureCookies } from "./session-policy";
 
 const COOKIE_NAME = "verba_session";
-const AUTH_SECRET =
-  process.env.VERBA_AUTH_SECRET || "verba-local-dev-secret-change-in-prod";
-
 export interface AuthUser {
   id: number;
   username: string;
@@ -14,96 +12,122 @@ export interface AuthUser {
   role: string;
 }
 
-export function hashPassword(password: string): string {
+export function hashPassword(password: string) {
   const salt = crypto.randomBytes(16).toString("hex");
-  const derived = crypto.scryptSync(password, salt, 64).toString("hex");
-  return `${salt}:${derived}`;
+  return salt + ":" + crypto.scryptSync(password, salt, 64).toString("hex");
+}
+export function verifyPassword(password: string, stored: string) {
+  const [salt, key] = stored.split(":");
+  const actual = crypto.scryptSync(password, salt || "unknown", 64);
+  const expected = Buffer.from(key || "", "hex");
+  return actual.length === expected.length && crypto.timingSafeEqual(actual, expected);
 }
 
-export function verifyPassword(password: string, storedHash: string): boolean {
-  const [salt, key] = storedHash.split(":");
-  if (!salt || !key) return false;
-  const derived = crypto.scryptSync(password, salt, 64);
-  const keyBuf = Buffer.from(key, "hex");
-  if (derived.length !== keyBuf.length) return false;
-  return crypto.timingSafeEqual(derived, keyBuf);
+const failureLimit = 8;
+const windowMs = 15 * 60_000;
+export function loginDelay(username: string) {
+  const row = getAuthDb()
+    .prepare("SELECT attempts,until_ms FROM login_failures WHERE account=?")
+    .get(fingerprint("login:" + username));
+  return row && Number(row.attempts) >= failureLimit
+    ? Math.max(0, Math.ceil((Number(row.until_ms) - Date.now()) / 1000))
+    : 0;
+}
+export function recordLogin(username: string, success: boolean) {
+  const db = getAuthDb();
+  const key = fingerprint("login:" + username);
+  const now = Date.now();
+  db.prepare("DELETE FROM login_failures WHERE until_ms<=?").run(now);
+  if (success) db.prepare("DELETE FROM login_failures WHERE account=?").run(key);
+  else
+    db.prepare(
+      "INSERT INTO login_failures VALUES(?,1,?) ON CONFLICT(account) DO UPDATE SET attempts=attempts+1",
+    ).run(key, now + windowMs);
 }
 
-export function signSessionToken(userId: number): string {
-  const payload = Buffer.from(
-    JSON.stringify({ uid: userId, iat: Date.now() })
-  ).toString("base64url");
-  const sig = crypto
-    .createHmac("sha256", AUTH_SECRET)
-    .update(payload)
-    .digest("base64url");
-  return `${payload}.${sig}`;
-}
-
-export function verifySessionToken(token: string): number | null {
-  const [payload, sig] = token.split(".");
-  if (!payload || !sig) return null;
-  const expected = crypto
-    .createHmac("sha256", AUTH_SECRET)
-    .update(payload)
-    .digest("base64url");
-  if (sig !== expected) return null;
-  try {
-    const parsed = JSON.parse(
-      Buffer.from(payload, "base64url").toString("utf-8")
-    ) as { uid?: number };
-    return typeof parsed.uid === "number" ? parsed.uid : null;
-  } catch {
-    return null;
-  }
+function revoke(token: string | undefined) {
+  if (token) getAuthDb().prepare("DELETE FROM login_sessions WHERE digest=?").run(fingerprint(token));
 }
 
 export async function setSessionCookie(userId: number) {
-  const token = signSessionToken(userId);
   const store = await cookies();
+  const token = crypto.randomBytes(32).toString("base64url");
+  const now = Date.now(),
+    db = getAuthDb();
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    revoke(store.get(COOKIE_NAME)?.value);
+    db.prepare("DELETE FROM login_sessions WHERE expires<=? OR last_seen<=?").run(now, now - idleMs);
+    db.prepare(
+      "INSERT INTO login_sessions(digest,user_id,issued,last_seen,expires) VALUES(?,?,?,?,?)",
+    ).run(fingerprint(token), userId, now, now, now + lifetime * 1000);
+    db.exec("COMMIT");
+  } catch (err) {
+    db.exec("ROLLBACK");
+    throw err;
+  }
   store.set(COOKIE_NAME, token, {
     httpOnly: true,
+    secure: secureCookies,
     sameSite: "lax",
     path: "/",
-    maxAge: 60 * 60 * 24 * 30, // 30 days
+    maxAge: lifetime,
   });
 }
 
 export async function clearSessionCookie() {
   const store = await cookies();
+  revoke(store.get(COOKIE_NAME)?.value);
   store.delete(COOKIE_NAME);
 }
 
-export async function withUserDb<T extends Response>(
-  fn: () => Promise<T>
-): Promise<Response> {
-  const store = await cookies();
-  const token = store.get(COOKIE_NAME)?.value;
-  const uid = token ? verifySessionToken(token) : null;
-
-  if (process.env.VERBA_REQUIRE_AUTH === "true" && !uid) {
-    return NextResponse.json({ error: "请先登录账号" }, { status: 401 });
-  }
-
-  const resolved = uid && uid > 1 ? uid : 1;
-  return runWithUserDbId(resolved, fn);
-}
-
-export async function getCurrentUser(): Promise<AuthUser | null> {
-  const store = await cookies();
-  const token = store.get(COOKIE_NAME)?.value;
-  if (!token) return null;
-  const uid = verifySessionToken(token);
-  if (!uid) return null;
-  const db = getAuthDb();
+function resolveUser(token: string | undefined, touch: boolean): AuthUser | null {
+  if (!token || !/^[A-Za-z0-9_-]{43}$/.test(token)) return null;
+  const db = getAuthDb(),
+    digest = fingerprint(token),
+    now = Date.now();
   const row = db
-    .prepare("SELECT id, username, display_name, role FROM users WHERE id = ?")
-    .get(uid) as Record<string, unknown> | undefined;
-  if (!row) return null;
+    .prepare(
+      `SELECT u.id,u.username,u.display_name,u.role,s.last_seen
+    FROM login_sessions s JOIN users u ON u.id=s.user_id
+    WHERE s.digest=? AND s.expires>? AND s.last_seen>?`,
+    )
+    .get(digest, now, now - idleMs);
+  if (!row) {
+    revoke(token);
+    return null;
+  }
+  if (touch && now - Number(row.last_seen) >= 60_000)
+    db.prepare("UPDATE login_sessions SET last_seen=? WHERE digest=? AND last_seen<?").run(
+      now,
+      digest,
+      now,
+    );
   return {
     id: Number(row.id),
     username: String(row.username),
     displayName: String(row.display_name || row.username),
-    role: String(row.role || "user"),
+    role: String(row.role),
   };
+}
+
+export async function getCurrentUser() {
+  return resolveUser((await cookies()).get(COOKIE_NAME)?.value, false);
+}
+
+export async function withUserDb<T extends Response>(fn: () => Promise<T>): Promise<Response> {
+  const [store, meta] = await Promise.all([cookies(), headers()]);
+  const token = store.get(COOKIE_NAME)?.value;
+  const user = resolveUser(token, meta.get("X-Verba-Passive") !== "1");
+  const expected = meta.get("X-Verba-Account");
+  if ((!user && (requireAuth || token)) || (expected !== null && expected !== String(user?.id ?? 0))) {
+    const res = NextResponse.json(
+      { error: "登录状态已变化，请重新登录", code: "SESSION_CHANGED" },
+      { status: 401 },
+    );
+    res.headers.set("X-Verba-Session", "changed");
+    if (!requireAuth && !user && token) res.cookies.delete(COOKIE_NAME);
+    return res;
+  }
+  return runWithUserDbId(user?.id ?? 1, fn);
 }

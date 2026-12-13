@@ -13,7 +13,7 @@ import {
   Settings,
   User,
 } from "lucide-react";
-import { apiFetch } from "@/lib/api";
+import { apiFetch, bindAccount } from "@/lib/api";
 import { stopSpeaking } from "@/lib/speech";
 import type { AppSettings, Article, DashboardData, SpeakingMode, VocabWord } from "@/lib/types";
 import { AuthGate, type AuthUserInfo } from "./AuthGate";
@@ -54,7 +54,8 @@ export function VerbaWorkspace() {
   const [settings, setSettings] = useState<AppSettings | null>(null);
   const [loadingDash, setLoadingDash] = useState(true);
   const [authUser, setAuthUser] = useState<AuthUserInfo | null>(null);
-  const [requireAuth, setRequireAuth] = useState(false);
+  const [requireAuth, setRequireAuth] = useState(true);
+  const [logoutError, setLogoutError] = useState(false);
   const [authChecked, setAuthChecked] = useState(false);
   const [showAuthModal, setShowAuthModal] = useState(false);
 
@@ -125,6 +126,7 @@ export function VerbaWorkspace() {
       .then((res) => (res.ok ? res.json() : null))
       .then((data: { user?: AuthUserInfo | null; requireAuth?: boolean } | null) => {
         if (data) {
+          bindAccount(data.user?.id??0);
           setAuthUser(data.user ?? null);
           setRequireAuth(Boolean(data.requireAuth));
         }
@@ -132,6 +134,8 @@ export function VerbaWorkspace() {
       .catch(() => {})
       .finally(() => setAuthChecked(true));
 
+    const channel=typeof BroadcastChannel!=="undefined"?new BroadcastChannel("verba-account"):null;
+    if(channel)channel.onmessage=()=>window.location.reload();
     const refresh = () => {
       if (!document.hidden) void refreshDashboard();
       else stopSpeaking();
@@ -141,6 +145,7 @@ export function VerbaWorkspace() {
     window.addEventListener("focus", refresh);
     window.addEventListener("online", refresh);
     return () => {
+      channel?.close();
       clearInterval(timer);
       document.removeEventListener("visibilitychange",refresh);
       window.removeEventListener("focus", refresh);
@@ -157,6 +162,14 @@ export function VerbaWorkspace() {
     );
     return () => clearTimeout(timer);
   }, [end, refreshDashboard]);
+  function reloadAccount() {
+    if(typeof BroadcastChannel!=="undefined"){
+      const channel=new BroadcastChannel("verba-account");
+      channel.postMessage("changed");
+      channel.close();
+    }
+    window.location.reload();
+  }
   const accent = settings?.speechAccent ?? "en-GB";
   const speechRate = settings?.speechRate ?? 0.96;
   const autoSpeak = settings?.autoSpeak ?? true;
@@ -377,9 +390,11 @@ export function VerbaWorkspace() {
                     type="button"
                     title="退出登录"
                     onClick={async () => {
-                      await fetch("/api/auth/logout", { method: "POST" });
-                      setAuthUser(null);
-                      window.location.reload();
+                      try {
+                        const result=await apiFetch("/api/auth/logout",{method:"POST"});
+                        if(!result.ok)throw Error();
+                        reloadAccount();
+                      } catch {setLogoutError(true)}
                     }}
                     style={{
                       border: "none",
@@ -392,6 +407,7 @@ export function VerbaWorkspace() {
                       alignItems: "center",
                     }}
                   >
+                    {logoutError && <span role="alert">退出失败，请重试</span>}
                     <LogOut size={13} />
                   </button>
                 </>
@@ -578,7 +594,7 @@ export function VerbaWorkspace() {
               onSuccess={(user) => {
                 setAuthUser(user);
                 setShowAuthModal(false);
-                window.location.reload();
+                reloadAccount();
               }}
               onClose={requireAuth && !authUser ? undefined : () => setShowAuthModal(false)}
             />

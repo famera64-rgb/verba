@@ -41,6 +41,7 @@ const proc = spawn(
       ...process.env,
       VERBA_DATA_DIR: dir,
       VERBA_REQUIRE_AUTH: "true",
+      VERBA_AUTH_SECRET: crypto.randomUUID(),
       VERBA_DEFAULT_API_KEY: "local-test",
       VERBA_DEFAULT_BASE_URL: "http://127.0.0.1:" + mock.address().port + "/v1",
     },

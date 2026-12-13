@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getAuthDb } from "@/lib/db";
-import { verifyPassword, setSessionCookie } from "@/lib/auth";
+import { verifyPassword, setSessionCookie, loginDelay, recordLogin } from "@/lib/auth";
 
 export async function POST(request: Request) {
   try {
@@ -8,28 +8,28 @@ export async function POST(request: Request) {
       username?: string;
       password?: string;
     };
-    const username = (body.username || "").trim().toLowerCase();
+    const username = typeof body.username === "string" ? body.username.trim().toLowerCase() : "";
     const password = body.password || "";
 
-    if (!username || !password) {
-      return NextResponse.json(
-        { error: "请输入用户名和密码" },
-        { status: 400 }
-      );
+    if (!username || username.length > 24 || typeof password !== "string" || !password) {
+      return NextResponse.json({ error: "请输入用户名和密码" }, { status: 400 });
     }
 
+    const delay = loginDelay(username);
+    if (delay)
+      return NextResponse.json(
+        { error: "尝试次数过多，请稍后再试" },
+        { status: 429, headers: { "Retry-After": String(delay) } },
+      );
     const db = getAuthDb();
     const row = db
-      .prepare(
-        "SELECT id, username, password_hash, display_name, role FROM users WHERE username = ?"
-      )
+      .prepare("SELECT id, username, password_hash, display_name, role FROM users WHERE username = ?")
       .get(username) as Record<string, unknown> | undefined;
 
-    if (!row || !verifyPassword(password, String(row.password_hash || ""))) {
-      return NextResponse.json(
-        { error: "用户名或密码错误" },
-        { status: 401 }
-      );
+    const valid = verifyPassword(password, String(row?.password_hash ?? ""));
+    recordLogin(username, !!row && valid);
+    if (!row || !valid) {
+      return NextResponse.json({ error: "用户名或密码错误" }, { status: 401 });
     }
 
     const userId = Number(row.id);
@@ -43,10 +43,7 @@ export async function POST(request: Request) {
         role: String(row.role || "user"),
       },
     });
-  } catch (err) {
-    return NextResponse.json(
-      { error: err instanceof Error ? err.message : "登录失败" },
-      { status: 500 }
-    );
+  } catch {
+    return NextResponse.json({ error: "登录失败，请稍后重试" }, { status: 500 });
   }
 }

@@ -1,3 +1,4 @@
+import { cleanupRecordings, restorableRecordings } from "@/lib/recordings";
 import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
 import { getDb, getRawSettings, saveSettings } from "@/lib/db";
@@ -68,10 +69,17 @@ export async function POST(req: NextRequest) {
       };
       const db = getDb();
       let importedWords = 0;
-      if (db.prepare("SELECT 1 FROM background_tasks WHERE state='running' AND started > ?").get(Date.now() - 300000))
-        return NextResponse.json({error:"请等待后台任务完成后再恢复备份"}, {status:409});
+      let missingAudio = 0;
       db.exec("BEGIN IMMEDIATE");
       try {
+        if (
+          db
+            .prepare("SELECT 1 FROM background_tasks WHERE state='running' AND started > ?")
+            .get(Date.now() - 300000)
+        ) {
+          db.exec("ROLLBACK");
+          return NextResponse.json({ error: "请等待后台任务完成后再恢复备份" }, { status: 409 });
+        }
         if (body.version === 2) {
           const tables = [
             "words",
@@ -87,6 +95,7 @@ export async function POST(req: NextRequest) {
           ];
           if (req.headers.get("X-Restore") !== "replace" || tables.some((t) => !Array.isArray(body[t])))
             throw Error("Incomplete backup");
+          const links = restorableRecordings();
           db.exec("DELETE FROM background_tasks");
           for (const table of tables.slice().reverse()) db.exec("DELETE FROM " + table);
           for (const table of tables) {
@@ -104,6 +113,14 @@ export async function POST(req: NextRequest) {
                 ")",
             );
             for (const row of body[table] as Record<string, unknown>[]) {
+              if (
+                table === "speaking_messages" &&
+                row.audio_url != null &&
+                (row.role !== "user" || links.get(Number(row.id)) !== row.audio_url)
+              ) {
+                row.audio_url = null;
+                missingAudio++;
+              }
               if (table === "study_days") {
                 const d = JSON.parse(String(row.value));
                 if (
@@ -208,7 +225,8 @@ export async function POST(req: NextRequest) {
         db.exec("ROLLBACK");
         throw err;
       }
-      return NextResponse.json({ ok: true, importedWords });
+      if (body.version === 2) cleanupRecordings();
+      return NextResponse.json({ ok: true, importedWords, missingAudio });
     } catch (err) {
       console.error("POST /api/backup error:", err);
       return NextResponse.json({ error: "导入数据失败，请检查 JSON 格式" }, { status: 400 });

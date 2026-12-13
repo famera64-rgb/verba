@@ -15,7 +15,7 @@
 ```bash
 # 鉴权与数据库隔离（线上推荐开启）
 VERBA_REQUIRE_AUTH=true
-# 每个环境使用独立、稳定的随机值，禁止使用开发默认值
+# 每个环境使用独立、稳定的随机值，至少 32 个字符。勿复制占位符或开发默认值。
 VERBA_AUTH_SECRET=<server-only-random-secret>
 
 # 默认大模型配置（如使用）
@@ -31,8 +31,16 @@ TENCENT_SOE_APP_ID=<your_tencent_app_id>
 SIMLI_API_KEY=<your_simli_api_key>
 ```
 
-## 3. 日常更新部署命令
-推送到 origin/main 只更新代码仓库。发布前核对目标提交，先在隔离环境运行 npm run build、npm run test:study 和 npm run test:tasks。生产环境手动部署，提前构建镜像。切换前等待 AI 任务结束，停止写入并对整个 data 目录做一致性备份，记录旧提交和镜像。保留服务器现有 .env。
+## 3. 账号与录音升级检查
+
+生产入口必须使用 HTTPS，反向代理到应用。Compose 强制登录并关闭本地免登录模式。启动前核实服务器已有独立 VERBA_AUTH_SECRET，不要把实际值写入仓库。密钥缺失或不合要求会阻止启动。升级后原有账号及密码保留，旧登录需要重新验证。更换密钥也会使现有会话失效。修改密码会撤销该账号所有旧会话。
+
+首次升级须先停止旧实例和写入，完整备份原 data（包括 users、user-audio 和 SQLite 附属文件）及配置。仅启动一个新实例进行迁移。旧录音按各账号的用户消息关联移到 user-audio/账号编号。无明确归属或冲突的旧文件不对外提供，原件保留在 unassigned 或原处，查阅启动日志后人工核对。若以前自定义了 VERBA_DATA_DIR，先核对原项目 data/user-audio，旧版录音可能仍在那里。未核对归属前不要合并不同实例的数据目录。
+
+新版本禁止用个人 JSON 代替平台备份。全量恢复仅复用当前账号相同消息仍关联的原文件，缺失项恢复文字。被替换且无引用的录音会在事务提交后清理。回滚须恢复旧版本配套的数据目录，不能只回退代码。恢复服务器快照后轮换独立密钥并重新登录，避免恢复过期的登录权限。
+
+## 4. 日常更新部署命令
+推送到 origin/main 只更新代码仓库。发布前核对目标提交，先在隔离环境运行 npm run build、npm run test:study、npm run test:tasks 和 npm run test:accounts。生产环境手动部署，提前构建镜像。切换前等待 AI 任务结束，停止写入并对整个 data 目录做一致性备份，记录旧提交和镜像。保留服务器现有 .env。
 
 本次版本首次启动按账号创建 background_tasks 表，读取旧版数据时还会初始化词汇 V2。任务状态保留 7 天，超过 5 分钟未确认的任务需核对原始记录。服务中断不会自动补发模型请求。发布后验证账号隔离、旧学习进度、生成中刷新、未读提示与音视频释放。回滚时停止写入，恢复匹配的镜像和数据快照，先保护发布后的新增记录。
 
@@ -44,7 +52,7 @@ git pull --ff-only origin main
 sudo docker compose up -d --build
 ```
 
-## 4. 常用运维排查命令
+## 5. 常用运维排查命令
 - **查看容器状态**：`sudo docker compose ps`
 - **查看实时日志**：`sudo docker compose logs -f --tail=100`
 - **仅重启容器（改完 `.env` 后）**：`sudo docker compose up -d`

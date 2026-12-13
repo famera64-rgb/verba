@@ -183,7 +183,7 @@ export function SettingsStudio({ settings, onSettingsUpdated }: SettingsStudioPr
       title: replace ? "用备份替换当前数据？" : "合并旧版词库备份？",
       subject: file.name,
       detail: replace
-        ? "当前账号的词库、学习进度、文章、问答和口语记录将被替换。建议先导出当前备份。"
+        ? "当前数据将被替换，未保留的录音将被删除。JSON 不含录音文件，仅能关联当前账号仍保留的原录音。"
         : "旧版备份会合并词库，并覆盖同名单词的学习进度。建议先导出当前备份。",
       action: replace ? "替换并恢复" : "合并进度",
       reload: true,
@@ -195,7 +195,7 @@ export function SettingsStudio({ settings, onSettingsUpdated }: SettingsStudioPr
         });
         const data = await res.json();
         if (!res.ok || !data.ok) throw new ActionError(data.error ?? "恢复失败，请核对备份后重试。");
-        return "备份恢复成功，已同步 " + data.importedWords + " 条词库进度";
+        return "备份恢复成功，已同步 " + data.importedWords + " 条词库进度" + (data.missingAudio ? "，" + data.missingAudio + " 条录音缺少原文件，仅恢复文字" : "");
       },
     });
   };
@@ -582,7 +582,7 @@ export function SettingsStudio({ settings, onSettingsUpdated }: SettingsStudioPr
           <div>
             <h2 style={{ fontSize: 16, fontWeight: 750 }}>本地数据备份与迁移</h2>
             <p style={{ fontSize: 13, color: "var(--ink-secondary)", marginTop: 2 }}>
-              导出你的词库进度、自定义文章、难句本与口语记录为 JSON 文件，随时备份。
+              导出词库进度、文章、难句与口语文字记录。JSON 不包含录音文件。
             </p>
           </div>
           <div style={{ display: "flex", gap: 8 }}>

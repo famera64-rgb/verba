@@ -31,7 +31,7 @@ const proc = spawn(
   ["node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", String(port)],
   {
     stdio: ["ignore", "pipe", "inherit"],
-    env: { ...process.env, VERBA_DATA_DIR: dir, VERBA_REQUIRE_AUTH: "false", VERBA_DEFAULT_API_KEY: "" },
+    env: { ...process.env, VERBA_DATA_DIR: dir, VERBA_REQUIRE_AUTH: "false", VERBA_LOCAL_ONLY:"true", VERBA_DEFAULT_API_KEY: "" },
   },
 );
 async function request(path = "study", data, status = 200) {
