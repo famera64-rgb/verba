@@ -1,0 +1,14 @@
+[Unit]
+Description=Verba backup failure notification
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/verba-backup/alert
+ExecStart=/usr/bin/python3 -I /usr/local/lib/verba/platform_backup.py alert
+TimeoutStartSec=30
+DynamicUser=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true

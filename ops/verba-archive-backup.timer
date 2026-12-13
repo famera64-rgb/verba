@@ -1,0 +1,10 @@
+[Unit]
+Description=Hourly Verba database and media snapshot
+
+[Timer]
+Unit=verba-archive@backup.service
+OnCalendar=hourly
+Persistent=true
+
+[Install]
+WantedBy=timers.target

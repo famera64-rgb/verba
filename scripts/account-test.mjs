@@ -1,11 +1,12 @@
+import { unzipSync, zipSync } from "fflate";
 // Local integration tests only. Build first. All accounts, messages and files use a fresh temporary directory.
 import assert from "node:assert/strict";
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
 import { createServer } from "node:net";
 import { once } from "node:events";
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { existsSync, renameSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { tmpdir } from "node:os";
 
@@ -65,7 +66,7 @@ const request = (path, cookie = "", data, extra = {}, method = data ? "POST" : "
       ...(data instanceof FormData ? {} : { "Content-Type": "application/json" }),
       ...extra,
     },
-    body: data instanceof FormData ? data : JSON.stringify(data),
+    body: data instanceof FormData || Buffer.isBuffer(data) ? data : JSON.stringify(data),
   });
 async function signin(username, mode = "login") {
   const response = await request("/api/auth/" + mode, "", { username, password });
@@ -146,6 +147,48 @@ try {
   assert.equal((await request(url(legacy), a)).status, 200);
   assert.equal((await restore(backup)).status, 200);
   assert.equal((await request(replacement.audioUrl, b)).status, 200);
+  const c = await signin("test_receiver", "register");
+  const response = await request("/api/backup?format=zip", b);
+  assert.equal(response.status, 200);
+  const archive = Buffer.from(await response.arrayBuffer());
+  const sendZip = (bytes, preview = false) =>
+    request("/api/backup" + (preview ? "?preview=1" : ""), c, bytes, {
+      "Content-Type": "application/zip",
+      ...(preview ? {} : { "X-Restore": "replace" }),
+    });
+  const preview = await sendZip(archive, true);
+  assert.equal((await preview.json()).recordings, 1);
+  const snapshot = async () => (await (await request("/api/backup", c)).json()).speaking_messages;
+  assert.equal((await snapshot()).length, 0);
+  // Simulate an unwritable account media directory after SQL replacement has started.
+  writeFileSync(resolve(audio, "3"), "blocked");
+  assert.equal((await sendZip(archive)).status, 400);
+  assert.equal((await snapshot()).length, 0);
+  renameSync(resolve(audio, "3"), resolve(root, "blocked-fixture"));
+  assert.equal((await sendZip(archive)).status, 200);
+  const current = (await snapshot())[0].audio_url;
+  assert.notEqual(current, replacement.audioUrl);
+  assert.equal((await request(current, b)).status, 404);
+  assert.equal((await request(replacement.audioUrl, c)).status, 404);
+  const files = unzipSync(archive);
+  const manifest = JSON.parse(Buffer.from(files["manifest.json"]));
+  const repack = () => Buffer.from(zipSync(files, { level: 0 }));
+  const data = JSON.parse(Buffer.from(files["data.json"]));
+  files["data.json"] = Buffer.from(JSON.stringify({...data, exportedAt: "changed"}));
+  assert.equal((await sendZip(repack())).status, 400);
+  data.preferences = {};
+  files["data.json"] = Buffer.from(JSON.stringify(data));
+  assert.equal((await sendZip(repack())).status, 400);
+  const entry = manifest.files.find((f) => f.name === "data.json");
+  entry.size = files["data.json"].length;
+  entry.sha256 = createHash("sha256").update(files["data.json"]).digest("hex");
+  files["manifest.json"] = Buffer.from(JSON.stringify(manifest));
+  assert.equal((await sendZip(repack())).status, 400);
+  assert.equal((await snapshot())[0].audio_url, current);
+  assert.equal(
+    Buffer.from(await (await request(current, c)).arrayBuffer()).toString("hex"),
+    "1a45dfa301020304",
+  );
   const disk = resolve(audio, "2", replacement.audioUrl.split("=")[1]);
   assert.ok(existsSync(disk));
   assert.equal((await request("/api/speaking/sessions/1", b, undefined, {}, "DELETE")).status, 200);

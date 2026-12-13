@@ -13,6 +13,7 @@
     "test:smoke": "node scripts/smoke-test.mjs"
   },
   "dependencies": {
+    "fflate": "0.8.4",
     "framer-motion": "^15.0.1",
     "lucide-react": "^1.89.0",
     "msedge-tts": "^2.1.1",

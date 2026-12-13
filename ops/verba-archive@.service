@@ -1,0 +1,19 @@
+[Unit]
+Description=Verba scheduled %i
+Wants=network-online.target
+After=network-online.target
+OnFailure=verba-archive-alert.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/verba-backup/environment
+ExecStart=/usr/bin/flock -w 1200 /var/cache/verba-archive/job.lock /usr/bin/python3 -I /usr/local/lib/verba/platform_backup.py %i
+TimeoutStartSec=90min
+UMask=0077
+PrivateTmp=true
+ProtectSystem=strict
+# SQLite may need to create WAL sidecars even on a read-only connection.
+ReadWritePaths=/home/ubuntu/verba/data
+CacheDirectory=verba-archive
+Environment=RESTIC_CACHE_DIR=/var/cache/verba-archive
+NoNewPrivileges=true

@@ -30,7 +30,7 @@
 
 ## 确认与结果反馈
 - 复用 ToastProvider 的 confirmAction。普通、警告和危险三种语气分别用 normal、warning、danger。标题写动作，单独标明目标，正文交代影响。危险操作优先聚焦取消，Esc 退出，点击遮罩不提交。提交期间锁定，回执成功才更新页面，失败在原弹窗说明并可重试。
-- 删除需明确影响范围，阅读来源问答关联原笔记。恢复时区分旧备份合并与新版替换，刷新后的成功提示只消费一次。
+- 删除需明确影响范围，阅读来源问答关联原笔记。恢复前校验并显示数量、录音影响及合并或替换范围，刷新后的成功提示只消费一次。
 - pushToast 用于轻量结果。相同内容、类型和操作标签合并，最多显示三条。悬停或聚焦暂停关闭，带入口的错误保留到用户操作。字段纠错优先就地显示。startToast 返回结束函数，调用方须在成功和异常路径均结束，示例见模型连接测试。
 
 ## 动效
@@ -54,7 +54,7 @@ Framer Motion 与 CSS 配合，常规过渡 150–250ms。下拉菜单弹性展�
 - **严禁业务 API 直接调用无上下文的 `getDb()`**：所有非鉴权业务路由（`/api/vocab/*`、`/api/articles/*`、`/api/speaking/*`、`/api/grammar/*`、`/api/wordbooks/*`、`/api/dashboard`、`/api/settings/*`、`/api/backup` 等）的每个 HTTP Handler（`GET`/`POST`/`PATCH`/`PUT`/`DELETE`）**必须**使用 `return withUserDb(async () => { ... })` 包裹。后台任务路由由 withTask 内部统一调用 withUserDb。
 - **严禁使用 `AsyncLocalStorage.enterWith()`**：在 `async` 函数中 `enterWith()` 会在 `await` 返回后丢失上下文；必须使用 `storage.run(uid, fn)`（已封装在 `withUserDb` 中）。
 - **未登录严格拦截**：当 `VERBA_REQUIRE_AUTH=true` 时，未登录请求由 `withUserDb` 直接返回 `401 Unauthorized`，绝不兜底回退到 1 号管理员主库。
-- **登出/切换账号清空前端状态**：登录、退出及账号变更同步其他标签页并刷新，业务请求校验当前账号，后台轮询不得延长登录。录音按账号与消息校验，备份导入不得新增文件访问权限。
+- **登出/切换账号清空前端状态**：登录、退出及账号变更同步其他标签页并刷新，业务请求校验当前账号，后台轮询不得延长登录。录音按账号与消息校验，导入不得直接接受备份中的文件地址，随包录音校验后须按当前账号重新存储。
 - **业务状态必须落库，严禁 `localStorage` 临时补丁**：凡涉及跨设备一致性的业务属性（如口语会话的 `persona_id`、`cefr_level`、`practice_mode`、学习进度、用户设置等），**必须**直接作为数据库表字段存储并通过后端 API 读写。
 - **`localStorage` 仅限本机纯 UI 偏好**：只允许存放当前设备的非业务临时偏好（如侧边栏折叠、音量），严禁承载业务数据。
 
@@ -69,4 +69,4 @@ Framer Motion 与 CSS 配合，常规过渡 150–250ms。下拉菜单弹性展�
 
 ## 合入验收
 - 对照真实页面检查中心轴、控件间距、深浅背景、长词与长数字、空态、超过八词、选满与收起、滚动遮挡、窄屏和触屏。覆盖悬停、键盘焦点、按压、连续输入、非法值、禁用、加载、成功、失败、重新进入和减少动态效果。
-- React 改动并行执行 npx tsc --noEmit 与 npx eslint <改动文件>，清零 react-hooks/exhaustive-deps 告警。学习计划变更执行 npm run test:study，后台任务变更执行 npm run test:tasks，账号、录音或恢复流程变更执行 npm run test:accounts。验收记录明确区分已验证与待验证的场景。
+- React 改动并行执行 npx tsc --noEmit 与 npx eslint <改动文件>，清零 react-hooks/exhaustive-deps 告警。学习计划变更执行 npm run test:study，后台任务变更执行 npm run test:tasks，账号、录音或恢复流程变更执行 npm run test:accounts，平台备份变更另执行 python3 -B scripts/platform_backup_test.py。验收记录明确区分已验证与待验证的场景。

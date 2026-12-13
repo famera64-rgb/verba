@@ -1,27 +1,18 @@
-import { cleanupRecordings, restorableRecordings } from "@/lib/recordings";
+import { pack, readBackup } from "@/lib/portable-backup";
+import { RecordingError, cleanupRecordings, restorableRecordings } from "@/lib/recordings";
 import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
 import { getDb, getRawSettings, saveSettings } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   return withUserDb(async () => {
     try {
       const db = getDb();
-      const {
-        dailyWordGoal,
-        reviewLimit,
-        reviewMode,
-        repeats,
-        gap,
-        speechAccent,
-        speechRate,
-        autoSpeak,
-      } = getRawSettings();
-      const payload = {
-        version: 2,
-        preferences: {
+      db.exec("BEGIN");
+      try {
+        const {
           dailyWordGoal,
           reviewLimit,
           reviewMode,
@@ -30,31 +21,53 @@ export async function GET() {
           speechAccent,
           speechRate,
           autoSpeak,
-        },
-        zone: db.prepare("SELECT value FROM settings WHERE key='study_zone'").get()?.value,
-        study_days: db.prepare("SELECT * FROM study_days").all(),
-        wordbooks: db.prepare("SELECT * FROM wordbooks").all(),
-        wordbook_words: db.prepare("SELECT * FROM wordbook_words").all(),
-        qa_history: db.prepare("SELECT * FROM qa_history").all(),
-        exportedAt: new Date().toISOString(),
-        words: db.prepare("SELECT * FROM words").all(),
-        articles: db.prepare("SELECT * FROM articles").all(),
-        sentence_notes: db.prepare("SELECT * FROM sentence_notes").all(),
-        speaking_sessions: db.prepare("SELECT * FROM speaking_sessions").all(),
-        speaking_messages: db.prepare("SELECT * FROM speaking_messages").all(),
-        daily_logs: db.prepare("SELECT * FROM daily_logs").all(),
-      };
+        } = getRawSettings();
+        const payload = {
+          version: 2,
+          preferences: {
+            dailyWordGoal,
+            reviewLimit,
+            reviewMode,
+            repeats,
+            gap,
+            speechAccent,
+            speechRate,
+            autoSpeak,
+          },
+          zone: db.prepare("SELECT value FROM settings WHERE key='study_zone'").get()?.value,
+          study_days: db.prepare("SELECT * FROM study_days").all(),
+          wordbooks: db.prepare("SELECT * FROM wordbooks").all(),
+          wordbook_words: db.prepare("SELECT * FROM wordbook_words").all(),
+          qa_history: db.prepare("SELECT * FROM qa_history").all(),
+          exportedAt: new Date().toISOString(),
+          words: db.prepare("SELECT * FROM words").all(),
+          articles: db.prepare("SELECT * FROM articles").all(),
+          sentence_notes: db.prepare("SELECT * FROM sentence_notes").all(),
+          speaking_sessions: db.prepare("SELECT * FROM speaking_sessions").all(),
+          speaking_messages: db.prepare("SELECT * FROM speaking_messages").all(),
+          daily_logs: db.prepare("SELECT * FROM daily_logs").all(),
+        };
 
-      return new NextResponse(JSON.stringify(payload, null, 2), {
-        status: 200,
-        headers: {
-          "Content-Type": "application/json",
-          "Content-Disposition": `attachment; filename="verba-backup-${new Date()
-            .toISOString()
-            .slice(0, 10)}.json"`,
-        },
-      });
+        const zip = req.nextUrl.searchParams.get("format") === "zip";
+        const output = zip ? pack(payload) : JSON.stringify(payload, null, 2);
+        if (typeof output === "string" && Buffer.byteLength(output) > 64 * 1024 * 1024)
+          throw new RecordingError("JSON 超过 64 MiB，无法生成可恢复的备份", 413);
+        return new NextResponse(output, {
+          status: 200,
+          headers: {
+            "Cache-Control": "private, no-store",
+            "Content-Type": zip ? "application/zip" : "application/json",
+            "Content-Disposition": `attachment; filename="verba-backup-${new Date()
+              .toISOString()
+              .slice(0, 10)}.${zip ? "zip" : "json"}"`,
+          },
+        });
+      } finally {
+        db.exec("ROLLBACK");
+      }
     } catch (err) {
+      if (err instanceof RecordingError)
+        return NextResponse.json({ error: err.message }, { status: err.status });
       console.error("GET /api/backup error:", err);
       return NextResponse.json({ error: "导出备份失败" }, { status: 500 });
     }
@@ -64,120 +77,141 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   return withUserDb(async () => {
     try {
-      const body = (await req.json()) as Record<string, unknown> & {
-        words?: Array<Record<string, unknown>>;
-      };
+      const preview = req.nextUrl.searchParams.get("preview") === "1";
+      const { body: raw, clips } = await readBackup(req);
+      const body = raw as Record<string, unknown> & { words?: Array<Record<string, unknown>> };
+      if (!Array.isArray(body?.words)) throw Error("Invalid backup");
       const db = getDb();
       let importedWords = 0;
       let missingAudio = 0;
-      db.exec("BEGIN IMMEDIATE");
       try {
-        if (
-          db
-            .prepare("SELECT 1 FROM background_tasks WHERE state='running' AND started > ?")
-            .get(Date.now() - 300000)
-        ) {
-          db.exec("ROLLBACK");
-          return NextResponse.json({ error: "请等待后台任务完成后再恢复备份" }, { status: 409 });
+        if (clips?.length && !preview) {
+          db.exec("BEGIN IMMEDIATE");
+          try {
+            const reserve = db.prepare("INSERT INTO audio_cleanup(url) VALUES(?)");
+            for (const clip of clips) reserve.run(clip.url);
+            db.exec("COMMIT");
+          } catch (error) {
+            db.exec("ROLLBACK");
+            throw error;
+          }
         }
-        if (body.version === 2) {
-          const tables = [
-            "words",
-            "wordbooks",
-            "wordbook_words",
-            "articles",
-            "sentence_notes",
-            "speaking_sessions",
-            "speaking_messages",
-            "qa_history",
-            "daily_logs",
-            "study_days",
-          ];
-          if (req.headers.get("X-Restore") !== "replace" || tables.some((t) => !Array.isArray(body[t])))
-            throw Error("Incomplete backup");
-          const links = restorableRecordings();
-          db.exec("DELETE FROM background_tasks");
-          for (const table of tables.slice().reverse()) db.exec("DELETE FROM " + table);
-          for (const table of tables) {
-            const columns = db
-              .prepare("PRAGMA table_info(" + table + ")")
-              .all()
-              .map((c) => String(c.name));
-            const stmt = db.prepare(
-              "INSERT INTO " +
-                table +
-                " (" +
-                columns.join(",") +
-                ") VALUES (" +
-                columns.map(() => "?").join(",") +
-                ")",
-            );
-            for (const row of body[table] as Record<string, unknown>[]) {
-              if (
-                table === "speaking_messages" &&
-                row.audio_url != null &&
-                (row.role !== "user" || links.get(Number(row.id)) !== row.audio_url)
-              ) {
-                row.audio_url = null;
-                missingAudio++;
-              }
-              if (table === "study_days") {
-                const d = JSON.parse(String(row.value));
-                if (
-                  d.day !== row.day ||
-                  !Array.isArray(d.records) ||
-                  !Number.isInteger(d.version) ||
-                  !Number.isInteger(d.base) ||
-                  !Number.isInteger(d.limit) ||
-                  d.records.some((r: { first?: unknown }) => !r?.first)
-                )
-                  throw Error("Invalid day");
-              }
-              stmt.run(...columns.map((c) => row[c] ?? null));
-            }
-          }
-          const prefs = body.preferences as ReturnType<typeof getRawSettings>;
-          const {
-            dailyWordGoal,
-            reviewLimit,
-            reviewMode,
-            repeats,
-            gap,
-            speechAccent,
-            speechRate,
-            autoSpeak,
-          } = prefs;
+        db.exec("BEGIN IMMEDIATE");
+        try {
           if (
-            !Number.isInteger(dailyWordGoal) ||
-            dailyWordGoal < 1 ||
-            !Number.isInteger(reviewLimit) ||
-            reviewLimit < 0 ||
-            !["dictation", "spelling", "cards"].includes(reviewMode) ||
-            ![1, 2, 3].includes(repeats) ||
-            ![1, 1.5, 2, 3].includes(gap)
-          )
-            throw Error("Invalid preferences");
-          saveSettings({
-            ...getRawSettings(),
-            dailyWordGoal,
-            reviewLimit,
-            reviewMode,
-            repeats,
-            gap,
-            speechAccent,
-            speechRate,
-            autoSpeak,
-          });
-          if (typeof body.zone === "string") {
-            new Intl.DateTimeFormat("en", { timeZone: body.zone });
-            db.prepare("INSERT OR REPLACE INTO settings(key,value) VALUES('study_zone',?)").run(
-              body.zone,
-            );
+            db
+              .prepare("SELECT 1 FROM background_tasks WHERE state='running' AND started > ?")
+              .get(Date.now() - 300000)
+          ) {
+            db.exec("ROLLBACK");
+            return NextResponse.json({ error: "请等待后台任务完成后再恢复备份" }, { status: 409 });
           }
-          importedWords = body.words!.length;
-        } else if (body.version !== undefined && body.version !== 1) throw Error("Invalid version");
-        else if (Array.isArray(body.words)) {
-          const stmt = db.prepare(`
+          if (body.version === 2) {
+            const tables = [
+              "words",
+              "wordbooks",
+              "wordbook_words",
+              "articles",
+              "sentence_notes",
+              "speaking_sessions",
+              "speaking_messages",
+              "qa_history",
+              "daily_logs",
+              "study_days",
+            ];
+            if (
+              (!preview && req.headers.get("X-Restore") !== "replace") ||
+              tables.some((t) => !Array.isArray(body[t]))
+            )
+              throw Error("Incomplete backup");
+            const links = clips ? null : restorableRecordings();
+            db.exec("DELETE FROM background_tasks");
+            for (const table of tables.slice().reverse()) db.exec("DELETE FROM " + table);
+            for (const table of tables) {
+              const columns = db
+                .prepare("PRAGMA table_info(" + table + ")")
+                .all()
+                .map((c) => String(c.name));
+              const stmt = db.prepare(
+                "INSERT INTO " +
+                  table +
+                  " (" +
+                  columns.join(",") +
+                  ") VALUES (" +
+                  columns.map(() => "?").join(",") +
+                  ")",
+              );
+              for (const row of body[table] as Record<string, unknown>[]) {
+                if (
+                  links &&
+                  table === "speaking_messages" &&
+                  row.audio_url != null &&
+                  (row.role !== "user" || links.get(Number(row.id)) !== row.audio_url)
+                ) {
+                  row.audio_url = null;
+                  missingAudio++;
+                }
+                if (table === "study_days") {
+                  const d = JSON.parse(String(row.value));
+                  if (
+                    d.day !== row.day ||
+                    !Array.isArray(d.records) ||
+                    !Number.isInteger(d.version) ||
+                    !Number.isInteger(d.base) ||
+                    !Number.isInteger(d.limit) ||
+                    d.records.some((r: { first?: unknown }) => !r?.first)
+                  )
+                    throw Error("Invalid day");
+                }
+                stmt.run(...columns.map((c) => row[c] ?? null));
+              }
+            }
+            const prefs = body.preferences as ReturnType<typeof getRawSettings>;
+            const {
+              dailyWordGoal,
+              reviewLimit,
+              reviewMode,
+              repeats,
+              gap,
+              speechAccent,
+              speechRate,
+              autoSpeak,
+            } = prefs;
+            if (
+              !Number.isInteger(dailyWordGoal) ||
+              dailyWordGoal < 1 ||
+              !Number.isInteger(reviewLimit) ||
+              reviewLimit < 0 ||
+              !["dictation", "spelling", "cards"].includes(reviewMode) ||
+              ![1, 2, 3].includes(repeats) ||
+              !["en-US","en-GB"].includes(speechAccent) ||
+              !Number.isFinite(speechRate) || speechRate <= 0 ||
+              typeof autoSpeak !== "boolean" ||
+              ![1, 1.5, 2, 3].includes(gap)
+            )
+              throw Error("Invalid preferences");
+            saveSettings({
+              ...getRawSettings(),
+              dailyWordGoal,
+              reviewLimit,
+              reviewMode,
+              repeats,
+              gap,
+              speechAccent,
+              speechRate,
+              autoSpeak,
+            });
+            if (typeof body.zone === "string") {
+              new Intl.DateTimeFormat("en", { timeZone: body.zone });
+              db.prepare("INSERT OR REPLACE INTO settings(key,value) VALUES('study_zone',?)").run(
+                body.zone,
+              );
+            }
+            importedWords = body.words.length;
+            if (clips && !preview) for (const clip of clips) clip.write();
+          } else if (body.version !== undefined && body.version !== 1) throw Error("Invalid version");
+          else if (Array.isArray(body.words)) {
+            const stmt = db.prepare(`
         INSERT INTO words (
           word, phonetic, part_of_speech, meaning_zh, meaning_en,
           topic, band, collocations_json, examples_json, synonyms_json,
@@ -194,42 +228,51 @@ export async function POST(req: NextRequest) {
           studied_today_date = COALESCE(excluded.studied_today_date, words.studied_today_date)
       `);
 
-          for (const w of body.words) {
-            if (!w.word || !w.meaning_zh) continue;
-            stmt.run(
-              String(w.word),
-              String(w.phonetic ?? ""),
-              String(w.part_of_speech ?? ""),
-              String(w.meaning_zh),
-              String(w.meaning_en ?? ""),
-              String(w.topic ?? "General"),
-              String(w.band ?? "Band 7.0"),
-              String(w.collocations_json ?? "[]"),
-              String(w.examples_json ?? "[]"),
-              String(w.synonyms_json ?? "[]"),
-              String(w.status ?? "new"),
-              Number(w.ease_factor ?? 2.5),
-              Number(w.interval_days ?? 0),
-              Number(w.repetitions ?? 0),
-              w.next_review_at ? String(w.next_review_at) : null,
-              w.last_reviewed_at ? String(w.last_reviewed_at) : null,
-              w.studied_today_date ? String(w.studied_today_date) : null,
-              Number(w.is_custom ?? 0),
-            );
-            importedWords++;
+            for (const w of body.words) {
+              if (!w.word || !w.meaning_zh) continue;
+              stmt.run(
+                String(w.word),
+                String(w.phonetic ?? ""),
+                String(w.part_of_speech ?? ""),
+                String(w.meaning_zh),
+                String(w.meaning_en ?? ""),
+                String(w.topic ?? "General"),
+                String(w.band ?? "Band 7.0"),
+                String(w.collocations_json ?? "[]"),
+                String(w.examples_json ?? "[]"),
+                String(w.synonyms_json ?? "[]"),
+                String(w.status ?? "new"),
+                Number(w.ease_factor ?? 2.5),
+                Number(w.interval_days ?? 0),
+                Number(w.repetitions ?? 0),
+                w.next_review_at ? String(w.next_review_at) : null,
+                w.last_reviewed_at ? String(w.last_reviewed_at) : null,
+                w.studied_today_date ? String(w.studied_today_date) : null,
+                Number(w.is_custom ?? 0),
+              );
+              importedWords++;
+            }
           }
-        }
 
-        db.exec("COMMIT");
-      } catch (err) {
-        db.exec("ROLLBACK");
-        throw err;
+          db.exec(preview ? "ROLLBACK" : "COMMIT");
+        } catch (err) {
+          db.exec("ROLLBACK");
+          throw err;
+        }
+      } finally {
+        if (!preview && body.version === 2) cleanupRecordings();
       }
-      if (body.version === 2) cleanupRecordings();
-      return NextResponse.json({ ok: true, importedWords, missingAudio });
+      return NextResponse.json({
+        ok: true,
+        importedWords,
+        missingAudio,
+        recordings: clips?.length,
+        version: body.version ?? 1,
+      });
     } catch (err) {
-      console.error("POST /api/backup error:", err);
-      return NextResponse.json({ error: "导入数据失败，请检查 JSON 格式" }, { status: 400 });
+      if (err instanceof RecordingError)
+        return NextResponse.json({ error: err.message }, { status: err.status });
+      return NextResponse.json({ error: "恢复失败，请检查备份完整性、版本和可用空间" }, { status: 400 });
     }
   });
 }

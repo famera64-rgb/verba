@@ -10,7 +10,7 @@ const keyPattern = /^(?:\d{10,16}-[a-f0-9]{12}|[a-f0-9]{32})\.(webm|ogg|m4a)$/;
 const location = (uid: number) => path.join(root, String(uid));
 const maxBytes = 2 * 1024 * 1024;
 
-function audioKey(url: unknown) {
+export function audioKey(url: unknown) {
   if (typeof url !== "string" || !url.startsWith(prefix)) return null;
   const key = url.slice(prefix.length);
   return keyPattern.test(key) ? key : null;
@@ -153,38 +153,54 @@ export class RecordingError extends Error {
   }
 }
 
+export function recordingExtension(bytes: Buffer, type?: string) {
+  if (!bytes.length || bytes.length > maxBytes) throw new RecordingError("录音大小异常");
+  const ext =
+    (type === undefined || type === "audio/webm") && bytes.subarray(0, 4).toString("hex") === "1a45dfa3"
+      ? "webm"
+      : (type === undefined || type === "audio/mp4") && bytes.subarray(4, 8).toString() === "ftyp"
+        ? "m4a"
+        : (type === undefined || type === "audio/ogg") && bytes.subarray(0, 4).toString() === "OggS"
+          ? "ogg"
+          : null;
+  if (!ext) throw new RecordingError("不支持的录音格式", 415);
+
+  return ext;
+}
+
+export function prepareRecording(bytes: Buffer, ext: string) {
+  if (recordingExtension(bytes) !== ext) throw new RecordingError("录音格式与文件名不符");
+  const name = crypto.randomBytes(16).toString("hex") + "." + ext;
+  const url = prefix + name,
+    dir = location(currentOwner());
+  return {
+    url,
+    write() {
+      if (!getDb().prepare("SELECT 1 FROM audio_cleanup WHERE url=?").get(url))
+        throw new RecordingError("录音正在更新，请重试", 409);
+      fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
+      fs.writeFileSync(path.join(dir, name), bytes, { flag: "wx", mode: 0o600, flush: true });
+    },
+  };
+}
+
 export async function saveRecording(file: Blob, messageId: number) {
   if (!Number.isSafeInteger(messageId) || messageId <= 0 || !file.size)
     throw new RecordingError("缺少录音或消息");
   if (file.size > maxBytes) throw new RecordingError("单条录音不能超过 2MB", 413);
   const bytes = Buffer.from(await file.arrayBuffer());
   const type = file.type.split(";")[0].toLowerCase();
-  const ext =
-    type === "audio/webm" && bytes.subarray(0, 4).toString("hex") === "1a45dfa3"
-      ? "webm"
-      : type === "audio/mp4" && bytes.subarray(4, 8).toString() === "ftyp"
-        ? "m4a"
-        : type === "audio/ogg" && bytes.subarray(0, 4).toString() === "OggS"
-          ? "ogg"
-          : null;
-  if (!ext) throw new RecordingError("不支持的录音格式", 415);
-  const db = getDb(),
-    dir = location(currentOwner());
+  const ext = recordingExtension(bytes, type);
+  const db = getDb();
   if (!db.prepare("SELECT 1 FROM speaking_messages WHERE id=? AND role='user'").get(messageId))
     throw new RecordingError("未找到对应的口语消息", 404);
-  const name = crypto.randomBytes(16).toString("hex") + "." + ext;
-  const url = prefix + name,
-    target = path.join(dir, name);
-  fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
+  const { url, write } = prepareRecording(bytes, ext);
   // Reserve cleanup before writing. A crash cannot leave an untracked recording.
   db.prepare("INSERT INTO audio_cleanup(url) VALUES(?)").run(url);
   try {
     db.exec("BEGIN IMMEDIATE");
     try {
-      // A concurrent cleanup may already have removed the reservation.
-      if (!db.prepare("SELECT 1 FROM audio_cleanup WHERE url=?").get(url))
-        throw new RecordingError("录音正在更新，请重试", 409);
-      fs.writeFileSync(target, bytes, { flag: "wx", mode: 0o600, flush: true });
+      write();
       const result = db
         .prepare("UPDATE speaking_messages SET audio_url=? WHERE id=? AND role='user'")
         .run(url, messageId);

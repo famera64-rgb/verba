@@ -48,6 +48,7 @@ export function SettingsStudio({ settings, onSettingsUpdated }: SettingsStudioPr
     latencyMs?: number;
   } | null>(null);
 
+  const [backupBusy,setBackupBusy]=useState("");
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   if (!draft) {
@@ -162,20 +163,51 @@ export function SettingsStudio({ settings, onSettingsUpdated }: SettingsStudioPr
     }
   };
 
+  const exportBackup = async (format: "zip" | "json") => {
+    setBackupBusy(format);
+    try {
+      const response = await apiFetch("/api/backup?format=" + format);
+      if (!response.ok) throw new ActionError((await response.json()).error);
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(await response.blob());
+      link.download = "verba-backup-" + new Date().toISOString().slice(0, 10) + "." + format;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+    } catch (error) {
+      pushToast(error instanceof ActionError ? error.message : "备份下载失败，请重试。", "error");
+    } finally {
+      setBackupBusy("");
+    }
+  };
+
   const handleImportBackup = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     e.target.value = "";
+    if (file.size > 64 * 1024 * 1024) return pushToast("请选择不超过 64 MiB 的备份。", "error");
+    const zip = file.name.toLowerCase().endsWith(".zip");
+    const submit = async (preview: boolean) => {
+      const response = await apiFetch("/api/backup" + (preview ? "?preview=1" : ""), {
+        method: "POST",
+        headers: {
+          "Content-Type": zip ? "application/zip" : "application/json",
+          ...(!preview ? { "X-Restore": "replace" } : {}),
+        },
+        body: file,
+      });
+      const data = await response.json();
+      if (!response.ok || !data.ok) throw new ActionError(data.error ?? "请检查备份后重试。");
+      return data;
+    };
+    setBackupBusy("preview");
     let backup;
     try {
-      backup = JSON.parse(await file.text());
-    } catch {
-      pushToast("无法读取备份，请选择有效的 JSON 文件。", "error");
+      backup = await submit(true);
+    } catch (error) {
+      pushToast(error instanceof ActionError ? error.message : "备份校验失败，请重试。", "error");
       return;
-    }
-    if (!Array.isArray(backup?.words) || ![undefined, 1, 2].includes(backup.version)) {
-      pushToast("备份格式或版本不受支持，请检查文件。", "error");
-      return;
+    } finally {
+      setBackupBusy("");
     }
     const replace = backup.version === 2;
     confirmAction({
@@ -183,18 +215,14 @@ export function SettingsStudio({ settings, onSettingsUpdated }: SettingsStudioPr
       title: replace ? "用备份替换当前数据？" : "合并旧版词库备份？",
       subject: file.name,
       detail: replace
-        ? "当前数据将被替换，未保留的录音将被删除。JSON 不含录音文件，仅能关联当前账号仍保留的原录音。"
+        ? "将替换当前学习数据，包括 " + backup.importedWords + " 条词库记录。" +
+          (zip ? "将恢复 " + backup.recordings + " 条录音，未备份的原录音会删除。"
+            : "JSON 不含音频，仅保留仍匹配的原录音，其余录音将删除。")
         : "旧版备份会合并词库，并覆盖同名单词的学习进度。建议先导出当前备份。",
       action: replace ? "替换并恢复" : "合并进度",
       reload: true,
       run: async () => {
-        const res = await apiFetch("/api/backup", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", ...(replace ? { "X-Restore": "replace" } : {}) },
-          body: JSON.stringify(backup),
-        });
-        const data = await res.json();
-        if (!res.ok || !data.ok) throw new ActionError(data.error ?? "恢复失败，请核对备份后重试。");
+        const data = await submit(false);
         return "备份恢复成功，已同步 " + data.importedWords + " 条词库进度" + (data.missingAudio ? "，" + data.missingAudio + " 条录音缺少原文件，仅恢复文字" : "");
       },
     });
@@ -582,24 +610,29 @@ export function SettingsStudio({ settings, onSettingsUpdated }: SettingsStudioPr
           <div>
             <h2 style={{ fontSize: 16, fontWeight: 750 }}>本地数据备份与迁移</h2>
             <p style={{ fontSize: 13, color: "var(--ink-secondary)", marginTop: 2 }}>
-              导出词库进度、文章、难句与口语文字记录。JSON 不包含录音文件。
+              ZIP 含录音，JSON 不含音频。文件未加密，请妥善保管。<br />上限 64 MiB，ZIP 最多包含 4096 条录音。
             </p>
           </div>
-          <div style={{ display: "flex", gap: 8 }}>
-            <a href="/api/backup" className="btn btn-secondary btn-sm">
-              <Download size={14} /> 导出 JSON 备份
-            </a>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            {(["zip", "json"] as const).map((format) => (
+              <button key={format} type="button" className="btn btn-secondary btn-sm"
+                disabled={!!backupBusy} onClick={() => void exportBackup(format)}>
+                <Download size={14} />
+                {backupBusy === format ? "正在打包…" : format === "zip" ? "完整 ZIP" : "轻量 JSON"}
+              </button>
+            ))}
             <button
               type="button"
               className="btn btn-secondary btn-sm"
+              disabled={!!backupBusy}
               onClick={() => fileInputRef.current?.click()}
             >
-              <Upload size={14} /> 导入恢复
+              <Upload size={14} /> {backupBusy === "preview" ? "正在校验…" : "导入恢复"}
             </button>
             <input
               ref={fileInputRef}
               type="file"
-              accept="application/json"
+              accept=".json,.zip,application/json,application/zip"
               style={{ display: "none" }}
               onChange={(e) => void handleImportBackup(e)}
             />
