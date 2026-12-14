@@ -283,6 +283,9 @@ try {
   );
   const notesBefore = (await (await request("/api/grammar/notes", b)).json()).notes;
   assert.equal(notesBefore.find((n) => n.id === parsedSentence.id).sentence, "First sentence.");
+  const demo = (await (await request("/api/articles/generate", b, { demoMode: true, words: [] })).json())
+    .article;
+  assert.equal(demo.translation.paragraphs.flat().length, 5);
   const backup = await (await request("/api/backup", b)).json();
   const restore = (data) => request("/api/backup", b, data, { "X-Restore": "replace" });
   assert.equal((await restore({ ...backup, preferences: {} })).status, 400);
@@ -319,6 +322,9 @@ try {
   renameSync(resolve(audio, "3"), resolve(root, "blocked-fixture"));
   assert.equal((await sendZip(archive)).status, 200);
   assert.equal((await readArticle(c)).position.fraction, 0.25);
+  const restored = (await (await request("/api/articles", c)).json()).articles;
+  assert.deepEqual(restored.find((item) => item.id === demo.id).translation, demo.translation);
+  assert.equal(restored.find((item) => item.sourceType === "seed").translation.paragraphs.length, 3);
   assert.equal((await request("/api/articles/" + articleId, c, undefined, {}, "DELETE")).status, 200);
   assert.equal((await savePoint(c, point)).status, 404);
   const savedNotes = (await (await request("/api/grammar/notes", c)).json()).notes;
@@ -409,20 +415,29 @@ try {
   assert.equal((await put("/api/admin/live", b, {})).status, 403);
   const liveConfig = await (await request("/api/admin/live", admin)).json();
   const saved = await put("/api/admin/live", admin, {
-    ...liveConfig, enabled:false, space:"test-only", secret:mockSecret,
+    ...liveConfig,
+    enabled: false,
+    space: "test-only",
+    secret: mockSecret,
   });
   assert.ok(saved.ok);
   assert.ok(!(await saved.text()).includes(mockSecret));
   const publicLive = await request("/api/speaking/live", b);
   assert.ok(!(await publicLive.text()).includes(mockSecret));
   const created = await request("/api/speaking/sessions", admin, {
-    mode:"free", practiceMode:"live", topic:"Mock conversation", personaId:"anna",
+    mode: "free",
+    practiceMode: "live",
+    topic: "Mock conversation",
+    personaId: "anna",
   });
   const live = await created.json();
-  assert.equal(live.session.practiceMode,"live");
-  assert.equal(live.messages.length,0);
-  assert.equal((await request("/api/speaking/live",admin,{session:live.session.id})).status,400);
-  assert.equal((await request("/api/speaking/sessions/"+live.session.id,admin,undefined,{},"DELETE")).status,200);
+  assert.equal(live.session.practiceMode, "live");
+  assert.equal(live.messages.length, 0);
+  assert.equal((await request("/api/speaking/live", admin, { session: live.session.id })).status, 400);
+  assert.equal(
+    (await request("/api/speaking/sessions/" + live.session.id, admin, undefined, {}, "DELETE")).status,
+    200,
+  );
   const configured = await put(adminEndpoint, admin, { providerId: "deepseek", apiKey: mockSecret });
   assert.ok(configured.ok);
   assert.ok(!(await configured.text()).includes(mockSecret));

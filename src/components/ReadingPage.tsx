@@ -22,7 +22,12 @@ function atLine(root: HTMLElement, line: number) {
     r = spans.length - 1;
   while (l < r) {
     const mid = (l + r) >> 1;
-    if (spans[mid].getBoundingClientRect().bottom - root.getBoundingClientRect().top < line) l = mid + 1;
+    if (
+      (spans[mid].closest(".rd-line") ?? spans[mid]).getBoundingClientRect().bottom -
+        root.getBoundingClientRect().top <
+      line
+    )
+      l = mid + 1;
     else r = mid;
   }
   return spans[l];

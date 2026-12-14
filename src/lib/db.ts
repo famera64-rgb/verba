@@ -1,3 +1,4 @@
+import {checkedTranslation,withTranslations} from "./reading-text";
 import { AsyncLocalStorage } from "node:async_hooks";
 import fs from "node:fs";
 import path from "node:path";
@@ -26,7 +27,7 @@ export const DB_DIR = process.env.VERBA_DATA_DIR || path.join(process.cwd(), "da
 const DB_PATH = path.join(DB_DIR, "verba.db");
 const USERS_DB_DIR = path.join(DB_DIR, "users");
 
-const SCHEMA_VERSION = 11;
+const SCHEMA_VERSION = 12;
 
 declare global {
   var __verbaDb: DatabaseSync | undefined;
@@ -265,6 +266,8 @@ function initSchema(db: DatabaseSync) {
   for (const column of ["thread_title", "updated_at"]) {
     if (!qaColumns.some(c => c.name === column)) db.exec("ALTER TABLE qa_history ADD COLUMN " + column + " TEXT");
   }
+  if (!db.prepare("PRAGMA table_info(articles)").all().some(c=>c.name==="translation_json"))
+    db.exec("ALTER TABLE articles ADD COLUMN translation_json TEXT");
   if (!db.prepare("PRAGMA table_info(articles)").all().some(c=>c.name==="reading_position"))
     db.exec("ALTER TABLE articles ADD COLUMN reading_position TEXT");
   if (!db.prepare("PRAGMA table_info(sentence_notes)").all().some(c=>c.name==="note_scope"))
@@ -481,6 +484,14 @@ export function mapWordRow(row: Record<string, unknown>): VocabWord {
   };
 }
 
+const seedTranslation=withTranslations(SEED_ARTICLE.content,"技术无处不在的时代，如何建设更有韧性的城市",[
+"随着城市人口不断增长，市政管理者面临的压力越来越大，既要激发经济活力，也要确保环境可持续发展。",
+"有远见的规划者开始借助无处不在的数字传感器和数据分析，优化从自适应交通信号到智能供水网络的日常运行，减少对传统基础设施的依赖。",
+"然而，单靠技术无法缓解气候变化带来的结构性挑战。",
+"酷暑或暴雨来袭时，树荫充足、公园地面透水性好的街区，通常比密布混凝土的街区更有韧性。",
+"因此，批评者认为决策者必须务实地把握平衡，在确实能减少浪费的地方部署智能系统，同时投入充足资金修复生态。",
+"归根结底，未来半个世纪里能蓬勃发展的城市，会把数字创新视为增进人类福祉的工具，而非目的本身。"
+])
 export function mapArticleRow(row: Record<string, unknown>): Article {
   return {
     id: Number(row.id),
@@ -489,6 +500,8 @@ export function mapArticleRow(row: Record<string, unknown>): Article {
     topic: String(row.topic ?? "IELTS"),
     band: String(row.band ?? "Band 7.0"),
     targetWords: safeJsonParse<string[]>(row.target_words_json, []),
+    translation:checkedTranslation(safeJsonParse(row.translation_json,null),String(row.content)) ??
+      (row.source_type==="seed"&&row.content===SEED_ARTICLE.content&&row.title===SEED_ARTICLE.title?seedTranslation:undefined),
     position: safeJsonParse<Article["position"]>(row.reading_position, undefined),
     sourceType: (row.source_type as Article["sourceType"]) ?? "ai",
     createdAt: String(row.created_at ?? ""),

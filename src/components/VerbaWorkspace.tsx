@@ -518,6 +518,7 @@ export function VerbaWorkspace() {
                 }}
               >
                 <ReadingGrammarLab
+                  account={authUser?.id??0}
                   readingNote={readingNote}
                   clearReadingNote={() => setReadingNote(null)}
                   speechRate={speechRate}

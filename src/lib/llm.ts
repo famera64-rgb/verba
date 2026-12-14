@@ -46,37 +46,63 @@ export async function callLLM(
     maxTokens?: number;
     jsonMode?: boolean;
     providerOverride?: ProviderConfig;
+    requireComplete?: boolean;
+    onPartial?: (text: string) => void;
   },
 ): Promise<string> {
   const cfg = options?.providerOverride ?? getActiveProviderConfig();
   const client = createClientForProvider(cfg);
 
+  let received = false;
   try {
-    const completion = await client.chat.completions.create({
+    const params = {
       model: cfg.model,
       messages,
       temperature: options?.temperature ?? 0.65,
       max_tokens: options?.maxTokens ?? 1600,
-      ...(options?.jsonMode ? { response_format: { type: "json_object" } } : {}),
-    });
-
-    const content = completion.choices[0]?.message?.content;
+      ...(options?.jsonMode ? { response_format: { type: "json_object" as const } } : {}),
+    };
+    let content = "",
+      usage;
+    if (options?.onPartial) {
+      const stream = await client.chat.completions.create(
+        { ...params, stream: true, stream_options: { include_usage: true } },
+        { signal: AbortSignal.timeout(45000) },
+      );
+      let complete = false;
+      for await (const chunk of stream) {
+        if (chunk.choices[0]?.finish_reason === "stop") complete = true;
+        if (chunk.usage) usage = chunk.usage;
+        const piece = chunk.choices[0]?.delta.content;
+        if (piece) {
+          received = true;
+          content += piece;
+          options.onPartial(content);
+        }
+      }
+      if (options.requireComplete && !complete)
+        throw new LLMConfigError("回答中断，请重试", "PROVIDER_ERROR");
+    } else {
+      const completion = await client.chat.completions.create(params);
+      content = completion.choices[0]?.message?.content ?? "";
+      usage = completion.usage;
+    }
     if (!content) {
       throw new LLMConfigError("模型返回为空，请重试。", "PROVIDER_ERROR");
     }
 
     // Record real token usage & prompt cache hits (OpenAI / DeepSeek compatible)
-    if (completion.usage) {
-      const usageAny = completion.usage as unknown as Record<string, unknown>;
+    if (usage) {
+      const usageAny = usage as unknown as Record<string, unknown>;
       const details = usageAny.prompt_tokens_details as Record<string, unknown> | undefined;
       const cachedTokens = Number(usageAny.prompt_cache_hit_tokens ?? details?.cached_tokens ?? 0);
       recordLLMUsage({
         provider: cfg.id,
         model: cfg.model,
-        promptTokens: completion.usage.prompt_tokens ?? 0,
-        completionTokens: completion.usage.completion_tokens ?? 0,
+        promptTokens: usage.prompt_tokens ?? 0,
+        completionTokens: usage.completion_tokens ?? 0,
         cachedTokens,
-        totalTokens: completion.usage.total_tokens ?? 0,
+        totalTokens: usage.total_tokens ?? 0,
       });
     }
 
@@ -85,7 +111,15 @@ export async function callLLM(
     if (err instanceof LLMConfigError) throw err;
     const msg = err instanceof Error ? err.message : "调用大模型接口失败，请检查配置。";
     // Retry once without response_format if the provider rejects json_object
-    if (options?.jsonMode && msg.toLowerCase().includes("response_format")) {
+    if (
+      !received &&
+      options?.jsonMode &&
+      (msg.toLowerCase().includes("response_format") ||
+        (options.onPartial &&
+          err instanceof OpenAI.APIError &&
+          [400, 422].includes(err.status ?? 0) &&
+          /stream/i.test(msg)))
+    ) {
       const retry = await client.chat.completions
         .create({
           model: cfg.model,

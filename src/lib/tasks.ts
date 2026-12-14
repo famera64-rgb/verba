@@ -1,4 +1,5 @@
 export const taskKinds = {
+  translation: ["reading", "文章翻译", "查看译文"],
   article: ["reading", "AI 短文", "查看文章"],
   book: ["vocab", "专属词书", "查看词书"],
   qa: ["qa", "AI 问答", "查看回答"],
@@ -18,6 +19,7 @@ export type Task = {
 };
 
 export function taskKind(path: string, body: Record<string, unknown>): TaskKind | undefined {
+  if (path === "/api/articles/translate") return "translation";
   if (path === "/api/articles/generate") return "article";
   if (path === "/api/wordbooks/ai-test" && body.action !== "get_quiz") return "book";
   if (path === "/api/qa/history" && body.askAI) return "qa";

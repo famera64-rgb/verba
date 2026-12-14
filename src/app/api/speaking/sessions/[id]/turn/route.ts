@@ -1,14 +1,10 @@
+import { saveTurn, cleanFeedback, generateTurn } from "@/lib/speaking-turn";
+import { FREE_CHAT_TOPIC } from "@/lib/speaking-presets";
 import { withTask } from "@/lib/task-server";
 import { NextRequest, NextResponse } from "next/server";
-import {
-  getDb,
-  incrementDailyLog,
-  mapSpeakingMessageRow,
-  mapSpeakingSessionRow,
-} from "@/lib/db";
+import { getDb, mapSpeakingMessageRow, mapSpeakingSessionRow } from "@/lib/db";
 import {
   buildDemoSpeakingTurn,
-  callLLM,
   extractJSON,
   hasConfiguredActiveProvider,
   LLMConfigError,
@@ -18,10 +14,7 @@ import type { SpeakingFeedback } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
-export async function POST(
-  req: NextRequest,
-  context: { params: Promise<{ id: string }> }
-) {
+export async function POST(req: NextRequest, context: { params: Promise<{ id: string }> }) {
   return withTask(req, async () => {
     try {
       const { id } = await context.params;
@@ -44,20 +37,18 @@ export async function POST(
       const isPractice = body.practiceMode === "practice";
 
       const db = getDb();
-      const sessionRow = db
-        .prepare("SELECT * FROM speaking_sessions WHERE id = ?")
-        .get(sessionId) as Record<string, unknown> | undefined;
+      const sessionRow = db.prepare("SELECT * FROM speaking_sessions WHERE id = ?").get(sessionId) as
+        Record<string, unknown> | undefined;
 
       if (!sessionRow) {
         return NextResponse.json({ error: "会话不存在" }, { status: 404 });
       }
 
       const session = mapSpeakingSessionRow(sessionRow);
-      if(session.practiceMode==="live")return NextResponse.json({error:"请在 Live 中继续练习"},{status:409})
+      if (session.practiceMode === "live")
+        return NextResponse.json({ error: "请在 Live 中继续练习" }, { status: 409 });
       const historyRows = db
-        .prepare(
-          "SELECT * FROM speaking_messages WHERE session_id = ? ORDER BY id ASC"
-        )
+        .prepare("SELECT * FROM speaking_messages WHERE session_id = ? ORDER BY id ASC")
         .all(sessionId) as Record<string, unknown>[];
       const history = historyRows.map(mapSpeakingMessageRow);
 
@@ -68,9 +59,7 @@ export async function POST(
       let scriptCompleted = false;
 
       const matchedPreset =
-        isPractice && session.mode === "free"
-          ? matchScenarioByTopic(session.topic)
-          : undefined;
+        isPractice && session.mode === "free" ? matchScenarioByTopic(session.topic) : undefined;
 
       if (matchedPreset && matchedPreset.script.length > 0) {
         const userTurnCount = history.filter((m) => m.role === "user").length;
@@ -128,13 +117,18 @@ export async function POST(
           content: m.content,
         }));
 
-        const hasTargetWords =
-          session.mode === "daily_vocab" && session.targetWords.length > 0;
-        const raw = await callLLM(
-          [
-            {
-              role: "system",
-              content: `${persona.stylePrompt}
+        const hasTargetWords = session.mode === "daily_vocab" && session.targetWords.length > 0;
+        const chat = session.mode === "free" && session.topic === FREE_CHAT_TOPIC;
+        const result = await generateTurn(sessionId, userText, chat && !isPractice, cefr.temperature, [
+          {
+            role: "system",
+            content:
+              chat && isPractice
+                ? `${persona.stylePrompt}
+Conduct a natural English conversation at ${cefr.value}. ${cefr.strictRules}
+Reply to the latest utterance in English (${cefr.replyLimit}), ending with one follow-up question.
+Return ONLY JSON {"reply":"English reply","replyZh":"简洁中文翻译","feedback":{"suggestedReply":"A natural first-person answer to your NEW question (${cefr.suggestedReplyLimit})","suggestedReplyZh":"示范回答的中文翻译"}}.`
+                : `${persona.stylePrompt}
 You are conducting a dual-track spoken English conversation with a Chinese learner.
 
 Learner Target Level: ${cefr.value} (${cefr.promptHint})
@@ -149,10 +143,10 @@ CRITICAL DUAL-TRACK DESIGN:
    - Catch grammar, tense, article, preposition, or unnatural phrasing errors ONLY if they actually exist in this latest utterance. NEVER invent errors or quote previous turns. If there are no errors, return grammarNotes: [].
    - Provide a crisp ${cefr.value} idiomatic upgrade ("bandUpgrade") WITH Chinese translation ("expressionZh").
    - Provide 2 natural "nativeAlternatives" (each with "en" and "zh" Chinese translation).
-   - ${isPractice ? `IMPORTANT (Practice Mode ON): Provide "suggestedReply" (${cefr.suggestedReplyLimit}) and "suggestedReplyZh". "suggestedReply" MUST directly answer the exact follow-up question you just asked in "reply", matching ${cefr.value} difficulty and the "${session.topic}" scenario. NEVER repeat or paraphrase what the learner just said!` : 'Leave suggestedReply and suggestedReplyZh as empty strings.'}
-   - ${hasTargetWords ? `Detect which words from [${session.targetWords.join(", ")}] (including inflections) the learner used in this turn.` : 'Return usedTargetWords as an empty array [].'}
+   - ${isPractice ? `IMPORTANT (Practice Mode ON): Provide "suggestedReply" (${cefr.suggestedReplyLimit}) and "suggestedReplyZh". "suggestedReply" MUST directly answer the exact follow-up question you just asked in "reply", matching ${cefr.value} difficulty and the "${session.topic}" scenario. NEVER repeat or paraphrase what the learner just said!` : "Leave suggestedReply and suggestedReplyZh as empty strings."}
+   - ${hasTargetWords ? `Detect which words from [${session.targetWords.join(", ")}] (including inflections) the learner used in this turn.` : "Return usedTargetWords as an empty array []."}
 
-Return ONLY valid JSON matching this exact schema:
+Return ONLY valid JSON. Emit reply first, then replyZh, then feedback, in this exact order:
 {
   "reply": "Natural English conversational reply (${cefr.replyLimit}) + 1 clear follow-up question",
   "replyZh": "reply 的简洁中文翻译",
@@ -182,12 +176,12 @@ Return ONLY valid JSON matching this exact schema:
     "encouragement": "一句话中文具体表扬或下一轮小建议"
   }
 }`,
-            },
-            ...recentTurns,
-            { role: "user", content: userText },
-          ],
-          { jsonMode: true, temperature: cefr.temperature, maxTokens: 2600 }
-        );
+          },
+          ...recentTurns,
+          { role: "user", content: userText },
+        ]);
+        if (typeof result !== "string") return NextResponse.json(result);
+        const raw = result;
 
         let parsed: {
           reply?: string;
@@ -207,19 +201,18 @@ Return ONLY valid JSON matching this exact schema:
           parsed = {
             reply: replyMatch
               ? replyMatch[1].replace(/\\"/g, '"').replace(/\\n/g, "\n")
-              : raw.replace(/```[\s\S]*?```/g, "").replace(/[{}"]/g, "").trim(),
-            replyZh: replyZhMatch
-              ? replyZhMatch[1].replace(/\\"/g, '"').replace(/\\n/g, "\n")
-              : "",
+              : raw
+                  .replace(/```[\s\S]*?```/g, "")
+                  .replace(/[{}"]/g, "")
+                  .trim(),
+            replyZh: replyZhMatch ? replyZhMatch[1].replace(/\\"/g, '"').replace(/\\n/g, "\n") : "",
           };
         }
 
         reply =
           parsed.reply?.trim() ||
           "I'm doing great, thanks for asking! What would you like to talk about today?";
-        replyZh =
-          parsed.replyZh?.trim() ||
-          (parsed.reply ? "" : "我很好，谢谢关心！今天你想聊点什么？");
+        replyZh = parsed.replyZh?.trim() || (parsed.reply ? "" : "我很好，谢谢关心！今天你想聊点什么？");
         feedback = parsed.feedback ?? {
           hasError: false,
           corrected: userText,
@@ -235,77 +228,29 @@ Return ONLY valid JSON matching this exact schema:
           encouragement: "继续保持流畅输出！",
         };
 
-        // Anti-hallucination guard: filter out any grammarNote whose `original`
-        // does not actually appear in this turn's `userText` (prevents LLM inventing/quoting past turns).
-        if (Array.isArray(feedback.grammarNotes) && feedback.grammarNotes.length > 0) {
-          const norm = (s: string) =>
-            s
-              .toLowerCase()
-              .replace(/[^a-z0-9'\s]/g, " ")
-              .replace(/\s+/g, " ")
-              .trim();
-          const normUser = norm(userText);
-          feedback.grammarNotes = feedback.grammarNotes.filter((note) => {
-            const orig = norm(note?.original ?? "");
-            return orig.length > 0 && normUser.includes(orig);
-          });
-          if (feedback.grammarNotes.length === 0) {
-            feedback.hasError = false;
-          }
-        }
-
-        const lower = userText.toLowerCase();
-        const detected = new Set<string>(
-          (feedback.usedTargetWords ?? []).map((w) => w.toLowerCase())
-        );
-        for (const tw of session.targetWords) {
-          const stem = tw.toLowerCase().slice(0, Math.max(4, tw.length - 1));
-          if (lower.includes(tw.toLowerCase()) || lower.includes(stem)) {
-            detected.add(tw);
-          }
-        }
-        feedback.usedTargetWords = Array.from(detected);
+        if (chat && isPractice) {
+          if (!feedback.suggestedReply?.trim() || !parsed.reply?.trim())
+            throw Error("未能生成跟读示范，请重试");
+          feedback = {
+            hasError: false,
+            corrected: userText,
+            grammarNotes: [],
+            bandUpgrade: { expression: "", reason: "", estimatedBand: cefr.value },
+            usedTargetWords: [],
+            encouragement: "",
+            suggestedReply: feedback.suggestedReply,
+            suggestedReplyZh: feedback.suggestedReplyZh,
+          };
+        } else feedback = cleanFeedback(feedback, userText, session.targetWords);
       }
-
-      const userInsert = db
-        .prepare(
-          `INSERT INTO speaking_messages (session_id, role, content, feedback_json)
-           VALUES (?, 'user', ?, ?)`
-        )
-        .run(sessionId, userText, JSON.stringify(feedback));
-
-      const aiInsert = db
-        .prepare(
-          `INSERT INTO speaking_messages (session_id, role, content, reply_zh)
-           VALUES (?, 'assistant', ?, ?)`
-        )
-        .run(sessionId, reply, replyZh);
-
-      db.prepare(
-        "UPDATE speaking_sessions SET review_json=NULL, updated_at = datetime('now') WHERE id = ?"
-      ).run(sessionId);
-
-      incrementDailyLog("speaking_turns", 1);
-
-      const userMsgRow = db
-        .prepare("SELECT * FROM speaking_messages WHERE id = ?")
-        .get(Number(userInsert.lastInsertRowid)) as Record<string, unknown>;
-      const aiMsgRow = db
-        .prepare("SELECT * FROM speaking_messages WHERE id = ?")
-        .get(Number(aiInsert.lastInsertRowid)) as Record<string, unknown>;
-
       return NextResponse.json({
-        userMessage: mapSpeakingMessageRow(userMsgRow),
-        assistantMessage: mapSpeakingMessageRow(aiMsgRow),
+        ...saveTurn(sessionId, userText, { reply, replyZh }, feedback),
         isDemo,
         scriptCompleted,
       });
     } catch (err) {
       if (err instanceof LLMConfigError && err.code === "NO_API_KEY") {
-        return NextResponse.json(
-          { error: err.message, code: "NO_API_KEY" },
-          { status: 400 }
-        );
+        return NextResponse.json({ error: err.message, code: "NO_API_KEY" }, { status: 400 });
       }
       const msg = err instanceof Error ? err.message : "口语对话请求失败";
       return NextResponse.json({ error: msg }, { status: 500 });

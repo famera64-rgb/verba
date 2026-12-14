@@ -61,6 +61,7 @@ export interface DictionaryHit {
 
 export interface ReadingPosition { paragraph: number; sentence: number; fraction: number; progress: number; updated: number }
 export interface Article {
+  translation?: import("./reading-text").Bilingual;
   position?: ReadingPosition;
   id: number;
   title: string;
@@ -210,6 +211,7 @@ export interface SpeakingSession {
 }
 
 export interface SpeakingMessage {
+  coachState?: "pending" | "failed";
   id: number;
   sessionId: number;
   role: "user" | "assistant";

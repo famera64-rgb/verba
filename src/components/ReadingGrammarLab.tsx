@@ -3,6 +3,9 @@ import { Phonetic } from "./ui/Phonetic";
 import { MessageField, VerbaSearch } from "./ui/VerbaFields";
 import { useTaskTarget, useMediaBoundary } from "./TaskProvider";
 import { ReadingShelf, NoteShelf, wordCount } from "./ReadingShelf";
+import { readingLines } from "@/lib/reading-text";
+import { VerbaToggle } from "./ui/VerbaToggle";
+import { ReadingLine, TranslationMenu, TranslationControl, useBilingual } from "./BilingualReader";
 import { ReadingPage } from "./ReadingPage";
 import { VerbaSegmented } from "./ui/VerbaMotion";
 import { WordSearch } from "./ui/WordSearch";
@@ -43,10 +46,18 @@ import { pauseSpeaking, resumeSpeaking, speakEnglish, stopSpeaking } from "@/lib
 import type { Article, SentenceNote } from "@/lib/types";
 import { ActionError } from "./ui/VerbaConfirm";
 import { useToast } from "./ToastProvider";
-import { FormattedAIText } from "./ui/FormattedAIText";
+import {
+  Discussion,
+  ReadingWait,
+  ReadingPanel,
+  usePanelMemory,
+  useSentenceLink,
+} from "./ReadingDiscussion";
+import { useReadingQuestions, threadKey } from "./useReadingQuestions";
 import { VerbaSelect } from "./ui/VerbaSelect";
 
 interface ReadingGrammarLabProps {
+  account: number;
   readingNote: number | null;
   clearReadingNote: () => void;
   speechRate: number;
@@ -60,12 +71,6 @@ interface ReadingGrammarLabProps {
   onReaderModeChange?: (isReader: boolean) => void;
 }
 
-function splitIntoSentences(paragraph: string): string[] {
-  const matches = paragraph.match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g);
-  if (!matches) return [paragraph];
-  return matches.map((s) => s.trim()).filter(Boolean);
-}
-
 const QUICK_GRAMMAR_QUESTIONS = [
   "为什么这里用这个时态/语态？",
   "主从句怎么快速断句理解？",
@@ -74,7 +79,9 @@ const QUICK_GRAMMAR_QUESTIONS = [
 ];
 
 export function ReadingGrammarLab({
-  readingNote, clearReadingNote,
+  account,
+  readingNote,
+  clearReadingNote,
   plan,
   speechRate,
   accent,
@@ -124,7 +131,7 @@ export function ReadingGrammarLab({
   const [audioPaused, setAudioPaused] = useState(false);
   const [rateOverride, setRateOverride] = useState<{ base: number; rate: number } | null>(null);
   const audioRate = rateOverride?.base === speechRate ? rateOverride.rate : speechRate;
-  const [readingSentence, setReadingSentence] = useState<string | null>(null);
+  const [readingSentence, setReadingSentence] = useState<number | null>(null);
   const readingSessionRef = useRef(0);
   const readingIndexRef = useRef(0);
 
@@ -149,15 +156,24 @@ export function ReadingGrammarLab({
 
   // Follow-up Q&A on selected sentence
   const [questions, setQuestions] = useState<Record<string, string>>({});
-  const questionKey = JSON.stringify([activeArticleId, selectedSentence]);
+  const questionKey = threadKey(activeArticleId, selectedSentence);
   const qaInput = questions[questionKey] ?? "";
   const setQaInput = (text: React.SetStateAction<string>) =>
     setQuestions((prev) => ({
       ...prev,
       [questionKey]: typeof text === "function" ? text(prev[questionKey] ?? "") : text,
     }));
-  const answerEnd = useRef<HTMLDivElement>(null);
-  const [qaBusy, setQaBusy] = useState(false);
+  const currentThread = useRef(questionKey);
+  React.useLayoutEffect(() => {
+    currentThread.current = questionKey;
+  }, [questionKey]);
+  const memory = usePanelMemory();
+  const link = useSentenceLink(
+    articleBodyRef,
+    panelOpen && panelTab === "current" ? selectedSentence : null,
+  );
+  const analyses = useRef(new Map<string, Promise<SentenceNote | null>>());
+  const noteSequence = useRef(0);
 
   // Instant word lookup floating card (pinnable & draggable)
   const [lookupResult, setLookupResult] = useState<{
@@ -218,6 +234,7 @@ export function ReadingGrammarLab({
   }, [pushToast]);
 
   const fetchBookmarkedNotes = useCallback(async () => {
+    const seq = ++noteSequence.current;
     try {
       const [bookmarkedRes, allRes] = await Promise.all([
         apiFetch("/api/grammar/notes?bookmarked=1"),
@@ -225,6 +242,7 @@ export function ReadingGrammarLab({
       ]);
       const bookmarkedData = (await bookmarkedRes.json()) as { notes: SentenceNote[] };
       const allData = (await allRes.json()) as { notes: SentenceNote[] };
+      if (seq !== noteSequence.current) return;
       setBookmarkedNotes(bookmarkedData.notes ?? []);
       setAllNotes(allData.notes ?? []);
     } catch {
@@ -232,13 +250,31 @@ export function ReadingGrammarLab({
     }
   }, []);
 
-  const showReadingTarget = async (task: {target: string | null; kind: string}) => {
+  const activeArticle = articles.find((a) => a.id === activeArticleId) ?? articles[0] ?? null;
+
+  const sourceText = activeArticle?.content,
+    translation = activeArticle?.translation;
+  const lines = useMemo(
+    () => (sourceText ? readingLines(sourceText, translation) : []),
+    [sourceText, translation],
+  );
+  const bilingual = useBilingual(account, activeArticle, articleBodyRef, (article) => {
+    setArticles((prev) =>
+      prev.map((item) => (item.id === article.id ? { ...item, translation: article.translation } : item)),
+    );
+  });
+  React.useLayoutEffect(() => {
+    bilingual.restore();
+  });
+  const showReadingTarget = async (task: { target: string | null; kind: string }) => {
     if (!task.target) return;
     const ticket = ++subject.current;
     await fetchArticles();
     if (ticket !== subject.current) return;
     setGenOpen(false);
-    if (task.kind === "article") {
+    if (task.kind === "article" || task.kind === "translation") {
+      bilingual.reset();
+      if (task.kind === "translation") bilingual.choose("dual");
       setActiveArticleId(Number(task.target));
       setFocus(undefined);
       setPanelOpen(false);
@@ -269,7 +305,9 @@ export function ReadingGrammarLab({
     clearReadingNote();
     setNotesDrawerOpen(false);
     setPasteOpen(false);
-    void showReadingTarget({ target: String(id), kind: "analysis" }).catch(() => pushToast("无法打开原文", "error"));
+    void showReadingTarget({ target: String(id), kind: "analysis" }).catch(() =>
+      pushToast("无法打开原文", "error"),
+    );
   });
   useEffect(() => {
     if (!visible || !readingNote) return;
@@ -318,7 +356,7 @@ export function ReadingGrammarLab({
     }
     readingIndexRef.current = idx;
     const current = sentences[idx];
-    setReadingSentence(current);
+    setReadingSentence(idx);
     speakEnglish(current, {
       accent,
       rate,
@@ -331,11 +369,7 @@ export function ReadingGrammarLab({
 
   const startArticleAudio = (rate = audioRate, fromIndex = 0) => {
     if (!activeArticle) return;
-    const sentences = activeArticle.content
-      .split(/\n+/)
-      .map((p) => p.trim())
-      .filter(Boolean)
-      .flatMap((p) => splitIntoSentences(p));
+    const sentences = lines.flat().map((line) => line.en);
     if (sentences.length === 0) return;
 
     const sessionId = ++readingSessionRef.current;
@@ -403,13 +437,13 @@ export function ReadingGrammarLab({
     });
   }, [articles, librarySourceFilter, libraryBandFilter, librarySearch]);
 
-  const activeArticle = articles.find((a) => a.id === activeArticleId) ?? articles[0] ?? null;
-
+  const [translateImport, setTranslateImport] = useState(false);
   const historyNotes = allNotes.filter(
     (n) => (n.articleId === activeArticle?.id) === (historyScope === "here"),
   );
   function openArticle(art: Article, n?: SentenceNote) {
     stopArticleAudio();
+    bilingual.reset();
     setActiveArticleId(art.id);
     setSelectedSentence(n && !n.wholeArticle ? n.sentence : null);
     setActiveNote(n ?? allNotes.find((note) => note.wholeArticle && note.articleId === art.id) ?? null);
@@ -439,207 +473,98 @@ export function ReadingGrammarLab({
     return new RegExp(`\\b(${escaped.join("|")})(?:s|es|ed|d|ing)?\\b`, "gi");
   })();
 
-  const analyzeSentence = async (
-    sentence: string,
-    demoMode = false,
-    forceRefresh = false,
-  ): Promise<SentenceNote | null> => {
+  const { pending, send } = useReadingQuestions(questionKey, (key, note) => {
+    if (currentThread.current === key) setActiveNote(note);
+    setAllNotes((prev) => [note, ...prev.filter((n) => n.id !== note.id)].slice(0, 50));
+    void fetchBookmarkedNotes();
+  });
+  const qaBusy = !!pending && !pending.error;
+  async function analyzeSentence(sentence: string, demoMode = false) {
+    if (!activeArticle) return null;
+    const key = threadKey(activeArticle.id, sentence);
     setPanelOpen(true);
     setPanelTab("current");
     setSelectedSentence(sentence);
     setAnalysisError("");
-    const owner = subject.current;
-    setActiveNote(null);
+    const ticket = subject.current;
+    const cached = allNotes.find(
+      (n) => n.articleId === activeArticle.id && !n.wholeArticle && n.sentence === sentence,
+    );
+    setActiveNote(cached ?? null);
+    if (cached) return cached;
     setAnalyzing(true);
-    try {
-      const res = await apiFetch("/api/grammar/analyze", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          articleId: activeArticle?.id ?? null,
-          sentence,
-          context: activeArticle?.content ?? "",
-          demoMode,
-          forceRefresh,
-        }),
-      });
-      const data = (await res.json()) as {
-        note?: SentenceNote;
-        error?: string;
-        code?: string;
-        isDemo?: boolean;
-      };
-      if (owner !== subject.current) return null;
-      if (!res.ok) {
-        if (data.code === "NO_API_KEY") {
-          setActiveNote(null);
-          setAnalysisError("demo");
-          pushToast("AI 服务暂未启用，可先用演示模式体验", "info", {
-            label: "演示解析",
-            onClick: () => {
-              if (subject.current === owner) void analyzeSentence(sentence, true);
-            },
-          });
-        } else {
-          setAnalysisError(data.error ?? "解析失败");
-        }
-        return null;
-      }
-      if (data.note) {
-        if (owner === subject.current) setActiveNote(data.note);
-        void fetchBookmarkedNotes();
-        onDataChanged();
-        return data.note;
-      }
-      return null;
-    } catch {
-      if (owner === subject.current) setAnalysisError("网络异常，解析失败");
-      return null;
-    } finally {
-      if (owner === subject.current) setAnalyzing(false);
-    }
-  };
-
-  // Listen to unified GlobalSelectionPopover handoff ("verba:reading-ask")
-  useEffect(() => {
-    const onReadingAsk = (e: Event) => {
-      const detail = (e as CustomEvent<{ sentence: string; question?: string }>).detail;
-      if (!detail?.sentence || !visible || readingView !== "reader") return;
-      setPanelOpen(true);
-      setPanelTab("current");
-      void (async () => {
-        const note = await analyzeSentence(detail.sentence);
-        if (!note && detail.question) {
-          const key = JSON.stringify([activeArticleId, detail.sentence]);
-          setQuestions((prev) => ({ ...prev, [key]: prev[key] || detail.question || "" }));
-        }
-        if (note && detail.question?.trim()) {
-          setQaBusy(true);
-          try {
-            const owner = subject.current;
-            const res = await apiFetch("/api/grammar/ask", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                noteId: note.id,
-                question: detail.question.trim(),
-                context: activeArticle?.content ?? "",
-              }),
-            });
-            const data = (await res.json()) as { note?: SentenceNote; error?: string };
-            if (res.ok && data.note) {
-              if (owner === subject.current) setActiveNote(data.note);
-              void fetchBookmarkedNotes();
-            } else if (owner === subject.current) {
-              const key = JSON.stringify([activeArticleId, detail.sentence]);
-              setQuestions((prev) => ({ ...prev, [key]: prev[key] || detail.question || "" }));
-              pushToast(data.error ?? "提问未完成，请重试", "error");
-            }
-          } finally {
-            setQaBusy(false);
-          }
-        }
-      })();
-    };
-    window.addEventListener("verba:reading-ask", onReadingAsk);
-    return () => window.removeEventListener("verba:reading-ask", onReadingAsk);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeArticle, visible, readingView]);
-
-  const handleAskFromPopover = async (e?: React.FormEvent) => {
-    e?.preventDefault();
-    if (!selectionPopover) return;
-    const excerpt = selectionPopover.text;
-    const question = popoverQuestion.trim();
-    setSelectionPopover(null);
-    setPopoverQuestion("");
-    window.getSelection()?.removeAllRanges();
-    setPanelOpen(true);
-
-    const note = await analyzeSentence(excerpt);
-    if (note && question) {
-      setQaBusy(true);
-      try {
-        const owner = subject.current;
-        const res = await apiFetch("/api/grammar/ask", {
+    let task = analyses.current.get(key);
+    if (!task) {
+      task = (async () => {
+        const res = await apiFetch("/api/grammar/analyze", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            noteId: note.id,
-            question,
-            context: activeArticle?.content ?? "",
+            articleId: activeArticle.id,
+            sentence,
+            context: activeArticle.content,
+            demoMode,
           }),
         });
-        const data = (await res.json()) as { note?: SentenceNote; error?: string };
-        if (res.ok && data.note) {
-          if (owner === subject.current) setActiveNote(data.note);
-        } else if (data.error) {
-          pushToast(data.error, "error");
-        }
-      } finally {
-        setQaBusy(false);
-      }
-    }
-  };
-
-  const handleAskFollowUp = async (questionText?: string, demoMode = false) => {
-    const q = (questionText ?? qaInput).trim();
-    if (!q || qaBusy) return;
-    setQaBusy(true);
-    setQaInput("");
-    let answered = false;
-    try {
-      let targetNote = activeNote;
-      if (!targetNote && selectedSentence) {
-        targetNote = await analyzeSentence(selectedSentence, demoMode);
-        if (!targetNote) return;
-      }
-      if (!activeArticle) return;
-      const owner = subject.current;
-      const res = await apiFetch("/api/grammar/ask", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          noteId: targetNote?.id,
-          articleId: activeArticle.id,
-          question: q,
-          context: activeArticle?.content ?? "",
-          demoMode,
-        }),
-      });
-      const data = (await res.json()) as {
-        note?: SentenceNote;
-        error?: string;
-        code?: string;
-      };
-      if (!res.ok) {
-        if (data.code === "NO_API_KEY") {
-          pushToast("AI 服务暂未启用，可先试用演示追问", "info", {
-            label: "演示回复",
-            onClick: () => {
-              if (subject.current === owner) void handleAskFollowUp(q, true);
-            },
-          });
-        } else {
-          pushToast(data.error ?? "追问失败", "error");
-        }
-        return;
-      }
-      if (data.note) {
-        answered = true;
+        const data = await res.json();
+        if (!res.ok || !data.note)
+          throw Error(data.code === "NO_API_KEY" ? "demo" : data.error || "解析失败");
         void fetchBookmarkedNotes();
-        if (owner === subject.current) {
-          setActiveNote(data.note);
-          requestAnimationFrame(() => {
-            if (owner === subject.current) answerEnd.current?.scrollIntoView({ block: "nearest" });
-          });
-        }
-      }
-    } finally {
-      if (!answered) setQaInput((prev) => prev || q);
-      setQaBusy(false);
+        onDataChanged();
+        return data.note as SentenceNote;
+      })().finally(() => analyses.current.delete(key));
+      analyses.current.set(key, task);
     }
-  };
+    try {
+      const note = await task;
+      if (ticket === subject.current) setActiveNote(note);
+      return note;
+    } catch (error) {
+      if (ticket === subject.current)
+        setAnalysisError(error instanceof Error ? error.message : "解析失败");
+      return null;
+    } finally {
+      if (ticket === subject.current) setAnalyzing(false);
+    }
+  }
+  function handleAskFollowUp(questionText?: string, demo = false) {
+    const q = (questionText ?? qaInput).trim();
+    if (!activeArticle || !q || qaBusy || analyzing) return;
+    if (!questionText) setQaInput("");
+    void send(
+      activeArticle.id,
+      selectedSentence,
+      q,
+      () =>
+        selectedSentence && !activeNote
+          ? analyzeSentence(selectedSentence, demo)
+          : Promise.resolve(activeNote),
+      demo,
+    );
+  }
+  function askExcerpt(sentence: string, question?: string) {
+    if (!activeArticle) return;
+    const note = analyzeSentence(sentence);
+    if (question?.trim()) void send(activeArticle.id, sentence, question.trim(), () => note);
+  }
+  const onReadingAsk = React.useEffectEvent((event: Event) => {
+    const detail = (event as CustomEvent<{ sentence: string; question?: string }>).detail;
+    if (visible && readingView === "reader" && detail?.sentence)
+      askExcerpt(detail.sentence, detail.question);
+  });
+  useEffect(() => {
+    const listen = (event: Event) => onReadingAsk(event);
+    window.addEventListener("verba:reading-ask", listen);
+    return () => window.removeEventListener("verba:reading-ask", listen);
+  }, []);
+  function handleAskFromPopover(e: React.FormEvent) {
+    e.preventDefault();
+    if (!selectionPopover) return;
+    askExcerpt(selectionPopover.text, popoverQuestion);
+    setSelectionPopover(null);
+    setPopoverQuestion("");
+    window.getSelection()?.removeAllRanges();
+  }
 
   const handleToggleBookmark = async () => {
     if (!activeNote) return;
@@ -768,7 +693,11 @@ export function ReadingGrammarLab({
         }
         onDataChanged();
         pushToast(
-          data.isDemo ? "已生成演示短文（服务启用后可实时定制）" : "AI 已为你生成专属雅思语境短文！",
+          !data.article.translation
+            ? "英文已保存，打开文章后可补充翻译"
+            : data.isDemo
+              ? "已生成双语演示短文"
+              : "已生成双语短文",
           "success",
         );
       }
@@ -796,11 +725,15 @@ export function ReadingGrammarLab({
       if (data.article) {
         setArticles((prev) => [data.article!, ...prev]);
         openArticle(data.article);
+        if (translateImport) void bilingual.translate(data.article, "dual");
         setPasteOpen(false);
         setPasteTitle("");
         setPasteContent("");
         onDataChanged();
-        pushToast("文章已导入，切换到点句模式即可解析", "success");
+        pushToast(
+          translateImport ? "英文已导入，正在生成中文" : "文章已导入，切换到点句模式即可解析",
+          "success",
+        );
       } else pushToast("导入失败，请检查正文后重试", "error");
     } catch {
       pushToast("网络异常，请重试", "error");
@@ -947,7 +880,11 @@ export function ReadingGrammarLab({
                   ]}
                 />
                 <div style={{ position: "relative", width: 200 }}>
-                  <VerbaSearch placeholder="搜索标题、主题或目标词…" value={librarySearch} onChange={setLibrarySearch} />
+                  <VerbaSearch
+                    placeholder="搜索标题、主题或目标词…"
+                    value={librarySearch}
+                    onChange={setLibrarySearch}
+                  />
                 </div>
               </div>
             </div>
@@ -1035,6 +972,22 @@ export function ReadingGrammarLab({
               </div>
 
               <h2 className="article-title">{activeArticle.title}</h2>
+              {bilingual.active === "dual" && (
+                <div className="rd-zh-title" data-hidden={bilingual.hidden}>
+                  {activeArticle.translation?.titleZh}
+                </div>
+              )}
+              {!activeArticle.translation && bilingual.job?.error && (
+                <div className="rd-retry" role="status">
+                  {bilingual.job.error}
+                  <button
+                    className="btn btn-secondary btn-sm"
+                    onClick={() => void bilingual.translate(activeArticle, bilingual.job!.mode)}
+                  >
+                    重试翻译
+                  </button>
+                </div>
+              )}
 
               {activeArticle.targetWords.length > 0 && (
                 <div
@@ -1072,52 +1025,62 @@ export function ReadingGrammarLab({
 
               {/* Interactive Paragraphs & Sentences (supports mouse drag selection popover) */}
               <div
-                data-word-lookup={clickMode === "word"}
+                data-mode={bilingual.active}
                 ref={articleBodyRef}
                 className="article-prose"
                 style={{ fontSize: proseFontSize }}
               >
-                {activeArticle.content
-                  .split(/\n+/)
-                  .map((p) => p.trim())
-                  .filter(Boolean)
-                  .map((paragraph, pIdx) => (
-                    <p key={pIdx}>
-                      {splitIntoSentences(paragraph).map((sentence, sIdx) => {
-                        const isSelected = selectedSentence === sentence;
-                        const isReadingNow = readingSentence === sentence;
-                        return (
-                          <React.Fragment key={`${pIdx}-${sIdx}`}>
-                            <span
-                              data-sentence={pIdx + "-" + sIdx}
-                              className={`sentence-span ${isSelected ? "selected" : ""}`}
-                              style={
-                                isReadingNow
-                                  ? {
-                                      background: "var(--accent-soft)",
-                                      boxShadow: "0 0 0 3px var(--accent-soft)",
-                                      borderRadius: 6,
-                                    }
-                                  : undefined
+                {lines.map((paragraph, pIdx) => (
+                  <p key={pIdx}>
+                    {paragraph.map(({ en: sentence, zh, index }, sIdx) => {
+                      const isSelected = selectedSentence === sentence;
+                      const isReadingNow = readingSentence === index;
+                      return (
+                        <ReadingLine
+                          key={index}
+                          reader={bilingual}
+                          index={index}
+                          zh={zh}
+                          playing={isReadingNow}
+                        >
+                          <span
+                            data-word-lookup={clickMode === "word"}
+                            data-sentence={pIdx + "-" + sIdx}
+                            className={`sentence-span ${isSelected ? "selected" : ""}`}
+                            style={
+                              isReadingNow
+                                ? {
+                                    background: "var(--accent-soft)",
+                                    boxShadow: "0 0 0 3px var(--accent-soft)",
+                                    borderRadius: 6,
+                                  }
+                                : undefined
+                            }
+                            onClick={(e) => {
+                              // Ignore click if user just dragged to select text
+                              const sel = window.getSelection();
+                              if (sel && !sel.isCollapsed && sel.toString().trim().length >= 2) {
+                                return;
                               }
-                              onClick={() => {
-                                // Ignore click if user just dragged to select text
-                                const sel = window.getSelection();
-                                if (sel && !sel.isCollapsed && sel.toString().trim().length >= 2) {
-                                  return;
-                                }
-                                if (clickMode === "sentence") {
-                                  void analyzeSentence(sentence);
-                                }
-                              }}
-                            >
-                              {renderSentenceTokens(sentence)}
-                            </span>{" "}
-                          </React.Fragment>
-                        );
-                      })}
-                    </p>
-                  ))}
+                              if (clickMode === "sentence") {
+                                const el = e.currentTarget;
+                                const box = el.getBoundingClientRect();
+                                el.style.setProperty(
+                                  "--rd-origin",
+                                  ((e.clientX - box.left) / Math.max(box.width, 1)) * 100 + "%",
+                                );
+                                void analyzeSentence(sentence);
+                              }
+                            }}
+                          >
+                            {renderSentenceTokens(sentence)}
+                          </span>
+                          {bilingual.active === "english" ? " " : null}
+                        </ReadingLine>
+                      );
+                    })}
+                  </p>
+                ))}
               </div>
 
               {/* End of Article Prose */}
@@ -1252,9 +1215,14 @@ export function ReadingGrammarLab({
                       />
                     </div>
                   )}
-                  <div
-                    className="grammar-panel-scroll"
-                    key={panelTab + historyScope + (activeNote?.id ?? selectedSentence ?? "")}
+                  <ReadingPanel
+                    key={panelTab === "history" ? "history-" + historyScope : questionKey}
+                    scope={panelTab === "history" ? "history-" + historyScope : questionKey}
+                    visible={visible}
+                    ready={!analyzing}
+                    memory={memory}
+                    pending={panelTab === "current" ? pending : undefined}
+                    count={panelTab === "current" ? (activeNote?.chatHistory.length ?? 0) : 0}
                   >
                     {panelTab === "current" && selectedSentence && (
                       <div className="rd-context">
@@ -1343,7 +1311,7 @@ export function ReadingGrammarLab({
                           ))}
                         </div>
                       )
-                    ) : !selectedSentence && !activeNote ? (
+                    ) : !selectedSentence && !activeNote && !pending ? (
                       <div style={{ padding: "36px 12px", textAlign: "center" }}>
                         <div
                           style={{
@@ -1407,10 +1375,7 @@ export function ReadingGrammarLab({
                         >
                           {selectedSentence}
                         </div>
-                        <div className="ai-shiny-text">
-                          <Sparkles size={15} style={{ color: "var(--accent-text)" }} />
-                          AI 正在深度拆解句子结构与语法逻辑...
-                        </div>
+                        <ReadingWait label="正在分析句子结构…" />
                         <div className="shimmer" style={{ height: 76 }} />
                         <div className="shimmer" style={{ height: 110 }} />
                       </div>
@@ -1501,19 +1466,28 @@ export function ReadingGrammarLab({
                                   主干拆解 SKELETON
                                 </div>
                                 <div className="skeleton-grid">
-                                  <div className="skeleton-box">
+                                  <div
+                                    className="skeleton-box"
+                                    {...link(activeNote.analysis.skeleton.subject)}
+                                  >
                                     <div className="skeleton-label">主语 S</div>
                                     <div style={{ fontSize: 13, fontWeight: 650 }}>
                                       {activeNote.analysis.skeleton.subject}
                                     </div>
                                   </div>
-                                  <div className="skeleton-box">
+                                  <div
+                                    className="skeleton-box"
+                                    {...link(activeNote.analysis.skeleton.verb)}
+                                  >
                                     <div className="skeleton-label">谓语 V</div>
                                     <div style={{ fontSize: 13, fontWeight: 650 }}>
                                       {activeNote.analysis.skeleton.verb}
                                     </div>
                                   </div>
-                                  <div className="skeleton-box">
+                                  <div
+                                    className="skeleton-box"
+                                    {...link(activeNote.analysis.skeleton.objectOrComplement)}
+                                  >
                                     <div className="skeleton-label">宾/表 O</div>
                                     <div style={{ fontSize: 13, fontWeight: 650 }}>
                                       {activeNote.analysis.skeleton.objectOrComplement}
@@ -1533,6 +1507,7 @@ export function ReadingGrammarLab({
                                     {activeNote.analysis.clauses.map((c, idx) => (
                                       <div
                                         key={idx}
+                                        {...link(c.segment)}
                                         style={{
                                           padding: "10px 12px",
                                           borderRadius: 11,
@@ -1669,32 +1644,26 @@ export function ReadingGrammarLab({
                                 </button>
                               ))}
                             </div>
-
-                            {activeNote.chatHistory.length > 0 && (
-                              <div
-                                style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 4 }}
-                              >
-                                {activeNote.chatHistory.map((turn, idx) => (
-                                  <div key={idx} className={`qa-bubble ${turn.role}`}>
-                                    {turn.role === "assistant" ? (
-                                      <FormattedAIText text={turn.content} />
-                                    ) : (
-                                      turn.content
-                                    )}
-                                  </div>
-                                ))}
-                                <div ref={answerEnd} />
-                              </div>
-                            )}
                           </div>
                         </motion.div>
                       )
                     )}
-                  </div>
+                    {panelTab === "current" && (
+                      <Discussion
+                        turns={activeNote?.chatHistory ?? []}
+                        pending={pending}
+                        retry={handleAskFollowUp}
+                        history={() => {
+                          void fetchBookmarkedNotes();
+                          setPanelTab("history");
+                        }}
+                      />
+                    )}
+                  </ReadingPanel>
 
                   {/* Sticky Bottom Follow-up Input Footer (always available in Current tab) */}
                   {panelTab === "current" && (
-                    <div className="reading-pane-right-footer">
+                    <div className="reading-pane-right-footer rd-composer">
                       <form
                         onSubmit={(e) => {
                           e.preventDefault();
@@ -1704,6 +1673,7 @@ export function ReadingGrammarLab({
                       >
                         <MessageField
                           rows={1}
+                          aria-label="阅读追问"
                           className="input vb-message"
                           onKeyDown={(e) => {
                             if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
@@ -1726,7 +1696,7 @@ export function ReadingGrammarLab({
                           style={{ width: 42, height: 42, flexShrink: 0 }}
                           aria-label="发送追问"
                         >
-                          {qaBusy ? <Loader2 size={16} className="spin" /> : <Send size={16} />}
+                          <Send size={16} />
                         </button>
                       </form>
                     </div>
@@ -1736,6 +1706,9 @@ export function ReadingGrammarLab({
             </AnimatePresence>
 
             {/* Bottom-Left Glassmorphism Expandable Floating Dock */}
+            {dockOpen && visible && bilingual.menu && (
+              <TranslationMenu reader={bilingual} article={activeArticle} />
+            )}
             <div className="notion-floating-dock" role="toolbar" aria-label="阅读悬浮工具栏">
               <motion.button
                 whileTap={{ scale: 0.94 }}
@@ -1746,7 +1719,10 @@ export function ReadingGrammarLab({
                   background: dockOpen ? "rgba(16,18,20,0.06)" : "var(--accent)",
                   color: dockOpen ? "var(--ink-primary)" : "var(--accent-ink)",
                 }}
-                onClick={() => setDockOpen((prev) => !prev)}
+                onClick={() => {
+                  bilingual.setMenu(false);
+                  setDockOpen((prev) => !prev);
+                }}
                 aria-label={dockOpen ? "收起工具栏" : "展开阅读工具栏"}
                 data-tip=""
               >
@@ -1769,6 +1745,7 @@ export function ReadingGrammarLab({
                       overflow: "hidden",
                     }}
                   >
+                    <TranslationControl reader={bilingual} />
                     <button
                       type="button"
                       className={`dock-icon-btn ${panelOpen ? "active" : ""}`}
@@ -2445,6 +2422,14 @@ export function ReadingGrammarLab({
                   />
                 </div>
                 <div style={{ display: "flex", justifyContent: "flex-end", gap: 8 }}>
+                  <label className="rd-import-zh">
+                    <VerbaToggle
+                      variant="switch"
+                      checked={translateImport}
+                      onChange={(e) => setTranslateImport(e.target.checked)}
+                    />
+                    同时生成中文翻译
+                  </label>
                   <button type="button" className="btn btn-secondary" onClick={() => setPasteOpen(false)}>
                     取消
                   </button>

@@ -1,3 +1,4 @@
+import { generatedText, withTranslations, type Pair } from "@/lib/reading-text";
 import { withTask } from "@/lib/task-server";
 import { plan } from "@/lib/study";
 import { NextRequest, NextResponse } from "next/server";
@@ -38,12 +39,26 @@ export async function POST(req: NextRequest) {
 
       if (!hasConfiguredActiveProvider() && body.demoMode) {
         const demo = buildDemoArticle(targetWords, topic, band);
+        const translation = withTranslations(demo.content, "重新思考" + topic + " · " + band + " 视角", [
+          "数字平台日益普及，教育者和政策制定者面临一个紧迫问题：如何在跟上快速变化的同时，培养深入、独立的判断力？",
+          "许多分析人士指出，除非基本习惯也随之变化，否则仅仅采用新工具并不能自动带来可持续的进步。",
+          "为减轻信息过载带来的意外弊端，有远见的组织正围绕清晰的目标和刻意练习重新设计工作流程。",
+          "他们鼓励团队精简日常任务，把更多精力留给深入思考，而不再一味奖励速度。",
+          "当人们学会在创新与务实之间取得平衡，技术就能从干扰源转变为推动长期成长的可靠动力。",
+        ]);
         const res = db
           .prepare(
-            `INSERT INTO articles (title, content, topic, band, target_words_json, source_type)
-           VALUES (?, ?, ?, ?, ?, 'ai')`,
+            `INSERT INTO articles (title, content, topic, band, target_words_json, translation_json, source_type)
+           VALUES (?, ?, ?, ?, ?, ?, 'ai')`,
           )
-          .run(demo.title, demo.content, topic, band, JSON.stringify(targetWords));
+          .run(
+            demo.title,
+            demo.content,
+            topic,
+            band,
+            JSON.stringify(targetWords),
+            JSON.stringify(translation) ?? null,
+          );
         incrementDailyLog("articles_read", 1);
         const created = db
           .prepare("SELECT * FROM articles WHERE id = ?")
@@ -70,31 +85,37 @@ Target vocabulary to naturally include (use the exact word or close inflection o
 Guidelines:
 - Include varied IELTS-grade grammar structures (relative clauses, participle clauses, concession clauses, parallel structures) so the learner can study grammar in context.
 - Keep sentences crisp, natural, and idiomatic — never forced.
-- Separate paragraphs with double newlines (\\n\\n).
+- Use one array per paragraph, one pair per sentence. Translate every sentence and the title faithfully into natural Simplified Chinese.
 
 Return ONLY JSON:
 {
   "title": "compelling academic/editorial English title",
-  "content": "complete passage with paragraph breaks"
+  "titleZh":"中文标题", "paragraphs":[[{"en":"One complete English sentence.","zh":"一句完整的英文句子。"}]]
 }`,
           },
         ],
-        { jsonMode: true, temperature: 0.75, maxTokens: 1200 },
+        { jsonMode: true, temperature: 0.75, maxTokens: 1600 + length * 6 },
       );
 
-      const parsed = extractJSON<{ title: string; content: string }>(raw);
-      if (!parsed.content?.trim()) throw Error("未生成正文，请重试");
+      const parsed = extractJSON<{
+        title: string;
+        content?: string;
+        titleZh?: string;
+        paragraphs?: Pair[][];
+      }>(raw);
+      const { content, translation } = generatedText(parsed);
       const res = db
         .prepare(
-          `INSERT INTO articles (title, content, topic, band, target_words_json, source_type)
-         VALUES (?, ?, ?, ?, ?, 'ai')`,
+          `INSERT INTO articles (title, content, topic, band, target_words_json, translation_json, source_type)
+         VALUES (?, ?, ?, ?, ?, ?, 'ai')`,
         )
         .run(
           parsed.title?.trim() || `${topic} (${band})`,
-          parsed.content?.trim() || "",
+          content,
           topic,
           band,
           JSON.stringify(targetWords),
+          JSON.stringify(translation) ?? null,
         );
 
       incrementDailyLog("articles_read", 1);

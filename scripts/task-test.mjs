@@ -10,9 +10,83 @@ import { DatabaseSync } from "node:sqlite";
 const dir = mkdtempSync(resolve(".next", "test-tasks-"));
 const gate = Promise.withResolvers();
 const started = Promise.withResolvers();
+const firstFeedback = Promise.withResolvers();
+const readingGate = Promise.withResolvers();
+let streams = 0;
 let calls = 0;
+let translations = 0;
+const translating = Promise.withResolvers(),
+  translated = Promise.withResolvers();
 const mock = createServer(async (req, res) => {
-  for await (const chunk of req) void chunk;
+  let text = "";
+  for await (const chunk of req) text += chunk;
+  const body = JSON.parse(text);
+  if (body.messages[0].content.startsWith("Translate each text")) {
+    translations++;
+    translating.resolve();
+    await translated.promise;
+    const items = JSON.parse(body.messages.at(-1).content);
+    const lines = items.map(({ id, text }) => ({ id, zh: "译文" + text })).reverse();
+    if (items.some((item) => item.text === "Incomplete")) lines.pop();
+    res.setHeader("Content-Type", "application/json");
+    res.end(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ lines }) } }] }));
+    return;
+  }
+  if (!body.stream && body.messages.at(-1).content === "read aloud") {
+    assert.ok(body.messages[0].content.includes("suggestedReply"));
+    assert.ok(!body.messages[0].content.includes("nativeAlternatives"));
+    res.setHeader("Content-Type", "application/json");
+    res.end(
+      JSON.stringify({
+        choices: [
+          {
+            message: {
+              content: JSON.stringify({
+                reply: "What next?",
+                replyZh: "然后呢？",
+                feedback: { suggestedReply: "Let's continue." },
+              }),
+            },
+          },
+        ],
+      }),
+    );
+    return;
+  }
+  if (body.stream && body.messages.at(-1).content.startsWith("reader-")) {
+    const test = body.messages.at(-1).content;
+    res.writeHead(200, { "Content-Type": "text/event-stream" });
+    const write = (content, finish_reason = null) =>
+      res.write(
+        "data: " +
+          JSON.stringify({ choices: [{ index: 0, delta: { content }, finish_reason }] }) +
+          "\n\n",
+      );
+    write("第一段");
+    if (test === "reader-normal") await readingGate.promise;
+    if (test !== "reader-cut") write("回答", "stop");
+    res.end("data: [DONE]\n\n");
+    return;
+  }
+  if (body.stream) {
+    const seq = ++streams;
+    const input = body.messages.at(-1).content;
+    res.writeHead(200, { "Content-Type": "text/event-stream" });
+    const send = (content) =>
+      res.write("data: " + JSON.stringify({ choices: [{ index: 0, delta: { content } }] }) + "\n\n");
+    const data = JSON.stringify({
+      reply: 'He said "hi" ' + seq,
+      replyZh: "你好",
+      feedback: { corrected: input, grammarNotes: [], usedTargetWords: [] },
+    });
+    const split = data.indexOf('"feedback"');
+    send(data.slice(0, 13));
+    send(data.slice(13, split));
+    if (seq === 1) await firstFeedback.promise;
+    if (seq !== 3) send(data.slice(split));
+    res.end("data: [DONE]\n\n");
+    return;
+  }
   calls++;
   started.resolve();
   await gate.promise;
@@ -20,7 +94,18 @@ const mock = createServer(async (req, res) => {
   res.end(
     JSON.stringify({
       choices: [
-        { message: { content: JSON.stringify({ title: "Task test", content: "One result." }) } },
+        {
+          message: {
+            content: JSON.stringify({
+              title: "Task test",
+              titleZh: "双语测试",
+              paragraphs: [
+                [{ en: "One result.", zh: "一个结果。" }],
+                [{ en: "Second.", zh: "第二句。" }],
+              ],
+            }),
+          },
+        },
       ],
     }),
   );
@@ -85,6 +170,8 @@ try {
   const result = await pending;
   assert.equal(result.status, 201);
   const article = (await result.json()).article;
+  assert.equal(article.content, "One result.\n\nSecond.");
+  assert.equal(article.translation.paragraphs[1][0].zh, "第二句。");
   assert.deepEqual(await tasks(a), [{ id, kind: "article", state: "done", target: String(article.id) }]);
   await api(b, "tasks", { ids: [id] }, undefined, "PATCH");
   assert.equal((await tasks(a)).length, 1);
@@ -95,6 +182,141 @@ try {
   const db = new DatabaseSync(resolve(dir, "verba.db"));
   db.exec("UPDATE background_tasks SET started=started-360000,seen=0,state='running'");
   assert.equal((await tasks(a))[0].state, "unknown");
+  const ask = (question) =>
+    fetch("http://127.0.0.1:" + port + "/api/grammar/ask", {
+      method: "POST",
+      headers: { cookie: a, Accept: "application/x-ndjson", "Content-Type": "application/json" },
+      body: JSON.stringify({ articleId: article.id, question }),
+    });
+  const firstAnswer = await ask("reader-normal");
+  const stream = firstAnswer.body.pipeThrough(new TextDecoderStream()).getReader();
+  const start = (await stream.read()).value;
+  assert.match(start, /第一段/);
+  assert.equal((await ask("reader-normal")).status, 409);
+  assert.equal(
+    db.prepare("SELECT count(*) n FROM sentence_notes WHERE article_id=?").get(article.id).n,
+    0,
+  );
+  readingGate.resolve();
+  let events = start;
+  for (;;) {
+    const next = await stream.read();
+    if (next.done) break;
+    events += next.value;
+  }
+  const last = JSON.parse(events.trim().split("\n").at(-1));
+  assert.equal(last.result.note.chatHistory.at(-1).content, "第一段回答");
+  const cut = await (await ask("reader-cut")).text();
+  assert.match(cut, /回答中断/);
+  assert.equal(
+    JSON.parse(
+      db.prepare("SELECT chat_history_json FROM sentence_notes WHERE article_id=?").get(article.id)
+        .chat_history_json,
+    ).length,
+    2,
+  );
+  console.log(
+    "PASS · reading deltas before completion, duplicate rejection, incomplete answer discarded",
+  );
+  const session = (
+    await (
+      await api(a, "speaking/sessions", {
+        mode: "free",
+        practiceMode: "free",
+        targetWords: [],
+        topic: "Open Free Chat · Anything on Your Mind",
+      })
+    ).json()
+  ).session;
+  const conversation = "speaking/sessions/" + session.id;
+  async function sendTurn(content) {
+    const res = await api(
+      a,
+      conversation + "/turn",
+      { content, practiceMode: "free" },
+      crypto.randomUUID(),
+    );
+    const data = await res.json();
+    assert.equal(res.status, 200, JSON.stringify(data));
+    return data;
+  }
+  async function checkTurn(message, expected) {
+    const path = conversation + "?coach=" + message.id;
+    for (let i = 0; i < 80; i++) {
+      const saved = (await (await api(a, path)).json()).messages[0];
+      if (saved.coachState !== "pending") {
+        assert.equal(saved.feedback?.corrected ?? saved.coachState, expected);
+        return;
+      }
+      await new Promise((r) => setTimeout(r, 40));
+    }
+    assert.fail("feedback did not settle");
+  }
+  const first = await sendTurn("first");
+  assert.equal(first.userMessage.coachState, "pending");
+  assert.equal(first.assistantMessage.content, 'He said "hi" 1');
+  assert.equal((await api(a, "backup", { version: 1, words: [] })).status, 409);
+  const second = await sendTurn("second");
+  await checkTurn(second.userMessage, "second");
+  firstFeedback.resolve();
+  await checkTurn(first.userMessage, "first");
+  const third = await sendTurn("third");
+  await checkTurn(third.userMessage, "failed");
+  assert.equal(streams, 3);
+  const saved = (await (await api(a, conversation)).json()).messages;
+  assert.equal(saved.filter((m) => m.role === "user").length, 3);
+  assert.equal(saved.at(-1).content, third.assistantMessage.content);
+  console.log("PASS · early reply, overlapping feedback, recovery and truncated response");
+  for (const [topic, scripted] of [
+    ["Open Free Chat · Anything on Your Mind", false],
+    ["Ordering a coffee at a cozy neighborhood café", true],
+  ]) {
+    const created = await (
+      await api(a, "speaking/sessions", {
+        mode: "free",
+        topic,
+        practiceMode: "practice",
+        targetWords: [],
+      })
+    ).json();
+    const next = await (
+      await api(a, "speaking/sessions/" + created.session.id + "/turn", {
+        practiceMode: "practice",
+        content: "read aloud",
+      })
+    ).json();
+    assert.ok(next.userMessage.feedback.suggestedReply);
+    assert.equal(next.userMessage.feedback.suggestedReply === "Let's continue.", !scripted);
+    assert.equal(next.userMessage.coachState, undefined);
+  }
+  assert.equal(streams, 3);
+  assert.equal(calls, 1);
+  const translate = (cookie, articleId) => api(cookie, "articles/translate", { articleId });
+  const imported = async (title) =>
+    (await (await api(a, "articles", { title, content: "Dr. Park paid $3.50. Why?\nYes." })).json())
+      .article;
+  const legacy = await imported("Old");
+  assert.equal((await translate(b, legacy.id)).status, 404);
+  const pendingTranslation = translate(a, legacy.id);
+  await translating.promise;
+  assert.equal((await translate(a, legacy.id)).status, 409);
+  translated.resolve();
+  const bilingual = (await (await pendingTranslation).json()).article;
+  assert.equal(bilingual.translation.paragraphs[0][0].en, "Dr. Park paid $3.50.");
+  assert.equal(bilingual.translation.paragraphs[0][1].zh, "译文Why?");
+  assert.equal(bilingual.translation.paragraphs[1][0].zh, "译文Yes.");
+  assert.deepEqual(
+    (await (await translate(a, legacy.id)).json()).article.translation,
+    bilingual.translation,
+  );
+  assert.equal(translations, 1);
+  const invalid = await imported("Incomplete");
+  assert.equal((await translate(a, invalid.id)).status, 502);
+  assert.equal(
+    db.prepare("SELECT translation_json FROM articles WHERE id=?").get(invalid.id).translation_json,
+    null,
+  );
+  console.log("PASS · 双语生成、句子编号、重复请求、跨账号及译文缺失");
   db.close();
   console.log("PASS · 任务状态、并发去重、恢复互斥、账号隔离、已读与超时核对");
 } finally {
