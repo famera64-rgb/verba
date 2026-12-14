@@ -4,5 +4,5 @@ import { validateSessionConfig } from "./src/lib/session-policy";
 
 export default function config(phase: string): NextConfig {
   if (phase === PHASE_PRODUCTION_SERVER) validateSessionConfig();
-  return { serverExternalPackages: ["node:sqlite"] };
+  return { serverExternalPackages: ["node:sqlite","ws"] };
 }

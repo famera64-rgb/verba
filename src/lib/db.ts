@@ -26,7 +26,7 @@ export const DB_DIR = process.env.VERBA_DATA_DIR || path.join(process.cwd(), "da
 const DB_PATH = path.join(DB_DIR, "verba.db");
 const USERS_DB_DIR = path.join(DB_DIR, "users");
 
-const SCHEMA_VERSION = 10;
+const SCHEMA_VERSION = 11;
 
 declare global {
   var __verbaDb: DatabaseSync | undefined;
@@ -284,6 +284,7 @@ function initSchema(db: DatabaseSync) {
   if (!colNames.has("cefr_level")) {
     db.exec("ALTER TABLE speaking_sessions ADD COLUMN cefr_level TEXT NOT NULL DEFAULT 'B2'");
   }
+  if (!colNames.has("review_json")) db.exec("ALTER TABLE speaking_sessions ADD COLUMN review_json TEXT");
   if (!colNames.has("practice_mode")) {
     db.exec("ALTER TABLE speaking_sessions ADD COLUMN practice_mode TEXT NOT NULL DEFAULT 'practice'");
   }
@@ -291,6 +292,7 @@ function initSchema(db: DatabaseSync) {
   const msgCols = db
     .prepare("PRAGMA table_info(speaking_messages)")
     .all() as Array<{ name: string }>;
+  if (!msgCols.some((c) => c.name === "live_order")) db.exec("ALTER TABLE speaking_messages ADD COLUMN live_order INTEGER");
   if (!msgCols.some((c) => c.name === "audio_url")) {
     db.exec("ALTER TABLE speaking_messages ADD COLUMN audio_url TEXT");
   }
@@ -526,7 +528,8 @@ export function mapSpeakingSessionRow(
     articleId: row.article_id ? Number(row.article_id) : null,
     personaId: String(row.persona_id || "anna"),
     cefrLevel: String(row.cefr_level || "B2"),
-    practiceMode: row.practice_mode === "free" ? "free" : "practice",
+    review: row.review_json ? String(row.review_json) : null,
+    practiceMode: row.practice_mode === "live" ? "live" : row.practice_mode === "free" ? "free" : "practice",
     createdAt: String(row.created_at ?? ""),
     updatedAt: String(row.updated_at ?? ""),
     messageCount:

@@ -206,6 +206,32 @@ export const SPEAKING_PERSONAS: SpeakingPersona[] = [
   },
 ];
 
+// Live has its own catalog. Never pass these Omni voices to the Edge TTS player.
+export const LIVE_PERSONAS: SpeakingPersona[] = [
+  {
+    id: "live-aiden", name: "Aiden", accent: "en-US", voice: "Aiden",
+    role: "美式口语", tagline: "自然闲聊 · 日常美式表达", initials: "AI",
+    avatarUrl: "/avatars/live-aiden.svg", avatarBg: "#214c48",
+    simliFaceId: "a36d66df-a23d-4569-996b-d0e990019857",
+    stylePrompt: "Speak with a natural General American accent. Use everyday American vocabulary, spelling and idioms. Be relaxed and curious.",
+  },
+  {
+    id: "live-mione", name: "Mione", accent: "en-GB", voice: "Mione",
+    role: "英式口语", tagline: "从容交流 · 地道英式表达", initials: "MI",
+    avatarUrl: "/avatars/live-mione.svg", avatarBg: "#364668",
+    simliFaceId: "14c60d62-6ebf-424d-b626-1f4f91c33b04",
+    stylePrompt: "Speak with a natural contemporary British English accent from southern England. Use British vocabulary, spelling and idioms. Be warm and thoughtful.",
+  },
+];
+
+export function getLivePersona(id?: string | null): SpeakingPersona {
+  const chosen = LIVE_PERSONAS.find(p => p.id === id);
+  if (chosen) return chosen;
+  // Pre-split sessions used the practice catalog. Preserve their stored IDs.
+  const old = SPEAKING_PERSONAS.find(p => p.id === id);
+  return LIVE_PERSONAS.find(p => p.accent === old?.accent) ?? LIVE_PERSONAS[0];
+}
+
 export const SPEAKING_SCENARIOS: SpeakingScenario[] = [
   // ── A1–A2 基础入门 ──────────────────────────────────────────────────────────
   {

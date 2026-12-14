@@ -19,6 +19,7 @@ import type { PersonalSettings, Article, DashboardData, SpeakingMode, VocabWord 
 import { AuthGate, type AuthUserInfo } from "./AuthGate";
 import { DailyOverview } from "./DailyOverview";
 import { GlobalDictBadge } from "./GlobalDictBadge";
+import { VerbaLogo } from "./ui/VerbaLogo";
 import { GlobalSelectionPopover } from "./GlobalSelectionPopover";
 import { QANotesStudio } from "./QANotesStudio";
 import { ReadingGrammarLab } from "./ReadingGrammarLab";
@@ -249,7 +250,7 @@ export function VerbaWorkspace() {
           {/* Desktop Persistent Sidebar */}
           <aside className="sidebar" aria-label="主导航">
             <div className="brand-header">
-              <div className="brand-mark">V</div>
+              <VerbaLogo size={34} />
               <div>
                 <div className="brand-title">Verba</div>
                 <div className="brand-sub">English Context Studio</div>

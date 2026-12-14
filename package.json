@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start --keepAliveTimeout 65000",
     "lint": "eslint",
+    "speech:prepare": "node --experimental-strip-types scripts/prepare-speech.mjs",
     "test:accounts": "node scripts/account-test.mjs",
     "test:tasks": "node scripts/task-test.mjs",
     "test:study": "node --experimental-strip-types scripts/study-test.mjs",
@@ -22,12 +23,14 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "simli-client": "^3.2.0",
+    "ws": "8.23.1",
     "yauzl": "3.4.0"
   },
   "devDependencies": {
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/ws": "^8.18.2",
     "@types/yauzl": "3.4.0",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",

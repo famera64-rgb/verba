@@ -53,6 +53,7 @@ export async function POST(
       }
 
       const session = mapSpeakingSessionRow(sessionRow);
+      if(session.practiceMode==="live")return NextResponse.json({error:"请在 Live 中继续练习"},{status:409})
       const historyRows = db
         .prepare(
           "SELECT * FROM speaking_messages WHERE session_id = ? ORDER BY id ASC"
@@ -281,7 +282,7 @@ Return ONLY valid JSON matching this exact schema:
         .run(sessionId, reply, replyZh);
 
       db.prepare(
-        "UPDATE speaking_sessions SET updated_at = datetime('now') WHERE id = ?"
+        "UPDATE speaking_sessions SET review_json=NULL, updated_at = datetime('now') WHERE id = ?"
       ).run(sessionId);
 
       incrementDailyLog("speaking_turns", 1);

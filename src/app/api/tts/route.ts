@@ -1,8 +1,10 @@
-import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
 import { MsEdgeTTS, OUTPUT_FORMAT } from "msedge-tts";
+import { DB_DIR } from "@/lib/db";
+import { catalog } from "@/lib/speech-catalog";
+import { ensureClip, speechKey } from "@/lib/speech-library";
 
 import { speechCache as CACHE_DIR, trimSpeechCache } from "@/lib/storage-maintenance";
 
@@ -41,7 +43,21 @@ export async function GET(req: NextRequest) {
       requestedVoice && ALLOWED_VOICES.has(requestedVoice)
         ? requestedVoice
         : (VOICE_MAP[accent] ?? VOICE_MAP["en-GB"]);
-    const hash = crypto.createHash("sha256").update(`${voice}:${text}`).digest("hex");
+    const hash = speechKey(voice, text);
+
+    // 0. Permanent fixed speech library hit (never evicted, silence-trimmed & loudnorm-mastered)
+    const fixedClip = catalog.get(hash);
+    if (fixedClip) {
+      const fixedBuf = await ensureClip(DB_DIR, fixedClip);
+      return new NextResponse(new Uint8Array(fixedBuf), {
+        status: 200,
+        headers: {
+          "Content-Type": "audio/mpeg",
+          "Cache-Control": "public, max-age=31536000, immutable",
+          "X-TTS-Cache": "FIXED",
+        },
+      });
+    }
 
     if (!fs.existsSync(CACHE_DIR)) {
       fs.mkdirSync(CACHE_DIR, { recursive: true });

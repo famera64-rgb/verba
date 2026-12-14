@@ -10,6 +10,7 @@ import "./dictionary.css";
 import "./library.css";
 import "./reading.css";
 import "./qa.css";
+import "./speaking.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],

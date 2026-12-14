@@ -202,7 +202,8 @@ export interface SpeakingSession {
   articleId: number | null;
   personaId?: string;
   cefrLevel?: string;
-  practiceMode?: "practice" | "free";
+  practiceMode?: "practice" | "free" | "live";
+  review?: string | null;
   createdAt: string;
   updatedAt: string;
   messageCount?: number;

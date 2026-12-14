@@ -1,8 +1,10 @@
 import {cleanupRecordings} from "@/lib/recordings";
 import { withUserDb } from "@/lib/auth";
+import {calls} from "@/lib/live-settings";
 import { NextRequest, NextResponse } from "next/server";
 import {
   getDb,
+  currentOwner,
   mapSpeakingMessageRow,
   mapSpeakingSessionRow,
 } from "@/lib/db";
@@ -28,7 +30,7 @@ export async function GET(
 
     const msgRows = db
       .prepare(
-        "SELECT * FROM speaking_messages WHERE session_id = ? ORDER BY id ASC"
+        "SELECT * FROM speaking_messages WHERE session_id = ? ORDER BY COALESCE(live_order,id),id"
       )
       .all(Number(id)) as Record<string, unknown>[];
 
@@ -48,6 +50,8 @@ export async function DELETE(
     const sessionId = Number(id);
     const db = getDb();
 
+    if(calls.get(currentOwner())?.session===sessionId)
+      return NextResponse.json({error:"请先结束 Live 通话。"},{status:409})
     db.prepare("DELETE FROM speaking_sessions WHERE id = ?").run(sessionId);
     cleanupRecordings();
     return NextResponse.json({ ok: true });

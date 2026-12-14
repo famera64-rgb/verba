@@ -2,7 +2,7 @@
 import { MessageField, WelcomeText } from "./ui/VerbaFields";
 import { useModuleActive, useTaskTarget, useMediaBoundary } from "./TaskProvider";
 import Image from "next/image";
-import type {SimliAvatarHandle} from "./ui/SimliAvatarStage";
+import { LiveStudio } from "./LiveStudio";
 import { WordSearch } from "./ui/WordSearch";
 import {WordPicker} from "./ui/WordPicker";
 import type {StudyPlan} from "@/lib/study";
@@ -11,21 +11,23 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUp,
-  Camera,
-  CameraOff,
+  Briefcase,
   Check,
   ChevronDown,
   ChevronUp,
+  Coffee,
+  Compass,
   Loader2,
+  MessageCircle,
   Mic,
   Pencil,
+  Plane,
   Plus,
   Send,
   Sparkles,
   Square,
   Trash2,
-  Video,
-  VideoOff,
+  Users,
   Volume2,
 } from "lucide-react";
 import { apiFetch } from "@/lib/api";
@@ -43,6 +45,8 @@ import {
   FREE_CHAT_SCENARIO_ID,
   FREE_CHAT_TOPIC,
   SPEAKING_PERSONAS,
+  LIVE_PERSONAS,
+  getLivePersona,
   SPEAKING_SCENARIOS,
   getCefrRank,
   getPersonaById,
@@ -59,10 +63,10 @@ import type {
   SpeakingSession,
 } from "@/lib/types";
 import { VerbaToggle } from "./ui/VerbaToggle";
-import { VerbaSegmented } from "./ui/VerbaMotion";
+import { VerbaAnimatedNumber, VerbaSegmented } from "./ui/VerbaMotion";
 import { ActionError } from "./ui/VerbaConfirm";
 import { useToast } from "./ToastProvider";
-import { LivingPortraitStage } from "./ui/LivingPortraitStage";
+import { SpeakingReview } from "./SpeakingReview";
 import { TypingIndicatorBubble } from "./ui/TypingIndicatorBubble";
 import { VerbaActionButton } from "./ui/VerbaActionButton";
 
@@ -127,11 +131,23 @@ export function SpeakingStudio({plan,
   const [newMode] = useState<SpeakingMode>("free");
   const [customTopic, setCustomTopic] = useState("");
   const [creating, setCreating] = useState(false);
-  const [personaId, setPersonaId] = useState("anna");
+  const [practiceTeacher, setPracticeTeacher] = useState(SPEAKING_PERSONAS[0].id);
+  const [liveTeacher, setLiveTeacher] = useState(LIVE_PERSONAS[0].id);
   const [previewingPersonaId, setPreviewingPersonaId] = useState<string | null>(null);
 
   const [cefrLevel, setCefrLevel] = useState("B2");
-  const [practiceMode, setPracticeMode] = useState<"practice" | "free">("practice");
+  const [practiceMode, setPracticeMode] = useState<"practice" | "free" | "live">("practice");
+  const [reviewing, setReviewing] = useState(false);
+  const visible=useModuleActive("speaking");
+  const isLive = practiceMode === "live";
+  const personaId = isLive ? liveTeacher : practiceTeacher;
+  const setPersonaId = isLive ? setLiveTeacher : setPracticeTeacher;
+  const restoreTeacher = useCallback((session: SpeakingSession) => {
+    if (session.practiceMode === "live") setLiveTeacher(getLivePersona(session.personaId).id);
+    else setPracticeTeacher(getPersonaById(session.personaId).id);
+    setCefrLevel(session.cefrLevel || "B2");
+    setPracticeMode(session.practiceMode ?? "practice");
+  }, []);
   const [creatorMode, setCreatorMode] = useState<"scenario" | "vocab">(preview ? "vocab" : "scenario");
   const todayCandidateWords=useMemo(()=>plan?.candidates??[],[plan]);
   const [customSelection, saveSelection] = useState<string[]>([]);
@@ -167,7 +183,7 @@ export function SpeakingStudio({plan,
   const retryingTargetRef = useRef<{ msgId: number; refText: string } | null>(null);
   const [simulatingRead, setSimulatingRead] = useState(false);
   const [ghostDockCollapsed, setGhostDockCollapsed] = useState(false);
-  const activePersona = getPersonaById(personaId);
+  const activePersona = isLive ? getLivePersona(personaId) : getPersonaById(personaId);
 
   // Latest suggested reply for Practice Mode Ghost Read-Aloud Bubble (ONLY from the latest user turn, with clean fallback for legacy sessions)
   const [introInProgress, setIntroInProgress] = useState(false);
@@ -251,7 +267,6 @@ export function SpeakingStudio({plan,
   const releaseCaptureRef=useRef<(()=>void)|null>(null);
   const micRun=useRef(0);
   const capture=useRef(0);
-  const visible=useModuleActive("speaking");
   const epoch=useMediaBoundary(visible,releaseMedia);
   const canPlay=useCallback((ticket:number)=>epoch()===ticket && !document.hidden,[epoch]);
 
@@ -280,41 +295,10 @@ export function SpeakingStudio({plan,
     return matched;
   }, [draft, pendingGhostReply]);
 
-  // Video call mode (State A <-> State B) & Voice-synced ghost-to-solid reveal
-  const [videoCallMode, setVideoCallMode] = useState(false);
-  const [stageGreetingKey, setStageGreetingKey] = useState(0);
-  const [cameraOn, setCameraOn] = useState(true);
-  const localVideoRef = useRef<HTMLVideoElement | null>(null);
-  const simliRef = useRef<SimliAvatarHandle | null>(null);
   const [speakingMsgId, setSpeakingMsgId] = useState<number | null>(null);
   const [revealedWordCount, setRevealedWordCount] = useState<number>(9999);
   const revealTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  useEffect(() => {
-    let stream: MediaStream | null = null;
-    const video=localVideoRef.current;
-    let cancelled=false;
-    if (visible && videoCallMode && cameraOn && !document.hidden && typeof navigator !== "undefined" && navigator.mediaDevices?.getUserMedia) {
-      navigator.mediaDevices
-        .getUserMedia({ video: true, audio: false })
-        .then((s) => {
-          if(cancelled||document.hidden){s.getTracks().forEach(t=>t.stop());return}
-          stream = s;
-          if (localVideoRef.current) {
-            localVideoRef.current.srcObject = s;
-          }
-        })
-        .catch(() => {
-          setCameraOn(false);
-        });
-    }
-    return () => {
-      if (stream) {
-        stream.getTracks().forEach((t) => t.stop());
-      }
-      cancelled=true; if(video) video.srcObject=null;
-    };
-  }, [visible, videoCallMode, cameraOn]);
 
   const speakWithSync = useCallback(
     (msgId: number, text: string, onFinished?: () => void) => {
@@ -323,7 +307,6 @@ export function SpeakingStudio({plan,
       // Clicking again while this message is speaking stops playback immediately
       if (speakingMsgId === msgId) {
         stopSpeaking();
-        simliRef.current?.stopAudio();
         if (revealTimerRef.current) {
           clearInterval(revealTimerRef.current);
           revealTimerRef.current = null;
@@ -418,34 +401,9 @@ export function SpeakingStudio({plan,
         });
       };
 
-      // If Simli video is connected, feed 16kHz PCM16 audio directly to Simli for real-time lip-sync!
-      if (videoCallMode && simliRef.current?.isConnected()) {
-        const msPerWord = Math.max(160, Math.round(270 / (speechRate || 1)));
-        void simliRef.current.speakText(cleanText, activePersona.accent || accent).then((ok) => {
-          if(!canPlay(ticket))return;
-          if (ok) {
-            setRevealedWordCount(1);
-            let idx = 1;
-            revealTimerRef.current = setInterval(() => {
-              idx += 1;
-              setRevealedWordCount(idx);
-              if (idx >= words.length && revealTimerRef.current) {
-                clearInterval(revealTimerRef.current);
-                revealTimerRef.current = null;
-              }
-            }, msPerWord);
-            const estMs = Math.max(2000, words.length * msPerWord + 1200);
-            setTimeout(finishReveal, estMs);
-          } else {
-            startAudioClockSpeak();
-          }
-        });
-        return;
-      }
-
       startAudioClockSpeak();
     },
-    [accent, activePersona.accent, activePersona.voice, speakingMsgId, speechRate, videoCallMode, epoch, visible, canPlay]
+    [accent, activePersona.accent, activePersona.voice, speakingMsgId, speechRate, epoch, visible, canPlay]
   );
 
   // Live conversation state
@@ -467,6 +425,25 @@ export function SpeakingStudio({plan,
   // Audio & UX toggles
   const [autoOverride,setAutoOverride]=useState<{base:boolean;value:boolean}|null>(null);
   const autoSpeak=autoOverride?.base===defaultAutoSpeak?autoOverride.value:defaultAutoSpeak;
+  const autoSpeakRef = useRef(autoSpeak);
+  useEffect(() => {
+    autoSpeakRef.current = autoSpeak;
+  }, [autoSpeak]);
+
+  // Early browser preload: warm up the selected preset scenario's first 2 turns before the user clicks Start
+  useEffect(() => {
+    if (activeSession || !autoSpeak || creatorMode !== "scenario") return;
+    if (selectedScenarioId === FREE_CHAT_SCENARIO_ID) return;
+    const sc = getScenarioById(selectedScenarioId);
+    if (!sc) return;
+    const voiceAccent = activePersona.accent || accent;
+    if (sc.opener) {
+      void preloadEnglish(sc.opener, voiceAccent, 4500, activePersona.voice);
+    }
+    if (sc.script[1]?.ai) {
+      void preloadEnglish(sc.script[1].ai, voiceAccent, 4500, activePersona.voice);
+    }
+  }, [accent, activePersona.accent, activePersona.voice, activeSession, autoSpeak, creatorMode, selectedScenarioId]);
 
   // Rolling N+1 audio preload for curated 10-turn Read-Aloud scripts
   useEffect(() => {
@@ -508,7 +485,7 @@ export function SpeakingStudio({plan,
     };
     if (request===owner.current && data.session) {
       setActiveSession(data.session);
-      setPersonaId(data.session.personaId||"anna");setCefrLevel(data.session.cefrLevel||"B2");setPracticeMode(data.session.practiceMode??"practice");
+      restoreTeacher(data.session);
       setMessages(data.messages ?? []);
       setNoKeyPendingText(null);
       // Auto-expand latest user coach card
@@ -519,7 +496,7 @@ export function SpeakingStudio({plan,
         setExpandedCards((prev) => ({ ...prev, [lastUser.id]: true }));
       }
     }
-  }, [cancelIntroSequence]);
+  }, [cancelIntroSequence, restoreTeacher]);
 
   useTaskTarget("speaking",task=>{
     if(task.target)void loadSessionDetail(Number(task.target));
@@ -625,7 +602,7 @@ export function SpeakingStudio({plan,
         // Enter the conversation stage immediately with an empty message list
         setSessions((prev) => [data.session!, ...prev]);
         setActiveSession(data.session);
-      setPersonaId(data.session.personaId||"anna");setCefrLevel(data.session.cefrLevel||"B2");setPracticeMode(data.session.practiceMode??"practice");
+        restoreTeacher(data.session);
         setMessages([]);
         setCustomTopic("");
         setNoKeyPendingText(null);
@@ -638,16 +615,24 @@ export function SpeakingStudio({plan,
         const waitMs = (ms: number) =>
           new Promise<void>((resolve) => setTimeout(resolve, ms));
 
-        // Stage 1: Show typing indicator while greeting MP3 Blob finishes downloading
+        // Stage 1: Wait for greeting/opener MP3 Blob (0ms if already preloaded on welcome screen)
         setIntroTyping(true);
-        await Promise.all([waitMs(420), greetingReady]);
+        const greetingOk = await greetingReady;
         if (introRunIdRef.current !== runId) return;
 
         setIntroTyping(false);
         setMessages([greetingMsg]);
-        setStageGreetingKey((k) => k + 1);
 
-        if (canPlay(ticket) && autoSpeak && greetingMsg.content) {
+        if (!openerMsg) {
+          // Single-message preset scenario: enter immediately without generic self-intro
+          setIntroInProgress(false);
+          if (canPlay(ticket) && autoSpeakRef.current && greetingOk && greetingMsg.content) {
+            speakWithSync(greetingMsg.id, greetingMsg.content);
+          }
+          return;
+        }
+
+        if (canPlay(ticket) && autoSpeakRef.current && greetingOk && greetingMsg.content) {
           await new Promise<void>((resolve) => {
             const safetyTimer = setTimeout(resolve, 6500);
             speakWithSync(greetingMsg.id, greetingMsg.content, () => {
@@ -656,32 +641,28 @@ export function SpeakingStudio({plan,
             });
           });
         } else {
-          await waitMs(580);
+          await waitMs(280);
         }
         if (introRunIdRef.current !== runId) return;
 
-        // Stage 2: Brief natural pause + typing indicator, then reveal topic opener with 0ms audio start
-        if (openerMsg) {
-          setIntroTyping(true);
-          await Promise.all([waitMs(480), openerReady]);
-          if (introRunIdRef.current !== runId) return;
+        // Stage 2: Reveal topic opener once audio is ready (no artificial delay)
+        setIntroTyping(true);
+        const openerOk = await openerReady;
+        if (introRunIdRef.current !== runId) return;
 
-          setIntroTyping(false);
-          setMessages([greetingMsg, openerMsg]);
-          setIntroInProgress(false);
+        setIntroTyping(false);
+        setMessages([greetingMsg, openerMsg]);
+        setIntroInProgress(false);
 
-          if (canPlay(ticket) && autoSpeak && openerMsg.content) {
-            speakWithSync(openerMsg.id, openerMsg.content);
-          }
-        } else {
-          setIntroInProgress(false);
+        if (canPlay(ticket) && autoSpeakRef.current && openerOk && openerMsg.content) {
+          speakWithSync(openerMsg.id, openerMsg.content);
         }
       } finally {
         setCreating(false);
         setPrepStage(null);
       }
     },
-    [epoch,canPlay,accent, activePersona.accent, activePersona.name,activePersona.voice, autoSpeak, cancelIntroSequence, cefrLevel, personaId, practiceMode, pushToast, speakWithSync]
+    [epoch,canPlay,accent, activePersona.accent, activePersona.name,activePersona.voice, autoSpeak, cancelIntroSequence, cefrLevel, personaId, practiceMode, pushToast, speakWithSync, restoreTeacher]
   );
 
   // Handle cross-module launch (from Home or Reading Lab)
@@ -783,10 +764,7 @@ export function SpeakingStudio({plan,
     retryingTargetRef.current=null;
     setRetryingTarget(null);
     stopUserAudioPlayback();
-    simliRef.current?.stopAudio();
     stopSpeaking();
-    setVideoCallMode(false);
-    setCameraOn(false);
     if(revealTimerRef.current)clearInterval(revealTimerRef.current);
     setRevealedWordCount(9999);
     setSpeakingMsgId(null);
@@ -988,6 +966,25 @@ export function SpeakingStudio({plan,
 
     if (!overrideText || content===draft.trim()) setDraft("");
 
+    const optimisticId = activeSession ? -Date.now() : 0;
+    if (activeSession && optimisticId) {
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: optimisticId,
+          sessionId: activeSession.id,
+          role: "user",
+          content,
+          createdAt: new Date().toISOString(),
+        },
+      ]);
+    }
+    const clearOptimistic = () => {
+      if (optimisticId) {
+        setMessages((prev) => prev.filter((m) => m.id !== optimisticId));
+      }
+    };
+
     try {
       let targetSession = activeSession;
       if (!targetSession) {
@@ -1048,6 +1045,7 @@ export function SpeakingStudio({plan,
         return;
       }
       if (!res.ok) {
+        clearOptimistic();
         if (recordingId === micRun.current && recorded) recordingReady.current = recorded;
         if (data.code === "NO_API_KEY") {
           restoreDraft(content);
@@ -1058,7 +1056,10 @@ export function SpeakingStudio({plan,
           });
         } else {
           restoreDraft(content);
-          pushToast(data.error ?? "发送失败", "error");
+          pushToast(data.error ?? "发送失败", "error", {
+            label: "重试",
+            onClick: () => { if (owner.current === request) void handleSendTurn(content, demoMode); },
+          });
         }
         return;
       }
@@ -1068,8 +1069,13 @@ export function SpeakingStudio({plan,
         const assistantMsg = data.assistantMessage;
         const replyRunId = ++introRunIdRef.current;
 
-        // 1. Show user's message immediately, keep AI behind TypingIndicatorBubble until audio is 100% ready
-        setMessages((prev) => [...prev, sentUserMsg]);
+        // 1. Replace optimistic user bubble with persisted DB message; keep AI behind typing indicator
+        setActiveSession(s=>s?{...s,review:null}:s);
+        setMessages((prev) =>
+          optimisticId && prev.some((m) => m.id === optimisticId)
+            ? prev.map((m) => (m.id === optimisticId ? sentUserMsg : m))
+            : [...prev, sentUserMsg]
+        );
         setExpandedCards((prev) => ({ ...prev, [sentUserMsg.id]: true }));
         setReplyTyping(true);
         onDataChanged();
@@ -1130,26 +1136,27 @@ export function SpeakingStudio({plan,
           pushToast(`太棒了！激活今日词汇：${hits.join(", ")}`, "success");
         }
 
-        // 2. Wait for natural breathing pause (520ms) + full in-memory MP3 Blob preload before revealing AI bubble
+        // 2. Prepare audio (up to 6s); if timed out or autoSpeak turned off mid-wait, show text cleanly without sudden autoplay
         const voiceAccent = activePersona.accent || accent;
-        const minBreath = new Promise<void>((r) => setTimeout(r, 520));
-        const audioReady =
-          canPlay(ticket) && autoSpeak && assistantMsg.content
-            ? preloadEnglish(assistantMsg.content, voiceAccent, 4500, activePersona.voice)
-            : Promise.resolve(false);
-
-        await Promise.all([minBreath, audioReady]);
+        const shouldSpeakNow = canPlay(ticket) && autoSpeakRef.current && Boolean(assistantMsg.content);
+        const audioOk = shouldSpeakNow
+          ? await preloadEnglish(assistantMsg.content, voiceAccent, 6000, activePersona.voice)
+          : false;
         if (introRunIdRef.current !== replyRunId) return;
 
         setReplyTyping(false);
         setMessages((prev) => [...prev, assistantMsg]);
-        if (canPlay(ticket) && autoSpeak && assistantMsg.content) {
+        if (canPlay(ticket) && autoSpeakRef.current && audioOk && assistantMsg.content) {
           speakWithSync(assistantMsg.id, assistantMsg.content);
         }
       }
     } catch {
+      clearOptimistic();
       restoreDraft(content);
-      pushToast("网络请求异常，请重试发送", "error");
+      pushToast("网络请求异常，请重试发送", "error", {
+        label: "重试",
+        onClick: () => { if (owner.current === request) void handleSendTurn(content, demoMode); },
+      });
     } finally {
       setSending(false);
     }
@@ -1192,12 +1199,21 @@ export function SpeakingStudio({plan,
   const toggleCoachCard = (msgId: number) => {
     setExpandedCards((prev) => ({ ...prev, [msgId]: !prev[msgId] }));
   };
+  function exitSession(){
+    owner.current++;
+    releaseMedia();
+    cancelIntroSequence();
+    setReviewing(false);
+    setActiveSession(null);
+    setMessages([]);
+    void fetchSessions();
+  }
+  if(activeSession?.practiceMode==="live")return <LiveStudio key={activeSession.id} session={activeSession} messages={messages} exit={exitSession} visible={visible}/>;
+  if(activeSession&&reviewing)return <SpeakingReview session={activeSession} messages={messages} back={()=>setReviewing(false)} exit={exitSession}/>;
 
   return (
     <div className="speaking-fullscreen">
-        {/* Left Sidebar: Auto-collapses smoothly when entering Video Call Mode */}
         <AnimatePresence initial={false}>
-          {!videoCallMode && (
             <motion.aside
               key="speaking-history-sidebar"
               initial={{ width: 0, opacity: 0, x: -12 }}
@@ -1281,8 +1297,8 @@ export function SpeakingStudio({plan,
                       }}
                     >
                       <Image unoptimized width={22} height={22}
-                        src={getPersonaById(s.personaId).avatarUrl}
-                        alt={getPersonaById(s.personaId).name}
+                        src={(s.practiceMode === "live" ? getLivePersona : getPersonaById)(s.personaId).avatarUrl}
+                        alt={(s.practiceMode === "live" ? getLivePersona : getPersonaById)(s.personaId).name}
                         style={{
                           width: 22,
                           height: 22,
@@ -1354,7 +1370,7 @@ export function SpeakingStudio({plan,
                           fontWeight: 600,
                         }}
                       >
-                        {s.practiceMode === "free" ? "自主表达" : "跟读模式"}
+                        {s.practiceMode === "live" ? "Live" : s.practiceMode === "free" ? "自主精练" : "跟读练习"}
                       </span>
                       {s.cefrLevel && <span>{s.cefrLevel}</span>}
                     </div>
@@ -1436,7 +1452,6 @@ export function SpeakingStudio({plan,
             </motion.button>
           </div>
             </motion.aside>
-          )}
         </AnimatePresence>
 
         {/* Main Full-Height AI Chat Stage */}
@@ -1503,15 +1518,7 @@ export function SpeakingStudio({plan,
             </div>
 
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center", position: "relative" }}>
-              <button
-                type="button"
-                className={`btn btn-sm ${videoCallMode ? "btn-accent" : "btn-secondary"}`}
-                onClick={() => setVideoCallMode((v) => !v)}
-                data-tip="切换视频通话分屏模式"
-              >
-                {videoCallMode ? <VideoOff size={13} /> : <Video size={13} />}
-                {videoCallMode ? "退出视频" : "视频通话"}
-              </button>
+              {activeSession&&!isPresetReadAloudLocked&&messages.some(m=>m.role==="user")&&<button className="btn btn-sm btn-secondary" disabled={sending||recording||replyTyping} onClick={()=>{releaseMedia();setReviewing(true)}}>练习复盘</button>}
               <button
                 type="button"
                 className={`btn btn-sm ${prefsOpen ? "btn-dark" : "btn-secondary"}`}
@@ -1634,7 +1641,7 @@ export function SpeakingStudio({plan,
                       {prepStage.label}
                     </div>
                     <div style={{ fontSize: 12, color: "var(--ink-muted)", marginTop: 4 }}>
-                      {cefrLevel} · {practiceMode === "practice" ? "跟读模式" : "自主表达"}
+                      {cefrLevel} · {practiceMode === "practice" ? "跟读练习" : practiceMode==="live"?"Live":"自主精练"}
                     </div>
                   </div>
                   <div
@@ -1675,209 +1682,111 @@ export function SpeakingStudio({plan,
                   overflowY: "auto",
                 }}
               >
+                <div className="spk-creator-stage">
                 {/* Mode Segmented Switch: Scenario Chat vs Vocab Activation */}
-                <div
-                  style={{
-                    display: "inline-flex",
-                    padding: 4,
-                    borderRadius: 999,
-                    background: "var(--bg-subtle)",
-                    border: "1px solid var(--border-subtle)",
-                    gap: 2,
-                  }}
-                >
-                  {(
-                    [
-                      { id: "scenario" as const, label: "场景对话" },
-                      { id: "vocab" as const, label: "词汇激活" },
-                    ]
-                  ).map((tab) => {
-                    const active = creatorMode === tab.id;
-                    return (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        onClick={() => setCreatorMode(tab.id)}
-                        style={{
-                          position: "relative",
-                          border: "none",
-                          background: "transparent",
-                          padding: "6px 18px",
-                          borderRadius: 999,
-                          fontSize: 13,
-                          fontWeight: active ? 750 : 600,
-                          color: active ? "var(--ink-primary)" : "var(--ink-muted)",
-                          cursor: "pointer",
-                        }}
-                      >
-                        {active && (
-                          <motion.span
-                            layoutId="speaking-creator-mode-pill"
-                            transition={{ type: "spring", stiffness: 520, damping: 34 }}
-                            style={{
-                              position: "absolute",
-                              inset: 0,
-                              borderRadius: 999,
-                              background: "#fff",
-                              boxShadow: "0 1px 4px rgba(15, 23, 42, 0.08)",
-                              zIndex: 0,
-                            }}
-                          />
-                        )}
-                        <span style={{ position: "relative", zIndex: 1 }}>{tab.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-                <div>
-                  <h2 style={{ fontSize: 19, fontWeight: 800, letterSpacing: "-0.02em" }}>
+                <VerbaSegmented
+                  label="对话模式"
+                  value={creatorMode}
+                  options={[
+                    { value: "scenario", label: "场景对话" },
+                    { value: "vocab", label: "词汇激活" },
+                  ]}
+                  onChange={setCreatorMode}
+                />
+
+                <div className="spk-creator-head">
+                  <h2 className="spk-creator-title">
                     <WelcomeText text={creatorMode === "scenario" ? "今天想聊点什么？" : "用今日词汇开启真实对话"} />
                   </h2>
-                  <p style={{ color: "var(--ink-secondary)", maxWidth: 460, fontSize: 13, marginTop: 4 }}>
+                  <p className="spk-creator-sub">
                     {creatorMode === "scenario"
-                      ? "选择外教、等级与场景，纯粹练习自然口语。"
+                      ? "选择外教、难度与场景，纯粹练习自然口语。"
                       : "勾选想练的词汇，AI 将自动为你定制最贴合的对话场景。"}
                   </p>
                 </div>
 
-                {/* Full-Bleed Animated Portrait Character Cards */}
-                <div
-                  style={{
-                    display: "grid",
-                    gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
-                    gap: 12,
-                    width: "100%",
-                    maxWidth: 700,
-                  }}
-                >
-                  {SPEAKING_PERSONAS.map((p) => {
+                {/* Dynamic Persona Gallery */}
+                <div className={isLive ? "spk-persona-grid spk-live-grid" : "spk-persona-grid"}>
+                  {(isLive ? LIVE_PERSONAS : SPEAKING_PERSONAS).map((p) => {
                     const selected = personaId === p.id;
                     const isPreviewing = previewingPersonaId === p.id;
                     return (
-                      <motion.div
+                      <div
                         key={p.id}
-                        whileHover={{ y: -4 }}
-                        whileTap={{ scale: 0.98 }}
-                        onClick={() => setPersonaId(p.id)}
+                        className={`spk-persona-card${selected ? " is-selected" : ""}${isPreviewing ? " is-previewing" : ""}`}
+                        onClick={() => {
+                          if (previewingPersonaId && previewingPersonaId !== p.id) {
+                            stopSpeaking();
+                            setPreviewingPersonaId(null);
+                          }
+                          setPersonaId(p.id);
+                        }}
+                        onPointerMove={(e) => {
+                          const rect = e.currentTarget.getBoundingClientRect();
+                          e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+                          e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
+                        }}
                         role="button"
                         tabIndex={0}
+                        aria-pressed={selected}
                         onKeyDown={(e) => {
-                          if (e.key === "Enter" || e.key === " ") setPersonaId(p.id);
-                        }}
-                        style={{
-                          height: 192,
-                          borderRadius: 18,
-                          overflow: "hidden",
-                          position: "relative",
-                          cursor: "pointer",
-                          border: selected
-                            ? "2px solid var(--accent)"
-                            : "1px solid var(--border-subtle)",
-                          boxShadow: isPreviewing
-                            ? "0 0 0 4px rgba(47, 111, 94, 0.35), 0 14px 28px rgba(15, 23, 42, 0.18)"
-                            : selected
-                              ? "0 12px 26px rgba(47, 111, 94, 0.22)"
-                              : "0 4px 14px rgba(15, 23, 42, 0.08)",
-                          transition: "box-shadow 0.25s ease, border-color 0.2s ease",
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            if (previewingPersonaId && previewingPersonaId !== p.id) {
+                              stopSpeaking();
+                              setPreviewingPersonaId(null);
+                            }
+                            setPersonaId(p.id);
+                          }
                         }}
                       >
-                        {/* Full-bleed portrait with smooth hover zoom & speaking breath */}
-                        <motion.img
+                        <img
                           src={p.avatarUrl}
                           alt={p.name}
-                          animate={
-                            isPreviewing
-                              ? { scale: [1.03, 1.08, 1.03] }
-                              : { scale: selected ? 1.03 : 1 }
-                          }
-                          whileHover={{ scale: 1.08 }}
-                          transition={
-                            isPreviewing
-                              ? { repeat: Infinity, duration: 1.6, ease: "easeInOut" }
-                              : { duration: 0.35, ease: [0.22, 1, 0.36, 1] }
-                          }
-                          style={{
-                            position: "absolute",
-                            inset: 0,
-                            width: "100%",
-                            height: "100%",
-                            objectFit: "cover",
-                            objectPosition: "center 18%",
-                          }}
+                          className="spk-persona-img"
                         />
+                        <div className="spk-persona-sheen" aria-hidden="true" />
+                        <div className="spk-persona-scrim" aria-hidden="true" />
 
-                        {/* Top-right selected checkmark badge */}
+                        {/* One-shot subtle glass sweep on selection */}
+                        {selected && !reduce && (
+                          <motion.div
+                            key={`sweep-${p.id}`}
+                            aria-hidden="true"
+                            className="spk-persona-edge-sweep"
+                            initial={{ x: "-120%", opacity: 0.9 }}
+                            animate={{ x: "140%", opacity: 0 }}
+                            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                          />
+                        )}
+
                         {selected && (
                           <motion.div
-                            initial={{ scale: 0.6, opacity: 0 }}
+                            initial={reduce ? false : { scale: 0.5, opacity: 0 }}
                             animate={{ scale: 1, opacity: 1 }}
-                            style={{
-                              position: "absolute",
-                              top: 9,
-                              right: 9,
-                              width: 22,
-                              height: 22,
-                              borderRadius: 999,
-                              background: "var(--accent)",
-                              color: "#fff",
-                              display: "flex",
-                              alignItems: "center",
-                              justifyContent: "center",
-                              boxShadow: "0 2px 8px rgba(0,0,0,0.25)",
-                            }}
+                            transition={{ type: "spring", stiffness: 520, damping: 24 }}
+                            className="spk-persona-check"
                           >
-                            <Check size={13} strokeWidth={3} />
+                            <Check size={12} strokeWidth={3} />
                           </motion.div>
                         )}
 
-                        {/* Bottom glass gradient overlay */}
-                        <div
-                          style={{
-                            position: "absolute",
-                            inset: 0,
-                            background:
-                              "linear-gradient(to top, rgba(15, 23, 42, 0.86) 0%, rgba(15, 23, 42, 0.28) 42%, transparent 70%)",
-                            pointerEvents: "none",
-                          }}
-                        />
-
-                        {/* Bottom info & voice preview pill */}
-                        <div
-                          style={{
-                            position: "absolute",
-                            left: 10,
-                            right: 10,
-                            bottom: 10,
-                            display: "flex",
-                            alignItems: "flex-end",
-                            justifyContent: "space-between",
-                            gap: 6,
-                            color: "#fff",
-                            textAlign: "left",
-                          }}
-                        >
+                        <div className="spk-persona-footer">
                           <div style={{ minWidth: 0 }}>
-                            <div style={{ fontSize: 14.5, fontWeight: 800, lineHeight: 1.2 }}>
-                              {p.name}
+                            <div className="spk-persona-name">
+                              <span>{p.name}</span>
+                              <span className="spk-persona-accent">
+                                {p.accent === "en-GB" ? "UK" : "US"}
+                              </span>
                             </div>
-                            <div
-                              style={{
-                                fontSize: 11,
-                                color: "rgba(255,255,255,0.82)",
-                                marginTop: 2,
-                                whiteSpace: "nowrap",
-                                overflow: "hidden",
-                                textOverflow: "ellipsis",
-                              }}
-                            >
-                              {p.role}
-                            </div>
+                            <div className="spk-persona-role">{p.role}</div>
                           </div>
 
-                          <button
+                          {practiceMode!=="live"&&<button
                             type="button"
-                            aria-label={p.accent === "en-GB" ? "英音试听" : "美音试听"}
-                            data-tip=""
+                            className={`spk-voice-btn${isPreviewing ? " is-playing" : ""}`}
+                            aria-label={isPreviewing ? "停止试听" : p.accent === "en-GB" ? "英音试听" : "美音试听"}
+                            data-tip={isPreviewing ? "停止试听" : p.accent === "en-GB" ? "英音试听" : "美音试听"}
                             onClick={(e) => {
                               e.stopPropagation();
                               setPersonaId(p.id);
@@ -1895,70 +1804,96 @@ export function SpeakingStudio({plan,
                                   setPreviewingPersonaId((cur) => (cur === p.id ? null : cur)),
                               });
                             }}
-                            style={{
-                              width: 28,
-                              height: 28,
-                              borderRadius: 999,
-                              border: "1px solid rgba(255,255,255,0.35)",
-                              background: isPreviewing
-                                ? "var(--accent)"
-                                : "rgba(255,255,255,0.2)",
-                              backdropFilter: "blur(8px)",
-                              color: "#fff",
-                              display: "flex",
-                              alignItems: "center",
-                              justifyContent: "center",
-                              cursor: "pointer",
-                              flexShrink: 0,
-                            }}
                           >
-                            {isPreviewing ? <Square size={10} fill="currentColor" /> : <Volume2 size={13} />}
-                          </button>
+                            {isPreviewing ? (
+                              <span className="spk-wave" aria-hidden="true">
+                                <i />
+                                <i />
+                                <i />
+                              </span>
+                            ) : (
+                              <Volume2 size={13} />
+                            )}
+                          </button>}
                         </div>
-                      </motion.div>
+                      </div>
                     );
                   })}
                 </div>
 
-                {/* CEFR Level + Practice/Free Mode Toggles */}
-                <div style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "center", maxWidth: 660 }}>
-                  {CEFR_LEVELS.map((lvl) => {
-                    const lockedByVocab =
-                      creatorMode === "vocab" && lvl.rank < getCefrRank(minVocabCefr);
-                    return (
-                      <button
-                        key={lvl.value}
-                        type="button"
-                        disabled={lockedByVocab}
-                        data-tip={
-                          lockedByVocab
-                            ? `所选词汇难度较高，最低需选择 ${minVocabCefr}`
-                            : lvl.desc
-                        }
-                        className={`filter-pill ${cefrLevel === lvl.value ? "active" : ""}`}
-                        aria-pressed={cefrLevel === lvl.value}
-                        onClick={() => {
-                          setCefrLevel(lvl.value);
-                          if (selectedScenarioId !== FREE_CHAT_SCENARIO_ID) {
-                            const nextFirst = getScenariosByCefr(lvl.value)[0];
-                            if (nextFirst) setSelectedScenarioId(nextFirst.id);
-                          }
+                {/* Growth-Progress CEFR Stepper + Practice Mode Row */}
+                <div className="spk-controls-row">
+                  <div className="spk-cefr-stepper" role="radiogroup" aria-label="CEFR 难度等级">
+                    <div className="spk-cefr-track" aria-hidden="true">
+                      <motion.div
+                        className="spk-cefr-fill"
+                        animate={{
+                          width: `${((Math.max(1, getCefrRank(cefrLevel)) - 1) / (CEFR_LEVELS.length - 1)) * 100}%`,
                         }}
+                        transition={{ duration: reduce ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
+                      />
+                    </div>
+                    {CEFR_LEVELS.map((lvl) => {
+                      const lockedByVocab =
+                        creatorMode === "vocab" && lvl.rank < getCefrRank(minVocabCefr);
+                      const isActive = cefrLevel === lvl.value;
+                      const isPassed = lvl.rank < getCefrRank(cefrLevel);
+                      const shortName = lvl.shortLabel.split(" ")[1] ?? "";
+                      return (
+                        <button
+                          key={lvl.value}
+                          type="button"
+                          role="radio"
+                          aria-checked={isActive}
+                          disabled={lockedByVocab}
+                          data-tip={
+                            lockedByVocab
+                              ? `所选词汇难度较高，最低需选择 ${minVocabCefr}`
+                              : lvl.desc
+                          }
+                          className={`spk-cefr-node${isActive ? " is-active" : ""}${isPassed ? " is-passed" : ""}`}
+                          onClick={() => {
+                            setCefrLevel(lvl.value);
+                            if (selectedScenarioId !== FREE_CHAT_SCENARIO_ID) {
+                              const nextFirst = getScenariosByCefr(lvl.value)[0];
+                              if (nextFirst) setSelectedScenarioId(nextFirst.id);
+                            }
+                          }}
+                        >
+                          <span className="spk-cefr-code">{lvl.value}</span>
+                          <span className="spk-cefr-name">{shortName}</span>
+                          <span className="spk-cefr-dot" aria-hidden="true" />
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="spk-mode-col">
+                    <VerbaSegmented
+                      label="练习模式"
+                      value={practiceMode}
+                      options={[
+                        { value: "practice", label: "跟读练习" },
+                        { value: "free", label: "自主精练" },
+                        { value: "live", label: "Live" },
+                      ]}
+                      onChange={(value)=>{stopSpeaking();setPreviewingPersonaId(null);setPracticeMode(value)}}
+                    />
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.div
+                        key={practiceMode}
+                        initial={reduce ? false : { opacity: 0, y: 2 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={reduce ? undefined : { opacity: 0, y: -2 }}
+                        transition={{ duration: 0.16 }}
+                        className="spk-mode-desc"
                       >
-                        {lvl.shortLabel}
-                      </button>
-                    );
-                  })}
-                  <span style={{ width: 1, background: "var(--border-subtle)", margin: "0 4px" }} />
-                  <VerbaSegmented
-                    label="练习模式"
-                    value={practiceMode}
-                    options={[
-                      { value: "practice", label: "跟读模式" },
-                      { value: "free", label: "自主表达" },
-                    ]}
-                    onChange={setPracticeMode}
-                  />
+                        {practiceMode==="live"?"实时交流，结束后集中复盘":practiceMode === "practice"
+                          ? "跟随示范回答，练习发音与表达"
+                          : "自由组织语言，获得表达与语法反馈"}
+                      </motion.div>
+                    </AnimatePresence>
+                  </div>
                 </div>
 
                 <AnimatePresence mode="popLayout" initial={false}>
@@ -1966,51 +1901,44 @@ export function SpeakingStudio({plan,
                     /* Curated CEFR-level Scenario Cards (2 presets + 1 Free Chat) */
                     <motion.div
                       key={`creator-scenario-panel-${cefrLevel}`}
-                      initial={{ opacity: 0, y: 10 }}
+                      initial={reduce ? false : { opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
+                      exit={reduce ? undefined : { opacity: 0, y: -6 }}
                       transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                      style={{
-                        display: "grid",
-                        gridTemplateColumns: "repeat(auto-fit, minmax(185px, 1fr))",
-                        gap: 10,
-                        width: "100%",
-                        maxWidth: 660,
-                        marginTop: 4,
-                      }}
+                      className="spk-scenario-grid"
                     >
                       {visibleScenarios.map((sc, scIdx) => {
                         const isPicked = selectedScenarioId === sc.id;
+                        const idLower = sc.id.toLowerCase();
+                        const ScenarioIcon = idLower.includes("coffee") || idLower.includes("cafe")
+                          ? Coffee
+                          : idLower.includes("interview") || idLower.includes("job")
+                            ? Briefcase
+                            : idLower.includes("travel") || idLower.includes("airport") || idLower.includes("hotel")
+                              ? Plane
+                              : idLower.includes("meeting") || idLower.includes("work") || idLower.includes("standup")
+                                ? Users
+                                : Compass;
                         return (
                           <motion.button
                             key={sc.id}
-                            initial={{ opacity: 0, y: 8 }}
+                            initial={reduce ? false : { opacity: 0, y: 8 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.22, delay: scIdx * 0.035, ease: [0.22, 1, 0.36, 1] }}
-                            whileHover={{ y: -2 }}
-                            whileTap={{ scale: 0.98 }}
+                            transition={{ duration: 0.2, delay: scIdx * 0.035, ease: [0.22, 1, 0.36, 1] }}
                             type="button"
                             disabled={creating}
                             onClick={() => setSelectedScenarioId(sc.id)}
-                            style={{
-                              padding: "13px 15px",
-                              borderRadius: 14,
-                              textAlign: "left",
-                              background: isPicked ? "rgba(0, 224, 101, 0.08)" : "var(--bg-subtle)",
-                              border: isPicked
-                                ? "1.5px solid var(--accent)"
-                                : "1px solid var(--border-subtle)",
-                              boxShadow: isPicked ? "0 4px 14px rgba(0, 224, 101, 0.14)" : "none",
-                              cursor: "pointer",
-                              transition: "background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease",
-                            }}
+                            className={`spk-scenario-card${isPicked ? " is-picked" : ""}`}
                           >
-                            <div style={{ fontSize: 13.5, fontWeight: 750, color: "var(--ink-primary)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6 }}>
-                              <span>{sc.title}</span>
-                              {isPicked && <Check size={13} style={{ color: "var(--accent-text)", flexShrink: 0 }} />}
-                            </div>
-                            <div style={{ fontSize: 11.5, color: "var(--ink-muted)", marginTop: 4 }}>
-                              {sc.subtitle}
+                            <span className="spk-scenario-icon" aria-hidden="true">
+                              <ScenarioIcon size={16} strokeWidth={1.9} />
+                            </span>
+                            <div className="spk-scenario-body">
+                              <div className="spk-scenario-title">
+                                <span>{sc.title}</span>
+                                {isPicked && <Check size={13} style={{ color: "var(--accent-text)", flexShrink: 0 }} />}
+                              </div>
+                              <div className="spk-scenario-sub">{sc.subtitle}</div>
                             </div>
                           </motion.button>
                         );
@@ -2021,59 +1949,53 @@ export function SpeakingStudio({plan,
                         return (
                           <motion.button
                             key={FREE_CHAT_SCENARIO_ID}
-                            initial={{ opacity: 0, y: 8 }}
+                            initial={reduce ? false : { opacity: 0, y: 8 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.22, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-                            whileHover={{ y: -2 }}
-                            whileTap={{ scale: 0.98 }}
+                            transition={{ duration: 0.2, delay: 0.07, ease: [0.22, 1, 0.36, 1] }}
                             type="button"
                             disabled={creating}
                             onClick={() => setSelectedScenarioId(FREE_CHAT_SCENARIO_ID)}
-                            style={{
-                              padding: "13px 15px",
-                              borderRadius: 14,
-                              textAlign: "left",
-                              background: isPicked ? "rgba(0, 224, 101, 0.08)" : "var(--bg-subtle)",
-                              border: isPicked
-                                ? "1.5px solid var(--accent)"
-                                : "1px dashed var(--border-strong)",
-                              boxShadow: isPicked ? "0 4px 14px rgba(0, 224, 101, 0.14)" : "none",
-                              cursor: "pointer",
-                              transition: "background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease",
-                            }}
+                            className={`spk-scenario-card is-free${isPicked ? " is-picked" : ""}`}
                           >
-                            <div style={{ fontSize: 13.5, fontWeight: 750, color: "var(--ink-primary)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6 }}>
-                              <span>随心聊</span>
-                              {isPicked && <Check size={13} style={{ color: "var(--accent-text)", flexShrink: 0 }} />}
-                            </div>
-                            <div style={{ fontSize: 11.5, color: "var(--ink-muted)", marginTop: 4 }}>
-                              不限主题 · AI 实时陪聊
+                            <span className="spk-scenario-icon" aria-hidden="true">
+                              <MessageCircle size={16} strokeWidth={1.9} />
+                            </span>
+                            <div className="spk-scenario-body">
+                              <div className="spk-scenario-title">
+                                <span>随心聊</span>
+                                {isPicked && <Check size={13} style={{ color: "var(--accent-text)", flexShrink: 0 }} />}
+                              </div>
+                              <div className="spk-scenario-sub">不限主题 · AI 实时陪聊</div>
                             </div>
                           </motion.button>
                         );
                       })()}
                     </motion.div>
                   ) : (
-                    /* Vocabulary Activation Picker with staggered reveal + custom word input */
+                    /* Vocabulary Activation Picker with 8-dot meter + rolling counter */
                     <motion.div
                       key="creator-vocab-panel"
-                      initial={{ opacity: 0, y: 10 }}
+                      initial={reduce ? false : { opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
-                      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                      style={{
-                        width: "100%",
-                        maxWidth: 660,
-                        padding: "14px 16px",
-                        borderRadius: 16,
-                        background: "var(--bg-subtle)",
-                        border: "1px solid var(--border-subtle)",
-                        textAlign: "left",
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: 10,
-                      }}
+                      exit={reduce ? undefined : { opacity: 0, y: -6 }}
+                      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                      className="spk-vocab-panel"
                     >
+                      <div className="spk-vocab-meter">
+                        <div className="spk-vocab-dots" aria-hidden="true">
+                          {Array.from({ length: 8 }, (_, idx) => (
+                            <span
+                              key={idx}
+                              className={`spk-vocab-dot${idx < selectedVocabWords.length ? " is-lit" : ""}`}
+                            />
+                          ))}
+                        </div>
+                        <div className="spk-vocab-count">
+                          <span>已选</span>
+                          <VerbaAnimatedNumber value={selectedVocabWords.length} />
+                          <span>/ 8 词</span>
+                        </div>
+                      </div>
                       <WordPicker expandInitially={preview} items={todayCandidateWords} selection={selectedVocabWords} max={8}
                         change={setSelectedVocabWords} reset={() => setManualDay("")} />
                       <WordSearch candidates={todayCandidateWords} selection={selectedVocabWords}
@@ -2081,6 +2003,7 @@ export function SpeakingStudio({plan,
                     </motion.div>
                   )}
                 </AnimatePresence>
+                </div>
 
                 {/* Flagship Primary CTA — Obsidian + Electric Vivid Green */}
                 <motion.div className="vb-start-rail" layout={reduce ? false : "position"}
@@ -2088,7 +2011,7 @@ export function SpeakingStudio({plan,
                 <VerbaActionButton
                   layoutPosition={false}
                   label={
-                    creatorMode === "scenario"
+                    practiceMode==="live"?"进入 Live":creatorMode === "scenario"
                       ? "开始场景对话"
                       : selectedVocabWords.length > 0
                         ? `用 ${selectedVocabWords.length} 个词开始对话`
@@ -2133,8 +2056,7 @@ export function SpeakingStudio({plan,
               </motion.div>
               )}
 
-              {/* Always-Ready Bottom Composer on Welcome Screen */}
-              <div
+              {practiceMode!=="live"&&<div
                 style={{
                   padding: "12px 18px 16px",
                   borderTop: "1px solid var(--border-subtle)",
@@ -2178,7 +2100,7 @@ export function SpeakingStudio({plan,
                 >
                   {sending ? <Loader2 size={16} className="spin" /> : <Send size={16} />}
                 </button>
-              </div>
+              </div>}
             </div>
           ) : (
             <>
@@ -2229,141 +2151,7 @@ export function SpeakingStudio({plan,
               </div>
               )}
 
-              {/* Conversation Body: Smooth Animated State A <-> State B (Video Call Split) */}
               <div style={{ display: "flex", flex: 1, minHeight: 0, overflow: "hidden" }}>
-                <AnimatePresence initial={false}>
-                  {videoCallMode && (
-                    <motion.div
-                      key="video-call-cinema-stage"
-                      initial={{ width: 0, opacity: 0, x: -16 }}
-                      animate={{ width: "42%", opacity: 1, x: 0 }}
-                      exit={{ width: 0, opacity: 0, x: -16 }}
-                      transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-                      style={{
-                        flexShrink: 0,
-                        minWidth: 340,
-                        maxWidth: 480,
-                        borderRight: "1px solid var(--border-subtle)",
-                        background: "var(--bg-subtle)",
-                        padding: 18,
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: 14,
-                        overflow: "hidden",
-                      }}
-                    >
-                      {/* Top: Symmetrical 16:10 Simli Digital Human Card */}
-                      <div
-                        style={{
-                          flex: 1,
-                          minHeight: 0,
-                          position: "relative",
-                          borderRadius: 18,
-                          overflow: "hidden",
-                          background: "#e2e8f0",
-                          boxShadow: "0 10px 28px rgba(15, 23, 42, 0.08)",
-                          border: "1px solid rgba(15, 23, 42, 0.06)",
-                          display: "flex",
-                        }}
-                      >
-                        <LivingPortraitStage
-                          persona={activePersona}
-                          greetingKey={stageGreetingKey}
-                          state={
-                            speakingMsgId
-                              ? "speaking"
-                              : recording
-                                ? "listening"
-                                : sending || introTyping || replyTyping
-                                  ? "thinking"
-                                  : "idle"
-                          }
-                        />
-                      </div>
-
-                      {/* Bottom: Symmetrical 16:10 User Webcam Card */}
-                      <div
-                        style={{
-                          flex: 1,
-                          minHeight: 0,
-                          position: "relative",
-                          borderRadius: 18,
-                          overflow: "hidden",
-                          background: "#1e293b",
-                          boxShadow: "0 10px 28px rgba(15, 23, 42, 0.08)",
-                          border: "1px solid rgba(15, 23, 42, 0.06)",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          color: "#cbd5e1",
-                        }}
-                      >
-                        {cameraOn ? (
-                          <video
-                            ref={localVideoRef}
-                            autoPlay
-                            muted
-                            playsInline
-                            style={{
-                              width: "100%",
-                              height: "100%",
-                              objectFit: "cover",
-                              transform: "scaleX(-1)",
-                            }}
-                          />
-                        ) : (
-                          <div style={{ textAlign: "center", fontSize: 13 }}>
-                            <CameraOff size={24} style={{ marginBottom: 6, opacity: 0.7 }} />
-                            <div>摄像头已关闭</div>
-                          </div>
-                        )}
-
-                        <div
-                          style={{
-                            position: "absolute",
-                            top: 10,
-                            left: 10,
-                            fontSize: 10.5,
-                            padding: "3px 8px",
-                            borderRadius: 999,
-                            background: "rgba(0,0,0,0.38)",
-                            backdropFilter: "blur(6px)",
-                            color: "#fff",
-                          }}
-                        >
-                          我
-                        </div>
-
-                        <button
-                          type="button"
-                          onClick={() => setCameraOn((c) => !c)}
-                          aria-label={cameraOn ? "关闭摄像头" : "开启摄像头"}
-                          data-tip=""
-                          style={{
-                            position: "absolute",
-                            top: 10,
-                            right: 10,
-                            width: 30,
-                            height: 30,
-                            borderRadius: 999,
-                            border: "1px solid rgba(255,255,255,0.28)",
-                            background: "rgba(15, 23, 42, 0.45)",
-                            backdropFilter: "blur(8px)",
-                            color: "#fff",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            cursor: "pointer",
-                          }}
-                        >
-                          {cameraOn ? <Camera size={13} /> : <CameraOff size={13} />}
-                        </button>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-
-              {/* Right Column: Messages + Composer move together smoothly */}
               <motion.div
                 layout
                 style={{

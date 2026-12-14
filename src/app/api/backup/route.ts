@@ -1,6 +1,7 @@
 import { pack, readBackup, jsonLimit, zipLimit } from "@/lib/portable-backup";
 import { RecordingError, cleanupRecordings, restorableRecordings } from "@/lib/recordings";
 import { withUserDb } from "@/lib/auth";
+import {calls} from "@/lib/live-settings";
 import { NextRequest, NextResponse } from "next/server";
 import { currentOwner, getDb, getRawSettings, saveSettings } from "@/lib/db";
 
@@ -103,6 +104,8 @@ export async function POST(req: NextRequest) {
       const { body: raw, clips } = backup;
       const body = raw as Record<string, unknown> & { words?: Array<Record<string, unknown>> };
       if (!Array.isArray(body?.words)) throw Error("Invalid backup");
+      if (!preview && calls.has(currentOwner()))
+        return NextResponse.json({error:"请先结束 Live 通话，再恢复备份。"},{status:409});
       const db = getDb();
       let importedWords = 0;
       let missingAudio = 0;

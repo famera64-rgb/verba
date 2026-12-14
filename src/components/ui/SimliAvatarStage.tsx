@@ -12,6 +12,7 @@ import { apiFetch } from "@/lib/api";
 import type { SpeakingPersona } from "@/lib/speaking-presets";
 
 export interface SimliAvatarHandle {
+  feed: (pcm:Int16Array)=>boolean;
   isConnected: () => boolean;
   speakText: (
     text: string,
@@ -23,6 +24,8 @@ export interface SimliAvatarHandle {
 }
 
 interface SimliAvatarStageProps {
+  liveToken?:string;
+  onFallback?:()=>void;
   persona: SpeakingPersona;
   cefrLevel: string;
   isSpeaking: boolean;
@@ -57,7 +60,7 @@ async function mp3ToPcm16k(arrayBuffer: ArrayBuffer): Promise<Uint8Array> {
 }
 
 export const SimliAvatarStage = forwardRef<SimliAvatarHandle, SimliAvatarStageProps>(
-  function SimliAvatarStage({ persona, cefrLevel, isSpeaking, onVideoReady }, ref) {
+  function SimliAvatarStage({ persona, cefrLevel, isSpeaking, onVideoReady,liveToken,onFallback }, ref) {
     const videoRef = useRef<HTMLVideoElement | null>(null);
     const audioRef = useRef<HTMLAudioElement | null>(null);
     const clientRef = useRef<{
@@ -76,7 +79,18 @@ export const SimliAvatarStage = forwardRef<SimliAvatarHandle, SimliAvatarStagePr
     const statusRef = useRef(status);
     statusRef.current = status;
 
+    useEffect(()=>{if(status==="fallback")onFallback?.()},[status,onFallback])
     useImperativeHandle(ref, () => ({
+      feed:(pcm)=>{
+        const client=clientRef.current
+        if(!client?.sendAudioData||statusRef.current!=="ready")return false
+        const down=new Int16Array(Math.floor(pcm.length*2/3))
+        for(let i=0;i<down.length;i++){
+          const at=Math.floor(i*1.5)
+          down[i]=(pcm[at]*2+pcm[at+(i%2===0?1:-1)])/3
+        }
+        try{client.sendAudioData(new Uint8Array(down.buffer));return true}catch{setStatus("fallback");return false}
+      },
       isConnected: () => statusRef.current === "ready" && Boolean(clientRef.current),
       stopAudio: () => {
         streamAbortRef.current += 1;
@@ -154,7 +168,7 @@ export const SimliAvatarStage = forwardRef<SimliAvatarHandle, SimliAvatarStagePr
           const tokenRes = await apiFetch("/api/speaking/simli-token", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ faceId: persona.simliFaceId }),
+            body: JSON.stringify({ faceId: persona.simliFaceId,token:liveToken }),
           });
           const tokenData = (await tokenRes.json()) as {
             session_token?: string;
@@ -206,7 +220,7 @@ export const SimliAvatarStage = forwardRef<SimliAvatarHandle, SimliAvatarStagePr
           // ignore cleanup errors
         }
       };
-    }, [persona.simliFaceId]);
+    }, [persona.simliFaceId,liveToken]);
 
     const handleVideoPlaying = () => {
       if (statusRef.current !== "ready") {

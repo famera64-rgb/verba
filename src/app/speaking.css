@@ -1,0 +1,591 @@
+/* =========================================================
+   Verba AI Speaking Creator — Phase 3 Refined Styles
+   ========================================================= */
+
+.spk-creator-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  gap: 16px;
+}
+
+.spk-creator-head {
+  text-align: center;
+}
+
+.spk-creator-title {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.spk-creator-sub {
+  font-size: 13px;
+  color: var(--ink-secondary);
+  margin: 4px auto 0;
+  max-width: 460px;
+  line-height: 1.5;
+}
+
+/* ---------- Persona Gallery ---------- */
+.speech-meter {height: 6px; border-radius: 6px; overflow: hidden; background: var(--bg-muted)}
+.speech-meter > div {height: 100%; background: var(--accent); transition: width .2s ease}
+.spk-persona-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.spk-persona-grid.spk-live-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.spk-live-grid .spk-persona-img {
+  object-position: center 32%;
+}
+.spk-persona-card {
+  position: relative;
+  height: 160px;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid var(--border-subtle);
+  background: #0f172a;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease,
+    filter 0.2s ease;
+  outline: none;
+}
+
+.spk-persona-card:not(.is-selected) {
+  opacity: 0.84;
+  filter: saturate(0.84);
+}
+
+.spk-persona-card:hover,
+.spk-persona-card:focus-visible {
+  opacity: 1;
+  filter: saturate(1);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.13);
+}
+
+.spk-persona-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.spk-persona-card.is-selected {
+  opacity: 1;
+  filter: saturate(1);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent), 0 12px 26px rgba(26, 127, 90, 0.18);
+}
+
+.spk-persona-card.is-previewing {
+  box-shadow: 0 0 0 2px var(--accent), 0 14px 28px rgba(26, 127, 90, 0.26);
+}
+
+.spk-persona-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.spk-persona-card:hover .spk-persona-img {
+  transform: scale(1.04);
+}
+
+.spk-persona-card.is-selected .spk-persona-img {
+  transform: scale(1.02);
+}
+
+.spk-persona-sheen {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    180px circle at var(--mx, 50%) var(--my, 35%),
+    rgba(255, 255, 255, 0.22),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.spk-persona-card:hover .spk-persona-sheen {
+  opacity: 1;
+}
+
+.spk-persona-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(15, 23, 42, 0.88) 0%,
+    rgba(15, 23, 42, 0.3) 44%,
+    transparent 74%
+  );
+  pointer-events: none;
+}
+
+.spk-persona-edge-sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 80%
+  );
+}
+
+.spk-persona-check {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 21px;
+  height: 21px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+}
+
+.spk-persona-footer {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 9px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px;
+  color: #fff;
+  text-align: left;
+}
+
+.spk-persona-name {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.spk-persona-accent {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.spk-persona-role {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spk-voice-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.16s ease, transform 0.14s ease, border-color 0.16s ease;
+}
+
+.spk-voice-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.06);
+}
+
+.spk-voice-btn.is-playing {
+  background: var(--accent);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Live 3-bar soundwave synced to real preview playback */
+.spk-wave {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+}
+
+.spk-wave i {
+  display: block;
+  width: 2px;
+  border-radius: 2px;
+  background: #fff;
+  animation: spk-wave-bar 0.72s ease-in-out infinite;
+}
+
+.spk-wave i:nth-child(1) {
+  height: 5px;
+  animation-delay: 0s;
+}
+
+.spk-wave i:nth-child(2) {
+  height: 11px;
+  animation-delay: 0.16s;
+}
+
+.spk-wave i:nth-child(3) {
+  height: 7px;
+  animation-delay: 0.32s;
+}
+
+@keyframes spk-wave-bar {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* ---------- Controls Row: Growth CEFR Stepper + Practice Mode ---------- */
+.spk-controls-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 16px;
+  width: 100%;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.spk-cefr-stepper {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  padding: 2px 4px;
+}
+
+.spk-cefr-track {
+  position: absolute;
+  left: 12.5%;
+  right: 12.5%;
+  bottom: 7px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--border-strong, rgba(15, 23, 42, 0.12));
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.spk-cefr-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.spk-cefr-node {
+  position: relative;
+  z-index: 1;
+  border: none;
+  background: transparent;
+  padding: 0 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  color: var(--ink-muted);
+  transition: color 0.16s ease, opacity 0.16s ease;
+}
+
+.spk-cefr-node:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+.spk-cefr-node:not(:disabled):hover {
+  color: var(--ink-primary);
+}
+
+.spk-cefr-node.is-active,
+.spk-cefr-node.is-passed {
+  color: var(--ink-primary);
+}
+
+.spk-cefr-code {
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.spk-cefr-name {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.spk-cefr-node.is-active .spk-cefr-code {
+  color: var(--accent-text, var(--accent));
+}
+
+.spk-cefr-node.is-active .spk-cefr-name {
+  color: var(--ink-secondary);
+}
+
+.spk-cefr-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid var(--border-strong, rgba(15, 23, 42, 0.22));
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.spk-cefr-node.is-passed .spk-cefr-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.spk-cefr-node.is-active .spk-cefr-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.22);
+  box-shadow: 0 0 0 4px rgba(26, 127, 90, 0.16);
+}
+
+.spk-mode-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border-left: 1px solid var(--border-subtle);
+  padding-left: 14px;
+}
+
+.spk-mode-desc {
+  height: 18px;
+  line-height: 18px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  text-align: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* ---------- Scenario Cards ---------- */
+.spk-scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.spk-scenario-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  text-align: left;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.18s ease;
+}
+
+.spk-scenario-card:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+.spk-scenario-card.is-free {
+  border-style: dashed;
+  border-color: var(--border-strong, rgba(15, 23, 42, 0.2));
+}
+
+.spk-scenario-card.is-picked {
+  border-style: solid;
+  background: var(--choice-surface, rgba(26, 127, 90, 0.07));
+  border-color: var(--choice-border, var(--accent));
+  box-shadow: 0 4px 14px rgba(26, 127, 90, 0.1);
+}
+
+.spk-scenario-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.16s ease,
+    border-color 0.16s ease,
+    background 0.16s ease;
+}
+
+.spk-scenario-card:hover .spk-scenario-icon {
+  transform: translateY(-1.5px);
+}
+
+.spk-scenario-card.is-picked .spk-scenario-icon {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.spk-scenario-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.spk-scenario-title {
+  font-size: 13.5px;
+  font-weight: 750;
+  color: var(--ink-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.spk-scenario-sub {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-top: 3px;
+  line-height: 1.4;
+}
+
+/* ---------- Vocab Activation Meter (8 dots + counter) ---------- */
+.spk-vocab-panel {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.spk-vocab-meter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.spk-vocab-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.spk-vocab-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.12);
+  transition: background 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+}
+
+.spk-vocab-dot.is-lit {
+  background: var(--accent);
+  transform: scale(1.15);
+  box-shadow: 0 0 6px rgba(26, 127, 90, 0.4);
+}
+
+.spk-vocab-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* ---------- Responsive Fallback ---------- */
+@media (max-width: 760px) {
+  .spk-persona-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .spk-controls-row {
+    grid-template-columns: 1fr;
+  }
+  .spk-mode-col {
+    border-left: none;
+    border-top: 1px solid var(--border-subtle);
+    padding-left: 0;
+    padding-top: 10px;
+  }
+  .spk-scenario-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spk-wave i {
+    animation: none;
+  }
+  .spk-persona-card,
+  .spk-persona-img,
+  .spk-scenario-card,
+  .spk-scenario-icon,
+  .spk-cefr-dot,
+  .spk-vocab-dot {
+    transition: none;
+  }
+}

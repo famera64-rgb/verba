@@ -10,5 +10,6 @@ services:
     environment:
       VERBA_REQUIRE_AUTH: "true"
       VERBA_LOCAL_ONLY: "false"
+      VERBA_PREPARE_SPEECH: "${VERBA_PREPARE_SPEECH:-true}"
     volumes:
       - ./data:/app/data

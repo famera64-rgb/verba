@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { generateIceServers, generateSimliSessionToken } from "simli-client";
-import { withUserDb } from "@/lib/auth";
+import {config,calls} from "@/lib/live-settings";
+import { withUserDb,getCurrentUser } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -17,8 +18,15 @@ export async function POST(request: NextRequest) {
     }
 
     const body = (await request.json().catch(() => ({}))) as {
-      faceId?: string;
+      faceId?: string;token?:string;
     };
+    const user=await getCurrentUser()
+    const live=calls.get(user?.id??0)
+    const settings=config()
+    if(!settings.enabled||!settings.avatar||!live||live.token!==body.token||live.avatar||live.faceId!==body.faceId)
+      return NextResponse.json({error:"数字人未启用或已连接"},{status:403})
+    live.avatar=true
+    setTimeout(()=>{live.avatar=false},15000)
     const faceId = (body.faceId || "").trim() || DEFAULT_FACE_ID;
 
     try {
@@ -28,8 +36,8 @@ export async function POST(request: NextRequest) {
           config: {
             faceId,
             handleSilence: true,
-            maxSessionLength: 600,
-            maxIdleTime: 180,
+            maxSessionLength: Math.min(600,settings.minutes*60),
+            maxIdleTime: Math.min(60,settings.idle),
           },
         }),
         generateIceServers(apiKey).catch(() => null),

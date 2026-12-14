@@ -1,4 +1,6 @@
 "use client";
+import {LiveAdmin} from "./LiveAdmin";
+import {SpeechAdmin} from "./SpeechAdmin";
 import {VerbaToggle} from "./ui/VerbaToggle";
 
 import React, { useEffect, useRef, useState } from "react";
@@ -860,6 +862,8 @@ export function SettingsStudio({
           </button>
         </header>
         <Models refresh={refresh} />
+        <LiveAdmin />
+        <SpeechAdmin />
       </div>
     );
   return (

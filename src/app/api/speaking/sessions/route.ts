@@ -5,7 +5,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getDb, mapSpeakingMessageRow, mapSpeakingSessionRow } from "@/lib/db";
 import { callLLM, extractJSON, hasConfiguredActiveProvider } from "@/lib/llm";
 import type { SpeakingMode } from "@/lib/types";
-import { FREE_CHAT_TOPIC, getPersonaById, matchScenarioByTopic } from "@/lib/speaking-presets";
+import { FREE_CHAT_TOPIC, getLivePersona, getPersonaById, matchScenarioByTopic } from "@/lib/speaking-presets";
 
 export const dynamic = "force-dynamic";
 
@@ -106,6 +106,8 @@ export async function POST(req: NextRequest) {
         topic?: string;
         targetWords?: string[];
         articleId?: number | null;
+        practiceMode?: string;
+        personaId?: string;
         articleTitle?: string;
       };
 
@@ -151,6 +153,8 @@ export async function POST(req: NextRequest) {
 
       const title = `${MODE_LABELS[mode]} · ${topic}`;
 
+      const live=body.practiceMode==="live";
+      const persona = live ? getLivePersona(body.personaId) : getPersonaById(body.personaId);
       let opener = "";
       let openerZh = "";
 
@@ -165,7 +169,7 @@ export async function POST(req: NextRequest) {
         opener =
           "What's on your mind today? We can chat about your day, a movie you watched, or anything you'd like to practice!";
         openerZh = "今天想聊点什么呢？我们可以聊聊你的一天、最近看过的电影，或者任何你想练习的话题！";
-      } else if (hasConfiguredActiveProvider()) {
+      } else if (!live && hasConfiguredActiveProvider()) {
         try {
           const raw = await callLLM(
             [
@@ -215,26 +219,27 @@ Return JSON:
           topic,
           JSON.stringify(targetWords),
           body.articleId ?? null,
-          String((body as Record<string, unknown>).personaId || "anna"),
+          persona.id,
           String((body as Record<string, unknown>).cefrLevel || "B2"),
-          (body as Record<string, unknown>).practiceMode === "free" ? "free" : "practice",
+          live ? "live" : body.practiceMode === "free" ? "free" : "practice",
         );
 
       const sessionId = Number(res.lastInsertRowid);
-      const personaId = String((body as Record<string, unknown>).personaId || "anna");
-      const persona = getPersonaById(personaId);
-      const greeting = buildPersonaGreeting(persona.name, mode);
-
-      db.prepare(
-        `INSERT INTO speaking_messages (session_id, role, content, reply_zh)
-       VALUES (?, 'assistant', ?, ?)`,
-      ).run(sessionId, greeting.content, greeting.zh);
+      if(!live){
+      if (!matchedPreset) {
+        const greeting = buildPersonaGreeting(persona.name, mode);
+        db.prepare(
+          `INSERT INTO speaking_messages (session_id, role, content, reply_zh)
+         VALUES (?, 'assistant', ?, ?)`,
+        ).run(sessionId, greeting.content, greeting.zh);
+      }
 
       db.prepare(
         `INSERT INTO speaking_messages (session_id, role, content, reply_zh)
        VALUES (?, 'assistant', ?, ?)`,
       ).run(sessionId, opener, openerZh);
 
+      }
       const sessionRow = db
         .prepare("SELECT * FROM speaking_sessions WHERE id = ?")
         .get(sessionId) as Record<string, unknown>;

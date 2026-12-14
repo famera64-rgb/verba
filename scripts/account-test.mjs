@@ -405,6 +405,24 @@ try {
   assert.equal((await request(adminEndpoint, a)).status, 403);
   assert.equal((await request(adminEndpoint, admin)).status, 200);
   const mockSecret = randomUUID();
+  assert.equal((await request("/api/admin/live", a)).status, 403);
+  assert.equal((await put("/api/admin/live", b, {})).status, 403);
+  const liveConfig = await (await request("/api/admin/live", admin)).json();
+  const saved = await put("/api/admin/live", admin, {
+    ...liveConfig, enabled:false, space:"test-only", secret:mockSecret,
+  });
+  assert.ok(saved.ok);
+  assert.ok(!(await saved.text()).includes(mockSecret));
+  const publicLive = await request("/api/speaking/live", b);
+  assert.ok(!(await publicLive.text()).includes(mockSecret));
+  const created = await request("/api/speaking/sessions", admin, {
+    mode:"free", practiceMode:"live", topic:"Mock conversation", personaId:"anna",
+  });
+  const live = await created.json();
+  assert.equal(live.session.practiceMode,"live");
+  assert.equal(live.messages.length,0);
+  assert.equal((await request("/api/speaking/live",admin,{session:live.session.id})).status,400);
+  assert.equal((await request("/api/speaking/sessions/"+live.session.id,admin,undefined,{},"DELETE")).status,200);
   const configured = await put(adminEndpoint, admin, { providerId: "deepseek", apiKey: mockSecret });
   assert.ok(configured.ok);
   assert.ok(!(await configured.text()).includes(mockSecret));
