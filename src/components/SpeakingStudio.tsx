@@ -1,4 +1,5 @@
 "use client";
+import { MessageField, WelcomeText } from "./ui/VerbaFields";
 import { useModuleActive, useTaskTarget, useMediaBoundary } from "./TaskProvider";
 import Image from "next/image";
 import type {SimliAvatarHandle} from "./ui/SimliAvatarStage";
@@ -7,7 +8,7 @@ import {WordPicker} from "./ui/WordPicker";
 import type {StudyPlan} from "@/lib/study";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUp,
   Camera,
@@ -57,6 +58,9 @@ import type {
   SpeakingMode,
   SpeakingSession,
 } from "@/lib/types";
+import { VerbaToggle } from "./ui/VerbaToggle";
+import { VerbaSegmented } from "./ui/VerbaMotion";
+import { ActionError } from "./ui/VerbaConfirm";
 import { useToast } from "./ToastProvider";
 import { LivingPortraitStage } from "./ui/LivingPortraitStage";
 import { TypingIndicatorBubble } from "./ui/TypingIndicatorBubble";
@@ -64,6 +68,7 @@ import { VerbaActionButton } from "./ui/VerbaActionButton";
 
 interface SpeakingStudioProps {
   plan?:StudyPlan;
+  preview?: boolean;
   accent: "en-GB" | "en-US";
   speechRate: number;
   defaultAutoSpeak: boolean;
@@ -80,6 +85,7 @@ interface SpeakingStudioProps {
 }
 
 export function SpeakingStudio({plan,
+  preview = false,
   accent,
   speechRate,
   defaultAutoSpeak,
@@ -88,7 +94,8 @@ export function SpeakingStudio({plan,
   onDataChanged,
   onOpenSettings,
 }: SpeakingStudioProps) {
-  const { pushToast } = useToast();
+  const reduce = useReducedMotion();
+  const { pushToast, confirmAction } = useToast();
 
   const [sessions, setSessions] = useState<SpeakingSession[]>([]);
   const [activeSession, setActiveSession] = useState<SpeakingSession | null>(null);
@@ -125,7 +132,7 @@ export function SpeakingStudio({plan,
 
   const [cefrLevel, setCefrLevel] = useState("B2");
   const [practiceMode, setPracticeMode] = useState<"practice" | "free">("practice");
-  const [creatorMode, setCreatorMode] = useState<"scenario" | "vocab">("scenario");
+  const [creatorMode, setCreatorMode] = useState<"scenario" | "vocab">(preview ? "vocab" : "scenario");
   const todayCandidateWords=useMemo(()=>plan?.candidates??[],[plan]);
   const [customSelection, saveSelection] = useState<string[]>([]);
   const [selectedScenarioId, setSelectedScenarioId] = useState(
@@ -518,7 +525,7 @@ export function SpeakingStudio({plan,
     if(task.target)void loadSessionDetail(Number(task.target));
   });
   const consumed=useRef<typeof pendingLaunch>(null);
-  const launching=useRef(!!pendingLaunch);
+  const launching=useRef(preview || !!pendingLaunch);
   const fetchSessions = useCallback(async () => {
 
     try {
@@ -1150,7 +1157,7 @@ export function SpeakingStudio({plan,
 
   const deleting = useRef(new Set<number>());
   const handleDeleteSession = async (id: number, completed = false) => {
-    if (deleting.current.has(id)) return;
+    if (deleting.current.has(id)) throw new ActionError("正在删除，请稍候");
     const request = owner.current;
     deleting.current.add(id);
     try {
@@ -1175,6 +1182,7 @@ export function SpeakingStudio({plan,
       }
       onDataChanged?.();
     } catch {
+      if (!completed) throw new ActionError("未能确认删除结果，请刷新核对或重试。");
       pushToast("未能确认对话已删除，请重试或刷新核对。", "error");
     } finally {
       deleting.current.delete(id);
@@ -1221,11 +1229,15 @@ export function SpeakingStudio({plan,
               gap: 5,
             }}
           >
+            <AnimatePresence initial={false}>
             {sessions.map((s) => {
               const isSelected = activeSession?.id === s.id;
               return (
-                <div
+                <motion.div
+                  exit={{ opacity: 0, height: 0, paddingBlock: 0, pointerEvents: "none" }}
+                  transition={{ duration: reduce ? 0 : 0.18 }}
                   key={s.id}
+                  className="vb-history-row"
                   onClick={() => void loadSessionDetail(s.id)}
                   style={{
                     position: "relative",
@@ -1256,7 +1268,7 @@ export function SpeakingStudio({plan,
                   )}
                   <div style={{ minWidth: 0 }}>
                     <div
-                      title={s.title}
+                      data-tip={s.title}
                       style={{
                         fontSize: 12.5,
                         fontWeight: isSelected ? 700 : 550,
@@ -1309,7 +1321,7 @@ export function SpeakingStudio({plan,
                             setEditingSessionId(s.id);
                             setEditingSessionTitle(s.title);
                           }}
-                          title="双击或点右侧铅笔重命名"
+                          data-tip="双击或点右侧铅笔重命名"
                           style={{ overflow: "hidden", textOverflow: "ellipsis" }}
                         >
                           {s.title}
@@ -1351,7 +1363,7 @@ export function SpeakingStudio({plan,
                     <button
                       type="button"
                       aria-label="重命名会话"
-                      title="重命名"
+                      data-tip="重命名"
                       onClick={(e) => {
                         e.stopPropagation();
                         setEditingSessionId(s.id);
@@ -1364,19 +1376,30 @@ export function SpeakingStudio({plan,
                     <button
                       type="button"
                       aria-label="删除会话和录音"
-                      title="删除本场对话和录音"
+                      data-tip="删除本场对话和录音"
                       onClick={(e) => {
                         e.stopPropagation();
-                        void handleDeleteSession(s.id);
+                        confirmAction({
+                          tone: "danger",
+                          title: "删除这场口语练习？",
+                          subject: s.title,
+                          detail: "本场对话和仅用于本场的录音将一并删除，无法直接撤销。",
+                          action: "删除练习",
+                          run: async () => {
+                            await handleDeleteSession(s.id);
+                            return "已删除口语练习";
+                          },
+                        });
                       }}
                       style={{ opacity: 0.45, color: "var(--ink-muted)", display: "flex", flexShrink: 0 }}
                     >
                       <Trash2 size={13} />
                     </button>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
+            </AnimatePresence>
           </div>
 
           <div style={{ paddingTop: 10, borderTop: "1px solid var(--border-subtle)", marginTop: 8 }}>
@@ -1433,7 +1456,7 @@ export function SpeakingStudio({plan,
           >
             <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0, flex: 1, overflow: "hidden" }}>
               <span
-                title={activeSession ? activeSession.title : "AI 语音口语教练"}
+                data-tip={activeSession ? activeSession.title : "AI 语音口语教练"}
                 style={{
                   fontSize: 14.5,
                   fontWeight: 800,
@@ -1458,13 +1481,13 @@ export function SpeakingStudio({plan,
                       border: "1px solid var(--border-subtle)",
                       flexShrink: 0,
                     }}
-                    title={`当前对话等级：${cefrLevel}`}
+                    data-tip={`当前对话等级：${cefrLevel}`}
                   >
                     {cefrLevel}
                   </span>
                   <span
                     className="tag"
-                    title={activeSession.topic}
+                    data-tip={activeSession.topic}
                     style={{
                       maxWidth: 200,
                       whiteSpace: "nowrap",
@@ -1484,7 +1507,7 @@ export function SpeakingStudio({plan,
                 type="button"
                 className={`btn btn-sm ${videoCallMode ? "btn-accent" : "btn-secondary"}`}
                 onClick={() => setVideoCallMode((v) => !v)}
-                title="切换视频通话分屏模式"
+                data-tip="切换视频通话分屏模式"
               >
                 {videoCallMode ? <VideoOff size={13} /> : <Video size={13} />}
                 {videoCallMode ? "退出视频" : "视频通话"}
@@ -1493,7 +1516,7 @@ export function SpeakingStudio({plan,
                 type="button"
                 className={`btn btn-sm ${prefsOpen ? "btn-dark" : "btn-secondary"}`}
                 onClick={() => setPrefsOpen((o) => !o)}
-                title="对话偏好设置（盲听、中文提示、自动朗读、自动发送）"
+                data-tip="对话偏好设置（盲听、中文提示、自动朗读、自动发送）"
               >
                 偏好设置
                 <ChevronDown size={13} style={{ transform: prefsOpen ? "rotate(180deg)" : "none", transition: "transform 0.16s ease" }} />
@@ -1548,36 +1571,10 @@ export function SpeakingStudio({plan,
                         toggle: () => setAutoSendVoice((v) => !v),
                       },
                     ].map((pref) => (
-                      <button
-                        key={pref.label}
-                        type="button"
-                        onClick={pref.toggle}
-                        style={{
-                          width: "100%",
-                          padding: "7px 10px",
-                          borderRadius: 9,
-                          border: "none",
-                          background: pref.active ? "rgba(47,111,94,0.09)" : "transparent",
-                          color: "var(--ink-primary)",
-                          fontSize: 12.5,
-                          fontWeight: 600,
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                          cursor: "pointer",
-                        }}
-                      >
-                        <span>{pref.label}</span>
-                        <span
-                          style={{
-                            fontSize: 11,
-                            fontWeight: 700,
-                            color: pref.active ? "var(--accent)" : "var(--ink-muted)",
-                          }}
-                        >
-                          {pref.active ? "开" : "关"}
-                        </span>
-                      </button>
+                      <label key={pref.label} className="vb-preference">
+                        {pref.label}
+                        <VerbaToggle variant="switch" checked={pref.active} onChange={pref.toggle} />
+                      </label>
                     ))}
                   </motion.div>
                 )}
@@ -1663,7 +1660,7 @@ export function SpeakingStudio({plan,
               ) : (
               <motion.div
                 key="new-chat-canvas"
-                className={creatorMode === "vocab" ? "vb-vocab-canvas" : undefined}
+                className="vb-vocab-canvas"
                 initial={{ opacity: 0, y: 12, scale: 0.988 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
@@ -1672,8 +1669,7 @@ export function SpeakingStudio({plan,
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "center",
-                  justifyContent: creatorMode === "vocab" ? "safe center" : "center",
-                  padding: "24px 24px",
+                  justifyContent: "flex-start",
                   textAlign: "center",
                   gap: 15,
                   overflowY: "auto",
@@ -1735,7 +1731,7 @@ export function SpeakingStudio({plan,
                 </div>
                 <div>
                   <h2 style={{ fontSize: 19, fontWeight: 800, letterSpacing: "-0.02em" }}>
-                    {creatorMode === "scenario" ? "今天想聊点什么？" : "用今日词汇开启真实对话"}
+                    <WelcomeText text={creatorMode === "scenario" ? "今天想聊点什么？" : "用今日词汇开启真实对话"} />
                   </h2>
                   <p style={{ color: "var(--ink-secondary)", maxWidth: 460, fontSize: 13, marginTop: 4 }}>
                     {creatorMode === "scenario"
@@ -1880,7 +1876,8 @@ export function SpeakingStudio({plan,
 
                           <button
                             type="button"
-                            title={p.accent === "en-GB" ? "英音试听" : "美音试听"}
+                            aria-label={p.accent === "en-GB" ? "英音试听" : "美音试听"}
+                            data-tip=""
                             onClick={(e) => {
                               e.stopPropagation();
                               setPersonaId(p.id);
@@ -1933,7 +1930,7 @@ export function SpeakingStudio({plan,
                         key={lvl.value}
                         type="button"
                         disabled={lockedByVocab}
-                        title={
+                        data-tip={
                           lockedByVocab
                             ? `所选词汇难度较高，最低需选择 ${minVocabCefr}`
                             : lvl.desc
@@ -1953,23 +1950,18 @@ export function SpeakingStudio({plan,
                     );
                   })}
                   <span style={{ width: 1, background: "var(--border-subtle)", margin: "0 4px" }} />
-                  <button
-                    type="button"
-                    className={`filter-pill ${practiceMode === "practice" ? "active" : ""}`}
-                    onClick={() => setPracticeMode("practice")}
-                  >
-                    跟读模式
-                  </button>
-                  <button
-                    type="button"
-                    className={`filter-pill ${practiceMode === "free" ? "active" : ""}`}
-                    onClick={() => setPracticeMode("free")}
-                  >
-                    自主表达
-                  </button>
+                  <VerbaSegmented
+                    label="练习模式"
+                    value={practiceMode}
+                    options={[
+                      { value: "practice", label: "跟读模式" },
+                      { value: "free", label: "自主表达" },
+                    ]}
+                    onChange={setPracticeMode}
+                  />
                 </div>
 
-                <AnimatePresence mode="wait">
+                <AnimatePresence mode="popLayout" initial={false}>
                   {creatorMode === "scenario" ? (
                     /* Curated CEFR-level Scenario Cards (2 presets + 1 Free Chat) */
                     <motion.div
@@ -2082,7 +2074,7 @@ export function SpeakingStudio({plan,
                         gap: 10,
                       }}
                     >
-                      <WordPicker items={todayCandidateWords} selection={selectedVocabWords} max={8}
+                      <WordPicker expandInitially={preview} items={todayCandidateWords} selection={selectedVocabWords} max={8}
                         change={setSelectedVocabWords} reset={() => setManualDay("")} />
                       <WordSearch candidates={todayCandidateWords} selection={selectedVocabWords}
                         max={8} change={setSelectedVocabWords} />
@@ -2091,7 +2083,10 @@ export function SpeakingStudio({plan,
                 </AnimatePresence>
 
                 {/* Flagship Primary CTA — Obsidian + Electric Vivid Green */}
+                <motion.div className="vb-start-rail" layout={reduce ? false : "position"}
+                  layoutDependency={creatorMode} transition={{ duration: 0.2, ease: "easeOut" }}>
                 <VerbaActionButton
+                  layoutPosition={false}
                   label={
                     creatorMode === "scenario"
                       ? "开始场景对话"
@@ -2134,6 +2129,7 @@ export function SpeakingStudio({plan,
                     }
                   }}
                 />
+                </motion.div>
               </motion.div>
               )}
 
@@ -2154,19 +2150,19 @@ export function SpeakingStudio({plan,
                     className={`btn btn-icon ${recording ? "btn-danger" : "btn-secondary"}`}
                     style={{ width: 42, height: 42, borderRadius: 999, flexShrink: 0 }}
                     onClick={handleToggleMic}
-                    title={recording ? "停止录音" : "点击语音输入"}
+                    aria-label={recording ? "停止录音" : "点击语音输入"}
+                    data-tip=""
                   >
                     {recording ? <Square size={15} fill="currentColor" /> : <Mic size={17} />}
                   </motion.button>
                 )}
-                <input
-                  className="input"
+                <MessageField rows={1} className="vb-message input"
                   style={{ flex: 1 }}
                   placeholder="直接输入英文或中文开始对话，回车发送..."
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
                   onKeyDown={(e) => {
-                    if (e.key === "Enter" && !e.shiftKey) {
+                    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
                       e.preventDefault();
                       void handleSendTurn();
                     }
@@ -2174,6 +2170,7 @@ export function SpeakingStudio({plan,
                 />
                 <button
                   type="button"
+                  aria-label="发送回复"
                   disabled={sending || !draft.trim()}
                   className="btn btn-accent btn-icon"
                   style={{ width: 42, height: 42, borderRadius: 999, flexShrink: 0 }}
@@ -2340,7 +2337,8 @@ export function SpeakingStudio({plan,
                         <button
                           type="button"
                           onClick={() => setCameraOn((c) => !c)}
-                          title={cameraOn ? "关闭摄像头" : "开启摄像头"}
+                          aria-label={cameraOn ? "关闭摄像头" : "开启摄像头"}
+                          data-tip=""
                           style={{
                             position: "absolute",
                             top: 10,
@@ -2509,7 +2507,7 @@ export function SpeakingStudio({plan,
                                     rate: slow ? 0.85 : speechRate,
                                   });
                                 }}
-                                title={
+                                data-tip={
                                   w.status === "missing" || w.status === "poor"
                                     ? `读音偏弱/漏读 (${w.accuracy}分)，点击听慢速示范`
                                     : w.status === "fair"
@@ -2626,7 +2624,8 @@ export function SpeakingStudio({plan,
                                   <button
                                     key={lIdx}
                                     type="button"
-                                    title={lt.hint}
+                                    aria-label={lt.hint}
+                                    data-tip=""
                                     onClick={() =>
                                       speakEnglish(lt.phrase, {
                                         accent: activePersona.accent || accent,
@@ -2995,7 +2994,8 @@ export function SpeakingStudio({plan,
                         <div style={{ display: "flex", alignItems: "center", gap: 4, flexShrink: 0 }}>
                           <button
                             type="button"
-                            title="听示范发音"
+                            aria-label="听示范发音"
+                            data-tip=""
                             className="btn btn-ghost btn-sm"
                             style={{ padding: "4px 6px", height: 26 }}
                             onClick={() =>
@@ -3010,7 +3010,8 @@ export function SpeakingStudio({plan,
                           <button
                             type="button"
                             disabled={simulatingRead}
-                            title="模拟跟读（免开麦测试）"
+                            aria-label="模拟跟读（免开麦测试）"
+                            data-tip=""
                             className="btn btn-ghost btn-sm"
                             style={{ padding: "4px 6px", height: 26, fontSize: 11 }}
                             onClick={() => {
@@ -3038,7 +3039,8 @@ export function SpeakingStudio({plan,
                           </button>
                           <button
                             type="button"
-                            title="收起跟读提词"
+                            aria-label="收起跟读提词"
+                            data-tip=""
                             className="btn btn-ghost btn-sm"
                             style={{ padding: "4px 6px", height: 26 }}
                             onClick={() => setGhostDockCollapsed(true)}
@@ -3138,8 +3140,7 @@ export function SpeakingStudio({plan,
                       {draft.trim() || "点击右侧麦克风，照着上方参考句跟读…"}
                     </div>
                   ) : (
-                    <input
-                      type="text"
+                    <MessageField rows={1} className="vb-message"
                       style={{
                         flex: 1,
                         border: "none",
@@ -3152,7 +3153,7 @@ export function SpeakingStudio({plan,
                       value={draft}
                       onChange={(e) => setDraft(e.target.value)}
                       onKeyDown={(e) => {
-                        if (e.key === "Enter" && !e.shiftKey) {
+                        if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
                           e.preventDefault();
                           void handleSendTurn();
                         }
@@ -3165,13 +3166,14 @@ export function SpeakingStudio({plan,
                     type="button"
                     id="btn-speaking-mic"
                     onClick={handleToggleMic}
-                    title={
+                    aria-label={
                       speechSupported
                         ? recording
                           ? "停止录音"
                           : "点击开始语音对话"
                         : "当前浏览器不支持语音识别，请直接打字"
                     }
+                    data-tip=""
                     style={{
                       width: 34,
                       height: 34,

@@ -390,7 +390,7 @@ export function WordbookManager({
             {wordbooks.length > 1 && (
               <button
                 className="btn btn-ghost btn-icon"
-                title="删除词书"
+                data-tip="删除词书"
                 aria-label={"删除词书 " + book.name}
                 onClick={() => handleDelete(book)}
               >

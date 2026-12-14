@@ -1,6 +1,8 @@
 "use client";
 
 import { useId, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { WordList } from "./WordList";
 import { Check, ChevronDown, RefreshCw, RotateCcw, X } from "lucide-react";
 import type { StudyPlan } from "@/lib/study";
 
@@ -18,14 +20,17 @@ export function WordPicker({
   change,
   reset,
   max = Infinity,
+  expandInitially = false,
 }: {
   items: StudyPlan["candidates"];
   selection: string[];
   change: (words: string[]) => void;
   reset: () => void;
   max?: number;
+  expandInitially?: boolean;
 }) {
-  const [open, toggle] = useState<string[]>([]);
+  const [open, toggle] = useState<string[]>(() => expandInitially ? Object.keys(groups) : []);
+  const reduce = useReducedMotion();
   const id = useId();
   const pickedWords = new Set(selection);
   return (
@@ -82,15 +87,19 @@ export function WordPicker({
                 </button>
               )}
             </div>
-            <div className="vb-word-list" id={listId}>
+            <WordList id={listId}>
+              <AnimatePresence initial={false} mode="popLayout">
               {(expanded ? group : preview).map((w) => {
                 const picked = pickedWords.has(w.word);
                 return (
-                  <button
+                  <motion.button
+                    exit={{ opacity: 0, pointerEvents: "none" }}
+                    transition={{ duration: reduce ? 0 : 0.14 }}
                     key={w.id}
                     type="button"
                     aria-pressed={picked}
-                    title={w.meaningZh}
+                    aria-label={w.word + " · " + w.meaningZh}
+                    data-tip={w.meaningZh}
                     disabled={!picked && selection.length >= max}
                     className={
                       "filter-pill vb-word" + (picked ? " active" : "")
@@ -111,10 +120,11 @@ export function WordPicker({
                         待巩固
                       </small>
                     )}
-                  </button>
+                  </motion.button>
                 );
               })}
-            </div>
+              </AnimatePresence>
+            </WordList>
           </section>
         );
       })}

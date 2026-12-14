@@ -23,6 +23,7 @@ import { GlobalSelectionPopover } from "./GlobalSelectionPopover";
 import { QANotesStudio } from "./QANotesStudio";
 import { ReadingGrammarLab } from "./ReadingGrammarLab";
 import { SettingsStudio, QuickPreferences } from "./SettingsStudio";
+import { SpeakingPreview } from "./SpeakingPreview";
 import { SpeakingStudio } from "./SpeakingStudio";
 import { TaskProvider, TaskBadge } from "./TaskProvider";
 import { ToastProvider } from "./ToastProvider";
@@ -47,6 +48,21 @@ const NAV_ITEMS: Array<{
 export function VerbaWorkspace() {
   const [activeTab, selectTab] = useState<NavTab>("today");
   const [visitedTabs, setVisitedTabs] = useState<Set<NavTab>>(() => new Set(["today"]));
+  const [qaDemo, setQaDemo] = useState(false);
+  const [readingNote, setReadingNote] = useState<number | null>(null);
+  const [preview, setPreview] = useState(false);
+  useEffect(() => {
+    if (process.env.NODE_ENV !== "development" || !["localhost", "127.0.0.1"].includes(location.hostname)) return;
+    const target = new URLSearchParams(location.search).get("preview");
+    if (target !== "qa" && target !== "words") return;
+    const frame = requestAnimationFrame(() => {
+      setPreview(target === "words");
+      setQaDemo(target === "qa");
+      setActiveTab(target === "qa" ? "qa" : "speaking");
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+  const SpeakingPage = process.env.NODE_ENV === "development" && preview ? SpeakingPreview : SpeakingStudio;
   const [isReadingCanvasOpen, setIsReadingCanvasOpen] = useState(false);
 
   const [quick, setQuick] = useState(false);
@@ -243,7 +259,8 @@ export function VerbaWorkspace() {
             <button
               type="button"
               onClick={() => window.dispatchEvent(new Event("verba:open-dict"))}
-              title="全局词库查词 (Ctrl+K)"
+              aria-label="全局词库查词 (Ctrl+K)"
+              data-tip=""
               style={{
                 margin: "0 0 12px",
                 padding: "8px 11px",
@@ -323,7 +340,7 @@ export function VerbaWorkspace() {
                     <TaskBadge tab={item.id} />
                     {badge && (
                       <span
-                        title={item.id === "vocab" ? "剩余复习与新词" : undefined}
+                        data-tip={item.id === "vocab" ? "剩余复习与新词" : undefined}
                         className="nav-badge"
                       >
                         {badge}
@@ -387,7 +404,8 @@ export function VerbaWorkspace() {
                     </div>
                     <button
                       type="button"
-                      title="退出登录"
+                      aria-label="退出登录"
+                      data-tip=""
                       onClick={logout}
                       style={{
                         border: "none",
@@ -499,6 +517,8 @@ export function VerbaWorkspace() {
                 }}
               >
                 <ReadingGrammarLab
+                  readingNote={readingNote}
+                  clearReadingNote={() => setReadingNote(null)}
                   speechRate={speechRate}
                   plan={dashboard?.plan}
                   accent={accent}
@@ -519,7 +539,7 @@ export function VerbaWorkspace() {
                   height: "100%",
                 }}
               >
-                <SpeakingStudio
+                <SpeakingPage
                   plan={dashboard?.plan}
                   accent={accent}
                   speechRate={speechRate}
@@ -539,7 +559,10 @@ export function VerbaWorkspace() {
                   height: "100%",
                 }}
               >
-                <QANotesStudio accent={accent} />
+                <QANotesStudio accent={accent} demo={qaDemo} onRead={(id) => {
+                  setReadingNote(id);
+                  setActiveTab("reading");
+                }} />
               </div>
             )}
 

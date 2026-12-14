@@ -26,7 +26,7 @@ export const DB_DIR = process.env.VERBA_DATA_DIR || path.join(process.cwd(), "da
 const DB_PATH = path.join(DB_DIR, "verba.db");
 const USERS_DB_DIR = path.join(DB_DIR, "users");
 
-const SCHEMA_VERSION = 9;
+const SCHEMA_VERSION = 10;
 
 declare global {
   var __verbaDb: DatabaseSync | undefined;
@@ -261,6 +261,10 @@ function initSchema(db: DatabaseSync) {
     );
   `);
 
+  const qaColumns = db.prepare("PRAGMA table_info(qa_history)").all();
+  for (const column of ["thread_title", "updated_at"]) {
+    if (!qaColumns.some(c => c.name === column)) db.exec("ALTER TABLE qa_history ADD COLUMN " + column + " TEXT");
+  }
   if (!db.prepare("PRAGMA table_info(articles)").all().some(c=>c.name==="reading_position"))
     db.exec("ALTER TABLE articles ADD COLUMN reading_position TEXT");
   if (!db.prepare("PRAGMA table_info(sentence_notes)").all().some(c=>c.name==="note_scope"))

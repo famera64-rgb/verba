@@ -1,118 +1,106 @@
 "use client";
 
-import React, { useRef } from "react";
+import { useState } from "react";
+import { VerbaAnimatedNumber } from "./VerbaMotion";
 
-interface VerbaSliderProps {
+type SliderProps = {
   value: number;
-  min: number;
-  max: number;
-  step?: number;
+  kind: "words" | "speed";
+  disabled: boolean;
   onChange: (value: number) => void;
-  ariaLabel?: string;
-}
+  onInvalidChange: (invalid: boolean) => void;
+};
 
-export function VerbaSlider({
-  value,
-  min,
-  max,
-  step = 1,
-  onChange,
-  ariaLabel,
-}: VerbaSliderProps) {
-  const trackRef = useRef<HTMLDivElement | null>(null);
-  const pct = Math.max(0, Math.min(100, ((value - min) / (max - min)) * 100));
-
-  const updateFromClientX = (clientX: number) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const rect = track.getBoundingClientRect();
-    const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-    const raw = min + ratio * (max - min);
-    const snapped = Math.round(raw / step) * step;
-    const decimals = step < 1 ? String(step).split(".")[1]?.length ?? 2 : 0;
-    const clamped = Number(
-      Math.max(min, Math.min(max, snapped)).toFixed(decimals)
-    );
-    onChange(clamped);
+export function VerbaSlider({ value, kind, disabled, onChange, onInvalidChange }: SliderProps) {
+  const speed = kind === "speed";
+  const label = speed ? "朗读语速" : "每日新词目标";
+  const unit = speed ? "×" : "个";
+  const [min, max, step] = speed ? [0.75, 1.25, 0.05] : [3, 50, 1];
+  const marks = speed ? [0.75, 1, 1.25] : [3, 10, 20, 30, 40, 50];
+  const [draft, setDraft] = useState<string | null>(null);
+  const [dragging, setDragging] = useState(false);
+  const format = (n: number) => speed ? n.toFixed(2) : String(n);
+  const position = (n: number) => Math.max(0, Math.min(1, (n - min) / (max - min))) * 100 + "%";
+  const percent = position(value);
+  const valid = (text: string) => {
+    const number = Number(text);
+    return (speed ? /^\d*\.?\d{1,2}$/ : /^\d+$/).test(text)
+      && number >= min && number <= max;
   };
+  const invalid = draft !== null && !valid(draft);
 
-  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    e.currentTarget.setPointerCapture(e.pointerId);
-    updateFromClientX(e.clientX);
-  };
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.buttons !== 1) return;
-    updateFromClientX(e.clientX);
-  };
+  function finish(next: number) {
+    setDraft(null);
+    onInvalidChange(false);
+    if (next !== value) onChange(next);
+  }
 
   return (
-    <div
-      ref={trackRef}
-      role="slider"
-      tabIndex={0}
-      aria-label={ariaLabel}
-      aria-valuemin={min}
-      aria-valuemax={max}
-      aria-valuenow={value}
-      onPointerDown={handlePointerDown}
-      onPointerMove={handlePointerMove}
-      onKeyDown={(e) => {
-        if (e.key === "ArrowRight" || e.key === "ArrowUp") {
-          e.preventDefault();
-          onChange(Math.min(max, Number((value + step).toFixed(2))));
-        } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
-          e.preventDefault();
-          onChange(Math.max(min, Number((value - step).toFixed(2))));
-        }
-      }}
-      style={{
-        position: "relative",
-        height: 28,
-        display: "flex",
-        alignItems: "center",
-        cursor: "pointer",
-        touchAction: "none",
-        userSelect: "none",
-      }}
-    >
-      {/* Track background */}
-      <div
-        style={{
-          width: "100%",
-          height: 6,
-          borderRadius: 999,
-          background: "var(--bg-muted)",
-          overflow: "hidden",
-          position: "relative",
-        }}
-      >
-        {/* Active fill */}
-        <div
-          style={{
-            width: `${pct}%`,
-            height: "100%",
-            background: "var(--accent)",
-            borderRadius: 999,
+    <div className="vb-scale" data-dragging={dragging}>
+      <div className="vb-scale-head">
+        <strong>{label}</strong>
+        {draft === null ? (
+          <button type="button" aria-label={"编辑" + label + "，当前 " + format(value) + unit}
+            disabled={disabled} onClick={() => setDraft(format(value))}>
+            {speed ? format(value) : <VerbaAnimatedNumber value={value} />} {unit}
+          </button>
+        ) : (
+          <input autoFocus aria-label={"输入" + label} aria-invalid={invalid}
+            inputMode={speed ? "decimal" : "numeric"} value={draft}
+            onFocus={(e) => e.currentTarget.select()}
+            onChange={(e) => {
+              setDraft(e.target.value);
+              onInvalidChange(!valid(e.target.value));
+            }}
+            onBlur={() => { if (!invalid) finish(Number(draft)); }}
+            onKeyDown={(e) => {
+              if (e.nativeEvent.isComposing) return;
+              if (e.key === "Escape" || e.key === "Enter") {
+                e.preventDefault();
+                e.stopPropagation();
+                if (e.key === "Escape") finish(value);
+                else if (!invalid) finish(Number(draft));
+              }
+            }}
+          />
+        )}
+      </div>
+      <div className="vb-scale-control">
+        <input type="range" min={min} max={max} step={speed ? 0.01 : step} value={value}
+          aria-label={label} aria-valuetext={format(value) + unit} disabled={disabled}
+          onPointerDown={(e) => {
+            if (e.button === 0) {
+              setDragging(true);
+              e.currentTarget.setPointerCapture(e.pointerId);
+            }
+          }}
+          onPointerUp={() => setDragging(false)}
+          onPointerCancel={() => setDragging(false)}
+          onLostPointerCapture={() => setDragging(false)}
+          onBlur={() => setDragging(false)}
+          onChange={(e) => {
+            const raw = e.target.valueAsNumber;
+            const next = speed && dragging ? Math.round(raw * 20) / 20 : raw;
+            finish(next);
           }}
         />
+        <div className="vb-scale-track" aria-hidden>
+          <div className="vb-scale-fill" style={{ width: percent }} />
+          {Array.from({ length: Math.round((max - min) / step) + 1 }, (_, i) => {
+            const n = Number((min + i * step).toFixed(2));
+            return (
+              <span key={n} className="vb-scale-notch" style={{ left: position(n) }}
+                data-passed={n <= value} data-major={marks.includes(n)}>
+                {marks.includes(n) && <span>{format(n)}{speed && "×"}</span>}
+              </span>
+            );
+          })}
+          <div className="vb-scale-thumb" style={{ left: percent }}>
+            <span>{format(value)}{speed && "×"}</span>
+          </div>
+        </div>
       </div>
-
-      {/* Tactile thumb */}
-      <div
-        style={{
-          position: "absolute",
-          left: `${pct}%`,
-          transform: "translateX(-50%)",
-          width: 18,
-          height: 18,
-          borderRadius: "50%",
-          background: "#ffffff",
-          border: "2.5px solid var(--accent)",
-          boxShadow: "0 2px 6px rgba(16,18,20,0.16)",
-          transition: "transform 0.12s ease",
-        }}
-      />
+      {invalid && <small role="alert">{speed ? "请输入 0.75 至 1.25，最多两位小数" : "请输入 3 至 50 的整数"}</small>}
     </div>
   );
 }

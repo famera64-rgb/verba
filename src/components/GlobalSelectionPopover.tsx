@@ -1,4 +1,5 @@
 "use client";
+import { Phonetic } from "./ui/Phonetic";
 
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -577,7 +578,8 @@ export function GlobalSelectionPopover({
                   background: pinned ? "var(--accent-soft)" : "transparent",
                 }}
                 onClick={() => setPinned((p) => !p)}
-                title={pinned ? "取消固定（恢复可拖动）" : "固定位置（锁定不可拖动）"}
+                aria-label={pinned ? "取消固定（恢复可拖动）" : "固定位置（锁定不可拖动）"}
+                data-tip=""
               >
                 {pinned ? <PinOff size={12} /> : <Pin size={12} />}
               </button>
@@ -607,7 +609,7 @@ export function GlobalSelectionPopover({
                 )}
                 {entry.phonetic && (
                   <span className="mono" style={{ fontSize: 12, color: "var(--ink-muted)" }}>
-                    {entry.phonetic}
+                    <Phonetic value={entry.phonetic} />
                   </span>
                 )}
                 <button
@@ -683,7 +685,8 @@ export function GlobalSelectionPopover({
                   className="btn btn-ghost btn-icon"
                   style={{ position: "absolute", right: 5, top: 6, width: 24, height: 24 }}
                   onClick={() => speakEnglish(selectedText, { accent })}
-                  title="朗读选中内容"
+                  aria-label="朗读选中内容"
+                  data-tip=""
                 >
                   <Volume2 size={13} />
                 </button>

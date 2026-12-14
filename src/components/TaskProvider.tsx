@@ -149,7 +149,7 @@ export function TaskBadge({ tab }: { tab: string }) {
     <span
       role="status"
       aria-label={label}
-      title={label}
+      data-tip=""
       className={"task-dot " + (busy ? "pending" : failed ? "issue" : "")}
     />
   );

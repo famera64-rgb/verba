@@ -358,6 +358,7 @@ export function Preferences({
 }: PrefProps & { voice?: boolean }) {
   const [draft, setDraft] = useState(settings);
   const [saving, setSaving] = useState(false);
+  const [invalidSlider, setInvalidSlider] = useState(false);
   const [limit, setLimit] = useState(String(settings.reviewLimit || 50));
   const { pushToast } = useToast();
   const [error, setError] = useState("");
@@ -402,15 +403,11 @@ export function Preferences({
             }}
           >
             <div>
-              <label style={{ fontSize: 12.5, fontWeight: 700, display: "block", marginBottom: 6 }}>
-                每日新词目标：<span className="mono">{draft.dailyWordGoal}</span> 个
-              </label>
               <VerbaSlider
-                min={3}
-                max={50}
-                step={1}
+                kind="words"
+                disabled={saving}
+                onInvalidChange={setInvalidSlider}
                 value={draft.dailyWordGoal}
-                ariaLabel="每日新词目标"
                 onChange={(v) => setDraft({ ...draft, dailyWordGoal: v })}
               />
             </div>
@@ -515,15 +512,11 @@ export function Preferences({
           </div>
 
           <div>
-            <label style={{ fontSize: 12.5, fontWeight: 700, display: "block", marginBottom: 6 }}>
-              朗读语速：<span className="mono">{draft.speechRate.toFixed(2)}x</span>
-            </label>
             <VerbaSlider
-              min={0.75}
-              max={1.25}
-              step={0.05}
+              kind="speed"
+              disabled={saving}
+              onInvalidChange={setInvalidSlider}
               value={draft.speechRate}
-              ariaLabel="朗读语速"
               onChange={(v) => setDraft({ ...draft, speechRate: v })}
             />
           </div>
@@ -541,7 +534,7 @@ export function Preferences({
       <div style={{ display: "flex", justifyContent: "flex-end" }}>
         <button
           type="button"
-          disabled={saving || (!!draft.reviewLimit && !readQuantity(limit, 10000))}
+          disabled={saving || invalidSlider || (!!draft.reviewLimit && !readQuantity(limit, 10000))}
           className="btn btn-accent"
           onClick={() => void save()}
         >

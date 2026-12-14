@@ -8,6 +8,8 @@ import type { ChatTurn } from "@/lib/types";
 export const dynamic = "force-dynamic";
 
 export interface UnifiedQAItem {
+  articleId?: number | null;
+  wholeArticle?: boolean;
   uid: string; // "qa_12" | "note_5"
   kind: "qa" | "reading";
   rawId: number;
@@ -25,10 +27,30 @@ export async function GET(request: NextRequest) {
     const db = getDb();
     const q = (request.nextUrl.searchParams.get("q") || "").trim().toLowerCase();
 
-    const qaRows = db
-      .prepare("SELECT * FROM qa_history ORDER BY id DESC LIMIT 100")
-      .all() as Record<string, unknown>[];
-
+    const params = request.nextUrl.searchParams;
+    const uid = params.get("uid");
+    const kind = params.get("kind") || "all";
+    const offset = Math.max(0, Number.parseInt(params.get("offset") || "0", 10) || 0);
+    const limit = params.has("offset") ? 30 : 200;
+    const rows = db.prepare(`
+      SELECT * FROM (
+        SELECT 'qa_' || id AS uid, 'qa' AS kind, id, coalesce(updated_at, created_at) AS stamp
+        FROM qa_history WHERE (? = '' OR instr(lower(coalesce(thread_title,'') || char(10) ||
+          selected_text || char(10) || context_sentence || char(10) || question || char(10) || answer), ?) > 0)
+        UNION ALL
+        SELECT 'note_' || id, 'reading', id, updated_at FROM sentence_notes
+        WHERE (? = '' OR instr(lower(coalesce(thread_title,'') || char(10) || sentence || char(10) ||
+          analysis_json || char(10) || chat_history_json), ?) > 0)
+      ) WHERE (? IS NULL OR uid = ?) AND (? = 'all' OR kind = ?)
+      ORDER BY datetime(stamp) DESC, id DESC, kind LIMIT ? OFFSET ?
+    `).all(q, q, q, q, uid, uid, kind, kind, limit + 1, offset);
+    const page = rows.slice(0, limit);
+    function load(table: "qa_history" | "sentence_notes", source: string) {
+      const ids = page.filter(r => r.kind === source).map(r => Number(r.id));
+      if (!ids.length) return [];
+      return db.prepare("SELECT * FROM " + table + " WHERE id IN (" + ids.map(() => "?").join(",") + ")").all(...ids);
+    }
+    const qaRows = load("qa_history", "qa");
     const qaItems: UnifiedQAItem[] = qaRows.map((row) => {
       const selected = String(row.selected_text ?? "");
       const question = String(row.question ?? "");
@@ -53,21 +75,17 @@ export async function GET(request: NextRequest) {
         uid: `qa_${Number(row.id)}`,
         kind: "qa",
         rawId: Number(row.id),
-        title: selected || question.slice(0, 40),
+        title: String(row.thread_title || "") || selected || question.slice(0, 40),
         selectedText: selected,
         contextSentence: String(row.context_sentence ?? ""),
         sourcePage: String(row.source_page ?? "") || "自由提问",
         turns,
         createdAt,
-        updatedAt: createdAt,
+        updatedAt: String(row.updated_at || createdAt),
       };
     });
 
-    // Also include all Reading & Grammar sentence_notes so the user's 14+ reading Q&As appear seamlessly
-    const noteRows = db
-      .prepare("SELECT * FROM sentence_notes ORDER BY updated_at DESC, id DESC LIMIT 100")
-      .all() as Record<string, unknown>[];
-
+    const noteRows = load("sentence_notes", "reading");
     const readingItems: UnifiedQAItem[] = noteRows.map((row) => {
       const note = mapSentenceNoteRow(row);
       const initialSummary = [
@@ -94,6 +112,8 @@ export async function GET(request: NextRequest) {
       return {
         uid: `note_${note.id}`,
         kind: "reading",
+        articleId: note.articleId,
+        wholeArticle: note.wholeArticle,
         rawId: note.id,
         title: row.thread_title ? String(row.thread_title) : note.sentence.slice(0, 48),
         selectedText: note.sentence,
@@ -105,21 +125,8 @@ export async function GET(request: NextRequest) {
       };
     });
 
-    let all = [...qaItems, ...readingItems].sort((a, b) =>
-      (b.updatedAt || b.createdAt).localeCompare(a.updatedAt || a.createdAt)
-    );
-
-    if (q) {
-      all = all.filter(
-        (item) =>
-          item.title.toLowerCase().includes(q) ||
-          item.selectedText.toLowerCase().includes(q) ||
-          item.contextSentence.toLowerCase().includes(q) ||
-          item.turns.some((t) => t.content.toLowerCase().includes(q))
-      );
-    }
-
-    return NextResponse.json({ items: all });
+    const byId = new Map([...qaItems, ...readingItems].map(item => [item.uid, item]));
+    return NextResponse.json({ items: page.map(row => byId.get(String(row.uid))), hasMore: rows.length > limit });
   });
 }
 
@@ -135,6 +142,7 @@ export async function POST(request: NextRequest) {
         sourcePage?: string;
         // Interactive AI Chat mode (from AI 问答 page)
         askAI?: boolean;
+        demo?: boolean;
         uid?: string;
       };
 
@@ -147,7 +155,12 @@ export async function POST(request: NextRequest) {
           return NextResponse.json({ error: "请输入你的问题" }, { status: 400 });
         }
 
-        if (!hasConfiguredActiveProvider()) {
+        const demo = process.env.NODE_ENV === "development" && process.env.VERBA_LOCAL_ONLY === "true" && body.demo;
+        const answerQuestion: typeof callLLM = demo ? async () => {
+          await new Promise(resolve => setTimeout(resolve, 900));
+          return "**本地演示 · 词汇辨析**\n\n**affect** 常作动词，强调产生影响。\nRain can affect our plans.\n雨天可能影响我们的计划。\n\n**effect** 常作名词，表示产生的结果。\nThe new rule had an immediate effect.\n新规定立刻见效了。";
+        } : callLLM;
+        if (!demo && !hasConfiguredActiveProvider()) {
           return NextResponse.json(
             { error: "AI 服务暂未启用，请联系管理员" },
             { status: 400 }
@@ -170,7 +183,7 @@ export async function POST(request: NextRequest) {
             role: t.role,
             content: t.content,
           }));
-          const answer = await callLLM(
+          const answer = await answerQuestion(
             [
               {
                 role: "system",
@@ -217,7 +230,7 @@ export async function POST(request: NextRequest) {
               { role: "assistant", content: rawAnswer, timestamp: String(row.created_at ?? now) },
             ];
           }
-          const answer = await callLLM(
+          const answer = await answerQuestion(
             [
               {
                 role: "system",
@@ -234,7 +247,7 @@ export async function POST(request: NextRequest) {
             { role: "user", content: question, timestamp: now },
             { role: "assistant", content: answer, timestamp: now },
           ];
-          db.prepare("UPDATE qa_history SET answer = ? WHERE id = ?").run(
+          db.prepare("UPDATE qa_history SET answer = ?, updated_at = datetime('now') WHERE id = ?").run(
             JSON.stringify(nextTurns),
             qaId
           );
@@ -242,7 +255,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Brand-new standalone AI Q&A conversation
-        const answer = await callLLM(
+        const answer = await answerQuestion(
           [
             {
               role: "system",
@@ -324,20 +337,21 @@ export async function PATCH(request: NextRequest) {
     };
     const uid = (body.uid || "").trim();
     const title = (body.title || "").trim();
-    if (!uid || !title) {
+    if (!/^(qa|note)_\d+$/.test(uid) || !title) {
       return NextResponse.json({ error: "缺少 uid 或标题" }, { status: 400 });
     }
     const db = getDb();
     if (uid.startsWith("qa_")) {
-      db.prepare("UPDATE qa_history SET selected_text = ? WHERE id = ?").run(
+      db.prepare("UPDATE qa_history SET thread_title = ? WHERE id = ?").run(
         title.slice(0, 80),
         Number(uid.replace("qa_", ""))
       );
     } else if (uid.startsWith("note_")) {
       db.prepare(
         "UPDATE sentence_notes SET thread_title = ?, updated_at = datetime('now') WHERE id = ?"
-      ).run(title.slice(0, 120), Number(uid.replace("note_", "")));
+      ).run(title.slice(0, 80), Number(uid.replace("note_", "")));
     }
+    if (!db.prepare("SELECT changes() AS n").get()?.n) return NextResponse.json({ error: "记录已移除" }, { status: 404 });
     return NextResponse.json({ ok: true, title: title.slice(0, 80) });
   });
 }

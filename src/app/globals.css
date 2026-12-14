@@ -2037,11 +2037,19 @@ a {
   }
 }
 
-.phonetic {
-  font-family: "Segoe UI", "Inter", "Lucida Sans Unicode", -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 450;
-  letter-spacing: 0.01em;
+@font-face {
+  font-family: "Charis";
+  src: url("/fonts/charis/Charis-Regular.woff2") format("woff2");
+  font-display: swap;
 }
+.phonetic {
+  font-family: "Charis", "Segoe UI", "Lucida Sans Unicode", sans-serif;
+  font-size: max(13px, 1em);
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.45;
+}
+.vb-large-ipa .phonetic { font-size: 17px; }
 
 button:focus {
   outline: none;

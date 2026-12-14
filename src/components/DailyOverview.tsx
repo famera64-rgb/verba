@@ -369,7 +369,7 @@ export function DailyOverview({
                 <div
                   key={day.date}
                   className="activity-col"
-                  title={`${day.date}：背词 ${day.words} · 语法 ${day.sentences} · 口语 ${day.speaking} 轮`}
+                  data-tip={`${day.date}：背词 ${day.words} · 语法 ${day.sentences} · 口语 ${day.speaking} 轮`}
                 >
                   <div className="activity-bar-bg">
                     <motion.div

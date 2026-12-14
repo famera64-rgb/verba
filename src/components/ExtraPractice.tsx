@@ -1,6 +1,6 @@
 "use client";
 import { useState, useRef, useEffect, type ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Plus, X, Infinity as Infinite } from "lucide-react";
 import type { Kind, StudyPlan } from "@/lib/study";
 import { VerbaSegmented } from "./ui/VerbaMotion";
@@ -70,9 +70,11 @@ export function ExtraPractice({
     canLearn || canReview || activeLearn || activeReview || status === "error";
   return (
     <div className="vb-practice-slot" data-available={visible}>
+      <AnimatePresence mode="popLayout" initial={false}>
       {!open ? (
         <motion.div
           key="actions"
+          exit={{ opacity: 0, y: reduce ? 0 : -4, pointerEvents: "none" }}
           initial={{ opacity: 0, y: reduce ? 0 : -4 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reduce ? 0 : 0.18 }}
@@ -131,6 +133,7 @@ export function ExtraPractice({
       ) : (
         <motion.div
           key="config"
+          exit={{ opacity: 0, y: reduce ? 0 : 4, pointerEvents: "none" }}
           ref={panel}
           tabIndex={-1}
           className="vb-config"
@@ -217,6 +220,7 @@ export function ExtraPractice({
         </motion.div>
       )}
 
+      </AnimatePresence>
       {status === "error" && (
         <p role="alert">未确认保存，请核对最新进度和数量后重试。</p>
       )}

@@ -1,8 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { createPortal } from "react-dom";
-import { Check, Plus, Search, X } from "lucide-react";
+import { Check, ChevronUp, Plus, Search, X } from "lucide-react";
+import { WordList } from "./WordList";
 import { apiFetch } from "@/lib/api";
 
 type Entry = { word: string; meaningZh?: string };
@@ -15,6 +17,7 @@ type Props = {
 
 export function WordSearch({ candidates, selection, max, change }: Props) {
   const id = useId();
+  const reduce = useReducedMotion();
   const trigger = useRef<HTMLButtonElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const field = useRef<HTMLDivElement>(null);
@@ -86,7 +89,10 @@ export function WordSearch({ candidates, selection, max, change }: Props) {
   }, [visible, query]);
 
   useLayoutEffect(() => {
-    if (open) field.current?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    if (open) {
+      input.current?.focus({ preventScroll: true });
+      field.current?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
   }, [open, selection.length]);
 
   useLayoutEffect(() => {
@@ -100,7 +106,7 @@ export function WordSearch({ candidates, selection, max, change }: Props) {
       const bounds = anchor.closest(".vb-vocab-canvas")?.getBoundingClientRect();
       const viewportTop = viewport?.offsetTop ?? 0;
       const top = Math.max(viewportTop, bounds?.top ?? 0);
-      const bottom = Math.min(viewportTop + (viewport?.height ?? window.innerHeight), bounds?.bottom ?? Infinity);
+      const bottom = Math.min(viewportTop + (viewport?.height ?? window.innerHeight), bounds ? bounds.bottom - 78 : Infinity);
       popup.hidden = rect.bottom < top || rect.top > bottom;
       const above = rect.top - top - 16;
       const below = bottom - rect.bottom - 16;
@@ -144,10 +150,15 @@ export function WordSearch({ candidates, selection, max, change }: Props) {
 
   return (
     <div className="vb-add-words">
-      {!!extras.length && (
-        <div className="vb-word-list">
+      <WordList>
+        <AnimatePresence initial={false} mode="popLayout">
           {extras.map((word) => (
-            <button
+            <motion.button
+              layout="position"
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.94 }}
+              transition={{ duration: reduce ? 0 : 0.18 }}
               type="button"
               key={word}
               className="filter-pill vb-word active"
@@ -157,12 +168,13 @@ export function WordSearch({ candidates, selection, max, change }: Props) {
               <Check size={14} />
               <span>{word}</span>
               <X size={12} />
-            </button>
+            </motion.button>
           ))}
-        </div>
-      )}
-      {!open ? (
+        </AnimatePresence>
+      </WordList>
+      <div className="vb-search-slot" data-open={open}>
         <button
+          inert={open}
           ref={trigger}
           type="button"
           className="vb-add-trigger"
@@ -172,8 +184,8 @@ export function WordSearch({ candidates, selection, max, change }: Props) {
           <Plus size={15} />
           {full ? "已选满 " + max + " 词" : "添加词汇"}
         </button>
-      ) : (
         <div
+          inert={!open}
           ref={field}
           className="vb-word-search"
           onKeyDown={(e) => {
@@ -186,7 +198,6 @@ export function WordSearch({ candidates, selection, max, change }: Props) {
           <Search size={16} />
           <input
             ref={input}
-            autoFocus
             role="combobox"
             aria-label="搜索并添加英文单词"
             aria-expanded={visible}
@@ -227,18 +238,36 @@ export function WordSearch({ candidates, selection, max, change }: Props) {
               }
             }}
           />
+          {value && (
+            <button
+              type="button"
+              aria-label="清空搜索"
+              data-tip=""
+              onClick={() => {
+                edit("");
+                input.current?.focus();
+              }}
+            >
+              <X size={16} />
+            </button>
+          )}
           <button
             type="button"
+            data-tip=""
             aria-label="收起查词"
             onClick={() => close(true)}
           >
-            <X size={16} />
+            <ChevronUp size={16} />
           </button>
         </div>
-      )}
-      {visible &&
-        createPortal(
-          <div
+      </div>
+      {typeof document !== "undefined" && createPortal(
+        <AnimatePresence>
+          {visible && <motion.div
+            initial={{ opacity: 0, y: reduce ? 0 : -3 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, pointerEvents: "none" }}
+            transition={{ duration: reduce ? 0 : 0.15 }}
             ref={menu}
             id={id}
             className="vb-word-results"
@@ -268,7 +297,8 @@ export function WordSearch({ candidates, selection, max, change }: Props) {
                 </button>
               );
             })}
-          </div>,
+          </motion.div>}
+        </AnimatePresence>,
           document.body,
         )}
     </div>

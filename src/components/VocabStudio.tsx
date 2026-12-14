@@ -1,4 +1,6 @@
 "use client";
+import { Phonetic } from "./ui/Phonetic";
+import { VerbaSearch } from "./ui/VerbaFields";
 import {VerbaToggle} from "./ui/VerbaToggle";
 
 import { wordMatchRank } from "@/lib/word-match";
@@ -112,7 +114,8 @@ function StatusRollerPill({ status, onToggle }: { status: "new" | "familiar"; on
       whileTap={{ scale: 0.94 }}
       type="button"
       onClick={onToggle}
-      title={isFamiliar ? "点击切回新词" : "点击切换为熟悉"}
+      aria-label={isFamiliar ? "点击切回新词" : "点击切换为熟悉"}
+      data-tip=""
       style={{
         position: "relative",
         display: "inline-flex",
@@ -1116,6 +1119,7 @@ export function VocabStudio({
                           <div style={{ textAlign: "center", padding: "26px 0" }}>
                             {spellingActive ? (
                               <SpellingEngine
+                                key={currentCard.id}
                                 word={currentCard.word}
                                 active={spellingActive}
                                 initialChar={spellingInitChar}
@@ -1160,7 +1164,7 @@ export function VocabStudio({
                               }}
                             >
                               <span className="mono" style={{ color: "var(--ink-muted)", fontSize: 15 }}>
-                                {currentCard.partOfSpeech} {currentCard.phonetic}
+                                {currentCard.partOfSpeech} <Phonetic value={currentCard.phonetic} />
                               </span>
                               <button
                                 type="button"
@@ -1299,7 +1303,7 @@ export function VocabStudio({
                                   {currentCard.partOfSpeech}
                                 </span>
                               )}
-                              <span className="phonetic">{currentCard.phonetic}</span>
+                              <span className="vb-large-ipa"><Phonetic value={currentCard.phonetic} /></span>
                               <button
                                 type="button"
                                 className="btn btn-ghost btn-icon"
@@ -1308,7 +1312,8 @@ export function VocabStudio({
                                   e.stopPropagation();
                                   speakEnglish(currentCard.word, { accent, rate: speechRate });
                                 }}
-                                title="朗读发音"
+                                aria-label="朗读发音"
+                                data-tip=""
                               >
                                 <Volume2 size={15} />
                               </button>
@@ -1772,24 +1777,7 @@ export function VocabStudio({
               )}
 
               <div className="vb-word-filter">
-                <Search
-                  size={14}
-                  style={{
-                    position: "absolute",
-                    left: 10,
-                    top: "50%",
-                    transform: "translateY(-50%)",
-                    color: "var(--ink-muted)",
-                  }}
-                />
-                <input
-                  className="input"
-                  style={{ paddingLeft: 32, paddingTop: 6, paddingBottom: 6, fontSize: 13 }}
-                  aria-label="搜索英文或中文"
-                  placeholder="搜索英文或中文…"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                />
+                <VerbaSearch placeholder="搜索英文或中文…" value={searchQuery} onChange={setSearchQuery} />
               </div>
             </div>
 
@@ -1921,7 +1909,7 @@ export function VocabStudio({
                 type="button"
                 className={`btn btn-sm ${hideChinese ? "btn-soft-accent" : "btn-secondary"}`}
                 onClick={() => setHideChinese((prev) => !prev)}
-                title="隐藏中文释义以自测（悬停可临时偷看）"
+                data-tip="隐藏中文释义以自测（悬停可临时偷看）"
               >
                 {hideChinese ? <EyeOff size={14} /> : <Eye size={14} />}
                 {hideChinese ? "已隐藏中文" : "隐藏中文"}
@@ -1933,7 +1921,8 @@ export function VocabStudio({
                   className={`segmented-item ${listLayout === "list" ? "active" : ""}`}
                   style={{ padding: "5px 8px" }}
                   onClick={() => setListLayout("list")}
-                  title="列表视图"
+                  aria-label="列表视图"
+                  data-tip=""
                 >
                   {listLayout === "list" && (
                     <motion.span layoutId="vocab-list-layout" className="segmented-bg" />
@@ -1945,7 +1934,8 @@ export function VocabStudio({
                   className={`segmented-item ${listLayout === "cards" ? "active" : ""}`}
                   style={{ padding: "5px 8px" }}
                   onClick={() => setListLayout("cards")}
-                  title="卡片视图"
+                  aria-label="卡片视图"
+                  data-tip=""
                 >
                   {listLayout === "cards" && (
                     <motion.span layoutId="vocab-list-layout" className="segmented-bg" />
@@ -1973,7 +1963,7 @@ export function VocabStudio({
                   setUseAiFill(false);
                   setAddOpen(true);
                 }}
-                title="添加生词"
+                data-tip="添加生词"
               >
                 <Plus size={14} /> 添加
               </button>
@@ -2066,7 +2056,8 @@ export function VocabStudio({
                   alignItems: "center",
                   lineHeight: 1.2,
                 }}
-                title={`跳转到${g.title} (${g.items.length})`}
+                aria-label={`跳转到${g.title} (${g.items.length})`}
+                data-tip=""
               >
                 <span>{g.key === "new" ? "新词" : g.key === "familiar" ? "熟悉" : "掌握"}</span>
                 <span className="mono" style={{ fontSize: 10, color: "var(--accent-text)" }}>
@@ -2139,7 +2130,7 @@ export function VocabStudio({
                             </button>
                           </div>
                           <div className="mono" style={{ fontSize: 12, color: "var(--ink-muted)" }}>
-                            {w.partOfSpeech} {w.phonetic}
+                            {w.partOfSpeech} <Phonetic value={w.phonetic} />
                           </div>
                           <div
                             className={hideChinese ? "meaning-masked" : ""}
@@ -2168,7 +2159,7 @@ export function VocabStudio({
                                   className="btn btn-ghost btn-icon"
                                   style={{ width: 28, height: 28, color: "var(--ink-muted)" }}
                                   onClick={() => handleMasteredToggle(w)}
-                                  title="标记已掌握，按间隔复习"
+                                  data-tip="标记已掌握，按间隔复习"
                                   aria-label={`标记 ${w.word} 已掌握`}
                                 >
                                   <CheckCircle2 size={16} />
@@ -2180,7 +2171,8 @@ export function VocabStudio({
                                 whileTap={{ scale: 0.9 }}
                                 type="button"
                                 className="btn btn-ghost btn-icon"
-                                title="点击移出「已掌握」，恢复到熟悉队列"
+                                aria-label="点击移出「已掌握」，恢复到熟悉队列"
+                                data-tip=""
                                 onClick={() => handleMasteredToggle(w)}
                                 style={{
                                   width: 28,
@@ -2250,7 +2242,7 @@ export function VocabStudio({
                                 </button>
                               </div>
                               <div className="vocab-card-phonetic">
-                                {w.partOfSpeech} {w.phonetic}
+                                {w.partOfSpeech} <Phonetic value={w.phonetic} />
                               </div>
                             </div>
                             <button
@@ -2301,7 +2293,8 @@ export function VocabStudio({
                                     className="btn btn-ghost btn-icon"
                                     style={{ width: 26, height: 26, color: "var(--ink-muted)" }}
                                     onClick={() => handleMasteredToggle(w)}
-                                    title="标记已掌握，按间隔复习"
+                                    aria-label="标记已掌握，按间隔复习"
+                                    data-tip=""
                                   >
                                     <CheckCircle2 size={15} />
                                   </motion.button>
@@ -2312,7 +2305,8 @@ export function VocabStudio({
                                   whileTap={{ scale: 0.9 }}
                                   type="button"
                                   className="btn btn-ghost btn-icon"
-                                  title="点击移出「已掌握」，恢复到熟悉队列"
+                                  aria-label="点击移出「已掌握」，恢复到熟悉队列"
+                                  data-tip=""
                                   onClick={() => handleMasteredToggle(w)}
                                   style={{ width: 26, height: 26, color: "var(--accent-text)" }}
                                 >
@@ -2421,10 +2415,10 @@ export function VocabStudio({
                     </button>
                   </div>
                   <div
-                    className="phonetic"
+                    className="vb-large-ipa"
                     style={{ color: "var(--ink-muted)", marginTop: 4, fontSize: 14 }}
                   >
-                    {detailWord.partOfSpeech} {detailWord.phonetic}
+                    {detailWord.partOfSpeech} <Phonetic value={detailWord.phonetic} />
                   </div>
                   <div
                     style={{

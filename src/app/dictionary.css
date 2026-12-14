@@ -127,6 +127,7 @@
   overflow: hidden;
 }
 .vb-lex-list {
+  isolation: isolate;
   min-height: 0;
   overflow: auto;
   overscroll-behavior: contain;
@@ -165,7 +166,6 @@
   padding: 0 8px;
 }
 .vb-lex-row {
-  isolation: isolate;
   position: relative;
   gap: 8px;
   padding: 0 8px 0 12px;
@@ -218,7 +218,7 @@
   font-weight: 700;
 }
 .vb-lex-line small,
-.vb-lex-line .mono {
+.vb-lex-line .phonetic {
   font-size: 12px;
   color: #53635d;
 }
@@ -303,28 +303,13 @@
   padding: 6px 10px;
   gap: 8px;
 }
-.vb-lex-switch span {
-  width: 28px;
-  height: 16px;
-  border-radius: 999px;
-  background: #d3dad7;
-  padding: 3px;
+.vb-lex-switch {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
 }
-.vb-lex-switch span::before {
-  display: block;
-  content: "";
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: white;
-  transition: transform 0.2s;
-}
-.vb-lex-switch[aria-checked="true"] span {
-  background: #217b55;
-}
-.vb-lex-switch[aria-checked="true"] span::before {
-  transform: translateX(12px);
-}
+.vb-lex-line .phonetic { font-size: 13px; }
+.featured .vb-lex-line .phonetic { font-size: 15px; }
 .vb-lex-error {
   padding: 8px 12px;
   display: flex;

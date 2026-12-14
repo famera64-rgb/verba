@@ -99,9 +99,6 @@
   padding: 10px 4px 0;
   border-top: 1px solid var(--border-subtle);
 }
-.vb-add-words .vb-word-list {
-  margin-bottom: 10px;
-}
 .vb-add-trigger {
   border-radius: var(--radius-pill);
   background: var(--bg-surface);
@@ -119,7 +116,7 @@
   border: 1px solid var(--choice-border);
   box-shadow: 0 0 0 3px var(--accent-soft);
   border-radius: var(--radius-md);
-  animation: vb-search-in 0.22s var(--ease-out-expo);
+
 }
 .vb-word-search input {
   min-width: 0;
@@ -146,7 +143,7 @@
   background: var(--bg-surface);
   box-shadow: var(--shadow-md);
   padding: 5px;
-  animation: vb-word-in 0.15s ease-out;
+
 }
 .vb-word-results button,
 .vb-word-results [role="status"] {
@@ -185,15 +182,6 @@
     transform: translateY(3px);
   }
 }
-@keyframes vb-search-in {
-  from {
-    opacity: 0.45;
-    clip-path: inset(0 65% 0 0 round 20px);
-  }
-  to {
-    clip-path: inset(-5px round 12px);
-  }
-}
 @media (pointer: coarse) {
   .vb-word-list .vb-word,
   .vb-text-action,
@@ -226,4 +214,77 @@
 
 .vb-vocab-canvas > * { flex-shrink: 0; }
 .vb-vocab-canvas .word-picker { max-height: none; overflow: visible; }
-.vb-word-search { scroll-margin-block: 24px; }
+
+
+.vb-word-height .vb-word-list { position: relative; }
+.vb-word-height {
+  overflow: clip;
+  overflow-clip-margin: 4px;
+  transition: height 210ms cubic-bezier(.22, .8, .3, 1);
+}
+.vb-add-words .vb-word-list:not(:empty) { padding-bottom: 10px; }
+.vb-search-slot {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+}
+.vb-search-slot > * { grid-area: 1 / 1; }
+.vb-search-slot .vb-add-trigger {
+  justify-self: start;
+  transition: opacity 150ms, transform 200ms, background 160ms;
+}
+.vb-add-trigger svg { transition: transform 200ms; }
+.vb-search-slot[data-open=true] .vb-add-trigger {
+  opacity: 0;
+  transform: scale(.96);
+}
+.vb-search-slot[data-open=true] .vb-add-trigger svg { transform: rotate(90deg); }
+.vb-search-slot .vb-word-search {
+  min-width: 0;
+  scroll-margin-block: 12px;
+  transition: clip-path 220ms cubic-bezier(.22,.8,.3,1), opacity 160ms;
+  clip-path: inset(-5px round 12px);
+}
+.vb-search-slot[data-open=false] .vb-word-search {
+  opacity: 0;
+  clip-path: inset(0 max(0px, 100% - 104px) 0 0 round 22px);
+}
+.vb-search-slot [inert] { pointer-events: none; }
+.vb-search-slot .vb-word-search > * { transition: opacity 140ms, transform 180ms; }
+.vb-search-slot[data-open=false] .vb-word-search > * { opacity: 0; transform: translateX(-4px); }
+.vb-word-results button { transition: background 140ms; }
+.vb-vocab-canvas {
+  position: relative;
+  min-height: 0;
+  padding: clamp(20px, calc(50dvh - 440px), 96px) 24px 0;
+  scroll-padding-block: 16px 88px;
+  overflow-anchor: none;
+}
+.vb-start-rail {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  padding: 10px 0 14px;
+  z-index: 3;
+  isolation: isolate;
+  container-type: scroll-state;
+}
+.vb-start-rail::before {
+  content: "";
+  position: absolute;
+  inset: -18px -24px -1px;
+  background: linear-gradient(transparent, rgba(255,255,255,.94) 56%, white);
+  backdrop-filter: blur(18px);
+  mask-image: linear-gradient(transparent, black 55%);
+  z-index: -1;
+  pointer-events: none;
+}
+@supports (container-type: scroll-state) {
+  .vb-start-rail::before { opacity: 0; transition: opacity .18s; }
+  @container scroll-state(stuck: bottom) {
+    .vb-start-rail::before { opacity: 1; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vb-search-slot *, .vb-word-height, .vb-word-results button, .vb-start-rail::before { transition: none !important; }
+}

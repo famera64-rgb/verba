@@ -1,4 +1,6 @@
 "use client";
+import { VerbaToggle } from "./ui/VerbaToggle";
+import { Phonetic } from "./ui/Phonetic";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion, useDragControls } from "framer-motion";
@@ -503,18 +505,17 @@ function DictionaryPanel({
                       {history.enabled ? "查看过的单词会出现在这里。" : "已关闭本机查词记录。"}
                     </p>
                   )}
-                  <button
-                    role="switch"
-                    aria-checked={history.enabled}
-                    className="vb-lex-switch"
-                    onClick={() => {
-                      setActive(0);
-                      updateHistory({ enabled: !history.enabled, words: [] });
-                    }}
-                  >
-                    <span />
+                  <label className="vb-lex-switch">
+                    <VerbaToggle
+                      variant="switch"
+                      checked={history.enabled}
+                      onChange={(event) => {
+                        setActive(0);
+                        updateHistory({ enabled: event.target.checked, words: [] });
+                      }}
+                    />
                     在此设备记录最近查询
-                  </button>
+                  </label>
                 </>
               ) : pending ? (
                 <p className="vb-lex-empty">
@@ -560,7 +561,7 @@ function DictionaryPanel({
             </div>
             {query && result && (
               <div className="vb-lex-meta">
-                {result.book && <span title={result.book.name}>当前词书 · {result.book.name}</span>}
+                {result.book && <span data-tip={result.book.name}>当前词书 · {result.book.name}</span>}
                 {english && !detail && (
                   <button disabled={aiBusy} onClick={() => void ask()}>
                     {aiBusy ? <Loader2 size={15} className="spin" /> : <Sparkles size={15} />}
@@ -648,7 +649,7 @@ function DictionaryRow({
       >
         <span className="vb-lex-line">
           <strong>{highlight(hit.word, query)}</strong>
-          {hit.phonetic && <span className="mono">{hit.phonetic}</span>}
+          {hit.phonetic && <Phonetic value={hit.phonetic} />}
           {hit.form && <small>{hit.form}</small>}
           {hit.personal && <small>{labels[hit.personal.status]}</small>}
         </span>
@@ -685,7 +686,7 @@ function DictionaryRow({
             data-added={!!hit.inBook}
             onClick={() => void add(hit)}
             aria-label={title + " " + hit.word + " · " + book.name}
-            title={title + "《" + book.name + "》"}
+            data-tip={title + "《" + book.name + "》"}
           >
             {saving === hit.word ? (
               <Loader2 className="spin" size={14} />

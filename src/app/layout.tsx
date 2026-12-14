@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Newsreader, Plus_Jakarta_Sans } from "next/font/google";
+import { VerbaTooltip } from "@/components/ui/VerbaTooltip";
 import "./globals.css";
 import "./study.css";
 import "./controls.css";
@@ -8,6 +9,7 @@ import "./word-picker.css";
 import "./dictionary.css";
 import "./library.css";
 import "./reading.css";
+import "./qa.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -47,7 +49,10 @@ export default function RootLayout({
       lang="zh-CN"
       className={`${plusJakarta.variable} ${newsreader.variable} ${jetbrainsMono.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        {children}
+        <VerbaTooltip />
+      </body>
     </html>
   );
 }

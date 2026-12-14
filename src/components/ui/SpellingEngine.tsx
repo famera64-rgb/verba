@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useEffectEvent, useState } from "react";
 import { motion } from "framer-motion";
 import { Check, RotateCcw, X } from "lucide-react";
 
@@ -36,13 +36,18 @@ export function SpellingEngine({
   alwaysShowGhost = false,
 }: SpellingEngineProps) {
   const target = word.trim();
-  const [typed, setTyped] = useState("");
-  const [consecutiveErrors, setConsecutiveErrors] = useState(0);
-  const [hadMistake, setHadMistake] = useState(false);
-  const [shakeTick, setShakeTick] = useState(0);
-  const [errorFlash, setErrorFlash] = useState(false);
-  const [completedCount, setCompletedCount] = useState(0);
-  const [justCompleted, setJustCompleted] = useState(false);
+  // The card mounts a fresh engine for each word, including the triggering key.
+  const first = active && initialChar ? initialChar.toLowerCase() : "";
+  const matches = !!first && first === target[0]?.toLowerCase();
+  const wrong = !!first && !matches;
+  const complete = matches && target.length === 1;
+  const [typed, setTyped] = useState(matches ? target[0] : "");
+  const [consecutiveErrors, setConsecutiveErrors] = useState(wrong ? 1 : 0);
+  const [hadMistake, setHadMistake] = useState(wrong);
+  const [shakeTick, setShakeTick] = useState(wrong ? 1 : 0);
+  const [errorFlash, setErrorFlash] = useState(wrong);
+  const [completedCount, setCompletedCount] = useState(complete ? 1 : 0);
+  const [justCompleted, setJustCompleted] = useState(complete);
 
   const resetSpelling = useCallback(() => {
     setTyped("");
@@ -51,32 +56,13 @@ export function SpellingEngine({
     setJustCompleted(false);
   }, []);
 
-  // Reset whenever target word changes
+  const notifyComplete = useEffectEvent(() => onComplete?.(false));
   useEffect(() => {
-    resetSpelling();
-    setCompletedCount(0);
-  }, [target, resetSpelling]);
-
-  // Process an initial character if triggered directly from flashcard keydown
-  useEffect(() => {
-    if (!active || !initialChar || typed.length > 0 || justCompleted) return;
-    const expected = target[0]?.toLowerCase();
-    if (initialChar.toLowerCase() === expected) {
-      setTyped(target[0]);
-      if (target.length === 1) {
-        setJustCompleted(true);
-        setCompletedCount((c) => c + 1);
-        onComplete?.(false);
-      }
-    } else {
-      setConsecutiveErrors(1);
-      setHadMistake(true);
-      setShakeTick((t) => t + 1);
-      setErrorFlash(true);
-      setTimeout(() => setErrorFlash(false), 260);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialChar, active]);
+    if (complete) notifyComplete();
+    if (!wrong) return;
+    const timer = window.setTimeout(() => setErrorFlash(false), 260);
+    return () => window.clearTimeout(timer);
+  }, [complete, wrong]);
 
   useEffect(() => {
     if (!active) return;
@@ -278,7 +264,7 @@ export function SpellingEngine({
           className="btn btn-ghost btn-sm"
           style={{ padding: "3px 8px", fontSize: 11.5 }}
           onClick={resetSpelling}
-          title="重新拼写"
+          data-tip="重新拼写"
         >
           <RotateCcw size={12} /> 重来
         </button>
@@ -289,7 +275,7 @@ export function SpellingEngine({
             className="btn btn-ghost btn-sm"
             style={{ padding: "3px 8px", fontSize: 11.5 }}
             onClick={onCancel}
-            title="退出拼写 (Esc)"
+            data-tip="退出拼写 (Esc)"
           >
             <X size={12} /> 退出
           </button>

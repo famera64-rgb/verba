@@ -1,4 +1,6 @@
 "use client";
+import { Phonetic } from "./ui/Phonetic";
+import { MessageField, VerbaSearch } from "./ui/VerbaFields";
 import { useTaskTarget, useMediaBoundary } from "./TaskProvider";
 import { ReadingShelf, NoteShelf, wordCount } from "./ReadingShelf";
 import { ReadingPage } from "./ReadingPage";
@@ -45,6 +47,8 @@ import { FormattedAIText } from "./ui/FormattedAIText";
 import { VerbaSelect } from "./ui/VerbaSelect";
 
 interface ReadingGrammarLabProps {
+  readingNote: number | null;
+  clearReadingNote: () => void;
   speechRate: number;
   plan?: StudyPlan;
   accent: "en-GB" | "en-US";
@@ -70,6 +74,7 @@ const QUICK_GRAMMAR_QUESTIONS = [
 ];
 
 export function ReadingGrammarLab({
+  readingNote, clearReadingNote,
   plan,
   speechRate,
   accent,
@@ -227,7 +232,7 @@ export function ReadingGrammarLab({
     }
   }, []);
 
-  const visible = useTaskTarget("reading", async (task) => {
+  const showReadingTarget = async (task: {target: string | null; kind: string}) => {
     if (!task.target) return;
     const ticket = ++subject.current;
     await fetchArticles();
@@ -258,7 +263,19 @@ export function ReadingGrammarLab({
       setFocus(note.wholeArticle ? undefined : { sentence: note.sentence });
       setActiveNote(note);
     }
+  };
+  const visible = useTaskTarget("reading", showReadingTarget);
+  const jumpToNote = React.useEffectEvent((id: number) => {
+    clearReadingNote();
+    setNotesDrawerOpen(false);
+    setPasteOpen(false);
+    void showReadingTarget({ target: String(id), kind: "analysis" }).catch(() => pushToast("无法打开原文", "error"));
   });
+  useEffect(() => {
+    if (!visible || !readingNote) return;
+    const frame = requestAnimationFrame(() => jumpToNote(readingNote));
+    return () => cancelAnimationFrame(frame);
+  }, [visible, readingNote]);
   useEffect(() => {
     if (!visible || !(genOpen || pasteOpen || notesDrawerOpen)) return;
     const previous = document.activeElement;
@@ -930,23 +947,7 @@ export function ReadingGrammarLab({
                   ]}
                 />
                 <div style={{ position: "relative", width: 200 }}>
-                  <Search
-                    size={14}
-                    style={{
-                      position: "absolute",
-                      left: 10,
-                      top: "50%",
-                      transform: "translateY(-50%)",
-                      color: "var(--ink-muted)",
-                    }}
-                  />
-                  <input
-                    className="input"
-                    style={{ paddingLeft: 32, paddingTop: 6, paddingBottom: 6, fontSize: 13 }}
-                    placeholder="搜索标题、主题或目标词..."
-                    value={librarySearch}
-                    onChange={(e) => setLibrarySearch(e.target.value)}
-                  />
+                  <VerbaSearch placeholder="搜索标题、主题或目标词…" value={librarySearch} onChange={setLibrarySearch} />
                 </div>
               </div>
             </div>
@@ -1202,7 +1203,8 @@ export function ReadingGrammarLab({
                           <button
                             type="button"
                             className="btn btn-ghost btn-icon"
-                            title="朗读本句"
+                            aria-label="朗读本句"
+                            data-tip=""
                             onClick={() => speakEnglish(activeNote.sentence, { accent })}
                           >
                             <Volume2 size={16} />
@@ -1213,7 +1215,8 @@ export function ReadingGrammarLab({
                             className={`btn btn-icon ${
                               activeNote.isBookmarked ? "btn-accent" : "btn-secondary"
                             }`}
-                            title={activeNote.isBookmarked ? "取消收藏" : "收藏到难句本"}
+                            aria-label={activeNote.isBookmarked ? "取消收藏" : "收藏到难句本"}
+                            data-tip=""
                             onClick={() => void handleToggleBookmark()}
                           >
                             <Bookmark
@@ -1227,7 +1230,8 @@ export function ReadingGrammarLab({
                         type="button"
                         id="btn-toggle-ai-panel"
                         className="btn btn-ghost btn-icon"
-                        title="收起右侧 AI 栏（沉浸阅读）"
+                        aria-label="收起右侧 AI 栏（沉浸阅读）"
+                        data-tip=""
                         onClick={() => setPanelOpen(false)}
                       >
                         <PanelRightClose size={17} />
@@ -1698,8 +1702,15 @@ export function ReadingGrammarLab({
                         }}
                         style={{ display: "flex", gap: 8 }}
                       >
-                        <input
-                          className="input"
+                        <MessageField
+                          rows={1}
+                          className="input vb-message"
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+                              e.preventDefault();
+                              e.currentTarget.form?.requestSubmit();
+                            }
+                          }}
                           placeholder={
                             selectedSentence
                               ? "继续追问当前句，例如：为什么用 rather than..."
@@ -1736,7 +1747,8 @@ export function ReadingGrammarLab({
                   color: dockOpen ? "var(--ink-primary)" : "var(--accent-ink)",
                 }}
                 onClick={() => setDockOpen((prev) => !prev)}
-                title={dockOpen ? "收起工具栏" : "展开阅读工具栏"}
+                aria-label={dockOpen ? "收起工具栏" : "展开阅读工具栏"}
+                data-tip=""
               >
                 {dockOpen ? <ChevronLeft size={15} /> : <SlidersHorizontal size={15} />}
               </motion.button>
@@ -1761,7 +1773,7 @@ export function ReadingGrammarLab({
                       type="button"
                       className={`dock-icon-btn ${panelOpen ? "active" : ""}`}
                       onClick={() => setPanelOpen((prev) => !prev)}
-                      title="展开或收起右侧 AI 语法解析"
+                      data-tip="展开或收起右侧 AI 语法解析"
                     >
                       <Sparkles size={14} /> AI 解析
                     </button>
@@ -1770,7 +1782,7 @@ export function ReadingGrammarLab({
                       type="button"
                       className={`dock-icon-btn ${audioVisible ? "active" : ""}`}
                       onClick={() => (audioVisible ? toggleArticlePause() : startArticleAudio())}
-                      title="朗读全文"
+                      data-tip="朗读全文"
                     >
                       {audioVisible && !audioPaused ? <Pause size={14} /> : <Volume2 size={14} />}
                       {audioVisible ? (audioPaused ? "继续" : "暂停") : "朗读"}
@@ -1800,7 +1812,8 @@ export function ReadingGrammarLab({
                           className="dock-icon-btn"
                           style={{ padding: "5px 7px" }}
                           onClick={stopArticleAudio}
-                          title="停止朗读"
+                          aria-label="停止朗读"
+                          data-tip=""
                         >
                           <Square size={11} fill="currentColor" />
                         </button>
@@ -1821,7 +1834,7 @@ export function ReadingGrammarLab({
                       className="dock-icon-btn"
                       style={{ padding: "5px 8px" }}
                       onClick={() => setProseFontSize((s) => Math.max(14, s - 1))}
-                      title="缩小字号"
+                      data-tip="缩小字号"
                     >
                       A-
                     </button>
@@ -1830,7 +1843,7 @@ export function ReadingGrammarLab({
                       className="dock-icon-btn"
                       style={{ padding: "5px 8px" }}
                       onClick={() => setProseFontSize((s) => Math.min(22, s + 1))}
-                      title="放大字号"
+                      data-tip="放大字号"
                     >
                       A+
                     </button>
@@ -1842,14 +1855,14 @@ export function ReadingGrammarLab({
                         void fetchBookmarkedNotes();
                         setNotesDrawerOpen(true);
                       }}
-                      title="打开难句本"
+                      data-tip="打开难句本"
                     >
                       <BookMarked size={13} /> 难句本
                     </button>
                     <button
                       type="button"
                       className="dock-icon-btn"
-                      title={
+                      data-tip={
                         clickMode === "word"
                           ? "当前点词查词，切换为点句解析"
                           : "当前点句解析，切换为点词查词"
@@ -1934,7 +1947,8 @@ export function ReadingGrammarLab({
             <button
               type="button"
               onClick={stopArticleAudio}
-              title="停止朗读"
+              aria-label="停止朗读"
+              data-tip=""
               style={{
                 width: 28,
                 height: 28,
@@ -2012,7 +2026,8 @@ export function ReadingGrammarLab({
                     color: lookupPinned ? "var(--accent-text)" : "var(--ink-muted)",
                     background: lookupPinned ? "var(--accent-soft)" : "transparent",
                   }}
-                  title={lookupPinned ? "取消固定" : "固定在界面上（切词不移位）"}
+                  aria-label={lookupPinned ? "取消固定" : "固定在界面上（切词不移位）"}
+                  data-tip=""
                   onClick={() => setLookupPinned((p) => !p)}
                 >
                   {lookupPinned ? <PinOff size={13} /> : <Pin size={13} />}
@@ -2037,7 +2052,7 @@ export function ReadingGrammarLab({
               <strong style={{ fontSize: 17, color: "var(--ink-primary)" }}>{lookupResult.word}</strong>
               {lookupResult.phonetic && (
                 <span className="mono" style={{ fontSize: 12, color: "var(--ink-muted)" }}>
-                  {lookupResult.phonetic}
+                  <Phonetic value={lookupResult.phonetic} />
                 </span>
               )}
               {lookupResult.partOfSpeech && (
@@ -2050,7 +2065,8 @@ export function ReadingGrammarLab({
                 className="btn btn-ghost btn-icon"
                 style={{ width: 26, height: 26, marginLeft: "auto" }}
                 onClick={() => speakEnglish(lookupResult.word, { accent })}
-                title="朗读单词"
+                aria-label="朗读单词"
+                data-tip=""
               >
                 <Volume2 size={14} />
               </button>
@@ -2196,7 +2212,8 @@ export function ReadingGrammarLab({
                 type="submit"
                 className="btn btn-accent btn-sm"
                 style={{ padding: "0 10px" }}
-                title="带入右侧 AI 对话框提问"
+                aria-label="带入右侧 AI 对话框提问"
+                data-tip=""
               >
                 <Send size={13} />
               </button>

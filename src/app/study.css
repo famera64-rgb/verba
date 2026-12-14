@@ -359,6 +359,7 @@
   border-radius: var(--radius-pill);
 }
 .vb-practice-slot {
+  position: relative;
   container-type: inline-size;
   text-align: center;
 }

@@ -1,4 +1,5 @@
 "use client";
+import { VerbaSearch } from "./ui/VerbaFields";
 import { useState, useRef, useEffect } from "react";
 import { ArrowRight, Ellipsis, Trash2, ChevronDown } from "lucide-react";
 import type { Article, SentenceNote } from "@/lib/types";
@@ -90,7 +91,7 @@ export function ReadingShelf({ articles, open, remove, allowDelete, resume }: Sh
               )}
             </div>
             <h2>
-              <button title={a.title} onClick={() => open(a)}>
+              <button data-tip={a.title} onClick={() => open(a)}>
                 {a.title}
               </button>
             </h2>
@@ -128,13 +129,7 @@ export function NoteShelf({ notes, open }: { notes: SentenceNote[]; open: (n: Se
   return (
     <div className="rd-notes">
       <div>
-        <input
-          className="input"
-          aria-label="搜索难句"
-          placeholder="搜索文章、原句或译文"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
+        <VerbaSearch placeholder="搜索文章、原句或译文" value={query} onChange={setQuery} />
         <label>
           <VerbaToggle variant="switch" checked={hidden} onChange={(e) => setHidden(e.target.checked)} />
           隐藏译文

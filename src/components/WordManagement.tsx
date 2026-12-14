@@ -1,4 +1,5 @@
 "use client";
+import { Phonetic } from "./ui/Phonetic";
 import { useEffect, useState } from "react";
 import { Trash2, Check } from "lucide-react";
 import { apiFetch } from "@/lib/api";
@@ -149,7 +150,7 @@ export function AddPreview({ query, choose }: { query: string; choose: (word: st
       ) : first && first.word.toLowerCase() === q ? (
         <>
           <strong>
-            {first.word}　{first.phonetic}
+            {first.word}　<Phonetic value={first.phonetic} />
           </strong>
           <span>{first.meaningZh}</span>
           {first.personal && <small>已有学习记录，将沿用原释义和进度，不重复建词。</small>}
