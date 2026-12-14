@@ -142,7 +142,8 @@
   text-align: center;
 }
 .study-spell h2 {
-  font: 500 clamp(32px, 5vw, 58px) var(--font-reading);
+  font: 700 clamp(32px, 5vw, 56px) var(--font-ui);
+  letter-spacing: -0.025em;
   overflow-wrap: anywhere;
 }
 .study-spell h3 {
