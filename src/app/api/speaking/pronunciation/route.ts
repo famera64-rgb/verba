@@ -289,7 +289,7 @@ async function callTencentSOENew(params: {
     expired: String(ts + 3600),
     nonce: String(Math.floor(Math.random() * 1000000000)),
     voice_id: voiceId,
-    voice_format: "2", // 2 = WAV (16kHz 16-bit mono PCM)
+    voice_format: "1", // SOE-New WebSocket: 0=PCM, 1=WAV (16kHz 16-bit mono), 2=MP3
     ref_text: params.refText,
     eval_mode: "1", // 1 = sentence mode
     score_coeff: "2.0",
@@ -315,7 +315,9 @@ async function callTencentSOENew(params: {
   if (audioBuf.length === 0) return null;
 
   const startedAt = Date.now();
-  const timeoutMs = Math.max(15000, Math.ceil((audioBuf.length / 6400) * 80) + 10000);
+  const chunkSize = 6400; // 200ms of 16kHz 16-bit mono PCM
+  const chunkIntervalMs = 105; // <= ~1.9s audio per wall-clock second (well under Tencent's 3s/s limit)
+  const timeoutMs = Math.max(15000, Math.ceil((audioBuf.length / chunkSize) * chunkIntervalMs) + 10000);
 
   return new Promise<PronunciationResult | null>((resolve) => {
     let settled = false;
@@ -348,9 +350,6 @@ async function callTencentSOENew(params: {
     const timeout = setTimeout(() => finish(null, "timeout"), timeoutMs);
 
     ws.onopen = () => {
-      // Stream in 6400-byte chunks (200ms audio) every 80ms to stay safely within
-      // Tencent SOE-New's rate limit (max 3s audio per 1s wall-clock).
-      const chunkSize = 6400;
       let offset = 0;
       const sendNext = () => {
         if (settled || ws.readyState !== WebSocket.OPEN) return;
@@ -358,7 +357,7 @@ async function callTencentSOENew(params: {
           const slice = audioBuf.subarray(offset, offset + chunkSize);
           offset += chunkSize;
           ws.send(slice);
-          setTimeout(sendNext, 80);
+          setTimeout(sendNext, chunkIntervalMs);
         } else {
           ws.send(JSON.stringify({ type: "end" }));
         }
