@@ -233,7 +233,16 @@ async function callTencentSOE(params: {
   };
 
   const resp = data.Response;
-  if (!resp || resp.Error) return null;
+  if (!resp || resp.Error) {
+    console.warn(
+      "[speaking.pronunciation]",
+      JSON.stringify({
+        stage: "soe_legacy",
+        reason: resp?.Error?.Code || "empty_response",
+      }),
+    );
+    return null;
+  }
 
   const words: PronunciationWordScore[] = (resp.Words || []).map((w) => {
     const acc = Math.round(Number(w.PronAccuracy ?? 0));
@@ -252,12 +261,13 @@ async function callTencentSOE(params: {
     };
   });
 
+  const clampScore = (v: number) => Math.max(0, Math.min(100, Math.round(v)));
   return {
     engine: "tencent_soe",
-    overallScore: Math.round(Number(resp.SuggestedScore ?? 0)),
-    accuracyScore: Math.round(Number(resp.PronAccuracy ?? 0)),
-    fluencyScore: Math.round(Number(resp.PronFluency ?? 0) * 100),
-    completenessScore: Math.round(Number(resp.PronCompletion ?? 0) * 100),
+    overallScore: clampScore(Number(resp.SuggestedScore ?? 0)),
+    accuracyScore: clampScore(Number(resp.PronAccuracy ?? 0)),
+    fluencyScore: clampScore(Number(resp.PronFluency ?? 0) * 100),
+    completenessScore: clampScore(Number(resp.PronCompletion ?? 0) * 100),
     words,
   };
 }
@@ -304,12 +314,26 @@ async function callTencentSOENew(params: {
   const audioBuf = Buffer.from(params.audioBase64, "base64");
   if (audioBuf.length === 0) return null;
 
+  const startedAt = Date.now();
+  const timeoutMs = Math.max(15000, Math.ceil((audioBuf.length / 6400) * 80) + 10000);
+
   return new Promise<PronunciationResult | null>((resolve) => {
     let settled = false;
-    const finish = (val: PronunciationResult | null) => {
+    const finish = (val: PronunciationResult | null, reason?: string) => {
       if (settled) return;
       settled = true;
       clearTimeout(timeout);
+      if (!val && reason) {
+        console.warn(
+          "[speaking.pronunciation]",
+          JSON.stringify({
+            stage: "soe_new",
+            reason,
+            bytes: audioBuf.length,
+            ms: Date.now() - startedAt,
+          }),
+        );
+      }
       try {
         if (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING) {
           ws.close();
@@ -321,7 +345,7 @@ async function callTencentSOENew(params: {
     };
 
     const ws = new WebSocket(wsUrl);
-    const timeout = setTimeout(() => finish(null), 12000);
+    const timeout = setTimeout(() => finish(null, "timeout"), timeoutMs);
 
     ws.onopen = () => {
       // Stream in 6400-byte chunks (200ms audio) every 80ms to stay safely within
@@ -366,7 +390,7 @@ async function callTencentSOENew(params: {
           } | null;
         };
         if (msg.code && msg.code !== 0) {
-          finish(null);
+          finish(null, `code_${msg.code}`);
           return;
         }
         if (msg.final === 1 && msg.result) {
@@ -409,12 +433,13 @@ async function callTencentSOENew(params: {
               endMs: typeof w.MemEndTime === "number" ? w.MemEndTime : undefined,
             }))
           );
+          const clampScore = (v: number) => Math.max(0, Math.min(100, Math.round(v)));
           finish({
             engine: "tencent_soe",
-            overallScore: Math.round(Number(resp.SuggestedScore ?? 0)),
-            accuracyScore: Math.round(Number(resp.PronAccuracy ?? 0)),
-            fluencyScore: Math.round(Number(resp.PronFluency ?? 0) * 100),
-            completenessScore: Math.round(Number(resp.PronCompletion ?? 0) * 100),
+            overallScore: clampScore(Number(resp.SuggestedScore ?? 0)),
+            accuracyScore: clampScore(Number(resp.PronAccuracy ?? 0)),
+            fluencyScore: clampScore(Number(resp.PronFluency ?? 0) * 100),
+            completenessScore: clampScore(Number(resp.PronCompletion ?? 0) * 100),
             words,
             phonemeTips,
             linkingTips,
@@ -425,8 +450,8 @@ async function callTencentSOENew(params: {
       }
     };
 
-    ws.onerror = () => finish(null);
-    ws.onclose = () => finish(null);
+    ws.onerror = () => finish(null, "ws_error");
+    ws.onclose = (ev) => finish(null, `ws_close_${ev.code}`);
   });
 }
 
@@ -444,6 +469,14 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "缺少参考文本" }, { status: 400 });
     }
 
+    if (!body.audioBase64) {
+      console.warn("[speaking.pronunciation]", JSON.stringify({ stage: "input", reason: "no_audio" }));
+    } else if (!process.env.TENCENT_SOE_SECRET_ID?.trim() || !process.env.TENCENT_SOE_SECRET_KEY?.trim()) {
+      console.warn("[speaking.pronunciation]", JSON.stringify({ stage: "config", reason: "missing_secret" }));
+    } else if (!process.env.TENCENT_SOE_APP_ID?.trim()) {
+      console.warn("[speaking.pronunciation]", JSON.stringify({ stage: "config", reason: "missing_app_id" }));
+    }
+
     // 1. Try Tencent Cloud SOE-New (WebSocket) if AppID & audio are available
     if (body.audioBase64 && process.env.TENCENT_SOE_APP_ID?.trim()) {
       try {
@@ -455,7 +488,7 @@ export async function POST(request: NextRequest) {
           return NextResponse.json({ result: soeNewResult });
         }
       } catch {
-        // fall through to legacy SOE or browser alignment
+        console.warn("[speaking.pronunciation]", JSON.stringify({ stage: "soe_new", reason: "exception" }));
       }
     }
 
@@ -471,7 +504,7 @@ export async function POST(request: NextRequest) {
           return NextResponse.json({ result: soeResult });
         }
       } catch {
-        // Gracefully fall back to browser transcript alignment
+        console.warn("[speaking.pronunciation]", JSON.stringify({ stage: "soe_legacy", reason: "exception" }));
       }
     }
 

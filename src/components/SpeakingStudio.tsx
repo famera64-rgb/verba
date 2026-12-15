@@ -26,7 +26,6 @@ import {
   Plane,
   Plus,
   Send,
-  Sparkles,
   Square,
   Trash2,
   Users,
@@ -185,7 +184,6 @@ export function SpeakingStudio({plan,
   const [pronByMsgId, setPronByMsgId] = useState<Record<number, PronunciationResult>>({});
   const [retryingTarget, setRetryingTarget] = useState<{ msgId: number; refText: string } | null>(null);
   const retryingTargetRef = useRef<{ msgId: number; refText: string } | null>(null);
-  const [simulatingRead, setSimulatingRead] = useState(false);
   const [ghostDockCollapsed, setGhostDockCollapsed] = useState(false);
   const activePersona = isLive ? getLivePersona(personaId) : getPersonaById(personaId);
 
@@ -881,7 +879,7 @@ export function SpeakingStudio({plan,
   }
 
   const handleToggleMic = () => {
-    if (finalizing.current || (sending && !recording) || simulatingRead) return;
+    if (finalizing.current || (sending && !recording)) return;
     if (recording && recognizerRef.current?.finish) {
       void finishCloud(false);
       return;
@@ -2835,36 +2833,6 @@ export function SpeakingStudio({plan,
                             }
                           >
                             <Volume2 size={13} />
-                          </button>
-                          <button
-                            type="button"
-                            disabled={simulatingRead || recording || sending}
-                            aria-label="模拟跟读（免开麦测试）"
-                            data-tip=""
-                            className="btn btn-ghost btn-sm"
-                            style={{ padding: "4px 6px", height: 26, fontSize: 11 }}
-                            onClick={() => {
-                              if (simulatingRead) return;
-                              usedVoiceForDraftRef.current = true;
-                              setSimulatingRead(true);
-                              const words = pendingGhostReply.en.split(/\s+/).filter(Boolean);
-                              const skipIdx = words.length > 4 ? Math.floor(words.length / 2) : -1;
-                              let step = 0;
-                              const built: string[] = [];
-                              const timer = setInterval(() => {
-                                if (step < words.length) {
-                                  if (step !== skipIdx) built.push(words[step]);
-                                  setDraft(built.join(" "));
-                                  step++;
-                                } else {
-                                  clearInterval(timer);
-                                  setSimulatingRead(false);
-                                  void handleSendTurn(built.join(" "));
-                                }
-                              }, 160);
-                            }}
-                          >
-                            <Sparkles size={12} />
                           </button>
                           <button
                             type="button"
