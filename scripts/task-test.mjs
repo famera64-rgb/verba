@@ -47,7 +47,7 @@ const mock = createServer(async (req, res) => {
       return;
     }
     assert.ok(body.messages[0].content.includes("suggestedReply"));
-    assert.ok(!body.messages[0].content.includes("nativeAlternatives"));
+    assert.ok(body.messages[0].content.includes("nativeAlternatives"));
     res.setHeader("Content-Type", "application/json");
     res.end(
       JSON.stringify({
@@ -57,7 +57,7 @@ const mock = createServer(async (req, res) => {
               content: JSON.stringify({
                 reply: "What next?",
                 replyZh: "然后呢？",
-                feedback: { suggestedReply: "Let's continue." },
+                feedback: { suggestedReply: "Let's continue.", corrected:"Read aloud.", grammarNotes:[] },
               }),
             },
           },
@@ -246,7 +246,7 @@ try {
     const res = await api(
       a,
       conversation + "/turn",
-      { content, practiceMode: "free" },
+      { content, practiceMode: "free", voiceInput:content!=="third" },
       crypto.randomUUID(),
     );
     const data = await res.json();
@@ -271,12 +271,22 @@ try {
   assert.equal((await api(a, "backup", { version: 1, words: [] })).status, 409);
   const second = await sendTurn("second");
   await checkTurn(second.userMessage, "second");
+  for(const turn of [first,second]){
+    const m=turn.userMessage;
+    assert.equal(m.feedback.reading.reference,m.content);
+    const scored=await api(a,"speaking/pronunciation",{messageId:m.id,attemptId:"demo",refText:m.content,transcript:m.content});
+    assert.equal(scored.status,200);
+  }
   firstFeedback.resolve();
   await checkTurn(first.userMessage, "first");
   const third = await sendTurn("third");
   await checkTurn(third.userMessage, "failed");
   assert.equal(streams, 3);
   const saved = (await (await api(a, conversation)).json()).messages;
+  for(const m of saved.filter(m=>m.role==="user").slice(0,2)){
+    assert.equal(m.feedback.analysisMode,"expression");
+    assert.equal(m.feedback.reading.attempts.length,1);
+  }
   assert.equal(saved.filter((m) => m.role === "user").length, 3);
   assert.equal(saved.at(-1).content, third.assistantMessage.content);
   console.log("PASS · early reply, overlapping feedback, recovery and truncated response");
@@ -302,12 +312,14 @@ try {
       await api(a, "speaking/sessions/" + created.session.id + "/turn", {
         practiceMode: "practice",
         content: scripted ? "Hi! Can I have an iced latte, please?" : "read aloud",
-        step:0,voiceInput:scripted,
+        step:0,voiceInput:true,reference:"Tell me about your holiday.",
       })
     ).json();
     assert.ok(next.userMessage.feedback.suggestedReply);
     assert.equal(next.userMessage.feedback.suggestedReply === "Let's continue.", !scripted);
     assert.equal(next.userMessage.coachState, undefined);
+    assert.equal(next.userMessage.feedback.analysisMode,scripted?"repeat":"expression");
+    if(!scripted)assert.equal(next.userMessage.feedback.reading.reference,"read aloud");
     if(scripted){
       const refText=next.userMessage.feedback.reading.reference;
       assert.equal(next.userMessage.feedback.reading.step,1);

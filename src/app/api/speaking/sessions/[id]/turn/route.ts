@@ -73,6 +73,8 @@ export async function POST(req: NextRequest, context: { params: Promise<{ id: st
       const step = previous?.reading?.step ?? users.length;
       const fixed = matchedPreset?.script[step];
       const reference = fixed?.user || previous?.suggestedReply || body.reference?.slice(0,1200);
+      const repeating = !!fixed || !!(isPractice && session.mode==="free" && body.voiceInput && reference &&
+        compareReading(reference,userText,session.cefrLevel).pass);
       if (matchedPreset && matchedPreset.script.length > 0) {
         if (!fixed || body.step !== step) return NextResponse.json({error:"进度已变化，请重新打开练习"},{status:409});
         if (!body.voiceInput || !compareReading(fixed.user,userText,session.cefrLevel).pass)
@@ -145,7 +147,7 @@ export async function POST(req: NextRequest, context: { params: Promise<{ id: st
           {
             role: "system",
             content:
-              chat && isPractice
+              chat && isPractice && repeating
                 ? `${persona.stylePrompt}
 Conduct a natural English conversation at ${cefr.value}. ${cefr.strictRules}
 Reply to the latest utterance in English (${cefr.replyLimit}), ending with one follow-up question.
@@ -201,7 +203,7 @@ Return ONLY valid JSON. Emit reply first, then replyZh, then feedback, in this e
           },
           ...recentTurns,
           { role: "user", content: userText },
-        ],prepare,chat && isPractice);
+        ],prepare,chat && isPractice,body.voiceInput===true);
         if (typeof result !== "string") return NextResponse.json(result, {headers:{
           "Server-Timing": "english;dur="+englishMs+", reply;dur="+Math.round(performance.now()-start),
         }});
@@ -255,7 +257,8 @@ Return ONLY valid JSON. Emit reply first, then replyZh, then feedback, in this e
         if (chat && isPractice) {
           if (!feedback.suggestedReply?.trim() || !parsed.reply?.trim())
             throw Error("未能生成跟读示范，请重试");
-          feedback = {
+          if (!repeating) feedback=cleanFeedback(feedback,userText,session.targetWords);
+          else feedback = {
             hasError: false,
             corrected: userText,
             grammarNotes: [],
@@ -268,10 +271,13 @@ Return ONLY valid JSON. Emit reply first, then replyZh, then feedback, in this e
         } else feedback = cleanFeedback(feedback, userText, session.targetWords);
       }
       delete feedback.reading;
-      if (isPractice && body.voiceInput && reference) {
-        const match = compareReading(reference,userText,session.cefrLevel).percent;
-        if (fixed || match >= 35) feedback.reading = {
-          reference, match, step: fixed ? step+1 : undefined, attempts:[],
+      feedback.analysisMode=repeating?"repeat":"expression";
+      if (!repeating && !isDemo && (!feedback.corrected?.trim() || !Array.isArray(feedback.grammarNotes)))
+        feedback.analysisMode="incomplete";
+      if (body.voiceInput) {
+        const standard=repeating && reference ? reference : userText;
+        feedback.reading = {
+          reference:standard, match:compareReading(standard,userText,session.cefrLevel).percent, step: fixed ? step+1 : undefined, attempts:[],
         };
       }
       return NextResponse.json({

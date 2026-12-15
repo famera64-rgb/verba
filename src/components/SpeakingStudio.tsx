@@ -1152,7 +1152,7 @@ export function SpeakingStudio({plan,
 
     const playback = ++audioTurn.current;
     const submittedAt=speechTime();
-    const job=isVoiceTurn && practiceMode==="practice" && reference ? prepareReading(reference,content,recorded):null;
+    const job=isVoiceTurn ? prepareReading(content,content,recorded):null;
     const diagnostics=new URLSearchParams(location.search).get("speechDebug")==="1";
     playbackTrace.current=null;
     setTiming("");
@@ -1301,7 +1301,7 @@ export function SpeakingStudio({plan,
         setReplyTyping(true);
         onDataChanged();
 
-        if(job && sentUserMsg.feedback?.reading) void analysis.run(sentUserMsg.id,job);
+        if(job && sentUserMsg.feedback?.reading) void analysis.run(sentUserMsg.id,{...job,refText:sentUserMsg.feedback.reading.reference});
 
         const hits = data.userMessage.feedback?.usedTargetWords ?? [];
         if (hits.length > 0) {
@@ -2375,7 +2375,15 @@ export function SpeakingStudio({plan,
                     gap: 16,
                   }}
                 >
-                {messages.map((msg) => (
+                {messages.map((msg) => {
+                  const step=isPresetReadAloudLocked && !msg.feedback?.reading ? messages.filter(m=>m.role==="user" && m.id>0 && m.id<msg.id).length : -1;
+                  const refSentence=msg.feedback?.reading?.reference || (isPresetReadAloudLocked && activePresetScenario?.script[step]?.user) || msg.content;
+                  const demonstrating=msg.role==="user" && msg.id>0 && sample!==null && Math.abs(sample)===msg.id;
+                  const tokens=msg.content.trim().split(/\s+/);
+                  const scoredWords=pronByMsgId[msg.id]?.words;
+                  const normalized=(word:string)=>word.toLowerCase().replace(/[^a-z0-9]/g,"");
+                  const aligned=scoredWords?.length===tokens.length && scoredWords.every((w,i)=>normalized(w.word)===normalized(tokens[i]));
+                  return (
                   <motion.div
                     key={msg.id}
                     layout="position"
@@ -2460,6 +2468,12 @@ export function SpeakingStudio({plan,
                             盲听模式已隐藏文本，点击上方按钮收听语音
                           </span>
                         </div>
+                      ) : demonstrating ? (
+                        <div lang="en" aria-label="标准读法">
+                          {refSentence.split(/(\s+)/).map((word,i)=>/^\s+$/.test(word) ? word :
+                            <span key={i} className="spk-read-word"
+                              data-stage={i/2===sampleWord?"current":i/2>sampleWord?"next":"past"}>{word}</span>)}
+                        </div>
                       ) : msg.role === "assistant" && speakingMsgId === msg.id ? (
                         <div style={{ lineHeight: 1.65 }}>
                           {msg.content.split(/(\s+)/).map((token, tIdx) => {
@@ -2477,7 +2491,7 @@ export function SpeakingStudio({plan,
                             );
                           })}
                         </div>
-                      ) : msg.role === "user" && pronByMsgId[msg.id]?.engine === "tencent_soe" ? (
+                      ) : msg.role === "user" && aligned && pronByMsgId[msg.id]?.engine === "tencent_soe" ? (
                         <div>
                           <div style={{ lineHeight: 1.7 }}>
                             {pronByMsgId[msg.id].words.map((w, wIdx) => (
@@ -2502,8 +2516,7 @@ export function SpeakingStudio({plan,
                                 }
                                 style={{
                                   display: "inline-block",
-                                  marginRight: 5,
-                                  padding: w.status === "missing" || w.status === "poor" ? "0 3px" : 0,
+                                  marginRight: 4,
                                   borderRadius: 4,
                                   color:
                                     w.status === "missing" || w.status === "poor"
@@ -2520,7 +2533,7 @@ export function SpeakingStudio({plan,
                                   cursor: "pointer",
                                 }}
                               >
-                                {w.word}
+                                {tokens[wIdx]}
                               </span>
                             ))}
                           </div>
@@ -2540,8 +2553,6 @@ export function SpeakingStudio({plan,
                           }}
                         >
                           {(() => {
-                            const step=isPresetReadAloudLocked && !msg.feedback?.reading ? messages.filter(m=>m.role==="user" && m.id>0 && m.id<msg.id).length : -1;
-                            const refSentence=msg.feedback?.reading?.reference || (isPresetReadAloudLocked && activePresetScenario?.script[step]?.user) || msg.content;
                             const isRetryingThis = retryingTarget?.msgId === msg.id;
                             return (
                               <>
@@ -2562,7 +2573,7 @@ export function SpeakingStudio({plan,
                                     cursor: "pointer",
                                   }}
                                 >
-                                  <Volume2 size={11} /> {sample===msg.id?"停止示范":"听标准读法"}
+                                  <Volume2 size={11} /> {sample===msg.id?(refSentence!==msg.content?"标准句 · 停止":"停止示范"):"听标准读法"}
                                 </button>
                                 <button type="button" className="btn btn-ghost btn-sm" onClick={()=>playSample(-msg.id,refSentence,true)}>{sample===-msg.id?"停止慢读":"慢速"}</button>
                                 {msg.audioUrl && (
@@ -2635,12 +2646,7 @@ export function SpeakingStudio({plan,
                                     <Mic size={11} /> {isRetryingThis ? "取消重读" : "重新练习"}
                                   </button>
                                 )}
-                                {msg.id>0 && sample!==null && Math.abs(sample)===msg.id && (
-                                  <div lang="en" style={{flexBasis:"100%",lineHeight:1.7}}>
-                                    {refSentence.split(/\s+/).map((word,i)=><span key={i} className="spk-read-word"
-                                      data-stage={i===sampleWord?"current":i>sampleWord?"next":"past"}>{word}&nbsp;</span>)}
-                                  </div>
-                                )}
+
                               </>
                             );
                           })()}
@@ -2677,8 +2683,8 @@ export function SpeakingStudio({plan,
 
                     {msg.role === "user" && (
                       <SpeakingAnalysis
-                        feedback={practiceMode === "practice" ? null : msg.feedback}
-                        status={msg.coachState}
+                        feedback={msg.feedback?.analysisMode==="expression" || (!msg.feedback?.analysisMode && practiceMode!=="practice" && !msg.coachState) ? msg.feedback : null}
+                        status={msg.feedback?.analysisMode==="incomplete"?"failed":msg.coachState}
                         score={pronByMsgId[msg.id]}
                         reading={analysis.states[msg.id]?.reading ?? msg.feedback?.reading}
                         phase={analysis.states[msg.id]?.phase}
@@ -2696,7 +2702,7 @@ export function SpeakingStudio({plan,
                       />
                     )}
                   </motion.div>
-                ))}
+                );})}
 
                 <AnimatePresence>
                   {(introTyping || sending || replyTyping) && (

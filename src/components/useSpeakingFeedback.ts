@@ -39,7 +39,7 @@ export function useSpeakingFeedback(
                   ? {
                       ...m,
                       feedback: result.feedback,
-                      coachState: result.feedback ? undefined : "failed",
+                      coachState: result.coachState ?? (result.feedback ? undefined : "failed"),
                     }
                   : m;
               }),

@@ -137,6 +137,7 @@ export interface SpeakingGrammarNote {
 }
 
 export interface SpeakingFeedback {
+  analysisMode?: "repeat" | "expression" | "waiting" | "incomplete";
   reading?: {
     reference: string;
     step?: number;

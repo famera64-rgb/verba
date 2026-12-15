@@ -117,6 +117,11 @@ function finishCoaching(
       )
         throw Error();
       const feedback = cleanFeedback(f, text, []);
+      const row=db.prepare("SELECT feedback_json FROM speaking_messages WHERE id=? AND session_id=?").get(message,session);
+      const previous=JSON.parse(String(row?.feedback_json || "{}")) as SpeakingFeedback;
+      feedback.analysisMode="expression";
+      if(previous.reading) feedback.reading=previous.reading;
+      else delete feedback.reading;
       feedback.usedTargetWords = [];
       if (
         !db
@@ -160,6 +165,7 @@ export async function generateTurn(
   messages: LLMMessage[],
   prepare?: (english: string) => void,
   practiceChat = false,
+  voiceInput = false,
 ) {
   const options = { jsonMode: true, temperature, maxTokens: 2600 };
   if (!coaching && !practiceChat) return callLLM(messages, options);
@@ -231,5 +237,10 @@ export async function generateTurn(
     }
   });
   const result = await Promise.race([early, completion]);
-  return typeof result === "string" ? result : saveTurn(session, text, result, undefined, completion);
+  const initial: SpeakingFeedback | undefined = voiceInput ? {
+    analysisMode:"waiting",hasError:false,corrected:text,grammarNotes:[],usedTargetWords:[],encouragement:"",
+    bandUpgrade:{expression:"",reason:"",estimatedBand:""},
+    reading:{reference:text,match:100,attempts:[]},
+  } : undefined;
+  return typeof result === "string" ? result : saveTurn(session, text, result, initial, completion);
 }

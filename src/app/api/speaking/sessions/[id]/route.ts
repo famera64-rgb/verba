@@ -34,7 +34,7 @@ export async function GET(_req: NextRequest, context: { params: Promise<{ id: st
     const states = new Map(jobs.map((j) => [Number(j.target), j.state]));
     const messages = msgRows.map((row) => {
       const message = mapSpeakingMessageRow(row);
-      if (message.role === "user" && !message.feedback && states.has(message.id)) {
+      if (message.role === "user" && (message.feedback?.analysisMode==="waiting" || (!message.feedback && states.has(message.id)))) {
         message.coachState = states.get(message.id) === "running" ? "pending" : "failed";
       }
       return message;

@@ -70,7 +70,7 @@ export function SpeakingAnalysis({ feedback: f, status, score, onSpeak,reading,p
     groups.push({key:"score",title:acoustic?"发音评测":"跟读核对",hint:acoustic?score.overallScore+" 分":"文字匹配",
       content:acoustic?<><div className="sa-metrics">{metrics.map(([title,value])=>
         <div key={title}>{title} <b>{value}</b><div><i style={{width:Math.min(100,Math.max(0,value))+"%"}}/></div></div>)}</div>
-        <p>点击原句中的单词，听发音示范</p></>:<>
+        {weak.length>0&&<p>展开「发音改善」可听慢速示范。</p>}</>:<>
         <p>本次仅核对识别文字，无法判断真实发音与流利度。</p>
         {score.transcript && <div>识别结果 · {score.transcript}</div>}
         {weak.length>0 && <p>建议核对 · {weak.map(w=>w.word).join(" / ")}</p>}
@@ -99,13 +99,12 @@ export function SpeakingAnalysis({ feedback: f, status, score, onSpeak,reading,p
   if(attempts.length>0)groups.push({key:"history",title:"练习记录",hint:attempts.length+" 次",content:<>
     {!!scores.length&&<p>首次发音评分 {scores[0]} · 最佳 {Math.max(...scores)} · 最近 {scores.at(-1)}</p>}
     {attempts.slice().reverse().map((a,i)=><div className="sa-item" key={a.id}>
-      第 {attempts.length-i} 次 · 匹配 {a.match}% · {a.result.engine==="tencent_soe"?a.result.overallScore+" 分":"仅文字核对"}
+      第 {attempts.length-i} 次{(i<attempts.length-1 || !f) && " · 匹配 "+a.match+"%"} · {a.result.engine==="tencent_soe"?a.result.overallScore+" 分":"仅文字核对"}
       <p lang="en">{a.transcript}</p>
     </div>)}
   </>});
-  if(phase==="pending" && waiting)return <div className="sa sa-wait" role="status"><AudioLines size={16}/>正在分析发音…{score?.engine==="tencent_soe" && " 上次 "+score.overallScore+" 分"}</div>;
-  if(phase==="failed")return <div className="sa sa-wait">分析未完成 <button type="button" onClick={retry}>重新分析</button></div>;
-  if (!groups.length && !f?.encouragement && !f?.usedTargetWords?.length && !status) return null;
+  const analyzing=phase==="pending" && waiting;
+  if (!groups.length && !f && !status && !analyzing && phase!=="failed") return null;
   const summary = notes.length ? notes.length+" 处可改善" : f?.hasError ? "建议修改" :
     acoustic ? score.overallScore+" 分" : score ? "文字核对" : f ? "表达自然" :
     status==="pending"?"整理中…":"建议未完成";
@@ -122,11 +121,15 @@ export function SpeakingAnalysis({ feedback: f, status, score, onSpeak,reading,p
         expand(!open);
       }}>
       {score?<AudioLines size={15}/>:<TextQuote size={15}/>}
-      <b>{score&&!f?"跟读分析":"表达分析"}</b><motion.span role="status" key={attempts.length} initial={{opacity:0}} animate={{opacity:1}}>
-        {acoustic?<><Count value={score.overallScore}/> 分{delta!==0 && (delta>0?" ↑ ":" ↓ ")+Math.abs(delta)}</>:summary}
+      <b>{!f&&!status?"跟读分析":"表达分析"}</b><motion.span role="status" key={attempts.length} initial={{opacity:0}} animate={{opacity:1}}>
+        {acoustic?<><Count value={score.overallScore}/> 分{delta!==0 && (delta>0?" ↑ ":" ↓ ")+Math.abs(delta)}</>:score?"文字核对":null}
+        {f && <>{score?" · ":""}{notes.length || f.hasError ? summary : "未发现明显语法问题"}</>}
       </motion.span>
       {enabled && <ChevronDown className="sa-arrow" size={15}/>}
     </button>
+    {analyzing&&<div className="sa-wait" role="status"><AudioLines size={16}/>正在分析发音…</div>}
+    {phase==="failed"&&<div className="sa-wait">发音分析未完成 <button type="button" onClick={retry}>重新分析</button></div>}
+    {status&&<div className="sa-wait" role="status">{status==="pending"?"正在分析语法…":"语法分析未完成"}</div>}
     <div id={id} className="sa-fold" inert={!open} data-open={open}><div>
       {groups.map(g=>{
         const active=selected===g.key;
