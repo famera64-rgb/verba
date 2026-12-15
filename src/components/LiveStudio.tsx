@@ -660,10 +660,10 @@ export function LiveStudio({
           (!active && options && !options.enabled
             ? "请在管理中心配置并启用 Live"
             : camera
-              ? "正在向百炼分享画面 · 约每秒一张"
+              ? "正在向云端分享画面 · 约每秒一张"
               : active
                 ? "可随时开口打断 · 点击句子旁的译字可按需查中文"
-                : "语音由百炼处理，仅保存文字和复盘。")
+                : "语音由云端处理，仅保存文字和复盘。")
         )}
       </div>
 
@@ -681,8 +681,8 @@ export function LiveStudio({
             </button>
             <button
               className="btn btn-secondary"
-              aria-label={camera ? "关闭摄像头分享" : "向百炼分享摄像头"}
-              data-tip={camera ? "关闭摄像头分享" : "分享摄像头画面给百炼"}
+              aria-label={camera ? "关闭摄像头分享" : "分享摄像头画面"}
+              data-tip={camera ? "关闭摄像头分享" : "向云端分享摄像头画面"}
               aria-pressed={camera}
               onClick={() => {
                 if (camera) return closeCamera();
@@ -717,7 +717,7 @@ export function LiveStudio({
           <button
             className="btn btn-secondary"
             aria-label={avatar ? "切回声波模式" : "开启数字人"}
-            data-tip="数字人 · 外教音频由 Simli 处理"
+            data-tip="数字人 · 外教音频由第三方服务处理"
             aria-pressed={avatar}
             onClick={() => {
               note("");

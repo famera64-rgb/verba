@@ -49,11 +49,11 @@ export async function POST(request: NextRequest) {
         iceServers,
         faceId,
       });
-    } catch (err) {
+    } catch {
       return NextResponse.json(
         {
           configured: true,
-          error: err instanceof Error ? err.message : "连接 Simli 服务失败",
+          error: "数字人连接失败，请稍后重试",
         },
         { status: 502 }
       );

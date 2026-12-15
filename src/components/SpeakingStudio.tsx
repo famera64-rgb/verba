@@ -8,6 +8,8 @@ import {WordPicker} from "./ui/WordPicker";
 import type {StudyPlan} from "@/lib/study";
 
 import {useSpeakingFeedback} from "./useSpeakingFeedback";
+import {compareReading,remainingDelay} from "@/lib/read-aloud";
+import {prepareReading,useReadingAnalysis} from "./useReadingAnalysis";
 import { SpeakingAnalysis } from "./SpeakingAnalysis";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -34,7 +36,7 @@ import {
 import { apiFetch } from "@/lib/api";
 import { englishMic, supportsCloudMic, type CloudMicPhase } from "@/lib/english-asr";
 import {
-  blobToWavBase64,
+
   isSpeechRecognitionSupported,
   preloadEnglish,
   speechTime,
@@ -162,7 +164,7 @@ export function SpeakingStudio({plan,
     [cefrLevel]
   );
   const activePresetScenario = useMemo(
-    () => (activeSession ? matchScenarioByTopic(activeSession.topic) : undefined),
+    () => (activeSession?.mode==="free" ? matchScenarioByTopic(activeSession.topic) : undefined),
     [activeSession]
   );
   const isPresetReadAloudLocked = useMemo(
@@ -171,7 +173,8 @@ export function SpeakingStudio({plan,
   );
   const presetScriptStatus = useMemo(() => {
     if (!isPresetReadAloudLocked || !activePresetScenario?.script.length) return null;
-    const completedTurns = messages.filter((m) => m.role === "user").length;
+    const users = messages.filter((m) => m.role === "user" && m.id>0);
+    const completedTurns = users.at(-1)?.feedback?.reading?.step ?? users.length;
     const totalTurns = activePresetScenario.script.length;
     return {
       completedTurns,
@@ -180,8 +183,15 @@ export function SpeakingStudio({plan,
     };
   }, [activePresetScenario, isPresetReadAloudLocked, messages]);
   const [prepStage, setPrepStage] = useState<{ progress: number; label: string } | null>(null);
-  const [, setPronResult] = useState<PronunciationResult | null>(null);
+  const [voiceDraft,lockVoice]=useState(false);
+  const [errors,setErrors]=useState(0);
+  const [difference,setDifference]=useState<ReturnType<typeof compareReading>|null>(null);
+  const holdReply=useRef(false);
+  const previewUrl=useRef("");
+  const [sample,setSample]=useState<number|null>(null);
+  const [sampleWord,setSampleWord]=useState(-1);
   const [pronByMsgId, setPronByMsgId] = useState<Record<number, PronunciationResult>>({});
+  const analysis=useReadingAnalysis((id,result)=>setPronByMsgId(old=>({...old,[id]:result})));
   const [retryingTarget, setRetryingTarget] = useState<{ msgId: number; refText: string } | null>(null);
   const retryingTargetRef = useRef<{ msgId: number; refText: string } | null>(null);
   const [ghostDockCollapsed, setGhostDockCollapsed] = useState(false);
@@ -192,8 +202,11 @@ export function SpeakingStudio({plan,
 
   const pendingGhostReply = useMemo(() => {
     if (practiceMode !== "practice" || !activeSession) return null;
+    if(retryingTarget) return {en:retryingTarget.refText,zh:""};
     if (presetScriptStatus?.isCompleted) return null;
-    const userMsgs = messages.filter((m) => m.role === "user");
+    const fixed=activePresetScenario?.script[presetScriptStatus?.completedTurns??0];
+    if(fixed && !introInProgress && messages.length) return {en:fixed.user,zh:fixed.userZh};
+    const userMsgs = messages.filter((m) => m.role === "user" && m.id>0);
     if (userMsgs.length > 0) {
       const latestUser = userMsgs[userMsgs.length - 1];
       if (latestUser.feedback?.suggestedReply) {
@@ -258,7 +271,11 @@ export function SpeakingStudio({plan,
       };
     }
     return null;
-  }, [activePersona.name, activeSession, cefrLevel, introInProgress, messages, practiceMode, presetScriptStatus?.isCompleted]);
+  }, [activePersona.name, activeSession, cefrLevel, introInProgress, messages, practiceMode, presetScriptStatus,activePresetScenario,retryingTarget]);
+
+  useEffect(()=>{
+    if(visible && pendingGhostReply?.en) void preloadEnglish(pendingGhostReply.en,activePersona.accent||accent,6000,activePersona.voice);
+  },[visible,pendingGhostReply?.en,activePersona.accent,activePersona.voice,accent]);
 
   const [drafts, setDrafts] = useState<Record<string,string>>({});
   const draftKey=String(activeSession?.id ?? "new");
@@ -530,6 +547,10 @@ export function SpeakingStudio({plan,
       setActiveSession(data.session);
       restoreTeacher(data.session);
       setMessages(data.messages ?? []);
+      setPronByMsgId(Object.fromEntries((data.messages??[]).flatMap(m=>{
+        const result=m.feedback?.reading?.attempts.at(-1)?.result;
+        return result?[[m.id,result]]:[];
+      })));
       setNoKeyPendingText(null);
     }
   }, [cancelIntroSequence, restoreTeacher]);
@@ -711,7 +732,7 @@ export function SpeakingStudio({plan,
 
   useEffect(() => {
     const raf = window.requestAnimationFrame(() => {
-      messagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+      if(!holdReply.current) messagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
     });
     return () => window.cancelAnimationFrame(raf);
   }, [messages.length, sending, introTyping, replyTyping]);
@@ -754,6 +775,8 @@ export function SpeakingStudio({plan,
       }
       stopSpeaking();
       stopUserAudioPlayback();
+      audioTurn.current++;
+      holdReply.current=true;
       const audio = new Audio(url);
       playbackAudioRef.current = audio;
       setPlayingUserAudioId(msgId);
@@ -785,7 +808,43 @@ export function SpeakingStudio({plan,
     mediaRecorderRef.current = null;
   }, []);
 
+  function clearVoice(){
+    voiceConsumedRef.current=true;
+    if(voiceAutoSendTimerRef.current)clearTimeout(voiceAutoSendTimerRef.current);
+    stopUserAudioPlayback();
+    if(previewUrl.current)URL.revokeObjectURL(previewUrl.current);
+    previewUrl.current="";
+    setDraft("");
+    lockVoice(false);
+    setDifference(null);
+    recordingReady.current=null;
+    usedVoiceForDraftRef.current=false;
+  }
+  function playSample(id:number,text:string,slow=false){
+    audioTurn.current++;
+    holdReply.current=true;
+    stopUserAudioPlayback();
+    stopSpeaking();
+    if(sample===id){setSample(null);return;}
+    setSample(id);
+    setSampleWord(-1);
+    const offsets=[...text.matchAll(/\S+/g)].map(m=>m.index);
+    let last=-1;
+    const follow=(position:number)=>{
+      const index=offsets.filter(o=>o<=position).length-1;
+      if(index!==last){last=index;setSampleWord(index);}
+    };
+    const done=()=>setSample(old=>old===id?null:old);
+    speakEnglish(text,{voice:activePersona.voice,accent:activePersona.accent||accent,rate:slow?Math.min(.8,speechRate):speechRate,
+      onStart:()=>follow(0),onBoundary:follow,onProgress:(at,total)=>{if(total>0)follow(text.length*at/total);},
+      onEnd:done,onInterrupted:done});
+  }
   function releaseMedia(){
+    if(usedVoiceForDraftRef.current)clearVoice();
+    setErrors(0);
+    setDifference(null);
+    holdReply.current=false;
+    setSample(null);
     finalizing.current=false;
     setMicPhase("idle");
     audioTurn.current++;
@@ -879,7 +938,7 @@ export function SpeakingStudio({plan,
   }
 
   const handleToggleMic = () => {
-    if (finalizing.current || (sending && !recording)) return;
+    if (finalizing.current || (sending && !recording) || (presetScriptStatus?.isCompleted&&!retryingTargetRef.current)) return;
     if (recording && recognizerRef.current?.finish) {
       void finishCloud(false);
       return;
@@ -901,6 +960,18 @@ export function SpeakingStudio({plan,
     if (cloudSpeech === null) return pushToast("正在检查语音服务，请稍后再试", "info");
     stopSpeaking();
     stopUserAudioPlayback();
+    const before=usedVoiceForDraftRef.current?"":draft;
+    const oldVoice=usedVoiceForDraftRef.current?draft:"";
+    const oldRecording=recordingReady.current;
+    clearVoice();
+    lockVoice(true);
+    const recover=()=>{
+      if(latestVoiceTextRef.current)return;
+      usedVoiceForDraftRef.current=!!oldVoice;
+      recordingReady.current=oldVoice?oldRecording:null;
+      lockVoice(!!oldVoice);
+      if(before||oldVoice)restoreDraft(before||oldVoice);
+    };
     latestVoiceTextRef.current = "";
     setPendingSpeech(0);
     voiceConsumedRef.current = false;
@@ -955,13 +1026,19 @@ export function SpeakingStudio({plan,
             setMicPhase("idle");
             setPendingSpeech(0);
             recognizerRef.current = null;
-            if (error) pushToast(error, "info");
+            if (error) {
+              latestVoiceTextRef.current="";
+              setDraft("");
+              recover();
+              pushToast(error, "info");
+            }
           },
         });
         return;
       } catch {
         setRecording(false);
         setMicPhase("idle");
+        recover();
         pushToast("无法启动实时语音，请检查麦克风设置", "info");
         return;
       }
@@ -974,11 +1051,13 @@ export function SpeakingStudio({plan,
       onError: (errMsg) => {
         if(generation!==micRun.current)return;
         stopMediaRecorder();
+        recover();
         pushToast(errMsg, "info");
         setRecording(false);
       },
       onEnd: () => {
         if(generation!==micRun.current)return;
+        if(!voiceConsumedRef.current)recover();
         stopMediaRecorder();
         setRecording(false);
         recognizerRef.current = null;
@@ -1007,13 +1086,29 @@ export function SpeakingStudio({plan,
   };
 
   const handleSendTurn = async (overrideText?: string, demoMode = false) => {
-    if (finalizing.current) return;
+    if (finalizing.current || (difference && !recording && !overrideText)) return;
     if (recognizerRef.current?.finish) {
       if (!overrideText) await finishCloud(true);
       return;
     }
     const content = (overrideText ?? draft).trim();
     if (!content || sending || !visible || document.hidden) return;
+    const target=retryingTargetRef.current;
+    const reference=target?.refText||pendingGhostReply?.en;
+    if ((isPresetReadAloudLocked || target) && !usedVoiceForDraftRef.current) {
+      pushToast("请使用麦克风跟读参考句","info");return;
+    }
+    if(isPresetReadAloudLocked && reference){
+      const match=compareReading(reference,content,activeSession?.cefrLevel);
+      if(!match.pass){
+        if(voiceAutoSendTimerRef.current)clearTimeout(voiceAutoSendTimerRef.current);
+        if(recording){voiceConsumedRef.current=true;recognizerRef.current?.stop();stopMediaRecorder();setRecording(false);}
+        setDifference(match);
+        setGhostDockCollapsed(false);
+        setErrors(n=>n+1);
+        return;
+      }
+    }
     const request = owner.current;
     const ticket = epoch();
     // Bind audio to this submission before any network or session change.
@@ -1022,6 +1117,13 @@ export function SpeakingStudio({plan,
     recordingReady.current = null;
     const isVoiceTurn = usedVoiceForDraftRef.current || !!recorded;
     usedVoiceForDraftRef.current = false;
+    lockVoice(false);
+    setErrors(0);
+    setDifference(null);
+    holdReply.current=false;
+    stopUserAudioPlayback();
+    if(previewUrl.current)URL.revokeObjectURL(previewUrl.current);
+    previewUrl.current="";
     voiceConsumedRef.current = true;
     if (voiceAutoSendTimerRef.current) clearTimeout(voiceAutoSendTimerRef.current);
     cancelIntroSequence();
@@ -1038,27 +1140,7 @@ export function SpeakingStudio({plan,
       retryingTargetRef.current = null;
       setRetryingTarget(null);
 
-      const blob = await recorded;
-      if (blob?.size) void persistRecording(retryTarget.msgId, blob);
-      if (request !== owner.current) return;
-      void (async () => {
-        const audioBase64 = blob ? await blobToWavBase64(blob) : null;
-        const r = await apiFetch("/api/speaking/pronunciation", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            refText: retryTarget.refText,
-            transcript: content,
-            ...(audioBase64 ? { audioBase64, voiceFileType: 2 } : {}),
-          }),
-        });
-        const pData = (r.ok ? await r.json() : null) as { result?: PronunciationResult } | null;
-        if (pData?.result) {
-          setPronResult(pData.result);
-          setPronByMsgId((prev) => ({ ...prev, [retryTarget.msgId]: pData.result! }));
-          pushToast(pData.result.engine === "tencent_soe" ? `重读完成 · 发音总分 ${pData.result.overallScore}` : "重读完成 · 已核对识别文字", "success");
-        }
-      })().catch(() => {});
+      void analysis.run(retryTarget.msgId,prepareReading(retryTarget.refText,content,recorded));
       return;
     }
 
@@ -1070,6 +1152,7 @@ export function SpeakingStudio({plan,
 
     const playback = ++audioTurn.current;
     const submittedAt=speechTime();
+    const job=isVoiceTurn && practiceMode==="practice" && reference ? prepareReading(reference,content,recorded):null;
     const diagnostics=new URLSearchParams(location.search).get("speechDebug")==="1";
     playbackTrace.current=null;
     setTiming("");
@@ -1137,6 +1220,9 @@ export function SpeakingStudio({plan,
         body: JSON.stringify({
           content,
           demoMode,
+          step:presetScriptStatus?.completedTurns,
+          voiceInput:isVoiceTurn,
+          reference,
           autoSpeak: autoSpeakRef.current && canPlay(ticket),
           cefrLevel,
           personaId,
@@ -1174,7 +1260,11 @@ export function SpeakingStudio({plan,
           return;
         }
         clearOptimistic();
-        if (recordingId === micRun.current && recorded) recordingReady.current = recorded;
+        if (recordingId === micRun.current && isVoiceTurn) {
+          recordingReady.current=recorded;
+          usedVoiceForDraftRef.current=true;
+          lockVoice(true);
+        }
         if (data.code === "NO_API_KEY") {
           restoreDraft(content);
           setNoKeyPendingText(content);
@@ -1211,54 +1301,7 @@ export function SpeakingStudio({plan,
         setReplyTyping(true);
         onDataChanged();
 
-        // Only score pronunciation when the user actually SPOKE via mic (never for typed text!)
-        // AND their speech reasonably matches the practice prompt (so free replies aren't overwritten).
-        if (isVoiceTurn && practiceMode === "practice" && pendingGhostReply?.en) {
-          const toWordSet = (s: string) =>
-            new Set(
-              s
-                .toLowerCase()
-                .replace(/[^a-z0-9'\s]/g, " ")
-                .split(/\s+/)
-                .filter((w) => w.length > 0),
-            );
-          const refSet = toWordSet(pendingGhostReply.en);
-          const spokenSet = toWordSet(content);
-          let overlap = 0;
-          for (const w of spokenSet) {
-            if (refSet.has(w)) overlap++;
-          }
-          const overlapRatio =
-            Math.max(1, Math.min(refSet.size, spokenSet.size)) > 0
-              ? overlap / Math.max(1, Math.min(refSet.size, spokenSet.size))
-              : 0;
-
-          if (overlapRatio >= 0.35) {
-            void (async () => {
-              const recordedBlob = await recorded;
-              const audioBase64 = recordedBlob ? await blobToWavBase64(recordedBlob) : null;
-              const r = await apiFetch("/api/speaking/pronunciation", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  refText: pendingGhostReply.en,
-                  transcript: content,
-                  ...(audioBase64 ? { audioBase64, voiceFileType: 2 } : {}),
-                }),
-              });
-              const pData = (r.ok ? await r.json() : null) as {
-                result?: PronunciationResult;
-              } | null;
-              if (pData?.result) {
-                setPronResult(pData.result);
-                setPronByMsgId((prev) => ({
-                  ...prev,
-                  [sentUserMsg.id]: pData.result!,
-                }));
-              }
-            })().catch(() => {});
-          }
-        }
+        if(job && sentUserMsg.feedback?.reading) void analysis.run(sentUserMsg.id,job);
 
         const hits = data.userMessage.feedback?.usedTargetWords ?? [];
         if (hits.length > 0) {
@@ -1279,22 +1322,24 @@ export function SpeakingStudio({plan,
           assistantMsg.content, voiceAccent, freeChat?10000:6000, activePersona.voice,
           allowed, diagnostics ? detail=>diagnosticsParts.push(detail) : undefined, freeChat
         ).catch(()=>false);
+        const wait=remainingDelay(submittedAt,speechTime(),practiceMode==="practice",isPresetReadAloudLocked);
+        if(wait>0) await new Promise(resolve=>setTimeout(resolve,wait));
         if (owner.current!==request || introRunIdRef.current!==replyRunId) return;
         setReplyTyping(false);
         setMessages(prev=>[...prev,assistantMsg]);
         const now=speechTime();
-        const canStart=ready && allowed();
+        const canStart=ready && allowed() && !holdReply.current;
         if (diagnostics && visible) {
           const label="回复 "+Math.round(replyAt-submittedAt)+"ms · 等音频 "+Math.round(now-replyAt)+"ms · "+diagnosticsParts.join(" ");
           setTiming(label+(canStart?" · 等待起播":shouldPlay?" · 仅文字":" · 自动播放已关闭"));
           if(canStart)playbackTrace.current={id:assistantMsg.id,start:submittedAt,ready:now,label};
         }
         if(canStart) speakWithSync(assistantMsg.id,assistantMsg.content);
-        else if(shouldPlay && allowed())pushToast("语音暂未就绪，已显示文字，可点击重听。","info");
+        else if(shouldPlay && allowed() && !holdReply.current)pushToast("语音暂未就绪，已显示文字，可点击重听。","info");
       }
     } catch {
       clearOptimistic();
-      if (activeSession?.topic === FREE_CHAT_TOPIC) {
+      if (activeSession && (isPresetReadAloudLocked || activeSession.topic === FREE_CHAT_TOPIC)) {
         pushToast("发送结果待确认，请查看会话记录。", "info", {
           label: "查看记录",
           onClick: () => void loadSessionDetail(activeSession.id),
@@ -1313,7 +1358,7 @@ export function SpeakingStudio({plan,
     }
   };
   const deleting = useRef(new Set<number>());
-  const handleDeleteSession = async (id: number, completed = false) => {
+  const handleDeleteSession = async (id: number) => {
     if (deleting.current.has(id)) throw new ActionError("正在删除，请稍候");
     const request = owner.current;
     deleting.current.add(id);
@@ -1332,15 +1377,14 @@ export function SpeakingStudio({plan,
         owner.current++;
         setActiveSession(null);
         setMessages([]);
-        setPronResult(null);
+
         setPronByMsgId({});
         const next = sessions.find((s) => s.id !== id);
-        if (!completed && next) void loadSessionDetail(next.id);
+        if (next) void loadSessionDetail(next.id);
       }
       onDataChanged?.();
     } catch {
-      if (!completed) throw new ActionError("未能确认删除结果，请刷新核对或重试。");
-      pushToast("未能确认对话已删除，请重试或刷新核对。", "error");
+      throw new ActionError("未能确认删除结果，请刷新核对或重试。");
     } finally {
       deleting.current.delete(id);
     }
@@ -2227,7 +2271,7 @@ export function SpeakingStudio({plan,
                 )}
                 <MessageField rows={1} className="vb-message input"
                   style={{ flex: 1 }}
-                  readOnly={recording}
+                  readOnly={recording || voiceDraft || !!retryingTarget}
                   placeholder={
                     micPhase === "connecting"
                       ? "正在连接语音识别…"
@@ -2441,7 +2485,10 @@ export function SpeakingStudio({plan,
                                 key={wIdx}
                                 onClick={() => {
                                   const slow = w.status === "missing" || w.status === "poor" || w.status === "fair";
+                                  audioTurn.current++;
+                                  holdReply.current=true;
                                   speakEnglish(w.word, {
+                                    voice: activePersona.voice,
                                     accent: activePersona.accent || accent,
                                     rate: slow ? 0.85 : speechRate,
                                   });
@@ -2493,22 +2540,14 @@ export function SpeakingStudio({plan,
                           }}
                         >
                           {(() => {
-                            const refSentence =
-                              pronByMsgId[msg.id]?.words?.length
-                                ? pronByMsgId[msg.id].words.map((w) => w.word).join(" ")
-                                : msg.content;
+                            const step=isPresetReadAloudLocked && !msg.feedback?.reading ? messages.filter(m=>m.role==="user" && m.id>0 && m.id<msg.id).length : -1;
+                            const refSentence=msg.feedback?.reading?.reference || (isPresetReadAloudLocked && activePresetScenario?.script[step]?.user) || msg.content;
                             const isRetryingThis = retryingTarget?.msgId === msg.id;
                             return (
                               <>
                                 <button
                                   type="button"
-                                  onClick={() =>
-                                    speakEnglish(refSentence, {
-                                      accent: activePersona.accent || accent,
-                                      voice: activePersona.voice,
-                                      rate: speechRate,
-                                    })
-                                  }
+                                  onClick={()=>playSample(msg.id,refSentence)}
                                   style={{
                                     border: "1px solid var(--border-default)",
                                     background: "#fff",
@@ -2523,8 +2562,9 @@ export function SpeakingStudio({plan,
                                     cursor: "pointer",
                                   }}
                                 >
-                                  <Volume2 size={11} /> 听标准读法
+                                  <Volume2 size={11} /> {sample===msg.id?"停止示范":"听标准读法"}
                                 </button>
+                                <button type="button" className="btn btn-ghost btn-sm" onClick={()=>playSample(-msg.id,refSentence,true)}>{sample===-msg.id?"停止慢读":"慢速"}</button>
                                 {msg.audioUrl && (
                                   <button
                                     type="button"
@@ -2562,10 +2602,11 @@ export function SpeakingStudio({plan,
                                   <button
                                     type="button"
                                     onClick={() => {
+                                      if(sending || analysis.states[msg.id]?.phase==="pending" || (recording&&!isRetryingThis))return;
                                       if (isRetryingThis) {
                                         retryingTargetRef.current = null;
                                         setRetryingTarget(null);
-                                        if (recording) handleToggleMic();
+                                        releaseMedia();clearVoice();
                                       } else {
                                         const target = { msgId: msg.id, refText: refSentence };
                                         retryingTargetRef.current = target;
@@ -2593,6 +2634,12 @@ export function SpeakingStudio({plan,
                                   >
                                     <Mic size={11} /> {isRetryingThis ? "取消重读" : "重新练习"}
                                   </button>
+                                )}
+                                {msg.id>0 && sample!==null && Math.abs(sample)===msg.id && (
+                                  <div lang="en" style={{flexBasis:"100%",lineHeight:1.7}}>
+                                    {refSentence.split(/\s+/).map((word,i)=><span key={i} className="spk-read-word"
+                                      data-stage={i===sampleWord?"current":i>sampleWord?"next":"past"}>{word}&nbsp;</span>)}
+                                  </div>
                                 )}
                               </>
                             );
@@ -2633,6 +2680,11 @@ export function SpeakingStudio({plan,
                         feedback={practiceMode === "practice" ? null : msg.feedback}
                         status={msg.coachState}
                         score={pronByMsgId[msg.id]}
+                        reading={analysis.states[msg.id]?.reading ?? msg.feedback?.reading}
+                        phase={analysis.states[msg.id]?.phase}
+                        retry={()=>void analysis.run(msg.id)}
+                        inspect={()=>{holdReply.current=true;audioTurn.current++;}}
+
                         onSpeak={(text, slow) => {
                           audioTurn.current++;
                           stopUserAudioPlayback();
@@ -2707,19 +2759,19 @@ export function SpeakingStudio({plan,
                       </div>
                       <div style={{ fontSize: 13, color: "var(--ink-secondary)" }}>
                         {(() => {
-                          const scores = Object.values(pronByMsgId).filter(p => p.engine === "tencent_soe").map((p) => p.overallScore);
+                          const scores = messages.map(m=>pronByMsgId[m.id]).filter(p => p?.engine === "tencent_soe").map((p) => p.overallScore);
                           const avg = scores.length
                             ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length)
                             : null;
                           return avg !== null
-                            ? `本场平均发音得分 ${avg} 分，表现很棒！完成后将清除本场对话和录音。`
-                            : "你已顺利完成全部跟读轮次！完成后将清除本场对话和录音。";
+                            ? `本场平均发音得分 ${avg} 分，表现很棒！可在历史对话中查看练习记录。`
+                            : "你已顺利完成全部跟读轮次！可在历史对话中查看练习记录。";
                         })()}
                       </div>
                       <VerbaActionButton
                         label="完成并返回"
                         entranceDelay={0.05}
-                        onClick={() => void handleDeleteSession(activeSession.id, true)}
+                        onClick={exitSession}
                       />
                     </motion.div>
                   )}
@@ -2731,7 +2783,7 @@ export function SpeakingStudio({plan,
               </div>
 
               {/* Voice + Text Composer (Centered 780px Dock + Practice Read-Aloud Card right above input) */}
-              <div className="speaking-composer">
+              <div className="speaking-composer" style={presetScriptStatus?.isCompleted&&!retryingTarget?{display:"none"}:undefined}>
                 <div
                   style={{
                     maxWidth: 780,
@@ -2784,15 +2836,15 @@ export function SpeakingStudio({plan,
                           <div style={{ fontSize: 13.5, fontWeight: 600, lineHeight: 1.55 }}>
                             <span style={{ marginRight: 6, fontSize: 12 }}>🎙</span>
                             {pendingGhostReply.en.split(/\s+/).filter(Boolean).map((word, idx) => {
-                              const lit = ghostMatchedSet.has(idx);
+                              const lit = sample===0 ? idx<=sampleWord : ghostMatchedSet.has(idx);
                               return (
                                 <span
                                   key={idx}
                                   style={{
                                     display: "inline-block",
                                     marginRight: 4,
-                                    color: lit ? "var(--ink-primary)" : "var(--ink-secondary)",
-                                    opacity: lit ? 1 : 0.34,
+                                    color: difference && !lit ? "#a45510" : lit ? "var(--ink-primary)" : "var(--ink-secondary)",
+                                    opacity: difference || lit ? 1 : 0.34,
                                     transform: lit ? "translateY(0)" : "translateY(1px)",
                                     transition: "all 0.16s ease",
                                   }}
@@ -2825,12 +2877,7 @@ export function SpeakingStudio({plan,
                             data-tip=""
                             className="btn btn-ghost btn-sm"
                             style={{ padding: "4px 6px", height: 26 }}
-                            onClick={() =>
-                              speakEnglish(pendingGhostReply.en, {
-                                accent: activePersona.accent || accent,
-                                rate: speechRate,
-                              })
-                            }
+                            onClick={()=>playSample(0,pendingGhostReply.en)}
                           >
                             <Volume2 size={13} />
                           </button>
@@ -2908,6 +2955,30 @@ export function SpeakingStudio({plan,
                   </div>
                 )}
 
+                {difference && !recording && pendingGhostReply && (
+                  <div className="read-help" role="status">
+                    <strong>再读一次 · 匹配 {difference.percent}%</strong>
+                    {difference.missing.length>0 && <span>留意 {difference.missing.join(" · ")}</span>}
+                    {difference.extra.length>0 && <span>多读或替换 {difference.extra.join(" · ")}</span>}
+                    {errors>=2 && <button type="button" onClick={()=>playSample(-1000000,pendingGhostReply.en,true)}>听慢速示范</button>}
+                    {errors>=3 && <div>先分段听读，再完整跟读一次
+                      {pendingGhostReply.en.match(/(?:\S+\s*){1,4}/g)?.map((part,i)=>
+                        <button key={i} type="button" onClick={()=>playSample(-1000001-i,part,true)}>{part}</button>)}
+                    </div>}
+                  </div>
+                )}
+                {voiceDraft && !recording && <div className="read-actions">
+                  <button type="button" onClick={async()=>{
+                    const run=micRun.current;
+                    const blob=await recordingReady.current;
+                    if(run!==micRun.current || !usedVoiceForDraftRef.current)return;
+                    if(!blob?.size)return pushToast("未取得录音，请重新录制","info");
+                    if(!previewUrl.current)previewUrl.current=URL.createObjectURL(blob);
+                    togglePlayUserAudio(-1,previewUrl.current);
+                  }}>{playingUserAudioId===-1?"停止回听":"回听"}</button>
+                  <button type="button" onClick={handleToggleMic}>重新录音</button>
+                  <button type="button" onClick={()=>{clearVoice();retryingTargetRef.current=null;setRetryingTarget(null);}}>清除</button>
+                </div>}
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
@@ -2963,7 +3034,7 @@ export function SpeakingStudio({plan,
                         background: "transparent",
                         padding: "6px 0",
                       }}
-                      readOnly={recording}
+                      readOnly={recording || voiceDraft || !!retryingTarget}
                       placeholder={
                         micPhase === "connecting"
                           ? "正在连接语音识别…"
@@ -2998,7 +3069,7 @@ export function SpeakingStudio({plan,
                           ? "正在整理最终文字…"
                           : recording
                             ? "停止录音"
-                            : cloudSpeech ? "百炼英文识别 · 点击开始" : "浏览器识别 · 点击开始"
+                            : voiceDraft ? "重新录音" : "开始录音"
                         : "当前浏览器不支持语音识别，请直接打字"
                     }
                     data-tip=""
@@ -3023,13 +3094,13 @@ export function SpeakingStudio({plan,
 
                   <button
                     type="submit"
-                    disabled={sending || !draft.trim()}
+                    disabled={sending || !!difference || !draft.trim()}
                     style={{
                       width: 34,
                       height: 34,
                       borderRadius: 999,
                       border: "none",
-                      background: draft.trim() ? "#0f172a" : "#e2e8f0",
+                      background: draft.trim() && !difference ? "#0f172a" : "#e2e8f0",
                       color: draft.trim() ? "#fff" : "#94a3b8",
                       display: "flex",
                       alignItems: "center",

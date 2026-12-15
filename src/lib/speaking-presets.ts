@@ -146,7 +146,7 @@ export const SPEAKING_PERSONAS: SpeakingPersona[] = [
   {
     id: "anna",
     name: "Anna",
-    role: "温柔英音导师",
+    role: "温柔美音导师",
     tagline: "耐心引导 · 擅长纠错与润色",
     accent: "en-US",
     voice: "en-US-EmmaMultilingualNeural",
@@ -154,7 +154,7 @@ export const SPEAKING_PERSONAS: SpeakingPersona[] = [
     avatarUrl: "/avatars/anna.jpg",
     avatarBg: "linear-gradient(135deg, #2f6f5e 0%, #52a38b 100%)",
     initials: "AN",
-    stylePrompt: "You are Anna, a warm, patient British English coach. Speak naturally in British English and gently guide the learner.",
+    stylePrompt: "You are Anna, a warm, patient American English coach. Speak naturally in American English and gently guide the learner.",
     videos: {
       idle: "/avatars/anna-idle.webm",
       greeting: "/avatars/anna-greeting.webm",

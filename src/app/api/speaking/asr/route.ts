@@ -30,7 +30,7 @@ export function POST(req: Request) {
     if (current) return fail("已有录音正在识别", 409);
     const cfg = config();
     if (!cfg.enabled || !cfg.secret || !/^[a-z0-9-]{1,63}$/i.test(cfg.space))
-      return fail("未启用百炼语音识别", 503);
+      return fail("语音识别尚未启用，请联系管理员", 503);
     const db = ledger();
     const day = liveDay();
     const used = Number(db.prepare("SELECT ms FROM asr_usage WHERE account=? AND day=?").get(id,day)?.ms ?? 0);
@@ -132,11 +132,11 @@ export function POST(req: Request) {
           case "error":
           case "conversation.item.input_audio_transcription.failed":
             console.warn("[speaking.asr]", String(e.error?.code ?? "failed").slice(0,60));
-            close("百炼识别失败，请检查模型权限或额度");
+            close("语音识别失败，请重试或联系管理员");
         }
       } catch { close("语音识别响应异常"); }
     });
-    ws.on("error", () => close("百炼语音连接失败"));
+    ws.on("error", () => close("语音连接失败，请稍后重试"));
     ws.on("close", () => close("识别连接已断开"));
     return new Response(stream, { headers: {
       "Content-Type": "application/x-ndjson", "Cache-Control": "no-store, no-transform", "X-Accel-Buffering": "no",

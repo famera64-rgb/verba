@@ -292,15 +292,34 @@ try {
         targetWords: [],
       })
     ).json();
+    const turnPath = "speaking/sessions/" + created.session.id + "/turn";
+    if(scripted){
+      for(const content of ["I like movies","Hi! Can I have an iced tea, please?"]){
+        assert.equal((await api(a,turnPath,{practiceMode:"free",content,step:0,voiceInput:true})).status,422);
+      }
+    }
     const next = await (
       await api(a, "speaking/sessions/" + created.session.id + "/turn", {
         practiceMode: "practice",
-        content: "read aloud",
+        content: scripted ? "Hi! Can I have an iced latte, please?" : "read aloud",
+        step:0,voiceInput:scripted,
       })
     ).json();
     assert.ok(next.userMessage.feedback.suggestedReply);
     assert.equal(next.userMessage.feedback.suggestedReply === "Let's continue.", !scripted);
     assert.equal(next.userMessage.coachState, undefined);
+    if(scripted){
+      const refText=next.userMessage.feedback.reading.reference;
+      assert.equal(next.userMessage.feedback.reading.step,1);
+      assert.equal((await api(a,turnPath,{content:refText,voiceInput:true,step:0})).status,409);
+      for(const attemptId of ["one","two","two"]){
+        const response=await api(a,"speaking/pronunciation",{refText,transcript:refText,attemptId,messageId:next.userMessage.id});
+        assert.equal(response.status,200);
+      }
+      const history=(await (await api(a,"speaking/sessions/"+created.session.id)).json()).messages;
+      assert.equal(history.find(m=>m.id===next.userMessage.id).feedback.reading.attempts.length,2);
+      console.log("PASS · strict script gate, stale step and reading history");
+    }
     if (!scripted) {
       assert.equal(practiceAttempts, 2);
       const path = "speaking/sessions/" + created.session.id;

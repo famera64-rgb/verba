@@ -2,6 +2,7 @@ import { saveTurn, cleanFeedback, generateTurn } from "@/lib/speaking-turn";
 import { dynamicSpeech, warmSpeech } from "@/lib/dynamic-speech";
 import { currentOwner } from "@/lib/db";
 import { FREE_CHAT_TOPIC } from "@/lib/speaking-presets";
+import { compareReading } from "@/lib/read-aloud";
 import { withTask } from "@/lib/task-server";
 import { NextRequest, NextResponse } from "next/server";
 import { getDb, mapSpeakingMessageRow, mapSpeakingSessionRow } from "@/lib/db";
@@ -23,6 +24,9 @@ export async function POST(req: NextRequest, context: { params: Promise<{ id: st
       const sessionId = Number(id);
       const body = (await req.json()) as {
         content?: string;
+        step?: number;
+        reference?: string;
+        voiceInput?: boolean;
         demoMode?: boolean;
         autoSpeak?: boolean;
         cefrLevel?: string;
@@ -37,7 +41,6 @@ export async function POST(req: NextRequest, context: { params: Promise<{ id: st
 
       const persona = getPersonaById(body.personaId);
       const cefr = getCEFRLevel(body.cefrLevel);
-      const isPractice = body.practiceMode === "practice";
 
       const db = getDb();
       const sessionRow = db.prepare("SELECT * FROM speaking_sessions WHERE id = ?").get(sessionId) as
@@ -48,6 +51,7 @@ export async function POST(req: NextRequest, context: { params: Promise<{ id: st
       }
 
       const session = mapSpeakingSessionRow(sessionRow);
+      const isPractice = session.practiceMode === "practice";
       if (session.practiceMode === "live")
         return NextResponse.json({ error: "请在 Live 中继续练习" }, { status: 409 });
       const historyRows = db
@@ -64,9 +68,16 @@ export async function POST(req: NextRequest, context: { params: Promise<{ id: st
       const matchedPreset =
         isPractice && session.mode === "free" ? matchScenarioByTopic(session.topic) : undefined;
 
+      const users = history.filter(m=>m.role==="user");
+      const previous = users.at(-1)?.feedback;
+      const step = previous?.reading?.step ?? users.length;
+      const fixed = matchedPreset?.script[step];
+      const reference = fixed?.user || previous?.suggestedReply || body.reference?.slice(0,1200);
       if (matchedPreset && matchedPreset.script.length > 0) {
-        const userTurnCount = history.filter((m) => m.role === "user").length;
-        const nextIdx = userTurnCount + 1;
+        if (!fixed || body.step !== step) return NextResponse.json({error:"进度已变化，请重新打开练习"},{status:409});
+        if (!body.voiceInput || !compareReading(fixed.user,userText,session.cefrLevel).pass)
+          return NextResponse.json({error:"请按照参考句重新跟读"},{status:422});
+        const nextIdx = step + 1;
         if (nextIdx < matchedPreset.script.length) {
           const nextTurn = matchedPreset.script[nextIdx];
           reply = nextTurn.ai;
@@ -255,6 +266,13 @@ Return ONLY valid JSON. Emit reply first, then replyZh, then feedback, in this e
             suggestedReplyZh: feedback.suggestedReplyZh,
           };
         } else feedback = cleanFeedback(feedback, userText, session.targetWords);
+      }
+      delete feedback.reading;
+      if (isPractice && body.voiceInput && reference) {
+        const match = compareReading(reference,userText,session.cefrLevel).percent;
+        if (fixed || match >= 35) feedback.reading = {
+          reference, match, step: fixed ? step+1 : undefined, attempts:[],
+        };
       }
       return NextResponse.json({
         ...saveTurn(sessionId, userText, { reply, replyZh }, feedback),

@@ -41,7 +41,7 @@ export function POST(req: Request) {
     if (current) return error("已有通话，请先结束另一处的通话", 409);
     const cfg = config();
     if (!cfg.enabled || !cfg.space || !cfg.secret)
-      return error("请让管理员在管理中心启用 Omni 并配置北京区密钥和业务空间 ID。");
+      return error("Live 尚未启用，请联系管理员。");
     const db = getDb();
     const row = db
       .prepare("SELECT * FROM speaking_sessions WHERE id=? AND practice_mode='live'")
@@ -279,7 +279,7 @@ export function POST(req: Request) {
             break;
           }
           case "error":
-            close("百炼未接受请求，请检查模型、音色和账号额度");
+            close("通话请求失败，请稍后重试或联系管理员");
         }
       } catch {
         close("本次通话无法继续，请检查会话记录和配置");

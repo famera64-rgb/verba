@@ -1,3 +1,5 @@
+import { getDb, mapSpeakingMessageRow } from "@/lib/db";
+import { compareReading } from "@/lib/read-aloud";
 import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { withUserDb } from "@/lib/auth";
@@ -461,11 +463,42 @@ export async function POST(request: NextRequest) {
       transcript?: string;
       audioBase64?: string;
       voiceFileType?: number;
+      messageId?: number;
+      attemptId?: string;
     };
 
     const refText = (body.refText || "").trim();
     if (!refText) {
       return NextResponse.json({ error: "缺少参考文本" }, { status: 400 });
+    }
+
+    const transcript = (body.transcript || "").trim();
+    const db = getDb();
+    const read = () => {
+      const row=db.prepare("SELECT * FROM speaking_messages WHERE id=? AND role='user'").get(body.messageId!);
+      return row && mapSpeakingMessageRow(row);
+    };
+    const original = body.messageId ? read() : undefined;
+    const attemptId = body.attemptId;
+    if (body.messageId && (!original?.feedback || !attemptId || attemptId.length>64 ||
+      !transcript || transcript.length>3000 || refText.length>1500 ||
+      (original.feedback.reading && original.feedback.reading.reference!==refText)))
+      return NextResponse.json({error:"练习记录已变化"},{status:409});
+    function respond(result:PronunciationResult) {
+      if (!original || !attemptId) return NextResponse.json({result});
+      const latest=read();
+      const feedback=latest?.feedback;
+      if (!feedback || latest?.sessionId!==original.sessionId || latest.content!==original.content ||
+          feedback.reading?.attempts.length!==original.feedback?.reading?.attempts.length)
+        return NextResponse.json({error:"练习记录已更新"},{status:409});
+      const match=compareReading(refText,transcript).percent;
+      const reading=feedback.reading ?? {reference:refText,match,attempts:[]};
+      if (!reading.attempts.some(a=>a.id===attemptId)) {
+        reading.attempts.push({id:attemptId,at:Date.now(),transcript,match,result});
+        feedback.reading=reading;
+        db.prepare("UPDATE speaking_messages SET feedback_json=? WHERE id=?").run(JSON.stringify(feedback),original.id);
+      }
+      return NextResponse.json({result,reading});
     }
 
     if (!body.audioBase64) {
@@ -484,7 +517,7 @@ export async function POST(request: NextRequest) {
           audioBase64: body.audioBase64,
         });
         if (soeNewResult) {
-          return NextResponse.json({ result: soeNewResult });
+          return respond(soeNewResult);
         }
       } catch {
         console.warn("[speaking.pronunciation]", JSON.stringify({ stage: "soe_new", reason: "exception" }));
@@ -500,15 +533,15 @@ export async function POST(request: NextRequest) {
           voiceFileType: body.voiceFileType ?? 2,
         });
         if (soeResult) {
-          return NextResponse.json({ result: soeResult });
+          return respond(soeResult);
         }
       } catch {
         console.warn("[speaking.pronunciation]", JSON.stringify({ stage: "soe_legacy", reason: "exception" }));
       }
     }
 
-    const transcript = (body.transcript || "").trim();
+
     const fallback = alignWords(refText, transcript);
-    return NextResponse.json({ result: fallback });
+    return respond(fallback);
   });
 }

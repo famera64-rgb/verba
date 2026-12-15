@@ -1,3 +1,30 @@
+.sa-wait,.read-actions,.read-help {
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  font-size:13px; line-height:1.6; color:var(--ink-secondary);
+  animation:read-in 200ms ease-out;
+}
+.sa.sa-wait {padding:10px 14px; color:#16724d}
+.sa-wait[role=status] svg {animation:read-wave 850ms ease-in-out infinite alternate}
+.sa-wait[role=status] {
+  background:linear-gradient(110deg,#145c42 30%,#43ae79 50%,#145c42 70%) 100% 0/240% 100%;
+  background-clip:text; -webkit-text-fill-color:transparent;
+  animation:read-light 1.6s linear infinite;
+}
+.read-actions {justify-content:flex-end;}
+.read-help {padding:10px 14px; border-radius:12px; background:#fff8ed; color:#94460c}
+.read-actions button,.read-help button,.sa-wait button {
+  border:1px solid var(--border-subtle); background:var(--bg-surface); color:inherit;
+  font:inherit; padding:4px 10px; border-radius:10px; cursor:pointer; transition:background .18s,transform .18s;
+}
+.read-actions button:hover,.read-help button:hover,.sa-wait button:hover {background:var(--accent-soft)}
+.read-actions button:active,.read-help button:active {transform:scale(.96)}
+@keyframes read-light {to{background-position:0 0}}
+@keyframes read-wave {from{transform:scaleY(.55)}to{transform:scaleY(1.1)}}
+@keyframes read-in {from{opacity:0; transform:translateY(3px)}}
+@media(prefers-reduced-motion:reduce){
+  .sa.sa-wait,.sa-wait[role=status] svg,.read-actions,.read-help {animation:none}
+  .read-actions button,.read-help button {transition:none}
+}
 .sa {
   width:min(440px,56vw); max-width:100%; border-radius:16px;
   color:var(--ink-primary); font-size:13px; text-align:left; line-height:1.6;

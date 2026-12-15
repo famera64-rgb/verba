@@ -137,6 +137,12 @@ export interface SpeakingGrammarNote {
 }
 
 export interface SpeakingFeedback {
+  reading?: {
+    reference: string;
+    step?: number;
+    match: number;
+    attempts: { id:string; at:number; transcript:string; match:number; result:PronunciationResult }[];
+  };
   hasError: boolean;
   corrected: string;
   grammarNotes: SpeakingGrammarNote[];

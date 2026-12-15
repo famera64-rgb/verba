@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, useRef, useState, type ReactNode } from "react";
+import { useEffect,useId, useRef, useState, type ReactNode } from "react";
+import {motion,useReducedMotion,animate} from "framer-motion";
 import { ChevronDown, Volume2, AudioLines, TextQuote } from "lucide-react";
 import type { SpeakingMessage, PronunciationResult } from "@/lib/types";
 import "./speaking-analysis.css";
@@ -9,10 +10,32 @@ type Props = {
   feedback: SpeakingMessage["feedback"];
   status: SpeakingMessage["coachState"];
   score?: PronunciationResult;
+  reading?: NonNullable<SpeakingMessage["feedback"]>["reading"];
+  phase?: "pending"|"failed"|"done";
+  retry:()=>void;
+  inspect:()=>void;
   onSpeak: (text: string, slow?: boolean) => void;
 };
 
-export function SpeakingAnalysis({ feedback: f, status, score, onSpeak }: Props) {
+function Count({value}:{value:number}){
+  const el=useRef<HTMLSpanElement>(null);
+  const reduced=useReducedMotion();
+  useEffect(()=>{
+    if(reduced)return;
+    const a=animate(0,value,{duration:0.42,onUpdate:n=>{if(el.current)el.current.textContent=String(Math.round(n));}});
+    return ()=>a.stop();
+  },[value,reduced]);
+  return <span ref={el}>{value}</span>;
+}
+export function SpeakingAnalysis({ feedback: f, status, score, onSpeak,reading,phase,retry,inspect }: Props) {
+  const [waiting,setWaiting]=useState(false);
+  useEffect(()=>{
+    const timer=setTimeout(()=>setWaiting(phase==="pending"),phase==="pending"?150:0);
+    return ()=>clearTimeout(timer);
+  },[phase]);
+  const attempts=reading?.attempts??[];
+  const scores=attempts.filter(a=>a.result.engine==="tencent_soe").map(a=>a.result.overallScore);
+  const delta=scores.length>1?scores.at(-1)!-scores.at(-2)!:0;
   const id = useId();
   const header = useRef<HTMLButtonElement>(null);
   const [open, expand] = useState(false);
@@ -47,7 +70,7 @@ export function SpeakingAnalysis({ feedback: f, status, score, onSpeak }: Props)
     groups.push({key:"score",title:acoustic?"发音评测":"跟读核对",hint:acoustic?score.overallScore+" 分":"文字匹配",
       content:acoustic?<><div className="sa-metrics">{metrics.map(([title,value])=>
         <div key={title}>{title} <b>{value}</b><div><i style={{width:Math.min(100,Math.max(0,value))+"%"}}/></div></div>)}</div>
-        <p>腾讯云声学评测 · 点击原句单词可听示范</p></>:<>
+        <p>点击原句中的单词，听发音示范</p></>:<>
         <p>本次仅核对识别文字，无法判断真实发音与流利度。</p>
         {score.transcript && <div>识别结果 · {score.transcript}</div>}
         {weak.length>0 && <p>建议核对 · {weak.map(w=>w.word).join(" / ")}</p>}
@@ -73,6 +96,15 @@ export function SpeakingAnalysis({ feedback: f, status, score, onSpeak }: Props)
     groups.push({key:"link",title:"连读示范",hint:score.linkingTips.length+" 组",
       content:score.linkingTips.map((t,i)=><div key={i}>{example(t.phrase,t.hint,true)}</div>)});
   }
+  if(attempts.length>0)groups.push({key:"history",title:"练习记录",hint:attempts.length+" 次",content:<>
+    {!!scores.length&&<p>首次发音评分 {scores[0]} · 最佳 {Math.max(...scores)} · 最近 {scores.at(-1)}</p>}
+    {attempts.slice().reverse().map((a,i)=><div className="sa-item" key={a.id}>
+      第 {attempts.length-i} 次 · 匹配 {a.match}% · {a.result.engine==="tencent_soe"?a.result.overallScore+" 分":"仅文字核对"}
+      <p lang="en">{a.transcript}</p>
+    </div>)}
+  </>});
+  if(phase==="pending" && waiting)return <div className="sa sa-wait" role="status"><AudioLines size={16}/>正在分析发音…{score?.engine==="tencent_soe" && " 上次 "+score.overallScore+" 分"}</div>;
+  if(phase==="failed")return <div className="sa sa-wait">分析未完成 <button type="button" onClick={retry}>重新分析</button></div>;
   if (!groups.length && !f?.encouragement && !f?.usedTargetWords?.length && !status) return null;
   const summary = notes.length ? notes.length+" 处可改善" : f?.hasError ? "建议修改" :
     acoustic ? score.overallScore+" 分" : score ? "文字核对" : f ? "表达自然" :
@@ -86,10 +118,13 @@ export function SpeakingAnalysis({ feedback: f, status, score, onSpeak }: Props)
     <button ref={header} type="button" className="sa-head" disabled={!enabled}
       aria-expanded={open} aria-controls={id} onClick={()=>{
         if(!open && selected===null)select(groups[0]?.key??"");
+        if(!open)inspect();
         expand(!open);
       }}>
       {score?<AudioLines size={15}/>:<TextQuote size={15}/>}
-      <b>{score&&!f?"跟读分析":"表达分析"}</b><span role="status">{summary}</span>
+      <b>{score&&!f?"跟读分析":"表达分析"}</b><motion.span role="status" key={attempts.length} initial={{opacity:0}} animate={{opacity:1}}>
+        {acoustic?<><Count value={score.overallScore}/> 分{delta!==0 && (delta>0?" ↑ ":" ↓ ")+Math.abs(delta)}</>:summary}
+      </motion.span>
       {enabled && <ChevronDown className="sa-arrow" size={15}/>}
     </button>
     <div id={id} className="sa-fold" inert={!open} data-open={open}><div>
