@@ -1,7 +1,7 @@
 import { after } from "next/server";
 import { randomUUID } from "node:crypto";
 import { getDb, mapSpeakingMessageRow, incrementDailyLog } from "./db";
-import { callLLM, type LLMMessage, extractJSON } from "./llm";
+import { callLLM, LLMConfigError, type LLMDiagnostics, type LLMMessage, extractJSON } from "./llm";
 import type { SpeakingFeedback } from "./types";
 
 export type Reply = { reply: string; replyZh: string };
@@ -134,6 +134,24 @@ function finishCoaching(
   after(() => work);
 }
 
+function responseProblem(raw: string, coaching: boolean) {
+  if (!raw) return "blank";
+  const present = (v: unknown) => typeof v === "string" && v.trim().length > 0;
+  try {
+    const data = extractJSON<Partial<Reply> & { feedback?: Partial<SpeakingFeedback> }>(raw);
+    if (!present(data?.reply)) return "missing_reply";
+    if (data.replyZh != null && typeof data.replyZh !== "string") return "invalid_translation";
+    const f = data.feedback;
+    if (coaching) {
+      if (!present(f?.corrected) || !Array.isArray(f?.grammarNotes)) return "missing_coaching";
+    } else if (!present(f?.suggestedReply)) return "missing_example";
+    else if (f?.suggestedReplyZh != null && typeof f.suggestedReplyZh !== "string") return "invalid_example_translation";
+    return "";
+  } catch {
+    return "invalid_json";
+  }
+}
+
 export async function generateTurn(
   session: number,
   text: string,
@@ -141,37 +159,76 @@ export async function generateTurn(
   temperature: number,
   messages: LLMMessage[],
   prepare?: (english: string) => void,
+  practiceChat = false,
 ) {
   const options = { jsonMode: true, temperature, maxTokens: 2600 };
+  if (!coaching && !practiceChat) return callLLM(messages, options);
+  const trace = randomUUID().slice(0, 12);
+  const request = messages.slice();
+  const fields = coaching ? "reply, replyZh, feedback.corrected and feedback.grammarNotes"
+    : "reply, replyZh, feedback.suggestedReply and feedback.suggestedReplyZh";
+  request[request.length - 1] = {
+    role: "user",
+    content: text + "\n\n[Output only the JSON object specified above, including " + fields + ".]",
+  };
   let prepared=false;
   function prepareFirst(raw:string){
     if (!prepare || prepared || raw.length>8192) return;
     const match=/^\s*(?:\x60\x60\x60(?:json)?\s*)?\{\s*"reply"\s*:\s*("(?:[^"\\]|\\.)*")\s*,/i.exec(raw);
     if(!match)return;
-    const english=JSON.parse(match[1]).trim();
+    let english: string;
+    try { english = JSON.parse(match[1]).trim(); } catch { return; }
     if(english){
       prepared=true;
       prepare(english);
     }
   }
-  if (!coaching) return callLLM(messages, prepare ? {...options,onPartial:prepareFirst} : options);
+  let sent = false;
+  async function collect(onPartial?: (raw: string) => void): Promise<string> {
+    for (const attempt of [1, 2]) {
+      const start = performance.now();
+      const diag: LLMDiagnostics = {};
+      const log = (reason: string, outcome: string) => console.warn("[speaking.turn]", JSON.stringify({
+        trace, mode: coaching ? "coaching" : "practice", attempt, reason, outcome,
+        stream: !!onPartial, ms: Math.round(performance.now() - start),
+        ...diag, model: diag.model?.replace(/[^a-zA-Z0-9._/-]/g, "_").slice(0, 64),
+      }));
+      let raw: string;
+      try {
+        raw = await callLLM(request, { ...options, onPartial, diagnostics: diag });
+      } catch (error) {
+        const config = error instanceof LLMConfigError && error.code === "NO_API_KEY";
+        log(config ? "not_configured" : diag.failure ?? "request_error", sent ? "feedback_failed" : "failed");
+        if (config) throw new LLMConfigError(`${error.message}（排查编号 ${trace}）`, error.code);
+        throw Error(`AI 服务暂时不可用，请稍后重试（排查编号 ${trace}）`);
+      }
+      const reason = diag.finish && diag.finish !== "stop" ? "incomplete" : responseProblem(raw, coaching);
+      if (!reason) {
+        if (attempt === 2) log("valid", "recovered");
+        return raw;
+      }
+      // Never regenerate a reply already published by the early coaching path.
+      const retry = !sent && attempt === 1 && !diag.fallback && diag.finish !== "content_filter";
+      log(reason, retry ? "retry" : sent ? "feedback_failed" : "failed");
+      if (!retry) break;
+      prepared = false;
+    }
+    throw Error(`AI 回复不完整，请重试（排查编号 ${trace}）`);
+  }
+  if (!coaching) return collect(prepare ? prepareFirst : undefined);
   // Resolve as soon as both display fields are valid. Unknown field order falls back to full JSON.
   let publish!: (reply: Reply) => void;
   const early = new Promise<Reply>((resolve) => {
     publish = resolve;
   });
-  let sent = false;
-  const completion = callLLM(messages, {
-    ...options,
-    onPartial(raw) {
-      prepareFirst(raw);
-      if (sent || raw.length > 8192) return;
-      const reply = replyPrefix(raw);
-      if (reply) {
-        sent = true;
-        publish(reply);
-      }
-    },
+  const completion = collect((raw) => {
+    prepareFirst(raw);
+    if (sent || raw.length > 8192) return;
+    const reply = replyPrefix(raw);
+    if (reply) {
+      sent = true;
+      publish(reply);
+    }
   });
   const result = await Promise.race([early, completion]);
   return typeof result === "string" ? result : saveTurn(session, text, result, undefined, completion);

@@ -158,5 +158,7 @@ sudo docker compose exec verba node scripts/model-admin.mjs
 ## 5. 常用运维排查命令
 - **查看容器状态**：`sudo docker compose ps`
 - **查看实时日志**：`sudo docker compose logs -f --tail=100`
+- 随心聊生成异常可在重新部署前执行 `sudo docker compose logs --timestamps --since 2h verba 2>&1 | grep -F '[speaking.turn]'`。按用户看到的排查编号匹配 `trace`。没有编号时按出错时间和模式查找。容器重建可能清除旧日志。
+- `blank` 表示空白，`missing_example` 表示缺少示范，`invalid_json` 表示格式异常，`incomplete` 表示模型未正常完成。相同编号下的 `retry` 表示补试，`recovered` 表示补试成功，`failed` 表示本轮失败，`feedback_failed` 表示回复已经发出但分析未完成。耗时 `ms` 仅统计单次模型调用。此日志不包含对话原文。
 - **仅重启容器（改完 `.env` 后）**：`sudo docker compose up -d`
 - **停止服务**：`sudo docker compose down`

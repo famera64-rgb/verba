@@ -39,6 +39,17 @@ export interface LLMMessage {
   content: string;
 }
 
+export type LLMDiagnostics = {
+  provider?: ProviderId;
+  model?: string;
+  finish?: string;
+  chars?: number;
+  tokens?: number;
+  status?: number;
+  fallback?: boolean;
+  failure?: "timeout" | "connection" | "provider_error";
+};
+
 export async function callLLM(
   messages: LLMMessage[],
   options?: {
@@ -47,10 +58,16 @@ export async function callLLM(
     jsonMode?: boolean;
     providerOverride?: ProviderConfig;
     requireComplete?: boolean;
+    diagnostics?: LLMDiagnostics;
     onPartial?: (text: string) => void;
   },
 ): Promise<string> {
   const cfg = options?.providerOverride ?? getActiveProviderConfig();
+  const diag = options?.diagnostics;
+  if (diag) {
+    diag.provider = cfg.id;
+    diag.model = cfg.model;
+  }
   const client = createClientForProvider(cfg);
 
   let received = false;
@@ -71,12 +88,14 @@ export async function callLLM(
       );
       let complete = false;
       for await (const chunk of stream) {
+        if (diag && chunk.choices[0]?.finish_reason) diag.finish = chunk.choices[0].finish_reason;
         if (chunk.choices[0]?.finish_reason === "stop") complete = true;
         if (chunk.usage) usage = chunk.usage;
         const piece = chunk.choices[0]?.delta.content;
         if (piece) {
           received = true;
           content += piece;
+          if (diag) diag.chars = content.length;
           options.onPartial(content);
         }
       }
@@ -84,10 +103,15 @@ export async function callLLM(
         throw new LLMConfigError("回答中断，请重试", "PROVIDER_ERROR");
     } else {
       const completion = await client.chat.completions.create(params);
+      if (diag) diag.finish = completion.choices[0]?.finish_reason;
       content = completion.choices[0]?.message?.content ?? "";
       usage = completion.usage;
     }
-    if (!content) {
+    if (diag) {
+      diag.chars = content.length;
+      diag.tokens = usage?.total_tokens;
+    }
+    if (!content && !diag) {
       throw new LLMConfigError("模型返回为空，请重试。", "PROVIDER_ERROR");
     }
 
@@ -108,6 +132,11 @@ export async function callLLM(
 
     return content.trim();
   } catch (err: unknown) {
+    if (diag && err instanceof OpenAI.APIError) {
+      diag.status = err.status;
+      diag.failure = err instanceof OpenAI.APIConnectionTimeoutError ? "timeout"
+        : err instanceof OpenAI.APIConnectionError ? "connection" : "provider_error";
+    }
     if (err instanceof LLMConfigError) throw err;
     const msg = err instanceof Error ? err.message : "调用大模型接口失败，请检查配置。";
     // Retry once without response_format if the provider rejects json_object
@@ -130,7 +159,14 @@ export async function callLLM(
         .catch(() => {
           throw new LLMConfigError("AI 服务暂时不可用", "PROVIDER_ERROR");
         });
-      return (retry.choices[0]?.message?.content ?? "").trim();
+      const value = retry.choices[0]?.message?.content ?? "";
+      if (diag) {
+        diag.fallback = true;
+        diag.finish = retry.choices[0]?.finish_reason;
+        diag.chars = value.length;
+        diag.tokens = retry.usage?.total_tokens;
+      }
+      return value.trim();
     }
     throw new LLMConfigError("AI 服务暂时不可用，请稍后重试。", "PROVIDER_ERROR");
   }

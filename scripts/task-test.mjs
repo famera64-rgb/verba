@@ -13,6 +13,8 @@ const started = Promise.withResolvers();
 const firstFeedback = Promise.withResolvers();
 const readingGate = Promise.withResolvers();
 let streams = 0;
+let practiceAttempts = 0;
+let failedAttempts = 0;
 let calls = 0;
 let translations = 0;
 const translating = Promise.withResolvers(),
@@ -32,7 +34,17 @@ const mock = createServer(async (req, res) => {
     res.end(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ lines }) } }] }));
     return;
   }
-  if (!body.stream && body.messages.at(-1).content === "read aloud") {
+  if (!body.stream && body.messages.at(-1).content.startsWith("read aloud")) {
+    assert.match(body.messages.at(-1).content, /feedback\.suggestedReply/);
+    const fail = body.messages.at(-1).content.startsWith("read aloud fail");
+    if (fail || ++practiceAttempts === 1) {
+      if (fail) failedAttempts++;
+      res.setHeader("Content-Type", "application/json");
+      res.end(JSON.stringify({ choices: [{ finish_reason: "stop", message: {
+        content: fail ? '{"reply":"Question?"}' : " ".repeat(102),
+      } }] }));
+      return;
+    }
     assert.ok(body.messages[0].content.includes("suggestedReply"));
     assert.ok(!body.messages[0].content.includes("nativeAlternatives"));
     res.setHeader("Content-Type", "application/json");
@@ -70,7 +82,7 @@ const mock = createServer(async (req, res) => {
   }
   if (body.stream) {
     const seq = ++streams;
-    const input = body.messages.at(-1).content;
+    const input = body.messages.at(-1).content.split("\n\n[Output only")[0];
     res.writeHead(200, { "Content-Type": "text/event-stream" });
     const send = (content) =>
       res.write("data: " + JSON.stringify({ choices: [{ index: 0, delta: { content } }] }) + "\n\n");
@@ -288,6 +300,17 @@ try {
     assert.ok(next.userMessage.feedback.suggestedReply);
     assert.equal(next.userMessage.feedback.suggestedReply === "Let's continue.", !scripted);
     assert.equal(next.userMessage.coachState, undefined);
+    if (!scripted) {
+      assert.equal(practiceAttempts, 2);
+      const path = "speaking/sessions/" + created.session.id;
+      const failed = await api(a, path + "/turn", { practiceMode: "practice", content: "read aloud fail" });
+      assert.equal(failed.status, 500);
+      assert.match((await failed.json()).error, /排查编号 [a-f0-9-]+/);
+      assert.equal(failedAttempts, 2);
+      const saved = (await (await api(a, path)).json()).messages;
+      assert.deepEqual(saved.filter(m => m.role === "user").map(m => m.content), ["read aloud"]);
+      console.log("PASS · blank recovery, missing example, bounded retry and single save");
+    }
   }
   assert.equal(streams, 3);
   assert.equal(calls, 1);

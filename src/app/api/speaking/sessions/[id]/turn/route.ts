@@ -190,7 +190,7 @@ Return ONLY valid JSON. Emit reply first, then replyZh, then feedback, in this e
           },
           ...recentTurns,
           { role: "user", content: userText },
-        ],prepare);
+        ],prepare,chat && isPractice);
         if (typeof result !== "string") return NextResponse.json(result, {headers:{
           "Server-Timing": "english;dur="+englishMs+", reply;dur="+Math.round(performance.now()-start),
         }});
