@@ -1,11 +1,13 @@
 "use client";
-import {LiveAdmin} from "./LiveAdmin";
-import {SpeechAdmin} from "./SpeechAdmin";
-import {VerbaToggle} from "./ui/VerbaToggle";
+import "../app/admin.css";
+import { UsageAdmin } from "./UsageAdmin";
+import { LiveAdmin } from "./LiveAdmin";
+import { SpeechAdmin } from "./SpeechAdmin";
+import { VerbaToggle } from "./ui/VerbaToggle";
 
 import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Check, Download, KeyRound, Loader2, PlugZap, Save, Upload, Volume2 } from "lucide-react";
+import { Check, Download, KeyRound, Loader2, PlugZap, Plus, Save, Upload, Volume2, X } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import { speakEnglish } from "@/lib/speech";
 import type { PersonalSettings, ModelSettings, ProviderId } from "@/lib/types";
@@ -18,26 +20,27 @@ import { VerbaSlider } from "./ui/VerbaSlider";
 
 import type { AuthUserInfo } from "./AuthGate";
 import { loadHistory, historyKeyFor } from "./GlobalDictBadge";
-const PROVIDER_ORDER: ProviderId[] = ["deepseek", "kimi", "openai", "custom"];
 
-const PROVIDER_HINTS: Record<ProviderId, string> = {
-  deepseek: "推荐日常使用，性价比极高，语法解析与雅思写作表现稳健",
-  kimi: "长上下文强，适合粘贴长篇外刊文章精读与多轮追问",
-  openai: "GPT-4o / 4o-mini，口语地道程度和结构化输出极佳",
-  custom: "兼容 OpenRouter、硅基流动、OneAPI 或本地 Ollama 接口",
-};
+const ADMIN_TABS = [
+  { value: "usage", label: "用量与额度" },
+  { value: "models", label: "文字模型" },
+  { value: "live", label: "沉浸对话 · Live" },
+  { value: "speech", label: "固定语音库" },
+] as const;
 
 function Models({ refresh }: { refresh: () => void }) {
   const { pushToast, startToast } = useToast();
   const [draft, setDraft] = useState<ModelSettings | null>(null);
   const [failed, setFailed] = useState(false);
   const [editingProvider, setEditingProvider] = useState<ProviderId>("deepseek");
+  const [catalogOpen, setCatalogOpen] = useState(false);
+  const [mutating, setMutating] = useState(false);
   useEffect(() => {
     let mounted = true;
     void apiFetch("/api/admin/models")
       .then(async (r) => {
         if (!r.ok) throw Error();
-        const data = await r.json();
+        const data = (await r.json()) as ModelSettings;
         if (mounted) {
           setDraft(data);
           setEditingProvider(data.activeProvider);
@@ -50,12 +53,7 @@ function Models({ refresh }: { refresh: () => void }) {
       mounted = false;
     };
   }, []);
-  const [keyInputs, setKeyInputs] = useState<Record<ProviderId, string>>({
-    deepseek: "",
-    kimi: "",
-    openai: "",
-    custom: "",
-  });
+  const [keyInputs, setKeyInputs] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
   const [testing, setTesting] = useState(false);
   const [testResult, setTestResult] = useState<{
@@ -64,12 +62,29 @@ function Models({ refresh }: { refresh: () => void }) {
     latencyMs?: number;
   } | null>(null);
 
-  if (failed) return <p role="alert">无法读取平台配置，请核对管理员身份。</p>;
+  if (failed) {
+    return (
+      <section className="adm-card">
+        <p role="alert" style={{ margin: 0, color: "var(--ink-secondary)" }}>
+          无法读取平台配置，请核对管理员身份。
+        </p>
+      </section>
+    );
+  }
   if (!draft) {
-    return <div className="shimmer" style={{ height: 380, borderRadius: 20 }} />;
+    return <div className="shimmer" style={{ height: 380, borderRadius: 18 }} />;
   }
 
-  const currentProvider = draft.providers[editingProvider];
+  const visibleList: ProviderId[] =
+    draft.visibleProviders && draft.visibleProviders.length
+      ? draft.visibleProviders
+      : (["deepseek"] as ProviderId[]);
+  const catalog = draft.catalog ?? [];
+  const addable = catalog.filter((c) => !visibleList.includes(c.id));
+  const currentProvider = draft.providers[editingProvider] ?? draft.providers.deepseek;
+  const currentHint =
+    catalog.find((c) => c.id === currentProvider.id)?.hint ||
+    "兼容 OpenAI 接口协议，保存后对全站生效。";
 
   const updateProviderField = (field: "baseUrl" | "model" | "name", val: string) => {
     setDraft((prev) => {
@@ -78,13 +93,64 @@ function Models({ refresh }: { refresh: () => void }) {
         ...prev,
         providers: {
           ...prev.providers,
-          [editingProvider]: {
-            ...prev.providers[editingProvider],
+          [currentProvider.id]: {
+            ...prev.providers[currentProvider.id],
             [field]: val,
           },
         },
       };
     });
+  };
+
+  const handleAddProvider = async (providerId: ProviderId) => {
+    setMutating(true);
+    try {
+      const res = await apiFetch("/api/admin/models", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ providerId }),
+      });
+      const next = await res.json();
+      if (!res.ok) {
+        pushToast(next.error || "添加失败", "error");
+        return;
+      }
+      setDraft(next);
+      setEditingProvider(providerId);
+      setTestResult(null);
+      setCatalogOpen(false);
+      pushToast(`已添加 ${next.providers[providerId]?.name || providerId}`, "success");
+    } catch {
+      pushToast("添加失败，请重试", "error");
+    } finally {
+      setMutating(false);
+    }
+  };
+
+  const handleRemoveProvider = async (providerId: ProviderId) => {
+    setMutating(true);
+    try {
+      const res = await apiFetch("/api/admin/models", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ providerId }),
+      });
+      const next = await res.json();
+      if (!res.ok) {
+        pushToast(next.error || "移除失败", "error");
+        return;
+      }
+      setDraft(next);
+      if (editingProvider === providerId) {
+        setEditingProvider(next.activeProvider || "deepseek");
+        setTestResult(null);
+      }
+      pushToast("已移除该模型服务", "info");
+    } catch {
+      pushToast("移除失败，请重试", "error");
+    } finally {
+      setMutating(false);
+    }
   };
 
   const handleSave = async () => {
@@ -94,10 +160,10 @@ function Models({ refresh }: { refresh: () => void }) {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          providerId: editingProvider,
+          providerId: currentProvider.id,
           baseUrl: currentProvider.baseUrl,
           model: currentProvider.model,
-          apiKey: keyInputs[editingProvider] || undefined,
+          apiKey: keyInputs[currentProvider.id] || undefined,
         }),
       });
       const saved = await res.json();
@@ -106,7 +172,7 @@ function Models({ refresh }: { refresh: () => void }) {
         return;
       }
       setDraft(saved);
-      setKeyInputs({ deepseek: "", kimi: "", openai: "", custom: "" });
+      setKeyInputs({});
       refresh();
       pushToast("已更新全平台 AI 服务", "success");
     } catch {
@@ -124,10 +190,10 @@ function Models({ refresh }: { refresh: () => void }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          providerId: editingProvider,
+          providerId: currentProvider.id,
           baseUrl: currentProvider.baseUrl,
           model: currentProvider.model,
-          apiKey: keyInputs[editingProvider] || undefined,
+          apiKey: keyInputs[currentProvider.id] || undefined,
         }),
       });
       const data = (await res.json()) as {
@@ -156,199 +222,237 @@ function Models({ refresh }: { refresh: () => void }) {
   };
 
   return (
-    <section
-      className="surface-card"
-      style={{ padding: 24, display: "flex", flexDirection: "column", gap: 18 }}
-    >
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          flexWrap: "wrap",
-          gap: 8,
-        }}
-      >
-        <div>
-          <h2 style={{ fontSize: 17, fontWeight: 750 }}>选择并配置大模型</h2>
-          <p style={{ fontSize: 13, color: "var(--ink-secondary)", marginTop: 2 }}>
-            保存并启用后对所有账号生效。修改服务地址须重新填写密钥。
-          </p>
+    <div className="adm-section">
+      <section className="adm-card">
+        <div className="adm-card-head">
+          <div>
+            <h2>文字大模型服务</h2>
+            <p>默认保留 DeepSeek，可按需从主流模型列表添加其他服务。保存并启用后对全站生效。</p>
+          </div>
+          <span className="tag tag-accent">
+            当前启用：{draft.providers[draft.activeProvider]?.name || draft.activeProvider}
+          </span>
         </div>
-        <span className="tag tag-accent">当前启用：{draft.providers[draft.activeProvider].name}</span>
-      </div>
 
-      <div className="provider-grid">
-        {PROVIDER_ORDER.map((pid) => {
-          const p = draft.providers[pid];
-          const isSelected = editingProvider === pid;
-          const isActive = draft.activeProvider === pid;
-          return (
-            <motion.button
-              key={pid}
-              whileTap={{ scale: 0.97 }}
-              type="button"
-              className={`provider-tile ${isSelected ? "active" : ""}`}
-              onClick={() => {
-                setEditingProvider(pid);
-                setTestResult(null);
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  width: "100%",
-                }}
-              >
-                <strong style={{ fontSize: 15 }}>{p.name}</strong>
-                {isActive && (
-                  <span className="tag tag-solid-accent" style={{ fontSize: 10.5 }}>
-                    <Check size={10} /> 启用中
-                  </span>
+        <div className="provider-grid">
+          {visibleList.map((pid) => {
+            const p = draft.providers[pid];
+            if (!p) return null;
+            const isSelected = currentProvider.id === pid;
+            const isActive = draft.activeProvider === pid;
+            const canRemove = pid !== "deepseek" && !isActive;
+            return (
+              <div key={pid} className="adm-provider-wrap">
+                <motion.button
+                  whileTap={{ scale: 0.98 }}
+                  type="button"
+                  className={`provider-tile ${isSelected ? "active" : ""}`}
+                  style={{ width: "100%", height: "100%" }}
+                  onClick={() => {
+                    setEditingProvider(pid);
+                    setTestResult(null);
+                  }}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      width: "100%",
+                      paddingRight: canRemove ? 22 : 0,
+                    }}
+                  >
+                    <strong style={{ fontSize: 15 }}>{p.name}</strong>
+                    {isActive && (
+                      <span className="tag tag-solid-accent" style={{ fontSize: 10.5 }}>
+                        <Check size={10} /> 启用中
+                      </span>
+                    )}
+                  </div>
+                  <div className="mono" style={{ fontSize: 11.5, color: "var(--ink-muted)" }}>
+                    {p.model}
+                  </div>
+                  <div
+                    style={{
+                      fontSize: 11.5,
+                      color: p.hasKey ? "var(--accent-text)" : "var(--ink-muted)",
+                      marginTop: "auto",
+                    }}
+                  >
+                    {p.hasKey ? `已配置 Key (${p.maskedKey})` : "未填写 Key"}
+                  </div>
+                </motion.button>
+                {canRemove && (
+                  <button
+                    type="button"
+                    className="adm-provider-remove"
+                    aria-label={`移除 ${p.name}`}
+                    data-tip={`移除 ${p.name}`}
+                    disabled={mutating}
+                    onClick={() => void handleRemoveProvider(pid)}
+                  >
+                    <X size={13} />
+                  </button>
                 )}
               </div>
-              <div className="mono" style={{ fontSize: 11.5, color: "var(--ink-muted)" }}>
-                {p.model}
-              </div>
-              <div
-                style={{
-                  fontSize: 11.5,
-                  color: p.hasKey ? "var(--accent-text)" : "var(--ink-muted)",
-                  marginTop: "auto",
-                }}
-              >
-                {p.hasKey ? `已配置 Key (${p.maskedKey})` : "未填写 Key"}
-              </div>
-            </motion.button>
-          );
-        })}
-      </div>
+            );
+          })}
 
-      {/* Active Provider Form */}
-      <div
-        style={{
-          padding: 20,
-          borderRadius: 16,
-          background: "var(--bg-subtle)",
-          border: "1px solid var(--border-subtle)",
-          display: "flex",
-          flexDirection: "column",
-          gap: 14,
-        }}
-      >
-        <div style={{ fontSize: 13, color: "var(--ink-secondary)" }}>
-          💡 {PROVIDER_HINTS[editingProvider]}
+          {addable.length > 0 && (
+            <button
+              type="button"
+              className="adm-add-tile"
+              disabled={mutating}
+              onClick={() => setCatalogOpen((o) => !o)}
+            >
+              <Plus size={18} />
+              <span>{catalogOpen ? "收起模型列表" : "添加主流模型"}</span>
+            </button>
+          )}
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
-          <div>
-            <label style={{ fontSize: 12.5, fontWeight: 700, display: "block", marginBottom: 6 }}>
-              API Base URL
-            </label>
-            <input
-              className="input"
-              value={currentProvider.baseUrl}
-              onChange={(e) => updateProviderField("baseUrl", e.target.value)}
-            />
-          </div>
-
-          <div>
-            <label style={{ fontSize: 12.5, fontWeight: 700, display: "block", marginBottom: 6 }}>
-              模型名称 (Model ID)
-            </label>
-            <input
-              className="input mono"
-              value={currentProvider.model}
-              onChange={(e) => updateProviderField("model", e.target.value)}
-            />
-            <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 6 }}>
-              {currentProvider.availableModels.map((m) => (
+        {catalogOpen && addable.length > 0 && (
+          <div className="adm-catalog-panel">
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <strong style={{ fontSize: 13.5 }}>选择要添加的主流大模型</strong>
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={() => setCatalogOpen(false)}
+              >
+                收起
+              </button>
+            </div>
+            <div className="adm-catalog-grid">
+              {addable.map((item) => (
                 <button
-                  key={m}
+                  key={item.id}
                   type="button"
-                  className={`filter-pill mono ${currentProvider.model === m ? "active" : ""}`}
-                  style={{ fontSize: 11, padding: "3px 8px" }}
-                  onClick={() => updateProviderField("model", m)}
+                  className="adm-catalog-item"
+                  disabled={mutating}
+                  onClick={() => void handleAddProvider(item.id)}
                 >
-                  {m}
+                  <strong>{item.name}</strong>
+                  <span className="mono">{item.model}</span>
+                  <span>{item.hint}</span>
                 </button>
               ))}
             </div>
           </div>
-        </div>
+        )}
 
-        <div>
-          <label style={{ fontSize: 12.5, fontWeight: 700, display: "block", marginBottom: 6 }}>
-            <KeyRound size={13} style={{ display: "inline", verticalAlign: "-2px", marginRight: 5 }} />
-            API Key{" "}
-            {currentProvider.hasKey ? `（已保存：${currentProvider.maskedKey}，留空则保持不变）` : ""}
-          </label>
-          <input
-            type="password"
-            className="input mono"
-            placeholder={
-              currentProvider.hasKey
-                ? "输入新 Key 以覆盖，或留空保持当前 Key"
-                : `粘贴你的 ${currentProvider.name} API Key (sk-...)`
-            }
-            value={keyInputs[editingProvider]}
-            onChange={(e) =>
-              setKeyInputs((prev) => ({
-                ...prev,
-                [editingProvider]: e.target.value,
-              }))
-            }
-          />
-        </div>
-
+        {/* Active Provider Form */}
         <div
           style={{
+            padding: 20,
+            borderRadius: 16,
+            background: "var(--bg-subtle)",
+            border: "1px solid var(--border-subtle)",
             display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: 12,
-            flexWrap: "wrap",
-            marginTop: 4,
+            flexDirection: "column",
+            gap: 14,
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <button
-              type="button"
-              disabled={testing}
-              className="btn btn-secondary"
-              onClick={() => void handleTestConnection()}
-            >
-              {testing ? <Loader2 size={15} className="spin" /> : <PlugZap size={15} />}
-              测试连接
-            </button>
-            {testResult && (
-              <span
-                className={`tag ${testResult.ok ? "tag-accent" : "tag-danger"}`}
-                style={{ maxWidth: 320, overflow: "hidden", textOverflow: "ellipsis" }}
-              >
-                {testResult.message}
-                {testResult.latencyMs ? ` · ${testResult.latencyMs}ms` : ""}
-              </span>
-            )}
+          <div style={{ fontSize: 13, color: "var(--ink-secondary)" }}>{currentHint}</div>
+
+          <div className="adm-form-grid">
+            <div className="adm-field">
+              <label htmlFor="adm-base-url">API Base URL</label>
+              <input
+                id="adm-base-url"
+                className="input"
+                value={currentProvider.baseUrl}
+                onChange={(e) => updateProviderField("baseUrl", e.target.value)}
+              />
+            </div>
+
+            <div className="adm-field">
+              <label htmlFor="adm-model-id">模型名称 (Model ID)</label>
+              <input
+                id="adm-model-id"
+                className="input mono"
+                value={currentProvider.model}
+                onChange={(e) => updateProviderField("model", e.target.value)}
+              />
+              <div className="adm-presets">
+                {currentProvider.availableModels.map((m) => (
+                  <button
+                    key={m}
+                    type="button"
+                    className={`filter-pill mono ${currentProvider.model === m ? "active" : ""}`}
+                    style={{ fontSize: 11, padding: "3px 8px" }}
+                    onClick={() => updateProviderField("model", m)}
+                  >
+                    {m}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
 
-          <button
-            type="button"
-            id="btn-save-settings"
-            disabled={
-              saving || testing || !currentProvider.model.trim() || !currentProvider.baseUrl.trim()
-            }
-            className="btn btn-accent"
-            onClick={() => void handleSave()}
-          >
-            {saving ? <Loader2 size={15} className="spin" /> : <Save size={15} />}
-            保存并启用 {currentProvider.name}
-          </button>
+          <div className="adm-field">
+            <label htmlFor="adm-api-key">
+              <KeyRound size={12} style={{ display: "inline", verticalAlign: "-1px", marginRight: 5 }} />
+              API Key{" "}
+              {currentProvider.hasKey ? `（已保存：${currentProvider.maskedKey}，留空则保持不变）` : ""}
+            </label>
+            <input
+              id="adm-api-key"
+              type="password"
+              className="input mono"
+              placeholder={
+                currentProvider.hasKey
+                  ? "输入新 Key 以覆盖，或留空保持当前 Key"
+                  : `粘贴你的 ${currentProvider.name} API Key (sk-...)`
+              }
+              value={keyInputs[currentProvider.id] ?? ""}
+              onChange={(e) =>
+                setKeyInputs((prev) => ({
+                  ...prev,
+                  [currentProvider.id]: e.target.value,
+                }))
+              }
+            />
+          </div>
+
+          <div className="adm-actions-foot">
+            <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+              <button
+                type="button"
+                disabled={testing}
+                className="btn btn-secondary"
+                onClick={() => void handleTestConnection()}
+              >
+                {testing ? <Loader2 size={15} className="spin" /> : <PlugZap size={15} />}
+                测试连接
+              </button>
+              {testResult && (
+                <span
+                  className={`tag ${testResult.ok ? "tag-accent" : "tag-danger"}`}
+                  style={{ maxWidth: 320, overflow: "hidden", textOverflow: "ellipsis" }}
+                >
+                  {testResult.message}
+                  {testResult.latencyMs ? ` · ${testResult.latencyMs}ms` : ""}
+                </span>
+              )}
+            </div>
+
+            <button
+              type="button"
+              id="btn-save-settings"
+              disabled={
+                saving || testing || !currentProvider.model.trim() || !currentProvider.baseUrl.trim()
+              }
+              className="btn btn-accent"
+              onClick={() => void handleSave()}
+            >
+              {saving ? <Loader2 size={15} className="spin" /> : <Save size={15} />}
+              保存并启用 {currentProvider.name}
+            </button>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }
 
@@ -843,6 +947,7 @@ export function SettingsStudio({
   refresh: () => void;
 }) {
   const [page, setPage] = useState("学习计划");
+  const [adminTab, setAdminTab] = useState<(typeof ADMIN_TABS)[number]["value"]>("usage");
   const admin = user?.canManageModels;
   const pages = [
     "学习计划",
@@ -854,16 +959,25 @@ export function SettingsStudio({
   ];
   if (manage && admin)
     return (
-      <div className="vb-settings">
+      <div className="vb-settings adm-shell">
         <header className="page-header">
           <h1 className="page-title">管理中心</h1>
-          <button className="btn btn-secondary" onClick={() => openManage(false)}>
+          <button type="button" className="btn btn-secondary" onClick={() => openManage(false)}>
             返回个人设置
           </button>
         </header>
-        <Models refresh={refresh} />
-        <LiveAdmin />
-        <SpeechAdmin />
+        <div className="adm-nav-bar">
+          <VerbaSegmented
+            label="管理中心分区"
+            value={adminTab}
+            options={ADMIN_TABS}
+            onChange={setAdminTab}
+          />
+        </div>
+        {adminTab === "usage" && <UsageAdmin />}
+        {adminTab === "models" && <Models refresh={refresh} />}
+        {adminTab === "live" && <LiveAdmin />}
+        {adminTab === "speech" && <SpeechAdmin />}
       </div>
     );
   return (

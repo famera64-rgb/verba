@@ -229,7 +229,17 @@ export interface SpeakingMessage {
   createdAt: string;
 }
 
-export type ProviderId = "deepseek" | "kimi" | "openai" | "custom";
+export type ProviderId =
+  | "deepseek"
+  | "openai"
+  | "gemini"
+  | "claude"
+  | "qwen"
+  | "kimi"
+  | "glm"
+  | "siliconflow"
+  | "openrouter"
+  | "custom";
 
 export interface ProviderConfig {
   id: ProviderId;
@@ -242,11 +252,25 @@ export interface ProviderConfig {
   maskedKey?: string;
 }
 
+export interface ModelCatalogEntry {
+  id: ProviderId;
+  name: string;
+  baseUrl: string;
+  model: string;
+  availableModels: string[];
+  hint: string;
+}
+
 export type PersonalSettings=Omit<AppSettings,"providers"|"activeProvider">;
-export type ModelSettings=Pick<AppSettings,"providers"|"activeProvider">;
+export interface ModelSettings {
+  activeProvider: ProviderId;
+  providers: Record<string, ProviderConfig>;
+  visibleProviders?: ProviderId[];
+  catalog?: ModelCatalogEntry[];
+}
 export interface AppSettings {
   activeProvider: ProviderId;
-  providers: Record<ProviderId, ProviderConfig>;
+  providers: Record<string, ProviderConfig>;
   dailyWordGoal: number;
   reviewLimit: number;
   reviewMode: "cards" | "dictation" | "spelling";

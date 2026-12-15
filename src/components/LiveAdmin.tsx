@@ -1,8 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
+import { KeyRound, Save } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import { defaults, voices } from "@/lib/live-policy";
 import { LIVE_PERSONAS } from "@/lib/speaking-presets";
+import { useToast } from "./ToastProvider";
 import { VerbaToggle } from "./ui/VerbaToggle";
 import { VerbaSelect } from "./ui/VerbaSelect";
 
@@ -11,123 +13,191 @@ type Form = typeof defaults & {
   usage: { account: number; seconds: number; micro: number }[];
   asrUsage?: { account: number; ms: number; micro: number }[];
 };
+
 export function LiveAdmin() {
+  const { pushToast } = useToast();
   const [form, set] = useState<Form>();
   const [secret, key] = useState("");
-  const [notice, note] = useState("");
+  const [failed, setFailed] = useState("");
   const [busy, lock] = useState(false);
+
   useEffect(() => {
     void apiFetch("/api/admin/live")
       .then(async (r) => {
         if (r.ok) set(await r.json());
-        else note("无法读取 Live 设置");
+        else setFailed("无法读取 Live 设置");
       })
-      .catch(() => note("网络异常"));
+      .catch(() => setFailed("网络异常，无法读取 Live 设置"));
   }, []);
-  if (!form) return <p>{notice || "读取 Live 配置中…"}</p>;
+
+  if (failed) {
+    return (
+      <section className="adm-card">
+        <p role="alert" style={{ margin: 0, color: "var(--ink-secondary)" }}>
+          {failed}
+        </p>
+      </section>
+    );
+  }
+  if (!form) {
+    return <div className="shimmer" style={{ height: 360, borderRadius: 18 }} />;
+  }
+
   async function save() {
+    if (!form) return;
     lock(true);
     try {
       const r = await apiFetch("/api/admin/live", {
         method: "PUT",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...form, secret }),
       });
       const d = await r.json();
-      if (!r.ok) return note(d.error);
+      if (!r.ok) {
+        pushToast(d.error || "保存失败", "error");
+        return;
+      }
       set(d);
       key("");
-      note("已保存，新通话使用最新设置。");
+      pushToast("已保存 Live 设置，新通话立即生效", "success");
     } catch {
-      note("保存失败，请重试");
+      pushToast("保存失败，请重试", "error");
     } finally {
       lock(false);
     }
   }
+
   return (
-    <section className="live-admin">
-      <h2>沉浸对话 · Live</h2>
-      <p>
-        北京区 Omni 3.8 Flash ·
-        每日额度按北京时间重置。费用按每轮返回的用量估算，可能略超限，不包含数字人、翻译与复盘。
-      </p>
-      <fieldset disabled={busy}>
-        {(["enabled", "avatar"] as const).map((k) => (
-          <label key={k}>
-            {k === "enabled" ? "启用 Live" : "允许数字人"}
+    <div className="adm-section">
+      <section className="adm-card">
+        <div className="adm-card-head">
+          <div>
+            <h2>沉浸对话与云端语音（北京区百炼）</h2>
+            <p>
+              驱动实时通话（Omni 3.8 Flash）与普通口语云端英文识别（Qwen3 ASR）。详细消耗与账单估算请在「用量与额度」页查看。
+            </p>
+          </div>
+          <span className={`tag ${form.enabled ? "tag-accent" : ""}`}>
+            {form.enabled ? "已启用" : "未启用"}
+          </span>
+        </div>
+
+        <div className="adm-form-grid">
+          <div className="adm-switch-row">
+            <div>
+              <strong>启用 Live 与云端识别</strong>
+              <span>开启后，全站可使用实时外教通话与百炼英文语音识别</span>
+            </div>
             <VerbaToggle
               variant="switch"
-              checked={form[k]}
-              onChange={(e) => set({ ...form, [k]: e.target.checked })}
-            />
-          </label>
-        ))}
-        <label>
-          业务空间 ID
-          <input
-            className="input"
-            value={form.space}
-            onChange={(e) => set({ ...form, space: e.target.value.trim() })}
-          />
-        </label>
-        <label>
-          百炼 API Key
-          <input
-            className="input"
-            type="password"
-            autoComplete="new-password"
-            placeholder={form.hasKey ? "已设置，留空保留" : "北京区密钥"}
-            value={secret}
-            onChange={(e) => key(e.target.value)}
-          />
-        </label>
-        {(["idle", "minutes", "daily", "budget"] as const).map((k, i) => (
-          <label key={k}>
-            {["挂机秒数 · 45–180", "单次分钟 · 1–60", "每日分钟 / 人", "每日估算上限 · 元 / 人"][i]}
-            <input
-              className="input"
-              type="number"
-              step={k === "budget" ? 0.01 : 1}
-              value={form[k] || ""}
-              onChange={(e) => set({ ...form, [k]: Number(e.target.value) })}
-            />
-          </label>
-        ))}
-        {LIVE_PERSONAS.map((p) => (
-          <div key={p.id}>
-            {p.name} · {p.role}
-            <VerbaSelect
-              ariaLabel={p.name + " 的音色"}
-              value={form.voices[p.id]}
-              options={voices.map((value) => ({ value, label: value }))}
-              onChange={(v) => set({ ...form, voices: { ...form.voices, [p.id]: v } })}
+              disabled={busy}
+              checked={form.enabled}
+              onChange={(e) => set({ ...form, enabled: e.target.checked })}
             />
           </div>
-        ))}
-      </fieldset>
-      <button className="btn btn-dark" disabled={busy} onClick={save}>
-        {busy ? "正在保存…" : "保存 Live 设置"}
-      </button>{" "}
-      <span role="status">{notice}</span>
-      <h3>今日用量 · 实时通话</h3>
-      {form.usage.length ? (
-        form.usage.map((u) => (
-          <p key={u.account}>
-            账号 {u.account}　{Math.ceil(u.seconds / 60)} 分钟　约 ¥{(u.micro / 1e6).toFixed(4)}
-          </p>
-        ))
-      ) : (
-        <p>暂无通话</p>
-      )}
-      <h3>今日用量 · 英文语音识别</h3>
-      {form.asrUsage?.length ? (
-        form.asrUsage.map((u) => (
-          <p key={u.account}>
-            账号 {u.account}　{Math.ceil(u.ms / 1000)} 秒　约 ¥{(u.micro / 1e6).toFixed(4)}
-          </p>
-        ))
-      ) : (
-        <p>暂无语音识别</p>
-      )}
-    </section>
+
+          <div className="adm-switch-row">
+            <div>
+              <strong>允许数字人形象</strong>
+              <span>开启后，通话中可切换 Simli 实时视频数字人（需配置 SIMLI_API_KEY）</span>
+            </div>
+            <VerbaToggle
+              variant="switch"
+              disabled={busy}
+              checked={form.avatar}
+              onChange={(e) => set({ ...form, avatar: e.target.checked })}
+            />
+          </div>
+        </div>
+
+        <div className="adm-form-grid">
+          <div className="adm-field">
+            <label htmlFor="live-space">百炼业务空间 ID</label>
+            <input
+              id="live-space"
+              className="input mono"
+              disabled={busy}
+              placeholder="例如：llm-xxxxxxxxxxxx"
+              value={form.space}
+              onChange={(e) => set({ ...form, space: e.target.value.trim() })}
+            />
+          </div>
+
+          <div className="adm-field">
+            <label htmlFor="live-secret">
+              <KeyRound size={12} style={{ display: "inline", verticalAlign: "-1px", marginRight: 5 }} />
+              百炼 API Key {form.hasKey ? "（已保存，留空保持不变）" : ""}
+            </label>
+            <input
+              id="live-secret"
+              className="input mono"
+              type="password"
+              disabled={busy}
+              autoComplete="new-password"
+              placeholder={form.hasKey ? "留空保留现有密钥，或粘贴新密钥覆盖" : "粘贴北京区百炼密钥 (sk-...)"}
+              value={secret}
+              onChange={(e) => key(e.target.value)}
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="adm-card">
+        <div className="adm-card-head">
+          <div>
+            <h2>单场限制与外教音色</h2>
+            <p>每日额度按北京时间 0 点重置；费用按每轮回执估算，不包含数字人与复盘。</p>
+          </div>
+        </div>
+
+        <div className="adm-form-grid">
+          {(
+            [
+              ["idle", "静默挂机秒数（45–180）", 1],
+              ["minutes", "单次最长分钟（1–60）", 1],
+              ["daily", "单人每日分钟上限", 1],
+              ["budget", "单人每日费用上限（元）", 0.01],
+            ] as const
+          ).map(([k, title, step]) => (
+            <div key={k} className="adm-field">
+              <label htmlFor={`live-${k}`}>{title}</label>
+              <input
+                id={`live-${k}`}
+                className="input mono"
+                type="number"
+                disabled={busy}
+                step={step}
+                value={form[k] || ""}
+                onChange={(e) => set({ ...form, [k]: Number(e.target.value) })}
+              />
+            </div>
+          ))}
+        </div>
+
+        <div className="adm-form-grid">
+          {LIVE_PERSONAS.map((p) => (
+            <div key={p.id} className="adm-field">
+              <span className="adm-field-label">
+                {p.name} · {p.role}
+              </span>
+              <VerbaSelect
+                ariaLabel={`${p.name} 的音色`}
+                value={form.voices[p.id]}
+                options={voices.map((value) => ({ value, label: value }))}
+                onChange={(v) => set({ ...form, voices: { ...form.voices, [p.id]: v } })}
+              />
+            </div>
+          ))}
+        </div>
+
+        <div className="adm-actions-foot">
+          <span className="adm-field-hint">修改保存后仅影响新发起的通话，不中断当前通话。</span>
+          <button type="button" className="btn btn-accent" disabled={busy} onClick={() => void save()}>
+            <Save size={15} />
+            {busy ? "正在保存…" : "保存 Live 设置"}
+          </button>
+        </div>
+      </section>
+    </div>
   );
 }

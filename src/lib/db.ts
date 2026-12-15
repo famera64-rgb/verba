@@ -58,7 +58,7 @@ export function getTodayDateStr() {
   return new Intl.DateTimeFormat("sv-SE", {timeZone: String(zone || "Asia/Shanghai")}).format(new Date());
 }
 
-export const DEFAULT_PROVIDERS: Record<ProviderId, ProviderConfig> = {
+export const DEFAULT_PROVIDERS: Record<string, ProviderConfig> = {
   deepseek: {
     id: "deepseek",
     name: "DeepSeek",
@@ -576,7 +576,7 @@ export function getRawSettings(): AppSettings {
   if (!row) return structuredClone(DEFAULT_SETTINGS);
   const parsed = safeJsonParse<Partial<AppSettings>>(row.value, {});
 
-  const mergedProviders: Record<ProviderId, ProviderConfig> = {
+  const mergedProviders: Record<string, ProviderConfig> = {
     deepseek: { ...DEFAULT_PROVIDERS.deepseek, ...(parsed.providers?.deepseek ?? {}) },
     kimi: { ...DEFAULT_PROVIDERS.kimi, ...(parsed.providers?.kimi ?? {}) },
     openai: { ...DEFAULT_PROVIDERS.openai, ...(parsed.providers?.openai ?? {}) },

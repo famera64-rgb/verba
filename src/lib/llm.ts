@@ -1,6 +1,7 @@
 import OpenAI from "openai";
 import { effectiveModel, platformModels } from "./platform-models";
-import { recordLLMUsage } from "./db";
+import { currentOwner, recordLLMUsage } from "./db";
+import { checkLlmQuota, recordPlatformLlmUsage } from "./ai-usage";
 import type { ProviderConfig, ProviderId, SentenceAnalysis, SpeakingFeedback } from "./types";
 
 export class LLMConfigError extends Error {
@@ -68,6 +69,18 @@ export async function callLLM(
     diag.provider = cfg.id;
     diag.model = cfg.model;
   }
+  let ownerId: number | null = null;
+  try {
+    ownerId = currentOwner();
+  } catch {
+    ownerId = null;
+  }
+  if (!options?.providerOverride && ownerId !== null) {
+    const quota = checkLlmQuota(ownerId);
+    if (!quota.allowed) {
+      throw new LLMConfigError(quota.reason || "今日 AI 额度已用完。", "PROVIDER_ERROR");
+    }
+  }
   const client = createClientForProvider(cfg);
 
   let received = false;
@@ -128,6 +141,15 @@ export async function callLLM(
         cachedTokens,
         totalTokens: usage.total_tokens ?? 0,
       });
+      if (ownerId !== null) {
+        recordPlatformLlmUsage(ownerId, {
+          provider: cfg.id,
+          model: cfg.model,
+          promptTokens: usage.prompt_tokens ?? 0,
+          completionTokens: usage.completion_tokens ?? 0,
+          cachedTokens,
+        });
+      }
     }
 
     return content.trim();
