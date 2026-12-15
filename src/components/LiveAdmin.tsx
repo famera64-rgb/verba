@@ -9,6 +9,7 @@ import { VerbaSelect } from "./ui/VerbaSelect";
 type Form = typeof defaults & {
   hasKey: boolean;
   usage: { account: number; seconds: number; micro: number }[];
+  asrUsage?: { account: number; ms: number; micro: number }[];
 };
 export function LiveAdmin() {
   const [form, set] = useState<Form>();
@@ -107,7 +108,7 @@ export function LiveAdmin() {
         {busy ? "正在保存…" : "保存 Live 设置"}
       </button>{" "}
       <span role="status">{notice}</span>
-      <h3>今日用量</h3>
+      <h3>今日用量 · 实时通话</h3>
       {form.usage.length ? (
         form.usage.map((u) => (
           <p key={u.account}>
@@ -116,6 +117,16 @@ export function LiveAdmin() {
         ))
       ) : (
         <p>暂无通话</p>
+      )}
+      <h3>今日用量 · 英文语音识别</h3>
+      {form.asrUsage?.length ? (
+        form.asrUsage.map((u) => (
+          <p key={u.account}>
+            账号 {u.account}　{Math.ceil(u.ms / 1000)} 秒　约 ¥{(u.micro / 1e6).toFixed(4)}
+          </p>
+        ))
+      ) : (
+        <p>暂无语音识别</p>
       )}
     </section>
   );

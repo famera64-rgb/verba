@@ -78,8 +78,11 @@ export function GET(req: NextRequest) {
         "Server-Timing":[timing,"route;dur="+Math.round(performance.now()-started)].filter(Boolean).join(", "),
       }
     });
-  } catch {
-    return NextResponse.json({error:"TTS synthesis failed"},{status:502});
+  } catch (error) {
+    const reason = error instanceof Error && ["Speech deadline","Incomplete MP3","Speech capacity reached"].includes(error.message)
+      ? error.message : "Synthesis failed";
+    console.warn("[speaking.tts]", JSON.stringify({ reason, ms: Math.round(performance.now()-started) }));
+    return NextResponse.json({error:"TTS synthesis failed"},{status:502,headers:{"X-TTS-Reason":reason}});
   }
   });
 }

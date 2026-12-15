@@ -23,11 +23,12 @@ const mock = createServer(async (req, res) => {
   let text = "";
   for await (const chunk of req) text += chunk;
   const body = JSON.parse(text);
-  if (body.messages[0].content.startsWith("Translate each text")) {
+  if (body.messages[0].content.startsWith('Translate every entry in "lines"')) {
     translations++;
     translating.resolve();
     await translated.promise;
-    const items = JSON.parse(body.messages.at(-1).content);
+    const payload = JSON.parse(body.messages.at(-1).content);
+    const items = Array.isArray(payload) ? payload : payload.lines;
     const lines = items.map(({ id, text }) => ({ id, zh: "译文" + text })).reverse();
     if (items.some((item) => item.text === "Incomplete")) lines.pop();
     res.setHeader("Content-Type", "application/json");
@@ -339,6 +340,20 @@ try {
     db.prepare("SELECT translation_json FROM articles WHERE id=?").get(invalid.id).translation_json,
     null,
   );
+  const tooLongImport = await api(a, "articles", {
+    title: "Too Long",
+    content: Array(5001).fill("word").join(" "),
+  });
+  assert.equal(tooLongImport.status, 400);
+  const longEnough = (
+    await (
+      await api(a, "articles", {
+        title: "Long Passage",
+        content: Array(3005).fill("word").join(" ") + ".",
+      })
+    ).json()
+  ).article;
+  assert.equal((await translate(a, longEnough.id)).status, 400);
   console.log("PASS · 双语生成、句子编号、重复请求、跨账号及译文缺失");
   db.close();
   console.log("PASS · 任务状态、并发去重、恢复互斥、账号隔离、已读与超时核对");

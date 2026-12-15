@@ -52,7 +52,8 @@ function fetchTtsBlobUrl(
   text: string,
   accent: "en-GB" | "en-US",
   voice?: string,
-  report?: (detail:string)=>void
+  report?: (detail:string)=>void,
+  onTransient?: () => void
 ): Promise<string | null> {
   const cached = getCachedBlobUrl(key);
   if (cached) return Promise.resolve(cached);
@@ -63,7 +64,11 @@ function fetchTtsBlobUrl(
   const start=performance.now();
   const task = fetch(buildTtsUrl(text, accent, voice),{signal:AbortSignal.timeout(12000),cache:report?"no-store":"default"})
     .then(async (res) => {
-      if (!res.ok) return null;
+      if (!res.ok) {
+        if ([502, 503, 504].includes(res.status)) onTransient?.();
+        report?.("音频接口 HTTP " + res.status + " " + (res.headers.get("X-TTS-Reason") || ""));
+        return null;
+      }
       const received=performance.now();
       const blob = await res.blob();
       if(report){
@@ -75,12 +80,19 @@ function fetchTtsBlobUrl(
         const type=server.includes("retry")?"重连":server.includes("warm")?"复用/预热":server.includes("cold")?"新建":res.headers.get("X-TTS-Cache");
         report([type,...stages,"响应头 "+Math.round(received-start)+"ms","下载 "+Math.round(performance.now()-received)+"ms"].join(" · "));
       }
-      if (!blob || blob.size === 0) return null;
+      if (!blob.size || !blob.type.startsWith("audio/")) {
+        report?.(blob.size ? "返回格式异常" : "空音频");
+        return null;
+      }
       const objectUrl = URL.createObjectURL(blob);
       setCachedBlobUrl(key, objectUrl);
       return objectUrl;
     })
-    .catch(() => null)
+    .catch((error) => {
+      if (error?.name !== "TimeoutError") onTransient?.();
+      report?.(error?.name === "TimeoutError" ? "音频请求超时" : "音频下载失败");
+      return null;
+    })
     .finally(() => {
       inFlightPreloads.delete(key);
     });
@@ -161,7 +173,8 @@ export function preloadEnglish(
   timeoutMs = 4500,
   voice?: string,
   allowed?:()=>boolean,
-  report?:(detail:string)=>void
+  report?:(detail:string)=>void,
+  retryTransient = false
 ): Promise<boolean> {
   if(typeof window==="undefined"||!text.trim()||allowed&&!allowed())return Promise.resolve(false);
   const clean=text.trim();
@@ -171,14 +184,26 @@ export function preloadEnglish(
     return Promise.resolve(true);
   }
   return new Promise<boolean>(resolve=>{
+    let settled = false;
     const finish=(ok:boolean)=>{
+      if (settled) return;
+      settled = true;
       clearTimeout(timer);
       clearInterval(poll);
       resolve(ok);
     };
-    const timer=window.setTimeout(()=>finish(false),timeoutMs);
-    const poll=allowed?window.setInterval(()=>{if(!allowed())finish(false)},60):undefined;
-    void fetchTtsBlobUrl(key,clean,accent,voice,report).then(url=>finish(!!url));
+    const timer=window.setTimeout(()=>{report?.("音频等待超时");finish(false)},timeoutMs);
+    const poll=allowed?window.setInterval(()=>{if(!allowed()){report?.("已取消待播");finish(false)}},60):undefined;
+    const started = performance.now();
+    let transient = false;
+    void fetchTtsBlobUrl(key,clean,accent,voice,report,()=>{transient=true}).then(async url => {
+      if (!url && retryTransient && transient && !settled && allowed?.() &&
+          performance.now() - started < timeoutMs - 3000) {
+        report?.("重新获取音频");
+        url = await fetchTtsBlobUrl(key,clean,accent,voice,report);
+      }
+      finish(!!url);
+    });
   });
 }
 
@@ -350,7 +375,7 @@ export function isSpeechRecognitionSupported(): boolean {
 
 export function startSpeechRecognition(callbacks: {
   accent?: "en-GB" | "en-US";
-  onInterim: (text: string) => void;
+  onInterim: (text: string, provisional: number) => void;
   onFinal: (text: string) => void;
   onError: (msg: string) => void;
   onEnd: () => void;
@@ -377,16 +402,17 @@ export function startSpeechRecognition(callbacks: {
 
   recognition.onresult = (event) => {
     let interim = "";
-    for (let i = event.resultIndex; i < event.results.length; i++) {
+    accumulatedFinal = "";
+    for (let i = 0; i < event.results.length; i++) {
       const piece = event.results[i][0].transcript;
       if (event.results[i].isFinal) {
         accumulatedFinal += (accumulatedFinal ? " " : "") + piece.trim();
       } else {
-        interim += piece;
+        interim += (interim ? " " : "") + piece.trim();
       }
     }
     const combined = `${accumulatedFinal}${interim ? ` ${interim}` : ""}`.trim();
-    callbacks.onInterim(combined);
+    callbacks.onInterim(combined, interim.trim().length);
   };
 
   recognition.onerror = (event) => {

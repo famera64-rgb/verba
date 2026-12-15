@@ -8,6 +8,7 @@ export type LiveEvent = {
   id?: string;
   turn?: string;
   text?: string;
+  stash?: string;
   role?: "assistant" | "user";
   seq?: number;
   seconds?: number;
@@ -42,7 +43,7 @@ export class LiveCall {
     private avatar: (data: Int16Array | null) => boolean,
     private pulse: (n: number) => void,
   ) {}
-  async start(session: number) {
+  async start(session: number, pace: string) {
     try {
       await this.ctx.resume();
       await this.ctx.audioWorklet.addModule("/verba-mic.js");
@@ -60,7 +61,7 @@ export class LiveCall {
       const source = this.ctx.createMediaStreamSource(stream);
       const r = await apiFetch(url, {
         method: "POST",
-        body: JSON.stringify({ session }),
+        body: JSON.stringify({ session, pace }),
         signal: this.abort.signal,
       });
       if (!r.ok || !r.body) throw Error((await r.json()).error);
@@ -81,7 +82,7 @@ export class LiveCall {
               this.chunks.push(data);
               if (this.chunks.length > 30 || Date.now() - this.last > 10000)
                 this.end("网络不稳定，已暂停");
-              else if (this.chunks.length >= 3) void this.upload();
+              else if (this.chunks.length >= 2) void this.upload();
             };
             this.last = Date.now();
             source.connect(mic).connect(this.ctx.destination);

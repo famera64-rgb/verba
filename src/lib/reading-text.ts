@@ -1,5 +1,10 @@
 export type Pair = { en: string; zh: string };
 export type Bilingual = { titleZh: string; paragraphs: Pair[][] };
+export const MAX_IMPORT_WORDS = 5000;
+export const MAX_TRANSLATE_WORDS = 3000;
+export function countWords(text: string) {
+  return text.trim().split(/\s+/).filter(Boolean).length;
+}
 export const chinese = (value: unknown): value is string =>
   typeof value === "string" && /\p{Script=Han}/u.test(value);
 export function paragraphs(content: string) {

@@ -100,6 +100,8 @@ settings.saveConfig({
   budget: 0.01,
 });
 assert.equal(settings.stats().secret, undefined);
+assert.deepEqual(["A1","B1","C1"].map(l=>policy.pauseMs(l)), [3000,2200,1500]);
+assert.ok(policy.pauseMs("B1","fast") < policy.pauseMs("B1","slow"));
 assert.equal(policy.liveDay(Date.UTC(2026, 11, 14, 16)), "2026-12-15");
 assert.equal(
   policy.estimate({
@@ -111,14 +113,17 @@ assert.equal(
   1245,
 );
 assert.equal(policy.phrases("One. Two words.").at(-1), "Two words.");
+let events;
 async function start() {
   const r = await post({ session: 1 });
   assert.equal(r.status, 200);
   cloud.event("session.created");
   cloud.event("session.updated");
   assert.equal(cloud.sent[0].session.voice, teacher==="live-aiden"?"Aiden":"Mione");
+  assert.equal(cloud.sent[0].session.turn_detection.type,"semantic_vad");
   assert.match(cloud.sent[0].session.instructions,teacher==="live-aiden"?/General American/:/British English/);
   const reader = r.body.getReader();
+  events = reader;
   const ready = JSON.parse(new TextDecoder().decode((await reader.read()).value));
   assert.ok(ready.token);
   return ready.token;
@@ -130,6 +135,13 @@ const feed = () => post({ token, audio: "AAAA", image: "/9j/" });
 await feed();
 assert.equal(cloud.sent.at(-1).type, "input_image_buffer.append");
 cloud.event("input_audio_buffer.speech_started", { item_id: "u" });
+const nextEvent = async () => JSON.parse(new TextDecoder().decode((await events.read()).value));
+assert.equal((await nextEvent()).type, "listening");
+for (const stash of ["a move", "a movie"]) {
+  cloud.event("conversation.item.input_audio_transcription.delta", { item_id: "u", text: "I saw ", stash });
+  assert.deepEqual(await nextEvent(), { type: "partial", id: "u", text: "I saw ", stash });
+}
+assert.equal(db.prepare("SELECT COUNT(*) n FROM speaking_messages").get().n, 0);
 cloud.event("input_audio_buffer.speech_stopped");
 cloud.event("response.created", { response: { id: "r" } });
 cloud.event("response.audio_transcript.delta", { delta: "Sure!" });
@@ -144,10 +156,22 @@ assert.equal(
 );
 cloud.event("response.created", { response: { id: "old" } });
 cloud.event("input_audio_buffer.speech_started", { item_id: "u2" });
+cloud.event("conversation.item.input_audio_transcription.completed",{item_id:"u2",transcript:"你好"});
 cloud.event("response.audio_transcript.delta", { response_id: "old", delta: "stale" });
 cloud.event("response.done", { response: { id: "old" } });
 cloud.event("input_audio_buffer.speech_stopped");
 assert.equal(db.prepare("SELECT count(*) n FROM speaking_messages").get().n, 2);
+cloud.event("response.created", { response: { id: "mid" } });
+cloud.event("response.audio_transcript.delta", { response_id: "mid", delta: "Half spoken reply" });
+cloud.event("input_audio_buffer.speech_started", { item_id: "u3" });
+cloud.event("response.audio_transcript.delta", { response_id: "mid", delta: " late tail" });
+cloud.event("response.done", { response: { id: "mid" } });
+cloud.event("input_audio_buffer.speech_stopped");
+assert.equal(db.prepare("SELECT count(*) n FROM speaking_messages").get().n, 3);
+assert.equal(
+  db.prepare("SELECT content FROM speaking_messages ORDER BY live_order DESC LIMIT 1").get().content,
+  "Half spoken reply",
+);
 for (let s = 1; s <= 60; s++) {
   now += 1000;
   await feed();
@@ -163,6 +187,48 @@ await start();
 cloud.event("response.done", { response: { usage: { input_tokens: 2000 } } });
 assert.equal(cloud.readyState, 3);
 assert.equal((await post({ session: 1 })).status, 400);
+const asr = load("src/app/api/speaking/asr/route.ts");
+const voice = body => asr.POST(new Request("http://localhost/api/speaking/asr",{method:"POST",body:JSON.stringify(body)}));
+const begin = async () => {
+  const res = await voice({});
+  assert.equal(res.status,200);
+  events=res.body.getReader();
+  cloud.event("session.created");
+  assert.equal(cloud.sent[0].session.input_audio_transcription.language,"en");
+  cloud.event("session.updated");
+  return (await nextEvent()).token;
+};
+const key = await begin();
+assert.equal((await voice({})).status,409);
+assert.equal((await voice({token:"wrong",cancel:true})).status,410);
+await voice({token:key,audio:Buffer.alloc(4800).toString("base64")});
+assert.equal(cloud.sent.at(-1).type,"input_audio_buffer.append");
+for(const id of ["a","b"]){
+  cloud.event("conversation.item.input_audio_transcription.text",{item_id:id,text:"a ",stash:"move"});
+  assert.equal((await nextEvent()).stash,"move");
+  if(id==="b"){
+    await voice({token:key,finish:true});
+    assert.equal(cloud.sent.at(-1).type,"session.finish");
+  }
+  cloud.event("conversation.item.input_audio_transcription.completed",{item_id:id,transcript:"a movie"});
+  assert.equal((await nextEvent()).text,"a movie");
+}
+cloud.event("session.finished");
+assert.equal((await nextEvent()).type,"done");
+assert.equal(db.prepare("SELECT ms FROM asr_usage").get().ms,150);
+assert.equal(db.prepare("SELECT micro FROM asr_usage").get().micro,policy.estimateAsr(150));
+assert.equal(settings.stats().usage[0].seconds,60);
+assert.equal(settings.stats().asrUsage[0].ms,150);
+assert.equal(settings.stats().asrUsage[0].micro,policy.estimateAsr(150));
+const nextKey=await begin();
+await voice({token:nextKey,cancel:true});
+assert.equal(cloud.readyState,3);
+assert.equal((await voice({token:nextKey,finish:true})).status,410);
+await begin();
+now+=11000;
+tick();
+assert.equal(cloud.readyState,3);
+console.log("PASS English ASR: partial, final flush, isolation, metering, cancellation, timeout");
 db.close();
 console.log(
   "Live mock: config, access, audio, camera, transcript ordering, interruption, idle cutoff and cost limits passed",

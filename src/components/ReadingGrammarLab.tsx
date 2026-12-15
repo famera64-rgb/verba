@@ -3,7 +3,7 @@ import { Phonetic } from "./ui/Phonetic";
 import { MessageField, VerbaSearch } from "./ui/VerbaFields";
 import { useTaskTarget, useMediaBoundary } from "./TaskProvider";
 import { ReadingShelf, NoteShelf, wordCount } from "./ReadingShelf";
-import { readingLines } from "@/lib/reading-text";
+import { readingLines, MAX_IMPORT_WORDS, MAX_TRANSLATE_WORDS } from "@/lib/reading-text";
 import { VerbaToggle } from "./ui/VerbaToggle";
 import { ReadingLine, TranslationMenu, TranslationControl, useBilingual } from "./BilingualReader";
 import { ReadingPage } from "./ReadingPage";
@@ -708,7 +708,9 @@ export function ReadingGrammarLab({
 
   const handlePasteArticle = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!pasteContent.trim() || pasteBusy) return;
+    const words = wordCount(pasteContent);
+    if (!pasteContent.trim() || pasteBusy || words > MAX_IMPORT_WORDS) return;
+    const shouldTranslate = translateImport && words <= MAX_TRANSLATE_WORDS;
     setPasteBusy(true);
     try {
       const res = await apiFetch("/api/articles", {
@@ -721,20 +723,20 @@ export function ReadingGrammarLab({
           band: "IELTS",
         }),
       });
-      const data = (await res.json()) as { article?: Article };
+      const data = (await res.json()) as { article?: Article; error?: string };
       if (data.article) {
         setArticles((prev) => [data.article!, ...prev]);
         openArticle(data.article);
-        if (translateImport) void bilingual.translate(data.article, "dual");
+        if (shouldTranslate) void bilingual.translate(data.article, "dual");
         setPasteOpen(false);
         setPasteTitle("");
         setPasteContent("");
         onDataChanged();
         pushToast(
-          translateImport ? "英文已导入，正在生成中文" : "文章已导入，切换到点句模式即可解析",
+          shouldTranslate ? "英文已导入，正在生成中文" : "文章已导入，切换到点句模式即可解析",
           "success",
         );
-      } else pushToast("导入失败，请检查正文后重试", "error");
+      } else pushToast(data.error || "导入失败，请检查正文后重试", "error");
     } catch {
       pushToast("网络异常，请重试", "error");
     } finally {
@@ -2408,39 +2410,84 @@ export function ReadingGrammarLab({
                     onChange={(e) => setPasteTitle(e.target.value)}
                   />
                 </div>
-                <div>
-                  <label style={{ fontSize: 13, fontWeight: 650, display: "block", marginBottom: 6 }}>
-                    英文正文 · {wordCount(pasteContent)} 词
-                  </label>
-                  <textarea
-                    className="textarea"
-                    required
-                    rows={8}
-                    placeholder="粘贴雅思阅读段落、新闻或任意英文材料，系统会自动按句切片..."
-                    value={pasteContent}
-                    onChange={(e) => setPasteContent(e.target.value)}
-                  />
-                </div>
-                <div style={{ display: "flex", justifyContent: "flex-end", gap: 8 }}>
-                  <label className="rd-import-zh">
-                    <VerbaToggle
-                      variant="switch"
-                      checked={translateImport}
-                      onChange={(e) => setTranslateImport(e.target.checked)}
-                    />
-                    同时生成中文翻译
-                  </label>
-                  <button type="button" className="btn btn-secondary" onClick={() => setPasteOpen(false)}>
-                    取消
-                  </button>
-                  <button
-                    type="submit"
-                    disabled={pasteBusy || !pasteContent.trim()}
-                    className="btn btn-accent"
-                  >
-                    {pasteBusy ? "导入中..." : "导入并开始精读"}
-                  </button>
-                </div>
+                {(() => {
+                  const pasteWords = wordCount(pasteContent);
+                  const overImport = pasteWords > MAX_IMPORT_WORDS;
+                  const overTranslate = pasteWords > MAX_TRANSLATE_WORDS;
+                  return (
+                    <>
+                      <div>
+                        <label
+                          style={{
+                            fontSize: 13,
+                            fontWeight: 650,
+                            display: "flex",
+                            justifyContent: "space-between",
+                            alignItems: "center",
+                            marginBottom: 6,
+                          }}
+                        >
+                          <span>英文正文</span>
+                          <span
+                            style={{
+                              fontSize: 12,
+                              fontWeight: 550,
+                              fontVariantNumeric: "tabular-nums",
+                              color: overImport
+                                ? "var(--danger, #be3e38)"
+                                : overTranslate
+                                  ? "var(--ink-primary)"
+                                  : "var(--ink-muted)",
+                            }}
+                          >
+                            {pasteWords.toLocaleString()} / {MAX_IMPORT_WORDS.toLocaleString()} 词
+                          </span>
+                        </label>
+                        <textarea
+                          className="textarea"
+                          required
+                          rows={8}
+                          placeholder="粘贴雅思阅读段落、新闻或任意英文材料，系统会自动按句切片..."
+                          value={pasteContent}
+                          onChange={(e) => setPasteContent(e.target.value)}
+                        />
+                        {overImport ? (
+                          <p style={{ margin: "6px 0 0", fontSize: 12, color: "var(--danger, #be3e38)" }}>
+                            单篇最多导入 {MAX_IMPORT_WORDS.toLocaleString()} 词，请按章节拆分后再导入。
+                          </p>
+                        ) : overTranslate ? (
+                          <p style={{ margin: "6px 0 0", fontSize: 12, color: "var(--ink-secondary)" }}>
+                            超过 {MAX_TRANSLATE_WORDS.toLocaleString()} 词暂不支持整篇一键翻译，可先导入英文或分段导入。
+                          </p>
+                        ) : null}
+                      </div>
+                      <div style={{ display: "flex", justifyContent: "flex-end", gap: 8 }}>
+                        <label
+                          className="rd-import-zh"
+                          style={overTranslate ? { opacity: 0.55 } : undefined}
+                        >
+                          <VerbaToggle
+                            variant="switch"
+                            disabled={overTranslate}
+                            checked={!overTranslate && translateImport}
+                            onChange={(e) => setTranslateImport(e.target.checked)}
+                          />
+                          同时生成中文翻译
+                        </label>
+                        <button type="button" className="btn btn-secondary" onClick={() => setPasteOpen(false)}>
+                          取消
+                        </button>
+                        <button
+                          type="submit"
+                          disabled={pasteBusy || !pasteContent.trim() || overImport}
+                          className="btn btn-accent"
+                        >
+                          {pasteBusy ? "导入中..." : "导入并开始精读"}
+                        </button>
+                      </div>
+                    </>
+                  );
+                })()}
               </form>
             </motion.div>
           </motion.div>

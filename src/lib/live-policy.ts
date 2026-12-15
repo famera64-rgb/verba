@@ -11,6 +11,10 @@ export const defaults = {
   voices: Object.fromEntries(LIVE_PERSONAS.map(p => [p.id, p.voice])),
 };
 export const liveDay = (now = Date.now()) => new Date(now + 8 * 3600000).toISOString().slice(0, 10);
+export function pauseMs(level?: string, pace?: string) {
+  const natural = level === "A1" || level === "A2" ? 3000 : level === "C1" || level === "C2" ? 1500 : 2200;
+  return pace === "fast" ? Math.round(natural * 0.65) : pace === "slow" ? natural + 1200 : natural;
+}
 export function idlePhase(seconds: number, limit: number) {
   if (seconds >= limit) return "pause";
   if (seconds >= limit - 15) return "countdown";
@@ -42,6 +46,10 @@ export function estimate(u: Usage) {
   const audioIn = a?.audio_tokens ?? input,
     audioOut = b?.audio_tokens ?? output;
   return Math.ceil(6 * audioIn + 1.5 * (input - audioIn) + 12 * audioOut + 4.5 * (output - audioOut));
+}
+export function estimateAsr(ms: number) {
+  if (!Number.isFinite(ms) || ms <= 0) return 0;
+  return Math.ceil((ms / 1000) * 220);
 }
 export function phrases(text: string) {
   const parts: string[] = [];

@@ -10,7 +10,6 @@ export function POST(req: Request) {
     if (!row) return fail("会话已删除");
     const s = mapSpeakingSessionRow(row);
     if (!line && s.review) return Response.json({ review: s.review });
-    if (!hasConfiguredActiveProvider()) return fail("请先在管理中心配置文字模型。");
     const rows = db
       .prepare(
         "SELECT id,role,content,reply_zh FROM speaking_messages WHERE session_id=? ORDER BY COALESCE(live_order,id),id",
@@ -21,6 +20,7 @@ export function POST(req: Request) {
         const item = rows.find((m) => m.id === line && m.role === "assistant");
         if (!item) return fail("没有找到这句原文");
         if (item.reply_zh) return Response.json({ zh: item.reply_zh });
+        if (!hasConfiguredActiveProvider()) return fail("请先在管理中心配置文字模型。");
         const zh = (
           await callLLM(
             [
@@ -30,11 +30,13 @@ export function POST(req: Request) {
             { maxTokens: 500 },
           )
         ).trim();
+        if (!zh || !/\p{Script=Han}/u.test(zh)) return fail("未取得中文译文，请重试");
         db.prepare(
           "UPDATE speaking_messages SET reply_zh=? WHERE session_id=? AND id=? AND content=?",
         ).run(zh, id, line, item.content);
         return Response.json({ zh });
       }
+      if (!hasConfiguredActiveProvider()) return fail("请先在管理中心配置文字模型。");
       const user = rows.filter((r) => r.role === "user");
       if (!user.length) return fail("完成一次表达后即可分析");
       const data = JSON.stringify({
@@ -94,7 +96,7 @@ export function POST(req: Request) {
       if (!write.changes) return fail("对话已变化，请重新打开");
       return Response.json({ review });
     } catch {
-      return fail("分析服务暂时不可用，记录已保留。");
+      return fail(line ? "翻译暂不可用，请重试" : "分析服务暂时不可用，记录已保留。");
     }
   });
 }

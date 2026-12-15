@@ -1,6 +1,7 @@
 import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
 import { getDb, incrementDailyLog, mapArticleRow } from "@/lib/db";
+import { countWords, MAX_IMPORT_WORDS } from "@/lib/reading-text";
 
 export const dynamic = "force-dynamic";
 
@@ -34,6 +35,13 @@ export async function POST(req: NextRequest) {
       const content = body.content?.trim();
       if (!content) {
         return NextResponse.json({ error: "请粘贴英文文章内容" }, { status: 400 });
+      }
+      const words = countWords(content);
+      if (words > MAX_IMPORT_WORDS) {
+        return NextResponse.json(
+          { error: `单篇导入上限 ${MAX_IMPORT_WORDS.toLocaleString()} 词，当前约 ${words.toLocaleString()} 词，请按章节分段导入` },
+          { status: 400 },
+        );
       }
 
       const title =

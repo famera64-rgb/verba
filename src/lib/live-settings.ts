@@ -65,17 +65,27 @@ export function saveConfig(d: ReturnType<typeof config>) {
 export function ledger() {
   const db = getAuthDb();
   db.exec(
-    "CREATE TABLE IF NOT EXISTS live_usage(account INTEGER,day TEXT,seconds INTEGER DEFAULT 0,micro INTEGER DEFAULT 0, PRIMARY KEY(account,day))",
+    "CREATE TABLE IF NOT EXISTS live_usage(account INTEGER,day TEXT,seconds INTEGER DEFAULT 0,micro INTEGER DEFAULT 0, PRIMARY KEY(account,day));" +
+      "CREATE TABLE IF NOT EXISTS asr_usage(account INTEGER,day TEXT,ms INTEGER DEFAULT 0,micro INTEGER DEFAULT 0, PRIMARY KEY(account,day))",
   );
+  const cols = db.prepare("PRAGMA table_info(asr_usage)").all() as { name: string }[];
+  if (!cols.some((c) => c.name === "micro")) {
+    db.exec("ALTER TABLE asr_usage ADD COLUMN micro INTEGER DEFAULT 0");
+  }
   return db;
 }
 export function stats() {
   const { secret, ...rest } = config();
+  const db = ledger();
+  const day = liveDay();
   return {
     ...rest,
     hasKey: !!secret,
-    usage: ledger()
+    usage: db
       .prepare("SELECT account,seconds,micro FROM live_usage WHERE day=? ORDER BY micro DESC")
-      .all(liveDay()),
+      .all(day),
+    asrUsage: db
+      .prepare("SELECT account,ms,micro FROM asr_usage WHERE day=? ORDER BY ms DESC")
+      .all(day),
   };
 }
