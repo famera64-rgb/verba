@@ -5,7 +5,7 @@ export const MODEL_CATALOG: ModelCatalogEntry[] = [
   {
     id: "deepseek",
     name: "DeepSeek",
-    baseUrl: "https://api.deepseek.com/v1",
+    baseUrl: "https://api.deepseek.com",
     model: "deepseek-chat",
     availableModels: ["deepseek-chat", "deepseek-reasoner"],
     hint: "推荐日常使用，性价比极高，语法解析、翻译与口语回复都很稳健",
@@ -161,8 +161,10 @@ export function platformModels(): PlatformModels {
 export function effectiveModel(cfg: ProviderConfig): ProviderConfig {
   if (cfg.apiKey) return cfg;
   const id = process.env.VERBA_DEFAULT_PROVIDER?.trim() || "deepseek";
-  const fallbackBase = CATALOG_MAP.get(cfg.id)?.baseUrl || DEFAULT_PROVIDERS.deepseek.baseUrl;
-  if (cfg.id === id && cfg.baseUrl === (process.env.VERBA_DEFAULT_BASE_URL?.trim() || fallbackBase)) {
+  const normalizeUrl = (u: string) => u.trim().replace(/\/+$/, "").replace(/\/v1$/i, "");
+  const fallbackBase = DEFAULT_PROVIDERS[cfg.id]?.baseUrl || CATALOG_MAP.get(cfg.id)?.baseUrl || "";
+  const expectedBase = process.env.VERBA_DEFAULT_BASE_URL?.trim() || fallbackBase;
+  if (cfg.id === id && normalizeUrl(cfg.baseUrl) === normalizeUrl(expectedBase)) {
     return { ...cfg, apiKey: process.env.VERBA_DEFAULT_API_KEY?.trim() || "" };
   }
   return cfg;
