@@ -4,6 +4,14 @@ let currentAudio: HTMLAudioElement | null = null;
 let playSeq = 0;
 let onInterrupted: (() => void) | undefined;
 let progressRafId: number | null = null;
+export function speechTime() { return performance.now(); }
+
+export function replyTiming(response:Response){
+  const timing=response.headers.get("Server-Timing")||"";
+  const english=Number(timing.match(/english;dur=(\d+)/)?.[1]);
+  const reply=Number(timing.match(/reply;dur=(\d+)/)?.[1]);
+  return english>0&&reply>=english ? ["英文 "+english+"ms","等译文 "+(reply-english)+"ms"] : [];
+}
 
 /**
  * Bounded LRU cache of fully downloaded neural TTS MP3 Blob ObjectURLs.
@@ -43,7 +51,8 @@ function fetchTtsBlobUrl(
   key: string,
   text: string,
   accent: "en-GB" | "en-US",
-  voice?: string
+  voice?: string,
+  report?: (detail:string)=>void
 ): Promise<string | null> {
   const cached = getCachedBlobUrl(key);
   if (cached) return Promise.resolve(cached);
@@ -51,10 +60,21 @@ function fetchTtsBlobUrl(
   const inFlight = inFlightPreloads.get(key);
   if (inFlight) return inFlight;
 
-  const task = fetch(buildTtsUrl(text, accent, voice))
+  const start=performance.now();
+  const task = fetch(buildTtsUrl(text, accent, voice),{signal:AbortSignal.timeout(12000),cache:report?"no-store":"default"})
     .then(async (res) => {
       if (!res.ok) return null;
+      const received=performance.now();
       const blob = await res.blob();
+      if(report){
+        const server=res.headers.get("Server-Timing")||"";
+        const stages=[["connect","连接"],["first","首段"],["rest","余段"],["route","接口"]].map(([key,name])=>{
+          const ms=server.match(new RegExp(key+";dur=([0-9]+)"))?.[1];
+          return ms ? name+" "+ms+"ms" : "";
+        }).filter(Boolean);
+        const type=server.includes("retry")?"重连":server.includes("warm")?"复用/预热":server.includes("cold")?"新建":res.headers.get("X-TTS-Cache");
+        report([type,...stages,"响应头 "+Math.round(received-start)+"ms","下载 "+Math.round(performance.now()-received)+"ms"].join(" · "));
+      }
       if (!blob || blob.size === 0) return null;
       const objectUrl = URL.createObjectURL(blob);
       setCachedBlobUrl(key, objectUrl);
@@ -139,23 +159,27 @@ export function preloadEnglish(
   text: string,
   accent: "en-GB" | "en-US" = "en-GB",
   timeoutMs = 4500,
-  voice?: string
+  voice?: string,
+  allowed?:()=>boolean,
+  report?:(detail:string)=>void
 ): Promise<boolean> {
-  if (typeof window === "undefined") return Promise.resolve(false);
-  const clean = text.trim();
-  if (!clean) return Promise.resolve(false);
-  const key = `${voice || accent}:${clean}`;
-
-  if (getCachedBlobUrl(key)) {
+  if(typeof window==="undefined"||!text.trim()||allowed&&!allowed())return Promise.resolve(false);
+  const clean=text.trim();
+  const key=(voice||accent)+":"+clean;
+  if(getCachedBlobUrl(key)){
+    report?.("内存命中");
     return Promise.resolve(true);
   }
-
-  const fetchPromise = fetchTtsBlobUrl(key, clean, accent, voice).then((url) => Boolean(url));
-  const timeoutPromise = new Promise<boolean>((resolve) => {
-    window.setTimeout(() => resolve(false), timeoutMs);
+  return new Promise<boolean>(resolve=>{
+    const finish=(ok:boolean)=>{
+      clearTimeout(timer);
+      clearInterval(poll);
+      resolve(ok);
+    };
+    const timer=window.setTimeout(()=>finish(false),timeoutMs);
+    const poll=allowed?window.setInterval(()=>{if(!allowed())finish(false)},60):undefined;
+    void fetchTtsBlobUrl(key,clean,accent,voice,report).then(url=>finish(!!url));
   });
-
-  return Promise.race([fetchPromise, timeoutPromise]);
 }
 
 export function speakEnglish(

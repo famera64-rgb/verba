@@ -1,4 +1,6 @@
 import { saveTurn, cleanFeedback, generateTurn } from "@/lib/speaking-turn";
+import { dynamicSpeech, warmSpeech } from "@/lib/dynamic-speech";
+import { currentOwner } from "@/lib/db";
 import { FREE_CHAT_TOPIC } from "@/lib/speaking-presets";
 import { withTask } from "@/lib/task-server";
 import { NextRequest, NextResponse } from "next/server";
@@ -22,6 +24,7 @@ export async function POST(req: NextRequest, context: { params: Promise<{ id: st
       const body = (await req.json()) as {
         content?: string;
         demoMode?: boolean;
+        autoSpeak?: boolean;
         cefrLevel?: string;
         personaId?: string;
         practiceMode?: "practice" | "free";
@@ -119,6 +122,14 @@ export async function POST(req: NextRequest, context: { params: Promise<{ id: st
 
         const hasTargetWords = session.mode === "daily_vocab" && session.targetWords.length > 0;
         const chat = session.mode === "free" && session.topic === FREE_CHAT_TOPIC;
+        const owner = currentOwner();
+        const start = performance.now();
+        let englishMs = 0;
+        const prepare = chat && body.autoSpeak === true ? (text: string) => {
+          englishMs = Math.round(performance.now()-start);
+          void dynamicSpeech(owner, persona.voice, text,true).catch(()=>{});
+        } : undefined;
+        if (prepare) warmSpeech(owner,persona.voice);
         const result = await generateTurn(sessionId, userText, chat && !isPractice, cefr.temperature, [
           {
             role: "system",
@@ -179,8 +190,10 @@ Return ONLY valid JSON. Emit reply first, then replyZh, then feedback, in this e
           },
           ...recentTurns,
           { role: "user", content: userText },
-        ]);
-        if (typeof result !== "string") return NextResponse.json(result);
+        ],prepare);
+        if (typeof result !== "string") return NextResponse.json(result, {headers:{
+          "Server-Timing": "english;dur="+englishMs+", reply;dur="+Math.round(performance.now()-start),
+        }});
         const raw = result;
 
         let parsed: {

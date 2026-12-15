@@ -8,6 +8,7 @@ import {WordPicker} from "./ui/WordPicker";
 import type {StudyPlan} from "@/lib/study";
 
 import {useSpeakingFeedback} from "./useSpeakingFeedback";
+import { SpeakingAnalysis } from "./SpeakingAnalysis";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
@@ -36,6 +37,8 @@ import {
   blobToWavBase64,
   isSpeechRecognitionSupported,
   preloadEnglish,
+  speechTime,
+  replyTiming,
   speakEnglish,
   startSpeechRecognition,
   stopSpeaking,
@@ -58,7 +61,6 @@ import {
 } from "@/lib/speaking-presets";
 import type {
   PronunciationResult,
-  SpeakingFeedback,
   SpeakingMessage,
   SpeakingMode,
   SpeakingSession,
@@ -297,6 +299,8 @@ export function SpeakingStudio({plan,
   }, [draft, pendingGhostReply]);
 
   const audioTurn=useRef(0)
+  const [timing,setTiming]=useState("");
+  const playbackTrace=useRef<{id:number; start:number; ready:number; label:string}|null>(null);
   const [speakingMsgId, setSpeakingMsgId] = useState<number | null>(null);
   const [revealedWordCount, setRevealedWordCount] = useState<number>(9999);
   const revealTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -370,6 +374,12 @@ export function SpeakingStudio({plan,
           voice: activePersona.voice,
           rate: speechRate,
           onStart: () => {
+            const trace=playbackTrace.current;
+            if(trace?.id===msgId){
+              const now=performance.now();
+              setTiming(trace.label+" · 起播 "+Math.round(now-trace.ready)+"ms · 总计 "+Math.round(now-trace.start)+"ms");
+              playbackTrace.current=null;
+            }
             if (lastRevealed < 1) {
               lastRevealed = 1;
               setRevealedWordCount(1);
@@ -400,6 +410,7 @@ export function SpeakingStudio({plan,
               setRevealedWordCount(count);
             }
           },
+          onInterrupted: finishReveal,
           onEnd: finishReveal,
         });
       };
@@ -437,9 +448,20 @@ export function SpeakingStudio({plan,
     autoSpeakRef.current = autoSpeak;
   }, [autoSpeak]);
 
+  const freeConversation=activeSession
+    ? activeSession.topic===FREE_CHAT_TOPIC && activeSession.mode==="free"
+    : creatorMode==="scenario" && selectedScenarioId===FREE_CHAT_SCENARIO_ID;
+  useEffect(()=>{
+    if(!visible||isLive||!autoSpeak||!freeConversation)return;
+    const id=setTimeout(()=>{
+      if(!document.hidden)void apiFetch("/api/tts?warm="+encodeURIComponent(activePersona.voice),{method:"POST"}).catch(()=>{});
+    },180);
+    return ()=>clearTimeout(id);
+  },[visible,isLive,autoSpeak,freeConversation,activePersona.voice]);
+
   // Early browser preload: warm up the selected preset scenario's first 2 turns before the user clicks Start
   useEffect(() => {
-    if (activeSession || !autoSpeak || creatorMode !== "scenario") return;
+    if (!visible || isLive || activeSession || !autoSpeak || creatorMode !== "scenario") return;
     if (selectedScenarioId === FREE_CHAT_SCENARIO_ID) return;
     const sc = getScenarioById(selectedScenarioId);
     if (!sc) return;
@@ -450,7 +472,7 @@ export function SpeakingStudio({plan,
     if (sc.script[1]?.ai) {
       void preloadEnglish(sc.script[1].ai, voiceAccent, 4500, activePersona.voice);
     }
-  }, [accent, activePersona.accent, activePersona.voice, activeSession, autoSpeak, creatorMode, selectedScenarioId]);
+  }, [accent, activePersona.accent, activePersona.voice, activeSession, autoSpeak, creatorMode, selectedScenarioId, isLive, visible]);
 
   // Rolling N+1 audio preload for curated 10-turn Read-Aloud scripts
   useEffect(() => {
@@ -466,7 +488,6 @@ export function SpeakingStudio({plan,
   const [blindListening, setBlindListening] = useState(false);
   const [showZhHint, setShowZhHint] = useState(false);
   const [prefsOpen, setPrefsOpen] = useState(false);
-  const [expandedCards, setExpandedCards] = useState<Record<number, boolean>>({});
   const [noKeyPendingText, setNoKeyPendingText] = useState<string | null>(null);
 
   useEffect(() => {
@@ -496,13 +517,6 @@ export function SpeakingStudio({plan,
       restoreTeacher(data.session);
       setMessages(data.messages ?? []);
       setNoKeyPendingText(null);
-      // Auto-expand latest user coach card
-      const lastUser = [...(data.messages ?? [])]
-        .reverse()
-        .find((m) => m.role === "user");
-      if (lastUser) {
-        setExpandedCards((prev) => ({ ...prev, [lastUser.id]: true }));
-      }
     }
   }, [cancelIntroSequence, restoreTeacher]);
 
@@ -595,13 +609,14 @@ export function SpeakingStudio({plan,
         const voiceAccent = activePersona.accent || accent;
 
         // Kick off full in-memory Blob TTS preloading for BOTH greeting and topic opener in parallel
+        const allowIntro=()=>request===owner.current && canPlay(ticket) && autoSpeakRef.current;
         const greetingReady =
           autoSpeak && greetingMsg?.content
-            ? preloadEnglish(greetingMsg.content, voiceAccent, 4500, activePersona.voice)
+            ? preloadEnglish(greetingMsg.content, voiceAccent, 10000, activePersona.voice, allowIntro)
             : Promise.resolve(false);
         const openerReady =
           autoSpeak && openerMsg?.content
-            ? preloadEnglish(openerMsg.content, voiceAccent, 4500, activePersona.voice)
+            ? preloadEnglish(openerMsg.content, voiceAccent, 10000, activePersona.voice, allowIntro)
             : Promise.resolve(false);
 
         setPrepStage({ progress: 100, label: "准备就绪" });
@@ -621,8 +636,6 @@ export function SpeakingStudio({plan,
         if (!greetingMsg) return;
         setIntroInProgress(true);
 
-        const waitMs = (ms: number) =>
-          new Promise<void>((resolve) => setTimeout(resolve, ms));
 
         // Stage 1: Wait for greeting/opener MP3 Blob (0ms if already preloaded on welcome screen)
         setIntroTyping(true);
@@ -649,8 +662,6 @@ export function SpeakingStudio({plan,
               resolve();
             });
           });
-        } else {
-          await waitMs(280);
         }
         if (introRunIdRef.current !== runId) return;
 
@@ -690,7 +701,7 @@ export function SpeakingStudio({plan,
       messagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
     });
     return () => window.cancelAnimationFrame(raf);
-  }, [messages.length, sending, introTyping, replyTyping, pronByMsgId]);
+  }, [messages.length, sending, introTyping, replyTyping]);
 
   useSpeakingFeedback(visible,activeSession?.id,messages,setMessages)
 
@@ -962,7 +973,7 @@ export function SpeakingStudio({plan,
         if (pData?.result) {
           setPronResult(pData.result);
           setPronByMsgId((prev) => ({ ...prev, [retryTarget.msgId]: pData.result! }));
-          pushToast(`重读完成 · 发音总分 ${pData.result.overallScore}`, "success");
+          pushToast(pData.result.engine === "tencent_soe" ? `重读完成 · 发音总分 ${pData.result.overallScore}` : "重读完成 · 已核对识别文字", "success");
         }
       })().catch(() => {});
       return;
@@ -975,6 +986,10 @@ export function SpeakingStudio({plan,
     }
 
     const playback = ++audioTurn.current;
+    const submittedAt=speechTime();
+    const diagnostics=new URLSearchParams(location.search).get("speechDebug")==="1";
+    playbackTrace.current=null;
+    setTiming("");
     setSending(true);
     setNoKeyPendingText(null);
 
@@ -1042,6 +1057,7 @@ export function SpeakingStudio({plan,
         body: JSON.stringify({
           content,
           demoMode,
+          autoSpeak: autoSpeakRef.current && canPlay(ticket),
           cefrLevel,
           personaId,
           practiceMode,
@@ -1118,7 +1134,6 @@ export function SpeakingStudio({plan,
             ? prev.map((m) => (m.id === optimisticId ? sentUserMsg : m))
             : [...prev, sentUserMsg],
         );
-        setExpandedCards((prev) => ({ ...prev, [sentUserMsg.id]: !sentUserMsg.coachState }));
         setReplyTyping(true);
         onDataChanged();
 
@@ -1183,25 +1198,25 @@ export function SpeakingStudio({plan,
           owner.current === request &&
           canPlay(ticket) &&
           autoSpeakRef.current;
-        const audio =
-          allowed() && assistantMsg.content
-            ? preloadEnglish(
-                assistantMsg.content,
-                voiceAccent,
-                freeChat ? 1500 : 6000,
-                activePersona.voice,
-              ).catch(() => false)
-            : Promise.resolve(false);
-        const play = (ready: boolean) => {
-          if (ready && allowed()) speakWithSync(assistantMsg.id, assistantMsg.content);
-        };
-        // Scripted dialogue keeps its synchronized reveal. Free chat never blocks input on TTS.
-        const ready = freeChat ? false : await audio;
-        if (introRunIdRef.current !== replyRunId) return;
+        const replyAt=speechTime();
+        const diagnosticsParts=diagnostics?replyTiming(res):[];
+        const shouldPlay=allowed() && !!assistantMsg.content;
+        const ready=shouldPlay && await preloadEnglish(
+          assistantMsg.content, voiceAccent, freeChat?10000:6000, activePersona.voice,
+          allowed, diagnostics ? detail=>diagnosticsParts.push(detail) : undefined
+        ).catch(()=>false);
+        if (owner.current!==request || introRunIdRef.current!==replyRunId) return;
         setReplyTyping(false);
-        setMessages((prev) => [...prev, assistantMsg]);
-        if (freeChat) void audio.then(play);
-        else play(ready);
+        setMessages(prev=>[...prev,assistantMsg]);
+        const now=speechTime();
+        const canStart=ready && allowed();
+        if (diagnostics && visible) {
+          const label="回复 "+Math.round(replyAt-submittedAt)+"ms · 等音频 "+Math.round(now-replyAt)+"ms · "+diagnosticsParts.join(" ");
+          setTiming(label+(canStart?" · 等待起播":shouldPlay?" · 仅文字":" · 自动播放已关闭"));
+          if(canStart)playbackTrace.current={id:assistantMsg.id,start:submittedAt,ready:now,label};
+        }
+        if(canStart) speakWithSync(assistantMsg.id,assistantMsg.content);
+        else if(shouldPlay && allowed())pushToast("语音暂未就绪，已显示文字，可点击重听。","info");
       }
     } catch {
       clearOptimistic();
@@ -1258,9 +1273,6 @@ export function SpeakingStudio({plan,
     }
   };
 
-  const toggleCoachCard = (msgId: number) => {
-    setExpandedCards((prev) => ({ ...prev, [msgId]: !prev[msgId] }));
-  };
   function exitSession(){
     owner.current++;
     releaseMedia();
@@ -2346,7 +2358,7 @@ export function SpeakingStudio({plan,
                             );
                           })}
                         </div>
-                      ) : msg.role === "user" && pronByMsgId[msg.id] ? (
+                      ) : msg.role === "user" && pronByMsgId[msg.id]?.engine === "tencent_soe" ? (
                         <div>
                           <div style={{ lineHeight: 1.7 }}>
                             {pronByMsgId[msg.id].words.map((w, wIdx) => (
@@ -2390,125 +2402,6 @@ export function SpeakingStudio({plan,
                               </span>
                             ))}
                           </div>
-                          <div
-                            style={{
-                              marginTop: 6,
-                              paddingTop: 5,
-                              borderTop: "1px solid var(--border-subtle)",
-                              fontSize: 11,
-                              color: "var(--ink-secondary)",
-                              display: "flex",
-                              alignItems: "center",
-                              flexWrap: "wrap",
-                              gap: 10,
-                            }}
-                          >
-                            <span style={{ fontWeight: 700, color: "var(--ink-primary)" }}>
-                              总分 {pronByMsgId[msg.id].overallScore}
-                            </span>
-                            <span>准确 {pronByMsgId[msg.id].accuracyScore}</span>
-                            <span>流利 {pronByMsgId[msg.id].fluencyScore}</span>
-                            <span>完整 {pronByMsgId[msg.id].completenessScore}</span>
-                            <span
-                              style={{
-                                marginLeft: "auto",
-                                fontSize: 10.5,
-                                color:
-                                  pronByMsgId[msg.id].engine === "tencent_soe"
-                                    ? "var(--accent-text)"
-                                    : "var(--ink-muted)",
-                              }}
-                            >
-                              {pronByMsgId[msg.id].engine === "tencent_soe"
-                                ? "腾讯云声学评测"
-                                : "本地对齐"}
-                            </span>
-                          </div>
-                          {/* Phoneme-level mouth/tongue coaching tips */}
-                          {(pronByMsgId[msg.id].phonemeTips?.length ?? 0) > 0 && (
-                            <div
-                              style={{
-                                marginTop: 7,
-                                paddingTop: 6,
-                                borderTop: "1px dashed var(--border-subtle)",
-                                display: "flex",
-                                flexDirection: "column",
-                                gap: 4,
-                              }}
-                            >
-                              {pronByMsgId[msg.id].phonemeTips!.map((pt, pIdx) => (
-                                <div
-                                  key={pIdx}
-                                  style={{
-                                    fontSize: 11.5,
-                                    color: "var(--ink-secondary)",
-                                    display: "flex",
-                                    alignItems: "baseline",
-                                    gap: 6,
-                                    lineHeight: 1.45,
-                                  }}
-                                >
-                                  <span style={{ fontWeight: 700, color: "#dc2626", flexShrink: 0 }}>
-                                    {pt.word} /{pt.phone}/
-                                  </span>
-                                  <span>{pt.tip}</span>
-                                </div>
-                              ))}
-                            </div>
-                          )}
-                          {/* Clickable Native Linking Demo Pills */}
-                          {(pronByMsgId[msg.id].linkingTips?.length ?? 0) > 0 && (
-                            <div
-                              style={{
-                                marginTop: 7,
-                                paddingTop: 6,
-                                borderTop: "1px dashed var(--border-subtle)",
-                                display: "flex",
-                                flexDirection: "column",
-                                gap: 5,
-                              }}
-                            >
-                              <div style={{ fontSize: 11, fontWeight: 700, color: "var(--ink-secondary)" }}>
-                                连读示范
-                              </div>
-                              <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-                                {pronByMsgId[msg.id].linkingTips!.map((lt, lIdx) => (
-                                  <button
-                                    key={lIdx}
-                                    type="button"
-                                    aria-label={lt.hint}
-                                    data-tip=""
-                                    onClick={() =>
-                                      speakEnglish(lt.phrase, {
-                                        accent: activePersona.accent || accent,
-                                        voice: activePersona.voice,
-                                        rate: 0.9,
-                                      })
-                                    }
-                                    style={{
-                                      display: "inline-flex",
-                                      alignItems: "center",
-                                      gap: 5,
-                                      padding: "3px 9px",
-                                      borderRadius: 999,
-                                      background: "var(--accent-soft)",
-                                      color: "var(--accent-ink)",
-                                      border: "1px solid rgba(0, 224, 101, 0.3)",
-                                      fontSize: 11.5,
-                                      fontWeight: 650,
-                                      cursor: "pointer",
-                                    }}
-                                  >
-                                    <Volume2 size={11} />
-                                    <span>{lt.phrase}</span>
-                                  </button>
-                                ))}
-                              </div>
-                              <div style={{ fontSize: 11, color: "var(--ink-muted)" }}>
-                                {pronByMsgId[msg.id].linkingTips![0].hint}
-                              </div>
-                            </div>
-                          )}
                         </div>
                       ) : (
                         <div>{msg.content}</div>
@@ -2672,23 +2565,19 @@ export function SpeakingStudio({plan,
                         </button>
                       </div>
                     )}
-                    {msg.coachState && (
-                      <small
-                        role="status"
-                        style={{ color: "var(--ink-secondary)", fontSize: 12, marginTop: 6 }}
-                      >
-                        {msg.coachState === "pending"
-                          ? "正在整理表达建议…"
-                          : "本轮建议未完成，对话已保留"}
-                      </small>
-                    )}
-                    {/* Dual-Track Coach Feedback Card (hidden in Read-Aloud mode to focus on pronunciation) */}
-                    {msg.role === "user" && msg.feedback && practiceMode !== "practice" && (
-                      <CoachFeedbackCard
-                        feedback={msg.feedback}
-                        expanded={Boolean(expandedCards[msg.id])}
-                        onToggle={() => toggleCoachCard(msg.id)}
-                        onSpeak={(txt) => speakEnglish(txt, { accent, rate: speechRate })}
+                    {msg.role === "user" && (
+                      <SpeakingAnalysis
+                        feedback={practiceMode === "practice" ? null : msg.feedback}
+                        status={msg.coachState}
+                        score={pronByMsgId[msg.id]}
+                        onSpeak={(text, slow) => {
+                          audioTurn.current++;
+                          stopUserAudioPlayback();
+                          speakEnglish(text, {
+                            accent: activePersona.accent || accent, voice: activePersona.voice,
+                            rate: slow ? Math.min(0.8, speechRate) : speechRate,
+                          });
+                        }}
                       />
                     )}
                   </motion.div>
@@ -2701,7 +2590,7 @@ export function SpeakingStudio({plan,
                       name={activePersona.name}
                       avatarUrl={activePersona.avatarUrl}
                       caption={
-                        sending && !isPresetReadAloudLocked
+                        sending && !replyTyping && !freeConversation && !isPresetReadAloudLocked
                           ? "正在思考回复…"
                           : "正在输入…"
                       }
@@ -2755,7 +2644,7 @@ export function SpeakingStudio({plan,
                       </div>
                       <div style={{ fontSize: 13, color: "var(--ink-secondary)" }}>
                         {(() => {
-                          const scores = Object.values(pronByMsgId).map((p) => p.overallScore);
+                          const scores = Object.values(pronByMsgId).filter(p => p.engine === "tencent_soe").map((p) => p.overallScore);
                           const avg = scores.length
                             ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length)
                             : null;
@@ -2773,6 +2662,7 @@ export function SpeakingStudio({plan,
                   )}
                 </AnimatePresence>
 
+                {timing && <small role="status" style={{fontSize:12,color:"var(--ink-secondary)",lineHeight:1.6}}>{timing}</small>}
                 <div ref={messagesEndRef} style={{ height: 48, flexShrink: 0 }} />
                 </div>
               </div>
@@ -3095,183 +2985,6 @@ export function SpeakingStudio({plan,
             </>
           )}
         </section>
-    </div>
-  );
-}
-
-function CoachFeedbackCard({
-  feedback,
-  expanded,
-  onToggle,
-  onSpeak,
-}: {
-  feedback: SpeakingFeedback;
-  expanded: boolean;
-  onToggle: () => void;
-  onSpeak: (text: string) => void;
-}) {
-  const errCount = feedback.grammarNotes?.length ?? 0;
-
-  return (
-    <div className="coach-card">
-      <button type="button" className="coach-card-header" onClick={onToggle}>
-        <div style={{ display: "flex", alignItems: "center", gap: 7, flexWrap: "wrap" }}>
-          <Sparkles size={14} color="var(--accent-text)" />
-          <span>教练反馈卡</span>
-          {feedback.hasError && errCount > 0 ? (
-            <span className="tag tag-danger">{errCount} 处语法优化</span>
-          ) : (
-            <span className="tag tag-accent">语法清晰</span>
-          )}
-          {feedback.bandUpgrade?.estimatedBand && (
-            <span className="tag mono">{feedback.bandUpgrade.estimatedBand}</span>
-          )}
-          {feedback.usedTargetWords?.map((w) => (
-            <span key={w} className="tag tag-solid-accent">
-              ✓ {w}
-            </span>
-          ))}
-        </div>
-        {expanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
-      </button>
-
-      <AnimatePresence initial={false}>
-        {expanded && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            style={{ overflow: "hidden" }}
-          >
-            <div className="coach-card-body">
-              {feedback.hasError && feedback.corrected && (
-                <div>
-                  <div style={{ fontSize: 11.5, fontWeight: 700, color: "var(--danger)", marginBottom: 4 }}>
-                    更自然的修正版本
-                  </div>
-                  <div style={{ fontWeight: 600, color: "var(--ink-primary)" }}>
-                    {feedback.corrected}
-                  </div>
-                </div>
-              )}
-
-              {feedback.grammarNotes && feedback.grammarNotes.length > 0 && (
-                <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                  {feedback.grammarNotes.map((n, i) => (
-                    <div
-                      key={i}
-                      style={{
-                        padding: "8px 10px",
-                        borderRadius: 9,
-                        background: "var(--bg-subtle)",
-                        border: "1px solid var(--border-subtle)",
-                      }}
-                    >
-                      <div>
-                        <span style={{ color: "var(--danger)", textDecoration: "line-through" }}>
-                          {n.original}
-                        </span>{" "}
-                        → <strong style={{ color: "var(--accent-text)" }}>{n.fix}</strong>
-                      </div>
-                      <div style={{ fontSize: 12, color: "var(--ink-secondary)", marginTop: 3 }}>
-                        {n.reason}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {feedback.bandUpgrade?.expression && (
-                <div
-                  style={{
-                    padding: "10px 12px",
-                    borderRadius: 11,
-                    background: "var(--accent-soft)",
-                  }}
-                >
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      marginBottom: 4,
-                    }}
-                  >
-                    <span style={{ fontSize: 11.5, fontWeight: 750, color: "var(--accent-text)" }}>
-                      ✦ 地道升级表达 ({feedback.bandUpgrade.estimatedBand})
-                    </span>
-                    <button
-                      type="button"
-                      className="btn btn-secondary btn-sm"
-                      style={{ padding: "3px 8px", fontSize: 11.5 }}
-                      onClick={() => onSpeak(feedback.bandUpgrade.expression)}
-                    >
-                      <Volume2 size={12} /> 跟读
-                    </button>
-                  </div>
-                  <div style={{ fontWeight: 650, color: "var(--accent-ink)", lineHeight: 1.5 }}>
-                    {feedback.bandUpgrade.expression}
-                  </div>
-                  {feedback.bandUpgrade.expressionZh && (
-                    <div style={{ fontSize: 12.5, color: "var(--ink-secondary)", marginTop: 3 }}>
-                      {feedback.bandUpgrade.expressionZh}
-                    </div>
-                  )}
-                  <div style={{ fontSize: 12, color: "var(--ink-muted)", marginTop: 4 }}>
-                    {feedback.bandUpgrade.reason}
-                  </div>
-                </div>
-              )}
-
-              {feedback.nativeAlternatives && feedback.nativeAlternatives.length > 0 && (
-                <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                  <div style={{ fontSize: 11.5, fontWeight: 700, color: "var(--ink-muted)" }}>
-                    更多地道说法
-                  </div>
-                  {feedback.nativeAlternatives.map((alt, idx) => (
-                    <div
-                      key={idx}
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                        gap: 8,
-                        padding: "8px 10px",
-                        borderRadius: 10,
-                        background: "var(--bg-subtle)",
-                      }}
-                    >
-                      <div>
-                        <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink-primary)" }}>
-                          {alt.en}
-                        </div>
-                        <div style={{ fontSize: 12, color: "var(--ink-muted)", marginTop: 2 }}>
-                          {alt.zh}
-                        </div>
-                      </div>
-                      <button
-                        type="button"
-                        className="btn btn-secondary btn-sm"
-                        style={{ padding: "3px 8px", fontSize: 11.5, flexShrink: 0 }}
-                        onClick={() => onSpeak(alt.en)}
-                      >
-                        <Volume2 size={12} />
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {feedback.encouragement && (
-                <div style={{ fontSize: 12.5, color: "var(--ink-secondary)" }}>
-                  💡 {feedback.encouragement}
-                </div>
-              )}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 }

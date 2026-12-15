@@ -140,9 +140,21 @@ export async function generateTurn(
   coaching: boolean,
   temperature: number,
   messages: LLMMessage[],
+  prepare?: (english: string) => void,
 ) {
   const options = { jsonMode: true, temperature, maxTokens: 2600 };
-  if (!coaching) return callLLM(messages, options);
+  let prepared=false;
+  function prepareFirst(raw:string){
+    if (!prepare || prepared || raw.length>8192) return;
+    const match=/^\s*(?:\x60\x60\x60(?:json)?\s*)?\{\s*"reply"\s*:\s*("(?:[^"\\]|\\.)*")\s*,/i.exec(raw);
+    if(!match)return;
+    const english=JSON.parse(match[1]).trim();
+    if(english){
+      prepared=true;
+      prepare(english);
+    }
+  }
+  if (!coaching) return callLLM(messages, prepare ? {...options,onPartial:prepareFirst} : options);
   // Resolve as soon as both display fields are valid. Unknown field order falls back to full JSON.
   let publish!: (reply: Reply) => void;
   const early = new Promise<Reply>((resolve) => {
@@ -152,6 +164,7 @@ export async function generateTurn(
   const completion = callLLM(messages, {
     ...options,
     onPartial(raw) {
+      prepareFirst(raw);
       if (sent || raw.length > 8192) return;
       const reply = replyPrefix(raw);
       if (reply) {
