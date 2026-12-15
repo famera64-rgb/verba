@@ -13,6 +13,7 @@ type Props = {
   reading?: NonNullable<SpeakingMessage["feedback"]>["reading"];
   phase?: "pending"|"failed"|"done";
   retry:()=>void;
+  refresh:()=>void;
   inspect:()=>void;
   onSpeak: (text: string, slow?: boolean) => void;
 };
@@ -27,7 +28,7 @@ function Count({value}:{value:number}){
   },[value,reduced]);
   return <span ref={el}>{value}</span>;
 }
-export function SpeakingAnalysis({ feedback: f, status, score, onSpeak,reading,phase,retry,inspect }: Props) {
+export function SpeakingAnalysis({ feedback: f, status, score, onSpeak,reading,phase,retry,refresh,inspect }: Props) {
   const [waiting,setWaiting]=useState(false);
   useEffect(()=>{
     const timer=setTimeout(()=>setWaiting(phase==="pending"),phase==="pending"?150:0);
@@ -129,7 +130,8 @@ export function SpeakingAnalysis({ feedback: f, status, score, onSpeak,reading,p
     </button>
     {analyzing&&<div className="sa-wait" role="status"><AudioLines size={16}/>正在分析发音…</div>}
     {phase==="failed"&&<div className="sa-wait">发音分析未完成 <button type="button" onClick={retry}>重新分析</button></div>}
-    {status&&<div className="sa-wait" role="status">{status==="pending"?"正在分析语法…":"语法分析未完成"}</div>}
+    {status==="unavailable" ? <div className="sa-wait">暂未取得语法分析<button type="button" onClick={refresh}>重新获取</button></div>
+      :status&&<div className="sa-wait" role="status">{status==="pending"?"正在分析语法…":"语法分析未完成"}</div>}
     <div id={id} className="sa-fold" inert={!open} data-open={open}><div>
       {groups.map(g=>{
         const active=selected===g.key;

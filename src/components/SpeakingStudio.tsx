@@ -10,6 +10,8 @@ import type {StudyPlan} from "@/lib/study";
 import {useSpeakingFeedback} from "./useSpeakingFeedback";
 import {compareReading,remainingDelay} from "@/lib/read-aloud";
 import {prepareReading,useReadingAnalysis} from "./useReadingAnalysis";
+import {useSpeakingPlayback} from "./useSpeakingPlayback";
+import {TeacherPicker,MessageActions,PlayingText} from "./SpeakingControls";
 import { SpeakingAnalysis } from "./SpeakingAnalysis";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -138,7 +140,7 @@ export function SpeakingStudio({plan,
   const [creating, setCreating] = useState(false);
   const [practiceTeacher, setPracticeTeacher] = useState(SPEAKING_PERSONAS[0].id);
   const [liveTeacher, setLiveTeacher] = useState(LIVE_PERSONAS[0].id);
-  const [previewingPersonaId, setPreviewingPersonaId] = useState<string | null>(null);
+
 
   const [cefrLevel, setCefrLevel] = useState("B2");
   const [practiceMode, setPracticeMode] = useState<"practice" | "free" | "live">("practice");
@@ -182,14 +184,18 @@ export function SpeakingStudio({plan,
       isCompleted: completedTurns >= totalTurns,
     };
   }, [activePresetScenario, isPresetReadAloudLocked, messages]);
+  const scriptSteps=useMemo(()=>{
+    const steps=new Map<number,number>();
+    if(isPresetReadAloudLocked) for(const msg of messages){
+      if(msg.id>0 && msg.role==="user")steps.set(msg.id,steps.size);
+    }
+    return steps;
+  },[isPresetReadAloudLocked,messages]);
   const [prepStage, setPrepStage] = useState<{ progress: number; label: string } | null>(null);
   const [voiceDraft,lockVoice]=useState(false);
   const [errors,setErrors]=useState(0);
   const [difference,setDifference]=useState<ReturnType<typeof compareReading>|null>(null);
-  const holdReply=useRef(false);
   const previewUrl=useRef("");
-  const [sample,setSample]=useState<number|null>(null);
-  const [sampleWord,setSampleWord]=useState(-1);
   const [pronByMsgId, setPronByMsgId] = useState<Record<number, PronunciationResult>>({});
   const analysis=useReadingAnalysis((id,result)=>setPronByMsgId(old=>({...old,[id]:result})));
   const [retryingTarget, setRetryingTarget] = useState<{ msgId: number; refText: string } | null>(null);
@@ -314,127 +320,10 @@ export function SpeakingStudio({plan,
     return matched;
   }, [draft, pendingGhostReply]);
 
-  const audioTurn=useRef(0)
-  const [timing,setTiming]=useState("");
-  const playbackTrace=useRef<{id:number; start:number; ready:number; label:string}|null>(null);
-  const [speakingMsgId, setSpeakingMsgId] = useState<number | null>(null);
-  const [revealedWordCount, setRevealedWordCount] = useState<number>(9999);
-  const revealTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
-
-  const speakWithSync = useCallback(
-    (msgId: number, text: string, onFinished?: () => void) => {
-      audioTurn.current++;
-      const ticket=epoch();
-      if(!visible || document.hidden)return;
-      // Clicking again while this message is speaking stops playback immediately
-      if (speakingMsgId === msgId) {
-        stopSpeaking();
-        if (revealTimerRef.current) {
-          clearInterval(revealTimerRef.current);
-          revealTimerRef.current = null;
-        }
-        setSpeakingMsgId(null);
-        setRevealedWordCount(9999);
-        onFinished?.();
-        return;
-      }
-
-      if (revealTimerRef.current) {
-        clearInterval(revealTimerRef.current);
-        revealTimerRef.current = null;
-      }
-      const cleanText = text.trim();
-      const words = cleanText.split(/\s+/).filter(Boolean);
-
-      // Precompute weighted cumulative timeline per word (letters + punctuation pause)
-      // so audio.currentTime / audio.duration maps naturally to spoken rhythm.
-      const cumWeights: number[] = [];
-      let totalWeight = 0;
-      const wordCharOffsets: number[] = [];
-      let searchFrom = 0;
-      for (const w of words) {
-        const pos = cleanText.indexOf(w, searchFrom);
-        wordCharOffsets.push(pos >= 0 ? pos : searchFrom);
-        searchFrom = (pos >= 0 ? pos : searchFrom) + w.length;
-
-        const letters = w.replace(/[^a-zA-Z0-9]/g, "").length;
-        let weight = Math.max(2, letters * 0.85 + 1.2);
-        if (/[.!?]$/.test(w)) weight += 4.5;
-        else if (/[,;:]$/.test(w)) weight += 2.4;
-        totalWeight += weight;
-        cumWeights.push(totalWeight);
-      }
-
-      setSpeakingMsgId(msgId);
-      // Hold at 0 until audio actually begins playing (eliminates network-fetch lead drift!)
-      setRevealedWordCount(0);
-
-      let finished = false;
-      const finishReveal = () => {
-        if (finished || !canPlay(ticket)) return;
-        finished = true;
-        if (revealTimerRef.current) {
-          clearInterval(revealTimerRef.current);
-          revealTimerRef.current = null;
-        }
-        setRevealedWordCount(words.length + 5);
-        setSpeakingMsgId((cur) => (cur === msgId ? null : cur));
-        onFinished?.();
-      };
-
-      const startAudioClockSpeak = () => {
-        let lastRevealed = 0;
-        speakEnglish(cleanText, {
-          accent: activePersona.accent || accent,
-          voice: activePersona.voice,
-          rate: speechRate,
-          onStart: () => {
-            const trace=playbackTrace.current;
-            if(trace?.id===msgId){
-              const now=performance.now();
-              setTiming(trace.label+" · 起播 "+Math.round(now-trace.ready)+"ms · 总计 "+Math.round(now-trace.start)+"ms");
-              playbackTrace.current=null;
-            }
-            if (lastRevealed < 1) {
-              lastRevealed = 1;
-              setRevealedWordCount(1);
-            }
-          },
-          onProgress: (currentTime, duration) => {
-            if (duration <= 0 || totalWeight <= 0) return;
-            // Lead slightly (by ~80ms) so the word appears right as the voice hits it
-            const ratio = Math.min(1, Math.max(0, (currentTime + 0.08) / duration));
-            const targetWeight = ratio * totalWeight;
-            let count = 1;
-            while (count < cumWeights.length && cumWeights[count - 1] < targetWeight) {
-              count++;
-            }
-            if (count > lastRevealed) {
-              lastRevealed = count;
-              setRevealedWordCount(count);
-            }
-          },
-          onBoundary: (charIndex) => {
-            let count = 1;
-            for (let i = 0; i < wordCharOffsets.length; i++) {
-              if (wordCharOffsets[i] <= charIndex) count = i + 1;
-              else break;
-            }
-            if (count > lastRevealed) {
-              lastRevealed = count;
-              setRevealedWordCount(count);
-            }
-          },
-          onInterrupted: finishReveal,
-          onEnd: finishReveal,
-        });
-      };
-
-      startAudioClockSpeak();
-    },
-    [accent, activePersona.accent, activePersona.voice, speakingMsgId, speechRate, epoch, visible, canPlay]
-  );
+  const {cancelPending,isHeld,setHeld,isCurrent,tracePlayback,timing,setTiming,sample,speakingMsgId,clock,playingUserAudioId,
+    stopUserAudioPlayback,togglePlayUserAudio,resetPlayback,speakWithSync,playSample}=useSpeakingPlayback({
+    accent:activePersona.accent||accent,voice:activePersona.voice,speechRate,visible,epoch,canPlay,
+  });
 
   // Live conversation state
   const nextDraftId = useRef(0);
@@ -467,9 +356,9 @@ export function SpeakingStudio({plan,
   const autoSpeak=autoOverride?.base===defaultAutoSpeak?autoOverride.value:defaultAutoSpeak;
   const autoSpeakRef = useRef(autoSpeak);
   useEffect(() => {
-    if(!autoSpeak)audioTurn.current++;
+    if(!autoSpeak)cancelPending();
     autoSpeakRef.current = autoSpeak;
-  }, [autoSpeak]);
+  }, [autoSpeak,cancelPending]);
 
   const freeConversation=activeSession
     ? activeSession.topic===FREE_CHAT_TOPIC && activeSession.mode==="free"
@@ -732,12 +621,12 @@ export function SpeakingStudio({plan,
 
   useEffect(() => {
     const raf = window.requestAnimationFrame(() => {
-      if(!holdReply.current) messagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+      if(!isHeld()) messagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
     });
     return () => window.cancelAnimationFrame(raf);
-  }, [messages.length, sending, introTyping, replyTyping]);
+  }, [messages.length, sending, introTyping, replyTyping,isHeld]);
 
-  useSpeakingFeedback(visible,activeSession?.id,messages,setMessages)
+  const refreshFeedback=useSpeakingFeedback(visible,activeSession?.id,messages,setMessages);
 
   // Compute which target words have been activated across the session
   const activatedTargetWords = useMemo(() => {
@@ -756,44 +645,6 @@ export function SpeakingStudio({plan,
   const usedVoiceForDraftRef = useRef(false);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const recordingReady = useRef<Promise<Blob | null> | null>(null);
-  const playbackAudioRef = useRef<HTMLAudioElement | null>(null);
-  const [playingUserAudioId, setPlayingUserAudioId] = useState<number | null>(null);
-
-  const stopUserAudioPlayback = useCallback(() => {
-    if (playbackAudioRef.current) {
-      playbackAudioRef.current.pause();
-      playbackAudioRef.current = null;
-    }
-    setPlayingUserAudioId(null);
-  }, []);
-
-  const togglePlayUserAudio = useCallback(
-    (msgId: number, url: string) => {
-      if (playingUserAudioId === msgId) {
-        stopUserAudioPlayback();
-        return;
-      }
-      stopSpeaking();
-      stopUserAudioPlayback();
-      audioTurn.current++;
-      holdReply.current=true;
-      const audio = new Audio(url);
-      playbackAudioRef.current = audio;
-      setPlayingUserAudioId(msgId);
-      audio.onended = () => {
-        if (playbackAudioRef.current === audio) {
-          playbackAudioRef.current = null;
-          setPlayingUserAudioId(null);
-        }
-      };
-      audio.onerror = () => {
-        setPlayingUserAudioId(null);
-      };
-      void audio.play().catch(() => setPlayingUserAudioId(null));
-    },
-    [playingUserAudioId, stopUserAudioPlayback]
-  );
-
   const stopMediaRecorder = useCallback(() => {
     capture.current++;
     const rec = mediaRecorderRef.current;
@@ -820,34 +671,14 @@ export function SpeakingStudio({plan,
     recordingReady.current=null;
     usedVoiceForDraftRef.current=false;
   }
-  function playSample(id:number,text:string,slow=false){
-    audioTurn.current++;
-    holdReply.current=true;
-    stopUserAudioPlayback();
-    stopSpeaking();
-    if(sample===id){setSample(null);return;}
-    setSample(id);
-    setSampleWord(-1);
-    const offsets=[...text.matchAll(/\S+/g)].map(m=>m.index);
-    let last=-1;
-    const follow=(position:number)=>{
-      const index=offsets.filter(o=>o<=position).length-1;
-      if(index!==last){last=index;setSampleWord(index);}
-    };
-    const done=()=>setSample(old=>old===id?null:old);
-    speakEnglish(text,{voice:activePersona.voice,accent:activePersona.accent||accent,rate:slow?Math.min(.8,speechRate):speechRate,
-      onStart:()=>follow(0),onBoundary:follow,onProgress:(at,total)=>{if(total>0)follow(text.length*at/total);},
-      onEnd:done,onInterrupted:done});
-  }
   function releaseMedia(){
     if(usedVoiceForDraftRef.current)clearVoice();
     setErrors(0);
     setDifference(null);
-    holdReply.current=false;
-    setSample(null);
+    setHeld(false);
     finalizing.current=false;
     setMicPhase("idle");
-    audioTurn.current++;
+    cancelPending();
     micRun.current++;
     voiceConsumedRef.current=true;
     if(voiceAutoSendTimerRef.current)clearTimeout(voiceAutoSendTimerRef.current);
@@ -860,11 +691,7 @@ export function SpeakingStudio({plan,
     setRecording(false);
     retryingTargetRef.current=null;
     setRetryingTarget(null);
-    stopUserAudioPlayback();
-    stopSpeaking();
-    if(revealTimerRef.current)clearInterval(revealTimerRef.current);
-    setRevealedWordCount(9999);
-    setSpeakingMsgId(null);
+    resetPlayback();
   }
   React.useLayoutEffect(()=>{releaseCaptureRef.current=releaseMedia;});
   const startMediaRecorder = useCallback((input?:MediaStream) => {
@@ -978,7 +805,7 @@ export function SpeakingStudio({plan,
     usedVoiceForDraftRef.current = true;
     setRecording(true);
     setMicPhase(cloudSpeech ? "connecting" : "listening");
-    audioTurn.current++;
+    cancelPending();
     const generation=++micRun.current;
     recordingReady.current = null;
     const scheduleAutoSend = (spoken: string, pending = 0) => {
@@ -1120,7 +947,7 @@ export function SpeakingStudio({plan,
     lockVoice(false);
     setErrors(0);
     setDifference(null);
-    holdReply.current=false;
+    setHeld(false);
     stopUserAudioPlayback();
     if(previewUrl.current)URL.revokeObjectURL(previewUrl.current);
     previewUrl.current="";
@@ -1150,11 +977,11 @@ export function SpeakingStudio({plan,
       setRecording(false);
     }
 
-    const playback = ++audioTurn.current;
+    const playback = cancelPending();
     const submittedAt=speechTime();
     const job=isVoiceTurn ? prepareReading(content,content,recorded):null;
     const diagnostics=new URLSearchParams(location.search).get("speechDebug")==="1";
-    playbackTrace.current=null;
+    tracePlayback(null);
     setTiming("");
     setSending(true);
     setNoKeyPendingText(null);
@@ -1311,7 +1138,7 @@ export function SpeakingStudio({plan,
         const freeChat = targetSession.topic === FREE_CHAT_TOPIC && targetSession.mode === "free";
         const voiceAccent = activePersona.accent || accent;
         const allowed = () =>
-          playback === audioTurn.current &&
+          isCurrent(playback) &&
           owner.current === request &&
           canPlay(ticket) &&
           autoSpeakRef.current;
@@ -1328,14 +1155,14 @@ export function SpeakingStudio({plan,
         setReplyTyping(false);
         setMessages(prev=>[...prev,assistantMsg]);
         const now=speechTime();
-        const canStart=ready && allowed() && !holdReply.current;
+        const canStart=ready && allowed() && !isHeld();
         if (diagnostics && visible) {
           const label="回复 "+Math.round(replyAt-submittedAt)+"ms · 等音频 "+Math.round(now-replyAt)+"ms · "+diagnosticsParts.join(" ");
           setTiming(label+(canStart?" · 等待起播":shouldPlay?" · 仅文字":" · 自动播放已关闭"));
-          if(canStart)playbackTrace.current={id:assistantMsg.id,start:submittedAt,ready:now,label};
+          if(canStart)tracePlayback({id:assistantMsg.id,start:submittedAt,ready:now,label});
         }
         if(canStart) speakWithSync(assistantMsg.id,assistantMsg.content);
-        else if(shouldPlay && allowed() && !holdReply.current)pushToast("语音暂未就绪，已显示文字，可点击重听。","info");
+        else if(shouldPlay && allowed() && !isHeld())pushToast("语音暂未就绪，已显示文字，可点击重听。","info");
       }
     } catch {
       clearOptimistic();
@@ -1897,120 +1724,7 @@ export function SpeakingStudio({plan,
                 </div>
 
                 {/* Dynamic Persona Gallery */}
-                <div className={isLive ? "spk-persona-grid spk-live-grid" : "spk-persona-grid"}>
-                  {(isLive ? LIVE_PERSONAS : SPEAKING_PERSONAS).map((p) => {
-                    const selected = personaId === p.id;
-                    const isPreviewing = previewingPersonaId === p.id;
-                    return (
-                      <div
-                        key={p.id}
-                        className={`spk-persona-card${selected ? " is-selected" : ""}${isPreviewing ? " is-previewing" : ""}`}
-                        onClick={() => {
-                          if (previewingPersonaId && previewingPersonaId !== p.id) {
-                            stopSpeaking();
-                            setPreviewingPersonaId(null);
-                          }
-                          setPersonaId(p.id);
-                        }}
-                        onPointerMove={(e) => {
-                          const rect = e.currentTarget.getBoundingClientRect();
-                          e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-                          e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
-                        }}
-                        role="button"
-                        tabIndex={0}
-                        aria-pressed={selected}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter" || e.key === " ") {
-                            e.preventDefault();
-                            if (previewingPersonaId && previewingPersonaId !== p.id) {
-                              stopSpeaking();
-                              setPreviewingPersonaId(null);
-                            }
-                            setPersonaId(p.id);
-                          }
-                        }}
-                      >
-                        <img
-                          src={p.avatarUrl}
-                          alt={p.name}
-                          className="spk-persona-img"
-                        />
-                        <div className="spk-persona-sheen" aria-hidden="true" />
-                        <div className="spk-persona-scrim" aria-hidden="true" />
-
-                        {/* One-shot subtle glass sweep on selection */}
-                        {selected && !reduce && (
-                          <motion.div
-                            key={`sweep-${p.id}`}
-                            aria-hidden="true"
-                            className="spk-persona-edge-sweep"
-                            initial={{ x: "-120%", opacity: 0.9 }}
-                            animate={{ x: "140%", opacity: 0 }}
-                            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                          />
-                        )}
-
-                        {selected && (
-                          <motion.div
-                            initial={reduce ? false : { scale: 0.5, opacity: 0 }}
-                            animate={{ scale: 1, opacity: 1 }}
-                            transition={{ type: "spring", stiffness: 520, damping: 24 }}
-                            className="spk-persona-check"
-                          >
-                            <Check size={12} strokeWidth={3} />
-                          </motion.div>
-                        )}
-
-                        <div className="spk-persona-footer">
-                          <div style={{ minWidth: 0 }}>
-                            <div className="spk-persona-name">
-                              <span>{p.name}</span>
-                              <span className="spk-persona-accent">
-                                {p.accent === "en-GB" ? "UK" : "US"}
-                              </span>
-                            </div>
-                            <div className="spk-persona-role">{p.role}</div>
-                          </div>
-
-                          {practiceMode!=="live"&&<button
-                            type="button"
-                            className={`spk-voice-btn${isPreviewing ? " is-playing" : ""}`}
-                            aria-label={isPreviewing ? "停止试听" : p.accent === "en-GB" ? "英音试听" : "美音试听"}
-                            data-tip={isPreviewing ? "停止试听" : p.accent === "en-GB" ? "英音试听" : "美音试听"}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setPersonaId(p.id);
-                              if (isPreviewing) {
-                                stopSpeaking();
-                                setPreviewingPersonaId(null);
-                                return;
-                              }
-                              setPreviewingPersonaId(p.id);
-                              speakEnglish(`Hi! I'm ${p.name}. Ready to practice English together?`, {
-                                accent: p.accent,
-                                voice: p.voice,
-                                rate: speechRate,
-                                onEnd: () =>
-                                  setPreviewingPersonaId((cur) => (cur === p.id ? null : cur)),
-                              });
-                            }}
-                          >
-                            {isPreviewing ? (
-                              <span className="spk-wave" aria-hidden="true">
-                                <i />
-                                <i />
-                                <i />
-                              </span>
-                            ) : (
-                              <Volume2 size={13} />
-                            )}
-                          </button>}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
+                <TeacherPicker key={isLive?"live":"practice"} live={isLive} value={personaId} select={setPersonaId} rate={speechRate} visible={visible}/>
 
                 {/* Growth-Progress CEFR Stepper + Practice Mode Row */}
                 <div className="spk-controls-row">
@@ -2068,7 +1782,7 @@ export function SpeakingStudio({plan,
                         { value: "free", label: "自主精练" },
                         { value: "live", label: "Live" },
                       ]}
-                      onChange={(value)=>{stopSpeaking();setPreviewingPersonaId(null);setPracticeMode(value)}}
+                      onChange={(value)=>{stopSpeaking();setPracticeMode(value)}}
                     />
                     <AnimatePresence mode="wait" initial={false}>
                       <motion.div
@@ -2376,7 +2090,7 @@ export function SpeakingStudio({plan,
                   }}
                 >
                 {messages.map((msg) => {
-                  const step=isPresetReadAloudLocked && !msg.feedback?.reading ? messages.filter(m=>m.role==="user" && m.id>0 && m.id<msg.id).length : -1;
+                  const step=scriptSteps.get(msg.id)??-1;
                   const refSentence=msg.feedback?.reading?.reference || (isPresetReadAloudLocked && activePresetScenario?.script[step]?.user) || msg.content;
                   const demonstrating=msg.role==="user" && msg.id>0 && sample!==null && Math.abs(sample)===msg.id;
                   const tokens=msg.content.trim().split(/\s+/);
@@ -2419,6 +2133,7 @@ export function SpeakingStudio({plan,
                         </span>
                         <button
                           type="button"
+                          disabled={recording}
                           onClick={() => speakWithSync(msg.id, msg.content)}
                           style={{
                             border: "none",
@@ -2469,28 +2184,9 @@ export function SpeakingStudio({plan,
                           </span>
                         </div>
                       ) : demonstrating ? (
-                        <div lang="en" aria-label="标准读法">
-                          {refSentence.split(/(\s+)/).map((word,i)=>/^\s+$/.test(word) ? word :
-                            <span key={i} className="spk-read-word"
-                              data-stage={i/2===sampleWord?"current":i/2>sampleWord?"next":"past"}>{word}</span>)}
-                        </div>
+                        <PlayingText clock={clock} text={refSentence} demo/>
                       ) : msg.role === "assistant" && speakingMsgId === msg.id ? (
-                        <div style={{ lineHeight: 1.65 }}>
-                          {msg.content.split(/(\s+)/).map((token, tIdx) => {
-                            if (/^\s+$/.test(token)) return token;
-                            const wordOrdinal = Math.floor(tIdx / 2) + 1;
-                            const isRevealed = wordOrdinal <= revealedWordCount;
-                            return (
-                              <span
-                                key={tIdx}
-                                className="spk-read-word"
-                                data-stage={!isRevealed ? "next" : wordOrdinal === revealedWordCount ? "current" : "past"}
-                              >
-                                {token}
-                              </span>
-                            );
-                          })}
-                        </div>
+                        <PlayingText clock={clock} text={msg.content}/>
                       ) : msg.role === "user" && aligned && pronByMsgId[msg.id]?.engine === "tencent_soe" ? (
                         <div>
                           <div style={{ lineHeight: 1.7 }}>
@@ -2499,8 +2195,9 @@ export function SpeakingStudio({plan,
                                 key={wIdx}
                                 onClick={() => {
                                   const slow = w.status === "missing" || w.status === "poor" || w.status === "fair";
-                                  audioTurn.current++;
-                                  holdReply.current=true;
+                                  cancelPending();
+                                  setHeld(true);
+                                  stopUserAudioPlayback();
                                   speakEnglish(w.word, {
                                     voice: activePersona.voice,
                                     accent: activePersona.accent || accent,
@@ -2542,115 +2239,25 @@ export function SpeakingStudio({plan,
                         <div>{msg.content}</div>
                       )}
 
-                      {msg.role === "user" && (
-                        <div
-                          style={{
-                            marginTop: 7,
-                            display: "flex",
-                            justifyContent: "flex-end",
-                            flexWrap: "wrap",
-                            gap: 6,
-                          }}
-                        >
-                          {(() => {
-                            const isRetryingThis = retryingTarget?.msgId === msg.id;
-                            return (
-                              <>
-                                <button
-                                  type="button"
-                                  onClick={()=>playSample(msg.id,refSentence)}
-                                  style={{
-                                    border: "1px solid var(--border-default)",
-                                    background: "#fff",
-                                    color: "var(--ink-secondary)",
-                                    borderRadius: 999,
-                                    padding: "3px 9px",
-                                    fontSize: 11,
-                                    fontWeight: 600,
-                                    display: "inline-flex",
-                                    alignItems: "center",
-                                    gap: 4,
-                                    cursor: "pointer",
-                                  }}
-                                >
-                                  <Volume2 size={11} /> {sample===msg.id?(refSentence!==msg.content?"标准句 · 停止":"停止示范"):"听标准读法"}
-                                </button>
-                                <button type="button" className="btn btn-ghost btn-sm" onClick={()=>playSample(-msg.id,refSentence,true)}>{sample===-msg.id?"停止慢读":"慢速"}</button>
-                                {msg.audioUrl && (
-                                  <button
-                                    type="button"
-                                    onClick={() => togglePlayUserAudio(msg.id, msg.audioUrl!)}
-                                    style={{
-                                      border: "1px solid var(--border-default)",
-                                      background:
-                                        playingUserAudioId === msg.id ? "var(--accent)" : "#fff",
-                                      color:
-                                        playingUserAudioId === msg.id
-                                          ? "var(--accent-ink)"
-                                          : "var(--ink-secondary)",
-                                      borderRadius: 999,
-                                      padding: "3px 9px",
-                                      fontSize: 11,
-                                      fontWeight: 600,
-                                      display: "inline-flex",
-                                      alignItems: "center",
-                                      gap: 4,
-                                      cursor: "pointer",
-                                    }}
-                                  >
-                                    {playingUserAudioId === msg.id ? (
-                                      <>
-                                        <Square size={9} fill="currentColor" /> 停止原声
-                                      </>
-                                    ) : (
-                                      <>
-                                        <Volume2 size={11} /> 听我的原声
-                                      </>
-                                    )}
-                                  </button>
-                                )}
-                                {practiceMode === "practice" && (
-                                  <button
-                                    type="button"
-                                    onClick={() => {
-                                      if(sending || analysis.states[msg.id]?.phase==="pending" || (recording&&!isRetryingThis))return;
-                                      if (isRetryingThis) {
-                                        retryingTargetRef.current = null;
-                                        setRetryingTarget(null);
-                                        releaseMedia();clearVoice();
-                                      } else {
-                                        const target = { msgId: msg.id, refText: refSentence };
-                                        retryingTargetRef.current = target;
-                                        setRetryingTarget(target);
-                                        if (!recording) handleToggleMic();
-                                      }
-                                    }}
-                                    style={{
-                                      border: isRetryingThis
-                                        ? "1px solid var(--accent)"
-                                        : "1px solid var(--border-default)",
-                                      background: isRetryingThis ? "var(--accent-soft)" : "#fff",
-                                      color: isRetryingThis
-                                        ? "var(--accent-ink)"
-                                        : "var(--ink-secondary)",
-                                      borderRadius: 999,
-                                      padding: "3px 9px",
-                                      fontSize: 11,
-                                      fontWeight: 600,
-                                      display: "inline-flex",
-                                      alignItems: "center",
-                                      gap: 4,
-                                      cursor: "pointer",
-                                    }}
-                                  >
-                                    <Mic size={11} /> {isRetryingThis ? "取消重读" : "重新练习"}
-                                  </button>
-                                )}
-
-                              </>
-                            );
-                          })()}
-                        </div>
+                      {msg.role==="user" && msg.id>0 && (
+                        <MessageActions demo={sample===msg.id} slow={sample===-msg.id}
+                          original={playingUserAudioId===msg.id} rate={speechRate}
+                          busy={recording} retrying={retryingTarget?.msgId===msg.id}
+                          disabled={sending || analysis.states[msg.id]?.phase==="pending" || (recording && retryingTarget?.msgId!==msg.id)}
+                          play={slow=>playSample(slow?-msg.id:msg.id,refSentence,slow)}
+                          replay={msg.audioUrl?()=>togglePlayUserAudio(msg.id,msg.audioUrl!):undefined}
+                          retry={practiceMode!=="practice"?undefined:()=>{
+                            if(retryingTarget?.msgId===msg.id){
+                              retryingTargetRef.current=null;
+                              setRetryingTarget(null);
+                              releaseMedia();clearVoice();
+                            } else {
+                              const target={msgId:msg.id,refText:refSentence};
+                              retryingTargetRef.current=target;
+                              setRetryingTarget(target);
+                              handleToggleMic();
+                            }
+                          }}/>
                       )}
 
                       {msg.role === "assistant" && showZhHint && msg.replyZh && (
@@ -2668,14 +2275,11 @@ export function SpeakingStudio({plan,
                       )}
 
                       {msg.role === "assistant" && (
-                        <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
-                          <button
-                            type="button"
-                            className="btn btn-secondary btn-sm"
-                            style={{ padding: "4px 9px", fontSize: 12 }}
-                            onClick={() => speakWithSync(msg.id, msg.content)}
-                          >
-                            <Volume2 size={13} /> 重听
+                        <div className="spk-actions spk-replay">
+                          <button type="button" disabled={recording} aria-pressed={speakingMsgId===msg.id}
+                            aria-label={speakingMsgId===msg.id?"停止朗读":"重听"}
+                            onClick={()=>speakWithSync(msg.id,msg.content)}>
+                            {speakingMsgId===msg.id?<Square/>:<Volume2/>}{speakingMsgId===msg.id?"停止":"重听"}
                           </button>
                         </div>
                       )}
@@ -2689,10 +2293,11 @@ export function SpeakingStudio({plan,
                         reading={analysis.states[msg.id]?.reading ?? msg.feedback?.reading}
                         phase={analysis.states[msg.id]?.phase}
                         retry={()=>void analysis.run(msg.id)}
-                        inspect={()=>{holdReply.current=true;audioTurn.current++;}}
+                        refresh={()=>refreshFeedback(msg.id)}
+                        inspect={()=>{setHeld(true);cancelPending();}}
 
                         onSpeak={(text, slow) => {
-                          audioTurn.current++;
+                          cancelPending();
                           stopUserAudioPlayback();
                           speakEnglish(text, {
                             accent: activePersona.accent || accent, voice: activePersona.voice,
@@ -2841,8 +2446,8 @@ export function SpeakingStudio({plan,
                         <div style={{ flex: 1, minWidth: 0 }}>
                           <div style={{ fontSize: 13.5, fontWeight: 600, lineHeight: 1.55 }}>
                             <span style={{ marginRight: 6, fontSize: 12 }}>🎙</span>
-                            {pendingGhostReply.en.split(/\s+/).filter(Boolean).map((word, idx) => {
-                              const lit = sample===0 ? idx<=sampleWord : ghostMatchedSet.has(idx);
+                            {sample===0 || sample===-1000000 ? <PlayingText clock={clock} text={pendingGhostReply.en} demo/> : pendingGhostReply.en.split(/\s+/).filter(Boolean).map((word, idx) => {
+                              const lit = ghostMatchedSet.has(idx);
                               return (
                                 <span
                                   key={idx}

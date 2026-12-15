@@ -14,8 +14,10 @@ export function prepareReading(refText:string, transcript:string, recording:Prom
 export function useReadingAnalysis(update:(id:number,result:PronunciationResult)=>void) {
   const [states,set]=useState<Record<number,State>>({});
   const jobs=useRef(new Map<number,Job>());
+  const running=useRef(new Set<number>());
   async function run(id:number,job=jobs.current.get(id)){
-    if (!job) return;
+    if (!job || running.current.has(id)) return;
+    running.current.add(id);
     jobs.current.set(id,job);
     set(old=>({...old,[id]:{...old[id],phase:"pending"}}));
     try {
@@ -33,6 +35,8 @@ export function useReadingAnalysis(update:(id:number,result:PronunciationResult)
       set(old=>({...old,[id]:{phase:"done",reading:data.reading}}));
     } catch {
       if(jobs.current.get(id)===job)set(old=>({...old,[id]:{...old[id],phase:"failed"}}));
+    } finally {
+      running.current.delete(id);
     }
   }
   return {states,run};

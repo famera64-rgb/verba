@@ -218,7 +218,7 @@ export interface SpeakingSession {
 }
 
 export interface SpeakingMessage {
-  coachState?: "pending" | "failed";
+  coachState?: "pending" | "failed" | "unavailable";
   id: number;
   sessionId: number;
   role: "user" | "assistant";
