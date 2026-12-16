@@ -1,0 +1,97 @@
+.drawer-panel.vb-word-detail {
+  padding:0;
+  gap:0;
+  overflow:hidden;
+  outline:none;
+  height:100dvh;
+  overflow-wrap:anywhere;
+}
+.vb-detail-scroll {
+  flex:1;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
+  padding:30px 26px 32px 32px;
+}
+.vb-detail-title,.vb-detail-chips,.vb-personal-examples,.vb-sentence-line,.vb-detail-row {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.vb-detail-title,.vb-detail-chips,.vb-personal-examples {flex-wrap:wrap}
+.vb-detail-title h2 {
+  font-size:32px;
+  font-weight:760;
+  letter-spacing:-.035em;
+  margin:0 4px 0 0;
+  line-height:1.25;
+}
+.vb-detail-title button {margin-left:auto}
+.vb-detail-title+.vb-detail-chips {margin:9px 0 0 -8px;gap:4px;color:var(--ink-secondary)}
+.btn.vb-detail-voice {padding:6px 8px;gap:6px;font-weight:500;color:var(--ink-secondary)}
+.vb-detail-voice svg {color:var(--accent-text)}
+.vb-detail-gloss {margin:16px 0 10px;font-size:17px;font-weight:620;line-height:1.7;white-space:pre-line}
+.vb-detail-gloss small {font-weight:500;color:var(--ink-secondary)}
+.vb-word-detail .vb-word-note {margin:6px 0 18px}
+.vb-word-detail .vb-note-actions:first-child {margin-left:-8px}
+.vb-word-detail .vb-note-preview {background:transparent;border:0;border-left:2px solid var(--accent);border-radius:0;margin:5px 0}
+.vb-word-detail .vb-note-preview:hover {background:var(--bg-subtle)}
+.vb-note-edit>.vb-note-actions {margin-top:8px}
+.vb-note-edit>.vb-note-actions small {margin:0 auto 0 0}
+.vb-detail-tabs {
+  display:flex;
+  gap:28px;
+  border-bottom:1px solid var(--border-default);
+  margin-bottom:20px;
+  position:sticky;
+  top:-30px;
+  z-index:1;
+  background:var(--bg-surface);
+}
+.vb-detail-tabs button,.vb-detail-row {
+  background:none;
+  border:0;
+  font:inherit;
+  color:var(--ink-secondary);
+  cursor:pointer;
+  position:relative;
+  transition:color .16s,background .16s;
+}
+.vb-detail-tabs button {padding:12px 0;font-size:14px;font-weight:550}
+.vb-detail-tabs button[aria-selected=true],.vb-detail-tabs button:hover {color:var(--ink-primary)}
+.vb-detail-tabs button[aria-selected=true] {font-weight:700}
+.vb-detail-tabs button span {position:absolute;inset:auto 0 -1px;height:3px;background:var(--accent);border-radius:2px}
+.vb-word-detail [role=tabpanel] {position:relative;min-height:180px}
+.vb-sentence {padding:0 0 18px;cursor:text}
+.vb-sentence+.vb-sentence {padding-top:18px;border-top:1px solid var(--border-subtle)}
+.vb-sense-label {display:flex;align-items:center;gap:10px;color:var(--ink-secondary);font-size:13px;font-weight:600;margin-bottom:6px}
+.vb-sense-label small,.vb-personal-examples small,.vb-detail-topic {font-size:12px;color:var(--ink-muted);font-weight:450}
+.vb-sentence-line {align-items:flex-start;justify-content:space-between}
+.vb-sentence-line p {font:17px/1.6 var(--font-reading);margin:0;color:var(--ink-primary)}
+.vb-sentence>p {margin:4px 32px 0 0;color:var(--ink-secondary);font-size:14px;line-height:1.65}
+.btn.vb-example-voice {width:28px;height:28px;flex-shrink:0}
+.vb-personal-examples {margin:8px 0 16px;font-size:14px}
+.vb-personal-examples strong {margin-right:auto}
+.vb-detail-empty {margin:0;padding:16px 0;color:var(--ink-secondary);font-size:14px}
+.vb-word-extras {display:grid;gap:20px;font-size:14px;line-height:1.65}
+.vb-word-extras h4 {margin:0 0 8px}
+.vb-word-extras summary {font-weight:600;cursor:pointer}
+.vb-detail-row {text-align:left;width:100%;padding:8px 4px;border-radius:8px}
+.vb-detail-row span {margin-left:auto;font-size:13px}
+.vb-detail-row:hover {background:var(--bg-subtle)}
+.vb-word-detail footer {
+  display:grid;
+  grid-template-columns:1fr 1fr 1.25fr;
+  gap:10px;
+  padding:16px 30px 22px;
+  border-top:1px solid var(--border-subtle);
+}
+.vb-word-detail footer button {min-height:42px}
+@media (max-width:480px) {
+  .vb-detail-scroll {padding-inline:18px}
+  .vb-word-detail footer {padding-inline:16px;gap:6px}
+  .vb-detail-tabs {gap:22px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .vb-word-detail * {transition:none!important;animation:none!important}
+}

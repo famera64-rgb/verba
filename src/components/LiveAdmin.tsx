@@ -9,6 +9,8 @@ import { VerbaToggle } from "./ui/VerbaToggle";
 import { VerbaSelect } from "./ui/VerbaSelect";
 
 type Form = typeof defaults & {
+  asrEnabled:boolean;
+  asrDaily:number;
   hasKey: boolean;
   usage: { account: number; seconds: number; micro: number }[];
   asrUsage?: { account: number; ms: number; micro: number }[];
@@ -85,8 +87,8 @@ export function LiveAdmin() {
         <div className="adm-form-grid">
           <div className="adm-switch-row">
             <div>
-              <strong>启用 Live 与云端识别</strong>
-              <span>开启后，全站可使用实时外教通话与百炼英文语音识别</span>
+              <strong>启用 Live 实时通话</strong>
+              <span>与普通口语识别共用凭证，开关和分钟数分别管理</span>
             </div>
             <VerbaToggle
               variant="switch"
@@ -96,6 +98,19 @@ export function LiveAdmin() {
             />
           </div>
 
+          <div className="adm-switch-row">
+            <div>
+              <strong>普通口语云端英文识别</strong>
+              <span>关闭后使用浏览器识别，不影响 Live</span>
+            </div>
+            <VerbaToggle aria-label="普通口语云端英文识别" variant="switch" disabled={busy} checked={form.asrEnabled}
+              onChange={e=>set({...form,asrEnabled:e.target.checked})}/>
+          </div>
+          <div className="adm-field">
+            <label htmlFor="asr-minutes">普通识别每日分钟 / 人</label>
+            <input id="asr-minutes" className="input" type="number" min={1} max={1440} value={form.asrDaily||""}
+              onChange={e=>set({...form,asrDaily:Number(e.target.value)})}/>
+          </div>
           <div className="adm-switch-row">
             <div>
               <strong>允许数字人形象</strong>

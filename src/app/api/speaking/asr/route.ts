@@ -1,3 +1,4 @@
+import {reserveUsage,QuotaError} from "@/lib/ai-usage";
 import WS from "ws";
 import { getCurrentUser, withUserDb } from "@/lib/auth";
 import { config, ledger } from "@/lib/live-settings";
@@ -29,13 +30,16 @@ export function POST(req: Request) {
     if (raw !== "{}") return fail("请求无效", 400);
     if (current) return fail("已有录音正在识别", 409);
     const cfg = config();
-    if (!cfg.enabled || !cfg.secret || !/^[a-z0-9-]{1,63}$/i.test(cfg.space))
+    if (!cfg.asrEnabled || !cfg.secret || !/^[a-z0-9-]{1,63}$/i.test(cfg.space))
       return fail("语音识别尚未启用，请联系管理员", 503);
     const db = ledger();
     const day = liveDay();
     const used = Number(db.prepare("SELECT ms FROM asr_usage WHERE account=? AND day=?").get(id,day)?.ms ?? 0);
-    const limit = Math.min(120000, cfg.daily * 60000 - used);
+    const limit = Math.min(120000, cfg.asrDaily * 60000 - used);
     if (limit < 1000) return fail("今日语音识别时间已用完", 429);
+    let hold:ReturnType<typeof reserveUsage>;
+    try{hold=reserveUsage(id,"asr",estimateAsr(limit));}
+    catch(e){return fail(e instanceof QuotaError?e.message:"额度服务暂不可用",429);}
     const ws = new WS("wss://" + cfg.space + ".cn-beijing.maas.aliyuncs.com/api-ws/v1/realtime?model=qwen3-asr-flash-realtime",
       { headers: { Authorization: "Bearer " + cfg.secret }, handshakeTimeout: 8000 });
     const token = crypto.randomUUID();
@@ -63,11 +67,11 @@ export function POST(req: Request) {
       channels.delete(id);
       try { output.close(); } catch {}
       ws.terminate();
-      if (sent) {
+      try { hold.settle(()=>{ if (sent) {
         db.prepare(
           "INSERT INTO asr_usage(account,day,ms,micro) VALUES(?,?,?,?) ON CONFLICT(account,day) DO UPDATE SET ms=ms+excluded.ms,micro=micro+excluded.micro",
         ).run(id, day, sent, estimateAsr(sent));
-      }
+      }}); } catch { console.error("[ai.usage] asr settlement failed"); }
     }
     function finish() {
       if (finishing || closed) return;
@@ -78,7 +82,8 @@ export function POST(req: Request) {
       const now = Date.now();
       if (finishing) {
         if (now - finishing > 5000) close("识别定稿超时，请检查文字");
-      } else if (now - last > 10000) close("识别连接超时");
+      } else if(day!==liveDay()||!config().asrEnabled) finish();
+      else if (now - last > 10000) close("识别连接超时");
       else if (ready && (now - heard > 15000 || now - start > 130000)) finish();
     }, 500);
     channels.set(id, { token, push(p) {

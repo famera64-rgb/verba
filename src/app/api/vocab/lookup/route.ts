@@ -1,6 +1,8 @@
+import {ipaPair} from "@/lib/learning-index";
 import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
-import { getDb, getDictCache, mapWordRow, setDictCache } from "@/lib/db";
+import { standardZh } from "@/lib/standard-zh";
+import { getAuthDb, getDb, getDictCache, mapWordRow, setDictCache } from "@/lib/db";
 import { lookupEcdict } from "@/lib/ecdict";
 import { callLLM, extractJSON, hasConfiguredActiveProvider } from "@/lib/llm";
 
@@ -39,13 +41,13 @@ export async function POST(req: NextRequest) {
       if (!body.forceAI) {
         const exact = lookupEcdict(cleaned, true);
         if (exact)
-          return NextResponse.json({ inVocab: false, cached: true, source: "ecdict", entry: exact });
+          return NextResponse.json({ inVocab: false, cached: true, source: "ecdict", entry: { ...exact, ipa:ipaPair(exact.word), meaningZh:standardZh(getAuthDb(), exact.word,exact.meaningZh) } });
         const cached = getDictCache(cleaned, db);
         if (cached && String(cached.word).toLowerCase() === cleaned)
           return NextResponse.json({ inVocab: false, cached: true, source: "cache", entry: cached });
         const fallback = lookupEcdict(cleaned);
         if (fallback)
-          return NextResponse.json({ inVocab: false, cached: true, source: "ecdict", entry: fallback });
+          return NextResponse.json({ inVocab: false, cached: true, source: "ecdict", entry: { ...fallback, ipa:ipaPair(fallback.word), meaningZh:standardZh(getAuthDb(),fallback.word,fallback.meaningZh) } });
         return NextResponse.json({ inVocab: false, notFound: true, entry: { word: cleaned } });
       }
       if (!hasConfiguredActiveProvider())
@@ -57,7 +59,7 @@ export async function POST(req: NextRequest) {
         [
           {
             role: "system",
-            content: "You are a concise IELTS bilingual dictionary. Return ONLY valid JSON.",
+            content: "You are a concise bilingual dictionary. Return ONLY valid JSON.",
           },
           {
             role: "user",
@@ -72,7 +74,7 @@ Return JSON:
   "meaningZh": "精准中文释义（结合句中语境）",
   "meaningEn": "concise English definition",
   "collocations": ["collocation 1", "collocation 2"],
-  "band": "Band 6.5 / Band 7.0 / Band 7.5 / Band 8.0"
+  "band": "未分级"
 }`,
           },
         ],

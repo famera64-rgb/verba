@@ -1,3 +1,4 @@
+import { QuotaError } from "./ai-usage";
 import { after } from "next/server";
 import { randomUUID } from "node:crypto";
 import { getDb, mapSpeakingMessageRow, incrementDailyLog } from "./db";
@@ -203,6 +204,7 @@ export async function generateTurn(
       try {
         raw = await callLLM(request, { ...options, onPartial, diagnostics: diag });
       } catch (error) {
+        if(error instanceof QuotaError)throw error;
         const config = error instanceof LLMConfigError && error.code === "NO_API_KEY";
         log(config ? "not_configured" : diag.failure ?? "request_error", sent ? "feedback_failed" : "failed");
         if (config) throw new LLMConfigError(`${error.message}（排查编号 ${trace}）`, error.code);

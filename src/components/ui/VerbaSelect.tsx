@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useId, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, ChevronDown } from "lucide-react";
 
@@ -11,6 +11,7 @@ export interface VerbaSelectOption {
 }
 
 interface VerbaSelectProps {
+  disabled?: boolean;
   value: string;
   options: VerbaSelectOption[];
   onChange: (value: string) => void;
@@ -23,6 +24,7 @@ interface VerbaSelectProps {
 }
 
 export function VerbaSelect({
+  disabled = false,
   value,
   options,
   onChange,
@@ -36,7 +38,6 @@ export function VerbaSelect({
   const [open, setOpen] = useState(false);
   const [hoveredValue, setHoveredValue] = useState<string | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const hoverLayoutId = useId();
 
   const selected = options.find((o) => o.value === value);
 
@@ -75,6 +76,7 @@ export function VerbaSelect({
         whileTap={{ scale: 0.985 }}
         type="button"
         aria-label={ariaLabel}
+        disabled={disabled}
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
         style={{
@@ -148,6 +150,7 @@ export function VerbaSelect({
               return (
                 <motion.button
                   key={opt.value}
+                  disabled={disabled}
                   type="button"
                   initial={{ opacity: 0, x: -6 }}
                   animate={{ opacity: 1, x: 0 }}

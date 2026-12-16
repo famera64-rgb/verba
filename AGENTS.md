@@ -22,5 +22,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 ## 词汇学习 V2 交接
 涉及词库、今日任务、AI 选词或数据迁移，先阅读 [产品决策、实施记录与验收](docs/VOCAB_V2.md)，变更后同步更新。
 
+公共例句必须先锁定词义。按 docs/VOCAB_V2.md 的例句建设流程从当前数据库选取单词、词性、词义和编号，禁止先写句再猜编号或为迁就例句改义。
+
 ## 设计交接
 界面变更前阅读 [统一设计规范](DESIGN_RULES.md)，按其中的维护流程原位整理，遇到特色组件先向用户确认。

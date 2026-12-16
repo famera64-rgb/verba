@@ -1,5 +1,5 @@
 import { currentOwner, getDb, mapSpeakingMessageRow } from "@/lib/db";
-import { recordPlatformSoeUsage } from "@/lib/ai-usage";
+import { recordPlatformSoeUsage, estimateSoeMicro, reserveUsage, QuotaError } from "@/lib/ai-usage";
 import { compareReading } from "@/lib/read-aloud";
 import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
@@ -510,6 +510,18 @@ export async function POST(request: NextRequest) {
       console.warn("[speaking.pronunciation]", JSON.stringify({ stage: "config", reason: "missing_app_id" }));
     }
 
+    const seconds=Math.max(1,Math.round(Buffer.byteLength(body.audioBase64||"", "base64")/32000));
+    const owner=currentOwner();
+    let hold:ReturnType<typeof reserveUsage>|undefined;
+    if(body.audioBase64 && process.env.TENCENT_SOE_SECRET_ID && process.env.TENCENT_SOE_SECRET_KEY){
+      try {hold=reserveUsage(owner,"soe",estimateSoeMicro(seconds));}
+      catch(e){
+        const result=alignWords(refText,transcript);
+        result.notice=e instanceof QuotaError?e.message:"评测暂不可用，仅核对文字";
+        return respond(result);
+      }
+    }
+    try {
     // 1. Try Tencent Cloud SOE-New (WebSocket) if AppID & audio are available
     if (body.audioBase64 && process.env.TENCENT_SOE_APP_ID?.trim()) {
       try {
@@ -518,8 +530,7 @@ export async function POST(request: NextRequest) {
           audioBase64: body.audioBase64,
         });
         if (soeNewResult) {
-          const seconds = Math.max(1, Math.round(Buffer.byteLength(body.audioBase64, "base64") / 32000));
-          recordPlatformSoeUsage(currentOwner(), seconds);
+          hold?.settle(()=>recordPlatformSoeUsage(owner, seconds));
           return respond(soeNewResult);
         }
       } catch {
@@ -536,8 +547,7 @@ export async function POST(request: NextRequest) {
           voiceFileType: body.voiceFileType ?? 2,
         });
         if (soeResult) {
-          const seconds = Math.max(1, Math.round(Buffer.byteLength(body.audioBase64, "base64") / 32000));
-          recordPlatformSoeUsage(currentOwner(), seconds);
+          hold?.settle(()=>recordPlatformSoeUsage(owner, seconds));
           return respond(soeResult);
         }
       } catch {
@@ -548,5 +558,6 @@ export async function POST(request: NextRequest) {
 
     const fallback = alignWords(refText, transcript);
     return respond(fallback);
+    } finally {hold?.settle();}
   });
 }

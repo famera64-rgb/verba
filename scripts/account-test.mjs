@@ -120,6 +120,13 @@ try {
       .prepare("INSERT INTO stardict VALUES(?,?,?,?,1,1,1,'')")
       .run(word, word, "n. " + word, word === "art" ? "s:arts" : word === "go" ? "p:went" : "");
   }
+  for(const [word,zh,exchange] of [
+    ["maintain","vt. 保持","d:maintained/i:maintaining/p:maintained/3:maintains"],
+    ["maintains","v. 保持","0:maintain/1:3"],["maintaining","[化] 维护","0:maintain/1:i"],
+    ["maintained","a. 被保持的","0:maintain/1:dp/p:maintained/d:maintained"],
+    ["see","v. 看见","p:saw"],["saw","n. 锯子","0:see/1:p/i:sawing/s:saws"],
+    ["run","v. 跑","i:running"],["running","n. 赛跑","0:run/1:i/s:runnings"]
+  ]) dictionary.prepare("INSERT INTO stardict VALUES(?,?,?,?,1,1,1,'')").run(word,word,zh,exchange);
   dictionary.close();
   await assert.rejects(start(""), /VERBA_AUTH_SECRET/);
   await start();
@@ -286,8 +293,37 @@ try {
   const demo = (await (await request("/api/articles/generate", b, { demoMode: true, words: [] })).json())
     .article;
   assert.equal(demo.translation.paragraphs.flat().length, 5);
+  const getNote = async (word,account=b) => (await request("/api/word-notes?word="+encodeURIComponent(word),account)).json();
+  const putNote = (note,account=b) => request("/api/word-notes",account,note,{},"PUT");
+  const blank = await getNote("maintains");
+  assert.equal(blank.word,"maintain");
+  assert.equal((await getNote("maintaining")).word,"maintain");
+  assert.equal((await getNote("saw")).word,"saw");
+  assert.equal((await getNote("running")).word,"running");
+  const noteBody={...blank,body:"only-me-测试",quote:"I maintain the garden."};
+  const storedNote=await (await putNote(noteBody)).json();
+  assert.ok(storedNote.revision);
+  assert.equal((await getNote("Maintain")).body,noteBody.body);
+  assert.equal((await getNote("maintained")).quote,noteBody.quote);
+  assert.equal((await getNote("maintain",a)).body,"");
+  assert.equal((await putNote(noteBody)).status,409);
+  assert.equal((await putNote({...storedNote,body:"x".repeat(2001)})).status,400);
+  assert.equal(JSON.stringify(await search("maintain",b)).includes("only-me"),false);
   const backup = await (await request("/api/backup", b)).json();
+  assert.equal(backup.word_notes.length,1);
   const restore = (data) => request("/api/backup", b, data, { "X-Restore": "replace" });
+  const withoutNotes=structuredClone(backup);
+  delete withoutNotes.word_notes;
+  assert.equal((await restore(withoutNotes)).status,200);
+  assert.equal((await getNote("maintain")).revision,storedNote.revision);
+  assert.equal((await restore({...backup,word_notes:[...backup.word_notes,...backup.word_notes]})).status,400);
+  assert.equal((await putNote({...storedNote,body:"",quote:""})).status,200);
+  assert.equal((await getNote("maintain")).body,"");
+  assert.equal((await putNote(noteBody)).status,409);
+  assert.equal((await restore(backup)).status,200);
+  assert.equal((await getNote("maintain")).body,noteBody.body);
+  assert.equal((await putNote(storedNote)).status,409);
+  console.log("PASS word notes: privacy, lemma, conflict, delete, restore");
   assert.equal((await restore({ ...backup, preferences: {} })).status, 400);
   assert.equal((await request(replacement.audioUrl, b)).status, 200);
   const crossAccount = structuredClone(backup);
@@ -410,6 +446,31 @@ try {
   assert.equal((await (await request("/api/auth/me", a)).json()).user.canManageModels, false);
   assert.equal((await request(adminEndpoint, a)).status, 403);
   assert.equal((await request(adminEndpoint, admin)).status, 200);
+  const lex = "/api/admin/lexicon";
+  const ref = "/api/vocab/reference?word=maintain";
+  assert.equal((await request(lex, a)).status, 403);
+  assert.equal((await put(lex, b, {})).status, 403);
+  const summary = await (await request(lex, admin)).json();
+  assert.equal(summary.stats.total, 15116);
+  assert.equal((await (await request(lex+"?pilot=1", admin)).json()).stats.total,100);
+  const { item, release } = await (await request(lex+"?word=maintain",admin)).json();
+  assert.equal(item.review,null);
+  assert.deepEqual(item.plan.filter(s=>s.examples.length).map(s=>[s.gloss,s.examples[0].difficulty]),
+    [["维持，保持","advanced"],["保养，维修","basic"]]);
+  assert.equal((await (await request(ref,b)).json()).content,null);
+  const choice = {word:item.word,release,updated:0,sense:item.senses[0].id,phrases:[],zh:"测试统一词义"};
+  assert.equal((await put(lex,admin,{...choice,phrases:["unknown"]})).status,400);
+  const published = await (await put(lex,admin,choice)).json();
+  assert.equal((await search("maintain",b))[0].meaningZh,choice.zh);
+  assert.equal((await (await request("/api/vocab/lookup",a,{word:"maintain"})).json()).entry.meaningZh,choice.zh);
+  const visible = await (await request(ref,b)).json();
+  assert.equal(visible.content.definition,item.senses[0].definition);
+  assert.equal(JSON.stringify(visible).includes("oewn"),false);
+  assert.equal((await put(lex,admin,choice)).status,409);
+  assert.equal((await put(lex,admin,{...choice,updated:published.item.review.updated,sense:"",zh:""})).status,200);
+  assert.equal((await search("maintain",b))[0].meaningZh,item.standard);
+  assert.equal((await (await request(ref,b)).json()).content,null);
+  console.log("PASS lexicon permissions, publishing, version conflicts and withdrawal");
   const mockSecret = randomUUID();
   assert.equal((await request("/api/admin/live", a)).status, 403);
   assert.equal((await put("/api/admin/live", b, {})).status, 403);

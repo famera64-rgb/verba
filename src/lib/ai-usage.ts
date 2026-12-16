@@ -5,16 +5,21 @@ import { ledger as liveLedger } from "./live-settings";
 const QUOTA_KEY = "ai_quota_v1";
 
 export type QuotaConfig = {
+  textEnabled:boolean;
   dailyTokenLimit: number; // 0 = unlimited for regular users
   dailyBudgetYuan: number; // 0 = unlimited site-wide daily budget
+  exemptBudget: boolean;
+  soeDaily: number;
+  avatarDaily: number;
   exemptAdmins: boolean;
   overrides: Record<string, number>; // userId -> -1 unlimited, 0 paused, >0 custom daily token limit
 };
 
 export const DEFAULT_QUOTA_CONFIG: QuotaConfig = {
+  textEnabled:true,
   dailyTokenLimit: 150000,
   dailyBudgetYuan: 20,
-  exemptAdmins: true,
+  exemptAdmins: true, exemptBudget:false, soeDaily:-1, avatarDaily:-1,
   overrides: {},
 };
 
@@ -86,9 +91,14 @@ export function estimateSoeMicro(durationSeconds: number): number {
   return Math.max(3000, Math.ceil(sec * 400));
 }
 
+const preparedLedgers = new WeakSet<ReturnType<typeof getAuthDb>>();
 export function usageLedger() {
+  const current=getAuthDb();
+  if(preparedLedgers.has(current))return current;
   const db = liveLedger();
   db.exec(`
+    CREATE TABLE IF NOT EXISTS ai_holds(id INTEGER PRIMARY KEY AUTOINCREMENT,day TEXT,account INTEGER,service TEXT,micro INTEGER,tokens INTEGER,expires INTEGER);
+    CREATE INDEX IF NOT EXISTS ai_hold_expiry ON ai_holds(expires);
     CREATE TABLE IF NOT EXISTS ai_usage_daily (
       account INTEGER NOT NULL,
       day TEXT NOT NULL,
@@ -102,7 +112,10 @@ export function usageLedger() {
       PRIMARY KEY (account, day, service, model)
     );
     CREATE INDEX IF NOT EXISTS idx_ai_usage_day ON ai_usage_daily(day);
+    CREATE INDEX IF NOT EXISTS idx_live_day ON live_usage(day);
+    CREATE INDEX IF NOT EXISTS idx_asr_day ON asr_usage(day);
   `);
+  preparedLedgers.add(db);
   return db;
 }
 
@@ -133,6 +146,10 @@ export function getQuotaConfig(): QuotaConfig {
         parsed.dailyBudgetYuan <= 10000
           ? parsed.dailyBudgetYuan
           : DEFAULT_QUOTA_CONFIG.dailyBudgetYuan,
+      textEnabled:parsed.textEnabled??true,
+      exemptBudget: parsed.exemptBudget ?? (parsed.exemptAdmins ?? true),
+      soeDaily: parsed.soeDaily ?? -1,
+      avatarDaily: parsed.avatarDaily ?? -1,
       exemptAdmins: typeof parsed.exemptAdmins === "boolean" ? parsed.exemptAdmins : true,
       overrides,
     };
@@ -143,6 +160,12 @@ export function getQuotaConfig(): QuotaConfig {
 
 export function saveQuotaConfig(input: Partial<QuotaConfig>): QuotaConfig {
   const prev = getQuotaConfig();
+  for(const field of ["dailyTokenLimit","dailyBudgetYuan","soeDaily","avatarDaily"] as const)
+    if(input[field]!==undefined && typeof input[field]!=="number")throw Error("请填写完整的数值");
+  for(const field of ["exemptAdmins","exemptBudget","textEnabled"] as const)
+    if(input[field]!==undefined && typeof input[field]!=="boolean")throw Error("豁免设置无效");
+  const soeDaily=input.soeDaily??prev.soeDaily, avatarDaily=input.avatarDaily??prev.avatarDaily;
+  if([soeDaily,avatarDaily].some(n=>!Number.isSafeInteger(n)||n< -1||n>1000000))throw Error("服务次数无效");
   const dailyTokenLimit =
     input.dailyTokenLimit !== undefined ? Number(input.dailyTokenLimit) : prev.dailyTokenLimit;
   const dailyBudgetYuan =
@@ -155,7 +178,7 @@ export function saveQuotaConfig(input: Partial<QuotaConfig>): QuotaConfig {
     dailyTokenLimit < 0 ||
     dailyTokenLimit > 50000000 ||
     !Number.isFinite(dailyBudgetYuan) ||
-    dailyBudgetYuan < 0 ||
+    (dailyBudgetYuan>0 && dailyBudgetYuan<.01) || dailyBudgetYuan < 0 ||
     dailyBudgetYuan > 10000
   ) {
     throw new Error("限额参数超出合理范围");
@@ -168,6 +191,7 @@ export function saveQuotaConfig(input: Partial<QuotaConfig>): QuotaConfig {
       if (v === null || v === undefined) {
         delete overrides[k];
       } else {
+        if(typeof v!=="number")throw Error("单账号限额无效");
         const n = Number(v);
         if (!Number.isInteger(n) || n < -1 || n > 50000000) {
           throw new Error("单账号限额无效");
@@ -178,9 +202,10 @@ export function saveQuotaConfig(input: Partial<QuotaConfig>): QuotaConfig {
   }
 
   const next: QuotaConfig = {
+    textEnabled:input.textEnabled??prev.textEnabled,
     dailyTokenLimit,
     dailyBudgetYuan: Math.round(dailyBudgetYuan * 100) / 100,
-    exemptAdmins,
+    exemptAdmins, exemptBudget:input.exemptBudget??prev.exemptBudget, soeDaily, avatarDaily,
     overrides,
   };
   getAuthDb()
@@ -205,8 +230,9 @@ export function effectiveTokenLimitForAccount(accountId: number, cfg: QuotaConfi
   return cfg.dailyTokenLimit > 0 ? cfg.dailyTokenLimit : null;
 }
 
-export function checkLlmQuota(accountId: number): { allowed: boolean; reason?: string } {
+export function checkLlmQuota(accountId: number, requested=0, micro=0): { allowed: boolean; reason?: string } {
   const cfg = getQuotaConfig();
+  if(!cfg.textEnabled)return {allowed:false,reason:"文字 AI 已暂停，请联系管理员。"};
   const db = usageLedger();
   const day = liveDay();
   const limit = effectiveTokenLimitForAccount(accountId, cfg);
@@ -222,6 +248,8 @@ export function checkLlmQuota(accountId: number): { allowed: boolean; reason?: s
       )
       .get(accountId, day) as { tokens?: number } | undefined;
     const used = Number(row?.tokens ?? 0);
+    const held=Number(db.prepare("SELECT COALESCE(SUM(tokens),0) n FROM ai_holds WHERE day=? AND account=? AND expires>?").get(day,accountId,Date.now())?.n);
+    if(used<limit && used+held+requested>limit)return {allowed:false,reason:"今日剩余文字额度不足，请缩短内容或等待其他任务完成。"};
     if (used >= limit) {
       return {
         allowed: false,
@@ -230,42 +258,92 @@ export function checkLlmQuota(accountId: number): { allowed: boolean; reason?: s
     }
   }
 
-  if (cfg.dailyBudgetYuan > 0 && !(cfg.exemptAdmins && isModelAdminAccount(accountId))) {
-    const aiMicro = Number(
-      (
-        db
-          .prepare("SELECT COALESCE(SUM(micro), 0) AS m FROM ai_usage_daily WHERE day=?")
-          .get(day) as { m?: number } | undefined
-      )?.m ?? 0,
-    );
-    const liveMicro = Number(
-      (
-        db.prepare("SELECT COALESCE(SUM(micro), 0) AS m FROM live_usage WHERE day=?").get(day) as
-          | { m?: number }
-          | undefined
-      )?.m ?? 0,
-    );
-    const asrMicro = Number(
-      (
-        db.prepare("SELECT COALESCE(SUM(micro), 0) AS m FROM asr_usage WHERE day=?").get(day) as
-          | { m?: number }
-          | undefined
-      )?.m ?? 0,
-    );
-    if (aiMicro + liveMicro + asrMicro >= cfg.dailyBudgetYuan * 1e6) {
-      return {
-        allowed: false,
-        reason: "全站今日 AI 体验预算已达上限，明日 0 点自动恢复。",
-      };
-    }
+  try { checkBudget(accountId,cfg,micro,day); } catch(e) {
+    if(e instanceof QuotaError)return {allowed:false,reason:e.message};
+    throw e;
   }
+  return {allowed:true};
+}
 
-  return { allowed: true };
+export type Meter = "llm" | "live" | "asr" | "soe" | "avatar";
+export class QuotaError extends Error {}
+
+function checkBudget(account:number, cfg:QuotaConfig, micro:number, day:string) {
+  if(!cfg.dailyBudgetYuan || (cfg.exemptBudget && isModelAdminAccount(account))) return;
+  const db=usageLedger();
+  const row=db.prepare(`SELECT
+    COALESCE((SELECT SUM(micro) FROM ai_usage_daily WHERE day=?),0)+
+    COALESCE((SELECT SUM(micro) FROM live_usage WHERE day=?),0)+
+    COALESCE((SELECT SUM(micro) FROM asr_usage WHERE day=?),0)+
+    COALESCE((SELECT SUM(micro) FROM ai_holds WHERE day=? AND expires>?),0) AS spent`)
+    .get(day,day,day,day,Date.now())!;
+  if(Number(row.spent)+micro>Math.round(cfg.dailyBudgetYuan*1e6) || Number(row.spent)>=Math.round(cfg.dailyBudgetYuan*1e6))
+    throw new QuotaError("全站今日 AI 预算不足，请稍后重试或联系管理员。");
+}
+
+// Short synchronous transactions only. No network work inside the write lock.
+function atomic<T>(work:()=>T):T {
+  const db=usageLedger();
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    const value=work();
+    db.exec("COMMIT");
+    return value;
+  } catch(error) { db.exec("ROLLBACK"); throw error; }
+}
+
+export function reserveUsage(account:number, service:Meter, micro:number, tokens=0) {
+  const day=liveDay();
+  const db=usageLedger();
+  const id=atomic(()=>{
+    const cfg=getQuotaConfig();
+    db.prepare("DELETE FROM ai_holds WHERE expires<=?").run(Date.now());
+    if(service==="llm"){
+      const result=checkLlmQuota(account,tokens,micro);
+      if(!result.allowed) throw new QuotaError(result.reason);
+    }
+    if(service==="soe"||service==="avatar"){
+      const cap=service==="soe"?cfg.soeDaily:cfg.avatarDaily;
+      const row=db.prepare(`SELECT COALESCE((SELECT SUM(calls) FROM ai_usage_daily WHERE day=? AND account=? AND service=?),0)
+        +(SELECT COUNT(*) FROM ai_holds WHERE day=? AND account=? AND service=?) AS n`).get(day,account,service,day,account,service)!;
+      if(cap>=0 && Number(row.n)>=cap) throw new QuotaError(service==="soe"?"今日发音评测不可用，已切换文字核对":"今日数字人额度不可用");
+    }
+    if(service!=="llm")checkBudget(account,cfg,micro,day);
+    return db.prepare("INSERT INTO ai_holds(day,account,service,micro,tokens,expires) VALUES(?,?,?,?,?,?)")
+      .run(day,account,service,micro,tokens,Date.now()+300000).lastInsertRowid;
+  });
+  let released=false;
+  return {
+    settle(write?:()=>void){
+      if(released)return;
+      atomic(()=>{
+        db.prepare("DELETE FROM ai_holds WHERE id=?").run(id);
+        write?.();
+      });
+      released=true;
+    },
+    // Recheck long-running sessions against the latest policy.
+    renew(amount:number){
+      if(released || day!==liveDay())throw new QuotaError("本次服务已结束，请重新连接");
+      atomic(()=>{
+        if(!db.prepare("UPDATE ai_holds SET micro=0 WHERE id=?").run(id).changes)
+          throw new QuotaError("本次服务已过期");
+        checkBudget(account,getQuotaConfig(),amount,day);
+        db.prepare("UPDATE ai_holds SET micro=?,expires=? WHERE id=?").run(amount,Date.now()+300000,id);
+      });
+    }
+  };
+}
+
+export function recordAvatar(account:number){
+  usageLedger().prepare(`INSERT INTO ai_usage_daily(account,day,service,model,calls)
+    VALUES(?,?,'avatar','simli',1) ON CONFLICT(account,day,service,model) DO UPDATE SET calls=calls+1`).run(account,liveDay());
 }
 
 export function recordPlatformLlmUsage(
   accountId: number,
   params: {
+    estimated?: boolean;
     provider: string;
     model: string;
     promptTokens: number;
@@ -276,7 +354,7 @@ export function recordPlatformLlmUsage(
   try {
     const db = usageLedger();
     const day = liveDay();
-    const modelKey = `${params.provider}/${params.model}`;
+    const modelKey = `${params.provider}/${params.model}${params.estimated?" (估算用量)":""}`;
     const micro = estimateLlmMicro(
       params.model,
       params.promptTokens,
@@ -301,8 +379,9 @@ export function recordPlatformLlmUsage(
       Math.max(0, Math.round(params.cachedTokens)),
       micro,
     );
-  } catch {
-    // Never break user request on ledger write failure
+  } catch (error) {
+    console.error("[ai.usage] llm write failed");
+    throw error;
   }
 }
 
@@ -320,8 +399,9 @@ export function recordPlatformSoeUsage(accountId: number, durationSeconds: numbe
          input_units = input_units + excluded.input_units,
          micro = micro + excluded.micro`,
     ).run(accountId, day, sec, micro);
-  } catch {
-    // ignore ledger errors
+  } catch (error) {
+    console.error("[ai.usage] soe write failed");
+    throw error;
   }
 }
 
@@ -463,7 +543,7 @@ export function getAdminUsageSummary(range: UsageRange = "today") {
 
   type ServiceSummary = {
     key: string;
-    service: "llm" | "live" | "asr" | "soe";
+    service: "llm" | "live" | "asr" | "soe" | "avatar";
     label: string;
     calls: number;
     units: number;
@@ -523,6 +603,8 @@ export function getAdminUsageSummary(range: UsageRange = "today") {
       totals.cachedTokens += cached;
       totals.llmCalls += calls;
       addService(`llm:${r.model}`, "llm", r.model, calls, tokens, "Tokens", micro);
+    } else if(r.service==="avatar"){
+      addService("avatar:simli","avatar","数字人凭证（费用未计）",calls,calls,"次",0);
     } else if (r.service === "soe") {
       acc.soeCalls += calls;
       totals.soeCalls += calls;

@@ -3,6 +3,7 @@
 import { taskKind } from "./tasks";
 
 let account: number | null = null;
+export function accountId(){return account}
 export function bindAccount(id: number) {
   account = id;
 }

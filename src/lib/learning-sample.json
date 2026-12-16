@@ -1,0 +1,1202 @@
+{
+  "book": {
+    "uk": "/bʊk/",
+    "us": "/bʊk/",
+    "basic": {
+      "en": "I left my book on the bus.",
+      "zh": "我把书落在公交车上了。"
+    },
+    "advanced": {
+      "en": "Could you book a table by the window for our anniversary dinner?",
+      "zh": "能帮我们预订一张靠窗的桌子，庆祝结婚纪念日吗？"
+    }
+  },
+  "water": {
+    "uk": "/ˈwɔːtə/",
+    "us": "/ˈwɑːtər/",
+    "basic": {
+      "en": "May I have some water, please?",
+      "zh": "请给我点水好吗？"
+    },
+    "advanced": {
+      "en": "Could you water the plants while I'm away at the conference next week?",
+      "zh": "下周我去开会时，你能帮忙浇花吗？"
+    }
+  },
+  "friend": {
+    "uk": "/frend/",
+    "us": "/frend/",
+    "basic": {
+      "en": "My best friend lives next door.",
+      "zh": "我最好的朋友住在隔壁。"
+    },
+    "advanced": {
+      "en": "An old friend put me in touch with a local language teacher.",
+      "zh": "一位老朋友帮我联系上了当地的一位语言老师。"
+    }
+  },
+  "family": {
+    "uk": "/ˈfæməli/",
+    "us": "/ˈfæməli/",
+    "basic": {
+      "en": "My family eats dinner together on Sundays.",
+      "zh": "我们一家人每周日一起吃晚饭。"
+    },
+    "advanced": {
+      "en": "The bakery has been in the same family for over a century.",
+      "zh": "这家面包店由同一个家族经营了一百多年。"
+    }
+  },
+  "school": {
+    "uk": "/skuːl/",
+    "us": "/skuːl/",
+    "basic": {
+      "en": "We walk to school every morning.",
+      "zh": "我们每天早上步行上学。"
+    },
+    "advanced": {
+      "en": "The school has opened its library to local residents on Saturday mornings.",
+      "zh": "学校每周六上午向附近居民开放图书馆。"
+    }
+  },
+  "home": {
+    "uk": "/həʊm/",
+    "us": "/hoʊm/",
+    "basic": {
+      "en": "Let's go home before it gets dark.",
+      "zh": "我们趁天黑前回家吧。"
+    },
+    "advanced": {
+      "en": "After several months abroad, I finally felt at home in the city.",
+      "zh": "在国外生活了几个月后，我终于在这座城市找到了归属感。"
+    }
+  },
+  "time": {
+    "uk": "/taɪm/",
+    "us": "/taɪm/",
+    "basic": {
+      "en": "What time does the train leave?",
+      "zh": "火车几点开？"
+    },
+    "advanced": {
+      "en": "By the time we reached the platform, the last train had already left.",
+      "zh": "我们到站台时，末班车已经开走了。"
+    }
+  },
+  "work": {
+    "uk": "/wɜːk/",
+    "us": "/wɝːk/",
+    "basic": {
+      "en": "Does this old camera still work?",
+      "zh": "这台旧相机还能用吗？"
+    },
+    "advanced": {
+      "en": "We need to work out how much the repairs will actually cost.",
+      "zh": "我们得算出维修到底要花多少钱。"
+    }
+  },
+  "help": {
+    "uk": "/help/",
+    "us": "/help/",
+    "basic": {
+      "en": "Can you help me carry this box?",
+      "zh": "你能帮我搬这个箱子吗？"
+    },
+    "advanced": {
+      "en": "A few minutes of practice each day can help you build confidence.",
+      "zh": "每天练习几分钟就能帮你建立信心。"
+    }
+  },
+  "learn": {
+    "uk": "/lɜːn/",
+    "us": "/lɝːn/",
+    "basic": {
+      "en": "I want to learn how to swim.",
+      "zh": "我想学游泳。"
+    },
+    "advanced": {
+      "en": "You can learn a lot about a place by visiting its markets.",
+      "zh": "逛逛当地的市场，你就能对一个地方有很多了解。"
+    }
+  },
+  "food": {
+    "uk": "/fuːd/",
+    "us": "/fuːd/",
+    "basic": {
+      "en": "The food smells good in here.",
+      "zh": "这里的饭菜闻起来真香。"
+    },
+    "advanced": {
+      "en": "The volunteers collected enough food to feed every family in the village.",
+      "zh": "志愿者募集的食物足够村里每户人家吃。"
+    }
+  },
+  "train": {
+    "uk": "/treɪn/",
+    "us": "/treɪn/",
+    "basic": {
+      "en": "We caught the last train home.",
+      "zh": "我们赶上了回家的末班火车。"
+    },
+    "advanced": {
+      "en": "It takes several months to train a guide dog for city streets.",
+      "zh": "训练一只导盲犬适应城市街道需要几个月。"
+    }
+  },
+  "happy": {
+    "uk": "/ˈhæpi/",
+    "us": "/ˈhæpi/",
+    "basic": {
+      "en": "I'm happy to see you again.",
+      "zh": "很高兴再次见到你。"
+    },
+    "advanced": {
+      "en": "I'd be happy to look over your application before you submit it.",
+      "zh": "我很乐意在你提交申请前帮你检查一下。"
+    }
+  },
+  "small": {
+    "uk": "/smɔːl/",
+    "us": "/smɔːl/",
+    "basic": {
+      "en": "We live in a small town.",
+      "zh": "我们住在一座小镇上。"
+    },
+    "advanced": {
+      "en": "Even a small change in temperature can affect how quickly the dough rises.",
+      "zh": "即使温度只有细微变化，也会影响面团发酵的速度。"
+    }
+  },
+  "morning": {
+    "uk": "/ˈmɔːnɪŋ/",
+    "us": "/ˈmɔːrnɪŋ/",
+    "basic": {
+      "en": "See you tomorrow morning at eight.",
+      "zh": "明天早上八点见。"
+    },
+    "advanced": {
+      "en": "I spent the entire morning looking for a receipt I'd already thrown away.",
+      "zh": "我花了一上午找一张早就被我扔掉的收据。"
+    }
+  },
+  "coffee": {
+    "uk": "/ˈkɒfi/",
+    "us": "/ˈkɔːfi/",
+    "basic": {
+      "en": "Would you like a cup of coffee?",
+      "zh": "你想喝杯咖啡吗？"
+    },
+    "advanced": {
+      "en": "Let's catch up over coffee when you're back from your business trip.",
+      "zh": "等你出差回来，我们喝杯咖啡聊聊近况吧。"
+    }
+  },
+  "answer": {
+    "uk": "/ˈɑːnsə/",
+    "us": "/ˈænsər/",
+    "basic": {
+      "en": "I don't know the answer yet.",
+      "zh": "我还不知道答案。"
+    },
+    "advanced": {
+      "en": "The report raises an important question that nobody seems able to answer.",
+      "zh": "报告提出了一个似乎没人能回答的重要问题。"
+    }
+  },
+  "travel": {
+    "uk": "/ˈtrævəl/",
+    "us": "/ˈtrævəl/",
+    "basic": {
+      "en": "I often travel by train.",
+      "zh": "我经常坐火车出行。"
+    },
+    "advanced": {
+      "en": "Flexible working hours allow us to travel outside the busiest holiday periods.",
+      "zh": "灵活的工时让我们能避开假期高峰出行。"
+    }
+  },
+  "better": {
+    "uk": "/ˈbetə/",
+    "us": "/ˈbetər/",
+    "basic": {
+      "en": "I feel much better today.",
+      "zh": "我今天感觉好多了。"
+    },
+    "advanced": {
+      "en": "We'd better leave early in case the roads are icy tomorrow morning.",
+      "zh": "明早路面可能结冰，我们最好早点出发。"
+    }
+  },
+  "open": {
+    "uk": "/ˈəʊpən/",
+    "us": "/ˈoʊpən/",
+    "basic": {
+      "en": "Please open the window a little.",
+      "zh": "请把窗户打开一点。"
+    },
+    "advanced": {
+      "en": "The committee is open to suggestions about how to improve the service.",
+      "zh": "委员会愿意听取有关改善服务的建议。"
+    }
+  },
+  "choose": {
+    "uk": "/tʃuːz/",
+    "us": "/tʃuːz/",
+    "basic": {
+      "en": "You can choose any seat you like.",
+      "zh": "你喜欢哪个座位就选哪个。"
+    },
+    "advanced": {
+      "en": "Applicants can choose whether to attend the interview online or in person.",
+      "zh": "申请人可以选择线上或现场面试。"
+    }
+  },
+  "borrow": {
+    "uk": "/ˈbɒrəʊ/",
+    "us": "/ˈbɑːroʊ/",
+    "basic": {
+      "en": "Can I borrow your pencil for a minute?",
+      "zh": "我能借用一下你的铅笔吗？"
+    },
+    "advanced": {
+      "en": "Members can borrow up to ten books at a time from either branch.",
+      "zh": "会员在任一分馆每次最多可以借十本书。"
+    }
+  },
+  "enough": {
+    "uk": "/ɪˈnʌf/",
+    "us": "/ɪˈnʌf/",
+    "basic": {
+      "en": "Do we have enough milk for breakfast?",
+      "zh": "早餐的牛奶够吗？"
+    },
+    "advanced": {
+      "en": "The opening was just wide enough for us to squeeze through sideways.",
+      "zh": "开口的宽度刚好够我们侧身挤过去。"
+    }
+  },
+  "practice": {
+    "uk": "/ˈpræktɪs/",
+    "us": "/ˈpræktɪs/",
+    "basic": {
+      "en": "I have piano practice after school.",
+      "zh": "我放学后要练钢琴。"
+    },
+    "advanced": {
+      "en": "The workshop gave us a chance to put the theory into practice.",
+      "zh": "这次工作坊让我们有机会把理论付诸实践。"
+    }
+  },
+  "improve": {
+    "uk": "/ɪmˈpruːv/",
+    "us": "/ɪmˈpruːv/",
+    "basic": {
+      "en": "How can I improve my English?",
+      "zh": "我怎样才能提高英语水平？"
+    },
+    "advanced": {
+      "en": "The team redesigned the entrance to improve access for people using wheelchairs.",
+      "zh": "团队重新设计了入口，方便轮椅使用者通行。"
+    }
+  },
+  "decide": {
+    "uk": "/dɪˈsaɪd/",
+    "us": "/dɪˈsaɪd/",
+    "basic": {
+      "en": "We can decide after lunch.",
+      "zh": "我们可以午饭后再决定。"
+    },
+    "advanced": {
+      "en": "Before you decide which course to take, ask to see a sample lesson.",
+      "zh": "决定选哪门课之前，可以先要求试听一节。"
+    }
+  },
+  "prepare": {
+    "uk": "/prɪˈpeə/",
+    "us": "/prɪˈper/",
+    "basic": {
+      "en": "I'll prepare some snacks for the trip.",
+      "zh": "我会为旅途准备一些零食。"
+    },
+    "advanced": {
+      "en": "Nothing could prepare me for the silence that followed my announcement.",
+      "zh": "宣布消息后的一片沉默让我始料未及。"
+    }
+  },
+  "traffic": {
+    "uk": "/ˈtræfɪk/",
+    "us": "/ˈtræfɪk/",
+    "basic": {
+      "en": "The traffic is heavy this morning.",
+      "zh": "今天早上很堵车。"
+    },
+    "advanced": {
+      "en": "Closing the bridge temporarily diverted traffic through several quiet residential streets.",
+      "zh": "大桥临时封闭，车流被引到了几条安静的住宅区街道上。"
+    }
+  },
+  "weather": {
+    "uk": "/ˈweðə/",
+    "us": "/ˈweðər/",
+    "basic": {
+      "en": "What's the weather like today?",
+      "zh": "今天天气怎么样？"
+    },
+    "advanced": {
+      "en": "The outdoor concert will go ahead as planned if the weather holds.",
+      "zh": "如果天气继续这么好，露天音乐会将如期举行。"
+    }
+  },
+  "enjoy": {
+    "uk": "/ɪnˈdʒɔɪ/",
+    "us": "/ɪnˈdʒɔɪ/",
+    "basic": {
+      "en": "Did you enjoy the movie last night?",
+      "zh": "你喜欢昨晚那部电影吗？"
+    },
+    "advanced": {
+      "en": "What I enjoy most about teaching is seeing students become independent learners.",
+      "zh": "教书最让我开心的事是看到学生学会自主学习。"
+    }
+  },
+  "chance": {
+    "uk": "/tʃɑːns/",
+    "us": "/tʃæns/",
+    "basic": {
+      "en": "Give me one more chance, please.",
+      "zh": "请再给我一次机会。"
+    },
+    "advanced": {
+      "en": "I came across the letter entirely by chance while clearing out the attic.",
+      "zh": "清理阁楼时，我偶然发现了这封信。"
+    }
+  },
+  "safe": {
+    "uk": "/seɪf/",
+    "us": "/seɪf/",
+    "basic": {
+      "en": "Is it safe to swim here?",
+      "zh": "这里游泳安全吗？"
+    },
+    "advanced": {
+      "en": "We kept a copy of the contract in a safe place off site.",
+      "zh": "我们在异地的安全地点保存了一份合同副本。"
+    }
+  },
+  "price": {
+    "uk": "/praɪs/",
+    "us": "/praɪs/",
+    "basic": {
+      "en": "Is breakfast included in the price?",
+      "zh": "这个价格包含早餐吗？"
+    },
+    "advanced": {
+      "en": "The price of fresh vegetables tends to rise after a long dry spell.",
+      "zh": "长时间干旱后，新鲜蔬菜的价格往往会上涨。"
+    }
+  },
+  "change": {
+    "uk": "/tʃeɪndʒ/",
+    "us": "/tʃeɪndʒ/",
+    "basic": {
+      "en": "Can I change my seat?",
+      "zh": "我能换个座位吗？"
+    },
+    "advanced": {
+      "en": "A change in the timetable means we can no longer catch our usual connection.",
+      "zh": "时刻表有变，我们赶不上原来那趟换乘车了。"
+    }
+  },
+  "arrive": {
+    "uk": "/əˈraɪv/",
+    "us": "/əˈraɪv/",
+    "basic": {
+      "en": "What time will you arrive tomorrow?",
+      "zh": "你明天几点到？"
+    },
+    "advanced": {
+      "en": "Guests who arrive before noon can leave their bags at the front desk.",
+      "zh": "中午前抵达的客人可以把行李寄存在前台。"
+    }
+  },
+  "healthy": {
+    "uk": "/ˈhelθi/",
+    "us": "/ˈhelθi/",
+    "basic": {
+      "en": "My sister looks happy and healthy.",
+      "zh": "我妹妹看起来开心又健康。"
+    },
+    "advanced": {
+      "en": "The garden depends on a healthy population of bees and other pollinators.",
+      "zh": "这座花园需要数量充足、状态良好的蜜蜂和其他传粉昆虫。"
+    }
+  },
+  "remember": {
+    "uk": "/rɪˈmembə/",
+    "us": "/rɪˈmembər/",
+    "basic": {
+      "en": "Please remember to lock the door.",
+      "zh": "请记得锁门。"
+    },
+    "advanced": {
+      "en": "I remember feeling nervous the first time I spoke in front of an audience.",
+      "zh": "我记得第一次当众讲话时很紧张。"
+    }
+  },
+  "suggest": {
+    "uk": "/səˈdʒest/",
+    "us": "/səɡˈdʒest/",
+    "basic": {
+      "en": "Can you suggest a good restaurant?",
+      "zh": "你能推荐一家好餐厅吗？"
+    },
+    "advanced": {
+      "en": "These results suggest that the original sample may have been too small.",
+      "zh": "这些结果表明，最初的样本可能太小了。"
+    }
+  },
+  "share": {
+    "uk": "/ʃeə/",
+    "us": "/ʃer/",
+    "basic": {
+      "en": "Let's share a piece of cake.",
+      "zh": "我们一起吃一块蛋糕吧。"
+    },
+    "advanced": {
+      "en": "The two departments share responsibility for training and supporting new staff members.",
+      "zh": "两个部门共同负责培训和帮助新员工。"
+    }
+  },
+  "schedule": {
+    "uk": "/ˈʃedjuːl/",
+    "us": "/ˈskedʒuːl/",
+    "basic": {
+      "en": "Let me check my schedule first.",
+      "zh": "让我先查一下日程。"
+    },
+    "advanced": {
+      "en": "Despite a shortage of materials, the renovation was completed ahead of schedule.",
+      "zh": "尽管材料短缺，翻修工程还是提前完工了。"
+    }
+  },
+  "achieve": {
+    "uk": "/əˈtʃiːv/",
+    "us": "/əˈtʃiːv/",
+    "basic": {
+      "en": "What do you want to achieve this year?",
+      "zh": "今年你想实现什么目标？"
+    },
+    "advanced": {
+      "en": "The study examines how small teams achieve better results with fewer resources.",
+      "zh": "研究探讨小团队如何用更少的资源取得更好的成果。"
+    }
+  },
+  "advantage": {
+    "uk": "/ədˈvɑːntɪdʒ/",
+    "us": "/ədˈvæntɪdʒ/",
+    "basic": {
+      "en": "Living nearby gives us an advantage.",
+      "zh": "住得近是我们的一个优势。"
+    },
+    "advanced": {
+      "en": "We took advantage of the quiet afternoon to explore the old town.",
+      "zh": "趁着下午人少，我们逛了逛老城区。"
+    }
+  },
+  "apply": {
+    "uk": "/əˈplaɪ/",
+    "us": "/əˈplaɪ/",
+    "basic": {
+      "en": "Can I apply for this job online?",
+      "zh": "我能在网上申请这份工作吗？"
+    },
+    "advanced": {
+      "en": "The same rules apply to everyone, regardless of how long they've worked here.",
+      "zh": "无论在这里工作了多久，所有人都要遵守同样的规定。"
+    }
+  },
+  "avoid": {
+    "uk": "/əˈvɔɪd/",
+    "us": "/əˈvɔɪd/",
+    "basic": {
+      "en": "Let's avoid the busy main road.",
+      "zh": "我们避开车多的主路吧。"
+    },
+    "advanced": {
+      "en": "To avoid repeating the mistake, we added a second check before publication.",
+      "zh": "为了避免重蹈覆辙，我们在发布前增加了一次复核。"
+    }
+  },
+  "balance": {
+    "uk": "/ˈbæləns/",
+    "us": "/ˈbæləns/",
+    "basic": {
+      "en": "I lost my balance on the ice.",
+      "zh": "我在冰上没站稳。"
+    },
+    "advanced": {
+      "en": "It took me years to find a balance between work and family life.",
+      "zh": "我花了好几年才在工作和家庭生活之间找到平衡。"
+    }
+  },
+  "benefit": {
+    "uk": "/ˈbenɪfɪt/",
+    "us": "/ˈbenɪfɪt/",
+    "basic": {
+      "en": "Who will benefit from this plan?",
+      "zh": "谁会从这个计划中受益？"
+    },
+    "advanced": {
+      "en": "One unexpected benefit of cycling to work was getting to know my neighbourhood.",
+      "zh": "骑车上班让我熟悉了周边街区，这是意外的收获。"
+    }
+  },
+  "challenge": {
+    "uk": "/ˈtʃælɪndʒ/",
+    "us": "/ˈtʃælɪndʒ/",
+    "basic": {
+      "en": "Cooking for ten people is a challenge.",
+      "zh": "给十个人做饭是个挑战。"
+    },
+    "advanced": {
+      "en": "The biggest challenge was keeping the project on track when funding ran out.",
+      "zh": "最大的难题是在资金耗尽后让项目继续按计划推进。"
+    }
+  },
+  "community": {
+    "uk": "/kəˈmjuːnəti/",
+    "us": "/kəˈmjuːnəti/",
+    "basic": {
+      "en": "Our community has a new library.",
+      "zh": "我们社区有了一座新图书馆。"
+    },
+    "advanced": {
+      "en": "The campaign drew support from across the community, including several local businesses.",
+      "zh": "这次活动得到了社区各方的支持，包括几家当地企业。"
+    }
+  },
+  "compare": {
+    "uk": "/kəmˈpeə/",
+    "us": "/kəmˈper/",
+    "basic": {
+      "en": "Let's compare prices before we buy.",
+      "zh": "买之前我们先比比价吧。"
+    },
+    "advanced": {
+      "en": "It's difficult to compare the two studies because they used different methods.",
+      "zh": "这两项研究采用了不同的方法，很难直接比较。"
+    }
+  },
+  "consider": {
+    "uk": "/kənˈsɪdə/",
+    "us": "/kənˈsɪdər/",
+    "basic": {
+      "en": "Would you consider a different date?",
+      "zh": "你愿意考虑换个日期吗？"
+    },
+    "advanced": {
+      "en": "We need to consider how the decision might affect families on low incomes.",
+      "zh": "我们需要考虑这个决定可能对低收入家庭产生的影响。"
+    }
+  },
+  "develop": {
+    "uk": "/dɪˈveləp/",
+    "us": "/dɪˈveləp/",
+    "basic": {
+      "en": "Reading helps children develop their language skills.",
+      "zh": "阅读能培养孩子的语言能力。"
+    },
+    "advanced": {
+      "en": "The company worked with local farmers to develop a more efficient irrigation system.",
+      "zh": "这家公司与当地农民合作开发了效率更高的灌溉系统。"
+    }
+  },
+  "effort": {
+    "uk": "/ˈefət/",
+    "us": "/ˈefərt/",
+    "basic": {
+      "en": "Thanks for all your hard work and effort.",
+      "zh": "谢谢你付出的辛勤劳动和努力。"
+    },
+    "advanced": {
+      "en": "The rescue effort continued through the night despite strong winds and heavy rain.",
+      "zh": "尽管风雨交加，救援工作仍持续了一整夜。"
+    }
+  },
+  "environment": {
+    "uk": "/ɪnˈvaɪrənmənt/",
+    "us": "/ɪnˈvaɪrənmənt/",
+    "basic": {
+      "en": "Plastic waste can harm the environment.",
+      "zh": "塑料垃圾会危害环境。"
+    },
+    "advanced": {
+      "en": "Students are more willing to ask questions in a supportive learning environment.",
+      "zh": "在鼓励和支持他们的学习环境中，学生更愿意提问。"
+    }
+  },
+  "experience": {
+    "uk": "/ɪkˈspɪəriəns/",
+    "us": "/ɪkˈspɪriəns/",
+    "basic": {
+      "en": "Do you have any teaching experience?",
+      "zh": "你有教学经验吗？"
+    },
+    "advanced": {
+      "en": "Living abroad gave me firsthand experience of how language shapes everyday interactions.",
+      "zh": "在国外生活让我亲身体会到语言如何影响日常交流。"
+    }
+  },
+  "impact": {
+    "uk": "/ˈɪmpækt/",
+    "us": "/ˈɪmpækt/",
+    "basic": {
+      "en": "The storm had little impact on us.",
+      "zh": "暴风雨对我们影响不大。"
+    },
+    "advanced": {
+      "en": "Researchers are tracking the long-term impact of air pollution on children's health.",
+      "zh": "研究人员正在跟踪空气污染对儿童健康的长期影响。"
+    }
+  },
+  "increase": {
+    "uk": "/ɪnˈkriːs/",
+    "us": "/ɪnˈkriːs/",
+    "basic": {
+      "en": "Prices may increase again next month.",
+      "zh": "下个月物价可能又要上涨。"
+    },
+    "advanced": {
+      "en": "The museum hopes to increase attendance by offering free admission on Fridays.",
+      "zh": "博物馆希望通过周五免票来增加参观人数。"
+    }
+  },
+  "maintain": {
+    "uk": "/meɪnˈteɪn/",
+    "us": "/meɪnˈteɪn/",
+    "basic": {
+      "en": "These bikes are easy to maintain.",
+      "zh": "这些自行车很容易保养。"
+    },
+    "advanced": {
+      "en": "How do you maintain close friendships when you live thousands of miles apart?",
+      "zh": "相隔几千英里，你们是怎样维持亲密友谊的？"
+    }
+  },
+  "opportunity": {
+    "uk": "/ˌɒpəˈtjuːnəti/",
+    "us": "/ˌɑːpərˈtuːnəti/",
+    "basic": {
+      "en": "This is a great opportunity to learn.",
+      "zh": "这是一个很好的学习机会。"
+    },
+    "advanced": {
+      "en": "The internship gave her an opportunity to work alongside experienced software engineers.",
+      "zh": "这次实习给了她与资深软件工程师共事的机会。"
+    }
+  },
+  "protect": {
+    "uk": "/prəˈtekt/",
+    "us": "/prəˈtekt/",
+    "basic": {
+      "en": "These glasses protect your eyes from dust.",
+      "zh": "这副眼镜能保护眼睛免受灰尘侵扰。"
+    },
+    "advanced": {
+      "en": "The new rules aim to protect tenants from sudden increases in rent.",
+      "zh": "新规定旨在保护租户免受租金突然上涨的影响。"
+    }
+  },
+  "reduce": {
+    "uk": "/rɪˈdjuːs/",
+    "us": "/rɪˈduːs/",
+    "basic": {
+      "en": "We need to reduce food waste.",
+      "zh": "我们需要减少食物浪费。"
+    },
+    "advanced": {
+      "en": "Better insulation could reduce the amount of energy needed to heat older homes.",
+      "zh": "改善隔热性能可以减少老房子供暖所需的能源。"
+    }
+  },
+  "require": {
+    "uk": "/rɪˈkwaɪə/",
+    "us": "/rɪˈkwaɪr/",
+    "basic": {
+      "en": "Does this job require a degree?",
+      "zh": "这份工作要求有学位吗？"
+    },
+    "advanced": {
+      "en": "Some countries require visitors to show proof of insurance before they enter.",
+      "zh": "一些国家要求游客入境前出示保险证明。"
+    }
+  },
+  "research": {
+    "uk": "/rɪˈsɜːtʃ/",
+    "us": "/ˈriːsɝːtʃ/",
+    "basic": {
+      "en": "Her research focuses on sleep.",
+      "zh": "她的研究重点是睡眠。"
+    },
+    "advanced": {
+      "en": "Further research is needed to determine whether the effects last into adulthood.",
+      "zh": "这些影响是否会持续到成年，还需要进一步研究。"
+    }
+  },
+  "resource": {
+    "uk": "/rɪˈzɔːs/",
+    "us": "/ˈriːsɔːrs/",
+    "basic": {
+      "en": "Clean water is a valuable resource.",
+      "zh": "清洁的水是宝贵的资源。"
+    },
+    "advanced": {
+      "en": "The archive is an invaluable resource for anyone studying the history of migration.",
+      "zh": "对于研究移民史的人来说，这座档案馆是极其宝贵的资源。"
+    }
+  },
+  "solution": {
+    "uk": "/səˈluːʃən/",
+    "us": "/səˈluːʃən/",
+    "basic": {
+      "en": "We finally found a simple solution.",
+      "zh": "我们终于找到了一个简单的解决办法。"
+    },
+    "advanced": {
+      "en": "A temporary solution may buy us time while we investigate the underlying cause.",
+      "zh": "临时解决办法可以为我们查明根本原因争取时间。"
+    }
+  },
+  "support": {
+    "uk": "/səˈpɔːt/",
+    "us": "/səˈpɔːrt/",
+    "basic": {
+      "en": "Thank you for your support.",
+      "zh": "谢谢你的支持。"
+    },
+    "advanced": {
+      "en": "The available evidence does little to support the author's central claim.",
+      "zh": "现有证据几乎无法支持作者的核心论点。"
+    }
+  },
+  "technology": {
+    "uk": "/tekˈnɒlədʒi/",
+    "us": "/tekˈnɑːlədʒi/",
+    "basic": {
+      "en": "This technology saves us time.",
+      "zh": "这项技术为我们节省了时间。"
+    },
+    "advanced": {
+      "en": "The hospital adopted new imaging technology to detect signs of disease earlier.",
+      "zh": "医院采用了新的成像技术，以便更早发现疾病迹象。"
+    }
+  },
+  "transport": {
+    "uk": "/ˈtrænspɔːt/",
+    "us": "/ˈtrænspɔːrt/",
+    "basic": {
+      "en": "Public transport is cheap here.",
+      "zh": "这里的公共交通很便宜。"
+    },
+    "advanced": {
+      "en": "Limited access to reliable transport makes it harder for rural residents to find work.",
+      "zh": "农村居民缺乏可靠的交通方式，找工作也就更难。"
+    }
+  },
+  "value": {
+    "uk": "/ˈvæljuː/",
+    "us": "/ˈvæljuː/",
+    "basic": {
+      "en": "I really value your advice.",
+      "zh": "我很重视你的建议。"
+    },
+    "advanced": {
+      "en": "We often underestimate the value of taking a break before making important decisions.",
+      "zh": "我们常常低估了在做重要决定前休息一下的价值。"
+    }
+  },
+  "evidence": {
+    "uk": "/ˈevɪdəns/",
+    "us": "/ˈevɪdəns/",
+    "basic": {
+      "en": "Is there any evidence for that claim?",
+      "zh": "这种说法有证据支持吗？"
+    },
+    "advanced": {
+      "en": "The committee found little evidence that the policy had improved attendance rates.",
+      "zh": "委员会几乎没有找到证据表明这项政策提高了出勤率。"
+    }
+  },
+  "efficient": {
+    "uk": "/ɪˈfɪʃənt/",
+    "us": "/ɪˈfɪʃənt/",
+    "basic": {
+      "en": "This heater is small but efficient.",
+      "zh": "这台取暖器虽小，效率却很高。"
+    },
+    "advanced": {
+      "en": "Planning deliveries by neighbourhood makes much more efficient use of our drivers' time.",
+      "zh": "按街区规划配送能更高效地利用司机的时间。"
+    }
+  },
+  "mitigate": {
+    "uk": "/ˈmɪtɪɡeɪt/",
+    "us": "/ˈmɪtəɡeɪt/",
+    "basic": {
+      "en": "Trees help mitigate the summer heat.",
+      "zh": "树木有助于缓解夏日酷暑。"
+    },
+    "advanced": {
+      "en": "The city restored wetlands to mitigate the risk of flooding during heavy storms.",
+      "zh": "市政府修复了湿地，以降低暴雨期间发生洪水的风险。"
+    }
+  },
+  "sustainable": {
+    "uk": "/səˈsteɪnəbəl/",
+    "us": "/səˈsteɪnəbəl/",
+    "basic": {
+      "en": "Working every weekend isn't sustainable.",
+      "zh": "每个周末都工作是没法长久坚持的。"
+    },
+    "advanced": {
+      "en": "The project needs a sustainable source of funding once the initial grant runs out.",
+      "zh": "首笔拨款用完后，这个项目需要可持续的资金来源。"
+    }
+  },
+  "deplete": {
+    "uk": "/dɪˈpliːt/",
+    "us": "/dɪˈpliːt/",
+    "basic": {
+      "en": "Long trips can deplete our savings.",
+      "zh": "长途旅行可能耗尽我们的积蓄。"
+    },
+    "advanced": {
+      "en": "Growing the same crop year after year can deplete the soil of nutrients.",
+      "zh": "年复一年种植同一种作物可能耗尽土壤中的养分。"
+    }
+  },
+  "exacerbate": {
+    "uk": "/ɪɡˈzæsəbeɪt/",
+    "us": "/ɪɡˈzæsərbeɪt/",
+    "basic": {
+      "en": "Lack of sleep can exacerbate stress.",
+      "zh": "睡眠不足可能加重压力。"
+    },
+    "advanced": {
+      "en": "Cutting bus services could exacerbate the isolation already felt by many older residents.",
+      "zh": "削减公交服务可能加剧许多老年居民已有的孤独感。"
+    }
+  },
+  "biodiversity": {
+    "uk": "/ˌbaɪəʊdaɪˈvɜːsəti/",
+    "us": "/ˌbaɪoʊdaɪˈvɝːsəti/",
+    "basic": {
+      "en": "Local gardens can support biodiversity.",
+      "zh": "当地的花园有助于维持生物多样性。"
+    },
+    "advanced": {
+      "en": "The survey revealed a sharp decline in biodiversity along heavily developed stretches of coastline.",
+      "zh": "调查发现，开发密集的沿海地带生物多样性急剧下降。"
+    }
+  },
+  "resilient": {
+    "uk": "/rɪˈzɪliənt/",
+    "us": "/rɪˈzɪliənt/",
+    "basic": {
+      "en": "These plants are surprisingly resilient.",
+      "zh": "这些植物的生命力强得出人意料。"
+    },
+    "advanced": {
+      "en": "A wider range of suppliers would make the business more resilient to disruption.",
+      "zh": "扩大供应商范围能增强企业应对供应中断的能力。"
+    }
+  },
+  "ubiquitous": {
+    "uk": "/juːˈbɪkwɪtəs/",
+    "us": "/juːˈbɪkwətəs/",
+    "basic": {
+      "en": "Smartphones are ubiquitous on campus.",
+      "zh": "智能手机在校园里随处可见。"
+    },
+    "advanced": {
+      "en": "Once a luxury, air conditioning is now ubiquitous in the city's office buildings.",
+      "zh": "空调曾经是奢侈品，如今在这座城市的办公楼里随处可见。"
+    }
+  },
+  "disruptive": {
+    "uk": "/dɪsˈrʌptɪv/",
+    "us": "/dɪsˈrʌptɪv/",
+    "basic": {
+      "en": "Late arrivals can be disruptive.",
+      "zh": "有人迟到可能会打扰大家。"
+    },
+    "advanced": {
+      "en": "The repairs were far less disruptive than residents had initially feared.",
+      "zh": "维修造成的干扰远没有居民最初担心的那么大。"
+    }
+  },
+  "obsolete": {
+    "uk": "/ˈɒbsəliːt/",
+    "us": "/ˌɑːbsəˈliːt/",
+    "basic": {
+      "en": "This software is already obsolete.",
+      "zh": "这款软件已经过时了。"
+    },
+    "advanced": {
+      "en": "The rapid adoption of digital cameras made much of the factory's equipment obsolete.",
+      "zh": "数码相机迅速普及，使得这家工厂的大量设备遭到淘汰。"
+    }
+  },
+  "streamline": {
+    "uk": "/ˈstriːmlaɪn/",
+    "us": "/ˈstriːmlaɪn/",
+    "basic": {
+      "en": "Can we streamline the booking process?",
+      "zh": "我们能简化预订流程吗？"
+    },
+    "advanced": {
+      "en": "The clinic introduced a single online form to streamline registration for new patients.",
+      "zh": "诊所采用一张统一的在线表格，简化初诊患者的登记流程。"
+    }
+  },
+  "surveillance": {
+    "uk": "/səˈveɪləns/",
+    "us": "/sərˈveɪləns/",
+    "basic": {
+      "en": "The car park is under video surveillance.",
+      "zh": "停车场设有视频监控。"
+    },
+    "advanced": {
+      "en": "The proposal sparked a debate about the limits of surveillance in public spaces.",
+      "zh": "这项提议引发了关于公共场所监控界限的讨论。"
+    }
+  },
+  "algorithm": {
+    "uk": "/ˈælɡərɪðəm/",
+    "us": "/ˈælɡərɪðəm/",
+    "basic": {
+      "en": "The app uses an algorithm to suggest songs.",
+      "zh": "这款应用通过算法推荐歌曲。"
+    },
+    "advanced": {
+      "en": "The algorithm gives more weight to recent purchases than to older browsing history.",
+      "zh": "与较早的浏览记录相比，该算法更看重近期的购买记录。"
+    }
+  },
+  "foster": {
+    "uk": "/ˈfɒstə/",
+    "us": "/ˈfɑːstər/",
+    "basic": {
+      "en": "Team games can foster trust.",
+      "zh": "团队游戏可以培养信任。"
+    },
+    "advanced": {
+      "en": "The museum runs workshops designed to foster a sense of curiosity in children.",
+      "zh": "博物馆举办旨在培养儿童好奇心的工作坊。"
+    }
+  },
+  "curriculum": {
+    "uk": "/kəˈrɪkjələm/",
+    "us": "/kəˈrɪkjələm/",
+    "basic": {
+      "en": "Music is part of our curriculum.",
+      "zh": "音乐是我们课程的一部分。"
+    },
+    "advanced": {
+      "en": "Teachers helped redesign the curriculum to include more opportunities for practical work.",
+      "zh": "教师们参与了课程改革，为学生提供更多实践机会。"
+    }
+  },
+  "cognitive": {
+    "uk": "/ˈkɒɡnətɪv/",
+    "us": "/ˈkɑːɡnətɪv/",
+    "basic": {
+      "en": "Sleep affects our cognitive skills.",
+      "zh": "睡眠影响我们的认知能力。"
+    },
+    "advanced": {
+      "en": "The study tracked changes in cognitive performance over a period of ten years.",
+      "zh": "这项研究跟踪了十年间认知表现的变化。"
+    }
+  },
+  "pedagogy": {
+    "uk": "/ˈpedəɡɒdʒi/",
+    "us": "/ˈpedəɡɑːdʒi/",
+    "basic": {
+      "en": "The course covers language and pedagogy.",
+      "zh": "这门课涵盖语言和教学法。"
+    },
+    "advanced": {
+      "en": "Her approach to pedagogy places more emphasis on discussion than on formal lectures.",
+      "zh": "她的教学理念更重视讨论，而非正式讲授。"
+    }
+  },
+  "proficiency": {
+    "uk": "/prəˈfɪʃənsi/",
+    "us": "/prəˈfɪʃənsi/",
+    "basic": {
+      "en": "The job requires proficiency in English.",
+      "zh": "这份工作要求熟练掌握英语。"
+    },
+    "advanced": {
+      "en": "Applicants can demonstrate their proficiency by submitting a portfolio of recent work.",
+      "zh": "申请人可以提交近期作品集来展示自己的熟练程度。"
+    }
+  },
+  "discern": {
+    "uk": "/dɪˈsɜːn/",
+    "us": "/dɪˈsɝːn/",
+    "basic": {
+      "en": "I could barely discern his face.",
+      "zh": "我几乎看不清他的脸。"
+    },
+    "advanced": {
+      "en": "It was difficult to discern a clear pattern in the first few observations.",
+      "zh": "很难从最初几次观察中看出明确的规律。"
+    }
+  },
+  "cohesion": {
+    "uk": "/kəʊˈhiːʒən/",
+    "us": "/koʊˈhiːʒən/",
+    "basic": {
+      "en": "Shared goals can strengthen team cohesion.",
+      "zh": "共同目标能增强团队凝聚力。"
+    },
+    "advanced": {
+      "en": "Repeating a key phrase throughout the essay gives the argument greater cohesion.",
+      "zh": "在文章中反复使用一个关键短语，使论述更加连贯。"
+    }
+  },
+  "disparity": {
+    "uk": "/dɪˈspærəti/",
+    "us": "/dɪˈsperəti/",
+    "basic": {
+      "en": "We noticed a large disparity in pay.",
+      "zh": "我们注意到工资差距很大。"
+    },
+    "advanced": {
+      "en": "The report highlights a growing disparity between rural and urban access to healthcare.",
+      "zh": "报告指出，城乡居民获得医疗服务的差距正在扩大。"
+    }
+  },
+  "prevalent": {
+    "uk": "/ˈprevələnt/",
+    "us": "/ˈprevələnt/",
+    "basic": {
+      "en": "This view is still prevalent today.",
+      "zh": "这种观点至今仍然很普遍。"
+    },
+    "advanced": {
+      "en": "Remote work is particularly prevalent in industries where most tasks can be performed online.",
+      "zh": "在大部分任务都能在线完成的行业，远程办公尤其普遍。"
+    }
+  },
+  "altruistic": {
+    "uk": "/ˌæltruˈɪstɪk/",
+    "us": "/ˌæltruˈɪstɪk/",
+    "basic": {
+      "en": "Her reasons were purely altruistic.",
+      "zh": "她的动机完全是为了他人。"
+    },
+    "advanced": {
+      "en": "An apparently altruistic act may also bring unexpected benefits to the person offering help.",
+      "zh": "看似利他的行为也可能给帮助者带来意想不到的好处。"
+    }
+  },
+  "pragmatic": {
+    "uk": "/præɡˈmætɪk/",
+    "us": "/præɡˈmætɪk/",
+    "basic": {
+      "en": "We need a pragmatic solution.",
+      "zh": "我们需要一个务实的解决方案。"
+    },
+    "advanced": {
+      "en": "Faced with a tight deadline, the team took a pragmatic approach to the redesign.",
+      "zh": "面对紧迫的期限，团队采取了务实的方式重新设计。"
+    }
+  },
+  "nuance": {
+    "uk": "/ˈnjuːɑːns/",
+    "us": "/ˈnuːɑːns/",
+    "basic": {
+      "en": "I missed a small nuance in her reply.",
+      "zh": "我忽略了她回答中的一个微妙之处。"
+    },
+    "advanced": {
+      "en": "The translation captures the meaning of the poem but loses some of its nuance.",
+      "zh": "译文传达了诗的意思，却丢失了几分微妙的韵味。"
+    }
+  },
+  "incentivize": {
+    "uk": "/ɪnˈsentɪvaɪz/",
+    "us": "/ɪnˈsentɪvaɪz/",
+    "basic": {
+      "en": "Discounts can incentivize customers to return.",
+      "zh": "折扣能吸引顾客再次光临。"
+    },
+    "advanced": {
+      "en": "The scheme aims to incentivize landlords to improve the energy efficiency of rental properties.",
+      "zh": "该计划旨在鼓励房东提高出租房屋的能源效率。"
+    }
+  },
+  "lucrative": {
+    "uk": "/ˈluːkrətɪv/",
+    "us": "/ˈluːkrətɪv/",
+    "basic": {
+      "en": "She left a lucrative job in banking.",
+      "zh": "她辞掉了一份收入丰厚的银行工作。"
+    },
+    "advanced": {
+      "en": "A weekend hobby gradually turned into a lucrative business selling handmade furniture.",
+      "zh": "一项周末爱好渐渐变成了销售手工家具的赚钱生意。"
+    }
+  },
+  "allocate": {
+    "uk": "/ˈæləkeɪt/",
+    "us": "/ˈæləkeɪt/",
+    "basic": {
+      "en": "Let's allocate ten minutes for questions.",
+      "zh": "我们留十分钟给大家提问吧。"
+    },
+    "advanced": {
+      "en": "The council must decide how to allocate limited funds among competing projects.",
+      "zh": "市议会必须决定如何在相互竞争的项目间分配有限的资金。"
+    }
+  },
+  "burnout": {
+    "uk": "/ˈbɜːnaʊt/",
+    "us": "/ˈbɝːnaʊt/",
+    "basic": {
+      "en": "Long hours can lead to burnout.",
+      "zh": "长时间工作可能导致职业倦怠。"
+    },
+    "advanced": {
+      "en": "The hospital introduced more flexible shifts after a survey revealed widespread staff burnout.",
+      "zh": "调查发现员工普遍存在职业倦怠，医院随后推出了更灵活的轮班制度。"
+    }
+  },
+  "viable": {
+    "uk": "/ˈvaɪəbəl/",
+    "us": "/ˈvaɪəbəl/",
+    "basic": {
+      "en": "Is this a viable alternative?",
+      "zh": "这是个可行的替代方案吗？"
+    },
+    "advanced": {
+      "en": "The service will only be financially viable if enough passengers use it regularly.",
+      "zh": "只有足够多的乘客经常使用这项服务，它在财务上才能维持下去。"
+    }
+  },
+  "stagnate": {
+    "uk": "/stæɡˈneɪt/",
+    "us": "/ˈstæɡneɪt/",
+    "basic": {
+      "en": "Sales began to stagnate in May.",
+      "zh": "五月份销售开始停滞。"
+    },
+    "advanced": {
+      "en": "Without continued investment in training, productivity is likely to stagnate over time.",
+      "zh": "如果不持续投入培训，生产效率很可能逐渐停滞。"
+    }
+  }
+}

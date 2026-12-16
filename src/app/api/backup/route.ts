@@ -1,3 +1,5 @@
+import { validProfile } from "@/lib/learning-profile";
+import { restoreNotes } from "@/lib/word-notes";
 import { pack, readBackup, jsonLimit, zipLimit } from "@/lib/portable-backup";
 import { RecordingError, cleanupRecordings, restorableRecordings } from "@/lib/recordings";
 import { withUserDb } from "@/lib/auth";
@@ -29,6 +31,8 @@ export async function GET(req: NextRequest) {
           reviewMode,
           repeats,
           gap,
+          englishLevel,
+          learningGoal,
           speechAccent,
           speechRate,
           autoSpeak,
@@ -41,6 +45,8 @@ export async function GET(req: NextRequest) {
             reviewMode,
             repeats,
             gap,
+            englishLevel,
+            learningGoal,
             speechAccent,
             speechRate,
             autoSpeak,
@@ -52,6 +58,7 @@ export async function GET(req: NextRequest) {
           qa_history: db.prepare("SELECT * FROM qa_history").all(),
           exportedAt: new Date().toISOString(),
           words: db.prepare("SELECT * FROM words").all(),
+          word_notes: db.prepare("SELECT word,body,quote,updated_at FROM word_notes WHERE body!='' OR quote!=''").all(),
           articles: db.prepare("SELECT * FROM articles").all(),
           sentence_notes: db.prepare("SELECT * FROM sentence_notes").all(),
           speaking_sessions: db.prepare("SELECT * FROM speaking_sessions").all(),
@@ -132,6 +139,7 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ error: "请等待后台任务完成后再恢复备份" }, { status: 409 });
           }
           if (body.version === 2) {
+            if ("word_notes" in body) restoreNotes(db,body.word_notes);
             const tables = [
               "words",
               "wordbooks",
@@ -198,11 +206,14 @@ export async function POST(req: NextRequest) {
               reviewMode,
               repeats,
               gap,
+              englishLevel,
+              learningGoal,
               speechAccent,
               speechRate,
               autoSpeak,
             } = prefs;
             if (
+              !validProfile(prefs) ||
               !Number.isInteger(dailyWordGoal) ||
               dailyWordGoal < 1 ||
               !Number.isInteger(reviewLimit) ||
@@ -223,6 +234,8 @@ export async function POST(req: NextRequest) {
               reviewMode,
               repeats,
               gap,
+              ...(englishLevel !== undefined && { englishLevel }),
+              ...(learningGoal !== undefined && { learningGoal }),
               speechAccent,
               speechRate,
               autoSpeak,
@@ -292,6 +305,7 @@ export async function POST(req: NextRequest) {
         ok: true,
         importedWords,
         missingAudio,
+        noteCount: Array.isArray(body.word_notes) ? body.word_notes.length : null,
         recordings: clips?.length,
         version: body.version ?? 1,
       });

@@ -1,3 +1,4 @@
+import { QuotaError } from "@/lib/ai-usage";
 import { getDb, mapSpeakingSessionRow } from "@/lib/db";
 import { withUserDb } from "@/lib/auth";
 import { callLLM, extractJSON, hasConfiguredActiveProvider } from "@/lib/llm";
@@ -95,7 +96,8 @@ export function POST(req: Request) {
         .run(review, id, id, Math.max(...rows.map((r) => Number(r.id))));
       if (!write.changes) return fail("对话已变化，请重新打开");
       return Response.json({ review });
-    } catch {
+    } catch (error) {
+      if(error instanceof QuotaError)return fail(error.message);
       return fail(line ? "翻译暂不可用，请重试" : "分析服务暂时不可用，记录已保留。");
     }
   });

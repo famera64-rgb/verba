@@ -7,7 +7,8 @@ import {
   listWordbooks,
   setActiveWordbook,
 } from "@/lib/db";
-import { getExamWordsFromEcdict, lookupEcdict } from "@/lib/ecdict";
+import { catalog } from "@/lib/wordbook-catalog";
+import { catalogWords, lookupEcdict } from "@/lib/ecdict";
 
 export const dynamic = "force-dynamic";
 
@@ -118,19 +119,24 @@ export async function POST(req: NextRequest) {
 
     let parsed: ParsedImportWord[] = [];
     if (body.presetTag) {
-      const ecdictWords = getExamWordsFromEcdict(body.presetTag, 6000);
+      const book = catalog.find(item => item.tag === body.presetTag);
+      if (!book) return NextResponse.json({ error: "未知词书" }, { status: 400 });
+      body.bookName = book.name;
+      body.level = book.level;
+      body.description = book.desc;
+      const ecdictWords = catalogWords(book.tag);
       parsed = ecdictWords.map((e) => ({
         word: e.word.toLowerCase(),
         meaningZh: e.meaningZh,
         meaningEn: e.meaningEn,
         phonetic: e.phonetic,
         partOfSpeech: e.partOfSpeech,
-        band: e.band,
-        topic: body.presetTag === "ky" ? "考研核心" : e.band,
+        band: "source" in book ? book.level : e.band,
+        topic: book.level,
       }));
       if (parsed.length === 0) {
         return NextResponse.json(
-          { error: "本地 ECDICT 词库未就绪或未找到该考纲词汇" },
+          { error: "本地词典未就绪或词条不完整，未导入词书" },
           { status: 400 }
         );
       }
@@ -146,25 +152,10 @@ export async function POST(req: NextRequest) {
     }
 
     let wordbookId = body.targetWordbookId;
-    if (!wordbookId) {
-      const name = body.bookName?.trim() || `导入单词书 (${new Date().toLocaleDateString()})`;
-      const res = db
-        .prepare(
-          `INSERT INTO wordbooks (name, description, source_type, level, is_active)
-           VALUES (?, ?, 'imported', ?, 0)`
-        )
-        .run(
-          name,
-          body.description?.trim() || `通过本地词表导入，共 ${parsed.length} 词。`,
-          body.level?.trim() || "Custom"
-        );
-      wordbookId = Number(res.lastInsertRowid);
-    }
-
     let insertedCount = 0;
     let linkedExistingCount = 0;
 
-    const findWord = db.prepare("SELECT id FROM words WHERE LOWER(word) = LOWER(?)");
+
     const insertWord = db.prepare(`
       INSERT INTO words (
         word, phonetic, part_of_speech, meaning_zh, meaning_en,
@@ -173,13 +164,36 @@ export async function POST(req: NextRequest) {
       ) VALUES (?, ?, ?, ?, ?, ?, ?, '[]', '[]', '[]', 'new', 1)
     `);
 
-    db.exec("BEGIN");
+    db.exec("BEGIN IMMEDIATE");
     try {
+      if (!wordbookId) {
+        const name = body.bookName?.trim() || `导入单词书 (${new Date().toLocaleDateString()})`;
+        const res = db
+          .prepare(
+            `INSERT INTO wordbooks (name, description, source_type, level, is_active)
+             VALUES (?, ?, 'imported', ?, 0)`
+          )
+          .run(
+            name,
+            body.description?.trim() || `通过本地词表导入，共 ${parsed.length} 词。`,
+            body.level?.trim() || "Custom"
+          );
+        wordbookId = Number(res.lastInsertRowid);
+        if (body.presetTag) {
+          const book = catalog.find(item => item.tag === body.presetTag);
+          db.prepare("UPDATE wordbooks SET catalog_tag=?, catalog_version=? WHERE id=?")
+            .run(body.presetTag, book?.tag === "pilot" ? "pilot-1" : book && "source" in book ? "1.2" : "ecdict-tags-v1", wordbookId);
+        }
+      }
+      const ids = new Map<string, number>();
+      for (const row of db.prepare("SELECT id, word FROM words ORDER BY id DESC").all() as { word: string; id: number }[]) {
+        ids.set(String(row.word).toLowerCase(), Number(row.id));
+      }
       for (const item of parsed) {
-        const existing = findWord.get(item.word) as { id: number } | undefined;
+        const existing = ids.get(item.word.toLowerCase());
         let wordId: number;
         if (existing) {
-          wordId = existing.id;
+          wordId = existing;
           linkedExistingCount++;
         } else {
           // Auto-enrich missing phonetic/meaning from local 400k ECDICT (0 token)
@@ -197,6 +211,7 @@ export async function POST(req: NextRequest) {
             item.band ?? enriched?.band ?? body.level ?? "Band 7.0"
           );
           wordId = Number(r.lastInsertRowid);
+          ids.set(item.word.toLowerCase(), wordId);
           insertedCount++;
         }
         addWordToWordbook(wordbookId, wordId, db);

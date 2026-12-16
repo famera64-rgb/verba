@@ -1,6 +1,8 @@
+import {ipaPair} from "@/lib/learning-index";
 import { wordMatchRank } from "@/lib/word-match";
 import { withUserDb } from "@/lib/auth";
-import { getDb, mapWordRow } from "@/lib/db";
+import { standards, standardZh } from "@/lib/standard-zh";
+import { getAuthDb, getDb, mapWordRow } from "@/lib/db";
 import { NextRequest, NextResponse } from "next/server";
 import { getWordInflections, lookupEcdict, searchEcdict } from "@/lib/ecdict";
 import type { DictionaryHit } from "@/lib/types";
@@ -26,6 +28,15 @@ export async function GET(req: NextRequest) {
       if (entry) matches.set(key(entry.word), entry);
     }
 
+    if (/[一-龥]/.test(q)) {
+      for (const [word,meaning] of standards(getAuthDb())) {
+        if (!meaning.includes(q)) continue;
+        const entry=lookupEcdict(word,true);
+        if (entry) matches.set(word,entry);
+        if (matches.size>=16) break;
+      }
+    }
+    for(const hit of matches.values()) hit.meaningZh=standardZh(getAuthDb(),hit.word,hit.meaningZh??"");
     // Bound the account scan before loading examples. Include all dictionary hits
     // separately so even low-ranked duplicates keep their study state.
     const related = JSON.stringify([...new Set([...matches.keys(), ...forms.keys()])]);
@@ -67,7 +78,7 @@ export async function GET(req: NextRequest) {
     const entries = Array.from(matches.values())
       .sort((a, b) => rank(a) - rank(b) || Number(!!b.personal) - Number(!!a.personal))
       .slice(0, 12)
-      .map((hit) => ({ ...hit, form: forms.get(key(hit.word)) }));
+      .map((hit) => ({ ...hit, ipa:ipaPair(hit.word), form: forms.get(key(hit.word)) }));
     return NextResponse.json({ entries, book }, { headers: { "Cache-Control": "private, no-store" } });
   });
 }

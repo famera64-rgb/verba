@@ -1,3 +1,4 @@
+import {reserveUsage,QuotaError} from "@/lib/ai-usage";
 import WS from "ws";
 import { withUserDb, getCurrentUser } from "@/lib/auth";
 import { getDb, mapSpeakingSessionRow } from "@/lib/db";
@@ -12,6 +13,7 @@ export function GET() {
   return withUserDb(async () => {
     const cfg = config();
     return Response.json({
+      asrEnabled: cfg.asrEnabled && !!cfg.secret && !!cfg.space,
       enabled: cfg.enabled && !!cfg.secret && !!cfg.space,
       voices: cfg.voices,
       avatar: cfg.avatar && !!process.env.SIMLI_API_KEY,
@@ -69,6 +71,11 @@ export function POST(req: Request) {
         .prepare("SELECT max(COALESCE(live_order,id)) AS n FROM speaking_messages WHERE session_id=?")
         .get(session.id)?.n ?? 0,
     );
+    // Reserve one estimated turn; actual cost comes from response.done.
+    const turnAllowance=()=>Math.min(remaining,estimate({input_tokens:1000,output_tokens:1000}));
+    let hold:ReturnType<typeof reserveUsage>;
+    try { hold=reserveUsage(id,"live",turnAllowance()); }
+    catch(e){return error(e instanceof QuotaError?e.message:"额度服务暂不可用",429);}
     const token = crypto.randomUUID();
     const ws = new WS(
       "wss://" +
@@ -113,8 +120,9 @@ export function POST(req: Request) {
       calls.delete(id);
       ws.terminate();
       try {
+        hold.settle();
         account();
-      } catch {}
+      } catch { console.error("[ai.usage] live close failed"); }
     }
     const stream = new ReadableStream<Uint8Array>({
       start(controller) {
@@ -274,7 +282,8 @@ export function POST(req: Request) {
               emit({ type: "complete" });
             }
             if (e.response?.usage) account(estimate(e.response.usage));
-            if (remaining <= 0) close("今日估算费用已达上限");
+            if (remaining <= 0) return close("今日估算费用已达上限");
+            try{hold.renew(turnAllowance());}catch{return close("今日可用预算不足，通话已暂停");}
             if (e.response?.status === "failed") close("外教回复失败，请检查模型权限和额度");
             break;
           }
@@ -294,6 +303,7 @@ export function POST(req: Request) {
         if (now - last > 18000) return close(ready ? "网络连接已中断" : "连接超时");
         if (!ready) return;
         account();
+        if(seconds%5===0){try{hold.renew(turnAllowance());}catch{return close("今日可用预算不足，通话已暂停");}}
         if (seconds >= max || day !== liveDay()) return close("本次通话时长已到");
         if (
           seconds % 5 === 0 &&

@@ -1,4 +1,5 @@
 import { withModelAdmin } from "@/lib/auth";
+import {QuotaError} from "@/lib/ai-usage";
 import { NextRequest, NextResponse } from "next/server";
 import { modelDraft } from "@/lib/platform-models";
 import { callLLM } from "@/lib/llm";
@@ -40,7 +41,8 @@ export async function POST(req: NextRequest) {
         latencyMs,
         reply,
       });
-    } catch {
+    } catch (error) {
+      if(error instanceof QuotaError)return NextResponse.json({ok:false,error:error.message},{status:429});
       const message = "连接失败，请检查地址、模型与密钥";
       return NextResponse.json({ ok: false, error: message }, { status: 400 });
     }

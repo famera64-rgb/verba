@@ -1,4 +1,5 @@
 "use client";
+import {preferredIpa} from "@/lib/phonetics";
 import { Phonetic } from "./ui/Phonetic";
 import { MessageField, VerbaSearch } from "./ui/VerbaFields";
 import { useTaskTarget, useMediaBoundary } from "./TaskProvider";
@@ -178,7 +179,7 @@ export function ReadingGrammarLab({
   // Instant word lookup floating card (pinnable & draggable)
   const [lookupResult, setLookupResult] = useState<{
     word: string;
-    phonetic?: string;
+    ipa?: {uk?: string; us?: string}; phonetic?: string;
     partOfSpeech?: string;
     meaningZh?: string;
     meaningEn?: string;
@@ -609,7 +610,7 @@ export function ReadingGrammarLab({
         inVocab?: boolean;
         entry?: {
           word: string;
-          phonetic?: string;
+          ipa?: {uk?: string; us?: string}; phonetic?: string;
           partOfSpeech?: string;
           meaningZh?: string;
           meaningEn?: string;
@@ -2029,9 +2030,9 @@ export function ReadingGrammarLab({
 
             <div style={{ display: "flex", alignItems: "center", gap: 7, flexWrap: "wrap" }}>
               <strong style={{ fontSize: 17, color: "var(--ink-primary)" }}>{lookupResult.word}</strong>
-              {lookupResult.phonetic && (
+              {preferredIpa(lookupResult,accent) && (
                 <span className="mono" style={{ fontSize: 12, color: "var(--ink-muted)" }}>
-                  <Phonetic value={lookupResult.phonetic} />
+                  <Phonetic value={preferredIpa(lookupResult,accent)} />
                 </span>
               )}
               {lookupResult.partOfSpeech && (

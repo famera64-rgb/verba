@@ -1,4 +1,5 @@
 "use client";
+import {preferredIpa} from "@/lib/phonetics";
 import { Phonetic } from "./ui/Phonetic";
 import { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -118,7 +119,7 @@ export function ReviewInput({
               {answer.slice(miss + 1)}
             </h2>
             <span>
-              {w.partOfSpeech}　<Phonetic value={w.phonetic} />
+              {w.partOfSpeech}　<Phonetic value={preferredIpa(w,accent)} />
             </span>
           </motion.div>
         )}

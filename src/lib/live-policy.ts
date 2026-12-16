@@ -49,7 +49,7 @@ export function estimate(u: Usage) {
 }
 export function estimateAsr(ms: number) {
   if (!Number.isFinite(ms) || ms <= 0) return 0;
-  return Math.ceil((ms / 1000) * 220);
+  return Math.ceil((ms / 1000) * 330);
 }
 export function phrases(text: string) {
   const parts: string[] = [];

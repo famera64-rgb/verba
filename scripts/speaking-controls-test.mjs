@@ -54,9 +54,9 @@ assert.equal(playback.clock.read(),1);
 playback.resetPlayback();
 output.onBoundary(0);
 assert.equal(playback.clock.read(),1);
-const {useSpeakingFeedback}=load("useSpeakingFeedback.ts");
+const {useSpeakingFeedback:simulateFeedback}=load("useSpeakingFeedback.ts");
 let messages=[{id:1,sessionId:7,coachState:"pending"}];
-const refresh=useSpeakingFeedback(true,7,messages,fn=>{messages=fn(messages)});
+const refresh=simulateFeedback(true,7,messages,fn=>{messages=fn(messages)});
 while(next){
   const fn=next; next=null; now+=timers.at(-1);
   assert.ok(requests<12);

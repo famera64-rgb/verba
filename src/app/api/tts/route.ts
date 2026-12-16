@@ -1,8 +1,11 @@
+import path from "node:path";
+import { learningAudio } from "@/lib/learning-audio";
+import {recordingPath} from "@/lib/learning-asset";
 import { NextRequest, NextResponse } from "next/server";
 import { DB_DIR, currentOwner } from "@/lib/db";
 import { withUserDb } from "@/lib/auth";
 import { catalog } from "@/lib/speech-catalog";
-import { ensureClip, speechKey } from "@/lib/speech-library";
+import { ensureClip, readMP3, speechKey } from "@/lib/speech-library";
 import { dynamicSpeech, warmSpeech } from "@/lib/dynamic-speech";
 import { SPEAKING_PERSONAS } from "@/lib/speaking-presets";
 
@@ -18,11 +21,7 @@ export function POST(req: NextRequest) {
 
 export const dynamic = "force-dynamic";
 
-const VOICE_MAP: Record<string, string> = {
-  "en-GB": "en-GB-LibbyNeural",
-  "en-US": "en-US-AvaMultilingualNeural",
-};
-
+const VOICE_MAP = learningAudio.voices;
 const ALLOWED_VOICES = new Set([
   "en-US-EmmaMultilingualNeural",
   "en-GB-LibbyNeural",
@@ -41,7 +40,7 @@ export function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
     const rawText = searchParams.get("text")?.trim() ?? "";
-    const accent = searchParams.get("accent") === "en-US" ? "en-US" : "en-GB";
+    const accent = searchParams.get("accent") === "en-GB" ? "en-GB" : "en-US";
     const requestedVoice = searchParams.get("voice")?.trim() ?? "";
 
     if (!rawText) {
@@ -52,7 +51,18 @@ export function GET(req: NextRequest) {
     const voice =
       requestedVoice && ALLOWED_VOICES.has(requestedVoice)
         ? requestedVoice
-        : (VOICE_MAP[accent] ?? VOICE_MAP["en-GB"]);
+        : (VOICE_MAP[accent] ?? VOICE_MAP["en-US"]);
+    // Only published asset keys may address the optional recording pack.
+    // Explicit persona voices always keep their own fixed-scene and dynamic caches.
+    if (!requestedVoice) {
+      const asset = recordingPath(text,accent);
+      if (asset) {
+        const clip = await readMP3(path.join(DB_DIR, "tts-learning", ...asset));
+        if (clip) return new NextResponse(new Uint8Array(clip), { headers: {
+          "Content-Type": "audio/mpeg", "Cache-Control": "private, no-cache", "X-TTS-Cache": "RECORDING",
+        } });
+      }
+    }
     const hash = speechKey(voice, text);
 
     // 0. Permanent fixed speech library hit (never evicted, silence-trimmed & loudnorm-mastered)

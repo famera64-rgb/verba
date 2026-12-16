@@ -3,6 +3,8 @@ export type WordStatus = "new" | "learning" | "fuzzy" | "mastered";
 export type WordbookSourceType = "builtin" | "imported" | "ai" | "custom";
 
 export interface Wordbook {
+  catalogTag?: string;
+  catalogVersion?: string;
   id: number;
   name: string;
   description: string;
@@ -23,6 +25,10 @@ export interface WordExample {
 }
 
 export interface VocabWord {
+  hasPublicExamples?: boolean;
+  ipa?:{uk?:string;us?:string};
+  originalMeaningZh?: string;
+  cefrLevels?: import("./learning-profile").Level[];
   id: number;
   word: string;
   phonetic: string;
@@ -46,6 +52,7 @@ export interface VocabWord {
 }
 
 export interface DictionaryHit {
+  ipa?:{uk?:string;us?:string};
   word: string;
   phonetic?: string;
   partOfSpeech?: string;
@@ -190,6 +197,7 @@ export interface PronunciationLinkingTip {
 }
 
 export interface PronunciationResult {
+  notice?: string;
   engine: "tencent_soe" | "browser_align";
   overallScore: number;
   accuracyScore: number;
@@ -269,6 +277,8 @@ export interface ModelSettings {
   catalog?: ModelCatalogEntry[];
 }
 export interface AppSettings {
+  englishLevel?: import("./learning-profile").Level | null;
+  learningGoal?: import("./learning-profile").Goal | null;
   activeProvider: ProviderId;
   providers: Record<string, ProviderConfig>;
   dailyWordGoal: number;

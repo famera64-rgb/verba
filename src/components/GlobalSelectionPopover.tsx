@@ -1,4 +1,7 @@
 "use client";
+import {preferredIpa} from "@/lib/phonetics";
+import { LookupExample } from "./WordReference";
+import { WordNote } from "./WordNote";
 import { Phonetic } from "./ui/Phonetic";
 
 import React, { useEffect, useRef, useState } from "react";
@@ -29,7 +32,7 @@ interface GlobalSelectionPopoverProps {
 
 interface LookupEntry {
   word: string;
-  phonetic?: string;
+  ipa?: {uk?: string; us?: string}; phonetic?: string;
   partOfSpeech?: string;
   meaningZh?: string;
   meaningEn?: string;
@@ -153,7 +156,7 @@ export function GlobalSelectionPopover({
       if (e.button !== 0) return;
       if (cardRef.current && cardRef.current.contains(e.target as Node)) return;
       const targetEl = e.target as HTMLElement | null;
-      if (targetEl?.closest("input, textarea, select, button, a, [role='button']")) return;
+      if (targetEl?.closest("input, textarea, select, button, a, [role='button'], [data-private-note]")) return;
       const inReader = Boolean(targetEl?.closest(".notion-reader-canvas"));
       const inWordLookupZone = Boolean(targetEl?.closest("[data-word-lookup='true']"));
       const downPos = mouseDownPosRef.current;
@@ -194,7 +197,9 @@ export function GlobalSelectionPopover({
             anchorNode.nodeType === Node.ELEMENT_NODE
               ? (anchorNode as HTMLElement).closest("p, li, blockquote, div")
               : anchorNode.parentElement?.closest("p, li, blockquote, div");
-          const fullText = (blockEl?.textContent || anchorNode.textContent || "")
+          const safeBlock = blockEl?.cloneNode(true) as HTMLElement | undefined;
+          safeBlock?.querySelectorAll("[data-private-note]").forEach(el=>el.remove());
+          const fullText = (safeBlock?.textContent || anchorNode.textContent || "")
             .replace(/\s+/g, " ")
             .trim();
           if (fullText.length > raw.length + 6) {
@@ -214,7 +219,7 @@ export function GlobalSelectionPopover({
         if (!pinned) {
           const cardW = isShortWord ? 340 : 380;
           const x = Math.max(16, Math.min(rect.left + 10, window.innerWidth - cardW - 16));
-          const y = Math.max(16, Math.min(rect.bottom + 10, window.innerHeight - 250));
+          const y = Math.max(16, Math.min(rect.bottom + 10, window.innerHeight - (isShortWord ? 480 : 250)));
           setPos({ x, y });
         }
 
@@ -528,7 +533,8 @@ export function GlobalSelectionPopover({
               mode === "chat"
                 ? "min(420px, calc(100vw - 32px))"
                 : "min(360px, calc(100vw - 32px))",
-            maxHeight: mode === "chat" ? "72vh" : "auto",
+            maxHeight: mode === "chat" ? "72vh" : "min(75vh, 460px)",
+            overflowY: mode === "word" ? "auto" : undefined,
             display: "flex",
             flexDirection: "column",
             zIndex: 88,
@@ -607,9 +613,9 @@ export function GlobalSelectionPopover({
                     {entry.partOfSpeech}
                   </span>
                 )}
-                {entry.phonetic && (
+                {preferredIpa(entry,accent) && (
                   <span className="mono" style={{ fontSize: 12, color: "var(--ink-muted)" }}>
-                    <Phonetic value={entry.phonetic} />
+                    <Phonetic value={preferredIpa(entry,accent)} />
                   </span>
                 )}
                 <button
@@ -625,6 +631,8 @@ export function GlobalSelectionPopover({
               <div style={{ fontSize: 13.5, color: "var(--ink-primary)", marginTop: 5, lineHeight: 1.55 }}>
                 {busy ? "查询中..." : entry.meaningZh || "暂无释义，可点击下方按钮询问 AI。"}
               </div>
+              {!busy && <LookupExample word={entry.word || selectedText} accent={accent} />}
+                {!busy && <WordNote word={selectedText} quote={contextSentence} />}
 
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 10, gap: 6 }}>
                 <button

@@ -1,3 +1,6 @@
+import { sampleWords } from "./learning-content";
+import releasedLists from "./ngsl-1.2.json";
+import { catalog } from "./wordbook-catalog";
 import fs from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -132,6 +135,22 @@ export function lookupEcdict(rawWord: string, exactOnly = false): EcdictEntry | 
   return row ? formatRow(row) : null;
 }
 
+// Only merge regular forms with a reciprocal dictionary link. Keep independent
+// nouns, irregular forms and ambiguous spellings (saw, running, etc.) separate.
+export function noteLemma(word:string) {
+  const db=getEcdictDb();
+  if(!db || !/^[a-z]+(?:s|ed|ing)$/.test(word))return word;
+  const read=db.prepare("SELECT exchange,translation FROM stardict WHERE sw=? AND lower(word)=? LIMIT 2");
+  const rows=read.all(word,word);
+  if(rows.length!==1)return word;
+  const {exchange,translation}=rows[0];
+  const base=String(exchange).match(/(?:^|\/)0:([a-z]+)(?:\/|$)/)?.[1];
+  if(!base || ![base+"s",base+"ed",base+"ing"].includes(word) ||
+    /(?:^|\/)(?:s|3|i|r|t):/.test(String(exchange)) || /^(?:n|adv)\./i.test(String(translation)))return word;
+  const parents=read.all(base,base);
+  return parents.length===1 && String(parents[0].exchange).split("/").some(v=>["3","i","d","p","s"].some(k=>v===k+":"+word)) ? base : word;
+}
+
 export function searchEcdict(rawQuery: string, limit = 8): EcdictEntry[] {
   const db = getEcdictDb();
   if (!db) return [];
@@ -156,51 +175,50 @@ export function searchEcdict(rawQuery: string, limit = 8): EcdictEntry[] {
   return rows.map(formatRow);
 }
 
-export function getExamWordsFromEcdict(tag: string, limit = 6000): EcdictEntry[] {
+const lists = { ...releasedLists, pilot: sampleWords };
+const eligible = "translation != '' AND word NOT LIKE '% %' AND tag != ''";
+
+export function catalogWords(tag: string): EcdictEntry[] {
   const db = getEcdictDb();
-  if (!db) return [];
-
-  const cleanTag = tag.trim().toLowerCase();
-  if (!cleanTag) return [];
-
-  const rows = db
-    .prepare(
-      `SELECT * FROM stardict
-       WHERE (' ' || LOWER(tag) || ' ') LIKE ?
-         AND translation != ''
-         AND word NOT LIKE '% %'
-       ORDER BY
-         collins DESC,
-         oxford DESC,
-         CASE WHEN bnc > 0 THEN bnc ELSE 999999 END ASC,
-         sw ASC
-       LIMIT ?`
-    )
-    .all(`% ${cleanTag} %`, limit) as Record<string, unknown>[];
-
-  return rows.map(formatRow);
+  if (!db || !catalog.some(book => book.tag === tag)) return [];
+  if (Object.hasOwn(lists, tag)) {
+    const lookup = db.prepare(
+      "SELECT * FROM stardict WHERE sw = ? AND lower(word) = ? AND translation != '' ORDER BY word = ? DESC LIMIT 1"
+    );
+    const entries: EcdictEntry[] = [];
+    for (const word of lists[tag as keyof typeof lists]) {
+      const row = lookup.get(word, word, word);
+      if (!row) return []; // Never silently publish a partial release.
+      entries.push(formatRow(row));
+    }
+    return entries;
+  }
+  const rows = db.prepare(
+    `SELECT * FROM stardict WHERE ${eligible} AND (' ' || LOWER(tag) || ' ') LIKE ?
+     ORDER BY collins DESC, oxford DESC, CASE WHEN bnc > 0 THEN bnc ELSE 999999 END, sw ASC`
+  ).all(`% ${tag} %`);
+  const unique = new Map<string, EcdictEntry>();
+  for (const row of rows) {
+    const key = String(row.word).toLowerCase();
+    if (!unique.has(key)) unique.set(key, formatRow(row));
+  }
+  return [...unique.values()];
 }
 
-export function getExamTagCounts(tags: string[]): Record<string, number> {
-  if (global.__verbaCatalogCounts) {
-    return global.__verbaCatalogCounts;
-  }
+export function catalogCounts(): Record<string, number> {
+  if (global.__verbaCatalogCounts) return global.__verbaCatalogCounts;
   const db = getEcdictDb();
-  const result: Record<string, number> = {};
-  if (!db) return result;
-
-  const stmt = db.prepare(
-    `SELECT COUNT(*) as c FROM stardict
-     WHERE (' ' || LOWER(tag) || ' ') LIKE ?
-       AND translation != ''
-       AND word NOT LIKE '% %'`
-  );
-  for (const tag of tags) {
-    const row = stmt.get(`% ${tag.toLowerCase()} %`) as { c: number } | undefined;
-    result[tag] = Number(row?.c ?? 0);
+  if (!db) return {};
+  const sets = new Map(catalog.map(book => [String(book.tag), new Set<string>()]));
+  for (const row of db.prepare(`SELECT word, tag FROM stardict WHERE ${eligible}`).all() as { word: string; tag: string }[]) {
+    for (const tag of String(row.tag).toLowerCase().split(" ")) {
+      sets.get(tag)?.add(String(row.word).toLowerCase());
+    }
   }
-  global.__verbaCatalogCounts = result;
-  return result;
+  const counts = Object.fromEntries([...sets].map(([tag, words]) => [tag, words.size]));
+  for (const [key, words] of Object.entries(lists)) counts[key] = words.length;
+  global.__verbaCatalogCounts = counts;
+  return counts;
 }
 
 const EXCHANGE_LABELS: Record<string, string> = {

@@ -1,0 +1,40 @@
+.vb-word-note {
+  margin: 8px 0;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+  text-align: left;
+  cursor: default;
+}
+.vb-note-actions { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+.vb-note-actions small {color:var(--ink-muted);margin-left:auto}
+.vb-note-edit, .vb-note-preview {
+  background: var(--bg-subtle);
+  border-radius: 12px;
+  width: 100%;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+}
+.vb-note-preview {
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden;
+  white-space:pre-wrap;
+  cursor:pointer;
+  padding-block:0;
+  border-block: 8px solid transparent;
+  transition:background-color 160ms;
+}
+.vb-note-preview[aria-expanded=true] {-webkit-line-clamp:unset}
+.vb-note-preview:hover {background:var(--accent-soft)}
+.vb-note-edit textarea.input {width:100%;min-height:82px;resize:vertical;font-size:14px;}
+@media (prefers-reduced-motion:no-preference) {
+  .vb-note-edit,.vb-note-preview {animation:note-in 180ms ease-out}
+  @keyframes note-in {from {opacity:0;transform:translateY(-3px)}}
+}

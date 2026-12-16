@@ -1,4 +1,5 @@
 "use client";
+import {preferredIpa} from "@/lib/phonetics";
 import { Phonetic } from "./ui/Phonetic";
 import { useEffect, useState } from "react";
 import { Trash2, Check } from "lucide-react";
@@ -112,7 +113,7 @@ export function WordRecord({
   );
 }
 
-export function AddPreview({ query, choose }: { query: string; choose: (word: string) => void }) {
+export function AddPreview({ query, choose,accent }: { accent:"en-US"|"en-GB"; query: string; choose: (word: string) => void }) {
   const [matches, setMatches] = useState<{ q: string; entries: DictionaryHit[] } | null>(null);
   const [failed, setFailed] = useState("");
   const q = query.trim().toLowerCase();
@@ -150,7 +151,7 @@ export function AddPreview({ query, choose }: { query: string; choose: (word: st
       ) : first && first.word.toLowerCase() === q ? (
         <>
           <strong>
-            {first.word}　<Phonetic value={first.phonetic} />
+            {first.word}　<Phonetic value={preferredIpa(first,accent)} />
           </strong>
           <span>{first.meaningZh}</span>
           {first.personal && <small>已有学习记录，将沿用原释义和进度，不重复建词。</small>}

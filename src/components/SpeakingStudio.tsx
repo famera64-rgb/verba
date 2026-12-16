@@ -417,7 +417,7 @@ export function SpeakingStudio({plan,
     if (!visible) return;
     let active = true;
     void apiFetch("/api/speaking/live").then(r=>r.json()).then(data=>{
-      if (active) setCloudSpeech(!!data.enabled && supportsCloudMic());
+      if (active) setCloudSpeech(!!data.asrEnabled && supportsCloudMic());
     }).catch(()=>{ if (active) setCloudSpeech(false); });
     return () => { active = false; };
   }, [visible]);

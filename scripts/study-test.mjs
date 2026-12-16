@@ -2,7 +2,9 @@
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { spawn } from "node:child_process";
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { learningAudio } from "../src/lib/learning-audio.ts";
 import { resolve } from "node:path";
 import { once } from "node:events";
 import { createServer } from "node:net";
@@ -134,8 +136,25 @@ try {
   assert.equal(p.learn, 3);
   const generated = await request("articles/generate", { words: [], demoMode: true }, 200);
   assert.deepEqual(generated.article.targetWords, []);
+  const profile = { englishLevel: "B1", learningGoal: "日常提升" };
+  await request("settings", profile);
+  await request("settings", { englishLevel: "Z9" }, 400);
+  assert.deepEqual((await request("wordbooks?includeCatalog=1")).recommendations, ["ngsl"]);
   const backup = await request("backup");
+  assert.equal(backup.preferences.englishLevel, "B1");
+  const legacy = structuredClone(backup);
+  delete legacy.preferences.englishLevel;
+  delete legacy.preferences.learningGoal;
+  for (const book of legacy.wordbooks) {
+    delete book.catalog_tag;
+    delete book.catalog_version;
+  }
+  await request("backup", legacy);
+  assert.equal((await request("settings")).englishLevel, "B1");
+  await request("settings", { englishLevel: null, learningGoal: null });
   await request("backup", backup);
+  assert.equal((await request("settings")).learningGoal, profile.learningGoal);
+  assert.equal((await request("settings")).englishLevel, profile.englishLevel);
   assert.equal((await request("dashboard")).plan.version, p.version);
   await request("backup", { ...backup, study_days: [{ day: "bad", value: "{}" }] }, 400);
   assert.equal((await request()).version, p.version);
@@ -144,6 +163,104 @@ try {
   assert.equal(zone.format(Date.parse(p.end)), p.day);
   assert.notEqual(zone.format(Date.parse(p.end) + 1), p.day);
   assert.equal((await request("dict/search?q=resilient")).entries[0].word, "resilient");
+  const { catalogCounts } = await request("wordbooks?includeCatalog=1");
+  assert.equal(catalogCounts.spoken, 721);
+  assert.equal(catalogCounts.ngsl, 2809);
+  assert.equal(catalogCounts.nawl, 957);
+  await request("wordbooks/import", { presetTag: "unknown" }, 400);
+  const books = [];
+  for (const presetTag of ["spoken", "ngsl", "nawl", "zk", "gk", "cet4", "cet6", "ky", "ielts", "toefl", "gre", "pilot"]) {
+    const result = await request("wordbooks/import", { presetTag, setActive: false }, 201);
+    books.push(result.wordbookId);
+    const imported = result.wordbooks.find(book => book.id === result.wordbookId);
+    assert.equal(imported.catalogTag, presetTag);
+    assert.ok(imported.catalogVersion);
+    assert.ok(result.totalProcessed > 0);
+    assert.equal(result.totalProcessed, catalogCounts[presetTag]);
+    assert.equal(db.prepare("SELECT count(*) n FROM wordbook_words WHERE wordbook_id=?").get(result.wordbookId).n, result.totalProcessed);
+    if (presetTag === "spoken") db.exec("UPDATE words SET status='fuzzy' WHERE word='the'");
+    if (presetTag === "nawl") {
+      assert.equal(db.prepare("SELECT count(DISTINCT word_id) n FROM wordbook_words WHERE wordbook_id IN (?,?,?)").get(...books).n, 3790);
+      assert.equal(db.prepare("SELECT count(*) n FROM words WHERE word='the' AND status='fuzzy'").get().n, 1);
+    }
+  }
+  const sample = JSON.parse(readFileSync("src/lib/learning-sample.json", "utf8"));
+  const learning = new DatabaseSync("resources/learning.sqlite",{readOnly:true});
+  assert.equal(learning.prepare("SELECT count(*) n FROM content WHERE length(zh)>0").get().n,15116);
+  assert.equal(learning.prepare("SELECT count(DISTINCT en) n FROM candidate WHERE credit LIKE '%tatoeba.org%'").get().n,4003);
+  const senses=new DatabaseSync("resources/senses.sqlite",{readOnly:true});
+  assert.equal(senses.prepare("SELECT count(*) n FROM triage").get().n,749);
+  assert.equal(senses.prepare("SELECT public_zh FROM triage WHERE word='reservior'").get().public_zh,null);
+  assert.equal(senses.prepare("SELECT count(*) n FROM example WHERE source='original-1'").get().n,60);
+  for(const word of ["feet","goods","children"]){
+    const zh=senses.prepare("SELECT public_zh FROM triage WHERE word=?").get(word).public_zh;
+    assert.equal((await request("dict/search?q="+word)).entries.find(e=>e.word===word).meaningZh,zh);
+    assert.equal((await request("vocab/lookup",{word})).entry.meaningZh,zh);
+    const active=(await request("vocab?wordbookId=all&q="+word)).words.find(w=>w.word===word);
+    assert.equal(active?.meaningZh,zh,word);
+    assert.equal(active.hasPublicExamples,true);
+    const {examples}=await request("vocab/reference?word="+word);
+    assert.equal(examples.length,1);
+    assert.ok(examples[0].en.toLowerCase().includes(word) && examples[0].zh && examples[0].context);
+  }
+  const apply = (await request("vocab/reference?word=apply")).examples;
+  assert.deepEqual(apply.map(e=>[e.pos,e.gloss,e.context]),[["v","申请","基础"],["v","适用","进阶"]]);
+  assert.equal(new Set(apply.map(e=>e.senseId)).size,2);
+  for (const e of apply) {
+    assert.ok(senses.prepare("SELECT 1 FROM example_link l JOIN example e ON e.id=l.example_id WHERE l.sense_id=? AND e.en=?").get(e.senseId,e.en));
+  }
+  assert.deepEqual((await request("vocab/reference?word=newexample")).examples,[]);
+  senses.close();
+  const target = "application";
+  const dictionary = (await request("dict/search?q="+target)).entries[0];
+  const lookup = (await request("vocab/lookup",{word:target})).entry;
+  const card = (await request("vocab?wordbookId=all&q="+target)).words.find(w=>w.word===target);
+  assert.equal(dictionary.meaningZh,learning.prepare("SELECT zh FROM content WHERE word=?").get(target).zh);
+  assert.equal(lookup.meaningZh,dictionary.meaningZh);
+  assert.equal(card.meaningZh,dictionary.meaningZh);
+  assert.deepEqual(card.ipa,lookup.ipa);
+  assert.deepEqual(dictionary.ipa,lookup.ipa);
+  assert.ok(card.ipa.us && card.ipa.uk);
+  learning.close();
+  assert.equal(catalogCounts.pilot, 100);
+  assert.equal(Object.keys(sample).length, 100);
+  const sentences = new Set();
+  for (const [word, item] of Object.entries(sample)) {
+    assert.match(item.uk, /^\/.+\/$/);
+    assert.match(item.us, /^\/.+\/$/);
+    for (const { en, zh } of [item.basic, item.advanced]) {
+      assert.ok(en.toLowerCase().split(/[^a-z]+/).includes(word), word);
+      assert.match(zh, /\p{Script=Han}/u);
+      sentences.add(en);
+    }
+  }
+  assert.equal(sentences.size, 200);
+  // Frame fixtures only test routing, never contact the speech provider.
+  for (const [accent, voice] of Object.entries(learningAudio.voices)) {
+    const frame = Buffer.alloc(144, accent === "en-US" ? 1 : 2);
+    frame.set([255, 243, 100, 192]);
+    const bytes = Buffer.concat(Array(10).fill(frame));
+    const folder = resolve(dir, "tts-learning", learningAudio.release, accent);
+    mkdirSync(folder, { recursive: true });
+    writeFileSync(resolve(folder, "book.mp3"), bytes);
+    const url = "http://127.0.0.1:" + port + "/api/tts?accent=" + accent + "&text=book";
+    const response = await fetch(url);
+    assert.equal(response.headers.get("x-tts-cache"), "RECORDING");
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()), bytes);
+    const digest = createHash("sha256").update(voice+":"+target).digest("hex");
+    mkdirSync(resolve(folder,digest.slice(0,2)),{recursive:true});
+    writeFileSync(resolve(folder,digest.slice(0,2),digest+".mp3"),bytes);
+    const full = await fetch("http://127.0.0.1:"+port+"/api/tts?accent="+accent+"&text="+target);
+    assert.equal(full.headers.get("x-tts-cache"),"RECORDING");
+    assert.deepEqual(Buffer.from(await full.arrayBuffer()), bytes);
+    const key = createHash("sha256").update(voice + ":book").digest("hex");
+    mkdirSync(resolve(dir, "tts-cache"), {recursive:true});
+    writeFileSync(resolve(dir, "tts-cache", key + ".mp3"), bytes);
+    assert.equal((await fetch(url + "&voice=" + voice)).headers.get("x-tts-cache"), "HIT");
+    writeFileSync(resolve(folder, "book.mp3"), "broken");
+    assert.equal((await fetch(url)).headers.get("x-tts-cache"), "HIT");
+  }
+  console.log("PASS · 词书数量及共享进度", catalogCounts);
   db.close();
   console.log("PASS · 拼写提示、计划锁定、复习上限、幂等、冲突、强化、推荐、加练、跨日拒绝、备份与回滚");
 } finally {

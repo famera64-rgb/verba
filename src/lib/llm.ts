@@ -1,7 +1,7 @@
 import OpenAI from "openai";
 import { effectiveModel, platformModels } from "./platform-models";
 import { currentOwner, recordLLMUsage } from "./db";
-import { checkLlmQuota, recordPlatformLlmUsage } from "./ai-usage";
+import { QuotaError, reserveUsage, estimateLlmMicro, recordPlatformLlmUsage } from "./ai-usage";
 import type { ProviderConfig, ProviderId, SentenceAnalysis, SpeakingFeedback } from "./types";
 
 export class LLMConfigError extends Error {
@@ -69,21 +69,18 @@ export async function callLLM(
     diag.provider = cfg.id;
     diag.model = cfg.model;
   }
-  let ownerId: number | null = null;
+  const ownerId=currentOwner();
+  const client=createClientForProvider(cfg);
+  const inputEstimate=messages.reduce((n,m)=>n+4+Math.ceil(Buffer.byteLength(m.content)/3),0);
+  const outputLimit=options?.maxTokens??1600;
+  let hold: ReturnType<typeof reserveUsage>;
   try {
-    ownerId = currentOwner();
-  } catch {
-    ownerId = null;
+    hold=reserveUsage(ownerId,"llm",estimateLlmMicro(cfg.model,inputEstimate,outputLimit),inputEstimate+outputLimit);
+  } catch(err) {
+    if(err instanceof QuotaError)throw err;
+    throw new LLMConfigError("额度服务暂不可用，请稍后重试","PROVIDER_ERROR");
   }
-  if (!options?.providerOverride && ownerId !== null) {
-    const quota = checkLlmQuota(ownerId);
-    if (!quota.allowed) {
-      throw new LLMConfigError(quota.reason || "今日 AI 额度已用完。", "PROVIDER_ERROR");
-    }
-  }
-  const client = createClientForProvider(cfg);
-
-  let received = false;
+  let received=false, content="", usage:OpenAI.CompletionUsage|undefined;
   try {
     const params = {
       model: cfg.model,
@@ -92,8 +89,7 @@ export async function callLLM(
       max_tokens: options?.maxTokens ?? 1600,
       ...(options?.jsonMode ? { response_format: { type: "json_object" as const } } : {}),
     };
-    let content = "",
-      usage;
+
     if (options?.onPartial) {
       const stream = await client.chat.completions.create(
         { ...params, stream: true, stream_options: { include_usage: true } },
@@ -128,30 +124,6 @@ export async function callLLM(
       throw new LLMConfigError("模型返回为空，请重试。", "PROVIDER_ERROR");
     }
 
-    // Record real token usage & prompt cache hits (OpenAI / DeepSeek compatible)
-    if (usage) {
-      const usageAny = usage as unknown as Record<string, unknown>;
-      const details = usageAny.prompt_tokens_details as Record<string, unknown> | undefined;
-      const cachedTokens = Number(usageAny.prompt_cache_hit_tokens ?? details?.cached_tokens ?? 0);
-      recordLLMUsage({
-        provider: cfg.id,
-        model: cfg.model,
-        promptTokens: usage.prompt_tokens ?? 0,
-        completionTokens: usage.completion_tokens ?? 0,
-        cachedTokens,
-        totalTokens: usage.total_tokens ?? 0,
-      });
-      if (ownerId !== null) {
-        recordPlatformLlmUsage(ownerId, {
-          provider: cfg.id,
-          model: cfg.model,
-          promptTokens: usage.prompt_tokens ?? 0,
-          completionTokens: usage.completion_tokens ?? 0,
-          cachedTokens,
-        });
-      }
-    }
-
     return content.trim();
   } catch (err: unknown) {
     if (diag && err instanceof OpenAI.APIError) {
@@ -181,7 +153,8 @@ export async function callLLM(
         .catch(() => {
           throw new LLMConfigError("AI 服务暂时不可用", "PROVIDER_ERROR");
         });
-      const value = retry.choices[0]?.message?.content ?? "";
+      usage=retry.usage;
+      const value = content = retry.choices[0]?.message?.content ?? "";
       if (diag) {
         diag.fallback = true;
         diag.finish = retry.choices[0]?.finish_reason;
@@ -191,6 +164,16 @@ export async function callLLM(
       return value.trim();
     }
     throw new LLMConfigError("AI 服务暂时不可用，请稍后重试。", "PROVIDER_ERROR");
+  } finally {
+    const estimated=!usage && !!content;
+    const promptTokens=usage?.prompt_tokens??inputEstimate;
+    const completionTokens=usage?.completion_tokens??Math.ceil(Buffer.byteLength(content)/3);
+    const cachedTokens=Number((usage as {prompt_cache_hit_tokens?:number})?.prompt_cache_hit_tokens??usage?.prompt_tokens_details?.cached_tokens??0);
+    const units={provider:cfg.id,model:cfg.model,promptTokens,completionTokens,cachedTokens};
+    try {
+      hold.settle(usage||estimated?()=>recordPlatformLlmUsage(ownerId,{...units,estimated}):undefined);
+      if(usage||estimated)recordLLMUsage({...units,totalTokens:usage?.total_tokens??promptTokens+completionTokens});
+    }catch{console.error("[ai.usage] settlement failed");}
   }
 }
 

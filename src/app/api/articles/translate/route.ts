@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDb, mapArticleRow } from "@/lib/db";
 import { callLLM, extractJSON, LLMConfigError } from "@/lib/llm";
+import {QuotaError} from "@/lib/ai-usage";
 import { readingLines, chinese, withTranslations, countWords, MAX_TRANSLATE_WORDS } from "@/lib/reading-text";
 import { withTask } from "@/lib/task-server";
 
@@ -83,6 +84,7 @@ export async function POST(req: NextRequest) {
       if (!saved) return fail("原文已变化，请重新打开文章", 409);
       return NextResponse.json({ article: mapArticleRow(saved) });
     } catch (e) {
+      if(e instanceof QuotaError)return fail(e.message,429);
       return fail(e instanceof LLMConfigError ? e.message : "未能完整翻译，英文已保留，请重试", 502);
     }
   });

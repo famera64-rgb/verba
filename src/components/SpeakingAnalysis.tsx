@@ -72,7 +72,7 @@ export function SpeakingAnalysis({ feedback: f, status, score, onSpeak,reading,p
       content:acoustic?<><div className="sa-metrics">{metrics.map(([title,value])=>
         <div key={title}>{title} <b>{value}</b><div><i style={{width:Math.min(100,Math.max(0,value))+"%"}}/></div></div>)}</div>
         {weak.length>0&&<p>展开「发音改善」可听慢速示范。</p>}</>:<>
-        <p>本次仅核对识别文字，无法判断真实发音与流利度。</p>
+        <p>{score.notice} 本次仅核对识别文字，无法判断真实发音与流利度。</p>
         {score.transcript && <div>识别结果 · {score.transcript}</div>}
         {weak.length>0 && <p>建议核对 · {weak.map(w=>w.word).join(" / ")}</p>}
       </>});

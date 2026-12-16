@@ -12,14 +12,18 @@ export function config() {
     ...defaults,
     space: process.env.DASHSCOPE_WORKSPACE_ID || "",
     ...data,
+    asrEnabled:data.asrEnabled??data.enabled??false,
+    asrDaily:data.asrDaily??data.daily??defaults.daily,
     voices: Object.fromEntries(Object.entries(defaults.voices).map(([id, fallback]) =>
       [id, voices.includes(data.voices?.[id]) ? data.voices[id] : fallback]
     )),
     secret: data.secret || process.env.DASHSCOPE_API_KEY || "",
-  } as typeof defaults & { secret: string };
+  } as typeof defaults & { secret: string; asrEnabled:boolean; asrDaily:number };
 }
 export function saveConfig(d: ReturnType<typeof config>) {
   const old = config();
+  const asrDaily=d.asrDaily??old.asrDaily;
+  if((d.asrEnabled!==undefined && typeof d.asrEnabled!=="boolean")||!Number.isInteger(asrDaily)||asrDaily<1||asrDaily>1440)throw Error("识别设置无效");
   const secret = d.secret?.trim() || old.secret;
   if (
     !/^[a-z0-9-]{1,63}$/i.test(d.space) ||
@@ -53,6 +57,7 @@ export function saveConfig(d: ReturnType<typeof config>) {
         space: d.space,
         secret: d.secret?.trim() || stored.secret,
         enabled: d.enabled === true,
+        asrEnabled:d.asrEnabled??old.asrEnabled,asrDaily,
         avatar: d.avatar === true,
         minutes: d.minutes,
         idle: d.idle,

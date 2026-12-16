@@ -1,5 +1,7 @@
 "use client";
 import "../app/admin.css";
+import { LexiconAdmin } from "./LexiconAdmin";
+import { VocabLicenses } from "./VocabLicenses";
 import { UsageAdmin } from "./UsageAdmin";
 import { LiveAdmin } from "./LiveAdmin";
 import { SpeechAdmin } from "./SpeechAdmin";
@@ -15,6 +17,7 @@ import { ActionError } from "./ui/VerbaConfirm";
 import { useToast } from "./ToastProvider";
 import { VerbaNumberStepper, readQuantity } from "./ui/VerbaNumberStepper";
 import { VerbaSegmented } from "./ui/VerbaMotion";
+import { goals, levelOptions, type Goal, type Level } from "@/lib/learning-profile";
 import { VerbaSelect } from "./ui/VerbaSelect";
 import { VerbaSlider } from "./ui/VerbaSlider";
 
@@ -26,6 +29,7 @@ const ADMIN_TABS = [
   { value: "models", label: "文字模型" },
   { value: "live", label: "沉浸对话 · Live" },
   { value: "speech", label: "固定语音库" },
+  { value: "lexicon", label: "词库管理" },
 ] as const;
 
 function Models({ refresh }: { refresh: () => void }) {
@@ -480,7 +484,7 @@ export function Preferences({
         body: JSON.stringify(
           voice
             ? { speechAccent, speechRate, autoSpeak }
-            : { dailyWordGoal, reviewLimit, reviewMode, repeats, gap },
+            : { dailyWordGoal, reviewLimit, reviewMode, repeats, gap, englishLevel: draft.englishLevel, learningGoal: draft.learningGoal },
         ),
       });
       if (!response.ok) throw Error();
@@ -500,6 +504,22 @@ export function Preferences({
       <h2 style={{ fontSize: 17, fontWeight: 750 }}>{voice ? "语音偏好" : "学习计划"}</h2>
       {!voice && (
         <>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>
+            <div className="vb-pref-select">
+              当前英语水平
+              <VerbaSelect ariaLabel="当前英语水平" disabled={saving} width="100%"
+                value={draft.englishLevel ?? ""} options={levelOptions}
+                onChange={v => setDraft({ ...draft, englishLevel: (v || null) as Level | null })} />
+            </div>
+            <div className="vb-pref-select">
+              学习方向
+              <VerbaSelect ariaLabel="学习方向" disabled={saving} width="100%"
+                value={draft.learningGoal ?? ""}
+                options={[{ value: "", label: "跟随当前词书" }, ...goals.map(value => ({ value, label: value }))]}
+                onChange={v => setDraft({ ...draft, learningGoal: (v || null) as Goal | null })} />
+            </div>
+          </div>
+          <small>用于调整新生成的例句。考试阶段仅供自评参考，未设置水平时参考词书建议。</small>
           <small>开始今日任务后，调整新词目标和复习上限将于明日生效。</small>
           <div
             style={{
@@ -734,6 +754,7 @@ function Backups() {
         ? "将替换当前学习数据，包括 " +
           backup.importedWords +
           " 条词库记录。" +
+          (backup.noteCount == null ? "旧备份未包含单词笔记，现有笔记保留。" : "单词笔记将替换为备份中的 " + backup.noteCount + " 条。") +
           (zip
             ? "将恢复 " + backup.recordings + " 条录音，未备份的原录音会删除。"
             : "JSON 不含音频，仅保留仍匹配的原录音，其余录音将删除。")
@@ -975,6 +996,7 @@ export function SettingsStudio({
           />
         </div>
         {adminTab === "usage" && <UsageAdmin />}
+        {adminTab === "lexicon" && <LexiconAdmin />}
         {adminTab === "models" && <Models refresh={refresh} />}
         {adminTab === "live" && <LiveAdmin />}
         {adminTab === "speech" && <SpeechAdmin />}
@@ -1018,6 +1040,7 @@ export function SettingsStudio({
             <section className="surface-card vb-settings-card">
               <h2>Verba · 个人测试版</h2>
               <p>如有问题，请向测试负责人提供所在页面、操作步骤和预期结果。截图请遮挡个人信息。</p>
+              <VocabLicenses />
             </section>
           )}
         </div>

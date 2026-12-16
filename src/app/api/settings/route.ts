@@ -1,3 +1,4 @@
+import { validProfile } from "@/lib/learning-profile";
 import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
 import { getRawSettings, saveSettings } from "@/lib/db";
@@ -12,6 +13,8 @@ function personal({
   speechAccent,
   speechRate,
   autoSpeak,
+  englishLevel,
+  learningGoal,
   targetBand,
 }: AppSettings) {
   return {
@@ -23,6 +26,8 @@ function personal({
     speechAccent,
     speechRate,
     autoSpeak,
+    englishLevel,
+    learningGoal,
     targetBand,
   };
 }
@@ -48,8 +53,12 @@ export async function PUT(req: NextRequest) {
 
       if ("activeProvider" in body || "providers" in body)
         return NextResponse.json({ error: "请使用管理员入口配置模型" }, { status: 403 });
+      if (!validProfile(body))
+        return NextResponse.json({ error: "无效的英语水平或学习目标" }, { status: 400 });
       const updated: AppSettings = {
         ...current,
+        englishLevel: body.englishLevel === undefined ? current.englishLevel : body.englishLevel,
+        learningGoal: body.learningGoal === undefined ? current.learningGoal : body.learningGoal,
 
         dailyWordGoal: Math.min(
           50,

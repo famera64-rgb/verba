@@ -13,6 +13,7 @@ import {
   Settings,
   User,
 } from "lucide-react";
+import "./word-note.css";
 import { apiFetch, bindAccount } from "@/lib/api";
 import { stopSpeaking } from "@/lib/speech";
 import type { PersonalSettings, Article, DashboardData, SpeakingMode, VocabWord } from "@/lib/types";
@@ -205,7 +206,7 @@ export function VerbaWorkspace() {
     setSettings(next);
     void refreshDashboard();
   }
-  const accent = settings?.speechAccent ?? "en-GB";
+  const accent = settings?.speechAccent ?? "en-US";
   const speechRate = settings?.speechRate ?? 0.96;
   const autoSpeak = settings?.autoSpeak ?? true;
 
@@ -479,6 +480,7 @@ export function VerbaWorkspace() {
             {visitedTabs.has("vocab") && dashboard && (
               <div style={{ display: activeTab === "vocab" ? "block" : "none" }}>
                 <VocabStudio
+                  englishLevel={settings?.englishLevel}
                   autoSpeak={autoSpeak}
                   speechRate={speechRate}
                   bookSize={dashboard.activeWordbook?.totalWords}

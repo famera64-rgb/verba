@@ -1,4 +1,7 @@
 "use client";
+import {preferredIpa} from "@/lib/phonetics";
+import { LookupExample } from "./WordReference";
+import { WordNote } from "./WordNote";
 import { VerbaToggle } from "./ui/VerbaToggle";
 import { Phonetic } from "./ui/Phonetic";
 
@@ -308,6 +311,7 @@ function DictionaryPanel({
     }
   }
   const shared = {
+    accent,
     active,
     query,
     playing,
@@ -526,6 +530,8 @@ function DictionaryPanel({
                 <>
                   <div className="vb-lex-head">{detail.source === "ai" ? "AI 解析" : "词条详情"}</div>
                   <DictionaryRow {...shared} hit={detail} detail index={0} featured />
+                  <LookupExample word={detail.word} accent={accent} />
+                <WordNote word={detail.word} />
                 </>
               ) : (
                 <>
@@ -587,6 +593,7 @@ function DictionaryPanel({
   );
 }
 function DictionaryRow({
+  accent,
   hit,
   index,
   featured,
@@ -603,6 +610,7 @@ function DictionaryRow({
   setActive,
 }: {
   hit: Hit;
+  accent:"en-US"|"en-GB";
   index: number;
   featured?: boolean;
   active: number;
@@ -649,7 +657,7 @@ function DictionaryRow({
       >
         <span className="vb-lex-line">
           <strong>{highlight(hit.word, query)}</strong>
-          {hit.phonetic && <Phonetic value={hit.phonetic} />}
+          {preferredIpa(hit,accent) && <Phonetic value={preferredIpa(hit,accent)} />}
           {hit.form && <small>{hit.form}</small>}
           {hit.personal && <small>{labels[hit.personal.status]}</small>}
         </span>

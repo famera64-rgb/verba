@@ -1,5 +1,6 @@
 "use client";
 
+import { catalog, catalogEntry } from "@/lib/wordbook-catalog";
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { BookOpen, Check, Loader2, Plus, Sparkles, Trash2, Upload, X } from "lucide-react";
@@ -25,45 +26,6 @@ interface QuizQuestion {
   options: string[];
 }
 
-const EXAM_CATALOG = [
-  {
-    tag: "ky",
-    name: "2027 考研大纲核心词",
-    level: "考研",
-    desc: "基于本地 ECDICT 提取全部考研英语大纲核心词，含音标与精准中文释义。",
-  },
-  {
-    tag: "ielts",
-    name: "雅思 IELTS 核心词库",
-    level: "IELTS",
-    desc: "覆盖雅思听读写高频学术与话题核心词。",
-  },
-  {
-    tag: "toefl",
-    name: "托福 TOEFL 核心词库",
-    level: "TOEFL",
-    desc: "覆盖托福阅读与听力高频学科词汇。",
-  },
-  {
-    tag: "cet6",
-    name: "大学英语六级 CET-6",
-    level: "CET-6",
-    desc: "大学英语六级考试核心高频词汇。",
-  },
-  {
-    tag: "cet4",
-    name: "大学英语四级 CET-4",
-    level: "CET-4",
-    desc: "大学英语四级考试核心高频词汇。",
-  },
-  {
-    tag: "gre",
-    name: "GRE 学术进阶词库",
-    level: "GRE",
-    desc: "高阶学术阅读与 GRE 核心词表。",
-  },
-] as const;
-
 const SOURCE_BADGE: Record<Wordbook["sourceType"], { label: string; cls: string }> = {
   builtin: { label: "内置精选", cls: "tag" },
   imported: { label: "本地导入", cls: "tag tag-warn" },
@@ -80,6 +42,7 @@ export function WordbookManager({
 }: WordbookManagerProps) {
   const { pushToast, confirmAction } = useToast();
   const [switchingId, setSwitchingId] = useState<number | null>(null);
+  const [recommendations, setRecommendations] = useState<string[]>([]);
   const [catalogCounts, setCatalogCounts] = useState<Record<string, number>>({});
 
   useEffect(() => {
@@ -87,7 +50,8 @@ export function WordbookManager({
       try {
         const res = await apiFetch("/api/wordbooks?includeCatalog=1");
         if (res.ok) {
-          const data = (await res.json()) as { catalogCounts?: Record<string, number> };
+          const data = (await res.json()) as { catalogCounts?: Record<string, number>; recommendations?: string[] };
+          setRecommendations(data.recommendations ?? []);
           if (data.catalogCounts) setCatalogCounts(data.catalogCounts);
         }
       } catch {
@@ -145,7 +109,7 @@ export function WordbookManager({
   const [importBusy, setImportBusy] = useState(false);
   const [importingTag, setImportingTag] = useState<string | null>(null);
 
-  const handleImportCatalogBook = async (item: (typeof EXAM_CATALOG)[number]) => {
+  const handleImportCatalogBook = async (item: (typeof catalog)[number]) => {
     if (importingTag) return;
     setImportingTag(item.tag);
     try {
@@ -399,7 +363,7 @@ export function WordbookManager({
             )}
           </div>
           <h3>{book.name}</h3>
-          {book.description && <p>{book.description}</p>}
+          {book.description && <p>{catalogEntry(book.catalogTag, book.name, book.description)?.desc ?? book.description}</p>}
           <div className="vb-between">
             <span>
               已学 {learned.toLocaleString()} / {total.toLocaleString()}
@@ -486,7 +450,7 @@ export function WordbookManager({
               onClick={() => document.getElementById("vb-catalog")?.scrollIntoView({ block: "start" })}
             >
               <BookOpen size={18} />
-              考纲词书
+              内置词书
             </button>
           </motion.div>
         )}
@@ -506,16 +470,16 @@ export function WordbookManager({
           }}
         >
           <div>
-            <h3 style={{ fontSize: 15, fontWeight: 800 }}>考纲词书</h3>
+            <h3 style={{ fontSize: 15, fontWeight: 800 }}>内置词书</h3>
             <p style={{ fontSize: 12.5, color: "var(--ink-muted)", marginTop: 2 }}>
-              从内置词典提取，重复单词会沿用已有学习进度。
+              重复单词沿用已有进度。考试词书按词典标签整理，供备考参考。
             </p>
           </div>
         </div>
 
         <div className="vocab-list-rows">
-          {EXAM_CATALOG.map((item) => {
-            const alreadyImported = wordbooks.some((b) => b.name === item.name);
+          {catalog.map((item) => {
+            const alreadyImported = wordbooks.some((b) => catalogEntry(b.catalogTag, b.name, b.description)?.tag === item.tag);
             const isBusy = importingTag === item.tag;
             return (
               <div
@@ -533,6 +497,9 @@ export function WordbookManager({
                   <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                     <span style={{ fontSize: 14.5, fontWeight: 750 }}>{item.name}</span>
                     <span className="tag">{item.level}</span>
+                    {item.tag !== "pilot" && <span className={recommendations.includes(item.tag) ? "tag tag-accent" : "tag"}>
+                      {recommendations.includes(item.tag) ? "适合你 · " : "建议 "}{item.suggestedLevel}
+                    </span>}
                     {catalogCounts[item.tag] ? (
                       <span className="tag mono">{catalogCounts[item.tag].toLocaleString()} 词</span>
                     ) : null}

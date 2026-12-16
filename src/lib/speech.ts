@@ -1,4 +1,5 @@
 "use client";
+import { audioIdentity } from "./learning-audio";
 
 let currentAudio: HTMLAudioElement | null = null;
 let playSeq = 0;
@@ -120,7 +121,7 @@ export interface SpeakOptions {
 }
 
 function buildTtsUrl(text: string, accent: "en-GB" | "en-US", voice?: string): string {
-  const voiceParam = voice ? `&voice=${encodeURIComponent(voice)}` : "";
+  const voiceParam = voice ? `&voice=${encodeURIComponent(voice)}` : `&edition=${encodeURIComponent(audioIdentity(accent))}`;
   return `/api/tts?accent=${encodeURIComponent(accent)}${voiceParam}&text=${encodeURIComponent(text.trim().slice(0, 1200))}`;
 }
 
@@ -134,7 +135,7 @@ function fallbackBrowserSpeak(
   }
   window.speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
-  const accent = options?.accent ?? "en-GB";
+  const accent = options?.accent ?? "en-US";
   utterance.lang = accent;
   utterance.rate = options?.rate ?? 0.96;
 
@@ -169,7 +170,7 @@ function fallbackBrowserSpeak(
 /** Silently preload full neural TTS MP3 into an in-memory Blob URL for 0ms jitter-free playback */
 export function preloadEnglish(
   text: string,
-  accent: "en-GB" | "en-US" = "en-GB",
+  accent: "en-GB" | "en-US" = "en-US",
   timeoutMs = 4500,
   voice?: string,
   allowed?:()=>boolean,
@@ -178,7 +179,7 @@ export function preloadEnglish(
 ): Promise<boolean> {
   if(typeof window==="undefined"||!text.trim()||allowed&&!allowed())return Promise.resolve(false);
   const clean=text.trim();
-  const key=(voice||accent)+":"+clean;
+  const key=audioIdentity(accent,voice)+":"+clean;
   if(getCachedBlobUrl(key)){
     report?.("内存命中");
     return Promise.resolve(true);
@@ -218,10 +219,10 @@ export function speakEnglish(
   stopSpeaking();
   const mySeq = ++playSeq;
   onInterrupted = options?.onInterrupted;
-  const accent = options?.accent ?? "en-GB";
+  const accent = options?.accent ?? "en-US";
   const voice = options?.voice;
   const rate = options?.rate ?? 1.0;
-  const key = `${voice || accent}:${clean}`;
+  const key = `${audioIdentity(accent, voice)}:${clean}`;
 
   const playFromUrl = (srcUrl: string) => {
     if (playSeq !== mySeq) return;

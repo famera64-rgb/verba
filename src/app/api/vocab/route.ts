@@ -1,4 +1,7 @@
+import { exampleAudience } from "@/lib/example-audience";
 import { lookupEcdict } from "@/lib/ecdict";
+import { standards } from "@/lib/standard-zh";
+import {getAuthDb} from "@/lib/db";
 import { plan } from "@/lib/study";
 import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
@@ -67,6 +70,11 @@ export async function GET(req: NextRequest) {
           "(LOWER(w.word) LIKE LOWER(?) OR w.meaning_zh LIKE ? OR LOWER(w.meaning_en) LIKE LOWER(?))",
         );
         params.push(`%${q}%`, `%${q}%`, `%${q}%`);
+        if (/[一-龥]/.test(q)) {
+          const keys=[...standards(getAuthDb())].filter(([,zh])=>zh.includes(q)).map(([word])=>word);
+          conditions.push("("+conditions.pop()+" OR lower(w.word) IN (SELECT value FROM json_each(?)))");
+          params.push(JSON.stringify(keys));
+        }
       }
 
       const where = conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
@@ -150,7 +158,7 @@ export async function POST(req: NextRequest) {
       let meaningZh = body.meaningZh?.trim() ?? "";
       let meaningEn = body.meaningEn?.trim() ?? "";
       let topic = body.topic?.trim() || "Custom";
-      let band = body.band?.trim() || "Band 7.0";
+      let band = body.band?.trim() || "未分级";
       let collocations = body.collocations ?? [];
       let examples = body.examples ?? [];
       let synonyms = body.synonyms ?? [];
@@ -172,11 +180,12 @@ export async function POST(req: NextRequest) {
               {
                 role: "system",
                 content:
-                  "You are an IELTS vocabulary lexicographer. Return ONLY valid JSON with no markdown.",
+                  "You are an English vocabulary lexicographer. Return ONLY valid JSON with no markdown.",
               },
               {
                 role: "user",
-                content: `Provide IELTS dictionary metadata for the English word "${word}".
+                content: `${exampleAudience()}
+Provide dictionary metadata for the English word "${word}".
 Return JSON with exact keys:
 {
   "phonetic": "/.../",
@@ -184,11 +193,11 @@ Return JSON with exact keys:
   "meaningZh": "简洁准确的中文释义",
   "meaningEn": "clear concise English definition",
   "topic": "one of Environment, Technology, Education, Society, Economy, General",
-  "band": "Band 6.5 / Band 7.0 / Band 7.5 / Band 8.0",
+  "band": "未分级",
   "collocations": ["collocation 1（简明中文释义）", "collocation 2（简明中文释义）", "collocation 3（简明中文释义）"],
   "examples": [
-    {"en": "IELTS-level sentence 1", "zh": "中文翻译1", "context": "IELTS Writing Task 2"},
-    {"en": "IELTS-level sentence 2", "zh": "中文翻译2", "context": "IELTS Speaking Part 3"}
+    {"en": "natural example 1", "zh": "中文翻译1", "context": "情境一"},
+    {"en": "natural example 2", "zh": "中文翻译2", "context": "情境二"}
   ],
   "synonyms": ["synonym1", "synonym2"]
 }`,
@@ -213,7 +222,7 @@ Return JSON with exact keys:
           meaningZh = meaningZh || aiData.meaningZh || "";
           meaningEn = meaningEn || aiData.meaningEn || "";
           topic = body.topic?.trim() || aiData.topic || "Custom";
-          band = body.band?.trim() || aiData.band || "Band 7.0";
+          band = body.band?.trim() || aiData.band || "未分级";
           if (collocations.length === 0 && Array.isArray(aiData.collocations)) {
             collocations = aiData.collocations;
           }

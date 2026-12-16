@@ -1,3 +1,6 @@
+import { ipaPair, hasPublicExamples } from "./learning-index";
+import { wordLevels } from "./word-profile";
+import { standardZh } from "./standard-zh";
 import {checkedTranslation,withTranslations} from "./reading-text";
 import { AsyncLocalStorage } from "node:async_hooks";
 import fs from "node:fs";
@@ -27,7 +30,7 @@ export const DB_DIR = process.env.VERBA_DATA_DIR || path.join(process.cwd(), "da
 const DB_PATH = path.join(DB_DIR, "verba.db");
 const USERS_DB_DIR = path.join(DB_DIR, "users");
 
-const SCHEMA_VERSION = 12;
+const SCHEMA_VERSION = 14;
 
 declare global {
   var __verbaDb: DatabaseSync | undefined;
@@ -102,7 +105,9 @@ export const DEFAULT_SETTINGS: AppSettings = {
   activeProvider: "deepseek",
   providers: DEFAULT_PROVIDERS,
   dailyWordGoal: 10, reviewLimit: 50, reviewMode: "dictation", repeats: 2, gap: 1.5,
-  speechAccent: "en-GB",
+  englishLevel: null,
+  learningGoal: null,
+  speechAccent: "en-US",
   speechRate: 0.96,
   autoSpeak: true,
   targetBand: "Band 7.5",
@@ -121,6 +126,10 @@ function initSchema(db: DatabaseSync) {
     CREATE UNIQUE INDEX IF NOT EXISTS one_active_task
       ON background_tasks(scope) WHERE state='running';
     CREATE TABLE IF NOT EXISTS study_days(day TEXT PRIMARY KEY, value TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS word_notes(
+      word TEXT PRIMARY KEY, body TEXT NOT NULL, quote TEXT NOT NULL,
+      revision TEXT NOT NULL, updated_at TEXT NOT NULL
+    );
     CREATE TABLE IF NOT EXISTS words (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       word TEXT NOT NULL UNIQUE,
@@ -262,6 +271,11 @@ function initSchema(db: DatabaseSync) {
     );
   `);
 
+  const bookColumns = db.prepare("PRAGMA table_info(wordbooks)").all();
+  for (const column of ["catalog_tag", "catalog_version"]) {
+    if (!bookColumns.some(c => c.name === column)) db.exec("ALTER TABLE wordbooks ADD COLUMN " + column + " TEXT");
+  }
+
   const qaColumns = db.prepare("PRAGMA table_info(qa_history)").all();
   for (const column of ["thread_title", "updated_at"]) {
     if (!qaColumns.some(c => c.name === column)) db.exec("ALTER TABLE qa_history ADD COLUMN " + column + " TEXT");
@@ -396,7 +410,15 @@ function initSchema(db: DatabaseSync) {
 
 function initAuth(db: DatabaseSync) {
   initSchema(db);
+  if (db.prepare("PRAGMA table_info(lexicon_reviews)").all().length &&
+      !db.prepare("PRAGMA table_info(lexicon_reviews)").all().some(c=>c.name==="zh"))
+    db.exec("ALTER TABLE lexicon_reviews ADD COLUMN zh TEXT NOT NULL DEFAULT ''");
   db.exec(`
+    CREATE TABLE IF NOT EXISTS lexicon_reviews (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, word TEXT NOT NULL, release TEXT NOT NULL,
+      sense TEXT NOT NULL, phrases TEXT NOT NULL, zh TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
+    CREATE INDEX IF NOT EXISTS lexicon_latest ON lexicon_reviews(word,release,id);
     CREATE TABLE IF NOT EXISTS login_sessions (
       digest TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       issued INTEGER NOT NULL, last_seen INTEGER NOT NULL, expires INTEGER NOT NULL
@@ -429,6 +451,7 @@ export function getAuthDb(): DatabaseSync {
   return global.__verbaDb;
 }
 
+const noteSchemaReady = new WeakSet<DatabaseSync>();
 export function getDb(): DatabaseSync {
   const uid = getUserDbStorage().getStore();
   if (!uid || uid <= 1) {
@@ -438,7 +461,13 @@ export function getDb(): DatabaseSync {
     global.__verbaUserDbs = new Map<number, DatabaseSync>();
   }
   const cached = global.__verbaUserDbs.get(uid);
-  if (cached) return cached;
+  if (cached) {
+    if (!noteSchemaReady.has(cached)) {
+      if (!cached.prepare("SELECT 1 FROM sqlite_master WHERE name='word_notes'").get()) initSchema(cached);
+      noteSchemaReady.add(cached);
+    }
+    return cached;
+  }
 
   if (!fs.existsSync(USERS_DB_DIR)) {
     fs.mkdirSync(USERS_DB_DIR, { recursive: true });
@@ -446,6 +475,7 @@ export function getDb(): DatabaseSync {
   const userDbPath = path.join(USERS_DB_DIR, `user_${uid}.db`);
   const db = new DatabaseSync(userDbPath);
   initSchema(db);
+  noteSchemaReady.add(db);
   global.__verbaUserDbs.set(uid, db);
   return db;
 }
@@ -460,12 +490,18 @@ function safeJsonParse<T>(raw: unknown, fallback: T): T {
 }
 
 export function mapWordRow(row: Record<string, unknown>): VocabWord {
+  const original = String(row.meaning_zh ?? "");
+  const meaningZh = standardZh(getAuthDb(),String(row.word),original,true);
   return {
     id: Number(row.id),
     word: String(row.word),
+    hasPublicExamples:hasPublicExamples(String(row.word)) || undefined,
+    cefrLevels: wordLevels(String(row.word)),
+    ipa:ipaPair(String(row.word)),
     phonetic: String(row.phonetic ?? ""),
     partOfSpeech: String(row.part_of_speech ?? ""),
-    meaningZh: String(row.meaning_zh ?? ""),
+    meaningZh,
+    originalMeaningZh: original && original !== meaningZh ? original : undefined,
     meaningEn: String(row.meaning_en ?? ""),
     topic: String(row.topic ?? "General"),
     band: String(row.band ?? "Band 7.0"),
@@ -686,6 +722,8 @@ export function mapWordbookRow(row: Record<string, unknown>): Wordbook {
     id: Number(row.id),
     name: String(row.name),
     description: String(row.description ?? ""),
+    catalogTag: String(row.catalog_tag ?? "") || undefined,
+    catalogVersion: String(row.catalog_version ?? "") || undefined,
     sourceType: (row.source_type as WordbookSourceType) ?? "builtin",
     level: String(row.level ?? "Band 7.0"),
     isActive: Boolean(row.is_active),

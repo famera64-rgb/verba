@@ -1,0 +1,18 @@
+{
+  "main": 1059,
+  "secondary": 5327,
+  "edited_words": 180,
+  "no_flags": 1920,
+  "planned": 19148,
+  "candidate": 18146,
+  "pending": 38032,
+  "single": 1758,
+  "unassigned": 133,
+  "covered_main": 190,
+  "merged": 421,
+  "words": 15116,
+  "triage_published": 616,
+  "original_examples": 60,
+  "minimum": 14959,
+  "sample_links": 194
+}

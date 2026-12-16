@@ -1,5 +1,5 @@
 import { withModelAdmin } from "@/lib/auth";
-import { getAdminUsageSummary, saveQuotaConfig, type UsageRange } from "@/lib/ai-usage";
+import { getAdminUsageSummary, getQuotaConfig, saveQuotaConfig, type UsageRange } from "@/lib/ai-usage";
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +18,8 @@ export function PUT(req: Request) {
   return withModelAdmin(async () => {
     try {
       const body = await req.json();
+      if(body.dailyBudgetYuan===0 && getQuotaConfig().dailyBudgetYuan>0 && body.confirmUnlimited!==true)
+        return Response.json({error:"请确认解除全站预算限制"},{status:400});
       saveQuotaConfig(body);
       const range: UsageRange =
         body.range === "7d" || body.range === "all" ? body.range : "today";

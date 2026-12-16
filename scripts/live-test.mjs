@@ -7,6 +7,7 @@ import ts from "typescript";
 import vm from "node:vm";
 const db = new DatabaseSync(":memory:");
 db.exec(`CREATE TABLE speaking_sessions(id INTEGER PRIMARY KEY,practice_mode TEXT,review_json TEXT,updated_at TEXT);
+ CREATE TABLE users(id INTEGER PRIMARY KEY,username TEXT,role TEXT);
  INSERT INTO speaking_sessions VALUES(1,'live',NULL,NULL);
  CREATE TABLE speaking_messages(id INTEGER PRIMARY KEY,session_id INTEGER,role TEXT,content TEXT,live_order INTEGER);
  CREATE TABLE settings(key TEXT PRIMARY KEY,value TEXT);`);
@@ -86,6 +87,8 @@ assert.equal(presets.getLivePersona("jordan").id,"live-mione");
 assert.equal(presets.getLivePersona("anna").id,"live-aiden");
 const policy = (deps["./live-policy"] = deps["@/lib/live-policy"] = load("src/lib/live-policy.ts"));
 const settings = (deps["@/lib/live-settings"] = load("src/lib/live-settings.ts"));
+deps["./live-settings"]=settings;
+deps["@/lib/ai-usage"]=load("src/lib/ai-usage.ts");
 const route = load("src/app/api/speaking/live/route.ts");
 const post = (data) =>
   route.POST(
@@ -95,6 +98,7 @@ assert.equal((await post({ session: 1 })).status, 400);
 settings.saveConfig({
   ...policy.defaults,
   enabled: true,
+  asrEnabled:true,asrDaily:30,
   space: "test",
   secret: "fake-only",
   budget: 0.01,
@@ -198,6 +202,8 @@ const begin = async () => {
   cloud.event("session.updated");
   return (await nextEvent()).token;
 };
+settings.saveConfig({...settings.config(),enabled:false});
+assert.equal(settings.config().asrEnabled,true);
 const key = await begin();
 assert.equal((await voice({})).status,409);
 assert.equal((await voice({token:"wrong",cancel:true})).status,410);

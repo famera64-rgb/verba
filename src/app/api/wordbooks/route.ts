@@ -1,12 +1,14 @@
+import { recommendedBooks } from "@/lib/wordbook-catalog";
 import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
 import {
+  getRawSettings,
   getActiveWordbook,
   getDb,
   listWordbooks,
   setActiveWordbook,
 } from "@/lib/db";
-import { getExamTagCounts } from "@/lib/ecdict";
+import { catalogCounts as getCatalogCounts } from "@/lib/ecdict";
 
 export const dynamic = "force-dynamic";
 
@@ -19,9 +21,11 @@ export async function GET(req: NextRequest) {
     const wordbooks = listWordbooks(db);
     const activeWordbook = wordbooks.find((b) => b.isActive) ?? wordbooks[0] ?? null;
     const catalogCounts = includeCatalog
-      ? getExamTagCounts(["ky", "ielts", "toefl", "cet6", "cet4", "gre"])
+      ? getCatalogCounts()
       : undefined;
-    return NextResponse.json({ wordbooks, activeWordbook, catalogCounts });
+    const prefs = includeCatalog ? getRawSettings() : null;
+    const recommendations = prefs ? recommendedBooks(prefs.learningGoal, prefs.englishLevel) : undefined;
+    return NextResponse.json({ wordbooks, activeWordbook, catalogCounts, recommendations });
   } catch (err) {
     console.error("GET /api/wordbooks error:", err);
     return NextResponse.json({ error: "加载单词书失败" }, { status: 500 });

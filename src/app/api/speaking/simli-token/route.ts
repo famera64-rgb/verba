@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import {reserveUsage,recordAvatar,QuotaError} from "@/lib/ai-usage";
 import { generateIceServers, generateSimliSessionToken } from "simli-client";
 import {config,calls} from "@/lib/live-settings";
 import { withUserDb,getCurrentUser } from "@/lib/auth";
@@ -25,6 +26,9 @@ export async function POST(request: NextRequest) {
     const settings=config()
     if(!settings.enabled||!settings.avatar||!live||live.token!==body.token||live.avatar||live.faceId!==body.faceId)
       return NextResponse.json({error:"数字人未启用或已连接"},{status:403})
+    let hold:ReturnType<typeof reserveUsage>;
+    try{hold=reserveUsage(user!.id,"avatar",0);}
+    catch(e){return NextResponse.json({error:e instanceof QuotaError?e.message:"额度服务暂不可用"},{status:429});}
     live.avatar=true
     setTimeout(()=>{live.avatar=false},15000)
     const faceId = (body.faceId || "").trim() || DEFAULT_FACE_ID;
@@ -43,6 +47,7 @@ export async function POST(request: NextRequest) {
         generateIceServers(apiKey).catch(() => null),
       ]);
 
+      hold.settle(()=>recordAvatar(user!.id));
       return NextResponse.json({
         configured: true,
         session_token: tokenResp.session_token,
@@ -57,6 +62,6 @@ export async function POST(request: NextRequest) {
         },
         { status: 502 }
       );
-    }
+    } finally { hold.settle(); }
   });
 }

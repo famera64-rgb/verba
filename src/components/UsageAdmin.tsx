@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
+import { useRef, useEffect, useState } from "react";
 import { Coins, Cpu, Mic, RefreshCw, ShieldCheck, Users } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import { useToast } from "./ToastProvider";
@@ -13,9 +13,13 @@ type UsageData = {
   range: Range;
   day: string;
   config: {
+    textEnabled:boolean;
     dailyTokenLimit: number;
     dailyBudgetYuan: number;
     exemptAdmins: boolean;
+    exemptBudget:boolean;
+    soeDaily:number;
+    avatarDaily:number;
     overrides: Record<string, number>;
   };
   totals: {
@@ -33,7 +37,7 @@ type UsageData = {
   };
   byService: {
     key: string;
-    service: "llm" | "live" | "asr" | "soe";
+    service: "llm" | "live" | "asr" | "soe" | "avatar";
     label: string;
     calls: number;
     units: number;
@@ -102,25 +106,13 @@ export function UsageAdmin() {
   const [budgetYuan, setBudgetYuan] = useState("20");
   const [exemptAdmins, setExemptAdmins] = useState(true);
 
-  const load = useCallback(
-    async (targetRange: Range, silent = false) => {
-      if (!silent) setLoading(true);
-      try {
-        const r = await apiFetch(`/api/admin/usage?range=${targetRange}`);
-        if (!r.ok) throw Error();
-        const next = (await r.json()) as UsageData;
-        setData(next);
-        setTokenLimit(String(next.config.dailyTokenLimit));
-        setBudgetYuan(String(next.config.dailyBudgetYuan));
-        setExemptAdmins(next.config.exemptAdmins);
-      } catch {
-        pushToast("读取 AI 用量失败，请稍后重试", "error");
-      } finally {
-        setLoading(false);
-      }
-    },
-    [pushToast],
-  );
+  const dirty=useRef(false);
+  const [textEnabled,setTextEnabled]=useState(true);
+  const [reload,refresh]=useState(0);
+  const [exemptBudget,setExemptBudget]=useState(false);
+  const [soe,setSoe]=useState("-1");
+  const [avatar,setAvatar]=useState("-1");
+  const [confirmed,confirmUnlimited]=useState(false);
 
   useEffect(() => {
     let active = true;
@@ -130,6 +122,11 @@ export function UsageAdmin() {
         const next = (await r.json()) as UsageData;
         if (!active) return;
         setData(next);
+        if(dirty.current)return;
+        setTextEnabled(next.config.textEnabled);
+        setExemptBudget(next.config.exemptBudget);
+        setSoe(String(next.config.soeDaily));
+        setAvatar(String(next.config.avatarDaily));
         setTokenLimit(String(next.config.dailyTokenLimit));
         setBudgetYuan(String(next.config.dailyBudgetYuan));
         setExemptAdmins(next.config.exemptAdmins);
@@ -143,10 +140,16 @@ export function UsageAdmin() {
     return () => {
       active = false;
     };
-  }, [range, pushToast]);
+  }, [range, pushToast,reload]);
 
   async function saveLimits() {
-    const parsedTokens = Number(tokenLimit.trim() || "0");
+    if(!tokenLimit.trim()||!budgetYuan.trim()||!soe.trim()||!avatar.trim()){
+      pushToast("请填写所有限额，空白不会保存","error");return;
+    }
+    if(Number(budgetYuan)===0 && data?.config.dailyBudgetYuan!==0 && !confirmed){
+      confirmUnlimited(true);return;
+    }
+    const parsedTokens = Number(tokenLimit);
     const parsedBudget = Number(budgetYuan.trim() || "0");
     if (!Number.isInteger(parsedTokens) || parsedTokens < 0) {
       pushToast("单账号每日 Token 上限须为非负整数", "error");
@@ -163,9 +166,9 @@ export function UsageAdmin() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           range,
-          dailyTokenLimit: parsedTokens,
+          textEnabled,dailyTokenLimit: parsedTokens,confirmUnlimited:confirmed,
           dailyBudgetYuan: parsedBudget,
-          exemptAdmins,
+          exemptAdmins,exemptBudget,soeDaily:Number(soe),avatarDaily:Number(avatar),
         }),
       });
       const resData = await r.json();
@@ -174,6 +177,9 @@ export function UsageAdmin() {
         return;
       }
       setData(resData);
+      setBudgetYuan(String(resData.config.dailyBudgetYuan));
+      dirty.current=false;
+      confirmUnlimited(false);
       pushToast("已更新 AI 用量限额策略", "success");
     } catch {
       pushToast("网络异常，未能保存限额设置", "error");
@@ -183,6 +189,8 @@ export function UsageAdmin() {
   }
 
   async function updateAccountOverride(accountId: number, raw: string) {
+    if(saving||loading)return;
+    setSaving(true);
     const val = raw === "default" ? null : Number(raw);
     try {
       const r = await apiFetch("/api/admin/usage", {
@@ -202,7 +210,7 @@ export function UsageAdmin() {
       pushToast("已更新该账号的今日 AI 限额", "success");
     } catch {
       pushToast("网络异常，请重试", "error");
-    }
+    } finally {setSaving(false);}
   }
 
   if (!data && loading) {
@@ -232,7 +240,7 @@ export function UsageAdmin() {
   return (
     <div className="adm-section">
       <div className="adm-toolbar">
-        <VerbaSegmented label="统计周期" value={range} options={RANGES} onChange={setRange} />
+        <VerbaSegmented label="统计周期" value={range} options={RANGES} disabled={saving} onChange={v=>{setLoading(true);setRange(v);}} />
         <div className="adm-toolbar-right">
           <span className="adm-disclaimer">
             按北京时间 {data.day} 结算 · 费用为参考估算值，以服务商账单为准
@@ -240,8 +248,8 @@ export function UsageAdmin() {
           <button
             type="button"
             className="btn btn-secondary btn-sm"
-            disabled={loading}
-            onClick={() => void load(range)}
+            disabled={loading||saving}
+            onClick={() => {setLoading(true);refresh(n=>n+1);}}
           >
             <RefreshCw size={13} />
             刷新
@@ -299,21 +307,25 @@ export function UsageAdmin() {
         </div>
       </div>
 
-      <section className="adm-card">
+      <section className="adm-card" onChangeCapture={()=>{dirty.current=true;}} inert={saving}>
         <div className="adm-card-head">
           <div>
-            <h2>测试期额度与预算刹车</h2>
+            <h2>每日额度与预算保护</h2>
             <p>
-              保护内测期间不产生意外账单。达到上限时自动拦截文字 AI 请求，次日北京时间 0 点恢复。
+              按预计用量预留额度，完成后结算。预算不足时限制新请求和后续通话，次日北京时间 0 点恢复。
             </p>
           </div>
           <span className="tag tag-accent">
-            <ShieldCheck size={12} /> 实时生效
+            <ShieldCheck size={12} /> 保存后生效
           </span>
         </div>
 
         <div className="adm-form-grid">
           <div className="adm-field">
+            <div className="adm-switch-row">
+              <strong>启用文字 AI</strong>
+              <VerbaToggle aria-label="启用文字 AI" variant="switch" checked={textEnabled} onChange={e=>{dirty.current=true;setTextEnabled(e.target.checked);}}/>
+            </div>
             <label htmlFor="adm-token-limit">普通账号每日文字 Token 上限（0 表示不限）</label>
             <input
               id="adm-token-limit"
@@ -331,7 +343,7 @@ export function UsageAdmin() {
                   type="button"
                   className={`filter-pill ${Number(tokenLimit) === p.value ? "active" : ""}`}
                   style={{ fontSize: 11.5, padding: "3px 9px" }}
-                  onClick={() => setTokenLimit(String(p.value))}
+                  onClick={() => {dirty.current=true;setTokenLimit(String(p.value));}}
                 >
                   {p.label}
                 </button>
@@ -346,9 +358,9 @@ export function UsageAdmin() {
               className="input mono"
               type="number"
               min={0}
-              step={1}
+              step={0.01}
               value={budgetYuan}
-              onChange={(e) => setBudgetYuan(e.target.value)}
+              onChange={(e) => {confirmUnlimited(false);setBudgetYuan(e.target.value);}}
             />
             <span className="adm-field-hint">
               含文字模型、百炼 Live、百炼 ASR 与腾讯云口语评测的当日汇总估算。
@@ -358,13 +370,32 @@ export function UsageAdmin() {
 
         <div className="adm-switch-row">
           <div>
-            <strong>管理员账号豁免限额</strong>
+            <strong>管理员豁免全站预算</strong>
+            <span>开启后管理员仍计入费用，超出预算后仍可调用服务。</span>
+          </div>
+          <VerbaToggle aria-label="管理员豁免全站预算" variant="switch" checked={exemptBudget} onChange={e=>{dirty.current=true;setExemptBudget(e.target.checked);}}/>
+        </div>
+        <div className="adm-form-grid">
+          <div className="adm-field">
+            <label htmlFor="soe-limit">发音评测 · 每人每日次数</label>
+            <input className="input mono" type="number" min={-1} id="soe-limit" value={soe} onChange={e=>setSoe(e.target.value)}/>
+            <span className="adm-field-hint">0 暂停，-1 不限。暂停后仍提供文字核对。</span>
+          </div>
+          <div className="adm-field">
+            <label htmlFor="avatar-limit">数字人 · 每人每日连接凭证数</label>
+            <input className="input mono" type="number" min={-1} id="avatar-limit" value={avatar} onChange={e=>setAvatar(e.target.value)}/>
+            <span className="adm-field-hint">0 暂停，-1 不限。仅统计签发次数，费用未计入预算。</span>
+          </div>
+        </div>
+        <div className="adm-switch-row">
+          <div>
+            <strong>管理员豁免个人文字额度</strong>
             <span>开启后管理员（sen）调试与测试不受普通测试账号限额影响</span>
           </div>
           <VerbaToggle
             variant="switch"
             checked={exemptAdmins}
-            onChange={(e) => setExemptAdmins(e.target.checked)}
+            onChange={(e) => {dirty.current=true;setExemptAdmins(e.target.checked);}}
           />
         </div>
 
@@ -375,10 +406,10 @@ export function UsageAdmin() {
           <button
             type="button"
             className="btn btn-accent"
-            disabled={saving}
+            disabled={saving||loading}
             onClick={() => void saveLimits()}
           >
-            {saving ? "保存中…" : "保存限额设置"}
+            {saving ? "保存中…" : confirmed?"确认解除全站预算限制":"保存限额设置"}
           </button>
         </div>
       </section>
@@ -401,14 +432,14 @@ export function UsageAdmin() {
                   <div className="adm-service-top">
                     <span className="adm-service-name">
                       <span className="tag" style={{ fontSize: 11 }}>
-                        {{ llm: "文字模型", live: "Live", asr: "语音识别", soe: "口语评测" }[s.service]}
+                        {{ llm: "文字模型", live: "Live", asr: "语音识别", soe: "口语评测",avatar:"数字人" }[s.service]}
                       </span>
                       <span className={s.service === "llm" ? "mono" : undefined}>{s.label}</span>
                     </span>
                     <span className="adm-service-meta">
                       {s.units.toLocaleString()} {s.unitLabel}
                       {s.calls > 0 && s.service === "llm" ? ` · ${s.calls} 次` : ""} ·{" "}
-                      <strong>{fmtYuan(s.micro)}</strong>
+                      <strong>{s.service==="avatar"?"待核对":fmtYuan(s.micro)}</strong>
                     </span>
                   </div>
                   <div className="adm-bar">
@@ -502,7 +533,7 @@ export function UsageAdmin() {
                   <VerbaSelect
                     ariaLabel={`${acc.username} 的每日 AI 限额`}
                     value={selectValue}
-                    options={OVERRIDE_OPTIONS}
+                    options={OVERRIDE_OPTIONS} disabled={saving||loading}
                     onChange={(v) => void updateAccountOverride(acc.id, v)}
                   />
                 </div>

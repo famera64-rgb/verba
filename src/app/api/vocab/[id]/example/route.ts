@@ -1,3 +1,4 @@
+import { exampleAudience } from "@/lib/example-audience";
 import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
 import { getDb, mapWordRow } from "@/lib/db";
@@ -33,7 +34,7 @@ export async function POST(
     }
 
     const wordObj = mapWordRow(row);
-    const scenario = body.scenario?.trim() || "IELTS Speaking & Writing";
+    const scenario = body.scenario?.trim().slice(0, 120) || "Use the learner context";
 
     if (!hasConfiguredActiveProvider() && body.demoMode) {
       const demoExample: WordExample = {
@@ -54,19 +55,20 @@ export async function POST(
         {
           role: "system",
           content:
-            "You are an IELTS English coach. Create one fresh, natural, idiomatic example sentence that is distinct from existing examples. Return ONLY valid JSON.",
+            "You are an English teacher. Create one fresh, natural, idiomatic example sentence that is distinct from existing examples. Return ONLY valid JSON.",
         },
         {
           role: "user",
           content: `Word: "${wordObj.word}" (${wordObj.partOfSpeech}, ${wordObj.meaningZh})
+${exampleAudience()}
 Scenario: ${scenario}
 Avoid repeating these existing examples: ${wordObj.examples.map((e) => e.en).join(" | ")}
 
 Return JSON:
 {
-  "en": "natural Band 7.5+ English sentence using the word",
+  "en": "natural English sentence using the word at the requested level",
   "zh": "准确自然的中文翻译",
-  "context": "short label like IELTS Speaking Part 3 or Daily Work"
+  "context": "short Chinese situation label"
 }`,
         },
       ],
@@ -74,7 +76,15 @@ Return JSON:
     );
 
     const parsed = extractJSON<WordExample>(raw);
-    const updatedExamples = [parsed, ...wordObj.examples].slice(0, 8);
+    if (typeof parsed?.en !== "string" || !parsed.en.trim() ||
+        typeof parsed.zh !== "string" || !parsed.zh.trim() ||
+        (parsed.context != null && typeof parsed.context !== "string")) {
+      return NextResponse.json({ error: "例句不完整，请重试" }, { status: 502 });
+    }
+    const latest = db.prepare("SELECT * FROM words WHERE id=? AND word=? AND created_at=?")
+      .get(wordObj.id, wordObj.word, wordObj.createdAt);
+    if (!latest) return NextResponse.json({ error: "词条已变更" }, { status: 409 });
+    const updatedExamples = [parsed, ...mapWordRow(latest).examples.filter(e => e.en !== parsed.en)].slice(0, 8);
     db.prepare("UPDATE words SET examples_json = ? WHERE id = ?").run(
       JSON.stringify(updatedExamples),
       wordObj.id
