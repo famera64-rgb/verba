@@ -279,7 +279,10 @@ with (ROOT/'scripts/reviewed-examples.tsv').open(encoding='utf8', newline='') as
             raise ValueError(f"Review changed sense for {w}: {sid}")
         if w in covered_words or en.casefold() in sentences:
             raise ValueError(f"Duplicate first example: {w}")
-        if not re.search(r'(?<!\w)'+re.escape(w)+r'(?!\w)',en,re.I) or not re.search('[一-鿿]',zh):
+        if level not in ('A1','A2','B1','B2','C1','C2'):
+            raise ValueError(f"Invalid example level for {w}: {level}")
+        if (not re.search(r'(?<!\w)'+re.escape(w)+r'(?!\w)',en,re.I)
+                or re.search('[一-鿿]',en) or not re.search('[一-鿿]',zh)):
             raise ValueError(f"Invalid bilingual example: {w}")
         db.execute("UPDATE sense SET priority='main', evidence='reviewed' WHERE id=? AND priority!='main'",(sid,))
         eid=uid('example',en,zh)
@@ -293,9 +296,18 @@ if len(set(planned_rows.values()))!=len(planned_rows):
     raise ValueError('Repeated word in the first-example plan')
 if (set(words)-covered_words)!={w for key,w in planned_rows.items() if key not in released}:
     raise ValueError('Planned and actual outstanding words differ')
-for batch in {b for b,_ in released}:
-    if any(key not in released for key in planned_rows if key[0]==batch):
-        raise ValueError(f'Incomplete batch: {batch}')
+# Keep original planning coordinates when a delivery skips unresolved words.
+held=set()
+with (ROOT/'scripts/example-holds.tsv').open(encoding='utf8', newline='') as src:
+    for item in csv.DictReader(src, delimiter='\t'):
+        key=(f"batch-{int(item['batch']):02}",item['row'])
+        if (planned_rows.get(key)!=item['word'] or not item['reason'].strip()
+                or key in held or key in released):
+            raise ValueError(f'Invalid example hold: {key}')
+        held.add(key)
+eligible=[key for key in planned_rows if key not in held]
+if released!=set(eligible[:len(released)]) or (len(released)%2000 and len(released)!=len(eligible)):
+    raise ValueError('Incomplete delivery or skipped first-example targets')
 db.commit()
 assert not db.execute("PRAGMA foreign_key_check").fetchall()
 assert db.execute("PRAGMA integrity_check").fetchone()[0]=='ok'
@@ -332,6 +344,7 @@ agg['triage_published']=db.execute("SELECT count(public_zh) FROM triage").fetcho
 agg['original_examples']=len(examples)
 agg['reviewed_examples']=reviewed
 agg['minimum']=len(set(words)-covered_words)
+agg.setdefault('unassigned',0)
 agg['sample_links']=db.execute("SELECT COUNT(*) FROM example_link JOIN sense ON sense.id=sense_id JOIN headword USING(word) JOIN example e ON e.id=example_id WHERE official=1 AND e.source='pilot-1'").fetchone()[0]
 assert agg['planned']==agg['main']+agg['candidate']+agg['unassigned']-agg['covered_main']
 db.close()

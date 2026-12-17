@@ -1,6 +1,6 @@
 "use client";
 import {preferredIpa} from "@/lib/phonetics";
-import {isDottedTitle} from "@/lib/word-match";
+import {dottedHeadwordAt} from "@/lib/word-match";
 import { LookupExample } from "./WordReference";
 import { WordNote } from "./WordNote";
 import { Phonetic } from "./ui/Phonetic";
@@ -116,22 +116,25 @@ export function GlobalSelectionPopover({
       const isWordChar = (ch: string) => /[a-zA-Z'-]/.test(ch);
       let idx = Math.min(offset, text.length - 1);
       if (idx < 0) return null;
-      if (!isWordChar(text[idx]) && idx > 0 && isWordChar(text[idx - 1])) {
-        idx -= 1;
+      const dotted = dottedHeadwordAt(text, idx);
+      let start = dotted?.start ?? idx;
+      let end = dotted?.end ?? idx + 1;
+      if (!dotted) {
+        if (!isWordChar(text[idx]) && idx > 0 && isWordChar(text[idx - 1])) {
+          idx -= 1;
+        }
+        if (!isWordChar(text[idx])) return null;
+
+        start = idx;
+        while (start > 0 && isWordChar(text[start - 1])) start--;
+        end = idx + 1;
+        while (end < text.length && isWordChar(text[end])) end++;
+
+        while (start < end && (text[start] === "'" || text[start] === "-")) start++;
+        while (end > start && (text[end - 1] === "'" || text[end - 1] === "-")) end--;
       }
-      if (!isWordChar(text[idx])) return null;
-
-      let start = idx;
-      while (start > 0 && isWordChar(text[start - 1])) start--;
-      let end = idx + 1;
-      while (end < text.length && isWordChar(text[end])) end++;
-
-      while (start < end && (text[start] === "'" || text[start] === "-")) start++;
-      while (end > start && (text[end - 1] === "'" || text[end - 1] === "-")) end--;
-
-      if (text[end] === "." && isDottedTitle(text.slice(start,end+1))) end++;
       const word = text.slice(start, end);
-      if (!isDottedTitle(word) && !/^(?:[ai]|[a-z][a-z'-]{1,28})$/i.test(word)) return null;
+      if (!dotted && !/^(?:[ai]|[a-z][a-z'-]{1,28})$/i.test(word)) return null;
 
       const range = document.createRange();
       range.setStart(node, start);

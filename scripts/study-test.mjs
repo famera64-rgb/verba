@@ -211,6 +211,12 @@ try {
   }
   assert.deepEqual((await request("vocab/reference?word=newexample")).examples,[]);
   for (const [word,pos,gloss] of [
+    ["tram","n","有轨电车"], ["subtle","adj","细微的，不易察觉的"],
+    ["pi","n","圆周率"], ["genus","n","属（生物分类单位）"], ["cashier","n","收银员"],
+    ["placebo","n","安慰剂"], ["sibling","n","兄弟姐妹中的一人"], ["zesty","adj","味道鲜明的"],
+    ["stereotype","n","刻板印象"], ["projector","n","放映机"],
+    ["p.m.","abbr","午后，下午"], ["b.c.","abbr","公元前"], ["mm","abbr","毫米"],
+    ["no.","n","号码"], ["i.e.","adv","也就是"],
     ["charge","v","收费"], ["features","n","特征"], ["airline","n","航空公司"],
     ["dream","n","梦"], ["free","adj","免费的"], ["about","prep","关于"],
     ["kid","n","小孩"], ["kettle","n","烧水壶"], ["mr.","n","先生（用于姓氏前）"],
@@ -219,12 +225,13 @@ try {
     const {examples} = await request("vocab/reference?word="+word);
     assert.deepEqual(examples.map(e=>[e.pos,e.gloss]),[[pos,gloss]],word);
     const [example] = examples;
+    if (word === "pi") assert.ok(example.en.includes("3.14") && example.zh.includes("3.14"));
     assert.ok(senses.prepare(`SELECT 1 FROM sense s JOIN example_link l ON s.id=l.sense_id
       JOIN example e ON l.example_id=e.id WHERE s.id=? AND s.word=? AND s.priority='main'
       AND e.source='reviewed-1' AND e.en=? AND e.zh=? AND e.cefr=?`)
       .get(example.senseId,word,example.en,example.zh,example.context),word);
   }
-  for (const word of ["mr.","ms.","kilo","weekday","cd-rom","album","closely","appointment","judgment","kettle"]) {
+  for (const word of ["p.m.","b.c.","tram","subtle","stereotype","mm","mr.","ms.","kilo","weekday","cd-rom","album","closely","appointment","judgment","kettle"]) {
     const expected=senses.prepare("SELECT public_zh FROM headword WHERE word=?").get(word).public_zh;
     const {entry}=await request("vocab/lookup",{word:word.toUpperCase()});
     assert.equal(entry.word.toLowerCase(),word);

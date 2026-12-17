@@ -1,10 +1,27 @@
-export function isDottedTitle(text: string) {
-  return /^(?:mr|ms)\.$/i.test(text);
+function isDottedHeadword(text: string) {
+  return /^(?:mr|ms|no|b\.c|p\.m|i\.e)\.$/i.test(text);
+}
+
+// Treat both letters and internal periods as part of a known abbreviation.
+export function dottedHeadwordAt(text: string, index: number) {
+  for (let start = Math.max(0, index - 3); start <= index; start++) {
+    if (start && /[a-z]/i.test(text[start - 1])) continue;
+    for (const length of [3, 4]) {
+      const end = start + length;
+      if (index >= end || end > text.length || /[a-z]/i.test(text[end] ?? "")) continue;
+      const word = text.slice(start, end);
+      if (!isDottedHeadword(word)) continue;
+      // Distinguish “No. 6” from a sentence ending in “no.”
+      if (/^no\.$/i.test(word) && !/^\s*\d/.test(text.slice(end))) continue;
+      return {start, end};
+    }
+  }
+  return null;
 }
 
 export function lookupHeadword(raw: string) {
   const word = raw.trim().replace(/^[^a-z]+|[^a-z.-]+$/gi, "");
-  return isDottedTitle(word) ? word : word.replace(/[^a-z-]+$/i, "");
+  return isDottedHeadword(word) ? word : word.replace(/[^a-z-]+$/i, "");
 }
 
 // Sources only break ties inside the same relevance tier.

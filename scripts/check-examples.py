@@ -53,6 +53,10 @@ with (root/'scripts/reviewed-examples.tsv').open(encoding='utf8',newline='') as 
 check(not reviewed,'Untracked sentences')
 stats=json.loads((root/'resources/sense-stats.json').read_text(encoding='utf8'))
 check(len(official-covered)==stats['minimum'], 'Stale coverage report')
+with (root/'scripts/example-holds.tsv').open(encoding='utf8',newline='') as f:
+    held={row['word'] for row in csv.DictReader(f,delimiter='\t')}
+check(held <= official-covered, 'Hold list contains published or unknown words')
+print('Planned words published:',sum(map(len,batches.values())), 'held:',len(held))
 for name, batch in sorted(batches.items()):
     warnings=[v for v in frames.values() if len(v)>1 and batch.intersection(v)]
     print(name,len(batch),'matched frames:',len(warnings))
