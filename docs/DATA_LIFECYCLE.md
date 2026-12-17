@@ -14,11 +14,11 @@
 
 ## 现行保存与清理规则
 
-例句试写原稿存于 docs/例句试写-300.csv 和 docs/例句试写-2000.csv，docs/例句复核清单.csv 为独立审核工作表，保留原表行号及原编号，后续维护审核意见时避免覆盖，随项目版本保留，不含个人数据，不写入公共库或用户备份。入库前需按当时版本重查词义编号和重复覆盖，并复核未定词义及建议难度。
+例句试写原稿存于 docs/例句试写-300.csv 和 docs/例句试写-2000.csv，docs/例句复核清单.csv 为独立审核工作表，保留原表行号及原编号，后续维护审核意见时避免覆盖，随项目版本保留，不含个人数据，不写入公共库或用户备份。定稿单独入库，详情及暂缓项见 [词汇学习 V2](VOCAB_V2.md)。
 
-**词义及公共例句（2026-12-16）**　scripts/sense-triage.tsv、sense-drafts.tsv、sense-examples-002.tsv 与 sense_batch.py 随版本维护。离线运行 `python -B scripts/build-senses.py`，再运行 `python -B scripts/review-senses.py` 重建两份 CSV。构建检查原词表、例句目标词、外键与完整性。749 项中 616 项默认展示，60 个英文例句与翻译、等级关联到对应主词义。管理端保留原释义、建议及相关词形，用户端仅按需读取公开内容。例句不回写用户表，个人生成、导出、恢复和删除独立。新例句朗读沿用通用语音缓存策略。仅本地测试。
+**词义及公共例句（2026-12-17）**　scripts/sense-triage.tsv、sense-drafts.tsv、sense-examples-002.tsv 与 sense_batch.py 随版本维护。离线运行 `python -B scripts/build-senses.py`，再运行 `python -B scripts/review-senses.py` 重建两份 CSV。构建检查原词表、例句目标词、外键与完整性。749 项中 616 项默认展示，原有 60 句和体验书 200 句继续保留。scripts/reviewed-examples.tsv 保存4,313 条定稿及词义快照（含 batch-01），scripts/sense-supplements.tsv 保存补充义项和展示释义，随代码和只读库一起回滚。管理端保留原释义、建议及相关词形，用户端仅按需读取公开内容。例句不回写用户表，个人生成、导出、恢复和删除独立。新例句朗读沿用通用语音缓存策略。仅本地测试。
 
-**后台词义规划（2026-12-16）**　随代码发布只读 resources/senses.sqlite，约 11 MB，固定一份，不随用户增长。后台完整规划仅供管理员查看，公共子集由学习和查词接口读取。无账号、笔记、发布记录或用户生成内容，无需随个人数据导出、清理或备份。离线执行 `python -B scripts/build-senses.py`，从同版 learning.sqlite、lexicon.sqlite、learning-sample.json 与 scripts/sense-edits.tsv 重建，在完整性检查后替换，停服或在独立构建目录操作。失败时保留原库，重新生成统计及 CSV，恢复时随对应版本回滚。义项编号依赖单词、词性与释义文本，改写前需核对样板序号，未来接入持久引用前需建立编号迁移映射。已验本地外键、完整性与样板关联，未线上部署。
+**后台词义规划（2026-12-16）**　随代码发布只读 resources/senses.sqlite，约 13 MB，固定一份，不随用户增长。后台完整规划仅供管理员查看，公共子集由学习和查词接口读取。无账号、笔记、发布记录或用户生成内容，无需随个人数据导出、清理或备份。离线执行 `python -B scripts/build-senses.py`，从同版 learning.sqlite、lexicon.sqlite、learning-sample.json 与 scripts/sense-edits.tsv 重建，在完整性检查后替换，停服或在独立构建目录操作。失败时保留原库，重新生成统计及 CSV，恢复时随对应版本回滚。义项编号依赖单词、词性与释义文本，改写前需核对样板序号，未来接入持久引用前需建立编号迁移映射。已验本地外键、完整性与样板关联，未线上部署。
 
 **全量词汇资源**。resources/learning.sqlite、coverage.json、public/licenses 下的独立音标与许可文件、词库缺口清单随版本整套归档和回滚。只含公开词典筛选结果与本项目样板，不复制账号内容，不参与个人备份。按版本占用固定空间，重建准备新旧两份与下载缓存。恢复时校验数据包与应用版本，旧版回退不改个人学习记录或管理员审核。录音清单只生成路径，不写 MP3，也不改变临时缓存保留策略。
 

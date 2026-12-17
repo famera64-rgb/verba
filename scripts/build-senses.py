@@ -150,6 +150,15 @@ def cluster(w,pos,items):
             groups.append([term])
     return groups
 
+# Add independently reviewed meanings without replacing existing identifiers.
+supplements={}
+with (ROOT/'scripts/sense-supplements.tsv').open(encoding='utf8') as src:
+    for row in csv.DictReader(src,delimiter='\t'):
+        w=row['word']
+        if None in row or not all(row.values()) or w not in words or w in pilot or w in supplements:
+            raise ValueError(f'Unexpected supplemental headword: {w}')
+        supplements[w]=row
+
 def senses(w):
     if primary(w):
         yield (*primary(w), 'main', 'triage')
@@ -169,6 +178,8 @@ def senses(w):
                     priority='pending'
                 evidence='single' if by_pos[pos]==1 and len(groups)==1 else 'rule'
                 yield pos,'，'.join(g),priority,evidence
+    if w in supplements:
+        yield supplements[w]['pos'],supplements[w]['gloss'],'main','supplement'
     if w in words and words[w][1]:
         for part in words[w][1].split('；'):
             if part:yield 'domain',part,'secondary','dictionary'
@@ -183,7 +194,7 @@ DROP TABLE IF EXISTS example_link;
 DROP TABLE IF EXISTS example;
 DROP TABLE IF EXISTS sense;
 DROP TABLE IF EXISTS headword;
-CREATE TABLE headword(word TEXT PRIMARY KEY, official INTEGER, original TEXT NOT NULL, flags TEXT NOT NULL);
+CREATE TABLE headword(word TEXT PRIMARY KEY, official INTEGER, original TEXT NOT NULL, flags TEXT NOT NULL, public_zh TEXT);
 CREATE TABLE sense(id TEXT PRIMARY KEY, word TEXT REFERENCES headword(word), pos TEXT NOT NULL,
     gloss TEXT NOT NULL, priority TEXT CHECK(priority IN ('main','secondary','candidate','pending')),
     evidence TEXT NOT NULL, display_order INTEGER NOT NULL, UNIQUE(word,pos,gloss));
@@ -198,7 +209,13 @@ CREATE TABLE example_link(sense_id TEXT REFERENCES sense(id),example_id TEXT REF
 merged=0
 for w in sorted(set(words)|set(pilot)):
     zh,_,flags=words.get(w,('','',''))
-    db.execute("INSERT INTO headword VALUES(?,?,?,?)",(w,w in words,zh,flags))
+    public_zh=None
+    if w in supplements:
+        r=supplements[w]
+        public_zh=r['pos']+'. '+r['gloss']
+        if r['also']!='-':
+            public_zh+='；'+r['also']
+    db.execute("INSERT INTO headword VALUES(?,?,?,?,?)",(w,w in words,zh,flags,public_zh))
     if w in triage:
         r=triage[w]
         db.execute("INSERT INTO triage VALUES(?,?,?,?,?)",(w,r['category'],r['gloss'],r['reference'],
@@ -206,40 +223,88 @@ for w in sorted(set(words)|set(pilot)):
     ids=[]
     seen=set()
     for pos,meaning,tier,basis in senses(w):
-        if (pos,meaning) in seen:continue
+        if (pos,meaning) in seen:
+            if basis=='supplement':
+                raise ValueError(f'Existing sense for {w}: use its original identifier')
+            continue
         seen.add((pos,meaning))
         sid=uid('sense',w,pos,meaning)
         db.execute("INSERT INTO sense VALUES(?,?,?,?,?,?,?)",(sid,w,pos,meaning,tier,basis,len(ids)))
         ids.append(sid)
     assert ids,w
     if w not in edits and not primary(w):
-        merged+=sum(map(len,parsed[w].values()))-sum(p!='domain' for p,m in seen)
+        merged+=sum(map(len,parsed[w].values()))-sum(p!='domain' for p,m in seen)+int(w in supplements)
     if w in pilot:
         for slot in ('basic','advanced'):
             ex=pilot[w][slot]
             eid=uid('example',ex['en'],ex['zh'])
             n=int(edits[w][slot])
-            assert 1<=n<=len(ids) and re.search(r'\b'+re.escape(w)+r'\b',ex['en'],re.I),w
+            assert 1<=n<=len(ids) and re.search(r'(?<!\w)'+re.escape(w)+r'(?!\w)',ex['en'],re.I),w
             db.execute("INSERT INTO example VALUES(?,?,?,?,?,NULL)",(eid,ex['en'],ex['zh'],'pilot-1',slot))
             db.execute("INSERT INTO example_link VALUES(?,?)",(ids[n-1],eid))
 assert db.execute("SELECT count(*) FROM triage").fetchone()[0]==749
 for ex in examples:
     w=ex['word']
-    assert primary(w) and ex['zh'] and re.search(r'\b'+re.escape(w)+r'\b',ex['en'],re.I),w
+    assert primary(w) and ex['zh'] and re.search(r'(?<!\w)'+re.escape(w)+r'(?!\w)',ex['en'],re.I),w
     sid=uid('sense',w,*primary(w))
     eid=uid('example',ex['en'],ex['zh'])
     db.execute("INSERT INTO example VALUES(?,?,?,?,?,?)",(eid,ex['en'],ex['zh'],'original-1',
                'advanced' if ex['level'] in ('B2','C1','C2') else 'basic',ex['level']))
     db.execute("INSERT INTO example_link VALUES(?,?)",(sid,eid))
+# Publish only the reviewed snapshot. Never resolve a changed ID by word alone.
+covered_words={w for w, in db.execute("SELECT DISTINCT word FROM sense JOIN example_link ON id=sense_id")}
+sentences={en.casefold() for en, in db.execute("SELECT en FROM example")}
+reviewed=0
+planned_rows={}
+with (ROOT/'docs/例句补齐计划.csv').open(encoding='utf-8-sig',newline='') as src:
+    for item in csv.DictReader(src):
+        key=(f"batch-{int(item['批次']):02}",item['批内序号'])
+        if key in planned_rows:
+            raise ValueError(f'Duplicate plan row: {key}')
+        planned_rows[key]=item['单词']
+released=set()
+with (ROOT/'scripts/reviewed-examples.tsv').open(encoding='utf8', newline='') as src:
+    for row in csv.DictReader(src, delimiter='\t'):
+        w,sid,en,zh,level=(row[k] for k in ('word','sense_id','en','zh','level'))
+        batch=row['batch']
+        if batch.startswith('batch-'):
+            key=(batch,row['row'])
+            if planned_rows.get(key)!=w:
+                raise ValueError(f'Unexpected target: {key}, {w}')
+            released.add(key)
+        elif batch not in ('300','2000','new'):
+            raise ValueError(f'Unknown batch {batch}')
+        target=db.execute("SELECT word,pos,gloss FROM sense WHERE id=? AND priority!='secondary'",(sid,)).fetchone()
+        if target!=(w,row['pos'],row['gloss']) or w not in words:
+            raise ValueError(f"Review changed sense for {w}: {sid}")
+        if w in covered_words or en.casefold() in sentences:
+            raise ValueError(f"Duplicate first example: {w}")
+        if not re.search(r'(?<!\w)'+re.escape(w)+r'(?!\w)',en,re.I) or not re.search('[一-鿿]',zh):
+            raise ValueError(f"Invalid bilingual example: {w}")
+        db.execute("UPDATE sense SET priority='main', evidence='reviewed' WHERE id=? AND priority!='main'",(sid,))
+        eid=uid('example',en,zh)
+        db.execute("INSERT INTO example VALUES(?,?,?,?,?,?)",(eid,en,zh,'reviewed-1',
+                   'advanced' if level in ('B2','C1','C2') else 'basic',level))
+        db.execute("INSERT INTO example_link VALUES(?,?)",(sid,eid))
+        covered_words.add(w)
+        sentences.add(en.casefold())
+        reviewed+=1
+if len(set(planned_rows.values()))!=len(planned_rows):
+    raise ValueError('Repeated word in the first-example plan')
+if (set(words)-covered_words)!={w for key,w in planned_rows.items() if key not in released}:
+    raise ValueError('Planned and actual outstanding words differ')
+for batch in {b for b,_ in released}:
+    if any(key not in released for key in planned_rows if key[0]==batch):
+        raise ValueError(f'Incomplete batch: {batch}')
 db.commit()
 assert not db.execute("PRAGMA foreign_key_check").fetchall()
 assert db.execute("PRAGMA integrity_check").fetchone()[0]=='ok'
-assert db.execute("SELECT COUNT(*) FROM example_link").fetchone()[0]==2*len(pilot)+len(examples)
+assert db.execute("SELECT COUNT(*) FROM example_link").fetchone()[0]==2*len(pilot)+len(examples)+reviewed
 assert not db.execute("SELECT 1 FROM example_link JOIN sense ON sense_id=id WHERE priority!='main'").fetchone()
 agg=Counter()
 report=ROOT/'docs/词义规划.csv'
 with report.open('w',encoding='utf-8-sig',newline='') as f:
-    writer=csv.writer(f)
+    writer=csv.writer(f,lineterminator='\n')
     writer.writerow(['单词','优先义（编排）','优先义（规则估计）','待判别','次要或专业义','已有例句覆盖义数','计划补句数','复核原因'])
     for w in words:
         rows=db.execute("""SELECT pos,gloss,priority,evidence,EXISTS(SELECT 1 FROM example_link WHERE sense_id=id)
@@ -265,7 +330,8 @@ agg['merged']=merged
 agg['words']=len(words)
 agg['triage_published']=db.execute("SELECT count(public_zh) FROM triage").fetchone()[0]
 agg['original_examples']=len(examples)
-agg['minimum']=len(words)-len((set(pilot)|{r['word'] for r in examples})&set(words))
+agg['reviewed_examples']=reviewed
+agg['minimum']=len(set(words)-covered_words)
 agg['sample_links']=db.execute("SELECT COUNT(*) FROM example_link JOIN sense ON sense.id=sense_id JOIN headword USING(word) JOIN example e ON e.id=example_id WHERE official=1 AND e.source='pilot-1'").fetchone()[0]
 assert agg['planned']==agg['main']+agg['candidate']+agg['unassigned']-agg['covered_main']
 db.close()

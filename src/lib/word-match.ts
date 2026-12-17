@@ -1,3 +1,12 @@
+export function isDottedTitle(text: string) {
+  return /^(?:mr|ms)\.$/i.test(text);
+}
+
+export function lookupHeadword(raw: string) {
+  const word = raw.trim().replace(/^[^a-z]+|[^a-z.-]+$/gi, "");
+  return isDottedTitle(word) ? word : word.replace(/[^a-z-]+$/i, "");
+}
+
 // Sources only break ties inside the same relevance tier.
 export function wordMatchRank(raw: string, query: string, inflection = false) {
   const word = raw.trim().toLowerCase().replace(/\s+/g, " ");

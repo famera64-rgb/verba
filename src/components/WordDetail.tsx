@@ -41,7 +41,7 @@ export function ExamplePlay({ text, accent, rate, children }: { children?:React.
 
 export function highlightWordInSentence(sentence: string, targetWord: string): React.ReactNode {
   const clean = targetWord.trim();
-  if (!clean || clean.length < 2) return sentence;
+  if (clean.length < 2 && !/^[ai]$/i.test(clean)) return sentence;
   const escaped = clean.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const stem =
     clean.length >= 4 && clean.endsWith("e")
@@ -49,7 +49,9 @@ export function highlightWordInSentence(sentence: string, targetWord: string): R
       : clean.length >= 4 && clean.endsWith("y")
         ? clean.slice(0, -1).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "i"
         : escaped;
-  const regex = new RegExp(
+  const regex = clean.endsWith(".") || clean.length===1
+    ? new RegExp(`\\b${escaped}(?!\\w)`, "gi")
+    : new RegExp(
     `\\b(${escaped}(?:s|es|ed|d|ing|er|est|ly)?|${stem}(?:ed|ing|es|er|est))\\b`,
     "gi",
   );

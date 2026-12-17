@@ -1,5 +1,6 @@
 "use client";
 import {preferredIpa} from "@/lib/phonetics";
+import {isDottedTitle} from "@/lib/word-match";
 import { LookupExample } from "./WordReference";
 import { WordNote } from "./WordNote";
 import { Phonetic } from "./ui/Phonetic";
@@ -128,8 +129,9 @@ export function GlobalSelectionPopover({
       while (start < end && (text[start] === "'" || text[start] === "-")) start++;
       while (end > start && (text[end - 1] === "'" || text[end - 1] === "-")) end--;
 
+      if (text[end] === "." && isDottedTitle(text.slice(start,end+1))) end++;
       const word = text.slice(start, end);
-      if (!/^[a-zA-Z][a-zA-Z'-]{1,28}$/.test(word)) return null;
+      if (!isDottedTitle(word) && !/^(?:[ai]|[a-z][a-z'-]{1,28})$/i.test(word)) return null;
 
       const range = document.createRange();
       range.setStart(node, start);
@@ -174,7 +176,7 @@ export function GlobalSelectionPopover({
 
         if (sel && !sel.isCollapsed && sel.rangeCount > 0) {
           raw = sel.toString().trim();
-          if (raw.length < 2 || !/[a-zA-Z]/.test(raw)) return;
+          if ((raw.length < 2 && !/^[ai]$/i.test(raw)) || !/[a-zA-Z]/.test(raw)) return;
           range = sel.getRangeAt(0);
           rect = range.getBoundingClientRect();
         } else if (isClick && inWordLookupZone) {

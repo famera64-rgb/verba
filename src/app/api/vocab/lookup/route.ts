@@ -1,4 +1,5 @@
 import {ipaPair} from "@/lib/learning-index";
+import { lookupHeadword } from "@/lib/word-match";
 import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
 import { standardZh } from "@/lib/standard-zh";
@@ -16,10 +17,7 @@ export async function POST(req: NextRequest) {
         sentence?: string;
         forceAI?: boolean;
       };
-      const cleaned = body.word
-        ?.trim()
-        .replace(/^[^a-zA-Z]+|[^a-zA-Z-]+$/g, "")
-        .toLowerCase();
+      const cleaned = lookupHeadword(body.word ?? "").toLowerCase();
 
       if (!cleaned || cleaned.length > 120) {
         return NextResponse.json({ error: "无效单词" }, { status: 400 });

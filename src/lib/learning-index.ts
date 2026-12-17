@@ -27,7 +27,7 @@ let publishedWords:Set<string>|undefined;
 export function hasPublicExamples(word:string){
   publishedWords ??= new Set(senseDb().prepare(`SELECT DISTINCT s.word FROM sense s
     JOIN example_link l ON l.sense_id=s.id JOIN example e ON e.id=l.example_id
-    WHERE s.priority='main' AND e.source IN ('original-1','pilot-1')`).all().map(r=>String(r.word)));
+    WHERE s.priority='main' AND e.source IN ('original-1','pilot-1','reviewed-1')`).all().map(r=>String(r.word)));
   return publishedWords.has(word.trim().toLowerCase());
 }
 
@@ -36,7 +36,7 @@ export function publicExamples(word:string){
     COALESCE(e.cefr, CASE e.difficulty WHEN 'basic' THEN '基础' WHEN 'advanced' THEN '进阶' END) AS context
     FROM sense s
     JOIN example_link l ON l.sense_id=s.id JOIN example e ON e.id=l.example_id
-    WHERE s.word=? AND s.priority='main' AND e.source IN ('original-1','pilot-1') ORDER BY s.display_order,e.id`).all(word);
+    WHERE s.word=? AND s.priority='main' AND e.source IN ('original-1','pilot-1','reviewed-1') ORDER BY s.display_order,e.id`).all(word);
 }
 
 export function learningIndex():Index {

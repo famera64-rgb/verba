@@ -38,7 +38,8 @@ export function LookupExample({word,accent}:{word:string;accent:"en-US"|"en-GB"}
   const example=orderedExamples(reference?.examples ?? [])[0];
   if(!example)return null;
   return <div style={{padding:"10px 14px",lineHeight:1.55}}>
-    <small style={{color:"var(--ink-muted)"}}>{example.pos}. {example.gloss}</small><br/>\n    <button type="button" title="朗读例句" style={{textAlign:"left",fontFamily:"var(--font-reading)"}} onClick={()=>speakEnglish(example.en,{accent})}>{example.en}</button>
+    <small style={{color:"var(--ink-muted)"}}>{example.pos}. {example.gloss}</small><br/>
+    <button type="button" title="朗读例句" style={{textAlign:"left",fontFamily:"var(--font-reading)"}} onClick={()=>speakEnglish(example.en,{accent})}>{example.en}</button>
     <div style={{fontSize:13,color:"var(--ink-secondary)"}}>{example.zh}</div>
   </div>;
 }

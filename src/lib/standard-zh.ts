@@ -20,7 +20,10 @@ export function standards(db:DatabaseSync){
   if(root.verbaGloss?.db===db)return root.verbaGloss.values;
   const values=new Map<string,string>(Object.entries(pilot));
   for(const [key,row] of learningIndex().rows)if(!values.has(key))values.set(key,row.zh);
-  for(const row of senseDb().prepare("SELECT word,public_zh FROM triage WHERE public_zh IS NOT NULL").all()){
+  for(const row of senseDb().prepare(`
+    SELECT word,public_zh FROM triage WHERE public_zh IS NOT NULL
+    UNION ALL SELECT word,public_zh FROM headword WHERE public_zh IS NOT NULL
+  `).all()){
     const word=String(row.word);
     if(!Object.hasOwn(pilot,word) && !Object.hasOwn(corrections,word)) values.set(word,String(row.public_zh));
   }

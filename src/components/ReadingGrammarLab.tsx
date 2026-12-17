@@ -1,5 +1,6 @@
 "use client";
 import {preferredIpa} from "@/lib/phonetics";
+import {lookupHeadword} from "@/lib/word-match";
 import { Phonetic } from "./ui/Phonetic";
 import { MessageField, VerbaSearch } from "./ui/VerbaFields";
 import { useTaskTarget, useMediaBoundary } from "./TaskProvider";
@@ -590,8 +591,8 @@ export function ReadingGrammarLab({
     sentence: string,
     coords?: { x: number; y: number },
   ) => {
-    const cleaned = rawWord.replace(/^[^a-zA-Z]+|[^a-zA-Z-]+$/g, "");
-    if (!cleaned || cleaned.length < 2) return;
+    const cleaned = lookupHeadword(rawWord);
+    if (cleaned.length < 2 && !/^[ai]$/i.test(cleaned)) return;
     if (coords && !lookupPinned) {
       const x = Math.max(16, Math.min(coords.x + 14, window.innerWidth - 360));
       const y = Math.max(16, Math.min(coords.y + 14, window.innerHeight - 220));

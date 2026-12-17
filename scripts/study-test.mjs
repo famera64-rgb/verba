@@ -210,11 +210,34 @@ try {
     assert.ok(senses.prepare("SELECT 1 FROM example_link l JOIN example e ON e.id=l.example_id WHERE l.sense_id=? AND e.en=?").get(e.senseId,e.en));
   }
   assert.deepEqual((await request("vocab/reference?word=newexample")).examples,[]);
+  for (const [word,pos,gloss] of [
+    ["charge","v","收费"], ["features","n","特征"], ["airline","n","航空公司"],
+    ["dream","n","梦"], ["free","adj","免费的"], ["about","prep","关于"],
+    ["kid","n","小孩"], ["kettle","n","烧水壶"], ["mr.","n","先生（用于姓氏前）"],
+    ["weekday","n","工作日（周一至周五）"], ["cd-rom","n","只读光盘"],
+  ]) {
+    const {examples} = await request("vocab/reference?word="+word);
+    assert.deepEqual(examples.map(e=>[e.pos,e.gloss]),[[pos,gloss]],word);
+    const [example] = examples;
+    assert.ok(senses.prepare(`SELECT 1 FROM sense s JOIN example_link l ON s.id=l.sense_id
+      JOIN example e ON l.example_id=e.id WHERE s.id=? AND s.word=? AND s.priority='main'
+      AND e.source='reviewed-1' AND e.en=? AND e.zh=? AND e.cefr=?`)
+      .get(example.senseId,word,example.en,example.zh,example.context),word);
+  }
+  for (const word of ["mr.","ms.","kilo","weekday","cd-rom","album","closely","appointment","judgment","kettle"]) {
+    const expected=senses.prepare("SELECT public_zh FROM headword WHERE word=?").get(word).public_zh;
+    const {entry}=await request("vocab/lookup",{word:word.toUpperCase()});
+    assert.equal(entry.word.toLowerCase(),word);
+    assert.equal(entry.meaningZh,expected,word);
+    assert.equal(entry.hasPublicExamples,true,word);
+  }
+  assert.equal((await request("vocab/lookup",{word:"application."})).entry.word,"application");
   senses.close();
   const target = "application";
   const dictionary = (await request("dict/search?q="+target)).entries[0];
   const lookup = (await request("vocab/lookup",{word:target})).entry;
   const card = (await request("vocab?wordbookId=all&q="+target)).words.find(w=>w.word===target);
+  assert.equal(card.hasPublicExamples,true);
   assert.equal(dictionary.meaningZh,learning.prepare("SELECT zh FROM content WHERE word=?").get(target).zh);
   assert.equal(lookup.meaningZh,dictionary.meaningZh);
   assert.equal(card.meaningZh,dictionary.meaningZh);
