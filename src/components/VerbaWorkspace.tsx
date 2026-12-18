@@ -632,7 +632,9 @@ export function VerbaWorkspace() {
 
           {/* Global Dictionary Modal (triggered from sidebar or Ctrl/Cmd+K) */}
           {guidePreview && dashboard && (
-            <ProductTour tab={activeTab} studied={dashboard.plan.studied} />
+            <ProductTour tab={activeTab} studied={dashboard.plan.studied}
+              hasTask={!!(dashboard.plan.queue.learn.length || dashboard.plan.queue.review.length || dashboard.plan.retry.length)}
+              hasArticle={!!dashboard.latestArticle} />
           )}
           <GlobalDictBadge
             key={authUser?.id ?? 0}

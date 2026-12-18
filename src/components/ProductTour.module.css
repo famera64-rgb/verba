@@ -47,3 +47,13 @@
 @media (prefers-reduced-motion:reduce) {
   .ring,.tip,.tip div,.restart {animation:none;transition:none}
 }
+@media (max-height:420px){.tip {max-height:calc(100dvh - 24px);overflow:auto}}
+.tip header button,.restart {min-height:44px}
+.tip.fallback {right:12px;bottom:calc(76px + env(safe-area-inset-bottom))}
+.tip.fallback::before {display:none}
+.practice {display:grid;gap:8px}
+.practice button:not(:global(.btn)) {
+  border:0;border-radius:8px;color:#08623f;background:#e0f7ec;
+  padding:0 8px;min-height:44px;font:inherit;font-weight:650;cursor:pointer
+}
+.practice p[lang=en] {font:18px/1.6 var(--font-reading);color:var(--ink-primary)}
