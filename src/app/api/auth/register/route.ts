@@ -1,8 +1,10 @@
+import { enrollmentEnabled } from "@/lib/enrollment";
 import { NextResponse } from "next/server";
 import { getAuthDb } from "@/lib/db";
 import { hashPassword, setSessionCookie } from "@/lib/auth";
 
 export async function POST(request: Request) {
+  if(enrollmentEnabled)return NextResponse.json({error:"请从欢迎页创建学习计划"},{status:403});
   try {
     const body = (await request.json()) as {
       username?: string;

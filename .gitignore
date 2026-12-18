@@ -42,3 +42,5 @@ next-env.d.ts
 
 # local sqlite databases & tts audio cache (contains user API keys & large offline dict)
 /data/
+
+/docs/brand-onboarding/Entry.html

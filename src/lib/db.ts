@@ -30,7 +30,7 @@ export const DB_DIR = process.env.VERBA_DATA_DIR || path.join(process.cwd(), "da
 const DB_PATH = path.join(DB_DIR, "verba.db");
 const USERS_DB_DIR = path.join(DB_DIR, "users");
 
-const SCHEMA_VERSION = 14;
+const SCHEMA_VERSION = 15;
 
 declare global {
   var __verbaDb: DatabaseSync | undefined;
@@ -419,6 +419,13 @@ function initAuth(db: DatabaseSync) {
       sense TEXT NOT NULL, phrases TEXT NOT NULL, zh TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );
     CREATE INDEX IF NOT EXISTS lexicon_latest ON lexicon_reviews(word,release,id);
+    CREATE TABLE IF NOT EXISTS first_use (
+      user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+      ticket TEXT UNIQUE, signature TEXT NOT NULL, started INTEGER NOT NULL,
+      ready INTEGER NOT NULL DEFAULT 0, protected INTEGER NOT NULL DEFAULT 0,
+      recovery TEXT UNIQUE, phase TEXT NOT NULL DEFAULT 'study'
+    );
+    CREATE INDEX IF NOT EXISTS first_use_started ON first_use(started);
     CREATE TABLE IF NOT EXISTS login_sessions (
       digest TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       issued INTEGER NOT NULL, last_seen INTEGER NOT NULL, expires INTEGER NOT NULL

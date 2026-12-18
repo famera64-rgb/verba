@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { apiFetch } from "@/lib/api";
 import { createPortal } from "react-dom";
 import { RotateCcw } from "lucide-react";
 import styles from "./ProductTour.module.css";
@@ -47,7 +48,7 @@ function Practice({ reading, advance }: { reading: boolean; advance: () => void 
   </div>;
 }
 
-function Spotlight({ hint, end, advance }: { hint: Hint; end: () => void; advance: () => void }) {
+function Spotlight({ hint, end, advance, preview }: { preview:boolean; hint: Hint; end: () => void; advance: () => void }) {
   const ring = useRef<HTMLDivElement>(null);
   const tip = useRef<HTMLDivElement>(null);
   const { step, target } = hint;
@@ -110,17 +111,18 @@ function Spotlight({ hint, end, advance }: { hint: Hint; end: () => void; advanc
       <header><span>上手引导　{index} / {steps.finish[1]}</span>
         {step !== "finish" && <button onClick={end}>跳过引导</button>}
       </header>
-      <div key={step} aria-live="polite"><strong>{title}</strong><p>{detail}</p></div>
+      <div key={step} aria-live="polite"><strong>{title}</strong><p>{!preview&&step==="start"?"打开词卡试试。正常评分会记入今天的学习进度。":!preview&&step==="live"?"先选择难度，引导不会开启麦克风。":detail}</p></div>
       {example && <Practice key={"practice-"+step} reading={step === "sample"} advance={advance} />}
       {step === "finish" && <button className="btn btn-accent" onClick={end}>完成引导</button>}
     </div>
   </>;
 }
 
-export default function ProductTour({ tab, studied, hasTask, hasArticle }: {
+export default function ProductTour({ tab, studied, hasTask, hasArticle, preview=true, phaseAtStart, persist=false, onEnd }: {
+  preview?:boolean; phaseAtStart?:string; persist?:boolean; onEnd?:()=>void;
   tab: string; studied: { word: string }[]; hasTask: boolean; hasArticle: boolean;
 }) {
-  const [phase, setPhase] = useState<Phase>(initialPhase);
+  const [phase, setPhase] = useState<Phase>(()=>preview?initialPhase():phaseAtStart==="live"||phaseAtStart==="read"?phaseAtStart:"study");
   const [baseline, setBaseline] = useState(() => new Set(studied.map(w => w.word)));
   const learned = studied.find(w => !baseline.has(w.word))?.word.toLowerCase();
   const [hint, setHint] = useState<Hint | null>(null);
@@ -136,13 +138,16 @@ export default function ProductTour({ tab, studied, hasTask, hasArticle }: {
   };
 
   useEffect(() => {
-    try { sessionStorage.setItem(progressKey, phase); } catch { /* Memory only. */ }
-  }, [phase]);
+    if(preview){try {sessionStorage.setItem(progressKey,phase)}catch{};return}
+    if(persist)void apiFetch("/api/auth/protect",{method:"POST",headers:{"Content-Type":"application/json","X-Verba-Form":"1"},
+      body:JSON.stringify({action:"tour",phase})}).catch(()=>{ /* Last saved phase resumes on next login. */ });
+    if(phase==="done")onEnd?.();
+  }, [phase,preview,persist,onEnd]);
 
   // The loopback guide must not start a real call, even after the user skips it.
   useEffect(() => {
     function guard(e: MouseEvent) {
-      if (tab !== "speaking" || !(e.target instanceof Element)) return;
+      if ((!preview&&phase==="done") || tab !== "speaking" || !(e.target instanceof Element)) return;
       if (e.target.closest(".vb-start-rail button")) {
         e.preventDefault();
         e.stopPropagation();
@@ -152,7 +157,7 @@ export default function ProductTour({ tab, studied, hasTask, hasArticle }: {
     }
     document.addEventListener("click", guard, true);
     return () => document.removeEventListener("click", guard, true);
-  }, [tab, phase]);
+  }, [tab, phase,preview]);
 
   useEffect(() => {
     if (phase === "done") return;
@@ -226,11 +231,12 @@ export default function ProductTour({ tab, studied, hasTask, hasArticle }: {
     setPhase("study");
     document.querySelector<HTMLButtonElement>(".brand-header")?.click();
   };
+  if(!preview&&phase==="done")return null;
   return createPortal(phase === "done" ?
     <button type="button" className={styles.restart} onClick={restart} aria-live="polite">
       <RotateCcw size={14}/>{blocked && tab === "speaking" ? "预览不开麦 · 重播引导" : "重播引导"}
     </button> :
-    hint ? <Spotlight hint={hint} end={end} advance={advance} /> :
+    hint ? <Spotlight preview={preview} hint={hint} end={end} advance={advance} /> :
     missing ? <div className={styles.tip + " " + styles.fallback} role="region" aria-label="引导帮助">
       <header><span>上手引导</span><button onClick={end}>跳过引导</button></header>
       {phase === "live" ? <><strong>先自己说一句</strong><p>I can adapt to a new routine.</p>

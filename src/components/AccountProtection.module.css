@@ -1,0 +1,10 @@
+.panel{margin:auto;width:min(440px,92vw);border:1px solid #dce9e2;border-radius:24px;padding:28px;background:linear-gradient(145deg,#f2fcf5,#fff 50%);color:#162a21;box-shadow:0 24px 90px #15352524}
+.panel::backdrop{background:#10251e55;backdrop-filter:blur(7px)}
+.panel h2{font-size:23px;margin-bottom:16px}
+.panel p,.panel label{font-size:14px;color:#53665c;line-height:1.7;margin:12px 0;display:block}
+.panel strong{color:#056440;user-select:all}
+.panel input:not([hidden]){display:block;width:100%;margin-top:5px}
+.panel button{margin-top:10px;width:100%;justify-content:center}
+.panel code{display:block;overflow-wrap:anywhere;padding:14px;background:#e9f7f0;border-radius:14px;font-size:17px;user-select:all}
+.panel div{display:flex}
+.panel [role=alert]{color:#ad4323}

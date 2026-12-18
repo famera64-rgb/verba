@@ -867,18 +867,19 @@ function Account({ user, logout }: { user: AuthUserInfo; logout: () => void }) {
       <h2>个人资料</h2>
       <span>登录账号 · {user.username}</span>
       <label>
-        昵称
+        {user.firstUse?"英文用户名 · 可以重名":"昵称"}
         <input
           name="displayName"
           className="input"
           defaultValue={user.displayName || user.username}
           required
-          maxLength={40}
+          maxLength={user.firstUse?20:40}
+          pattern={user.firstUse?"[A-Za-z][A-Za-z0-9_]{0,19}":undefined}
         />
       </label>
-      <details>
+      {(!user.firstUse||user.firstUse.passwordSet)&&<details>
         <summary>修改密码</summary>
-        <p>修改后其他设备需要重新登录。</p>
+        <p>修改后其他设备需要重新登录。{user.firstUse?.hasRecovery?"原恢复码将失效，请重新生成。":""}</p>
         <input
           name="password"
           className="input"
@@ -905,7 +906,7 @@ function Account({ user, logout }: { user: AuthUserInfo; logout: () => void }) {
           aria-label="确认新密码"
           placeholder="再输入一次新密码"
         />
-      </details>
+      </details>}
       <div className="vb-between">
         <button type="button" className="btn btn-secondary" onClick={logout}>
           退出登录
@@ -956,13 +957,14 @@ export function SettingsStudio({
   settings,
   onSettingsUpdated,
   user,
-  logout,
+  logout, protect, replay, books,
   manage,
   openManage,
   refresh,
 }: PrefProps & {
   user: AuthUserInfo | null;
   logout: () => void;
+  protect:()=>void; replay:()=>void; books:()=>void;
   manage: boolean;
   openManage: (v: boolean) => void;
   refresh: () => void;
@@ -1033,6 +1035,16 @@ export function SettingsStudio({
               onSettingsUpdated={onSettingsUpdated}
             />
           )}
+          {page==="学习计划"&&<div className="study-tools">
+            <button className="btn btn-secondary" onClick={books}>切换学习词书</button>
+            <button className="btn btn-secondary" onClick={replay}>重新体验引导</button>
+          </div>}
+          {page==="个人资料"&&user?.firstUse&&<section className="surface-card vb-settings-card">
+            <h2>账号保护</h2>
+            <p>Verba ID　{user.username}</p>
+            <p>{user.firstUse.passwordSet?"已设置密码":"未设置密码，登录到期后可能无法继续学习"} · {user.firstUse.hasRecovery?"已生成恢复码":"未生成恢复码"}</p>
+            <button className="btn btn-secondary" onClick={protect}>{user.firstUse.passwordSet?"生成恢复码":"设置密码或保存恢复码"}</button>
+          </section>}
           {page === "使用偏好" && <LocalPreferences account={user?.id ?? 0} />}
           {page === "个人资料" && user && <Account user={user} logout={logout} />}
           {page === "我的数据" && <Backups />}

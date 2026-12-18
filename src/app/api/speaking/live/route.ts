@@ -57,7 +57,8 @@ export function POST(req: Request) {
     const totals = usage
       .prepare("SELECT seconds,micro FROM live_usage WHERE account=? AND day=?")
       .get(id, day)!;
-    const max = Math.min(cfg.minutes * 60, cfg.daily * 60 - Number(totals.seconds));
+    const trial=usage.prepare("SELECT 1 FROM first_use WHERE user_id=? AND protected=0").get(id);
+    const max = Math.min(cfg.minutes * 60, Math.min(cfg.daily,trial?5:Infinity)*60 - Number(totals.seconds));
     let remaining = cfg.budget * 1e6 - Number(totals.micro);
     if (max <= 0 || remaining <= 0) return error("今日 Live 时长或费用额度已用完");
     const recent = db

@@ -21,7 +21,7 @@ import { phrases } from "@/lib/live-policy";
 import { apiFetch } from "@/lib/api";
 import type { SpeakingMessage, SpeakingSession } from "@/lib/types";
 import { getLivePersona } from "@/lib/speaking-presets";
-import { VerbaLogo } from "./ui/VerbaLogo";
+import { VoiceV } from "./ui/ParticleV";
 import { VerbaSegmented } from "./ui/VerbaMotion";
 import { SimliAvatarStage, type SimliAvatarHandle } from "./ui/SimliAvatarStage";
 import { SpeakingReview } from "./SpeakingReview";
@@ -488,9 +488,7 @@ export function LiveStudio({
 
       <div className="lv-stage">
         <div className="lv-mark" ref={mark} hidden={avatar}>
-          <span className="lv-ring lv-ring-a" aria-hidden="true" />
-          <span className="lv-ring lv-ring-b" aria-hidden="true" />
-          <VerbaLogo size={112} />
+          {!avatar && <VoiceV state={state}/>}
         </div>
         {avatar && (
           <div className="lv-face">

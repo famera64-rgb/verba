@@ -7,6 +7,7 @@ import {
   loginDelay,
   recordLogin,
 } from "@/lib/auth";
+import { identity, validHandle } from "@/lib/enrollment";
 import { getAuthDb } from "@/lib/db";
 export function PUT(req: Request) {
   return withUserDb(async () => {
@@ -14,6 +15,7 @@ export function PUT(req: Request) {
     const user = await getCurrentUser();
     if (!user) return Response.json({ error: "请先登录" }, { status: 401 });
     const name = typeof body?.displayName === "string" ? body.displayName.trim() : "";
+    if(identity(user.id)&&!validHandle(name))return Response.json({error:"用户名需以英文字母开头，限 1–20 位英文字母、数字或下划线"},{status:400});
     if (!name || name.length > 40)
       return Response.json({ error: "昵称需为 1–40 个字符" }, { status: 400 });
     const db = getAuthDb();
@@ -37,6 +39,7 @@ export function PUT(req: Request) {
         hashPassword(body.newPassword),
         user.id,
       );
+      db.prepare("UPDATE first_use SET recovery=NULL,ticket=NULL WHERE user_id=?").run(user.id);
       await setSessionCookie(user.id);
     } else db.prepare("UPDATE users SET display_name=? WHERE id=?").run(name, user.id);
     return Response.json({ ok: true });

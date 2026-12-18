@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
 import { getAuthDb } from "@/lib/db";
+import { enrollmentEnabled, accepts } from "@/lib/enrollment";
 import { verifyPassword, setSessionCookie, loginDelay, recordLogin } from "@/lib/auth";
 
 export async function POST(request: Request) {
+  if(enrollmentEnabled && !accepts(request))return NextResponse.json({error:"请从本站登录"},{status:403});
   try {
     const body = (await request.json()) as {
       username?: string;

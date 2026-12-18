@@ -320,7 +320,7 @@ export function QANotesStudio({ accent, demo, onRead }: Props) {
               {current?.turns.map((turn, index) => turn.role === "user" ?
                 <p className="qa-user" key={index}>{turn.content}</p> :
                 <article key={index}>
-                  <strong><i className="qa-v">V</i> Verba</strong>
+                  <strong><i aria-hidden="true" className="qa-v"/> Verba</strong>
                   <div data-word-lookup="true">
                     <FormattedAIText text={turn.content} style={{ lineHeight: 1.85, gap: 8 }} />
                   </div>
@@ -335,7 +335,7 @@ export function QANotesStudio({ accent, demo, onRead }: Props) {
               )}
               {sending && <>
                 <p className="qa-user">{pending.question}</p>
-                <div className="qa-thinking" role="status"><i className="qa-v">V</i><ShinyText text="正在构思回答…" /></div>
+                <div className="qa-thinking" role="status"><motion.i aria-hidden="true" layoutId={reduce?undefined:"qa-brand-mark"} className="qa-v"/><ShinyText text="正在构思回答…" /></div>
               </>}
             </div>
           </motion.div>

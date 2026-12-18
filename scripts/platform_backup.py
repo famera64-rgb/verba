@@ -124,6 +124,8 @@ def recover(target, filters, revision):
             with db:
                 if uid == "1":
                     db.execute("DELETE FROM login_sessions")
+                    if db.execute("SELECT 1 FROM sqlite_master WHERE name='first_use'").fetchone():
+                        db.execute("UPDATE first_use SET ticket=NULL")
                 db.execute("UPDATE background_tasks SET state='unknown' WHERE state='running'")
     print("Verified databases:", len(inventory))
 

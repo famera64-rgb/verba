@@ -11,6 +11,8 @@ export interface AuthUserInfo {
   displayName: string;
   role: string;
   canManageModels?:boolean;
+  expiresAt?:number;
+  firstUse?: {phase:string;passwordSet:boolean;hasRecovery:boolean}|null;
 }
 
 interface AuthGateProps {
@@ -41,7 +43,7 @@ export function AuthGate({ required = false, onSuccess, onClose }: AuthGateProps
       const endpoint = mode === "login" ? "/api/auth/login" : "/api/auth/register";
       const res = await fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "X-Verba-Form":"1" },
         body: JSON.stringify({
           username,
           password,
@@ -137,7 +139,7 @@ export function AuthGate({ required = false, onSuccess, onClose }: AuthGateProps
             Verba
           </div>
           <div style={{ fontSize: 13, color: "var(--ink-muted)", marginTop: 4 }}>
-            {mode === "login" ? "登录你的英语学习空间" : "创建账号，首位注册用户自动成为管理员"}
+            {mode === "login" ? "登录你的英语学习空间" : "创建账号，开始你的英语学习"}
           </div>
         </div>
 

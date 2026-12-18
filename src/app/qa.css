@@ -84,3 +84,6 @@
   .qa-shell[data-folded=true] > aside { transform: translateX(-100%); }
   .qa-shell[data-folded=false] .qa-main > header > button:first-child { position: absolute; left: min(254px,80%); background: white; }
 }
+
+.qa-v {display:inline-block;width:23px;height:24px;flex:none;background:linear-gradient(125deg,#004934,#00bf80);mask:url(/brand/v.svg) center/contain no-repeat}
+.qa-particles svg {overflow:visible}

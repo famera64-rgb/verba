@@ -18,6 +18,7 @@ import "./word-note.css";
 import { apiFetch, bindAccount } from "@/lib/api";
 import { stopSpeaking } from "@/lib/speech";
 import type { PersonalSettings, Article, DashboardData, SpeakingMode, VocabWord } from "@/lib/types";
+import { AccountProtection } from "./AccountProtection";
 import { AuthGate, type AuthUserInfo } from "./AuthGate";
 import { DailyOverview } from "./DailyOverview";
 import { GlobalDictBadge } from "./GlobalDictBadge";
@@ -75,6 +76,10 @@ export function VerbaWorkspace() {
   const [resumeArticle, setResumeArticle] = useState<number | null>(null);
   const [dashError, setDashError] = useState(false);
   const [dashboard, setDashboard] = useState<DashboardData | null>(null);
+  const [protection,protect]=useState<"reminder"|"exit"|null>(null);
+  const [tourRun,setTourRun]=useState(0);
+  const [tourDone,setTourDone]=useState(false);
+  const [accountError,setAccountError]=useState(false);
   const [guidePreview, setGuidePreview] = useState(false);
   const [settings, setSettings] = useState<PersonalSettings | null>(null);
   const [loadingDash, setLoadingDash] = useState(true);
@@ -157,15 +162,20 @@ export function VerbaWorkspace() {
     queueMicrotask(() => void refreshSettings());
     fetch("/api/auth/me")
       .then((res) => (res.ok ? res.json() : null))
-      .then((data: { user?: AuthUserInfo | null; requireAuth?: boolean } | null) => {
+      .then((data: { user?: AuthUserInfo | null; requireAuth?: boolean; enrollmentEnabled?:boolean } | null) => {
+        if (!data)throw Error("Account check failed");
+        if (data.requireAuth && data.enrollmentEnabled && !data.user) {
+          location.replace("/welcome");
+          return;
+        }
+        setAuthChecked(true);
         if (data) {
           bindAccount(data.user?.id ?? 0);
           setAuthUser(data.user ?? null);
           setRequireAuth(Boolean(data.requireAuth));
         }
       })
-      .catch(() => {})
-      .finally(() => setAuthChecked(true));
+      .catch(() => setAccountError(true));
 
     const channel =
       typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("verba-account") : null;
@@ -204,11 +214,17 @@ export function VerbaWorkspace() {
     }
     window.location.reload();
   }
-  async function logout() {
+  function logout(){
+    if(authUser?.firstUse&&!authUser.firstUse.passwordSet)protect("exit");
+    else void signOut();
+  }
+  async function signOut() {
     try {
       if (!(await apiFetch("/api/auth/logout", { method: "POST" })).ok) throw Error();
+      try {localStorage.setItem("verba:known","1")}catch{}
       reloadAccount();
     } catch {
+      protect(null);
       setLogoutError(true);
     }
   }
@@ -255,6 +271,13 @@ export function VerbaWorkspace() {
     setActiveTab("vocab");
   };
 
+  const endTour=useCallback(()=>{
+    setTourDone(true);
+    if(!tourRun && authUser?.firstUse && !authUser.firstUse.passwordSet && !authUser.firstUse.hasRecovery)protect("reminder");
+  },[tourRun,authUser]);
+  if(accountError)return <main role="alert">无法确认登录状态，请检查网络。<button className="btn btn-secondary" onClick={()=>location.reload()}>重试</button></main>;
+  if(!authChecked)return null;
+  const profile=authUser?.firstUse;
   return (
     <ToastProvider>
       <TaskProvider
@@ -474,6 +497,11 @@ export function VerbaWorkspace() {
           >
             {visitedTabs.has("today") && (
               <div style={{ display: activeTab === "today" ? "block" : "none" }}>
+                {profile&&!profile.passwordSet&&!profile.hasRecovery&&authUser?.expiresAt&&(tourDone||profile.phase==="done")&&
+                  <button type="button" className="btn btn-ghost" style={{margin:"12px 4% 0",whiteSpace:"normal",height:"auto"}}
+                    onClick={()=>protect("reminder")}>
+                    本次登录于 {new Date(authUser.expiresAt).toLocaleDateString("zh-CN")} 到期 · 设置密码或保存恢复码
+                  </button>}
                 <DailyOverview
                   data={dashboard}
                   loading={loadingDash || !authChecked}
@@ -591,6 +619,9 @@ export function VerbaWorkspace() {
 
             {activeTab === "settings" && settings && (
               <SettingsStudio
+                protect={()=>protect("reminder")}
+                replay={()=>{setTourRun(n=>n+1);setTourDone(false);setActiveTab("today")}}
+                books={()=>{setVocabLaunch("books");setActiveTab("vocab")}}
                 user={authUser}
                 settings={settings}
                 onSettingsUpdated={updatePreferences}
@@ -631,8 +662,14 @@ export function VerbaWorkspace() {
           </nav>
 
           {/* Global Dictionary Modal (triggered from sidebar or Ctrl/Cmd+K) */}
-          {guidePreview && dashboard && (
-            <ProductTour tab={activeTab} studied={dashboard.plan.studied}
+          {protection&&authUser&&profile&&<AccountProtection user={authUser} leaving={protection==="exit"}
+            close={()=>protect(null)} logout={()=>void signOut()}
+            update={patch=>setAuthUser(old=>old?.firstUse?{...old,firstUse:{...old.firstUse,...patch}}:old)}/>}
+          {(guidePreview || (!tourDone && (tourRun>0 || (profile && profile.phase!=="done")))) && dashboard && (
+            <ProductTour key={tourRun} preview={guidePreview} phaseAtStart={tourRun?"study":profile?.phase}
+              persist={!!profile && !tourRun}
+              onEnd={endTour}
+              tab={activeTab} studied={dashboard.plan.studied}
               hasTask={!!(dashboard.plan.queue.learn.length || dashboard.plan.queue.review.length || dashboard.plan.retry.length)}
               hasArticle={!!dashboard.latestArticle} />
           )}

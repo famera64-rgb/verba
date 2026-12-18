@@ -222,7 +222,9 @@ function isModelAdminAccount(accountId: number): boolean {
 }
 
 export function effectiveTokenLimitForAccount(accountId: number, cfg: QuotaConfig): number | null {
+  const trial=getAuthDb().prepare("SELECT 1 FROM first_use WHERE user_id=? AND protected=0").get(accountId);
   const override = cfg.overrides[String(accountId)];
+  if(trial) return Math.min(20000, override===undefined ? cfg.dailyTokenLimit||Infinity : override<0?Infinity:override);
   if (override !== undefined) {
     return override === -1 ? null : override;
   }

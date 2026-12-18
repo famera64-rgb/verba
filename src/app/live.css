@@ -972,3 +972,6 @@
     transform: none;
   }
 }
+
+.lv-mark .voice-v {position:absolute;width:min(78vw,390px);height:auto;overflow:visible}
+.lv-mark:has(.voice-v) {width:112px;height:112px}

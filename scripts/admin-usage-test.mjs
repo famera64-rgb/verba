@@ -6,6 +6,7 @@ import vm from "node:vm";
 
 const db = new DatabaseSync(":memory:");
 db.exec(`
+  CREATE TABLE first_use(user_id INTEGER PRIMARY KEY,protected INTEGER);
   CREATE TABLE users(id INTEGER PRIMARY KEY, username TEXT UNIQUE, password_hash TEXT, role TEXT DEFAULT 'user', created_at TEXT DEFAULT (datetime('now')));
   CREATE TABLE settings(key TEXT PRIMARY KEY, value TEXT);
   INSERT INTO users(id, username, password_hash, role) VALUES(1, 'sen', 'h', 'admin');

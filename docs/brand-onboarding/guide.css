@@ -253,3 +253,49 @@ button:disabled{cursor:default;transform:none!important}
  .dial div{gap:0}
  .dial output{font-size:clamp(54px,16vw,78px)}
 }
+
+/* Unified preview · identity and dialogue */
+.gateNav,.respond,.protect{display:flex;align-items:center;gap:18px}
+#setup:not([data-view=welcome]) [data-do=studio]{display:none}
+.gateNav [data-do=studio]{color:#46695b;font-size:13px}
+.namefield{margin-bottom:14px}
+#nameTip{font-size:13px;min-height:40px;color:#586b61}
+.namefield:has([aria-invalid=true])+#nameTip{color:#a13e24}
+.namefield:has([aria-invalid=true]) i{background:#b84c30;transform:none}
+.authBox label{display:block;margin-top:12px;font-size:13px;color:#52685e}
+.authBox input{display:block;margin-top:6px;color:#263d34;background:#f7faf8;font-size:16px}
+.authBox .quiet{margin:12px auto 0}
+.panel .demoCode{padding:16px;text-align:center;background:#eff9f3;color:#09593e;border-radius:15px;font:600 18px monospace;letter-spacing:.04em}
+.protect{margin:28px 0 16px;padding:20px;text-align:left;border-radius:20px;background:linear-gradient(125deg,#edf9ef,#f2faf7);border:1px solid #dceddf}
+.protect>.icon{color:#08764e;font-size:24px;flex:none}
+.protect div{flex:1}
+.protect p{font-size:13px;margin-top:4px}
+.protect button{padding:11px 16px;border:1px solid #bad7ca;color:#06563c;border-radius:22px;background:white;white-space:nowrap}
+#study:has(#motionV),#study:has(.chat){background:radial-gradient(ellipse at 50% 24%,#eefaf4,transparent 59%),#fff}
+#touchV{display:block;width:210px;margin:0 auto 14px;cursor:pointer}
+#motionV{width:100%;display:block;overflow:visible}
+.voice{max-width:425px;margin:-14px auto 0}
+.voice svg{height:clamp(122px,21vh,204px);margin:auto}
+.voice strong{color:#00694a;font-size:15px}
+.voice .slots{gap:4px;margin:12px auto;background:#f4f7f5;border-radius:40px;width:fit-content}
+.voice .slot{border:0;border-radius:30px;padding:8px 14px;font-size:13px}
+.voice .slot[aria-pressed=true]{background:#114c39;color:white}
+.composer{margin-top:30px;text-align:left;background:white;border:1px solid #d9e8e0;border-radius:24px;box-shadow:0 16px 47px -23px #0f623c39;padding:20px;transition:border-color .2s}
+.composer:focus-within{border-color:#69ad8c}
+.composer textarea{font:inherit;color:inherit;width:100%;resize:vertical;border:0;outline:none;background:transparent}
+.composer small{font-size:12px;color:#627368}
+#sendQ{background:#006747;color:white;border-radius:50%;width:40px;height:40px;justify-content:center;font-size:20px}
+#sendQ:disabled{background:#e7edea;color:#708077}
+.chat{text-align:left;min-height:320px}
+.bubble{margin:0 0 40px auto;width:fit-content;max-width:90%;background:#e5f5ec;padding:15px 22px;border-radius:21px 21px 3px 21px;overflow-wrap:anywhere;white-space:pre-wrap}
+.respond{gap:11px;color:#07674b;font-size:15px;margin-bottom:20px}
+.respond svg{width:32px}
+.waiting svg{animation:voicePulse 1.45s ease-in-out infinite}
+@keyframes voicePulse{50%{opacity:.52;filter:drop-shadow(0 0 6px #33cf9b)}}
+@media(max-width:640px){
+ .gateNav{gap:5px}.gateNav .quiet{font-size:0}.gateNav b{font-size:14px}
+ .protect{flex-wrap:wrap;gap:12px}.protect div{min-width:75%}
+ .protect button{margin-left:36px}.voice .slot{padding:9px 8px}
+ #lesson [data-prompt]{padding:9px;font-size:13px}#lesson [data-prompt] svg{display:none}
+}
+@media(prefers-reduced-motion:reduce){.waiting svg{animation:none}}

@@ -10,6 +10,7 @@ export interface AuthUser {
   username: string;
   displayName: string;
   role: string;
+  expiresAt:number;
 }
 
 export function hashPassword(password: string) {
@@ -57,7 +58,7 @@ export async function setSessionCookie(userId: number) {
   db.exec("BEGIN IMMEDIATE");
   try {
     revoke(store.get(COOKIE_NAME)?.value);
-    db.prepare("DELETE FROM login_sessions WHERE expires<=? OR last_seen<=?").run(now, now - idleMs);
+    db.prepare("DELETE FROM login_sessions WHERE expires<=? OR (last_seen<=? AND user_id NOT IN (SELECT user_id FROM first_use WHERE protected=0))").run(now, now - idleMs);
     db.prepare(
       "INSERT INTO login_sessions(digest,user_id,issued,last_seen,expires) VALUES(?,?,?,?,?)",
     ).run(fingerprint(token), userId, now, now, now + lifetime * 1000);
@@ -77,8 +78,11 @@ export async function setSessionCookie(userId: number) {
 
 export async function clearSessionCookie() {
   const store = await cookies();
+  const user=resolveUser(store.get(COOKIE_NAME)?.value,false);
+  if(user)getAuthDb().prepare("UPDATE first_use SET ticket=NULL WHERE user_id=?").run(user.id);
   revoke(store.get(COOKIE_NAME)?.value);
   store.delete(COOKIE_NAME);
+  store.delete("verba_start");
 }
 
 function resolveUser(token: string | undefined, touch: boolean): AuthUser | null {
@@ -88,9 +92,9 @@ function resolveUser(token: string | undefined, touch: boolean): AuthUser | null
     now = Date.now();
   const row = db
     .prepare(
-      `SELECT u.id,u.username,u.display_name,u.role,s.last_seen
+      `SELECT u.id,u.username,u.display_name,u.role,s.last_seen,s.expires
     FROM login_sessions s JOIN users u ON u.id=s.user_id
-    WHERE s.digest=? AND s.expires>? AND s.last_seen>?`,
+    WHERE s.digest=? AND s.expires>? AND (s.last_seen>? OR EXISTS (SELECT 1 FROM first_use f WHERE f.user_id=u.id AND f.protected=0))`,
     )
     .get(digest, now, now - idleMs);
   if (!row) {
@@ -108,6 +112,7 @@ function resolveUser(token: string | undefined, touch: boolean): AuthUser | null
     username: String(row.username),
     displayName: String(row.display_name || row.username),
     role: String(row.role),
+    expiresAt:Number(row.expires),
   };
 }
 
