@@ -431,7 +431,7 @@ biased	adj	有偏见的	9b5fb360496ec74b74d431ca	B1	His account seemed biased.	�
 bicycle	n	自行车	7482c2fe659ca7828bde8f78	A1	I ride a bicycle to school.	我骑自行车上学。	2000	307
 big	adj	大的	b36330080d7197fccc206bbc	A1	We have a big dog.	我们有一只大狗。	2000	1012
 bike	n	自行车	a0bace5a8f796b281b0e3417	A2	Can I borrow your bike?	我能借用你的自行车吗？	2000	752
-bill	n	帐单	1a02d14da4d16418daa7c805	A2	The waiter brought the bill.	服务员拿来了账单。	2000	192
+bill	n	账单	1a02d14da4d16418daa7c805	A2	The waiter brought the bill.	服务员拿来了账单。	2000	192
 biology	n	生物学	e9a2b9c26d8d54925fe031ad	A2	I chose biology.	我选了生物学。	2000	567
 bird	n	鸟	a1a595e85def74dc9a036d16	A1	The bird flew away.	鸟飞走了。	2000	454
 birthday	n	生日	9b8bda44b750757776e152e8	A2	We share a birthday.	我们俩同一天过生日。	2000	80
@@ -546,7 +546,7 @@ clever	adj	聪明的	4354f9ed1df956bda10f32b5	B1	She's clever with numbers.	她�
 client	n	客户	3752fd54f5ca8dbaf3f5ae55	B1	The client requested a meeting.	客户要求见面。	2000	618
 cliff	n	悬崖	3366ff7c92034b62dfb06588	B1	We stood on a cliff.	我们站在悬崖上。	2000	393
 climate	n	气候	3117a04e40eb854581fc60ba	B1	The island has a mild climate.	岛上气候温和。	2000	493
-cling	v	粘紧	a0e8b49609041926f3c54684	B2	The leaves cling to the wall.	叶子紧贴着墙壁。	2000	1989
+cling	v	紧贴，紧附	a0e8b49609041926f3c54684	B2	The leaves cling to the wall.	叶子紧贴着墙壁。	2000	1989
 clinic	n	诊所	a3b87e20c87a18e00eab5c25	A2	Is the clinic open today?	诊所今天开门吗？	2000	34
 clock	n	时钟	0673787f42f87430156112d4	A2	My clock stopped.	我的钟停了。	2000	1420
 clothes	n	衣服	adefcccd2f2f368a882d4684	B1	Separate the dark clothes from the whites.	把深色衣服和白衣服分开。	2000	1915
@@ -783,7 +783,7 @@ expire	v	期满	329ac251bd89ea7b54833ced	B1	The tickets expire tomorrow.	这些�
 explain	v	解释	ad88c5ecac5cd67712f014c2	A2	Please explain this rule.	请解释这条规则。	2000	786
 explanation	n	解释	c8dbac14f773666a8e665022	B1	We need a simple explanation.	我们需要一个简单的解释。	2000	1152
 explore	v	探险	1db8352036ebc68a86abacae	B1	We hired a guide to explore the caves with us.	我们请了一位向导陪我们去洞穴探险。	2000	842
-export	v	输出	2225b4edd221bf3605b56473	B1	We export tea to Europe.	我们向欧洲出口茶叶。	2000	900
+export	v	出口，输出	2225b4edd221bf3605b56473	B1	We export tea to Europe.	我们向欧洲出口茶叶。	2000	900
 express	v	表达，表示	ceddfe93e6c851931e1bf894	B2	Try to express it in your own words.	试着用自己的话表达出来。	2000	1969
 extra	adj	额外的	ffffd33a70f0571bff2af181	B1	Bring an extra towel.	多带一条毛巾。	2000	1217
 eyesight	n	视力	fc346c5eed2ae0c8d2b19424	B1	My eyesight improved.	我的视力改善了。	2000	49
@@ -1324,7 +1324,7 @@ question	n	问题	0cf2f2d514ef07f0baebae77	A2	Ask a question.	提个问题吧。
 quickly	adv	很快地	0ce96ed8b84e2629530a7cc0	A2	We ate quickly.	我们吃得很快。	2000	1323
 quiet	adj	安静的	bef12a6daa5e2f505d886666	A2	The baby is quiet now.	宝宝现在安静了。	2000	1042
 quite	adv	相当	391d63d773609eda2808a4c0	A2	This bag is quite heavy.	这个包相当重。	2000	1345
-quote	n	引用	7c096aafe9491659812aeacb	B1	This quote comes from a letter.	这段引文出自一封信。	2000	536
+quote	n	引文，引语	7c096aafe9491659812aeacb	B1	This quote comes from a letter.	这段引文出自一封信。	2000	536
 rabbit	n	兔子	4555bffd7f0dfa79ee3ae95e	A1	I want a rabbit.	我想要一只兔子。	2000	455
 racket	n	球拍	8d67cdb0e4ba1acd54e4a23c	A2	I left my racket at home.	我把球拍忘在了家里。	2000	1490
 railway	n	铁路	1233c563fcac3ed55c12e540	B1	A railway links the two cities.	一条铁路连接这两座城市。	2000	1830
@@ -1470,7 +1470,7 @@ slide	v	使滑动	84a4ce9188321499b8989ad0	A2	Slide the door to the left to open
 slightly	adv	些微地	c1355204d1e3e086859bae78	B1	The door was slightly open.	门微微开着。	2000	1369
 slow	adj	慢的	31670cf698a59abf64778b12	A2	Service was slow today.	今天上菜很慢。	2000	1087
 slowly	adv	慢慢地	cd8787c37a06e8a9d7485622	A2	Speak slowly, please.	请慢点说。	2000	1322
-smell	v	闻	95f58709dc0d492899c6fc48	A2	Can you smell smoke?	你闻到烟味了吗？	2000	820
+smell	v	闻到，嗅到	95f58709dc0d492899c6fc48	A2	Can you smell smoke?	你闻到烟味了吗？	2000	820
 smile	v	微笑	5d836776bf13b4ea272f113e	A2	That joke made me smile.	那个笑话让我笑了。	2000	793
 smoke	n	烟	534350c8379e272b198b38a7	A2	We hate the smell of smoke.	我们讨厌烟味。	2000	1116
 smooth	adj	平滑的	c1166d2e2707ac0ac214738b	A2	The stone feels smooth.	这块石头摸起来很光滑。	2000	1054
@@ -1658,7 +1658,7 @@ uniform	n	制服	9ad5aad1140d738c6f3c013d	A2	We wear a uniform at school.	我们
 unique	adj	独一无二的	4f5c54cc16f7b532e2ee899a	B2	The design is unique to this region.	这种设计是这一地区独有的。	2000	1292
 universe	n	宇宙	85a4fdcbe98625219776cf19	B2	The universe is expanding.	宇宙正在膨胀。	2000	1865
 university	n	大学	b381edca99382292d2aee944	B2	The university expanded its campus.	这所大学扩建了校园。	2000	1775
-unknown	adj	不知道的	4087ea098fafa3a5c3b9ab3b	B1	The cause remains unknown.	原因仍然未知。	2000	1169
+unknown	adj	未知的，不明的	4087ea098fafa3a5c3b9ab3b	B1	The cause remains unknown.	原因仍然未知。	2000	1169
 unlikely	adj	不太可能的	0f5f5b7ab3447cab82e15993	B1	Snow is unlikely here.	这里不太可能下雪。	2000	1167
 unlock	v	开……的锁	899394f707240afd57b58732	A2	I can't unlock my phone.	我没法解锁手机。	2000	833
 upstairs	adv	在楼上	eff4551d0965f5563d01fcc0	A1	My room is upstairs.	我的房间在楼上。	2000	1315
@@ -1898,7 +1898,7 @@ shower	n	淋浴	fcebab2b7a907ef73c2e2a5d	A1	I usually take a shower after my mor
 silent	adj	安静的	ea193914c34948d00f26896e	B2	The audience fell silent.	观众安静了下来。	2000	1301
 single	adj	单一的	97f687b2140db1fdbbf9c601	B2	The village relies on a single resource.	这个村子依赖单一资源。	2000	1757
 sketch	n	草图	3d704ec4161a0271644d0223	B1	He drew a quick sketch.	他很快画了一幅草图。	2000	1467
-slip	v	滑倒	eef4370fc72102b7fb2ff708	A2	Be careful not to slip.	小心别滑倒。	2000	849
+slip	v	脚下打滑，滑倒	eef4370fc72102b7fb2ff708	A2	Be careful not to slip.	小心别滑倒。	2000	849
 soldier	n	士兵	fc4ead09a63f77fc94fdc170	B1	The soldier returned home.	士兵回到了家乡。	2000	1535
 somewhere	adv	在某处	be9cf7d12278b3c9b2d88865	B1	Let's meet somewhere quiet.	我们找个安静的地方见面吧。	2000	1377
 space	n	太空	2da24600f59b7739e8fb4498	B2	Light travels through space.	光在太空中传播。	2000	1871
@@ -1993,7 +1993,7 @@ photo	n	相片，照片，逼真的描绘	ed25fee83ae27becd21d3200	A2	He took a 
 pink	adj	粉红的	5e498164bdd7f951d2b19c04	A1	The sky turned pink.	天空变成了粉红色。	2000	244
 pleasant	adj	愉快的	6d07df62fe22f1330d07fd03	A2	The breeze felt pleasant.	微风吹着很舒服。	2000	1089
 potato	n	马铃薯	f5370915d93d35d211a8c282	A1	The potato is hot.	土豆很烫。	2000	146
-press	v	压	77eee5088905bcf35ffb55b3	A2	Press the green button.	按绿色按钮。	2000	830
+press	v	按，压	77eee5088905bcf35ffb55b3	A2	Press the green button.	按绿色按钮。	2000	830
 previous	adj	早先的	129c6aa4e83e6e49d6fc1255	B1	I preferred the previous design.	我更喜欢以前的设计。	2000	1207
 promotion	n	晋级	caacc4702c4bf9532c98fba1	B1	He earned a promotion.	他获得了晋升。	2000	631
 recycle	v	使再循环	29bdfd0ee6bd1eaa50f73d2a	B2	We recycle glass bottles.	我们回收玻璃瓶。	2000	1956
@@ -2048,7 +2048,7 @@ faculty	n	全体教员	a4f59b3ecf6583ddb4d59ca6	B2	The faculty voted on the prop
 field	n	田地	a48306425fe888cd05bdf58d	A2	Cows stood in the field.	牛站在田野里。	2000	439
 fitness	n	适合	fdd20202008775a0630fd8ca	B2	The interview helps us judge your fitness for the role.	面试能帮助我们判断你是否适合这个职位。	2000	1501
 foundation	n	基础	b4e5d7a127934a09e38de8ab	B1	Trust is the foundation of our friendship.	信任是我们友谊的基础。	2000	1595
-grant	v	允许	bad804f36d7f38e315605335	B2	The committee can grant permission to use the hall.	委员会可以批准使用大厅。	2000	1549
+grant	v	准予，授予	bad804f36d7f38e315605335	B2	The committee can grant permission to use the hall.	委员会可以批准使用大厅。	2000	1549
 hire	v	雇请	68c0faadc7b253f0ca9eafcc	A2	We need to hire a new chef.	我们需要聘请一位新厨师。	2000	844
 hold	v	拿住	ca45c4d1fd5099f12db0235a	A1	Please hold my bag.	请帮我拿着包。	2000	751
 hurry	v	赶快	9c8e734af6f77ba475d0552e	A2	We must hurry to the airport.	我们得赶紧去机场。	2000	840
@@ -2063,10 +2063,10 @@ plug	n	插头	e6307a26992ae381e5b764db	A2	The plug feels warm.	插头摸起来�
 pot	n	盆	459e174a09943e9f67308dd2	A2	I planted some mint in a flower pot.	我在花盆里种了些薄荷。	2000	125
 programme	n	节目	ac2b70a83485dd5b37fb9772	A2	We watched a TV programme about whales.	我们看了一个关于鲸的电视节目。	2000	1765
 recession	n	衰退	e61c80ea17f2ef6a6d97b40a	B2	The recession lasted two years.	经济衰退持续了两年。	2000	1553
-recruit	v	征募	df0b218d8bf15c8e2f4d4e00	B1	The club hopes to recruit more volunteers.	俱乐部希望招募更多志愿者。	2000	997
+recruit	v	招募	df0b218d8bf15c8e2f4d4e00	B1	The club hopes to recruit more volunteers.	俱乐部希望招募更多志愿者。	2000	997
 refer	v	提到	8a2ce2f2d65e70a70772edfc	B1	Did the report refer to the accident?	报告中提到那起事故了吗？	2000	1968
 remove	v	除去	a883c8860839b590c965b442	A2	How can I remove this stain?	我怎样才能去掉这块污渍？	2000	882
-ring	v	按铃	62777802adfafbf551f33016	A2	Please ring the bell.	请按铃。	2000	804
+ring	v	按铃，使铃响	62777802adfafbf551f33016	A2	Please ring the bell.	请按铃。	2000	804
 ruler	n	直尺	43097d7dd5baeace678e5564	A1	Use a ruler.	用尺子量吧。	2000	510
 rush	v	匆促行事	df32c4d17c28990a37f1a183	A2	Don't rush your breakfast.	早餐别吃得太急。	2000	846
 series	n	系列	441218d0ff9484363d05a9d9	B1	The museum is hosting a series of talks on art.	博物馆正在举办一系列艺术讲座。	2000	1581
@@ -2081,7 +2081,7 @@ licence	n	执照	731ea6b9114ace02b632225d	A2	My driving licence expires next wee
 torch	n	火把	01a34b252340001294c84d12	B1	The runner carried the Olympic torch through the town.	那位跑者手持奥运火炬穿过小镇。	2000	376
 ache	n	疼痛	f46520898bfd4735e29b0793	B1	I felt a dull ache.	我感到一阵隐痛。	2000	1896
 advice	n	意见	dfbd6ecf1df2c19b63feef25	A2	I need a little advice.	我需要一点建议。	2000	1608
-aim	v	致力	ea89777687baa9d170ed6c1b	B2	They aim to cut waste.	他们力求减少浪费。	2000	963
+aim	v	旨在，力求	ea89777687baa9d170ed6c1b	B2	They aim to cut waste.	他们力求减少浪费。	2000	963
 alternative	n	供替代的选择	a62ba961b46744b46d677158	B2	We found an alternative.	我们找到了替代方案。	2000	1696
 ambition	n	志向	6f33262639f1d25c025db3fc	B2	His ambition is to direct films.	他的抱负是当电影导演。	2000	1656
 amount	n	总额	231be4271626f5fa489845b2	A2	What's the total amount I owe you?	我总共欠你多少钱？	2000	1734
@@ -2108,8 +2108,8 @@ bracelet	n	手镯	a6969c6a800d9d3c0dee59ea	A2	She wore a silver bracelet.	她戴
 broad	adj	宽广的	e9343b0d60351379b83ba0c7	A2	A broad river separates the two towns.	一条宽阔的河把两座小镇隔开。	2000	1272
 brother	n	兄弟	fc6e32cce21ad66c3c7b9f48	A1	My older brother is taller than me.	我哥哥比我高。	2000	62
 build	v	建立	681808e1c65f16535a3af677	B1	It takes time to build trust.	建立信任需要时间。	2000	798
-call	n	打电话	eaefd3a85eb95f9bae770572	A2	I need to make a phone call.	我得打个电话。	2000	683
-capture	v	抓取	eeb3d4cb5f0ef33c8aa5a4a9	B1	We set a trap to capture the mouse.	我们设了个捕鼠器来捉那只老鼠。	2000	1983
+call	n	电话，通话	eaefd3a85eb95f9bae770572	A2	I need to make a phone call.	我得打个电话。	2000	683
+capture	v	捕捉，捕获	eeb3d4cb5f0ef33c8aa5a4a9	B1	We set a trap to capture the mouse.	我们设了个捕鼠器来捉那只老鼠。	2000	1983
 career	n	生涯	f557d4dc7505c0b2b2ea4ca5	B1	Her teaching career lasted thirty years.	她的教学生涯持续了三十年。	2000	628
 carry	v	携带	27533e5fcdbc274dc80f60a5	A2	I always carry a pen with me.	我总是随身带着一支笔。	2000	750
 catch	v	赶上	7294dfa8ef10125166add47a	A2	We left early to catch the first bus.	我们早早出门去赶首班车。	2000	807
@@ -2139,7 +2139,7 @@ cousin	n	表兄弟姊妹	ef40f64415a63240be1a300b	A1	My cousin is visiting.	我�
 crash	n	哗啦声	d81e0d20c63322d1e2719360	B1	The plates fell to the floor with a crash.	盘子掉到地上，哗啦一声碎了。	2000	361
 cross	v	横过	91506fb4b69fcd48ce2353b3	A2	Don't cross the road yet.	先别过马路。	2000	838
 crucial	adj	重要的	89f6f9e20a01a15fa27cf156	B2	Trust plays a crucial role.	信任起着关键作用。	2000	1243
-current	n	流	6d595ab3f40e2c933d4dfe3d	B1	The current carried us downstream.	水流把我们冲向下游。	2000	500
+current	n	水流，气流，电流	6d595ab3f40e2c933d4dfe3d	B1	The current carried us downstream.	水流把我们冲向下游。	2000	500
 deal	n	协定	1ec1143d4be9ce6ea20cff95	A2	We have a deal.	我们说定了。	2000	1607
 delay	v	延迟	4bb3d0ed4ca9b21ff741ec7b	B2	Rain may delay the match.	下雨可能会让比赛推迟。	2000	1950
 depend	v	视……而定	036688f0cde6e0145c341d78	B1	Prices depend on the season.	价格取决于季节。	2000	880
@@ -2237,7 +2237,7 @@ realize	v	实现	dbeb60ed0690e8f22645c9b8	B1	She worked for years to realize her
 really	adv	实在	5a41f6d1230073e2b808f498	A2	It's really cold.	天气真冷。	2000	1344
 reception	n	招待会	5e7fbc1918ebdc48375274f9	B1	We held a reception for the visiting artists.	我们为来访的艺术家举办了一场招待会。	2000	345
 referee	n	裁判员	c62604d60973d06f6b2bfce8	B1	The referee blew the whistle.	裁判吹响了哨子。	2000	1494
-refund	v	付还	eb59f8284ed1e6dcb1e91081	B1	The shop will refund the full price.	商店将全额退款。	2000	258
+refund	v	退款，退还	eb59f8284ed1e6dcb1e91081	B1	The shop will refund the full price.	商店将全额退款。	2000	258
 regret	v	后悔，懊悔	c351c4b8df12fa54c477804f	B1	I regret saying that.	我后悔说了那句话。	2000	911
 regular	adj	规则的	157948a17a2e0e19c033754a	B1	The tiles form a regular pattern.	瓷砖排列成规则的图案。	2000	1177
 regularly	adv	有规则地	2d7c422505a15941c4d3dd75	B2	The trees are regularly spaced along the road.	路旁的树间距均匀。	2000	1356
@@ -2438,7 +2438,7 @@ while	conj	当……的时候	a5048606665a46bc2d9bba36	A2	I read while the baby 
 everybody	pron	每个人	38e26099b73947949462dc98	A1	Everybody needs a break.	每个人都需要休息。	batch-01	124
 care	v	关心	cb49315bd514f76513b6c388	A2	I care about your opinion.	我在乎你的看法。	batch-01	125
 type	n	类型	6c0ec58b69fe7a55de452bf0	A2	What type of music do you like?	你喜欢哪类音乐？	batch-01	126
-matter	v	有关系	0ded8e87d32fb0cc8a36133e	A2	Does the price matter?	价格重要吗？	batch-01	127
+matter	v	要紧，有影响	0ded8e87d32fb0cc8a36133e	A2	Does the price matter?	价格重要吗？	batch-01	127
 such	adj	如此的	1511902cebf5e4fdea05abf2	A2	I've never seen such a big spider.	我从没见过这么大的蜘蛛。	batch-01	128
 until	prep	直到	c81f9955e6f9eea9eff7fe4a	A2	The shop stays open until midnight.	这家店营业到午夜。	batch-01	129
 line	n	线，线条	e7f82d4a4974e6fa8adeaebd	A2	Draw a straight line here.	在这里画一条直线。	batch-01	130
@@ -2460,7 +2460,7 @@ forty	num	四十	8ef5b64addd1eace770f1938	A1	My aunt is forty.	我姑姑四十�
 fine	adj	好的，身体健康的	5b73ff48eb6a2a6ae80b2dae	A1	I feel fine now.	我现在感觉很好。	batch-01	146
 world	n	世界	48d7ce62e5388f7862acb183	A2	She wants to travel the world.	她想环游世界。	batch-01	147
 nineteen	num	十九	745edf813ce643878f42087a	A1	He left home at nineteen.	他十九岁离开了家。	batch-01	148
-particular	adj	特别的	d4ddd1bace31959ed2feb02f	A2	Is there a particular song you'd like to hear?	你有什么特别想听的歌吗？	batch-01	149
+particular	adj	特定的	d4ddd1bace31959ed2feb02f	A2	Is there a particular song you'd like to hear?	你有没有指定想听的歌？	batch-01	149
 percent	n	百分比	a6c5f59851cb9f1b379d5e34	A2	We saved ten percent on tickets.	我们买票省了百分之十。	batch-01	150
 situation	n	情形	90ec6d506ee2707c60d802d4	B1	We need to understand the situation first.	我们得先了解情况。	batch-01	151
 involve	v	包括	2fd8a4a0ac65df4e8601cfe4	B1	Does the job involve travel?	这份工作需要出差吗？	batch-01	152
@@ -2489,7 +2489,7 @@ during	prep	在……的时候	7455d17551cac34db5b9c487	A2	My phone rang during 
 large	adj	大的	3c69904c94dabc9aa4886a02	A1	I'd like a large coffee.	我要一大杯咖啡。	batch-01	175
 base	n	底部	87490a493681caa95289ae58	A2	We stood at the base of the tower.	我们站在塔底。	batch-01	176
 sixty	num	六十	db2794f544d732d985399768	A2	The bus carries sixty people.	这辆公交车能载六十人。	batch-01	177
-general	adj	全面的	382921e90c07f603db4f9db8	B1	The guide gives a general overview of the city.	这本指南全面介绍了这座城市的概况。	batch-01	178
+general	adj	总体的，概括的	382921e90c07f603db4f9db8	B1	The guide gives a general overview of the city.	这本指南简要介绍了这座城市的概况。	batch-01	178
 response	n	回答	18ce2fe75534815135194f73	A2	I got no response to my email.	我的邮件没有收到回复。	batch-01	179
 bed	n	床	9f52f0457c73082aae86b27b	A1	It's time for bed.	该睡觉了。	batch-01	180
 fifteen	num	十五	ff40e851a2cd0af1c25e42bc	A1	School ends in fifteen minutes.	还有十五分钟放学。	batch-01	181
@@ -2623,7 +2623,7 @@ movement	n	动作	1551c1cd48034d2928632ba0	A2	I noticed a slight movement.	我�
 treat	v	视为	0e0afb2ed612f20b12fa6967	B1	They treat me like family.	他们把我当家人看待。	batch-01	309
 organize	v	组织	2de6a3edd25bfb6aa03d2d76	A2	Can you help organize the school concert?	你能帮忙组织学校音乐会吗？	batch-01	310
 beyond	prep	超过	f5cc836481b56387a0b1b817	B1	The cost was beyond our budget.	费用超出了预算。	batch-01	311
-potential	adj	有潜力的	8102ba620f019019d0386fde	B1	We met several potential buyers.	我们见了几位潜在买家。	batch-01	312
+potential	adj	潜在的，可能成为……的	8102ba620f019019d0386fde	B1	We met several potential buyers.	我们见了几位潜在买家。	batch-01	312
 relation	n	关系	cde18054e93306b8ddebe4a9	B1	We studied the relation between sleep and memory.	我们研究了睡眠和记忆的关系。	batch-01	313
 bar	n	条	440b49e0ad99147fe7ea786d	A2	He gave me a bar of chocolate.	他给了我一条巧克力。	batch-01	314
 suffer	v	遭受	15dfb1faf7fee7d024de621c	B1	Local shops may suffer heavy losses.	当地商店可能会遭受重大损失。	batch-01	315
@@ -2649,7 +2649,7 @@ restaurant	n	餐馆	bc78daf5da6bcd4badfb19a8	A1	Let's try that new restaurant.	�
 property	n	财产	14dd80000a6b8e81e0d8c076	B1	This bike is school property.	这辆自行车是学校的财产。	batch-01	335
 daughter	n	女儿	74e5c54af193f45bb5b595d5	A1	Their daughter loves dancing.	他们的女儿爱跳舞。	batch-01	336
 post	n	柱	2dedadcf46ffb1b8f4c0e9be	A2	Tie the rope to that post.	把绳子系在那根柱子上。	batch-01	337
-professional	adj	专业的	e2cd5ead6159836f9e1a2993	A2	She wants to be a professional dancer.	她想成为职业舞者。	batch-01	338
+professional	adj	职业的，专业的	e2cd5ead6159836f9e1a2993	A2	She wants to be a professional dancer.	她想成为职业舞者。	batch-01	338
 discover	v	发现	7d721f3d8e442838de473b8e	A2	How did you discover this place?	你是怎么发现这个地方的？	batch-01	339
 dead	adj	死的	1eb8363e9b533560943ed40a	A2	We removed the dead branches.	我们把枯枝清理掉了。	batch-01	340
 possibility	n	可能性	897aff0e794cc64db99017ed	B1	There's a possibility of snow tonight.	今晚有可能下雪。	batch-01	341
@@ -2941,7 +2941,7 @@ steal	v	偷窃	269fe58a8f7b2fdf25890228	A2	Did someone steal your bike?	有人�
 protest	n	抗议	fd7644e09008a7b87cfc753a	B1	They held a peaceful protest.	他们举行了和平抗议活动。	batch-01	627
 command	n	命令	1e6207e3d48fe01973c00a15	A2	The captain gave the command to stop.	船长下令停船。	batch-01	628
 attractive	adj	吸引人的	cc777a7bd37ab2f576090de1	A2	The price looks attractive.	这个价格很有吸引力。	batch-01	629
-sick	adj	不舒服	874013d213751eccd4b81a88	A2	I feel sick on boats.	我坐船会不舒服。	batch-01	630
+sick	adj	生病的，不舒服的，恶心的	874013d213751eccd4b81a88	A2	I feel sick on boats.	我坐船会不舒服。	batch-01	630
 impression	n	印象	6861462fbb25f8a51c3de6b0	A2	She made a good first impression.	她给人留下了良好的第一印象。	batch-01	631
 unable	adj	不能的	751ffd2934d47652486821f9	A2	We were unable to reach him.	我们没能联系上他。	batch-01	632
 joke	n	笑话	5f1f178916f3fca4ef21f9ec	A1	Tell me a joke.	给我讲个笑话吧。	batch-01	633
@@ -3052,7 +3052,7 @@ highlight	v	突出	a3ab3766781a766111d4a2dd	A2	Please highlight the key words.	�
 exception	n	例外	30febe78009a3e03ff63c67d	A2	We made an exception for her.	我们为她破了一次例。	batch-01	738
 corporation	n	公司	42599a6872ceb71a9a747fc9	B1	He works for a large corporation.	他在大公司工作。	batch-01	739
 chip	n	芯片	d45d0077ee24372c1f7e86f3	A2	A tiny chip stores the data.	一枚小芯片存着这些数据。	batch-01	740
-encounter	v	遇见	c3dec67f2f005a473d91b526	B1	You may encounter some delays.	你可能会遇到一些延误。	batch-01	741
+encounter	v	遇到，遭遇	c3dec67f2f005a473d91b526	B1	You may encounter some delays.	你可能会遇到一些延误。	batch-01	741
 partly	adv	部分地	587c322186d6a59c8050e8a9	A2	I was partly responsible.	我负有部分责任。	batch-01	742
 output	n	输出	7381967c900af9a0eecce06b	B1	The program saves its output to a file.	程序把输出结果存入文件。	batch-01	743
 beauty	n	美	6cc75325f678c10933e6447c	A2	We admired the beauty of the lake.	我们欣赏着湖的美景。	batch-01	744
@@ -3064,7 +3064,7 @@ outline	n	大纲	88a353a3ff8fbbc5ad4c7934	A2	Write an outline before you begin.	
 sufficient	adj	足够的	e4a021bf23a8d0ec3360de1c	B1	Is there sufficient room for everyone?	有足够的地方容纳所有人吗？	batch-01	750
 update	v	更新	967492b71a55dac7dba7b51d	A2	Remember to update your calendar.	记得更新日历。	batch-01	751
 luck	n	运气	dd316ee01629de16568e4a82	A1	Good luck with your exam!	祝你考试顺利！	batch-01	752
-split	v	分开	6810f3fd62d4c443cebf688e	A2	Let's split the bill.	我们分摊账单吧。	batch-01	753
+split	v	分摊，分开	6810f3fd62d4c443cebf688e	A2	Let's split the bill.	我们分摊账单吧。	batch-01	753
 swing	v	摇摆	dced6a0a27f31c7c1eb4ffba	A2	Let your arms swing naturally.	让双臂自然摆动。	batch-01	754
 illness	n	疾病	c0375e43538f9be7e3222bf1	A2	He missed school because of illness.	他因病缺课。	batch-01	755
 consistent	adj	一致的	a088adf7490aebe412780ab7	B1	The findings are consistent with earlier studies.	这些发现与早期研究一致。	batch-01	756
@@ -3094,7 +3094,7 @@ educate	v	教育	7544f3d802cba72637df3928	B1	The campaign aims to educate driver
 exhibit	v	展现	36438d5f982670c96db2ec82	B1	Some animals exhibit unusual behaviour before storms.	有些动物在暴风雨前表现异常。	batch-01	780
 hunt	v	狩猎	a4fb271e3c671cc9eed7c13c	A2	Owls hunt at night.	猫头鹰在夜间捕猎。	batch-01	781
 typically	adv	通常	0e38517789cb08a71486a953	A2	We typically meet once a month.	我们通常每月见一次。	batch-01	782
-peer	v	凝视	27d8a8976002c379ebbf673b	B1	I had to peer through the fog.	我得透过雾气仔细看。	batch-01	783
+peer	v	仔细看，费力地看	27d8a8976002c379ebbf673b	B1	I had to peer through the fog.	我得透过雾气仔细看。	batch-01	783
 acquisition	n	获得	89b0bd102bdd6a93e10bb84f	B2	The acquisition of new skills takes time.	掌握新技能需要时间。	batch-01	784
 recognition	n	赞誉	50be0851bd362792920d0d55	B1	Her work earned international recognition.	她的工作赢得了国际赞誉。	batch-01	785
 assistance	n	协助，援助	2ba21edd7a57b85f76dc6260	A2	Do you need assistance?	需要帮忙吗？	batch-01	786
@@ -3233,7 +3233,7 @@ consult	v	查阅	020aacc26e7eeff330d3f34c	B1	Consult the manual for details.	详
 shadow	n	阴影	c2a18ce2e4b24105b5d3337b	A2	My shadow stretched across the path.	我的影子横跨小路。	batch-01	919
 strip	n	长条	5de94b28685b24bebc3784c9	A2	Cut a strip of paper.	剪一条纸。	batch-01	920
 intervention	n	介入	b13d4e8b1becd75056a90048	B2	The dispute ended after her intervention.	她介入后争端平息了。	batch-01	921
-impress	v	使有印象	3be097d486b212a047dee864	A2	He wanted to impress his guests.	他想给客人留下深刻印象。	batch-01	922
+impress	v	给……留下深刻印象	3be097d486b212a047dee864	A2	He wanted to impress his guests.	他想给客人留下深刻印象。	batch-01	922
 vice	n	恶习	d81f6e09bed0682b6eeff08a	B1	Gambling was his only vice.	赌博是他唯一的恶习。	batch-01	923
 radical	adj	激进的	979fee26f58356a27cca940d	B1	The group proposed radical reforms.	这个团体提出了激进的改革措施。	batch-01	924
 similarly	adv	相像地	a410987ffde5ced9e3281631	A2	Both teams performed similarly.	两队表现相似。	batch-01	925
@@ -3303,14 +3303,14 @@ historian	n	历史学家	9346c59b67b76aaa4882222c	A2	The historian studied old l
 visual	adj	视觉的	868e06644ad4b59b39689afb	B1	The map provides a useful visual aid.	这张地图是实用的视觉辅助工具。	batch-01	989
 stupid	adj	愚蠢的	ba7824bd65fcd6ae77a505f6	A2	That was a stupid mistake.	那是个愚蠢的错误。	batch-01	990
 keen	adj	敏锐的	6e89cf6e3b2d62ada3dbf6ab	A2	She has a keen eye for detail.	她对细节有敏锐的观察力。	batch-01	991
-ethnic	adj	种族的	73346bc0765a18876a32111b	B1	The city is home to many ethnic groups.	这座城市居住着多个族群。	batch-01	992
+ethnic	adj	民族的，族群的	73346bc0765a18876a32111b	B1	The city is home to many ethnic groups.	这座城市居住着多个族群。	batch-01	992
 clinical	adj	临床的	a25f8f367582988b753e9d4c	B1	The students gained clinical experience.	学生们积累了临床经验。	batch-01	993
 eastern	adj	东方的	af27abfd94b376c2ccf5c435	A2	They travelled through eastern Europe.	他们游历了东欧。	batch-01	994
 segment	n	片段	01d4803d640dc1faf3731e29	B1	I watched a short segment of the interview.	我看了一小段采访。	batch-01	995
 prompt	adj	迅速的	7086efc8bc2c506b5c83b5bc	A2	Thank you for your prompt reply.	感谢你迅速回复。	batch-01	996
 charm	n	吸引力	833cf29084eff65028529c0e	A2	The village has a quiet charm.	这座村子有种宁静的魅力。	batch-01	997
 react	v	起反应	c590a0b812346049701d6f3f	A2	How did they react to the news?	听到这个消息，他们有何反应？	batch-01	998
-venture	v	敢于	32e834cc5e7972442c710584	B1	Few people venture out in this weather.	这种天气很少有人敢出门。	batch-01	999
+venture	v	敢于冒险，冒险前往	32e834cc5e7972442c710584	B1	Few people venture out in this weather.	这种天气很少有人敢出门。	batch-01	999
 compound	adj	复合的	bfb034a5e0dc2288ebd57726	A2	"The word ""toothbrush"" is a compound word."	“牙刷”对应的英文 toothbrush 是一个复合词。	batch-01	1000
 rescue	v	援救	43004d021b24f03b935362ca	A2	They helped rescue the dog.	他们帮忙救出了那只狗。	batch-01	1001
 mess	n	混乱	920714ddbab0e2f8496d30fd	A2	My desk is a mess.	我的桌子乱成一团。	batch-01	1002
@@ -3330,7 +3330,7 @@ stroke	n	笔划	4e90c905fd4da1dc72368eba	A2	I missed a stroke in this character.
 dare	v	敢	d3f9bdd6e2936b8a9141d2b8	A2	I didn't dare look down.	我不敢往下看。	batch-01	1016
 rid	v	使摆脱	da5c3c4892d5f715cda29908	A2	How can I get rid of this smell?	怎么去掉这股味道？	batch-01	1017
 divorce	n	离婚	29bac351f145b2088ebb153f	A2	They remained friends after the divorce.	他们离婚后仍是朋友。	batch-01	1018
-ruin	v	毁灭	5fc406089654c89984f05793	A2	Rain could ruin our picnic.	下雨可能会毁掉我们的野餐。	batch-01	1019
+ruin	v	毁掉，破坏	5fc406089654c89984f05793	A2	Rain could ruin our picnic.	下雨可能会毁掉我们的野餐。	batch-01	1019
 bury	v	埋藏	895a07dbc44f31f2b2621f69	A2	Dogs sometimes bury bones.	狗有时会把骨头埋起来。	batch-01	1020
 counsel	n	法律顾问	762ef026752c053f7bf04f39	B2	The company sought legal counsel.	公司寻求法律顾问的帮助。	batch-01	1021
 tendency	n	倾向	f9b2a1c9485638aa5d1526e1	B1	I have a tendency to talk too fast.	我说话容易太快。	batch-01	1022
@@ -3412,7 +3412,7 @@ partnership	n	合伙	b010739aa2884fc8072ead46	B1	We formed a partnership with a 
 participation	n	参与	0ef947c18913c29d48db65a8	B1	The course encourages active participation.	课程鼓励积极参与。	batch-01	1098
 penalty	n	处罚，刑罚	7f10b406c773dbcc6d4a0396	A2	Is there a penalty for being late?	迟到会受到处罚吗？	batch-01	1099
 chamber	n	室	9f3de3d41fdfddfa0e33f954	B1	The chamber was filled with gas.	舱室里充满了气体。	batch-01	1100
-fancy	adj	精美的	d76bc21c4cdea28b1515c7c6	A2	We ate at a fancy restaurant.	我们在一家精致的餐厅吃饭。	batch-01	1101
+fancy	adj	精致的，高档的	d76bc21c4cdea28b1515c7c6	A2	We ate at a fancy restaurant.	我们在一家精致的餐厅吃饭。	batch-01	1101
 poetry	n	诗	443007f0380b47bfded73efb	A2	She reads poetry before bed.	她睡前读诗。	batch-01	1102
 chat	n	闲谈	544e95b60a0b42b2977d42b9	A2	Let's have a quick chat.	咱们聊几句吧。	batch-01	1103
 clothing	n	衣服	35a17daf455ea4d48305bdb1	A2	Pack some warm clothing.	带几件保暖衣物。	batch-01	1104
@@ -3517,7 +3517,7 @@ reflection	n	沉思	f0ea20fc17a4ab32d697d8bc	B1	He needed time for reflection.	�
 nerve	n	勇气	23d1871530cc253a54c4679d	A2	I lost my nerve at the last moment.	最后一刻我失去了勇气。	batch-01	1203
 altogether	adv	完全地	c27a54aff28e392ce2a9f7dd	A2	The noise stopped altogether.	噪声彻底消失了。	batch-01	1204
 fiction	n	小说	1ce448b230b3abd2f5878682	A2	I prefer fiction to biographies.	比起传记，我更喜欢小说。	batch-01	1205
-cluster	n	串	52d9474b6c83aaa60058b95b	A2	We picked a cluster of grapes.	我们摘了一串葡萄。	batch-01	1206
+cluster	n	一串，一簇	52d9474b6c83aaa60058b95b	A2	We picked a cluster of grapes.	我们摘了一串葡萄。	batch-01	1206
 confusion	n	混乱	14156b5f093e536a4b63a118	A2	The sudden change caused confusion.	突然的变化造成了混乱。	batch-01	1207
 controversial	adj	有争议的	7d97c0741388e148b308c926	B1	The decision remains controversial.	这个决定仍有争议。	batch-01	1208
 revise	v	校订	57ac6d6218088f46a803ca61	A2	I need to revise my draft.	我得修改草稿。	batch-01	1209
@@ -3866,7 +3866,7 @@ dull	adj	钝的	d94897b242cc958dcc5f267a	A2	This knife is dull.	这把刀钝了�
 explicit	adj	清楚的	47b57df222aeaeadd3c14245	B1	She gave us explicit instructions.	她给了我们明确的指示。	batch-01	1552
 glare	v	瞪视	10df313edbb1afe617c73b84	A2	Why did he glare at us?	他为什么瞪着我们？	batch-01	1553
 harmony	n	和睦	ed52c0629d26cd6300003c59	A2	The neighbours live in harmony.	邻居们和睦相处。	batch-01	1554
-hatch	v	孵	1ae1f009d32baa620d43f24f	A2	The hen sat on the eggs to hatch them.	母鸡趴在蛋上孵蛋。	batch-01	1555
+hatch	v	孵，孵化	1ae1f009d32baa620d43f24f	A2	The hen sat on the eggs to hatch them.	母鸡趴在蛋上孵蛋。	batch-01	1555
 hawk	n	鹰	b018bcef424cd1c2d164fd5f	A2	A hawk circled above the field.	一只鹰在田野上空盘旋。	batch-01	1556
 hydrogen	n	氢	48d203c2153c30247c4131c0	A2	Hydrogen is the lightest element.	氢是最轻的元素。	batch-01	1557
 identification	n	身份证明	a83a9b41afaabdd8b3751a45	A2	Please bring some identification.	请带上身份证明。	batch-01	1558
@@ -3892,12 +3892,12 @@ scar	n	疤痕	eef8a7d471f12e72170611cb	A2	He has a scar on his chin.	他下巴�
 shrink	v	收缩	fe224712c09e944ade98c25c	A2	Will this shirt shrink in the wash?	这件衬衫洗了会缩水吗？	batch-01	1578
 sow	v	播种	12df3da1e5b51c9541e236c7	A2	We sow the seeds in spring.	我们在春天播种。	batch-01	1579
 spiritual	adj	精神上的	b3f8f76088b9e13ece3ed211	B1	Music gives her spiritual comfort.	音乐给她精神上的慰藉。	batch-01	1580
-spray	v	喷雾	840b8f6407d8fdc994b42f03	A2	Spray water on the leaves.	往叶子上喷水。	batch-01	1581
+spray	v	喷洒	840b8f6407d8fdc994b42f03	A2	Spray water on the leaves.	往叶子上喷水。	batch-01	1581
 squeeze	v	紧握	7d56e664b6e295b4a8ed3043	A2	Squeeze my hand if you're scared.	害怕就握紧我的手。	batch-01	1582
 statistics	n	统计资料	f39a1ec612c856d77368a661	B1	The latest statistics show a decline.	最新统计资料显示出下降趋势。	batch-01	1583
 superior	n	上级	09a5dbdd03e35ce72cfae0ea	B1	Please report this to your superior.	请把这件事报告给你的上级。	batch-01	1584
 supreme	adj	至高的	8dcf7fb73004ecb2bfc403f5	B1	The court holds supreme authority.	该法院拥有最高权力。	batch-01	1585
-swallow	v	咽	b49b89c20288d2dd38c6481e	A2	I can't swallow this pill.	我吞不下这颗药丸。	batch-01	1586
+swallow	v	咽下，吞下	b49b89c20288d2dd38c6481e	A2	I can't swallow this pill.	我吞不下这颗药丸。	batch-01	1586
 swift	adj	迅速的	331ea7778b742ed7005295f5	B1	The team took swift action.	团队迅速采取了行动。	batch-01	1587
 systematic	adj	有系统的	2580a72bece0ed430adf0541	B1	We need a systematic approach.	我们需要一套系统的方法。	batch-01	1588
 trunk	n	树干	cf038567f8965a06ae39f16f	A2	The trunk was covered in moss.	树干上长满了青苔。	batch-01	1589
@@ -4034,7 +4034,7 @@ tentative	adj	暂定的	31fbe7909ecd14d0fe989278	B1	We've set a tentative date.	
 terror	n	恐怖	56e2c185788c0d30c290f36d	A2	He stared at the snake in terror.	他惊恐地盯着那条蛇。	batch-01	1720
 textbook	n	教科书	776d4f79dc564c68e1ec672c	A1	Open your textbook to page ten.	把课本翻到第十页。	batch-01	1721
 thorough	adj	彻底的	e19e5a7b6e7f1de78685a540	A2	The kitchen needs a thorough clean.	厨房需要彻底打扫。	batch-01	1722
-tremble	v	战栗	b428706ff89416a2fa4e428d	A2	Her hands began to tremble.	她的手开始颤抖。	batch-01	1723
+tremble	v	颤抖，发抖	b428706ff89416a2fa4e428d	A2	Her hands began to tremble.	她的手开始颤抖。	batch-01	1723
 typhoon	n	台风	e05dd07fc41afe351107c231	A2	The typhoon damaged several homes.	台风损坏了好几处住宅。	batch-01	1724
 unconscious	adj	无意识的	3593fcf99ab968af24f73375	B1	She made an unconscious gesture.	她无意识地做了个手势。	batch-01	1725
 undo	v	解开	dd5beddefd2058278ef5288f	A2	Can you undo this knot?	你能解开这个结吗？	batch-01	1726
@@ -4063,7 +4063,7 @@ bacterium	n	细菌	9fc02e0fdbeda10d5a764a05	B1	They identified the bacterium.	�
 badminton	n	羽毛球运动	80aa3eae82808a9ea3ccb378	A1	Let's play badminton.	咱们打羽毛球吧。	batch-01	1749
 baggage	n	行李	2da2b952cef6594b48efd166	A2	Where can I collect my baggage?	我在哪儿领取行李？	batch-01	1750
 ballet	n	芭蕾舞	2daed07ab63bba82fa656634	A2	My daughter studies ballet.	我女儿学芭蕾舞。	batch-01	1751
-barbecue	v	烤肉	7de1c008df77ab89fe636c30	A2	We barbecue fish on the beach.	我们在海滩上烤鱼。	batch-01	1752
+barbecue	v	露天烧烤（食物）	7de1c008df77ab89fe636c30	A2	We barbecue fish on the beach.	我们在海滩上烤鱼。	batch-01	1752
 barber	n	理发师	2bbe6209b14ab3be0af58776	A2	The barber trimmed my beard.	理发师给我修了胡子。	batch-01	1753
 bean	n	豆子	1973463edabae8af2bfd94cc	A2	We planted a bean in a pot.	我们在花盆里种下了一颗豆子。	batch-01	1754
 beginning	n	开始	ab4757cf0665755fbfe00c08	A2	Let's start from the beginning.	我们从头开始吧。	batch-01	1755
@@ -4186,7 +4186,7 @@ refusal	n	拒绝	cc53730e21595520fef224ea	A2	He accepted my refusal without comp
 relay	n	接力	6f11fab422c59bfae5b6ad44	A2	I ran the last leg of the relay.	我在接力赛跑最后一棒。	batch-01	1872
 ripen	v	成熟	3934083006dcd44137b9f083	A2	The peaches ripen in July.	桃子在七月成熟。	batch-01	1873
 saucer	n	茶碟	7dd8760240c92136373f9542	A2	She set the cup on its saucer.	她把杯子放在茶碟上。	batch-01	1874
-savage	adj	残酷的	31298b4a11dbcfa39a8abef0	B1	The article drew savage criticism.	这篇文章遭到了无情的批评。	batch-01	1875
+savage	adj	残暴的，猛烈的	31298b4a11dbcfa39a8abef0	B1	The article drew savage criticism.	这篇文章遭到了无情的批评。	batch-01	1875
 sceptical	adj	怀疑的	e2a0814a604b8774c94b828e	A2	I'm sceptical about his claims.	我对他的说法持怀疑态度。	batch-01	1876
 scold	v	责骂	7009feaab601ed3fd875ba02	A2	Please don't scold him.	请别责骂他。	batch-01	1877
 seize	v	抓住	094a7079289fcb965a7a5462	A2	We must seize this chance.	我们必须抓住这次机会。	batch-01	1878
@@ -4205,7 +4205,7 @@ sniff	v	嗅	c4b9e4ee22ceba7505e002b4	A2	I saw the dog sniff my bag.	我看到狗
 sock	n	短袜	6bf017ca555de4afd1c442d3	A1	I can't find my other sock.	我找不到另一只短袜了。	batch-01	1891
 spaceship	n	宇宙飞船	4ada85885c7738b912976af9	A2	The spaceship landed on the moon.	宇宙飞船在月球着陆了。	batch-01	1892
 spear	n	矛	8e0b30ee77901cd0eb6bdd43	A2	The hunter carried a spear.	猎人手持长矛。	batch-01	1893
-spit	v	唾吐	2844f0ded8fd18b4bcd8e306	A2	Please don't spit on the pavement.	请不要随地吐痰。	batch-01	1894
+spit	v	吐出，吐唾沫	2844f0ded8fd18b4bcd8e306	A2	Please don't spit on the pavement.	请不要随地吐痰。	batch-01	1894
 steak	n	牛排	549211449da18e998b016247	A1	I'd like the steak, please.	请给我来份牛排。	batch-01	1895
 steward	n	招待员	0a5a6410229df65edc999113	A2	The steward brought us tea.	服务员给我们端来了茶。	batch-01	1896
 stove	n	火炉	f70c7826e13cb601a8d6b94e	A2	We sat around the stove.	我们围坐在火炉旁。	batch-01	1897
@@ -4240,7 +4240,7 @@ weep	v	哭泣	ed465b4f4b84c183c5847e70	A2	The ending made me weep.	结局让我�
 whichever	pron	任何一个	0c80f6a53f3173672eab1461	A2	Choose whichever you like.	你喜欢哪个就选哪个。	batch-01	1926
 worm	n	虫	6dd39ca02b9181c1a5b9897c	A2	A bird pulled a worm from the soil.	一只鸟从土里拽出一条虫。	batch-01	1927
 worthwhile	adj	值得做的	522d6a0e5574ff99e7d1a8fc	A2	The trip was worthwhile.	这趟旅行很值得。	batch-01	1928
-worthy	adj	有价值的	9c561e003c05b1be5bef9647	A2	It's a worthy cause.	这是一项有价值的事业。	batch-01	1929
+worthy	adj	值得支持的，有价值的	9c561e003c05b1be5bef9647	A2	It's a worthy cause.	这是一项有价值的事业。	batch-01	1929
 writing	n	书写	4b04a35aa2b41984981e0b27	A2	Practise writing with your left hand.	练习用左手写字。	batch-01	1930
 aboard	adv	在船上	48553617c37c6805f4efa9fa	A2	We spent the night aboard the ship.	我们在船上过了一夜。	batch-01	1931
 accountant	n	会计师	7cd492e85128727404574b75	A2	My accountant checked the figures.	我的会计师核对了数字。	batch-01	1932
@@ -4575,7 +4575,7 @@ zip	n	拉链	4d3dcde164ee33be4ce11d1c	A2	The zip on my jacket is stuck.	我的�
 zoom	v	放大或缩小画面	431aa1fc6af23e8b19e33c4d	A2	Zoom in to see the street names.	放大就能看清街名。	batch-02	262
 airmail	n	航空邮件	34ef6a6ab90851fa0efe4b69	A2	I sent the letter by airmail.	我用航空邮件寄出了那封信。	batch-02	263
 airspace	n	空域	933bde64b788548d03a68852	B1	The plane entered French airspace.	飞机进入了法国领空。	batch-02	264
-alcoholic	adj	酒精的	d2a69316b54c23bc4d60d46c	A2	They don't sell alcoholic drinks.	他们不卖含酒精的饮料。	batch-02	265
+alcoholic	adj	含酒精的	d2a69316b54c23bc4d60d46c	A2	They don't sell alcoholic drinks.	他们不卖含酒精的饮料。	batch-02	265
 arab	n	阿拉伯人	70803408ccecc7aec984b705	A2	An Arab merchant owned the shop.	店主是一位阿拉伯商人。	batch-02	266
 armchair	n	扶手椅	1aaf8f1957cc1f99c91fa6ac	A1	Dad fell asleep in the armchair.	爸爸在扶手椅上睡着了。	batch-02	267
 attentively	adv	留心地	21a5e97a33a7135ea34e828f	A2	She listened attentively to the instructions.	她认真听着说明。	batch-02	268
@@ -4779,7 +4779,7 @@ axis	n	轴	ebbc9e0e9b914b78a8c0fbba	B1	Earth spins on its axis.	地球绕地轴�
 bulk	n	大多数	7def34420771bd2ad62cfbc4	B1	Online orders account for the bulk of sales.	网上订单占销售额的大头。	batch-02	471
 colony	n	殖民地	865a25df4f8fe11faa61ec5c	B1	The island was once a British colony.	这座岛曾是英国殖民地。	batch-02	472
 confine	v	限制	4c5abdb8d5f3a94c7160feb4	B1	Please confine your remarks to the subject.	请围绕主题发言。	batch-02	473
-conserve	v	保存	538b072ea50aa692a582fe89	B1	We collect rainwater to conserve water.	我们收集雨水以节约用水。	batch-02	474
+conserve	v	节约，保护	538b072ea50aa692a582fe89	B1	We collect rainwater to conserve water.	我们收集雨水以节约用水。	batch-02	474
 coordinate	v	(使)协调	36ef0efe6e33787b8d8571bc	B1	I'll coordinate the volunteer teams.	我来协调志愿者团队。	batch-02	475
 cue	n	提示	ada8b813caa04f18cccc594f	B1	That was my cue to leave.	那是提示我离开的信号。	batch-02	476
 defect	n	缺陷	30fc9993de0eeb9dfabb65b1	B1	We found a defect in the screen.	我们发现屏幕有一处缺陷。	batch-02	477
@@ -4884,7 +4884,7 @@ deputy	n	副手	bff6c0dcde8006a83978f2ac	B1	My deputy will lead the meeting.	我
 descend	v	下降	88fd01bfe1b293d0a14dbc6b	B1	The plane began to descend.	飞机开始下降。	batch-02	576
 desirable	adj	可取的	969ac5e0d5fc36a8cd5e63be	B2	A simpler solution would be desirable.	更简单的解决方案会更可取。	batch-02	577
 despise	v	轻视	568694ef5976347e05ceed62	B1	I despise anyone who bullies children.	我鄙视欺负孩子的人。	batch-02	578
-devise	v	设计	3416f6467d53f2438190ada5	B2	We must devise a fairer system.	我们必须设计更公平的制度。	batch-02	579
+devise	v	想出，设计出	3416f6467d53f2438190ada5	B2	We must devise a fairer system.	我们必须设计更公平的制度。	batch-02	579
 dim	adj	暗淡的	fcb239834f8ad821232e73fb	B1	The room was too dim for reading.	屋里太暗，不适合看书。	batch-02	580
 discard	v	丢弃	8867a19f643689e4bf938559	B1	Discard any broken pieces.	把破损的碎片扔掉。	batch-02	581
 disgust	n	厌恶	8045e49921b45318cd5f84fe	B1	She wrinkled her nose in disgust.	她厌恶地皱了皱鼻子。	batch-02	582
@@ -4904,7 +4904,7 @@ exclusive	adj	独占的	0690b9715b8aa87b2cf510dc	B2	The studio owns exclusive ri
 excursion	n	远足	4d0af25c33931b1d2d43046a	B1	We went on a school excursion.	我们参加了学校组织的远足。	batch-02	596
 exert	v	发挥	33dd68fd0bbee472eed3ec1c	B2	Parents exert a strong influence on children.	父母对孩子有很大影响。	batch-02	597
 expel	v	逐出	66887d598129dc383602408c	B1	The referee can expel a player.	裁判可以罚球员出场。	batch-02	598
-explosive	adj	易爆发的	dc08e8b8a0d4798d06374fa7	B2	The gas forms an explosive mixture with air.	这种气体与空气混合后容易爆炸。	batch-02	599
+explosive	adj	易爆炸的	dc08e8b8a0d4798d06374fa7	B2	The gas forms an explosive mixture with air.	这种气体与空气混合后容易爆炸。	batch-02	599
 extinct	adj	灭绝的	06e3f6d00bc157e934bb8305	B1	This species is now extinct.	这个物种现已灭绝。	batch-02	600
 famine	n	饥荒	557fa615e669e1d0647c61af	B1	Years of drought led to famine.	多年干旱引发了饥荒。	batch-02	601
 fatal	adj	致命的	fec385f0916f65c9e343186a	B1	The crash proved fatal.	这次撞车事故造成了死亡。	batch-02	602
@@ -4914,7 +4914,7 @@ fertile	adj	肥沃的	a85d1baaae6361563388f84c	B1	The soil here is fertile.	这�
 flare	n	闪光	5cf9acf1b9342c9b679a35ff	B1	A sudden flare of light revealed the boat.	一道闪光突然照出了小船。	batch-02	606
 flourish	v	繁荣	11297ced74bf3e31da89b712	B1	Small businesses flourish here.	小企业在这里蓬勃发展。	batch-02	607
 fluid	n	液体	3c6b5a582b1637e25ba55598	B1	The pipe carries hot fluid.	这根管道输送热的液体。	batch-02	608
-flush	v	脸发红	f0b2e92a5788fb8d63bc4d48	B1	I felt my cheeks flush.	我感觉脸颊发红。	batch-02	609
+flush	v	脸红，发红	f0b2e92a5788fb8d63bc4d48	B1	I felt my cheeks flush.	我感觉脸颊发红。	batch-02	609
 freight	n	货运	bda7a9ac7810227df5f0b831	B1	Most freight travels by rail.	货运主要靠铁路。	batch-02	610
 frustrate	v	使沮丧	8585f1659a8a245ef7d5075b	B1	Repeated delays frustrate our customers.	一再延误让顾客感到沮丧。	batch-02	611
 furnace	n	熔炉	9c6d034c4a5236f64b28189a	B1	The furnace melts scrap metal.	熔炉把废金属熔化。	batch-02	612
@@ -4927,7 +4927,7 @@ gracious	adj	亲切的	f7716b5c93c38cf2fe776104	B1	Our host was gracious and kin
 gratitude	n	感激之情	aab32127b3013bf380910a29	B1	I wrote to express my gratitude.	我写信表达感激之情。	batch-02	619
 grieve	v	悲痛	839170935ee3cd0a0c057a34	B1	People need time to grieve.	人们需要时间哀悼。	batch-02	620
 grind	v	磨碎	391142bc0655dd6e51147ddf	B1	Grind the spices into powder.	把香料磨成粉。	batch-02	621
-gross	adj	总共的	5b56b7dd37b8f4c5c0750222	B2	What's your gross monthly income?	你每月的税前总收入是多少？	batch-02	622
+gross	adj	总的，未扣除税费的	5b56b7dd37b8f4c5c0750222	B2	What's your gross monthly income?	你每月的税前总收入是多少？	batch-02	622
 harness	v	利用……以产生动力	a0ec9e606a65df651fe4eaf5	B2	We harness wind to generate electricity.	我们利用风来发电。	batch-02	623
 harsh	adj	刺耳的	1bee4dd26e8db3fd60f7f831	B1	The alarm made a harsh sound.	警报发出刺耳的声音。	batch-02	624
 hasty	adj	轻率的	bee66a301c03137545aaada0	B1	Don't make a hasty decision.	别轻率作决定。	batch-02	625
@@ -4937,7 +4937,7 @@ hedge	n	树篱	6fdb20ae10015025530d0d21	B1	We planted a hedge for privacy.	我�
 heir	n	继承人	777c206e34aa13dc12d4b2c7	B1	He was the only heir to the estate.	他是这份遗产的唯一继承人。	batch-02	629
 herd	n	兽群	c8056a345c8c19deee3d5c54	B1	A herd of cattle crossed the road.	一群牛横穿了马路。	batch-02	630
 horizon	n	地平线	5bd5790686e9fa764af41f22	B1	The sun sank below the horizon.	太阳落到了地平线以下。	batch-02	631
-horizontal	adj	水平线的	c24b623b2ed11a24ba92136f	B1	Draw a horizontal line across the page.	在纸上画一条水平线。	batch-02	632
+horizontal	adj	水平的	c24b623b2ed11a24ba92136f	B1	Draw a horizontal line across the page.	在纸上画一条水平线。	batch-02	632
 hostile	adj	怀敌意的	63c85d05ea7206fb89db6c38	B1	The crowd grew hostile.	人群渐渐显出敌意。	batch-02	633
 humble	adj	谦逊的	8dcbaa329e0fc885deb75c82	B1	She remained humble after her victory.	她获胜后依然谦逊。	batch-02	634
 immense	adj	极广大的	62dc4b4f8a5c6531a3313189	B1	An immense plain stretched before us.	眼前是一片广袤的平原。	batch-02	635
@@ -5011,7 +5011,7 @@ saddle	n	鞍	2b3133c4a3a4f071a616b055	B1	He lifted the saddle onto the horse.	�
 scandal	n	丑闻	128a481ed7a3280302193c4f	B1	The scandal cost him his job.	那桩丑闻使他丢了工作。	batch-02	703
 scrape	v	刮掉	fc4965dcf8ff84e98b742ce4	B1	Scrape the ice off the window.	把窗上的冰刮掉。	batch-02	704
 screw	n	螺钉	f98c2673ff18481f5af769c9	A2	This screw is loose.	这颗螺钉松了。	batch-02	705
-shear	v	修剪	00093c58633682ecdf868e3a	B1	Farmers shear the sheep in spring.	农民在春天给羊剪毛。	batch-02	706
+shear	v	剪（羊毛等）	00093c58633682ecdf868e3a	B1	Farmers shear the sheep in spring.	农民在春天给羊剪毛。	batch-02	706
 shield	v	保护	f018fbf02b3235d1c2d3f384	B1	Trees shield the house from the wind.	树木为房子挡风。	batch-02	707
 skim	v	略读	1b35a848550ed73ad116b44f	B1	I usually skim the headlines first.	我通常先浏览一下标题。	batch-02	708
 slippery	adj	滑的	78717fd337af908355c9599c	A2	The steps are slippery after rain.	雨后台阶很滑。	batch-02	709
@@ -5021,15 +5021,15 @@ solemn	adj	郑重的	05fa9b959b71b6e370abd92b	B2	She made a solemn promise.	她�
 sophisticated	adj	复杂的	f0e6f4221518857e1e4730d9	B2	The software uses a sophisticated model.	这款软件使用了复杂的模型。	batch-02	713
 spark	n	火花	ccdac9badca73ec88dab4d92	B1	A spark flew from the fire.	火里迸出一点火星。	batch-02	714
 sphere	n	球	6670f62abb8d0c7530bfa860	B1	Earth is almost a sphere.	地球近似球体。	batch-02	715
-spoil	v	损坏	24cea2b59b4138de89fb576d	B1	Don't spoil the surprise.	别破坏这个惊喜。	batch-02	716
-spur	v	刺激	caad30c29d296e0761069628	B2	Lower fares could spur demand.	票价降低可能刺激需求。	batch-02	717
-stack	v	堆积	b99a95e993e3ec0dd14e0237	B1	Stack the boxes against the wall.	把箱子靠墙摞好。	batch-02	718
+spoil	v	破坏，毁掉	24cea2b59b4138de89fb576d	B1	Don't spoil the surprise.	别破坏这个惊喜。	batch-02	716
+spur	v	刺激，促进	caad30c29d296e0761069628	B2	Lower fares could spur demand.	票价降低可能刺激需求。	batch-02	717
+stack	v	堆放，码放	b99a95e993e3ec0dd14e0237	B1	Stack the boxes against the wall.	把箱子靠墙摞好。	batch-02	718
 stale	adj	不新鲜的	9c8cf241b3901e80f8388c7f	A2	The bread has gone stale.	面包已经不新鲜了。	batch-02	719
 startle	v	使惊愕	7a9a3554ee67ed74335f1828	B1	Sudden movements can startle the birds.	突然的动作会惊到鸟儿。	batch-02	720
 steer	v	驾驶	20a0e536379bd59877706a07	B1	Can you steer the boat?	你会驾驶这艘船吗？	batch-02	721
 stern	adj	严厉的	c22959b49b6e4572d794cb24	B1	The teacher gave us a stern look.	老师严厉地看了我们一眼。	batch-02	722
-stiff	adj	坚硬的	01bddf57b3f90c6f1185eaae	B1	The leather feels stiff.	这皮革摸着很硬。	batch-02	723
-sting	v	叮	bdf36031340b88b7e88da7b5	B1	Wasps can sting more than once.	黄蜂可以蜇人多次。	batch-02	724
+stiff	adj	硬挺的，不易弯曲的	01bddf57b3f90c6f1185eaae	B1	The leather feels stiff.	这皮革摸着很硬。	batch-02	723
+sting	v	蜇，刺痛	bdf36031340b88b7e88da7b5	B1	Wasps can sting more than once.	黄蜂可以蜇人多次。	batch-02	724
 stitch	v	缝	05e3a2f866d1c4b39d66ba8c	B1	I'll stitch the pocket back on.	我来把口袋缝回去。	batch-02	725
 stripe	n	条纹	becb736ba61df24aa4c62e84	B1	The flag has a red stripe.	这面旗上有条红色横纹。	batch-02	726
 subsidy	n	补助金	b95f7fa774c8ab978a4e391b	B2	The farm received a government subsidy.	农场获得了政府补助。	batch-02	727
@@ -5047,7 +5047,7 @@ temper	n	脾气	0d9e8e6531f8d1470dd6e334	B1	I rarely lose my temper.	我很少�
 thereby	adv	因此	bfd3da4ddf5bf2f465314b4d	B2	We shared a taxi, thereby saving money.	我们合乘出租车，因此省了钱。	batch-02	739
 thorn	n	刺	5b95fea190577899aa127e2b	B1	A thorn caught my sleeve.	一根刺钩住了我的衣袖。	batch-02	740
 thrive	v	繁荣	464fed3d0ee0b36e377a7398	B1	Local markets thrive in summer.	当地市场夏天生意兴隆。	batch-02	741
-thrust	v	插入	1cc6a9dca64765aa9d21e6ca	B1	He thrust his hands into his pockets.	他猛地把双手插进口袋。	batch-02	742
+thrust	v	猛地插入，迅速塞进	1cc6a9dca64765aa9d21e6ca	B1	He thrust his hands into his pockets.	他猛地把双手插进口袋。	batch-02	742
 timber	n	木材	99707d12d201151f4455d224	B1	The builders ordered more timber.	建筑工人又订了一批木材。	batch-02	743
 torrent	n	奔流	fe63bf861954d5e70f44fedd	B1	A torrent of water rushed downhill.	一股急流冲下山坡。	batch-02	744
 tragedy	n	悲剧	dfc66e984a4497a91a288991	B1	The play ends in tragedy.	这部戏以悲剧收场。	batch-02	745
@@ -5058,7 +5058,7 @@ transplant	v	移植	7103d82667e1c7aa679b0430	B1	We transplant the seedlings in M
 tribe	n	部落	f953b5a8fd2c5706b6945bb1	B1	The tribe has its own language.	这个部落有自己的语言。	batch-02	750
 trim	v	修剪	ceb232ad3129087f0df02bc4	B1	Could you trim my hair?	能给我修剪一下头发吗？	batch-02	751
 triumph	n	胜利	c620fa543a63af807c47c901	B2	The result was a triumph for the team.	这个结果对团队来说是一次胜利。	batch-02	752
-trumpet	n	喇叭	bb554bbf5d9209779fc4aa9e	B1	He plays the trumpet in a band.	他在乐队里吹小号。	batch-02	753
+trumpet	n	小号（铜管乐器）	bb554bbf5d9209779fc4aa9e	B1	He plays the trumpet in a band.	他在乐队里吹小号。	batch-02	753
 ultimate	adj	终极的	1553387035cf064fe164cff6	B1	What's your ultimate goal?	你的最终目标是什么？	batch-02	754
 undergraduate	n	大学本科生	cae75d5307f7b21fc7f6aed2	B1	She joined the lab as an undergraduate.	她读本科时加入了实验室。	batch-02	755
 underneath	prep	在……的下面	0539d3a038f4e9ea6b633fce	B1	I found a coin underneath the sofa.	我在沙发下面找到了一枚硬币。	batch-02	756
@@ -5121,7 +5121,7 @@ corresponding	adj	相应的	1c78cb10e4190b2cac4392a3	B1	Match each photo to the 
 coward	n	懦弱的人	d40b501b8ec49d1daaa84994	B1	He called me a coward.	他骂我是个懦夫。	batch-02	813
 crawl	v	爬行	9594c8864909405e16b6be20	B1	The baby has started to crawl.	宝宝开始会爬了。	batch-02	814
 crown	n	王冠	f722d3110a6b2bd0fc158222	B1	The crown was too heavy.	王冠太重了。	batch-02	815
-crush	v	压破	17862371f68b6101034d34e6	B1	Crush the garlic with a spoon.	用勺子把蒜压碎。	batch-02	816
+crush	v	压碎，压扁	17862371f68b6101034d34e6	B1	Crush the garlic with a spoon.	用勺子把蒜压碎。	batch-02	816
 cucumber	n	黄瓜	9dbf6f0fc75e26eb8a531e60	A2	Slice the cucumber into thin rounds.	把黄瓜切成薄圆片。	batch-02	817
 dairy	adj	乳制品的	1022a95f808a2e4da97bdab0	B1	The shop sells dairy products.	这家商店卖乳制品。	batch-02	818
 deceit	n	欺骗	6c0fe7c9699fa5529b222123	B2	Their friendship ended in deceit.	他们的友谊因欺骗而告终。	batch-02	819
@@ -5157,7 +5157,7 @@ foremost	adj	最重要的	dbbe3c50223a6308729bb1fa	B2	Our foremost concern is sa
 frown	v	皱眉头	52029e21ad02a323ce79e2e0	B1	Why do you frown when you read?	你看书时为什么皱眉？	batch-02	849
 furious	adj	狂怒的	1e90156e89e5fd415a28a7b7	B1	He was furious about the delay.	他对延误非常愤怒。	batch-02	850
 furnish	v	装设	ae927f2917139ca933971475	B1	How much will it cost to furnish the flat?	给公寓配齐家具要花多少钱？	batch-02	851
-gasp	v	喘气	9a866eefb50475627843a8b2	B1	I heard the audience gasp.	我听到观众倒吸了一口气。	batch-02	852
+gasp	v	喘气，倒吸一口气	9a866eefb50475627843a8b2	B1	I heard the audience gasp.	我听到观众倒吸了一口气。	batch-02	852
 genius	n	天才	265ef006fff84a9f7f0425cb	B1	She was a musical genius.	她是音乐天才。	batch-02	853
 glitter	v	闪烁	8abb94c25278c8d266cb3a5b	B1	Stars glitter above the lake.	群星在湖面上空闪烁。	batch-02	854
 glorious	adj	光荣的	e2bd7b1a33eb21e3676c42f9	B1	It was a glorious victory.	那是一场光荣的胜利。	batch-02	855
@@ -5215,9 +5215,9 @@ necessity	n	必需品	bb809a0d44e6f86c1e8d3ffe	B1	A car is a necessity here.	在
 offend	v	冒犯	5c9004c9c98f9d959d98ce72	B1	I hope I didn't offend you.	希望我没冒犯你。	batch-02	907
 oppress	v	压迫	21ead27d13f9984d28d56f9b	B2	The rulers used fear to oppress the people.	统治者利用恐惧压迫民众。	batch-02	908
 orderly	adj	有秩序的	2a7b06cbd02d7965aeb2d34e	B1	The crowd left in an orderly fashion.	人群有序离开。	batch-02	909
-oriental	adj	东方诸国的	e115fb8f5c36c0adaf894825	B1	The museum displays oriental carpets.	博物馆展出东方地毯。	batch-02	910
+oriental	adj	东方的，亚洲的（多形容传统物品）	e115fb8f5c36c0adaf894825	B1	The museum displays oriental carpets.	博物馆展出东方地毯。	batch-02	910
 originate	v	发源	0f76483cde8afbcce01e072d	B1	Where did this custom originate?	这个习俗起源于哪里？	batch-02	911
-ornament	n	装饰	4fc12589fd36f7daecf8b694	B1	A glass ornament hung from the tree.	树上挂着一件玻璃装饰品。	batch-02	912
+ornament	n	装饰品	4fc12589fd36f7daecf8b694	B1	A glass ornament hung from the tree.	树上挂着一件玻璃装饰品。	batch-02	912
 pants	n	裤子	1a0eee955708ae04e0a4104c	A2	These pants are too long.	这条裤子太长了。	batch-02	913
 pave	v	铺设	19823d22760b39e467995df2	B1	They plan to pave the path with stone.	他们打算用石头铺这条路。	batch-02	914
 peculiar	adj	奇特的	5b3aaf2318083644fa510b68	B1	The fruit has a peculiar smell.	这种水果有股奇特的气味。	batch-02	915
@@ -5254,7 +5254,7 @@ reproduce	v	繁殖	a314da7a606eae6f65c29653	B1	These plants reproduce by spreadi
 residence	n	住宅	419643048bba76adf9805d61	B1	This is a private residence.	这是私人住宅。	batch-02	946
 restless	adj	不安静的	6ae40946ad1b07b854a65da2	B1	The children grew restless on the train.	孩子们在火车上渐渐坐不住了。	batch-02	947
 restraint	n	克制	b13baf6f7efef3a9f3da6c0c	B2	Both sides showed restraint.	双方都表现得很克制。	batch-02	948
-revenge	n	报仇	47e95fe278c60c6e54edad72	B1	He wanted revenge for the defeat.	他想报上次落败的一箭之仇。	batch-02	949
+revenge	n	报复，复仇	47e95fe278c60c6e54edad72	B1	He wanted revenge for the defeat.	他想报上次落败的一箭之仇。	batch-02	949
 revolutionary	adj	革命的	04fd1d74685322b4b801fc34	B1	The idea was revolutionary at the time.	这个想法在当时具有革命性。	batch-02	950
 ribbon	n	缎带	17393b709db1a17f6525d188	A2	Tie a ribbon around the box.	在盒子上系一条缎带。	batch-02	951
 rifle	n	来复枪	01ef233a0051259a82fb9689	B1	An antique rifle hung on the wall.	墙上挂着一支古董步枪。	batch-02	952
@@ -5280,7 +5280,7 @@ smash	v	打碎	420b3fdd6e1a1f115ec64f60	B1	Be careful not to smash the vase.	小
 soak	v	浸泡	c7fadfd54325f434e7b335de	B1	Soak the beans overnight.	把豆子浸泡一夜。	batch-02	972
 sole	adj	唯一的	fdf15f6275ed529000d18f9e	B1	She's the sole owner of the business.	她是这家企业唯一的所有者。	batch-02	973
 spectacle	n	景象	65dd2f41abdeb2f62896e183	B1	The fireworks made a magnificent spectacle.	烟花构成了一幅壮丽的景象。	batch-02	974
-spill	v	使溢出	ab5f47ad0bf81afe074c35f4	B1	Don't spill coffee on the papers.	别把咖啡洒在文件上。	batch-02	975
+spill	v	洒出，泼出	ab5f47ad0bf81afe074c35f4	B1	Don't spill coffee on the papers.	别把咖啡洒在文件上。	batch-02	975
 splash	v	溅湿	1ddc0e314bb1c054f99a3f8d	B1	You'll splash me if you jump in.	你跳进去会溅我一身水。	batch-02	976
 sponge	n	海绵	a834dd7a2cfbb89d0d601878	B1	Wipe it with a damp sponge.	用湿海绵擦一下。	batch-02	977
 stab	n	剧痛	80e13a3baad9e8643e33c004	B2	I felt a stab of pain in my back.	我背上突然一阵剧痛。	batch-02	978
@@ -5300,7 +5300,7 @@ terrific	adj	非常好的	69e795cdde74ed2f2800371f	B1	We had a terrific time.	�
 textile	adj	织的	ddf806afc99bf348fb23af81	B1	The town grew around a textile factory.	小镇依托一家纺织厂发展起来。	batch-02	992
 thermometer	n	温度计	ae47635fd7c8aabd5b676bfe	B1	The thermometer reads twenty degrees.	温度计显示二十度。	batch-02	993
 thoughtful	adj	体贴的	22df76b3698af875f6c5673b	B1	It was thoughtful of you to call.	你打电话来真体贴。	batch-02	994
-throng	n	群	0cedb2a82cf9f4969b460a28	B2	A throng of fans blocked the entrance.	一大群粉丝堵住了入口。	batch-02	995
+throng	n	人群，一大群人	0cedb2a82cf9f4969b460a28	B2	A throng of fans blocked the entrance.	一大群粉丝堵住了入口。	batch-02	995
 timid	adj	胆小的	0446e5978313a9c1a46625ce	B1	The kitten was too timid to approach.	小猫胆子太小，不敢靠近。	batch-02	996
 torture	v	折磨	d937908997aca077f4389041	B2	Don't torture yourself over one mistake.	别因为一次错误就折磨自己。	batch-02	997
 toss	v	投掷	544e7c8b25b6edc83f488513	B1	Toss me the keys.	把钥匙抛给我。	batch-02	998
@@ -5364,7 +5364,7 @@ exclusively	adv	仅仅	b26b96f06db5889df0304d92	B2	The room is reserved exclusiv
 expend	v	消耗	986422c76a16d80621990ee5	B2	The engine must expend energy to climb.	发动机爬坡时必须消耗能量。	batch-02	1056
 explosion	n	激增	626b10d549c4530d7467787f	B2	The city saw an explosion in tourism.	这座城市的旅游业迅猛增长。	batch-02	1057
 fahrenheit	n	华氏度	1a2adfb6494d480b8a97af22	B1	The temperature reached ninety degrees Fahrenheit.	气温达到了华氏九十度。	batch-02	1058
-faithful	adj	忠实的	1348ddd45b32792699407651	B1	The film is faithful to the novel.	这部影片忠实于原著。	batch-02	1059
+faithful	adj	忠实的，忠于原作的	1348ddd45b32792699407651	B1	The film is faithful to the novel.	这部影片忠实于原著。	batch-02	1059
 fashionable	adj	时髦的	8e45f73a15259a92fd4c33ed	B1	These shoes are fashionable again.	这种鞋又流行起来了。	batch-02	1060
 favorable	adj	有利的	1f61f33fdd4975f3785a79b3	B1	Conditions are favorable for sailing.	条件有利于航行。	batch-02	1061
 finding	n	发现	9308cac0eae92bf1aa89b0d9	B1	The finding surprised the researchers.	这项发现令研究人员惊讶。	batch-02	1062
@@ -5383,7 +5383,7 @@ gum	n	口香糖	d907270a2005b08dfd3dc6ae	B1	Would you like a stick of gum?	要�
 hasten	v	加速，促使提前	ef2861f70fb7c4f6e1d48ff7	B2	Warmer weather may hasten the harvest.	天气转暖可能让收获季提前。	batch-02	1075
 hatred	n	仇恨	97a387d5a1226b1a349724c4	B2	Years of conflict fuelled mutual hatred.	多年的冲突加深了彼此的仇恨。	batch-02	1076
 heading	n	标题	4023b5d37a1c21e5eb75357f	B1	Give each section a clear heading.	给每一节加个清晰的标题。	batch-02	1077
-hollow	adj	空的	42076e928f356541442c1e45	B1	The tree trunk was hollow.	树干是空心的。	batch-02	1078
+hollow	adj	空心的	42076e928f356541442c1e45	B1	The tree trunk was hollow.	树干是空心的。	batch-02	1078
 horror	n	惊骇	4e460ad55bc515df5e61829a	B1	We watched in horror as the roof fell in.	我们惊恐地看着屋顶塌了下来。	batch-02	1079
 horsepower	n	马力	65f6499fb5fbe69769f49cfd	B1	How much horsepower does the engine produce?	发动机能输出多少马力？	batch-02	1080
 hut	n	小屋	fecacf3f271ebca4ee5d3853	B1	We found shelter in a mountain hut.	我们在山间小屋里找到了栖身处。	batch-02	1081
@@ -5427,7 +5427,7 @@ overtake	v	超过，超车	f58efe207e4e76815c7d3d4d	B1	The cyclist pulled out to
 pad	n	衬垫	4e9d2e14c88057104be1e473	B1	A soft pad protects your knee.	柔软的衬垫保护你的膝盖。	batch-02	1119
 palm	n	手掌	022d3d3372cce9d3d9069fbc	B1	She placed a coin in my palm.	她把硬币放在我的手心。	batch-02	1120
 pane	n	窗玻璃	f7d06fdeb66e522add5c481e	B1	A ball broke a pane of glass.	一个球打碎了一块窗玻璃。	batch-02	1121
-pant	v	喘息，渴望，气喘吁吁地说	c4ae391f60c8af3b3ae7f154	B1	The dog began to pant after the run.	狗跑完后开始喘气。	batch-02	1122
+pant	v	喘气，气喘吁吁	c4ae391f60c8af3b3ae7f154	B1	The dog began to pant after the run.	狗跑完后开始喘气。	batch-02	1122
 parliament	n	议会	b043b0f7def970d573c8d55a	B1	Parliament voted against the proposal.	议会投票否决了提案。	batch-02	1123
 partially	adv	部分地	7cf16d5993c2f9b835a53aa8	B1	The road is partially closed.	这条路部分封闭。	batch-02	1124
 pastime	n	消遣	ff6c1f6c064f9dc56d6d992c	B1	Fishing is his favourite pastime.	钓鱼是他最喜欢的消遣。	batch-02	1125
@@ -5447,7 +5447,7 @@ provided	conj	倘若	611d2507c580d793f33bce02	B1	You can borrow it provided you 
 purity	n	纯净	37411e4908681863c3e32d8c	B1	The lab tests the purity of the water.	实验室检测水的纯度。	batch-02	1139
 pursuit	n	追求	5e6e01f62c818cf5643596bf	B2	She moved abroad in pursuit of a better life.	她为了追求更好的生活移居国外。	batch-02	1140
 quotation	n	引用语	a1f18fc3eafbe3c6f3db3dfc	B1	The speech began with a quotation.	演讲以一句引文开场。	batch-02	1141
-rebel	v	造反	9fb434649176a2f5346c307f	B1	Teenagers sometimes rebel against authority.	青少年有时会反抗权威。	batch-02	1142
+rebel	v	反抗，造反	9fb434649176a2f5346c307f	B1	Teenagers sometimes rebel against authority.	青少年有时会反抗权威。	batch-02	1142
 rebellion	n	叛乱，反抗	7603b6e726709e9eebf8d45b	B1	The rebellion spread to nearby towns.	叛乱蔓延到了附近的城镇。	batch-02	1143
 refuge	n	避难所	3072e0b3cda25c2b9706e42e	B1	The cave provided a refuge from the storm.	洞穴为我们提供了躲避暴风雨的地方。	batch-02	1144
 regarding	prep	关于	814cfa961937655665d22447	B1	I'm calling regarding your advertisement.	我来电是想咨询你们的广告。	batch-02	1145
@@ -5512,7 +5512,7 @@ velvet	n	天鹅绒	10c369d8623b107668279c57	B1	The seats were covered in red vel
 violet	adj	紫罗兰色的	dead09cb8df73c4950c3a1d6	B1	The sky turned violet at dusk.	黄昏时天空变成了紫罗兰色。	batch-02	1204
 volt	n	伏特	abed37b4e9855a715a62a251	B2	The voltage dropped by one volt.	电压下降了一伏。	batch-02	1205
 waterproof	adj	不透水的	c4d28a7d4e59e4d7ca3f0376	B1	Is this watch waterproof?	这块手表防水吗？	batch-02	1206
-whip	v	搅拌	11c262831c2fba811a9e9ee7	B1	Whip the cream until thick.	把奶油打发至浓稠。	batch-02	1207
+whip	v	快速搅打，打发	11c262831c2fba811a9e9ee7	B1	Whip the cream until thick.	把奶油打发至浓稠。	batch-02	1207
 whirl	n	回旋	69b97fd8c0e4d3fe2ed80221	B1	The dance ended in a whirl of colour.	舞蹈在缤纷的色彩旋转中结束。	batch-02	1208
 whoever	pron	无论谁	96009f7651af37d8beb96dcd	B1	Whoever arrives first can choose a seat.	谁先到谁就能选座位。	batch-02	1209
 widow	n	寡妇	42e294779c00b706d2f881df	B1	She became a widow at forty.	她四十岁时丧偶。	batch-02	1210
@@ -5732,14 +5732,14 @@ owing	adj	未付的	c9b85f375810c448df837c1e	B1	How much is still owing?	还有�
 permanently	adv	永久	20b3721600019aed799e042e	B1	The shop has closed permanently.	这家店永久停业了。	batch-02	1426
 pipeline	n	管道	4cd6b5618fc7ec84bd1ddd8c	B1	The pipeline carries natural gas.	管道输送天然气。	batch-02	1427
 portuguese	n	葡萄牙语	f573d08b044de6bb77ef9844	B1	We spoke Portuguese at dinner.	晚饭时我们用葡萄牙语交谈。	batch-02	1428
-proportional	adj	比例的	8721f6dfc8d94e63a94f57e3	B2	The fee is proportional to usage.	费用与用量成正比。	batch-02	1429
+proportional	adj	成比例的	8721f6dfc8d94e63a94f57e3	B2	The fee is proportional to usage.	费用与用量成正比。	batch-02	1429
 protective	adj	给予保护的	6c24a1afa6226805216409cb	B1	Workers wear protective gloves.	工人戴着防护手套。	batch-02	1430
 quicken	v	加快	937284421f6de1e43939f383	B1	I felt my pulse quicken.	我感觉脉搏加快了。	batch-02	1431
 radioactivity	n	放射性	c0c26fd1da7b6f84802afc47	B2	They checked the soil for radioactivity.	他们检测了土壤的放射性。	batch-02	1432
 radish	n	小萝卜	eed6c6f8dc4c320b0286be29	B1	I sliced a radish into the salad.	我切了个小萝卜放进沙拉里。	batch-02	1433
 respectful	adj	表示尊敬的	c749b0faa3ca2169390ca589	B1	They listened in respectful silence.	他们恭敬地静听。	batch-02	1435
 robbery	n	抢劫，抢劫案	3ddfe1f86a3669006110eb19	B1	A witness reported the robbery.	一名目击者报了抢劫案。	batch-02	1436
-roman	adj	罗马人的	1acf1acba1316de422347381	B1	We visited the ruins of a Roman villa.	我们参观了古罗马别墅的遗迹。	batch-02	1437
+roman	adj	古罗马的，罗马的	1acf1acba1316de422347381	B1	We visited the ruins of a Roman villa.	我们参观了古罗马别墅的遗迹。	batch-02	1437
 sadly	adv	悲痛地	5ca2f05525be848ea3c9964a	B1	She looked sadly at the empty chair.	她悲伤地望着那把空椅子。	batch-02	1438
 seller	n	销售者	adc578327f9d1bcd336d3b1d	B1	The seller agreed to pay for shipping.	卖家同意承担运费。	batch-02	1439
 severely	adv	严重	2209656dea62b3880e705e10	B1	The roof was severely damaged.	屋顶严重受损。	batch-02	1440
@@ -5827,7 +5827,7 @@ impulse	n	冲动	4c5d1b28d1ae5e15cfb9dd54	B1	I resisted the impulse to interrupt
 incidence	n	发生率	01e6262250410c1f7ac9393d	B2	The study compares the incidence of asthma in two cities.	研究比较了两座城市的哮喘发病率。	batch-02	1525
 induce	v	引起，诱发	d2e52bd04a433222c3e35d62	B2	What can induce a change in behaviour?	什么能引起行为变化？	batch-02	1526
 inhibit	v	抑制	604b44e9fa936b073e8c5ec9	B2	Cold temperatures inhibit plant growth.	低温会抑制植物生长。	batch-02	1527
-initiate	v	开始	814d2593d67d20cd4d16829e	B2	Either party can initiate talks.	任何一方都可以发起谈判。	batch-02	1528
+initiate	v	发起，开始	814d2593d67d20cd4d16829e	B2	Either party can initiate talks.	任何一方都可以发起谈判。	batch-02	1528
 integral	adj	不可或缺的	c93a2afa6e007da3c4a45fd6	B1	Music is an integral part of the festival.	音乐是这个节日不可或缺的一部分。	batch-02	1529
 intervene	v	调停	2d6bdab6e6b47058cee5e4b7	B1	The teacher had to intervene in the dispute.	老师不得不出面调解争端。	batch-02	1530
 invert	v	使反转	3dc123fef742d9f67597104e	B2	Invert the bowl onto a plate.	把碗倒扣在盘子上。	batch-02	1531
@@ -5858,7 +5858,7 @@ stereotype	n	刻板印象	04c3d164ee43ccb5b4976704	B1	The story challenges a com
 subtle	adj	细微的，不易察觉的	dfc46d752cb717d588f3a4ca	B1	There's a subtle difference between the two accents.	这两种口音之间有细微差别。	batch-02	1556
 susceptible	adj	易受影响的	966db6151df29382e4c1bfe8	B2	Young plants are susceptible to frost.	幼苗容易受到霜冻影响。	batch-02	1557
 synthesis	n	综合	f75562f3f690890694991184	B2	The review offers a synthesis of recent research.	这篇综述综合了近期研究成果。	batch-02	1558
-thermal	adj	热的	028f2d75c98e08ab4a803f2b	B2	Thermal energy flows from hot objects to cooler ones.	热能从高温物体传向温度较低的物体。	batch-02	1559
+thermal	adj	热的，与热有关的	028f2d75c98e08ab4a803f2b	B2	Thermal energy flows from hot objects to cooler ones.	热能从高温物体传向温度较低的物体。	batch-02	1559
 toxic	adj	有毒的	4815abe6e46b020a2c712dc0	B1	Some plants are toxic to cats.	有些植物对猫有毒。	batch-02	1560
 trait	n	特征	6a432844bc9888194124bca0	B1	Patience is a useful trait in a teacher.	耐心是教师的一项有用特质。	batch-02	1561
 transaction	n	交易	efc4a9d16e0e855a61996e98	B1	Keep a record of each transaction.	每笔交易都要留有记录。	batch-02	1562
@@ -5870,7 +5870,7 @@ verbal	adj	言语的	4f7222345214397f7e6c615d	B2	The test measures verbal abilit
 abundance	n	丰富	872a0481baf04e1688350906	B1	The island has an abundance of fresh water.	这座岛淡水丰富。	batch-02	1568
 acquaint	v	使熟悉	5162c7ca7f75c4fd7d91a73a	B2	The tour will acquaint you with the campus.	这次参观会让你熟悉校园。	batch-02	1569
 addict	n	入迷的人	6e9d3f84453b7b09b61467fe	B1	He's a self-described coffee addict.	他自称是个咖啡迷。	batch-02	1570
-affiliate	v	使附属	01507a3aec072336c4ddcb1c	B2	The club voted to affiliate with the national association.	俱乐部投票决定加入全国协会。	batch-02	1571
+affiliate	v	加入，成为附属机构	01507a3aec072336c4ddcb1c	B2	The club voted to affiliate with the national association.	俱乐部投票决定加入全国协会。	batch-02	1571
 aggravate	v	使恶化	8f54c1253eb9d6ff19ed83be	B1	Any further delay could aggravate the problem.	继续拖延可能使问题恶化。	batch-02	1572
 agreeable	adj	令人愉快的	c157550baed03056f35a5a04	B1	We spent an agreeable afternoon together.	我们一起度过了愉快的下午。	batch-02	1573
 alien	adj	相异的	b61dd3542947e86591dcad6a	B2	The idea was alien to my way of thinking.	这个想法和我的思维方式格格不入。	batch-02	1574
@@ -5897,7 +5897,7 @@ breakdown	n	故障	bd253e3d89d58208e7367ff2	B1	A breakdown delayed the bus.	公�
 brutal	adj	残忍的	c1cb59b5cf290884f412c774	B1	The story describes a brutal attack.	故事描述了一次残忍的袭击。	batch-02	1595
 bump	v	碰撞	17291fd0a17e24efc4260551	B1	Don't bump your head on the shelf.	别让头撞到架子上。	batch-02	1596
 casualty	n	伤亡人员	0afbf03a3467e2dc87b3feea	B2	The driver was the only casualty of the crash.	司机是事故中唯一的伤亡人员。	batch-02	1597
-censor	v	检查	41e13e824e4269e91fe70b4c	B2	Officials tried to censor the article.	官员试图审查这篇文章。	batch-02	1598
+censor	v	审查，删禁	41e13e824e4269e91fe70b4c	B2	Officials tried to censor the article.	官员试图审查这篇文章。	batch-02	1598
 charter	n	宪章	2e19afbd1480d13594392fa5	B2	The charter sets out our rights.	宪章列明了我们的权利。	batch-02	1599
 climax	n	高潮	935cd285de6664f01af015ca	B1	The music builds to a climax.	音乐逐渐推向高潮。	batch-02	1600
 coalition	n	结合，联合	df9af94cab6b627a2e40590f	B2	The parties agreed to form a coalition.	各党同意结成联盟。	batch-02	1601
@@ -5907,7 +5907,7 @@ commence	v	(使)开始	f1997de0f498f7d1a3b93f71	B2	Construction will commence in
 commentary	n	评论	54f4d8c41bf5ce9493d03082	B2	The paper publishes weekly commentary on local politics.	这家报纸每周刊发关于当地政治的评论。	batch-02	1605
 commonplace	adj	平凡的	a9ad48df083cf0f6bf14c714	B1	Electric bikes are commonplace here.	电动自行车在这里很常见。	batch-02	1606
 commute	v	通勤	07e6cac0f21a758ee0f57f38	B1	I commute by train twice a week.	我每周有两天坐火车通勤。	batch-02	1607
-complement	v	补充	50fb1be65f5d76dd66a12de2	B1	The two courses complement each other.	这两门课互为补充。	batch-02	1608
+complement	v	补充，与……相辅相成	50fb1be65f5d76dd66a12de2	B1	The two courses complement each other.	这两门课互为补充。	batch-02	1608
 complication	n	复杂情况	ca31a6a0116a0cdf6baf2da4	B1	A visa delay added another complication.	签证延误又添了一桩麻烦。	batch-02	1609
 compliment	n	称赞	39fd6f918130f73945424c5d	B1	She paid me a compliment.	她夸了我一句。	batch-02	1610
 concede	v	承认	66b5b35c801f1ab64d0fbe18	B2	I must concede that you were right.	我得承认你是对的。	batch-02	1611
@@ -5950,7 +5950,7 @@ diffuse	adj	散开的	ff2e1ae6fc253391a3ec1fde	B1	The curtain creates a soft, di
 diplomatic	adj	外交的	38e13a779f82a99ddbb84e7c	B2	The countries restored diplomatic relations.	两国恢复了外交关系。	batch-02	1648
 discourse	n	谈话	d692c3f11089934117b89d8e	B2	The debate shaped public discourse.	这场辩论影响了公共讨论。	batch-02	1649
 discrete	adj	离散的	5b59a0ae96f04c4f65ca71b1	B2	The graph shows discrete values.	图中显示的是离散值。	batch-02	1650
-dismay	n	沮丧	fbcac3349d714fcb85c28d3d	B1	To my dismay, the tickets were gone.	令我沮丧的是，票卖光了。	batch-02	1651
+dismay	n	失望，沮丧	fbcac3349d714fcb85c28d3d	B1	To my dismay, the tickets were gone.	令我沮丧的是，票卖光了。	batch-02	1651
 disperse	v	分散	2dbfb7960950314d3122cc28	B1	The crowd started to disperse after the concert.	音乐会结束后人群开始散去。	batch-02	1652
 displace	v	替换	a3c54b06ed2636107a0503e2	B2	Will machines displace human workers?	机器会取代人类工人吗？	batch-02	1653
 disposition	n	性情	3124fc742ec1b035607f5a42	B2	She has a cheerful disposition.	她性情开朗。	batch-02	1654
@@ -6003,7 +6003,7 @@ forge	v	锻造	253417727a3d4a6f9d681bb3	B1	The smith can forge a blade by hand.	
 formidable	adj	难以对付的	d92f64cf357790a20904cce7	B2	They faced a formidable opponent.	他们遇到了强劲的对手。	batch-02	1701
 forum	n	论坛	879c2e59cebc01d6172315bc	B1	I posted a question on the forum.	我在论坛上发了一个问题。	batch-02	1702
 fossil	n	化石	7c0d70e3ae6edb9b39a4b69b	B1	We found a fossil in the cliff face.	我们在崖壁上发现了一块化石。	batch-02	1703
-foul	adj	污秽的	37ea09aa242442c5beb4f518	B1	A foul smell came from the drain.	排水沟里传来一股恶臭。	batch-02	1704
+foul	adj	难闻的，恶臭的	37ea09aa242442c5beb4f518	B1	A foul smell came from the drain.	排水沟里传来一股恶臭。	batch-02	1704
 fraud	n	欺诈	2f5d96b8da22b08b3d5c7851	B1	The bank is investigating possible fraud.	银行正在调查一起涉嫌欺诈的事件。	batch-02	1705
 fury	n	愤怒	3e91f823527916472c3e8b57	B2	His voice shook with fury.	他气得声音发抖。	batch-02	1706
 gorgeous	adj	华丽的	731023cb5136d6ee6d0162c4	B1	She wore a gorgeous silk dress.	她穿着华丽的丝绸连衣裙。	batch-02	1707
@@ -6075,7 +6075,7 @@ meditate	v	冥想	a44460c9f76111d2fe30e750	B1	I meditate for ten minutes every m
 menace	n	威胁	4441fca03c8e601d59034983	B1	Speeding cars are a menace to pedestrians.	超速车辆威胁行人安全。	batch-02	1773
 merge	v	使合并	6e56420c6e7450af9de0e8fd	B1	They plan to merge the two departments.	他们计划合并这两个部门。	batch-02	1774
 metropolitan	adj	大都市的	3aa3e7e6304e6e3b69a85f66	B2	The railway serves the entire metropolitan area.	这条铁路服务于整个大都市区。	batch-02	1775
-militant	adj	好战的	9ab82b5be5cc70375afe1e5a	B2	The group adopted a militant stance.	这个组织采取了好斗的立场。	batch-02	1776
+militant	adj	强硬好斗的	9ab82b5be5cc70375afe1e5a	B2	The group adopted a militant stance.	这个组织采取了好斗的立场。	batch-02	1776
 mingle	v	(使)混合	40d4bae3e21f54a881844c2a	B1	The scents of lemon and mint mingle.	柠檬和薄荷的香气交织在一起。	batch-02	1777
 minimize	v	将……减到最少	0fadaf4ade2e812c7361ec89	B1	We planned the route to minimize delays.	我们规划路线，尽量减少延误。	batch-02	1778
 mock	adj	模拟的	faa4316e32e80e8d4bbeb8da	B1	We held a mock interview.	我们进行了一次模拟面试。	batch-02	1779
@@ -6101,7 +6101,7 @@ parameter	n	参数	c9b58e2ec79d43f55caffe54	B2	Change one parameter at a time.	�
 pendulum	n	钟摆	cab38a8205ab03c1e9ef9811	B1	The pendulum swung steadily.	钟摆有节奏地摆动。	batch-02	1799
 periodical	n	期刊	8c6326372c2b2a7be7b113ec	B2	The library receives this periodical monthly.	图书馆每月收到一期这种刊物。	batch-02	1800
 permeate	v	渗透	ce21dfa93dabf6076622ec53	B2	Water can permeate the soil.	水能渗入土壤。	batch-02	1801
-petition	n	请愿	7b0581bc087d4dcce1a6e9f0	B1	They started a petition to save the park.	他们发起请愿，要求保留公园。	batch-02	1802
+petition	n	请愿书，请求书	7b0581bc087d4dcce1a6e9f0	B1	They started a petition to save the park.	他们发起了一项联署请愿，要求保留公园。	batch-02	1802
 plague	n	瘟疫	8724a4b68222d3cce7c143bc	B1	The plague spread across Europe.	瘟疫蔓延到欧洲各地。	batch-02	1803
 plateau	n	高原	e868fcd4d8799d8c3e431d21	B1	The village sits on a high plateau.	村子坐落在高原上。	batch-02	1804
 plead	v	恳求	2be840a3a6b758b37f802b41	B1	I heard her plead for help.	我听见她恳求帮助。	batch-02	1805
@@ -6226,7 +6226,7 @@ batch	n	批	a4ed1fe81e182ca7bd676c92	B1	I baked a batch of cookies.	我烤了一
 bearing	n	轴承	06bc23bf0bf23671ab108a9b	B2	The mechanic replaced a worn bearing.	技工换掉了磨损的轴承。	batch-02	1924
 benign	adj	良性的	e4eefe14648bd64d7a3da9ed	B2	The tumour was benign.	肿瘤是良性的。	batch-02	1925
 bleach	v	漂白	f90b4a0465a967d7e2095eef	B1	Sunlight can bleach fabric.	阳光能使织物褪色。	batch-02	1926
-blur	v	使模糊，弄脏	47d53dc7848ad9e4f89e52eb	B1	Movement can blur the image.	移动会使图像模糊。	batch-02	1927
+blur	v	使模糊	47d53dc7848ad9e4f89e52eb	B1	Movement can blur the image.	移动会使图像模糊。	batch-02	1927
 bribe	n	贿赂	c1f79fff1165363135eaf906	B1	The officer refused a bribe.	那名官员拒收贿赂。	batch-02	1928
 browse	v	浏览	ed2ce43e92ff67ab353feb34	B1	You can browse the shelves freely.	你可以随意浏览书架上的书。	batch-02	1929
 bureaucracy	n	官僚作风，繁文缛节	1f8a6864dc7eae00a85f2dd4	B2	Small firms complain about excessive bureaucracy.	小企业抱怨繁文缛节太多。	batch-02	1930
@@ -6446,7 +6446,7 @@ publicity	n	宣传	33cc31d6e4a8079005301a5f	B1	The festival attracted plenty of 
 qualitative	adj	定性的	a5ef0f0c148781be6a43977d	B2	Interviews provided qualitative data for the study.	访谈为这项研究提供了定性数据。	batch-03	132
 reassure	v	使……安心	3437419d5c6715394d3bbf91	B1	I called to reassure my parents.	我打电话让父母放心。	batch-03	133
 reckless	adj	鲁莽的	9447151d23f3c895cb4d98a0	B1	His reckless driving frightened the passengers.	他鲁莽的驾驶吓坏了乘客。	batch-03	134
-refrain	v	避免	51a03469685e71e0c4bb0b19	B1	Please refrain from taking photos inside.	请勿在室内拍照。	batch-03	135
+refrain	v	克制，避免做某事	51a03469685e71e0c4bb0b19	B1	Please refrain from taking photos inside.	请勿在室内拍照。	batch-03	135
 reimburse	v	付还	0acd184f90b793658d6c4650	B1	The company will reimburse your travel expenses.	公司会报销你的差旅费。	batch-03	136
 remainder	n	剩余物	07a508c0cde37eaa6d0cc501	B1	Keep half the dough and freeze the remainder.	留下一半面团，把剩下的冷冻起来。	batch-03	137
 renaissance	n	文艺复兴	17c9755c337db5f78898bfed	B1	She studies Italian Renaissance painting.	她研究意大利文艺复兴时期的绘画。	batch-03	138
@@ -6486,11 +6486,11 @@ stabilize	v	使安定	8afe2b5c7b4ef12bc91147ef	B2	The measures helped stabilize 
 stalk	n	茎	d40437fe88a862d22e727f67	B1	Cut the stalk near the base.	从靠近根部的地方剪断茎。	batch-03	172
 stationery	n	文具	5ae2a75285ffcf711977da40	A2	This shop sells stationery.	这家店卖文具。	batch-03	173
 strife	n	冲突	455d6be1454bf377431b2a89	B2	Years of civil strife divided the country.	多年的国内冲突使国家陷入分裂。	batch-03	174
-stroll	n	闲逛	0ebea44b7ca4708a8ccf0045	B1	Let's take a stroll along the river.	我们沿河散散步吧。	batch-03	175
+stroll	n	散步，漫步	0ebea44b7ca4708a8ccf0045	B1	Let's take a stroll along the river.	我们沿河散散步吧。	batch-03	175
 stun	v	使震惊	5f363919d823f1a8c0cd344c	B1	The ending will stun you.	结局会让你大吃一惊。	batch-03	176
 subdue	v	使服从	0d12bb65d85da12e0283761c	B2	The king sent troops to subdue the rebels.	国王派兵降服叛军。	batch-03	177
 subordinate	n	属下	3902e7dc39be300af4d33250	B1	A manager should listen to each subordinate.	经理应该倾听每一位下属的意见。	batch-03	178
-sue	v	控告	a2c932d5a5788c8495cf646b	B1	They decided to sue the builder.	他们决定起诉建筑商。	batch-03	179
+sue	v	起诉，控告	a2c932d5a5788c8495cf646b	B1	They decided to sue the builder.	他们决定起诉建筑商。	batch-03	179
 suicide	n	自杀	7baf58a9e73919b82bddd1b6	B1	The charity supports suicide prevention.	这家慈善机构支持自杀预防工作。	batch-03	180
 suppress	v	抑制	d4f3a23a48675a17fd7bfcd4	B1	She tried to suppress a laugh.	她努力忍住笑。	batch-03	181
 symposium	n	讨论会	c802263f0fe0a61803892c03	B2	The university hosted a symposium on water conservation.	大学举办了一场节水研讨会。	batch-03	182
@@ -6543,7 +6543,7 @@ arc	n	弧	da9d52d9685e97c6ab9deace	B1	The ball traced a high arc.	球划出一�
 assassinate	v	暗杀	2ee44c4c7961cbfbb8769f82	B2	The plot to assassinate the president failed.	暗杀总统的阴谋失败了。	batch-03	229
 assurance	n	保证	efee508ceced06157603d5ae	B1	We received written assurance of a refund.	我们收到了会退款的书面保证。	batch-03	230
 avail	n	效用	8ad389233c9b34252223f1c6	B2	I searched everywhere to no avail.	我四处寻找，却一无所获。	batch-03	231
-baffle	v	困惑	dfd2660fce7cdf8ada3a347a	B1	These riddles still baffle me.	这些谜语至今仍让我困惑。	batch-03	232
+baffle	v	使困惑	dfd2660fce7cdf8ada3a347a	B1	These riddles still baffle me.	这些谜语至今仍让我困惑。	batch-03	232
 barge	n	驳船	1fc6731a362c85e4e901ed94	B1	A barge carried coal down the canal.	一艘驳船沿运河运煤。	batch-03	233
 barometer	n	气压计	c3c4865bcb7115438ca9fa94	B1	The barometer shows a drop in pressure.	气压计显示气压下降了。	batch-03	234
 bead	n	珠子	13e31119764efc2d03443996	B1	A blue bead rolled under the sofa.	一颗蓝色珠子滚到了沙发底下。	batch-03	235
@@ -6617,9 +6617,9 @@ fellowship	n	伙伴关系	8f087b2ee6c45f337afa8b60	B2	We felt a sense of fellows
 filth	n	污秽	9d2e2ba33768014e08710167	B1	The floor was covered in filth.	地上满是污垢。	batch-03	303
 flake	n	小薄片	dd15525dc553d3820b72764d	B1	A flake of paint fell onto my sleeve.	一小片油漆落在我袖子上。	batch-03	304
 flask	n	细颈瓶	c4c1f3d090f5b88bf6e3d32f	B1	She poured the liquid into a glass flask.	她把液体倒进玻璃烧瓶里。	batch-03	305
-fling	v	投	69fadc8c3b1a53ef3589c642	B1	Don't fling your bag onto the table.	别把包往桌上扔。	batch-03	306
+fling	v	猛扔，猛地推开	69fadc8c3b1a53ef3589c642	B1	Don't fling your bag onto the table.	别把包猛地扔到桌上。	batch-03	306
 fluorescent	adj	荧光的	1a5aafa3c4f16e68c898e89c	B1	He wore a fluorescent yellow jacket.	他穿了一件荧光黄夹克。	batch-03	307
-flutter	v	摆动	1cd42557a165be335c2005d6	B1	Flags flutter in the breeze.	旗帜在微风中飘动。	batch-03	308
+flutter	v	飘动，轻轻摆动	1cd42557a165be335c2005d6	B1	Flags flutter in the breeze.	旗帜在微风中飘动。	batch-03	308
 formulation	n	配制	18a88b6649bb81974c12fe46	C1	The formulation of this ink took months.	配制这种墨水花了好几个月。	batch-03	309
 forsake	v	放弃，抛弃	9037f3f6b3987e7b5863a0ff	B2	She refused to forsake her friends.	她不肯抛弃朋友。	batch-03	310
 forthcoming	adj	即将来临的	b2e52acc7c1bb5d616ddb9bb	B1	His forthcoming book explores city life.	他即将出版的新书探讨了城市生活。	batch-03	311
@@ -6768,7 +6768,7 @@ retard	v	延迟	3cb03e11e0354489f6bde762	B2	Cold weather can retard plant growth
 retention	n	保持	11bfed7459538bbbf6941bb0	B2	Frequent practice improves vocabulary retention.	经常练习有助于记牢词汇。	batch-03	454
 revolve	v	(使)旋转	f0b296d79b0e887abca60ae6	B1	The wheels revolve around a central axis.	轮子绕着中心轴旋转。	batch-03	455
 ridicule	n	嘲笑	01f12bf4c5ad088ef8b28a8b	B1	His proposal met with ridicule.	他的提议遭到了嘲笑。	batch-03	456
-rig	v	操纵	6433fc5dc99c0926ec160971	B2	They tried to rig the election.	他们试图操纵选举。	batch-03	457
+rig	v	暗中操纵，做手脚	6433fc5dc99c0926ec160971	B2	They tried to rig the election.	他们试图暗中操纵选举。	batch-03	457
 rinse	v	以清水冲洗	1a6c500331e92dfd97e8a1d6	B1	Rinse the rice in cold water.	用冷水淘米。	batch-03	458
 ripple	n	涟波	809c0b0c7a8d3b8f071019ef	B1	A ripple spread across the pond.	一道涟漪在池塘里散开。	batch-03	459
 roam	v	漫游	c531aa965b15a45bfeb26306	B1	Sheep roam freely on the hills.	羊群在山坡上自由游荡。	batch-03	460
@@ -6786,7 +6786,7 @@ siren	n	警报器	5e3b1f52941d538153cb39f2	B1	An ambulance siren woke the baby.	
 situated	adj	位于……的	5a7702820b0cbe2e1c23d88d	B1	The hotel is situated beside a lake.	酒店坐落在湖边。	batch-03	472
 skeptical	adj	怀疑的	9e6ef8e133d9be621d5f0b36	B1	I'm skeptical about their claims.	我对他们的说法持怀疑态度。	batch-03	473
 slumber	n	睡眠	c1019ce7f68170fd58827d6f	B2	The noise woke him from a deep slumber.	响声把他从沉睡中惊醒。	batch-03	474
-sneak	v	鬼鬼祟祟做事	6756f692cf88316f177d664a	B1	We tried to sneak out quietly.	我们试图悄悄溜出去。	batch-03	475
+sneak	v	偷偷地走，溜走	6756f692cf88316f177d664a	B1	We tried to sneak out quietly.	我们试图悄悄溜出去。	batch-03	475
 sneer	n	冷笑	318daa947a6f8f636f694f14	B1	He answered with a sneer.	他冷笑着作答。	batch-03	476
 snob	n	势利的人	6387c3852157b4db44417267	B1	Don't be such a snob about coffee.	别在咖啡上这么自命不凡。	batch-03	477
 snobbish	adj	自命不凡的	f8a09107ac17ca9ae465ca16	B1	Her snobbish attitude annoyed the staff.	她势利的态度惹恼了员工。	batch-03	478
@@ -6798,7 +6798,7 @@ squash	v	压扁	05ff72c9766b62612bd57c29	B1	Don't squash the peaches in your bag
 squat	v	蹲下	8f3440235642674fe7ad3bc7	B1	I had to squat to see under the bed.	我得蹲下来才能看见床底。	batch-03	484
 standardize	v	使标准化	2d13edaf692c5f0abaa64d25	B2	The team agreed to standardize its reporting methods.	团队同意统一报告方法。	batch-03	485
 stereo	n	立体声音响	d3eebabd67aff1a1701cf7ff	A2	Turn the stereo down, please.	请把音响音量调低。	batch-03	486
-stray	adj	迷途的	60d9e4948ab625e8a44f3aa9	B1	We took in a stray cat.	我们收养了一只流浪猫。	batch-03	487
+stray	adj	走失的，流浪的	60d9e4948ab625e8a44f3aa9	B1	We took in a stray cat.	我们收养了一只流浪猫。	batch-03	487
 stuffy	adj	闷热的	da6e8827f9bef5b9a53e301a	B1	Let's open a window. It's stuffy in here.	开扇窗吧。这里太闷了。	batch-03	488
 suffice	v	足够	8163f77b9bace6bc7959eec2	B2	A brief explanation will suffice.	简单解释一下就够了。	batch-03	489
 sullen	adj	愠怒的	cec5b3f9463b76e7875568d0	B2	He sat in sullen silence.	他闷闷不乐地坐着，一言不发。	batch-03	490
@@ -6829,7 +6829,7 @@ vigor	n	精力	bf6c2821c24c1bcbd6282117	B1	She returned to work with renewed vig
 viscous	adj	粘的	d91e5a5303da38f592c560b4	B2	Honey becomes more viscous as it cools.	蜂蜜冷却后会变得更黏稠。	batch-03	515
 vocal	adj	嗓音的	d0db0961a87acad485866201	B1	The singer does vocal exercises daily.	这位歌手每天练声。	batch-03	516
 vocational	adj	职业的	83f937eda4c58b7787c22e1a	B1	The college offers vocational training.	这所学院提供职业培训。	batch-03	517
-wade	v	跋涉	c68c6cc666942143c0714bd3	B1	We had to wade across the stream.	我们得蹚水过溪。	batch-03	518
+wade	v	蹚水，涉水而行	c68c6cc666942143c0714bd3	B1	We had to wade across the stream.	我们得蹚水过溪。	batch-03	518
 warfare	n	战争	75ea2c9a6e08e0043515c812	B2	The museum traces the history of naval warfare.	博物馆追溯了海战的历史。	batch-03	519
 wedge	n	楔子	2287cd54f9d23ef5f454ea73	B1	He pushed a wooden wedge under the door.	他把一个木楔塞进了门缝。	batch-03	520
 whereby	adv	凭此	9333f7fbfadf0b2df7edb2be	C1	They devised a system whereby neighbours share tools.	他们想出了一套办法，让邻居们可以共享工具。	batch-03	521
@@ -6937,7 +6937,7 @@ evenly	adv	均匀地	83b1ab66a5002d3d0d8ea5c2	B1	Spread the butter evenly over t
 exclamation	n	惊呼	d7a547f4e3dcc4e2b6d42908	B1	I heard an exclamation of surprise.	我听见一声惊呼。	batch-03	623
 excrete	v	排泄	34c219b89ead29d83f165eec	B2	Animals excrete waste in different ways.	动物以不同方式排泄废物。	batch-03	624
 exploration	n	探险	2375236259b197969d64b038	B1	The museum has a gallery devoted to polar exploration.	博物馆有个极地探险专题展厅。	batch-03	625
-feminine	adj	女性的	933e778de0f988c47e2b56a7	B1	The costume combines masculine and feminine elements.	这套服装融合了男性和女性元素。	batch-03	626
+feminine	adj	有女性特质的	933e778de0f988c47e2b56a7	B1	The costume combines masculine and feminine elements.	这套服装融合了男性和女性元素。	batch-03	626
 ferrous	adj	铁的	728bb9a7ac8f7f08d1a1330e	B2	The plant recycles ferrous metals.	这家工厂回收含铁金属。	batch-03	627
 filament	n	细丝	39d36efdf9d470c1727d2d91	B1	The bulb's filament glowed orange.	灯泡里的灯丝发出橙光。	batch-03	628
 flank	n	侧面	fcd238befa75d50a1b5db5ee	B1	The path follows the eastern flank of the hill.	小路沿着山的东侧延伸。	batch-03	629
@@ -7004,7 +7004,7 @@ marshal	n	元帅	f1b422a06a55c58f10a3903a	B1	The field marshal reviewed the troo
 mast	n	桅	f9d8480dd9447875792108b6	B1	A flag flew from the mast.	桅杆上飘着一面旗帜。	batch-03	690
 maturity	n	成熟	d529cdd87b7a086ca2b5e774	B1	She showed great maturity under pressure.	她在压力下表现得很成熟。	batch-03	691
 metabolic	adj	新陈代谢的	640bfb70115f07d6d72a386b	B2	Exercise raises the body's metabolic rate.	运动会提高人体的新陈代谢率。	batch-03	692
-metallic	adj	金属的	1e0f055d063137aa7729eb27	B1	The water had a metallic taste.	水里有一股金属味。	batch-03	693
+metallic	adj	金属的，像金属的	1e0f055d063137aa7729eb27	B1	The water had a metallic taste.	水里有一股金属味。	batch-03	693
 metallurgy	n	冶金学	37fb799077573c44aeb5dc9c	B2	He studied metallurgy before joining the steelworks.	进钢厂之前他学的是冶金学。	batch-03	694
 meteorite	n	陨星	5af50015969552066808f861	B1	They found a meteorite in the desert.	他们在沙漠中发现了一块陨石。	batch-03	695
 migrant	n	移居者	4765821e3ce83685ce6b0d7f	B2	Each migrant brought a different story.	每个移居者都带来了不同的故事。	batch-03	696
@@ -7078,7 +7078,7 @@ requisite	adj	必要的	d07d6f94d04725485f3ae6c8	B2	She has the requisite skills
 resentment	n	怨恨	97cb59664eb10f48a21eaf77	B2	The pay gap caused resentment among staff.	薪酬差距引发了员工的不满。	batch-03	764
 residential	adj	住宅的	870d62cdc2644bac2b19da29	B1	This is a quiet residential area.	这是个安静的住宅区。	batch-03	765
 resonance	n	共鸣	64c1bce62e3c2668997c47d2	B2	The story has particular resonance for immigrants.	这个故事尤其能引起移民的共鸣。	batch-03	766
-resultant	adj	结果的	be87dad1575c6eac4cb13642	C1	The storm and the resultant floods destroyed several bridges.	暴风雨及随之而来的洪水摧毁了几座桥。	batch-03	767
+resultant	adj	由此产生的	be87dad1575c6eac4cb13642	C1	The storm and the resultant floods destroyed several bridges.	暴风雨及随之而来的洪水摧毁了几座桥。	batch-03	767
 ruby	n	红宝石	f4a51a0be87954bbb17d6abe	B1	A ruby sparkled on her ring.	她戒指上的红宝石闪闪发光。	batch-03	768
 salmon	n	鲑鱼	3193a7d0e6a91130d7a538ee	A2	We ordered grilled salmon.	我们点了烤鲑鱼。	batch-03	769
 salvation	n	拯救	f855d3b50a8123956ee53ebf	B2	The rain was the farmers' salvation.	这场雨救了农民。	batch-03	770
@@ -7109,11 +7109,11 @@ synthesize	v	综合	ff8c608d0aa83c95ff5277c0	B2	The report will synthesize findi
 tack	n	平头钉	db2bb6311906381cc63a7bde	B1	I pinned the map up with a tack.	我用一颗图钉把地图钉了起来。	batch-03	795
 tactics	n	战术	e425907444fb303903c45c4a	B1	The team changed tactics at half-time.	球队在中场休息时调整了战术。	batch-03	796
 taper	v	(使)一头逐渐变细	7228bd0318f81ba37e8f091b	B1	The leaves taper to a point.	叶片逐渐收窄，末端呈尖形。	batch-03	797
-telex	n	电传电报	7a9016eb33e439f0944ad36e	B2	The bank received the instructions by telex.	银行通过电传收到了指示。	batch-03	798
+telex	n	电传，电传通信	7a9016eb33e439f0944ad36e	B2	The bank received the instructions by telex.	银行通过电传收到了指示。	batch-03	798
 thanksgiving	n	感恩节	2f145f99f5d317ceacccd61f	A2	We're going home for Thanksgiving.	我们要回家过感恩节。	batch-03	799
 theorem	n	定理	a1cd4845f00f54701b5dfb54	B1	Can you prove this theorem?	你能证明这条定理吗？	batch-03	800
 thoroughly	adv	彻底地	247fdec8e90d77bdc829ea58	B1	Mix the ingredients thoroughly.	把配料充分混合。	batch-03	801
-thrash	v	打	38c5b41e84f1dc19ee1b8471	B2	The wind began to thrash the branches against the glass.	风吹得树枝猛烈拍打玻璃。	batch-03	802
+thrash	v	猛烈抽打	38c5b41e84f1dc19ee1b8471	B2	The wind began to thrash the branches against the glass.	风吹得树枝猛烈拍打玻璃。	batch-03	802
 tighten	v	勒紧	f1be4015a9964fffaa4eb0fb	B1	Tighten the straps on your backpack.	把背包带勒紧。	batch-03	803
 tiresome	adj	累人的	b2b89e9186cfbb3e2814683b	B1	The long wait grew tiresome.	漫长的等待越来越令人厌倦。	batch-03	804
 toad	n	蟾蜍	8acb0f145f3375d9f7e8f61e	A2	A toad hid under a rock.	一只蟾蜍躲在石头下面。	batch-03	805
@@ -7238,7 +7238,7 @@ goddess	n	女神	3c144228bb841163a0825239	B1	Athena was the Greek goddess of wis
 gramophone	n	留声机	228d6a01197a2d197ba09c10	B1	He played a record on the gramophone.	他用留声机播放了一张唱片。	batch-03	924
 grassy	adj	长满草的	e3d483db9d13aa69e10938ef	B1	We sat on a grassy bank.	我们坐在长满青草的河岸上。	batch-03	925
 greed	n	贪欲	c6deaf8aaecd72ee0be109ff	B1	Greed drove him to betray his friends.	贪欲驱使他背叛了朋友。	batch-03	926
-grunt	v	作呼噜声	6ecb7381a84f810e104dfe1f	B1	I heard a pig grunt behind the fence.	我听见篱笆后面有头猪在哼哼。	batch-03	927
+grunt	v	发出低沉的哼声	6ecb7381a84f810e104dfe1f	B1	I heard a pig grunt behind the fence.	我听见篱笆后面有头猪在哼哼。	batch-03	927
 halve	v	二等分	7ea3985802aa20dda41df82e	B1	Halve the lemon before squeezing it.	把柠檬切成两半再挤汁。	batch-03	928
 hearth	n	炉床	c114e223b783b7f469adbc00	B1	The cat slept beside the hearth.	猫睡在壁炉边。	batch-03	929
 hearty	adj	丰盛的	bd7e839835eb84a2d706981c	B1	We enjoyed a hearty breakfast.	我们吃了一顿丰盛的早餐。	batch-03	930
@@ -7375,7 +7375,7 @@ therein	adv	在其中	7dc7c226bfd86b083cc55d36	C1	The report describes the islan
 thereof	adv	其中的，其	2eabb40d99646b216e7cfe96	C1	The fee covers each hour or part thereof.	每小时收取这笔费用，不足一小时也按一小时计。	batch-03	1061
 thicken	v	变浓	9b485914080f48d3d72d688f	B1	Let the sauce thicken slowly.	让酱汁慢慢变稠。	batch-03	1062
 thoughtless	adj	欠考虑的	48c8fc66e52090db529fb51b	B1	That was a thoughtless remark.	那句话欠考虑。	batch-03	1063
-tickle	v	胳肢	bfd344d21b1de32d723a75b7	A2	Don't tickle my feet!	别挠我的脚心！	batch-03	1064
+tickle	v	挠痒，使发痒	bfd344d21b1de32d723a75b7	A2	Don't tickle my feet!	别挠我的脚心！	batch-03	1064
 tightly	adv	紧紧地	396d2e4b9cf49a5060e8e468	A2	Hold the rope tightly.	抓紧绳子。	batch-03	1065
 touchable	adj	可触摸的	07c6fab29270fa60d77d8a0f	B1	The museum has touchable models for children.	博物馆有供孩子触摸的模型。	batch-03	1066
 trader	n	商人	ba16a1a3f2af2d248b7110b6	B1	A spice trader brought the seeds here.	一位香料商把种子带到了这里。	batch-03	1067
@@ -7468,7 +7468,7 @@ mosaic	n	马赛克	738dc934559dd15a2cfa44a3	B1	A colourful mosaic covers the cou
 obsess	v	念念不忘，过分关注	2501570f1bca058b8a979f7d	B1	Try not to obsess over minor mistakes.	尽量别对小错误耿耿于怀。	batch-03	1154
 obstruct	v	阻隔	acf8902c0e9673086b684272	B1	Don't obstruct the entrance.	别挡住入口。	batch-03	1155
 odds	n	可能性	702bd14a799f7ac265e03a00	B1	What are the odds of winning?	获胜的可能性有多大？	batch-03	1156
-overhaul	v	分解检查	63a8cbc3cf3b3f69827065f4	B2	The mechanics will overhaul the engine.	技师们将拆检发动机。	batch-03	1157
+overhaul	v	全面检修	63a8cbc3cf3b3f69827065f4	B2	The mechanics will overhaul the engine.	技师们将拆检发动机。	batch-03	1157
 parasite	n	寄生生物	055737797289f92567aa879e	B1	The parasite lives inside a fish.	这种寄生虫生活在鱼体内。	batch-03	1158
 plight	n	困境	264bb7325ff6e43d46393a57	B2	The article highlights the plight of homeless families.	文章着重描述了无家可归的家庭的困境。	batch-03	1159
 posture	n	姿势	35d727ac686cec76c2bc0149	B1	Good posture helps you sit comfortably.	良好的姿势能让你坐得舒服。	batch-03	1160
@@ -7513,7 +7513,7 @@ ebb	n	退潮	d110af77c51212824a717b9c	B1	We left the harbour on the ebb tide.	�
 enlist	v	从军	e8d2b03152689e970d960e92	B1	He decided to enlist at eighteen.	他十八岁时决定参军。	batch-03	1199
 esteem	n	尊敬	ee7f5e660508ddb0845166d7	B2	Her colleagues hold her in high esteem.	同事们都很敬重她。	batch-03	1200
 fabulous	adj	极好的，绝妙的	d47810d0f8bad7302d0cb659	B1	You look fabulous in that dress!	你穿那条裙子真好看！	batch-03	1201
-forfeit	v	丧失	bdce071fe5f6d42ec033a1d2	B2	Late cancellations mean you forfeit your deposit.	取消得太晚就会损失押金。	batch-03	1202
+forfeit	v	（因违约等）丧失	bdce071fe5f6d42ec033a1d2	B2	Late cancellations mean you forfeit your deposit.	取消得太晚就会损失押金。	batch-03	1202
 futile	adj	无用的	6b20eed6d3694c10da493e9b	B2	Further attempts seemed futile.	再试下去似乎也无济于事。	batch-03	1203
 giggle	v	吃吃地笑	cac16065ef947c586262d1b9	B1	The twins began to giggle.	双胞胎开始咯咯地笑。	batch-03	1204
 instrumentalist	n	乐器演奏家	2288ed97929c7f976488b250	B1	Each instrumentalist played a short solo.	每位乐手都独奏了一小段。	batch-03	1205
@@ -7587,7 +7587,7 @@ futility	n	无用	644a1aa535916b69cb2c34cc	B2	He finally saw the futility of arg
 gallop	n	疾驰	22f955d30205427258e71ec0	B1	The riders crossed the field at a gallop.	骑手们策马疾驰，穿过田野。	batch-03	1273
 gut	n	肠道	2b2fa12800118ba1c2adc177	B2	The study examined bacteria in the human gut.	研究考察了人体肠道内的细菌。	batch-03	1274
 harassment	n	骚扰	04a4c778238e39dcc5124840	B1	The firm investigates every report of harassment.	公司会调查每一起骚扰举报。	batch-03	1275
-hijack	v	抢劫	883bc65d472dbaba2875bbfb	B1	The plot to hijack the plane failed.	劫机阴谋失败了。	batch-03	1276
+hijack	v	劫持（飞机、车辆等）	883bc65d472dbaba2875bbfb	B1	The plot to hijack the plane failed.	劫机阴谋失败了。	batch-03	1276
 housing	n	房屋	8494492848d164b9c6389baf	B1	The city needs more affordable housing.	这座城市需要更多价格可负担的住房。	batch-03	1277
 inhale	v	吸入	78464e7ed2b219dcae264cc0	B1	Try not to inhale the dust.	尽量别吸入灰尘。	batch-03	1278
 invariable	adj	不变的	cf5f72d7341a31566f7c247a	B2	Tea was an invariable part of his morning routine.	喝茶是他每天早上雷打不动的习惯。	batch-03	1279
@@ -7693,7 +7693,7 @@ aggregate	n	合计	6973b4725017b79be19db69f	B2	The two teams were level on aggre
 antibiotic	n	抗生素	ecee89085d7a069aedd14105	B1	The lab tested a new antibiotic.	实验室测试了一种新抗生素。	batch-03	1379
 chunk	n	大块	2c3f617c79fc014b4869c4f5	B1	She cut a chunk of bread.	她切下一大块面包。	batch-03	1380
 dissertation	n	论文	746bd6d88c24bd5f64cb2e89	B1	His dissertation examines urban poverty.	他的学位论文研究城市贫困。	batch-03	1381
-flip	v	掷	19cb6590d8c2c5c29bd2f342	B1	Let's flip a coin to decide.	我们抛硬币来决定吧。	batch-03	1382
+flip	v	抛（硬币等）使翻转	19cb6590d8c2c5c29bd2f342	B1	Let's flip a coin to decide.	我们抛硬币来决定吧。	batch-03	1382
 fusion	n	结合	d92fc56739a17c6865ab6eab	B1	The music is a fusion of jazz and folk.	这种音乐融合了爵士乐和民间音乐。	batch-03	1383
 indigenous	adj	本土的	f6a0cd4852367423eea64aa1	B2	This plant is indigenous to the island.	这种植物原产于该岛。	batch-03	1384
 linguistics	n	语言学	2cdd77982efd013b13ef26c9	B1	She studied linguistics in London.	她在伦敦学过语言学。	batch-03	1385
@@ -7748,7 +7748,7 @@ conservatory	n	温室	9c4cf27a885350959196cf3d	B1	Orchids bloom in the conservat
 consign	v	交付	d25f53d56524eecccc41d404	B2	We consign our paintings to a local gallery.	我们把画交给当地一家画廊代售。	batch-03	1434
 constrict	v	压缩，使收缩	f0517516c39d0c1a98727773	B2	Tight sleeves can constrict movement.	过紧的袖子会限制活动。	batch-03	1435
 continuity	n	连续性	f26f55d1c4c91d5cf50f8dc7	B1	The same staff ensured continuity of care.	同一批员工保证了照护的连续性。	batch-03	1436
-cosmopolitan	adj	世界性的	4c902850043673c9c926c045	B1	London is a cosmopolitan city.	伦敦是一座国际化大都市。	batch-03	1437
+cosmopolitan	adj	国际化的，汇聚多元文化的	4c902850043673c9c926c045	B1	London is a cosmopolitan city.	伦敦是一座国际化大都市。	batch-03	1437
 counterbalance	v	使平衡	93c404e300ffc9b07cb72245	B2	A long tail helps counterbalance the animal's weight.	长尾巴帮助这种动物平衡身体的重量。	batch-03	1438
 counterfeit	n	赝品	8bf11095306eb0b0691a5526	B1	The dealer spotted a counterfeit.	经销商认出了一件赝品。	batch-03	1439
 crater	n	火山口	b4b0211d77821a3a17d18a61	B1	Steam rose from the crater.	蒸汽从火山口升起。	batch-03	1440
@@ -7807,7 +7807,7 @@ fallible	adj	易错的	ce9016d8fb824ebfaab21a1c	B2	Even experienced judges are f
 fanatic	n	狂热者	1a1bbbbabcbf256fc1f66b63	B1	My cousin is a football fanatic.	我表哥是个狂热的足球迷。	batch-03	1493
 fatuous	adj	愚笨的	e679ca3a1ef3d19fffe69160	C1	It was a fatuous remark to make at a funeral.	在葬礼上说这种话实在愚蠢。	batch-03	1494
 ferocious	adj	凶猛的	0ba5dfc105f92fbf1762218c	B1	The dog gave a ferocious bark.	那条狗凶猛地吠了一声。	batch-03	1495
-fester	v	溃烂	00f9ba7c5ff0d7715882862e	B1	The wound began to fester.	伤口开始化脓。	batch-03	1496
+fester	v	（伤口）化脓，溃烂	00f9ba7c5ff0d7715882862e	B1	The wound began to fester.	伤口开始化脓。	batch-03	1496
 fetter	v	束缚	6aa3a3045615f79e08c4cf53	C1	Outdated rules fetter creativity.	过时的规定束缚了创造力。	batch-03	1497
 fickle	adj	变幻无常的	e4049526e6518d1ce64dca5c	B1	Public opinion can be fickle.	公众舆论可能反复无常。	batch-03	1498
 flabby	adj	松弛的	e2837c6932731f9e5f943e61	B1	His arm muscles felt flabby.	他胳膊上的肌肉摸起来松松垮垮的。	batch-03	1499
@@ -7822,7 +7822,7 @@ frantic	adj	狂乱的	8b855922150c4b0b3a4bb5c0	B1	We made a frantic search for t
 fraught	adj	含有……的	08b65ed25a829f6169de8374	B2	The journey was fraught with danger.	这趟旅程充满了危险。	batch-03	1508
 frugal	adj	节俭的	34ca06a32701d6632ec0bcae	B1	They lived a frugal life.	他们过着节俭的生活。	batch-03	1509
 fruition	n	实现	02d7e8dff25abed9d75e5597	B2	Her plans finally came to fruition.	她的计划终于实现了。	batch-03	1510
-gape	v	张嘴	fd015053da4f6219741a9157	B1	Tourists stopped to gape at the enormous statue.	游客们停下脚步，张大嘴巴望着巨大的雕像。	batch-03	1511
+gape	v	张口凝视	fd015053da4f6219741a9157	B1	Tourists stopped to gape at the enormous statue.	游客们停下脚步，张大嘴巴望着巨大的雕像。	batch-03	1511
 genial	adj	和蔼的	7baab29a8135993f7207c8b2	B1	Our guide was a genial man.	我们的导游是位和蔼的男士。	batch-03	1512
 gist	n	要点	42bd0ec13f9a4f2a451b2116	B1	I got the gist of her argument.	我听懂了她论点的大意。	batch-03	1513
 goad	n	赶牛棒	8f64ae419c492d6a69f95c81	B1	The farmer carried a wooden goad.	农夫拿着一根木制赶牛棒。	batch-03	1514
@@ -8021,9 +8021,9 @@ touching	adj	动人的	4f20abbf4257ea1637eca517	B1	She wrote a touching letter o
 touchy	adj	易怒的	10196087e14153922ba960d5	B1	He's touchy about his age.	一提年龄他就容易生气。	batch-03	1707
 tranquility	n	宁静	e46eb348dce167878d7f3d40	B1	We enjoyed the tranquility of the garden.	我们享受着花园里的宁静。	batch-03	1708
 translucent	adj	半透明的	7cd84ee80a4cee53ce284d24	B1	Light filters through the translucent glass.	光线透过半透明的玻璃照进来。	batch-03	1709
-trespass	v	侵入	33aec53a7a7ce1182fe224ed	B1	Don't trespass on private property.	请勿擅闯私人领地。	batch-03	1710
+trespass	v	擅自进入，非法侵入	33aec53a7a7ce1182fe224ed	B1	Don't trespass on private property.	请勿擅闯私人领地。	batch-03	1710
 tributary	n	支流	d62c9c53cfb0d570dda46bcf	B1	This stream is a tributary of the Thames.	这条小河是泰晤士河的一条支流。	batch-03	1711
-trickle	n	滴	41e15af592e62471cdacbe97	B1	A trickle of water ran down the wall.	一小股水顺着墙流下来。	batch-03	1712
+trickle	n	细流，涓流	41e15af592e62471cdacbe97	B1	A trickle of water ran down the wall.	一小股水顺着墙流下来。	batch-03	1712
 trustworthy	adj	可信赖的	5906c0c69ad5a65b86b1cdd9	B1	We need a trustworthy babysitter.	我们需要一位可靠的保姆。	batch-03	1713
 tumult	n	骚动	07bb8fbeaafa32f040b331a1	B2	The announcement threw the room into tumult.	消息一公布，屋里就乱了起来。	batch-03	1714
 twig	n	小枝	774c353da480aee612b489ce	B1	A twig snapped underfoot.	脚下一根细树枝啪地断了。	batch-03	1715
@@ -8043,12 +8043,12 @@ warranty	n	保修承诺	6b221012c549df16c10f4497	B1	The fridge comes with a two-
 wary	adj	谨慎的	c9cad26f8caab41152fadbe8	B1	Be wary of unexpected fees.	要留意意想不到的费用。	batch-03	1729
 wrought	adj	制成的	874fc042d79bc48123ffec83	B1	The gate is made of wrought iron.	大门用锻铁制成。	batch-03	1730
 yarn	n	纱	c179257368abce104ab03429	B1	I bought some blue yarn.	我买了些蓝色毛线。	batch-03	1731
-zest	n	兴趣	d2bab3b88dd6665a69c135a1	B1	She never lost her zest for life.	她从未失去对生活的热情。	batch-03	1732
+zest	n	热情，兴致	d2bab3b88dd6665a69c135a1	B1	She never lost her zest for life.	她从未失去对生活的热情。	batch-03	1732
 aboriginal	adj	土著的	2a1056b7f992cac9f2ed7be1	B1	The gallery exhibits Aboriginal art from Australia.	画廊展出澳大利亚原住民艺术品。	batch-03	1733
 abort	v	使中止	c30feffdd7b655a321e41510	B1	The pilot had to abort the landing.	飞行员不得不中止降落。	batch-03	1734
 accounting	n	会计学	3acac82fc8bfde1be7336b23	B1	He switched from accounting to economics.	他从会计学转到了经济学。	batch-03	1735
 administrator	n	管理人	712a4194117ae788fb104bec	B1	Ask the administrator for access.	请向管理员申请访问权限。	batch-03	1736
-affix	v	使附于	d6b8e5b2d18cebe5491df898	B1	Please affix a stamp to the envelope.	请在信封上贴张邮票。	batch-03	1737
+affix	v	粘贴，附上	d6b8e5b2d18cebe5491df898	B1	Please affix a stamp to the envelope.	请在信封上贴张邮票。	batch-03	1737
 allergy	n	过敏	97952bccb6257fd164b65fa1	B1	He has an allergy to peanuts.	他对花生过敏。	batch-03	1738
 allot	v	分配	712b46b91cb9be41fe11ca2b	B1	We allot ten minutes to each speaker.	我们给每位发言者分配十分钟。	batch-03	1739
 alphabetical	adj	依字母顺序的	76aee05edca70381e502db59	B1	Arrange the names in alphabetical order.	把名字按字母顺序排列。	batch-03	1740
@@ -8141,7 +8141,7 @@ gland	n	腺	0e9d8df8d5979986a8aa3428	B2	The thyroid is a gland in the neck.	甲�
 glimmer	n	一丝光线	b6ec046e0acdea3ae2d6fac3	B1	A glimmer of light appeared beneath the door.	门下透出一丝微光。	batch-03	1827
 gloss	n	注释	13244e21b9601d32f29e1fd6	B1	A short gloss explains each unfamiliar term.	每个生僻术语都配有一条简短注释。	batch-03	1828
 granary	n	谷仓	af79eb092a46a884a852fb23	B1	The harvest filled the granary.	收获的粮食装满了谷仓。	batch-03	1829
-grate	v	磨碎	11436fbf8c893c6e3df63799	B1	Grate some cheese over the pasta.	在意面上擦些奶酪碎。	batch-03	1830
+grate	v	擦碎，擦成细丝	11436fbf8c893c6e3df63799	B1	Grate some cheese over the pasta.	在意面上擦些奶酪碎。	batch-03	1830
 gratuity	n	小费	8c3cd523a5f619d72c4fbb69	B1	The bill includes a gratuity.	账单里包含了小费。	batch-03	1831
 grid	n	格子	c84610dcae29767ec5687975	B1	Draw the design on a grid.	在方格纸上画出设计图。	batch-03	1832
 grit	n	砂砾	a465b8c9e583060ce19f0ae0	B1	I felt grit inside my shoe.	我觉得鞋里有沙粒。	batch-03	1833
@@ -8176,7 +8176,7 @@ malnutrition	n	营养失调	7cee6e0b7b88cd02079df3f3	B1	The charity works to pre
 manacle	n	手铐	afa662865efa2fd2acc4b4a6	B1	A rusty manacle hung from the wall.	墙上挂着一只生锈的手铐。	batch-03	1862
 mannerism	n	习性	952be4ca3694f77a0c5fb8d7	B1	He copied every mannerism of his teacher.	他模仿老师的每个习惯性动作。	batch-03	1863
 mar	v	损毁	5aae322acc0de47db38911b8	B1	Don't let one argument mar your holiday.	别让一次争吵毁了假期。	batch-03	1864
-martial	adj	战争的	2f444b3321759d835ffaff63	B1	The country was under martial law.	该国当时实行军事管制。	batch-03	1865
+martial	adj	军事的，战争的	2f444b3321759d835ffaff63	B1	The country was under martial law.	该国当时实行军事管制。	batch-03	1865
 matching	adj	相同的	bca08fc49f05e3d8f888946f	A2	We wore matching hats.	我们戴着相同的帽子。	batch-03	1866
 melodious	adj	旋律美妙的	7074e75126c394aac69f49ae	B1	A melodious voice drifted through the window.	窗外传来悦耳的歌声。	batch-03	1867
 memento	n	纪念物	c445ef91afd088f699af7cb2	B1	I kept the ticket as a memento.	我留着票作纪念。	batch-03	1868
@@ -8192,7 +8192,7 @@ molest	v	骚扰，侵扰	1283ef88f8e186bb881461d7	B2	The order forbids him to mo
 monarchy	n	君主政体	895a00891b5da5309ff16413	B1	The country became a constitutional monarchy.	该国成为了君主立宪制国家。	batch-03	1878
 monologue	n	独白	633a32cd2cb990e66356ae12	B1	The play opens with a monologue.	这出戏以一段独白开场。	batch-03	1879
 monsoon	n	季风	15a8e88c1c3f4c409a548da6	B1	The monsoon brings heavy rain.	季风带来了大雨。	batch-03	1880
-muster	v	集中	d6b426393e4fcc7ac300af51	B1	She had to muster all her courage to speak.	她鼓足勇气才开了口。	batch-03	1881
+muster	v	鼓起，集中	d6b426393e4fcc7ac300af51	B1	She had to muster all her courage to speak.	她鼓足勇气才开了口。	batch-03	1881
 mythology	n	神话	0bf6ac8797940fe34086b710	B1	I love stories from Greek mythology.	我喜欢希腊神话故事。	batch-03	1882
 narrator	n	讲述者	529eb6d020621898f69c3a17	B1	The narrator knows everyone's secrets.	叙述者知道每个人的秘密。	batch-03	1883
 natal	adj	出生的	08da1944502ffe85f6516c0c	B2	Salmon return to their natal rivers.	鲑鱼会回到自己出生的河流。	batch-03	1884
@@ -8290,7 +8290,7 @@ scapegoat	n	替罪羔羊	e60dec18cd1bd12f7e4b6f52	B1	They made him a scapegoat f
 scrupulous	adj	小心谨慎的	a955fd8b98ef034cb13ed4a1	B2	She was scrupulous about checking facts.	她核查事实一丝不苟。	batch-03	1976
 seasoned	adj	经验丰富的，老练的	dc44ba53465a8b5c73872209	B1	A seasoned traveller knows how to pack light.	经验丰富的旅行者懂得轻装出行。	batch-03	1977
 secretion	n	分泌	e1ebfbcb864d565606600062	B2	The graph shows the secretion of insulin.	图表展示了胰岛素的分泌情况。	batch-03	1978
-sectional	adj	部分的	01c41008961d9be8ea04cdda	B1	The orchestra held a sectional rehearsal.	管弦乐团进行了分组排练。	batch-03	1979
+sectional	adj	分组的，分部的	01c41008961d9be8ea04cdda	B1	The orchestra held a sectional rehearsal.	管弦乐团进行了分组排练。	batch-03	1979
 self-sufficient	adj	自给自足的	207f23dc805d2dc407df83bb	B1	The farm is self-sufficient in energy.	农场的能源可以自给自足。	batch-03	1980
 septic	adj	受感染的	41bdea3cb1fb61b2fc09eeea	B1	The wound turned septic.	伤口感染了。	batch-03	1981
 shanty	n	棚屋	45b3f3ec98d156dbe3dfa537	B1	A wooden shanty stood beside the tracks.	铁轨旁有一间木棚屋。	batch-03	1982
@@ -8318,7 +8318,7 @@ telling	adj	说明问题的	3fe7d91e14e8c308111b0164	B2	His silence was a tellin
 temperate	adj	温和的	6c6a5ef0e3575a9757f8f831	B1	The island has a temperate climate.	岛上气候温和。	batch-04	4
 tentacle	n	触须	9360347ea2405e20e716dcb3	B1	An octopus wrapped a tentacle around the rock.	章鱼用一条触手缠住岩石。	batch-04	5
 terse	adj	简洁的	4ea9a79e7d74db080831939c	B1	His message was terse but clear.	他的留言简短明了。	batch-04	6
-tinge	n	色调	3e1040b4b2b3f72f0b717f3c	B1	The clouds had a pink tinge.	云朵透着淡粉色。	batch-04	7
+tinge	n	一丝颜色，淡淡的色调	3e1040b4b2b3f72f0b717f3c	B1	The clouds had a pink tinge.	云朵透着淡粉色。	batch-04	7
 toil	n	辛苦	796c034ed44f16e721779ac3	B1	Years of toil paid off.	多年的辛劳有了回报。	batch-04	8
 tolerable	adj	可容忍的	407bee8824540848c8e57c89	B1	The heat was barely tolerable.	热得几乎让人受不了。	batch-04	9
 tonic	n	汤力水	7f3611eef57e3952fc947080	B1	I'd like tonic water with ice.	我想要加冰的汤力水。	batch-04	10
@@ -8345,7 +8345,7 @@ utterly	adv	完全地	6573373f514ccfb48bb67cab	B1	I was utterly exhausted.	我�
 vacancy	n	空缺	849fa2f2896238a87671495f	B1	We have a vacancy for a chef.	我们有一个厨师岗位空缺。	batch-04	31
 varied	adj	不同的	c5b9b8366c7fd3a8105d050f	B1	Our customers have varied tastes.	我们顾客的口味各不相同。	batch-04	32
 vehement	adj	热烈的	48c16ed13fa8ac943b85daf1	B2	The plan met with vehement opposition.	计划遭到了激烈反对。	batch-04	33
-vomit	v	吐出	93a4b4d3d6a90d83b95c9145	B1	The smell made me want to vomit.	这气味让我想吐。	batch-04	34
+vomit	v	呕吐，吐出	93a4b4d3d6a90d83b95c9145	B1	The smell made me want to vomit.	这气味让我想吐。	batch-04	34
 warden	n	管理员	cd38a6709b8efe4ba1ca98e6	B1	The park warden checked our permits.	公园管理员检查了我们的许可证。	batch-04	35
 wholesale	n	批发	2dbb4b983e85304eb0a7ff45	B1	They buy fruit at wholesale prices.	他们按批发价买水果。	batch-04	36
 woods	n	森林	2ff703448370d418c61d35a8	A2	We saw deer in the woods.	我们在树林里看到了鹿。	batch-04	37
@@ -8471,7 +8471,7 @@ handball	n	手球运动	939a522eef896c26b1a3b76f	A2	We play handball after schoo
 handling	n	处理	0e22ccc82fdb88be17c9b3a1	B1	This parcel requires careful handling.	这个包裹需要轻拿轻放。	batch-04	157
 healthcare	n	医疗保健	88179787ba7f5c01acc0b492	B1	Rural communities need better healthcare.	农村社区需要更好的医疗服务。	batch-04	158
 heartbeat	n	心跳	47291201c075cd431fa0ff9e	B1	I could hear my own heartbeat.	我能听见自己的心跳。	batch-04	159
-high-rise	adj	有多层的	f6887031c33afb3259142daf	B1	They live in a high-rise building.	他们住在高层建筑里。	batch-04	160
+high-rise	adj	高层的	f6887031c33afb3259142daf	B1	They live in a high-rise building.	他们住在高层建筑里。	batch-04	160
 hitchhike	v	搭便车	ea562c64c509c779025cafd1	B1	We used to hitchhike across Europe.	我们以前常搭便车横穿欧洲。	batch-04	161
 housekeeping	n	家事	d445678b5aa287f0a45181f5	B1	They share the housekeeping duties.	他们分担家务。	batch-04	162
 hunting	n	狩猎	602195c6dd17404c9fb49300	B1	The hunting season ended yesterday.	狩猎季昨天结束了。	batch-04	163
@@ -8552,7 +8552,7 @@ physique	n	体格	c0a42a24915cc030acd844b1	B1	The swimmer has a powerful physiqu
 piety	n	虔诚	e4b4886d5cd17fa1f49c9589	B2	The poems express deep religious piety.	这些诗表达了深厚的宗教虔诚。	batch-04	238
 pimple	n	丘疹	a157a8bdca3b1603c0c2c192	B1	I've got a pimple on my chin.	我下巴上长了个痘痘。	batch-04	239
 piracy	n	海盗行为	df3fe1b5896f75f1144cb444	B1	Piracy threatened ships along the coast.	海盗活动威胁着沿海船只。	batch-04	240
-placard	n	小牌	aa925ebb55d3726f504104fa	B1	Each marcher carried a placard.	每个游行者都举着一块牌子。	batch-04	241
+placard	n	标语牌，告示牌	aa925ebb55d3726f504104fa	B1	Each marcher carried a placard.	每位游行者都举着一块标语牌。	batch-04	241
 placement	n	放置	1fddf023539d2c81b0eae444	B1	The placement of the lights matters.	灯具的摆放位置很重要。	batch-04	242
 planetarium	n	天文馆	bbd1fc41750aa3a3c4df2128	B1	We saw a show at the planetarium.	我们在天文馆看了场演示。	batch-04	243
 planning	n	计划的制订	1d251d3bea74ce91de8e48d1	B1	The trip took months of planning.	这次旅行花了几个月来筹划。	batch-04	244
@@ -8853,7 +8853,7 @@ avow	v	坦率承认	0df00d43d4e1d0791d8591d8	C1	Few would openly avow such belie
 azure	n	天蓝色	c6ed005db3e7955afe9eb0a5	B2	The sea was a brilliant azure.	大海呈现出明亮的天蓝色。	batch-04	539
 backdrop	n	背景幕	38ac585081a5c92341ae5d78	B2	A painted backdrop concealed the wall.	彩绘背景幕遮住了墙。	batch-04	540
 badger	n	獾	54bd2b4f765825c3cff1799b	B1	A badger dug a hole under the fence.	獾在篱笆下挖了个洞。	batch-04	541
-balk	v	逡巡不前	0448fca1f65ac528d7a1a57c	B2	Some buyers balk at the price.	有些买家看到价格就犹豫了。	batch-04	542
+balk	v	犹豫不前，畏难退缩	0448fca1f65ac528d7a1a57c	B2	Some buyers balk at the price.	有些买家看到价格就犹豫了。	batch-04	542
 balmy	adj	温和的	9a6657bfb80f7dc2fe9cdcf1	B2	We enjoyed a balmy evening outdoors.	我们在户外度过了一个温暖宜人的夜晚。	batch-04	543
 barb	n	倒钩	9c10831e1fe296d89dc3d0ca	B2	The hook has a sharp barb.	鱼钩上有个尖锐的倒钩。	batch-04	544
 baroque	n	巴罗克风格	118f13fc01828c6bde71ead1	C1	The exhibition traces the rise of the Baroque.	展览追溯了巴洛克风格的兴起。	batch-04	545
@@ -9225,7 +9225,7 @@ exodus	n	大批的离去	737c94cec7c9e4a26ae8dc71	B2	The drought triggered a mas
 expansive	adj	广阔的	cb90e5aa6bdc4e2d2e4d6623	B2	The terrace offers expansive views.	露台上的视野十分开阔。	batch-04	911
 expeditious	adj	迅速的	e1630f83766a111552b4d98b	C1	We need an expeditious solution.	我们需要一个快速的解决办法。	batch-04	912
 exponent	n	指数	b32702b62568aeabf94a0d4e	B2	In this expression, the exponent is three.	这个式子里的指数是三。	batch-04	913
-exponential	adj	指数的	5e22c398aaf514cadbb9a8ba	B2	The graph shows exponential growth.	图表显示了指数增长。	batch-04	914
+exponential	adj	指数的，按固定倍数变化的	5e22c398aaf514cadbb9a8ba	B2	The graph shows exponential growth.	图表显示了指数增长。	batch-04	914
 expound	v	详细说明	163609da3e54ffd9127a588a	C1	She began to expound her theory.	她开始详细阐述自己的理论。	batch-04	915
 expressly	adv	明白地	fa0b437a4363c779ab04679c	B2	The contract expressly forbids resale.	合同明确禁止转售。	batch-04	916
 extant	adj	现存的	af3ced7f80dd585258d9be77	C1	Only two copies are extant.	现存的副本只有两份。	batch-04	917
@@ -9298,7 +9298,7 @@ foreshadow	v	成为前兆	cdb1ebd9dc1f1047827d4ede	B2	The opening scenes foresha
 foresight	n	远见	991be5533e255995846c3de2	B2	She had the foresight to save a copy.	她很有远见，提前保存了副本。	batch-04	984
 forestall	v	预先阻止	7813fd714a1b3b9b801bda93	C1	Early talks may forestall a strike.	及早谈判也许能避免罢工。	batch-04	985
 forlorn	adj	孤独的	e08bccf4ee962519f3ecd0d4	B2	The puppy looked forlorn.	小狗显得孤零零的。	batch-04	986
-formative	adj	有助于形成的	4afa98d7addba354afd16574	B2	He spent his formative years in Brazil.	他在巴西度过了性格形成的关键时期。	batch-04	987
+formative	adj	对成长有重要影响的	4afa98d7addba354afd16574	B2	He spent his formative years in Brazil.	他在巴西度过了性格形成的关键时期。	batch-04	987
 forthright	adj	直率的	13b5ae00fc90b65ba8e0e449	B2	I appreciate your forthright reply.	我欣赏你直率的回答。	batch-04	988
 fortitude	n	刚毅	611022eb25e3b282581834e3	B2	She faced hardship with fortitude.	她坚毅地面对困难。	batch-04	989
 fortuitous	adj	偶然的	0890873538c3c90e00ddf908	C1	A fortuitous encounter changed his plans.	一次偶遇改变了他的计划。	batch-04	990
@@ -9328,7 +9328,7 @@ gallant	adj	英勇的	606e21f666e77ae7ab127784	B2	They made a gallant rescue att
 galvanize	v	激励，促使行动	107b7f56a31de18082bc0389	B2	The speech helped galvanize public support.	演讲激发了公众的支持热情。	batch-04	1014
 gambol	v	跳跃	06ff4de41a44168b3cd7b6bd	B2	Lambs gambol in the meadow.	羊羔在草地上蹦跳。	batch-04	1015
 garner	v	获得，赢得	8acce56acc5546276d0a9d43	B2	The campaign failed to garner enough votes.	这场竞选未能赢得足够的选票。	batch-04	1016
-garnish	v	装饰	3cf50f66e5cf1e04c8b51749	B2	Garnish the soup with parsley.	用欧芹点缀汤面。	batch-04	1017
+garnish	v	（用配料）装饰菜肴	3cf50f66e5cf1e04c8b51749	B2	Garnish the soup with parsley.	用欧芹点缀汤面。	batch-04	1017
 garrulity	n	饶舌	ee701d8b1229c228d85efcea	C1	His garrulity made meetings drag on.	他话太多，会议因此拖得很长。	batch-04	1018
 garrulous	adj	饶舌的	2417a21992ae527afb95954c	B2	A garrulous passenger sat beside me.	一位话多的乘客坐在我身旁。	batch-04	1019
 gash	n	深长的伤口	a9b991fe404dd400df4901d9	B2	The fall left a gash on his knee.	他摔了一跤，膝盖上划了道深口子。	batch-04	1020
@@ -9373,9 +9373,9 @@ guile	n	狡猾	00520bcb72313463b4a2926c	C1	He won by guile rather than strength.
 guileless	adj	不狡猾的	228d429418bc28457eab9b1a	B2	Her guileless smile won us over.	她天真无邪的笑容打动了我们。	batch-04	1059
 guise	n	伪装	a4638b6457ddce16ebb3cad8	B2	They entered under the guise of tourists.	他们假扮游客进入。	batch-04	1060
 gull	n	鸥	e718c748a990f69fca2590ce	B1	A gull landed on the pier.	一只海鸥落在码头上。	batch-04	1061
-gulp	v	吞	15177837795f5bc0f9443010	B2	Don't gulp your food.	吃东西别狼吞虎咽。	batch-04	1062
+gulp	v	大口吞咽	15177837795f5bc0f9443010	B2	Don't gulp your food.	吃东西别狼吞虎咽。	batch-04	1062
 hackneyed	adj	使用过于频繁的	b0bd3ba5281a4d81e0269502	B2	That phrase sounds hackneyed.	那句话听起来老掉牙了。	batch-04	1063
-haggle	v	杀价	f2871093885f01dd1c7358e5	B2	We had to haggle over the price.	我们不得不讨价还价。	batch-04	1064
+haggle	v	讨价还价	f2871093885f01dd1c7358e5	B2	We had to haggle over the price.	我们不得不讨价还价。	batch-04	1064
 hallmark	n	显著特征	ba9623b0d3672747e4adce34	B2	Precision is the hallmark of her work.	精确是她作品的显著特征。	batch-04	1065
 hardheaded	adj	脚踏实地的	77f77607bf847e48fdde7051	B2	We need a hardheaded assessment of costs.	我们需要实际地评估成本。	batch-04	1066
 harrow	n	耙	0b9df41bd58e084ae6bbe155	B2	A tractor pulled the harrow.	一辆拖拉机拉着耙。	batch-04	1067
@@ -9435,7 +9435,7 @@ impervious	adj	透不过的	0163bb0980d680e69b240b00	B2	The coating is imperviou
 impetuous	adj	冲动的	105dde04117973fe1a5213e6	B2	It was an impetuous decision.	这是个冲动的决定。	batch-04	1121
 implicate	v	牵连	947a1d3f5e47d83da9a70039	B2	The letters implicate several officials.	这些信牵连到多名官员。	batch-04	1122
 importune	v	强求	23a38e5af32917b731fe7f3e	C1	They importune visitors for donations.	他们缠着访客索要捐款。	batch-04	1123
-imprint	v	印	182db7462a5cbdf4396da005	B2	The machine will imprint a date on each lid.	机器会在每个盖子上印上日期。	batch-04	1124
+imprint	v	印上，压印	182db7462a5cbdf4396da005	B2	The machine will imprint a date on each lid.	机器会在每个盖子上印上日期。	batch-04	1124
 improvident	adj	无远见的	e975b3310a9fa266283f477c	C1	Such improvident spending left nothing for emergencies.	如此缺乏远见的花销让人无钱应急。	batch-04	1125
 imprudent	adj	轻率的	2c917fbfd88d65e751720a17	B2	Leaving the door unlocked was imprudent.	不锁门很不谨慎。	batch-04	1126
 impudent	adj	无礼的，放肆的	1d79d8da35d2658addd0c279	B2	That was an impudent question.	那是个无礼的问题。	batch-04	1127
@@ -9539,7 +9539,7 @@ locally	adv	在当地	d3272bb83d103f990a53cfae	B1	We buy our vegetables locally.
 locomotion	n	运动	e0b5608d213edf19dc33d056	B2	Swimming is their main form of locomotion.	游泳是它们主要的移动方式。	batch-04	1225
 lode	n	矿脉	f35a065b885dc19868de31cf	B2	Miners discovered a rich lode of gold.	矿工发现了一条富金矿脉。	batch-04	1226
 lore	n	知识	8e3b9504597bc49af26beb1e	B2	The guide shared some local lore.	向导讲了一些当地掌故。	batch-04	1227
-lug	v	拖	190d7e81fb548c2588d21475	B2	We had to lug our bags upstairs.	我们只好拖着行李上楼。	batch-04	1228
+lug	v	费力地搬运	190d7e81fb548c2588d21475	B2	We had to lug our bags upstairs.	我们只好拖着行李上楼。	batch-04	1228
 lurch	n	倾斜	6bd08da06c8b5c2b17f5b8d7	B2	The boat gave a sudden lurch.	船突然向一边倾斜。	batch-04	1229
 lust	n	贪欲	147a15fda098eb4acd691cea	B2	His lust for power grew.	他对权力的贪欲越来越强。	batch-04	1230
 lustrous	adj	有光泽的	86d0b7768277d65514713672	B2	The fabric has a lustrous finish.	布料表面富有光泽。	batch-04	1231
@@ -9551,7 +9551,7 @@ malediction	n	咒	a65e31f965743b698293de3f	C1	The sorcerer uttered a malediction
 malevolent	adj	有恶意的	6148569c1166a1884b5d5bf7	B2	A malevolent smile crossed his face.	他脸上掠过一丝恶意的笑容。	batch-04	1237
 mallet	n	木槌	390479948b4b07f7da7b03b0	B2	Tap the peg with a mallet.	用木槌轻敲木桩。	batch-04	1238
 mammoth	n	猛犸	8dda92aadbdec389a57e591b	B2	The museum displays a mammoth skeleton.	博物馆展出了一副猛犸象骨架。	batch-04	1239
-mangle	v	损坏	53b576971938de91198e1ec8	B2	The rollers can mangle thin sheets of metal.	滚轮可能把金属薄片压坏。	batch-04	1240
+mangle	v	严重损坏，使变形	53b576971938de91198e1ec8	B2	The rollers can mangle thin sheets of metal.	滚轮可能把金属薄片压坏。	batch-04	1240
 manifestation	n	显示	f35b462686f492bdbeac4ef3	C1	The protest was a manifestation of public anger.	这次抗议是民众愤怒的表现。	batch-04	1241
 mason	n	泥瓦匠	5432badad1fc7a5eb7ab9d37	B2	The mason laid the bricks carefully.	泥瓦匠小心地砌砖。	batch-04	1242
 masticate	v	咀嚼	d51226ce9f3f8abc22fca9b7	C1	Molars help us masticate food.	臼齿帮助我们咀嚼食物。	batch-04	1243
@@ -9561,7 +9561,7 @@ maze	n	迷宫	85b1fe20dcf6e1d803efd8de	B1	We got lost in the maze.	我们在迷�
 meager	adj	贫乏的，不毛的，瘦的	af98f3f23720184685fe3c77	B2	The crop yielded a meager harvest.	这种作物收成很差。	batch-04	1247
 meander	v	蜿蜒流动	908f3c22f67534f927ed4bb3	B2	Streams meander through the valley.	溪流蜿蜒穿过山谷。	batch-04	1248
 melodrama	n	情节夸张的戏剧	7ba43ea009bee63e9ca9473f	B2	The play borders on melodrama.	这出戏的情节近乎夸张。	batch-04	1249
-menial	adj	适合仆人做的	11b3eaf7750397f6e62b7e9e	B2	He spent hours doing menial tasks.	他花了几个小时干杂活。	batch-04	1250
+menial	adj	琐碎且不需要专门技能的	11b3eaf7750397f6e62b7e9e	B2	He spent hours doing menial tasks.	他花了几个小时干杂活。	batch-04	1250
 mesmerize	v	迷住	e0ef89515b309164205b1658	B2	The dancers mesmerize the audience.	舞者让观众看得入迷。	batch-04	1251
 mete	v	施加（常用mete out）	86e3d29b209e6e595673b855	C1	Judges must mete out punishment fairly.	法官必须公正地施以惩罚。	batch-04	1252
 methodical	adj	有方法的	7134198154c2133d0edc0fa3	B2	She took a methodical approach to packing.	她有条不紊地打包。	batch-04	1253
@@ -9785,17 +9785,17 @@ saturated	adj	饱和的	53d72947f59d05b41d2be90e	B2	The soil was saturated with 
 scathe	v	严厉斥责（罕见用法）	c7cec0e3befe07dbf807e553	C1	The old review uses “scathe” to mean “criticize harshly”.	这篇旧评论用 scathe 表示严厉斥责。	batch-04	1471
 schism	n	分裂	13dfd647890b9d6a8a8d61cf	C1	The dispute led to a schism in the church.	争论导致教会分裂。	batch-04	1472
 scotch	v	制止，平息	34515a1dbc1cf6a1690d9424	B2	They tried to scotch the rumours.	他们试图平息谣言。	batch-04	1473
-scour	v	擦亮	5a846bd9c140c543d1bf66a9	B2	Scour the pan until it shines.	把锅擦到发亮。	batch-04	1474
+scour	v	用力擦洗，擦净	5a846bd9c140c543d1bf66a9	B2	Scour the pan until it shines.	把锅擦到发亮。	batch-04	1474
 screed	n	冗长的文章	300129cdc63b1d65e61d0075	C1	He published a lengthy screed against the reforms.	他发表了一篇抨击改革的长文。	batch-04	1475
 screwdriver	n	螺丝起子	d62ac298af70cc17ddcda2d2	B1	I need a smaller screwdriver.	我需要小一点的螺丝刀。	batch-04	1476
 scribble	v	潦草地书写	05e252fa3aac3cdb57a2205c	B2	He began to scribble notes.	他开始匆匆记笔记。	batch-04	1477
 scruple	n	顾忌	a247f86dcb316e45583af893	C1	She lied without a scruple.	她撒谎时毫无顾忌。	batch-04	1478
-scud	v	飞奔	3b911ea25def01ae854a773d	B2	Clouds scud across the sky.	云朵飞速掠过天空。	batch-04	1479
+scud	v	疾驰，飞掠	3b911ea25def01ae854a773d	B2	Clouds scud across the sky.	云朵飞速掠过天空。	batch-04	1479
 scuff	v	拖着脚走	e5e6aa192ecbbc88699b78fb	B2	I heard him scuff his feet along the floor.	我听见他拖着脚在地板上走。	batch-04	1480
 sculpt	v	雕刻	84b4bcab3b223adfea76f0e1	B2	They sculpt figures from ice.	他们用冰雕刻人像。	batch-04	1481
 sculptor	n	雕刻家	745570b1a63b76629b7684b1	B2	The sculptor works in bronze.	雕塑家用青铜创作。	batch-04	1482
 scurry	v	急赶	6450a3b00088df87fbd0f4eb	B2	Mice scurry across the floor.	老鼠在地板上飞奔。	batch-04	1483
-scuttle	v	急速逃走	67955ef1fa216d5ee53065cf	B2	We watched crabs scuttle under rocks.	我们看着螃蟹迅速躲到石头下面。	batch-04	1484
+scuttle	v	急促地跑，迅速躲开	67955ef1fa216d5ee53065cf	B2	We watched crabs scuttle under rocks.	我们看着螃蟹迅速躲到石头下面。	batch-04	1484
 sear	v	将表面煎至焦黄	63bfa9365fef0ebbd1f9cde7	B2	Sear the steak on both sides.	把牛排两面都煎至焦黄。	batch-04	1485
 seasoning	n	调味品	159c42e3ad75b0ff9c426df3	B2	Taste the soup before adding seasoning.	加调料前先尝尝汤。	batch-04	1486
 sect	n	宗派	1496f4a7da979400438d459e	B2	The sect was founded in the nineteenth century.	这个教派创立于十九世纪。	batch-04	1487
@@ -9834,7 +9834,7 @@ sloth	n	怠惰	76066c5ba40ac7985d0f30a3	B2	The fable warns against sloth.	这则
 slump	n	暴跌	e72973b30fd3bc53c2bb184e	B2	A slump in demand forced prices down.	需求暴跌迫使价格下降。	batch-04	1520
 smear	v	涂	19ecb7b6c1d9b4d65d3c376b	B2	Smear butter on the bread.	把黄油抹在面包上。	batch-04	1521
 smug	adj	自以为是的	cb79eeb9716a4f93ffd0d985	B2	His smug smile irritated me.	他自鸣得意的笑容令我恼火。	batch-04	1522
-snarl	v	吼叫	94f09996dc485306527a1f98	B2	The dog began to snarl.	狗开始低吼。	batch-04	1523
+snarl	v	（动物）龇牙低吼	94f09996dc485306527a1f98	B2	The dog began to snarl.	狗开始龇牙低吼。	batch-04	1523
 snowdrift	n	(被风刮在一起的)雪堆	56506bf6556a1999c94bea1c	B2	Our van got stuck in a snowdrift.	我们的面包车陷在雪堆里。	batch-04	1524
 snug	adj	舒适的	14607169e48617e9a7d599d1	B1	We felt snug by the fire.	我们坐在炉火旁觉得很舒服。	batch-04	1525
 sojourn	n	逗留	8f2da8a8cf764e1a2a24887e	C1	During her sojourn abroad she learnt Italian.	她在国外逗留期间学会了意大利语。	batch-04	1526
@@ -9844,7 +9844,7 @@ solicitous	adj	关心的	704b689ea030020d46563cdf	C1	He was solicitous about her
 soothe	v	缓和	05f820a9637839b9b9fcbb30	B2	A lullaby helped soothe the baby.	摇篮曲让宝宝平静了下来。	batch-04	1530
 sophistication	n	复杂(性)	105f438d7e780481942a0eed	B2	The system has grown in sophistication.	这个系统变得更加复杂了。	batch-04	1531
 sovereignty	n	主权	6e6c7d0f0fe2c4f3d6b365a4	B2	The treaty recognises national sovereignty.	条约承认国家主权。	batch-04	1532
-spangle	n	亮晶晶的小物件	fdb73f718f15169dba8bdd80	B2	A silver spangle fell off her dress.	一片银色亮片从她的裙子上掉了下来。	batch-04	1533
+spangle	n	（衣物上的）闪亮饰片	fdb73f718f15169dba8bdd80	B2	A silver spangle fell off her dress.	一片银色亮片从她的连衣裙上掉了下来。	batch-04	1533
 spawn	n	(鱼)卵	46b00e19b5dddb64ceecb4e2	B2	We found frog spawn in the pond.	我们在池塘里发现了蛙卵。	batch-04	1534
 specialized	adj	专门的	79360c981c32a77cf784a204	B2	The repair requires specialized tools.	维修需要专用工具。	batch-04	1535
 specialty	n	专业	de81065878461b4aeec1a26f	B2	Pediatrics is her specialty.	儿科是她的专业。	batch-04	1536
@@ -9875,7 +9875,7 @@ stratum	n	层	71a32300a0eb28c5e54deeb9	B2	A stratum of clay lies beneath the san
 streak	n	条纹，一道	9cd02374c34ea4337c4cf7a0	B2	A streak of silver ran through her hair.	她头发里夹着一缕银丝。	batch-04	1561
 stringent	adj	严厉的	0ae04946c71ae7879dcbb01d	B2	The factory faces stringent environmental regulations.	工厂面临严格的环保规定。	batch-04	1562
 stunt	n	特技	2f7f96388859332d1c668b2f	B2	A professional performed the stunt.	这段特技由专业人士完成。	batch-04	1563
-sublimate	v	使升华	f43481984f8eba0f08e4b940	C1	Artists sometimes sublimate anger into creative work.	艺术家有时将愤怒升华为创作。	batch-04	1564
+sublimate	v	使（情绪或冲动）升华	f43481984f8eba0f08e4b940	C1	Artists sometimes sublimate anger into creative work.	艺术家有时将愤怒升华为创作。	batch-04	1564
 submission	n	提交	435aad270e0f8d720658ccfb	B2	The deadline for submission is Friday.	截止提交日期是周五。	batch-04	1565
 subsist	v	生存	094b8a1bd1d7ffc21503284f	B2	Few plants can subsist in such dry soil.	很少有植物能在这么干的土壤里生存。	batch-04	1566
 subsistence	n	生存	ed6f83b5a0f90a2db3b95454	B2	Fishing provides a means of subsistence.	捕鱼提供了一种谋生手段。	batch-04	1567
@@ -9885,7 +9885,7 @@ subversive	adj	从事颠覆的	8527f3dcad420ff8b4397af9	C1	Officials labelled th
 subvert	v	推翻	250869c9f44bd582ff53e22a	B2	They sought to subvert the government.	他们企图推翻政府。	batch-04	1571
 suffrage	n	选举权	f621439eb0e99603ad1703c1	B2	Women marched for universal suffrage.	妇女为争取普选权而游行。	batch-04	1572
 suffuse	v	遍布	a67c53aa484ca1446eade3dc	C1	Pink light began to suffuse the sky.	粉红色的光开始洒满天空。	batch-04	1573
-sulky	adj	生气的	9498fd1f4579a69d5be92162	B2	The sulky boy refused to answer.	那个生闷气的男孩不肯回答。	batch-04	1574
+sulky	adj	生闷气的，闷闷不乐的	9498fd1f4579a69d5be92162	B2	The sulky boy refused to answer.	那个生闷气的男孩不肯回答。	batch-04	1574
 sully	v	玷污	6e7e4a1c482982267dea4d52	C1	One scandal can sully a reputation.	一桩丑闻就能玷污名声。	batch-04	1575
 sultry	adj	闷热的	20832881ca984c5e47cfdd2f	B2	It was a sultry summer night.	那是个闷热的夏夜。	batch-04	1576
 sumptuous	adj	奢侈的	923b60313245ecd75535f678	B2	The guests enjoyed a sumptuous feast.	客人们享用了一顿丰盛的宴席。	batch-04	1577
@@ -9918,7 +9918,7 @@ thorny	adj	多刺的	c0b228579d01d2e154400fd7	B2	A thorny hedge surrounds the ga
 thrall	n	强烈吸引，控制（常用于in thrall to）	805363b798bdd4cd08b3a7c3	C1	The audience was in thrall to her voice.	观众被她的嗓音深深吸引。	batch-04	1604
 throttle	n	节流阀	c7e47c0eb0317dcedf7a4cfb	B2	The pilot eased back the throttle.	飞行员稍稍收小了油门。	batch-04	1605
 thwart	v	阻挠	1bc17e7d7939d940f358cb2c	B2	A storm could thwart our plans.	暴风雨可能打乱我们的计划。	batch-04	1606
-tint	n	色彩	791a57220c05be304cba863e	B2	The glass has a green tint.	玻璃透着绿色。	batch-04	1607
+tint	n	淡淡的色彩，色调	791a57220c05be304cba863e	B2	The glass has a green tint.	玻璃透着绿色。	batch-04	1607
 tipple	v	(习惯性地)少量饮(酒)	4f54d0fac2f5638eb3d5dec5	C1	He liked to tipple after supper.	他习惯晚饭后小酌。	batch-04	1608
 titanic	adj	巨大的，艰巨的	f74749c9ff38890a579a2bbe	B2	Rebuilding the city took a titanic effort.	重建城市耗费了巨大的心力。	batch-04	1609
 torpid	adj	蛰伏的	5f094082406deb8f0f98423f	B2	The bats remain torpid during winter.	蝙蝠在冬季保持蛰伏状态。	batch-04	1610
@@ -9957,7 +9957,7 @@ untapped	adj	未利用的	828c075f76237881e61d3f5e	B2	The region has untapped po
 unwieldy	adj	难处理的	03d18faf5792cc87435fc109	B2	The system became unwieldy.	这套系统变得难以管理。	batch-04	1643
 upbraid	v	谴责	a59314f992eedfed7bd3faf9	C1	She began to upbraid him for his carelessness.	她开始责备他的粗心大意。	batch-04	1644
 upheaval	n	剧变	186ee72b191cd891ba21e9fb	B2	The reforms caused social upheaval.	改革引发了社会剧变。	batch-04	1645
-utilitarian	adj	有效用的	63f54c594331e8a79ad51683	B2	The design is purely utilitarian.	这种设计只考虑实用性。	batch-04	1646
+utilitarian	adj	注重实用的	63f54c594331e8a79ad51683	B2	The design is purely utilitarian.	这种设计只考虑实用性。	batch-04	1646
 utopian	adj	乌托邦的	3bc4ad3d2340d6f184eb57f6	B2	The novel depicts a utopian society.	这部小说描绘了一个乌托邦式的社会。	batch-04	1647
 utterance	n	话语	e89bac1ce5e71dd1c847a992	B2	The microphone captured every utterance.	麦克风录下了每句话。	batch-04	1648
 valiant	adj	英勇的	9ff68ad5a91919ab50eb9600	B2	They made a valiant effort to save the ship.	他们奋力抢救船只。	batch-04	1649
@@ -9985,7 +9985,7 @@ warp	v	使变形	04e76f7b43ac3121ac5aa6c4	B2	Heat can warp plastic.	高温会使
 wheedle	v	以甜言蜜语诱惑	23aeb9736e1a1ffcd0ead04c	B2	He tried to wheedle a favour out of me.	他想靠甜言蜜语哄我帮忙。	batch-04	1671
 whim	n	一时的兴致	c6c584ec24a589437545940e	B2	We bought the tickets on a whim.	我们一时兴起买了票。	batch-04	1672
 whit	n	些微	58a065230457a0f714ca8a77	C1	It didn't matter one whit.	那一点也不重要。	batch-04	1673
-whittle	v	逐渐削薄	0917519b1b5aeb73c995c895	B2	Use a knife to whittle the stick down.	用刀慢慢把木棍削细。	batch-04	1674
+whittle	v	逐渐削细，削小	0917519b1b5aeb73c995c895	B2	Use a knife to whittle the stick down.	用刀慢慢把木棍削细。	batch-04	1674
 wistful	adj	渴望的	254cd1eb5b1990a25c8403b9	B2	She gave the sea a wistful glance.	她满怀向往地望了一眼大海。	batch-04	1675
 wrangler	n	牧人	b386937fb93e36f81e1b6040	B2	The wrangler led the horses home.	牧人把马带回去了。	batch-04	1676
 wry	adj	挖苦的，苦笑的	9b284ebf5d96d3cc1ea0fa35	B2	A wry smile crossed her face.	她脸上掠过一丝苦笑。	batch-04	1677
@@ -10300,7 +10300,7 @@ dazzling	adj	眼花缭乱的	6411958589d2ee34e1065ffe	B2	The sunlight was dazzli
 debatable	adj	可争论的	d439bd741d11be8e034437b3	B2	Whether it works is debatable.	它是否管用还有争议。	batch-04	1986
 debauch	v	使堕落	7fa0491ab50fd7148eb36329	C1	They feared wealth would debauch the young prince.	他们担心财富会使年轻的王子堕落。	batch-04	1987
 debtor	n	债务人	9ef7d6a8a2d186f6b03c76fb	B2	The debtor requested more time.	债务人请求宽限。	batch-04	1988
-decadent	adj	衰微的	8da49834ac6d3de9abebb0a6	B2	The historian depicts a decadent empire.	历史学家描绘了一个衰败的帝国。	batch-04	1989
+decadent	adj	衰败的，颓废的	8da49834ac6d3de9abebb0a6	B2	The historian depicts a decadent empire.	历史学家描绘了一个衰败的帝国。	batch-04	1989
 deceitful	adj	欺诈的	e4add2ee64682b43aab4f613	B2	His deceitful behaviour damaged our trust.	他的欺骗行为破坏了我们之间的信任。	batch-04	1990
 declivity	n	下坡	d42bfd369936d0894395d721	C1	The road followed a steep declivity.	道路沿着陡坡向下延伸。	batch-04	1991
 defecate	v	排便	8b67c50949ffda586d161c95	B2	Many animals defecate away from their nests.	许多动物会远离巢穴排便。	batch-04	1992
@@ -10556,7 +10556,7 @@ hamlet	n	小村	2987cb4e0865961c96272beb	B2	A small hamlet nestles among the hil
 handedness	n	惯用左手或右手的倾向	7b097dfe176ef194be675043	C1	The researchers recorded each child's handedness before the writing task.	研究人员在书写任务前记录了每个孩子的惯用手。	batch-05	242
 handicraft	n	手工艺	9b79ea50fb9c391def442e23	B2	We learned a traditional handicraft.	我们学了一门传统手艺。	batch-05	243
 hardness	n	坚硬	8b0399ca8e3a339a9376a80d	B2	The test measures the hardness of minerals.	这项测试测量矿物的硬度。	batch-05	244
-harmonic	adj	和谐的	de5849aa4ca220fef9b624e0	B2	The voices blend in a harmonic pattern.	几个声部交织成和谐的旋律。	batch-05	245
+harmonic	adj	和声的，与和声有关的	de5849aa4ca220fef9b624e0	B2	The voices blend in a harmonic pattern.	几个声部交织成一组和声。	batch-05	245
 harmonica	n	口琴	c5deef2f3495efc4cfa556f8	B2	He played a tune on the harmonica.	他用口琴吹了一支曲子。	batch-05	246
 harmonize	v	协调	aaa7947993a0327c132fa4dc	B2	The curtains harmonize with the carpet.	窗帘与地毯很协调。	batch-05	247
 harshness	n	刺耳	205981da8e80da09a0f13f65	B2	The curtains softened the harshness of the sound.	窗帘减轻了声音的刺耳感。	batch-05	248
@@ -10592,7 +10592,7 @@ humanist	n	人道主义者	067dc3f7a2d3b15ece869bf7	B2	The essay reflects her vi
 humanistic	adj	人本主义的	f473d7302b91b2585abc78d5	B2	The school takes a humanistic approach to education.	学校采用人本主义教育方法。	batch-05	278
 hummingbird	n	蜂鸟	88ff4c4095dc14dde02a3c14	B2	A hummingbird hovered near the flowers.	蜂鸟悬停在花朵旁。	batch-05	279
 hump	n	驼峰，隆起	624bcb494794abbfe73fcc8e	B2	This camel has one hump.	这头骆驼只有一个驼峰。	batch-05	280
-hustle	n	拥挤喧嚷	48066ae9a21fc432e40458bd	B2	I missed the hustle and bustle of town.	我想念镇上的熙熙攘攘。	batch-05	281
+hustle	n	忙碌喧闹	48066ae9a21fc432e40458bd	B2	I missed the hustle and bustle of town.	我想念镇上的熙熙攘攘。	batch-05	281
 hydrosphere	n	水圈	f2680e12ec2b95b0b988608d	B2	The hydrosphere includes Earth's oceans.	水圈包括地球上的海洋。	batch-05	282
 hypersensitive	adj	过敏的	bedf61e389ee489f36a72a74	B2	My eyes are hypersensitive to light.	我的眼睛对光过度敏感。	batch-05	283
 hypothesize	v	假设	1b9c02405934547b6ffb7d1f	B2	Researchers hypothesize that the species migrated north.	研究者假设这个物种曾向北迁移。	batch-05	284
@@ -10789,7 +10789,7 @@ milieu	n	社会环境	e4f7de182fc2d80ac375c1d0	C1	The novel captures the social 
 mimetic	adj	模仿的	88d25722ba131f0b27bf8218	C1	The study examines mimetic behaviour in children.	研究考察了儿童的模仿行为。	batch-05	475
 mimicry	n	模仿	1e549aab6aad0a6e582dc3c7	B2	Some insects use mimicry for protection.	有些昆虫用拟态保护自己。	batch-05	476
 mincing	adj	矫饰的	04678e062b19c2307ddbf60b	C1	The actor adopted a mincing walk.	演员迈着矫揉造作的小步。	batch-05	477
-mingling	v	与人交往	607114b671a9f0d8816e9bcb	B2	Guests were mingling in the garden.	客人们正在花园里交际。	batch-05	478
+mingling	v	与人交谈，应酬（mingle 的现在分词）	607114b671a9f0d8816e9bcb	B2	Guests were mingling in the garden.	客人们正在花园里互相攀谈。	batch-05	478
 minimalist	n	极简抽象派艺术家	4c60b22e239777e26d6bb429	B2	The minimalist used only two colours.	这位极简主义艺术家只用了两种颜色。	batch-05	479
 minutely	adv	详细地	3149a743f923b34e9226b7af	B2	The inspector examined the fabric minutely.	检验员仔细检查布料。	batch-05	480
 misconception	n	误解	80267862548120bbfa3c8d05	B2	That's a common misconception.	这是个常见的误解。	batch-05	481
@@ -10849,7 +10849,7 @@ outlast	v	比……长久	9529700688f6714686f2f8b5	B2	Stone walls often outlast 
 overbalance	v	使倾覆	81bab3e1327551c959c17a96	B2	A heavy bag could overbalance the cart.	沉重的包可能让小车翻倒。	batch-05	535
 overburden	v	装载过多	77f31c2a0e5335f59e3cd668	B2	Don't overburden the donkey.	别让驴驮得太重。	batch-05	536
 overcast	adj	阴天的	e698a1c4d466c28417ba2866	B1	The sky was overcast.	天空阴沉沉的。	batch-05	537
-overcharge	v	讨价过高	df06ee2740a28ab11dacbb20	B2	Some taxis overcharge tourists.	有些出租车向游客漫天要价。	batch-05	538
+overcharge	v	多收费，索价过高	df06ee2740a28ab11dacbb20	B2	Some taxis overcharge tourists.	有些出租车司机向游客多收车费。	batch-05	538
 overconfident	adj	过于自信的	1afcbc696873034b9a20a02a	B2	Success made us overconfident.	成功让我们过于自信。	batch-05	539
 oversecretion	n	分泌过多	9400cd3b1e37d548517c762d	C1	The study focused on the oversecretion of a single hormone.	这项研究关注的是一种激素分泌过多的现象。	batch-05	540
 overtax	v	使负担过度	0475680ef49e1ed440df2909	B2	The surge in demand could overtax the system.	需求激增可能让系统不堪重负。	batch-05	541
@@ -10973,7 +10973,7 @@ rawhide	n	生皮	7e72db6ab0215fe4d97bc741	B2	The drumhead is made of rawhide.	�
 rayon	n	人造丝	5a5966c6e508ec0af3bf6c53	B2	The dress is made of rayon.	连衣裙是人造丝做的。	batch-05	659
 readjust	v	重新调整	523f2cd84c1ac9817775f117	B2	Readjust the seat before driving.	开车前重新调整座椅。	batch-05	660
 rearrange	v	再排列	7117a8fef00a65b10eae7e14	B2	Let's rearrange the furniture.	我们重新摆放家具吧。	batch-05	661
-rebroadcast	v	转播	300da7caa8a495df7676f55b	B2	They'll rebroadcast the interview tonight.	他们今晚会转播这次访谈。	batch-05	662
+rebroadcast	v	重新播出，重播	300da7caa8a495df7676f55b	B2	They'll rebroadcast the interview tonight.	他们今晚会重播这次访谈。	batch-05	662
 rebut	v	反驳	f56a7799b102625a37db4d32	B2	She presented evidence to rebut the charge.	她出示证据反驳指控。	batch-05	663
 reclamation	n	开垦	bbcf22ab8395b500dd77a53e	B2	Land reclamation created new farmland.	土地开垦增加了农田。	batch-05	664
 recompose	v	使重新镇定	d63b5dfe286a3a26e298d327	C1	He paused to recompose himself.	他停下来让自己重新镇定。	batch-05	665
@@ -11023,7 +11023,7 @@ reverently	adv	虔诚地	075b9280fee5b3a9511b5dde	B2	He bowed reverently.	他虔
 reversible	adj	可逆的	d17b580fc00d35f2bc21fbc6	B2	The chemical reaction is reversible.	这个化学反应是可逆的。	batch-05	709
 revitalization	n	振兴	dd8d37d88a5ed0160673f3c4	B2	The town invested in downtown revitalization.	小镇投资振兴商业中心。	batch-05	710
 revival	n	复兴	8710e210b175f8e77b9f0838	B2	Folk music enjoyed a revival.	民间音乐再度兴盛。	batch-05	711
-revoke	v	撤回	7080dbc4e7577d8fd5d799ee	B2	The agency may revoke the license.	该机构可能吊销许可证。	batch-05	712
+revoke	v	撤销，废止	7080dbc4e7577d8fd5d799ee	B2	The agency may revoke the license.	该机构可能吊销许可证。	batch-05	712
 revolutionize	v	使发生革命性剧变	8047426a1fdc7ee335e52d07	B2	The invention could revolutionize travel.	这项发明可能彻底改变出行方式。	batch-05	713
 rhinoceros	n	犀牛	4447c4354c115ce0993ccc6e	B2	A rhinoceros grazed nearby.	一头犀牛在附近吃草。	batch-05	714
 rhythmical	adj	有韵律的，有节奏的	145ef6ccf591e8902cfa04af	B2	The engine made a rhythmical sound.	发动机发出有节奏的声音。	batch-05	715
@@ -11041,7 +11041,7 @@ rustproof	adj	不锈的	5936113736cd7d969c4679d3	B2	Choose rustproof screws outd
 saber	n	军刀	2f38d798e451577f38ac377d	B2	The officer carried a saber.	军官佩着军刀。	batch-05	727
 sac	n	囊	0e30d31fa35cbae7b1721106	B2	The spider guarded her egg sac.	蜘蛛守着自己的卵囊。	batch-05	728
 salinity	n	盐性	dc3c05600f2883b73fdfa6c6	B2	We measured the salinity of seawater.	我们测量了海水盐度。	batch-05	729
-sallow	adj	灰黄色的	0aa8ad696cc61653df9bc824	B2	His skin looked sallow.	他脸色蜡黄。	batch-05	730
+sallow	adj	（肤色）蜡黄的	0aa8ad696cc61653df9bc824	B2	His skin looked sallow.	他脸色蜡黄。	batch-05	730
 saltiness	n	咸性	d8255163cf0bf43720f75610	B2	Lemon balances the saltiness of the fish.	柠檬中和了鱼的咸味。	batch-05	731
 sanctuary	n	圣所(指教堂、寺院等)	3e01e13b18d94fced731699e	B2	Candles lit the sanctuary.	烛光照亮了教堂内殿。	batch-05	732
 sanitation	n	(环境)卫生	486db49fd192fbff87b4af36	B2	The village needs better sanitation.	村庄需要改善卫生条件。	batch-05	733
@@ -11104,7 +11104,7 @@ skepticism	n	怀疑，质疑	dd6b837e4e8623f81f3a216f	B2	The proposal met with s
 skimpy	adj	不足的	cf4ec3ee0b50e4f8b8990ff2	B2	The portions were skimpy.	分量太少了。	batch-05	790
 skulk	v	偷偷隐躲	772976f94143646330e13fd4	B2	A fox might skulk in the bushes.	狐狸可能偷偷躲在灌木丛里。	batch-05	791
 slavish	adj	盲从的	339e4748018bd2e98e5bdba1	B2	The essay demands more than slavish imitation.	这篇作文不能只是盲目模仿。	batch-05	792
-slime	n	粘液	40d753dbcc94cd6143ad2b60	B2	Snails leave a trail of slime.	蜗牛经过后留下一道黏液。	batch-05	793
+slime	n	黏液	40d753dbcc94cd6143ad2b60	B2	Snails leave a trail of slime.	蜗牛经过后留下一道黏液。	batch-05	793
 slimy	adj	粘糊糊的	3f56c3341a85023444f8f07b	B2	The rocks felt slimy.	岩石摸起来黏滑。	batch-05	794
 sloop	n	单桅帆船	1d7c74182d1186197f2f78f1	B2	A sloop sailed past the pier.	一艘单桅帆船驶过码头。	batch-05	795
 sloping	adj	成斜坡的	a68909c2249c9137998c8a20	B2	We planted vines on sloping ground.	我们在斜坡上种了葡萄藤。	batch-05	796
@@ -11369,7 +11369,7 @@ wrestling	n	摔跤	6ccfa0a0f441423644dd8930	B2	My brother enjoys wrestling.	我�
 wright	n	工匠，制造者	eba88aa7ae2edb188cbd68da	C1	The village wright made carts and wheels.	村里的工匠制作木车和车轮。	batch-05	1055
 wristwatch	n	手表	063eb9d0e1ba6719593ef990	B1	I wear my wristwatch on the left.	我把手表戴在左手腕上。	batch-05	1056
 yardstick	n	码尺	6bb66ad0c72b4ca3c9d00491	B2	She measured the cloth with a yardstick.	她用码尺量布。	batch-05	1057
-yelp	n	尖声急叫	e773671062788a7024cfda3a	B2	The puppy gave a yelp.	小狗尖叫了一声。	batch-05	1058
+yelp	n	短促的尖叫声	e773671062788a7024cfda3a	B2	The puppy gave a yelp.	小狗尖叫了一声。	batch-05	1058
 zealot	n	狂热分子	efdb96cb00abc29d2dcfd633	B2	The zealot refused to compromise.	那个狂热分子拒绝妥协。	batch-05	1059
 semantic	adj	语义的	861a8b5de93c478d6672ab38	B2	The words share a semantic link.	这些词在语义上有关联。	batch-05	1060
 par	n	标准	a736be0775fe1565bd6aa18a	B2	Our results were below par.	我们的成绩低于标准。	batch-05	1061
@@ -11525,7 +11525,7 @@ demonstrator	n	示威者	0ef447c5d7db863df2adb89e	B2	A demonstrator carried a ba
 descendent	adj	向下延伸的（也写作descending）	06699c75fe96c83e378e2667	C1	The text describes a descendent branch of the artery.	文中描述了这条动脉的一条下行分支。	batch-05	1211
 abase	v	降低……的地位	622d03c31c462f9c524566c6	C1	He refused to abase himself before the king.	他拒绝在国王面前卑躬屈膝。	batch-05	1212
 abash	v	使不安	fdc3cf8513a1baca7c17b846	C1	Public praise seemed to abash him.	公开表扬似乎让他很不好意思。	batch-05	1213
-aberrant	adj	偏离正路的	7c01f5fe46b02506cac0e663	C1	The report identified aberrant behaviour.	报告指出了异常行为。	batch-05	1214
+aberrant	adj	异常的，偏离常规的	7c01f5fe46b02506cac0e663	C1	The report identified aberrant behaviour.	报告指出了异常行为。	batch-05	1214
 aberration	n	偏离	db103b99efae6bb1090a01fb	B2	The loss was an aberration from their usual form.	这场失利偏离了他们的通常水平。	batch-05	1215
 abet	v	教唆	341adffda43ffcc42b8a917a	C1	The law punishes those who aid and abet fraud.	法律惩罚协助和教唆诈骗的人。	batch-05	1216
 abeyance	n	中止	7c38844255365ba02534498a	C1	The proposal remains in abeyance.	提案仍被搁置。	batch-05	1217
@@ -11610,7 +11610,7 @@ amalgam	n	汞合金	d8565d14ab67ec51bcd220f9	B2	The old filling was made of amal
 amateurish	adj	业余的	c855d1a71ce438749056d83e	B2	The performance looked amateurish.	这场演出显得不够专业。	batch-05	1296
 ambidextrous	adj	两手俱利的	c9df05ddefc2af4e92c2eb68	B2	An ambidextrous player can use either hand.	双手同样灵活的运动员能用任一只手。	batch-05	1297
 ambrosial	adj	特别美味的	36a6756b1ea890d5a6bb52e0	C1	The ripe peaches tasted ambrosial.	熟透的桃子美味极了。	batch-05	1298
-ambulatory	adj	步行的	ebb3ea757601aa8de00f2a05	B2	The patient is now ambulatory.	病人现在能走动了。	batch-05	1299
+ambulatory	adj	能走动的	ebb3ea757601aa8de00f2a05	B2	The patient is now ambulatory.	病人现在能走动了。	batch-05	1299
 ameliorate	v	改善	82ba6790de9be9e1e35b2655	C1	The reforms aim to ameliorate living conditions.	改革旨在改善生活条件。	batch-05	1300
 amethyst	n	紫水晶	0e400b099b2ce346c77b665d	B2	An amethyst adorned the necklace.	一颗紫水晶点缀着项链。	batch-05	1301
 amiss	adj	有毛病的	fd6a6e0e87cfbbe72b4ee817	B2	I sensed something was amiss.	我感觉有些不对劲。	batch-05	1302
@@ -11816,7 +11816,7 @@ bigot	n	偏执的人	5b2f03fba633a5d4a78ccc41	B2	He refused to debate a bigot.	�
 bile	n	胆汁	4a1c42935b1ac20e7da552fe	B2	The liver produces bile.	肝脏产生胆汁。	batch-05	1502
 bilious	adj	坏脾气的	ccaca90eab4f91afd045fa67	C1	His bilious remarks silenced the room.	他那些满含怒气的话让全场安静下来。	batch-05	1503
 bilk	v	欺骗	0b73295b518024ff8db96d31	B2	They tried to bilk tourists out of money.	他们企图骗取游客的钱财。	batch-05	1504
-billow	v	象巨浪般汹涌	ab287dce78ac2482c42d0706	B2	Dark clouds billow above the hills.	乌云在群山上空翻涌。	batch-05	1505
+billow	v	翻腾，滚滚涌动	ab287dce78ac2482c42d0706	B2	Dark clouds billow above the hills.	乌云在群山上空翻涌。	batch-05	1505
 billowy	adj	巨浪似的	399103b1ef2749b5495977d2	B2	Billowy curtains caught the breeze.	微风吹动了波浪般起伏的窗帘。	batch-05	1506
 biosphere	n	生物圈	e3acffadbcc6fc4fb3105404	B2	Forests are part of the biosphere.	森林是生物圈的一部分。	batch-05	1507
 biped	n	两足动物	8e4bd7d7cd86c43cf3dfea3d	B2	An ostrich is a biped.	鸵鸟是两足动物。	batch-05	1508
@@ -11840,7 +11840,7 @@ blowhard	n	吹牛大家	b7c6e98766d903ce3edfdc59	B2	Nobody trusts that blowhard.
 bludgeon	n	大头棒	965ea44df763583541dc7fd6	B2	He carried a wooden bludgeon.	他拿着一根大头木棒。	batch-05	1526
 blurb	n	推荐广告	bd682847ba2ff69a87c18871	B2	The cover blurb caught my eye.	封面的推荐语吸引了我。	batch-05	1527
 blurt	v	冲口说出	3066171cf0181f02f68bf98c	B2	I tend to blurt out my thoughts.	我常把心里话脱口而出。	batch-05	1528
-bluster	v	风狂吹	7d72279866ad1cdebf417e86	C1	We heard the wind bluster all night.	我们听了一整夜的狂风呼啸。	batch-05	1529
+bluster	v	（风）呼啸，狂吹	7d72279866ad1cdebf417e86	C1	We heard the wind bluster all night.	我们听了一整夜的狂风呼啸。	batch-05	1529
 blustering	adj	狂风大作的	e29da1e6b8b2fd4aa09a4d6b	B2	We sailed through blustering weather.	我们在狂风中航行。	batch-05	1530
 bode	v	预示	7d7df3cf5396b4f626652667	B2	Those clouds bode ill for our picnic.	那些云预示着我们的野餐可能要泡汤。	batch-05	1531
 boding	n	凶兆	bbe3733332881004720e69f6	C1	They took the eclipse as a dark boding.	他们把日食看作凶兆。	batch-05	1532
@@ -11881,7 +11881,7 @@ bricklayer	n	砌砖工人	73b248ec897d930bddf1bae8	B2	The bricklayer checked the
 brindled	adj	有斑的	93471a29e2d84706c73df725	B2	A brindled dog followed us.	一只有斑纹的狗跟着我们。	batch-05	1567
 broach	v	提出（话题）	639b6327e476b354e2248f37	B2	How should I broach the subject?	我该怎么开口提这件事？	batch-05	1568
 brocade	n	织锦	06200feda2bbc172714a9ac9	B2	The gown was made of silk brocade.	礼服用丝织锦制成。	batch-05	1569
-broil	v	烤	d38e696766d88e77d4b0c9a2	B2	Broil the peppers until tender.	把辣椒烤软。	batch-05	1570
+broil	v	（用上方热源）烤	d38e696766d88e77d4b0c9a2	B2	Broil the peppers until tender.	用上火把辣椒烤软。	batch-05	1570
 bromide	n	溴化物	fb57811cd7f1ddffb88422dc	B2	The sample contained sodium bromide.	样品中含有溴化钠。	batch-05	1571
 brooch	n	胸针	275baf29fc0cf88eb5a79bec	B2	She pinned a brooch to her coat.	她把胸针别在外套上。	batch-05	1572
 browbeat	v	威吓，逼迫	c779ad6f7c61a7e1a09b84f8	B2	They tried to browbeat him into agreeing.	他们试图威逼他答应。	batch-05	1573
@@ -12112,7 +12112,7 @@ contumacy	n	拒不服从	a01c01185252eb7110a74948	C1	The court imposed a fine fo
 contumely	n	无礼	cf464415e9bc36bc1506b052	C1	He endured public contumely in silence.	他默默忍受当众羞辱。	batch-05	1798
 conundrum	n	难题	1a4619f3a589b218ab225994	B2	We faced a curious conundrum.	我们碰到了一个奇怪的难题。	batch-05	1799
 convalesce	v	渐渐康复	c9a09dd6e45927c5734126d0	B2	She went home to convalesce.	她回家休养。	batch-05	1800
-convalescent	adj	恢复健康的	45b146a00142eff5aff2bd97	B2	The hospital has a convalescent ward.	医院设有康复病房。	batch-05	1801
+convalescent	adj	康复期的，供疗养的	45b146a00142eff5aff2bd97	B2	The hospital has a convalescent ward.	医院设有康复病房。	batch-05	1801
 convergent	adj	趋集于一点的	6f7ea25f445c543ac97c005a	C1	The rays follow convergent paths.	光线沿着相互汇聚的路径传播。	batch-05	1802
 convertible	adj	可改变的	e20015c13f4d10b1698b32c1	B2	The sofa is convertible into a bed.	沙发可以变成床。	batch-05	1803
 conviviality	n	欢宴	170602de91b68cf360eda5f9	B2	The meal ended in laughter and conviviality.	聚餐在欢声笑语中结束。	batch-05	1804
@@ -12137,7 +12137,7 @@ coterie	n	小圈子	847f4e3fd053e14814215c8e	B2	A small coterie advised the mayo
 coterminous	adj	相连的	1121a0541a9056762decd608	C1	Our property is coterminous with the park.	我们的地块与公园接壤。	batch-05	1823
 cougar	n	美洲狮	14d140875beeeb99834b8795	B2	A cougar prowled the hillside.	一只美洲狮在山坡上潜行。	batch-05	1824
 countenance	n	面容	1ef74bd8ef5dc160b059f6a4	C1	His countenance softened.	他的脸色缓和了。	batch-05	1825
-countermand	v	取消	d39ff3f1423c0ee5a61a7b56	B2	Only the captain could countermand the order.	只有船长能撤销命令。	batch-05	1826
+countermand	v	撤销（命令）	d39ff3f1423c0ee5a61a7b56	B2	Only the captain could countermand the order.	只有船长能撤销命令。	batch-05	1826
 counterpoise	v	均衡	f7fd6fd419d9c094e5b42490	C1	The weights counterpoise each other.	这些重物相互平衡。	batch-05	1827
 counterproductive	adj	使达不到预期目标的	8ab0d5b7863b3da48947de50	B2	Excessive supervision can be counterproductive.	过度监督可能适得其反。	batch-05	1828
 coup	n	政变	ac99e4ee63ece03538370e4f	B2	A coup toppled the government.	一场政变推翻了政府。	batch-05	1829
@@ -12268,7 +12268,7 @@ demented	adj	发狂的	d752a6800e5f73222b49132f	B2	The actor played a demented k
 demonstrative	adj	指示的	13559865e60005fc78e24d2c	B2	In “that house,” “that” is a demonstrative adjective.	在 that house 中，that 是指示形容词。	batch-05	1954
 demoralize	v	挫折锐气	e872586d55aadac770c11c25	B2	Repeated defeats can demoralize a team.	接连失利会挫伤全队的士气。	batch-05	1955
 demote	v	使降级	0b6b81d35922bcd68670d40e	B2	The board voted to demote him.	董事会投票决定给他降职。	batch-05	1956
-demotic	adj	人民的	86a171fa1662f443c726d0be	C1	The poet favoured demotic language.	诗人偏爱民间通俗的语言。	batch-05	1957
+demotic	adj	民众日常使用的，通俗的	86a171fa1662f443c726d0be	C1	The poet favoured demotic language.	诗人偏爱民间通俗的语言。	batch-05	1957
 demure	adj	娴静的	3093cfe70e7dee193aed6e21	B2	Her demure manner changed on stage.	一上舞台，她就变了平时娴静的模样。	batch-05	1958
 demystify	v	使非神秘化	a26523da222fe4b1fdd519b0	B2	The course aims to demystify statistics.	这门课程旨在揭开统计学的神秘面纱。	batch-05	1959
 denigrate	v	诋毁	85d2531d0edc960e533f3433	B2	Don't denigrate her achievements.	别诋毁她的成就。	batch-05	1960
@@ -12403,7 +12403,7 @@ divagate	v	离题	0552bc610af0530caf56919d	C1	The essay begins to divagate in it
 divest	v	使摆脱	702f244b998e54c5b873d0a7	C1	The judge ordered him to divest himself of the shares.	法官命令他脱手所持的股份。	batch-06	89
 divestiture	n	剥夺	78d7bf6998da8f7d0cbdaced	C1	The ruling required divestiture of voting rights.	裁决要求剥夺投票权。	batch-06	90
 doctrinaire	n	空论家	87682b464759df7dc3bfc6e6	B2	The politician was dismissed as a doctrinaire.	那名政客被斥为空论家。	batch-06	91
-dodder	v	摇摆	ad75e64e09080f082155f3fc	B2	The old man began to dodder across the room.	老人开始摇摇晃晃地穿过房间。	batch-06	92
+dodder	v	蹒跚而行	ad75e64e09080f082155f3fc	B2	The old man began to dodder across the room.	老人开始摇摇晃晃地穿过房间。	batch-06	92
 doff	v	脱	9fde462c7120aaf92e2a660b	C1	Guests were asked to doff their hats.	宾客被请脱帽。	batch-06	93
 doggerel	n	打油诗	8f89783ec5f338fcc11a316b	B2	He wrote comic doggerel for his friends.	他给朋友写滑稽的打油诗。	batch-06	94
 doggo	adv	隐秘地	af9d8fd120e11df3baf9aa57	C1	The fox lay doggo until we passed.	狐狸静静地躲着，直到我们走过。	batch-06	95
@@ -12674,7 +12674,7 @@ fetid	adj	恶臭的	3c8511b85756f3b29cf95fde	B2	A fetid smell rose from the cana
 fetus	n	胎儿	be8aaa61e6f9a365925f8dd2	B2	The illustration shows a developing fetus.	插图展示了发育中的胎儿。	batch-06	360
 fiasco	n	惨败	be85ab3387e70f511e6ece93	B2	The opening night was a fiasco.	首演之夜彻底失败了。	batch-06	361
 fiat	n	命令	63a1a873627429a9114d2841	C1	The changes were imposed by executive fiat.	这些变动通过行政命令强制推行。	batch-06	362
-fidget	v	坐卧不安	33bf2afc65c7d44522cf470b	B2	Children often fidget during long speeches.	孩子们听长篇讲话时常坐不住。	batch-06	363
+fidget	v	坐立不安，动来动去	33bf2afc65c7d44522cf470b	B2	Children often fidget during long speeches.	孩子们听长篇讲话时常坐不住。	batch-06	363
 fiend	n	魔鬼	4f25fba28f06eb55abbe5788	B2	The tale features a fire-breathing fiend.	故事里有个喷火的恶魔。	batch-06	364
 fig	n	无花果	22c03a1d6cfdf37d1fc5b38f	B1	I ate a fresh fig.	我吃了一个新鲜无花果。	batch-06	365
 figurative	adj	比喻的	d7a0a1a43439c0875dcd7cc3	B2	The expression has a figurative meaning.	这个表达有比喻义。	batch-06	366
@@ -12713,7 +12713,7 @@ fleece	n	羊毛	69d44375e72342ecd279d685	B2	The sheep had a thick fleece.	这只
 flick	n	快速的轻打	fc86d4f27d27fe3073c4a8c3	B2	A flick of her wrist sent the ball flying.	她轻轻一抖手腕，球就飞了出去。	batch-06	399
 flinch	v	畏缩	6d8dd109e25f2a18f6d19ea1	B2	I saw him flinch at the sound.	我看到他听见声音就瑟缩了一下。	batch-06	400
 flippant	adj	轻率的	8d1d805e4329c08cf4577704	B2	His flippant answer annoyed the teacher.	他轻率的回答惹恼了老师。	batch-06	401
-flit	v	掠过	10ba5ac740ad79850ed4622c	B2	Butterflies flit between the flowers.	蝴蝶在花间飞来飞去。	batch-06	402
+flit	v	轻快地飞来飞去	10ba5ac740ad79850ed4622c	B2	Butterflies flit between the flowers.	蝴蝶在花间飞来飞去。	batch-06	402
 floodgate	n	水门	9596654879895a6cb48aa68b	B2	Water rushed through the floodgate.	水冲过水闸。	batch-06	403
 floppy	adj	松软的	492ac432c3dd89967bc6bcc0	B2	The puppy has floppy ears.	小狗的耳朵软软地耷拉着。	batch-06	404
 florescence	n	开花	cbc5903af153b87ae78840e6	C1	The shrub reaches full florescence in May.	这种灌木在五月盛开。	batch-06	405
@@ -12864,7 +12864,7 @@ gripe	v	抱怨	943d2dc537c06633b4995136	B2	People gripe about parking fees.	人�
 gripping	adj	扣人心弦的	7c9b1c26091983997b9f9e9e	B2	The last chapter was gripping.	最后一章扣人心弦。	batch-06	550
 grisly	adj	可怕的	7d38df4b5d5c67e9ab667506	B2	The detective made a grisly discovery.	侦探有了一个可怕的发现。	batch-06	551
 gristle	n	软骨	159898496365372299e158e8	B2	The meat was full of gristle.	肉里全是软骨。	batch-06	552
-grotesque	adj	奇怪的	4624003b4f3ae5c9678e5cc6	B2	The mask had grotesque features.	面具上的五官很怪异。	batch-06	553
+grotesque	adj	怪诞的，奇形怪状的	4624003b4f3ae5c9678e5cc6	B2	The mask had grotesque features.	面具上的五官很怪异。	batch-06	553
 grotto	n	洞穴	e0ff951abc779c05bc2f86e5	B2	A waterfall hid the grotto.	瀑布遮住了洞穴。	batch-06	554
 grouch	v	发牢骚	d52e455967e259d3cabeb2d8	B2	He likes to grouch about the weather.	他老爱抱怨天气。	batch-06	555
 grouse	n	松鸡	f75d505282f0a44c42f9c95e	B2	A grouse hid among the heather.	一只松鸡藏在石南丛中。	batch-06	556
@@ -13160,7 +13160,7 @@ institutionalized	adj	使成惯例的	cad73f3eb181575e50cafa1a	B2	The practice g
 insubstantial	adj	脆弱的	ed61c6ce4c89b511dd502a1b	B2	The tent looked insubstantial.	帐篷看起来很不结实。	batch-06	846
 insularity	n	闭塞，狭隘	79bd784f2496d64dc99538e4	B2	Travel helped him overcome his insularity.	旅行帮助他摆脱了狭隘的眼界。	batch-06	847
 insuperable	adj	不能制胜的	5c509e7b667d36c2bf20478c	B2	The obstacles appeared insuperable.	障碍看似无法克服。	batch-06	848
-insurgent	adj	谋叛的	a682944016c4408000eb897a	B2	The insurgent forces withdrew.	叛军撤退了。	batch-06	849
+insurgent	adj	反叛的	a682944016c4408000eb897a	B2	The insurgent forces withdrew.	叛军撤退了。	batch-06	849
 insurrection	n	起义	8d6a251566ab509c89b7eb6e	B2	A failed harvest triggered an insurrection.	一次歉收引发了起义。	batch-06	850
 intangibility	n	不可触知性	fed9a7f3146d45779b6a525d	C1	The intangibility of trust makes it hard to measure.	信任是无形的，因此难以衡量。	batch-06	851
 intangible	adj	无形的	9933487e1ec2e649ff82afe4	B2	Reputation is an intangible asset.	声誉是无形资产。	batch-06	852
@@ -13170,7 +13170,7 @@ interchangeable	adj	可互换的	e3fd6ec3531ed8dafcf23128	B2	These parts are int
 interdict	v	禁止	34eb7244825519a49530c72b	C1	The court may interdict the sale.	法院可以禁止这笔交易。	batch-06	856
 interjection	n	感叹词	dc36e7b74d8445cd26ae4146	B2	“Oops” is an interjection.	英语中的 oops 是感叹词。	batch-06	857
 interlace	v	使交织	4cecc6b0bed93b11021a0fd2	B2	Interlace your fingers.	把手指交叉扣在一起。	batch-06	858
-interlock	v	(使)连结	48d728e27a6acb0212b888d2	B2	The pieces interlock securely.	这些零件紧密咬合。	batch-06	859
+interlock	v	相互扣合	48d728e27a6acb0212b888d2	B2	The pieces interlock securely.	这些零件紧密咬合。	batch-06	859
 interlocutor	n	对话者	10362f6c60f37f5ac3419ffa	C1	He listened closely to his interlocutor.	他仔细倾听对方讲话。	batch-06	860
 interlope	v	闯入	f549966c80c26e520c37bd06	C1	I had no wish to interlope in their affairs.	我无意插手他们的事务。	batch-06	861
 interloper	n	闯入者	cffa01df61f31ab7a5421c0e	B2	I felt like an interloper.	我觉得自己像个闯入者。	batch-06	862
@@ -13317,7 +13317,7 @@ lien	n	留置权	e72a9ea86549c5b4eb5ea885	C1	The bank holds a lien on the proper
 ligature	n	绳	6ddb85beecf2275b21058156	B2	A ligature secured the bundle.	一根绳子捆紧了包裹。	batch-06	1003
 ligneous	adj	似木的	25c2c5b8958d07dc812ef921	C1	The stem develops a ligneous texture.	茎逐渐呈现出木质的质感。	batch-06	1004
 liken	v	比喻	7fb32eda26ac189241421cd6	B2	Poets often liken life to a journey.	诗人常把人生比作旅程。	batch-06	1005
-limber	adj	柔软的	dde5b2dcf77790bd7f858ccd	B2	Stretching keeps her limber.	拉伸让她保持身体柔韧。	batch-06	1006
+limber	adj	柔韧的	dde5b2dcf77790bd7f858ccd	B2	Stretching keeps her limber.	拉伸让她保持身体柔韧。	batch-06	1006
 limbo	n	悬而未决的状态	2b9736fd3679e9bbf2eae68a	B2	The project remains in limbo.	项目仍悬而未决。	batch-06	1007
 limerick	n	五行打油诗	4edadc9daec2f99d6731dca3	B2	He wrote a limerick about his cat.	他为自家的猫写了首五行打油诗。	batch-06	1008
 limn	v	描写	693a0eee8b61a83a8db117e1	C1	The opening lines limn a winter landscape.	开篇几行描绘了冬日景色。	batch-06	1009
@@ -13477,7 +13477,7 @@ molar	n	臼齿	c767c69ed7b07f3cd812b1c9	B2	The dentist examined a cracked molar.
 molding	n	模制	01cf5190a0fdbecb7d922552	B2	The factory uses injection molding.	工厂采用注塑成型工艺。	batch-06	1163
 moldy	adj	发霉的	bbba33ea075373c7fc7224c4	B1	The bread went moldy.	面包发霉了。	batch-06	1164
 mollycoddle	v	溺爱	3a31f130d8cc5cf293a60105	B2	Don't mollycoddle the children.	别娇惯孩子。	batch-06	1165
-molt	v	换毛	082556ccb876c31d90416d76	B2	Birds molt at different times.	鸟类换羽的时间各不相同。	batch-06	1166
+molt	v	换毛，换羽，蜕皮	082556ccb876c31d90416d76	B2	Birds molt at different times.	鸟类换羽的时间各不相同。	batch-06	1166
 monastery	n	修道院	1da8c63fd97babb73e25378a	B2	A monastery overlooks the valley.	一座修道院俯瞰山谷。	batch-06	1167
 mongrel	n	杂种	2c5a9c34842f176c93bec115	B2	The family adopted a mongrel.	这家人收养了一只混种犬。	batch-06	1168
 monocle	n	单片眼镜	1265658c32b4295a0488a039	B2	The gentleman wore a monocle.	那位先生戴着单片眼镜。	batch-06	1169
@@ -13501,9 +13501,9 @@ morsel	n	一口	997d19a419ef21a4cc379706	B2	She ate every morsel.	她把食物�
 mortification	n	丢失面子的感觉	14a428a3bcd88325e6505aa8	B2	To my mortification, I forgot her name.	让我无地自容的是，我忘了她的名字。	batch-06	1187
 mortify	v	使受辱	9919e4717416a46771106a58	B2	Public criticism can mortify a child.	当众批评可能使孩子感到羞辱。	batch-06	1188
 mortuary	n	停尸间	de96d2361003859a1d32bf25	B2	The hospital has a mortuary.	医院设有太平间。	batch-06	1189
-motile	adj	能动的	95f76574212e269948e4be49	C1	Some bacteria are motile.	某些细菌能够自行运动。	batch-06	1190
+motile	adj	能自行运动的	95f76574212e269948e4be49	C1	Some bacteria are motile.	某些细菌能够自行运动。	batch-06	1190
 motility	n	运动性	d1fb90729565f85d94db6e3c	C1	The microscope revealed cell motility.	显微镜显示了细胞的运动性。	batch-06	1191
-motley	adj	杂色的	8b00d8a931381e8d5e0b6f86	B2	A motley crowd gathered.	各色人等聚在一起。	batch-06	1192
+motley	adj	形形色色的，混杂的	8b00d8a931381e8d5e0b6f86	B2	A motley crowd gathered.	各色人等聚在一起。	batch-06	1192
 mottle	v	使呈杂色	cf223fcf32236c28e9d7016a	B2	Light and shade mottle the path.	光影交错，小路上斑斑驳驳。	batch-06	1193
 mottled	adj	杂色的	232197a2f3fbbd970e67f40d	B2	The eggs have mottled shells.	蛋壳上有斑纹。	batch-06	1194
 mountebank	n	江湖郎中	a565d404660d4559d9106717	C1	The mountebank sold a worthless remedy.	江湖郎中兜售无用的药方。	batch-06	1195
@@ -13612,10 +13612,10 @@ obstinacy	n	倔强	6ced2d9b3a1ab892463c12eb	B2	Her obstinacy delayed the talks.	
 obstreperous	adj	吵闹的	a69dedf88c6678ac640c9213	B2	The obstreperous fans drowned out the music.	吵闹的球迷盖过了音乐声。	batch-06	1298
 obtuse	adj	钝的	6e80c9825d243dbaf108b69b	B2	An obtuse angle exceeds ninety degrees.	钝角大于九十度。	batch-06	1299
 obverse	n	(钱币、奖章等)正面	a40090236199e766ab9a8374	B2	The obverse bears a portrait.	这枚硬币的正面铸有人像。	batch-06	1300
-occidental	adj	欧美的	a5d08d3582dd2f4ff952ac5b	C1	The old catalogue labels these paintings Occidental.	旧目录把这些绘画归为西方作品。	batch-06	1301
+occidental	adj	西方的，欧美的（旧式用法）	a5d08d3582dd2f4ff952ac5b	C1	The old catalogue labels these paintings Occidental.	旧目录把这些绘画归为西方作品。	batch-06	1301
 occlude	v	使闭塞	a2cd6acf2ed6d2e9d5b97ce6	B2	A clot may occlude an artery.	血块可能堵塞动脉。	batch-06	1302
-occult	adj	神秘的	f2e3c2e8720a298a361ae72b	B2	The novel explores occult beliefs.	这部小说探讨神秘学信仰。	batch-06	1303
-octogenarian	adj	80岁到90岁(的人)的	b7de7324ed7ce4a59d68c882	B2	The octogenarian pianist still performs.	这位八十多岁的钢琴家仍在演出。	batch-06	1304
+occult	adj	神秘的，超自然的	f2e3c2e8720a298a361ae72b	B2	The novel explores occult beliefs.	这部小说探讨神秘学信仰。	batch-06	1303
+octogenarian	adj	八十至八十九岁的	b7de7324ed7ce4a59d68c882	B2	The octogenarian pianist still performs.	这位八十多岁的钢琴家仍在演出。	batch-06	1304
 ocular	adj	眼睛的	cdf99be8309f7d713ee5f78e	B2	The clinic treats ocular infections.	这家诊所治疗眼部感染。	batch-06	1305
 oddments	n	零头	ff87383dd00e0c978e6a16e8	B2	She made a quilt from oddments of fabric.	她用零碎布料做了床拼布被。	batch-06	1306
 ode	n	颂诗	6b467d67636d3b5ab31e2bb9	B2	He wrote an ode to spring.	他写了一首春天的颂诗。	batch-06	1307
@@ -13695,7 +13695,7 @@ paleontology	n	古生物学	5e843522e9b7f9b70d5682c0	B2	Dinosaur fossils drew he
 palings	n	尖木桩围栏	78f2e2e24ae660d91edfbdfb	C1	White palings enclosed the garden.	白色尖木桩围栏围住了花园。	batch-06	1381
 pall	n	棺罩	2518bc99372daecdaa04f015	C1	They draped a silk pall over the coffin.	他们在棺材上铺了一块丝质棺罩。	batch-06	1382
 palliate	v	减轻	c284333826489e2f368e783a	C1	Treatment can palliate the symptoms.	治疗可以减轻症状。	batch-06	1383
-palliative	adj	缓和的	01a02f199e8a760c671b19ea	B2	The clinic offers palliative care.	这家诊所提供缓和医疗服务。	batch-06	1384
+palliative	adj	缓解症状的，姑息性的	01a02f199e8a760c671b19ea	B2	The clinic offers palliative care.	这家诊所提供缓和医疗服务。	batch-06	1384
 pallid	adj	苍白的	9e28234d3c6b24a5fdd1c624	B2	Her face looked pallid in the moonlight.	月光下她的脸显得苍白。	batch-06	1385
 palmy	adj	棕榈的	f2570ce206d475d463faddd7	C1	We walked along a palmy shore.	我们沿着长满棕榈树的岸边散步。	batch-06	1386
 palpable	adj	可感知的	d636b063736a3223368bd47d	B2	The tension in the room was palpable.	屋里的紧张气氛明显可感。	batch-06	1387
@@ -13716,7 +13716,7 @@ parable	n	寓言	cc942358d1e63414b174dd41	B2	The teacher told a parable about ki
 parabola	n	抛物线	b6ec7abf0e20a02db02520b9	B2	The graph of this equation is a parabola.	这个方程的图像是抛物线。	batch-06	1402
 paragon	n	杰出典范	ada53712975d82e9392ef62b	C1	Everyone considered him a paragon of virtue.	人人都把他视为美德的典范。	batch-06	1403
 parallelism	n	平行	3dd92ed35fd0f04f3f3cbf44	C1	The engineer checked the parallelism of the rails.	工程师检查了两条钢轨的平行度。	batch-06	1404
-paranoid	adj	(似)患妄想狂的	0fc087ade2679c2cb5c8c6d5	C1	The doctor noted signs of paranoid thinking.	医生注意到有妄想性思维的迹象。	batch-06	1405
+paranoid	adj	多疑的，有被害妄想的	0fc087ade2679c2cb5c8c6d5	C1	The doctor noted signs of paranoid thinking.	医生注意到有妄想性思维的迹象。	batch-06	1405
 pare	v	剥	01fc35b12516672385e21473	B2	Pare the apples before slicing them.	苹果先削皮再切片。	batch-06	1406
 pariah	n	被社会排斥的人	e6f60c3a70554a9d471347d2	B2	The scandal made him a social pariah.	丑闻让他遭到社会排斥。	batch-06	1407
 parity	n	同等	ff057b4bdc215353b71403a1	B2	Nurses demanded pay parity with their peers.	护士们要求与同行同酬。	batch-06	1408
@@ -13820,7 +13820,7 @@ philistine	n	庸人	03b2172ed995722328ef007c	C1	He called me a philistine for di
 phoenix	n	凤凰	02305de1091b45a62b206f0d	B2	The phoenix rose from the ashes.	凤凰在灰烬中重生。	batch-06	1506
 phony	adj	假的，冒充的	2922b60e24202b51454aaa68	B2	He gave the clerk a phony address.	他给了办事员一个假地址。	batch-06	1507
 piazza	n	广场	e438ad2cffb3400681e446c1	B2	Cafés line the piazza.	广场边开满咖啡馆。	batch-06	1508
-pictorial	adj	绘画的	e133fcb842a9570943f313e9	B2	The book offers a pictorial history of flight.	这本书用图画讲述飞行史。	batch-06	1509
+pictorial	adj	用图画展示的	e133fcb842a9570943f313e9	B2	The book offers a pictorial history of flight.	这本书用图画讲述飞行史。	batch-06	1509
 piddling	adj	不重要的	0c1297313b86a6d650ae8913	B2	Why argue over such a piddling detail?	何必为这么个小细节争吵？	batch-06	1510
 piebald	adj	花斑的	7ea0dad1cc36593965b3465d	B2	A piebald pony grazed nearby.	一匹花斑小马在附近吃草。	batch-06	1511
 pied	adj	斑驳的	8b4e0021440210e7be010a23	B2	A pied bird perched on the gate.	一只羽色斑驳的鸟停在大门上。	batch-06	1512
@@ -13893,7 +13893,7 @@ potentiate	v	加强	927d95de33090d99cb7f118a	C1	These factors can potentiate the
 potpourri	n	混合物	d87f14a08cbc374b84946c8f	B2	The concert offered a potpourri of musical styles.	音乐会融合了多种音乐风格。	batch-06	1579
 pout	n	撅嘴	087ef317e15764134aff025f	B2	Her smile turned into a pout.	她收起笑容，撅起了嘴。	batch-06	1580
 prance	n	(马)腾跃	30544865e9a32f53666f0105	C1	The stallion’s lively prance delighted the crowd.	公马欢快的腾跃逗乐了观众。	batch-06	1581
-prank	n	开玩笑	46cebfef7133b2be4e9d8dad	B2	Someone hid my shoes as a prank.	有人恶作剧，把我的鞋藏了起来。	batch-06	1582
+prank	n	恶作剧，玩笑	46cebfef7133b2be4e9d8dad	B2	Someone hid my shoes as a prank.	有人恶作剧，把我的鞋藏了起来。	batch-06	1582
 preamble	n	引言	96a40819acce91df1fb4457d	B2	The preamble explains the treaty’s purpose.	序言说明了条约的目的。	batch-06	1583
 precept	n	规诫	ffd82544368c6a50388a4150	C1	Honesty was his guiding precept.	诚实是他奉行的准则。	batch-06	1584
 precipitant	adj	突如其来的	874a775712ad84cd70a3d8cb	C1	A precipitant decline in sales alarmed investors.	销量骤降使投资者感到不安。	batch-06	1585
@@ -14050,12 +14050,12 @@ rasp	n	粗锉刀	40319ad573bc15df08351f50	B2	Use a rasp to shape the wood.	用�
 raspy	adj	刺耳的	3555e58577c8cacbd8f548eb	B2	A raspy laugh came from the back row.	后排传来刺耳的笑声。	batch-06	1736
 ratification	n	批准	f7ebef758865121779dd41d0	B2	The treaty awaits ratification by parliament.	条约有待议会批准。	batch-06	1737
 ratiocination	n	推理	1b9be87344ec060774f6960a	C1	The detective solved the case through careful ratiocination.	侦探通过缜密推理破了案。	batch-06	1738
-ravel	v	使纠缠	c4d22cf7940c7153dca25b20	C1	Loose threads can ravel into knots.	松散的线头可能缠绕打结。	batch-06	1739
+ravel	v	（使）缠结	c4d22cf7940c7153dca25b20	C1	Loose threads can ravel into knots.	松散的线头可能缠绕打结。	batch-06	1739
 ravishing	adj	引人入胜的	0a45d41ba733f32617b73bdc	B2	We enjoyed a ravishing view of the bay.	我们欣赏了令人陶醉的海湾美景。	batch-06	1740
 reactant	n	反应物	2db39cd83fb512ffc9e4a356	B2	Oxygen is a reactant in this equation.	氧气是这个方程式中的一种反应物。	batch-06	1741
 reactionary	n	反动分子	864cdda201a2656134c8164a	B2	His opponents called him a reactionary.	对手称他为反动分子。	batch-06	1742
 reagent	n	试剂	dffc61727871b35d99eb4424	B2	The blue reagent stained my sleeve.	蓝色试剂弄脏了我的衣袖。	batch-06	1743
-realign	v	vi. 重新排列	e2849c9e6b3e238d8bb94d14	B2	We need to realign the wheels.	我们需要重新校准车轮的位置。	batch-06	1744
+realign	v	重新对齐，校准	e2849c9e6b3e238d8bb94d14	B2	We need to realign the wheels.	我们需要重新校准车轮的位置。	batch-06	1744
 ream	n	令	259845b0a10344b8aacf33f7	B2	I ordered a ream of paper.	我订了一令纸。	batch-06	1745
 reaper	n	收割者	445ff4b66deba63da522bb76	B2	The reaper paused to sharpen his sickle.	收割者停下来磨镰刀。	batch-06	1746
 rebarbative	adj	厌烦的	3053716d32288842599d59f1	C1	His rebarbative manner drove clients away.	他令人厌烦的态度赶走了客户。	batch-06	1747
@@ -14124,7 +14124,7 @@ reprehend	v	申斥	0c8cccf595dcf60aaab5e63a	C1	The council voted to reprehend th
 reprehensible	adj	应斥责的	fcbd95d35877e6722bd5429f	B2	Concealing the evidence was reprehensible.	隐瞒证据应受谴责。	batch-06	1810
 repressed	adj	被镇压的	5d1fd1438b5345dff8914e73	B2	The repressed uprising inspired later protests.	那场遭镇压的起义激发了后来的抗议。	batch-06	1811
 reprieve	n	缓刑	c2c00d5cbd06a36e1679f25b	B2	The prisoner received a last-minute reprieve.	囚犯在最后一刻获准暂缓行刑。	batch-06	1812
-reprimand	n	谴责，非难	ef090a91fee8c324aff6a8db	B2	His misconduct earned him a written reprimand.	他因行为不当受到书面训斥。	batch-06	1813
+reprimand	n	正式训斥，申斥	ef090a91fee8c324aff6a8db	B2	His misconduct earned him a written reprimand.	他因行为不当受到书面训斥。	batch-06	1813
 reprisal	n	报复	3bfd0c45ea2333e47027cf1c	B2	Witnesses stayed silent for fear of reprisal.	证人害怕报复，保持沉默。	batch-06	1814
 reprise	v	重演	893e936755f7bdac48972513	B2	She will reprise her role as queen.	她将再次扮演王后。	batch-06	1815
 reprobate	n	堕落的人	54f4be1b19b61821c13335ca	C1	The novel’s hero is a charming reprobate.	小说主人公是个迷人的浪荡子。	batch-06	1816
@@ -14258,10 +14258,10 @@ scads	n	很多	56a1f10c2cb647336e982dc5	B2	We have scads of time before dinner.	
 scaffold	n	脚手架	16a2273b9fa23ae0454c172f	B2	A painter stood on the scaffold.	油漆工站在脚手架上。	batch-06	1944
 scald	n	烫伤	a6675817c45d7024b4bea5ed	B2	Hot steam left a scald on his arm.	热蒸汽在他手臂上留下了一处烫伤。	batch-06	1945
 scalding	adj	滚烫的	76d17e764d4604a563287c0e	B2	The soup was still scalding hot.	汤还滚烫。	batch-06	1946
-scamper	v	奔跑	f496f1e8dc5add2167f080b2	B2	I watched two squirrels scamper up a tree.	我看着两只松鼠飞快地爬上树。	batch-06	1947
+scamper	v	轻快地奔跑	f496f1e8dc5add2167f080b2	B2	I watched two squirrels scamper up a tree.	我看着两只松鼠飞快地爬上树。	batch-06	1947
 scarp	n	悬崖	0a6a793b6f9c6386ec11ffff	C1	The path follows the edge of a steep scarp.	小路沿着陡崖边缘延伸。	batch-06	1948
 scathing	adj	严厉的	af9fe464e65a433c5879c8b7	B2	The play received a scathing review.	这部戏遭到严厉批评。	batch-06	1949
-schematic	adj	概要的	b58a02a8878f160f903de8ae	B2	A schematic diagram shows the main parts.	示意图展示了主要部件。	batch-06	1950
+schematic	adj	图示的，简明示意的	b58a02a8878f160f903de8ae	B2	A schematic diagram shows the main parts.	示意图展示了主要部件。	batch-06	1950
 schematize	v	把……图式化	066de3566752c32fa1e2337a	C1	Can you schematize the process on one page?	你能用一页图表展示这个过程吗？	batch-06	1951
 scintillate	v	发出火花	964ee1ee0cae5f770c908735	C1	Sparks scintillate above the fire.	火焰上方火星闪烁。	batch-06	1952
 scion	n	接穗	483c861aee5d11107259f06d	C1	The gardener grafted a scion onto the rootstock.	园丁把接穗嫁接到砧木上。	batch-06	1953
@@ -14337,12 +14337,12 @@ shiftiness	n	鬼鬼祟祟的神态	f362712d21d1c9380bda8b43	C1	His shiftiness ar
 shiftless	adj	偷懒的	d962a1a37c70e6235f33412f	B2	His shiftless cousin avoided work.	他懒惰的表弟逃避干活。	batch-07	23
 shipshape	adj	整洁干净的	cb3b42a42bc01dabe123b308	B2	The crew kept the cabin shipshape.	船员们把船舱收拾得井井有条。	batch-07	24
 shirk	v	逃避	5145a92beca214b825455a99	B2	We cannot shirk our responsibilities.	我们不能逃避责任。	batch-07	25
-shoddy	adj	以次充好的	98e3329efb41875004d947c1	B2	The store sold shoddy goods at premium prices.	这家店以次充好，高价出售劣质商品。	batch-07	26
+shoddy	adj	劣质的，粗制滥造的	98e3329efb41875004d947c1	B2	The store sold shoddy goods at premium prices.	这家店高价出售劣质商品。	batch-07	26
 shoplift	v	在商店行窃	41b31187dac7b0949b799d57	B2	His friends dared him to shoplift.	朋友们激他去商店偷东西。	batch-07	27
 shopworn	adj	陈旧的	f2ae104cb8581bf221291c8b	B2	The speech recycled shopworn slogans.	演讲重复着陈旧的口号。	batch-07	28
 showy	adj	艳丽的	4a3d0957de27a40cb08f5138	B2	Showy flowers attract butterflies.	艳丽的花朵吸引蝴蝶。	batch-07	29
 shroud	n	尸衣	0bbbf175dd4c084cd6ba7210	B2	They wrapped the body in a linen shroud.	他们用亚麻寿衣包裹遗体。	batch-07	30
-shuck	n	壳	f6de52495ddc8b6f8eea5b98	B2	Peel the green shuck off the corn.	把玉米外面的绿皮剥掉。	batch-07	31
+shuck	n	外皮，苞叶	f6de52495ddc8b6f8eea5b98	B2	Peel the green shuck off the corn.	把玉米外面的绿色苞叶剥掉。	batch-07	31
 shudder	n	战栗	8bd0ca505ac876381b9766f7	B2	A shudder ran through me.	我浑身一颤。	batch-07	32
 shunt	v	使转轨	cb4b60e95d04f28a61e62622	B2	Workers shunt freight cars onto a siding.	工人们把货车车厢调到侧轨上。	batch-07	33
 sibilant	adj	咝咝作声的	53c63ae6c4b86701a78a6ed5	C1	A sibilant hiss came from the pipe.	管子里传来咝咝声。	batch-07	34
@@ -14354,7 +14354,7 @@ sidesplitting	adj	令人捧腹大笑的	8ff5b8ff5620ed54eb387012	B2	The comedy h
 sidle	v	横着走	871dde931a2f55ed43b9f44e	B2	I had to sidle between the tables.	我得侧着身子从桌子之间穿过。	batch-07	40
 signatory	n	协议的签署者	c377556613c040b9ade400e0	B2	Each signatory received a copy of the agreement.	每位签署人都收到了一份协议副本。	batch-07	41
 sill	n	窗台	c9f9e428e1469c8526e1f709	B2	A pot of basil sat on the window sill.	窗台上摆着一盆罗勒。	batch-07	42
-simian	adj	类人猿的	d85aededd6e79b22a3417dfe	C1	The carving shows a face with simian features.	雕刻展现了一张带有猿类特征的脸。	batch-07	43
+simian	adj	猴或猿的，像猿猴的	d85aededd6e79b22a3417dfe	C1	The carving shows a face with simian features.	雕刻展现了一张带有猿类特征的脸。	batch-07	43
 simile	n	明喻	67b09289a2fffe4d440506d7	B2	“As light as a feather” is a simile.	轻如羽毛是一种明喻。	batch-07	44
 simper	n	假笑	b5dbda07bbf08911a5b81ef3	C1	She greeted the compliment with a simper.	她听到恭维便装模作样地笑了笑。	batch-07	45
 simpleton	n	笨蛋	50570daab57b6e51a958616c	B2	Only a simpleton would trust that trickster.	只有傻瓜才会相信那个骗子。	batch-07	46
@@ -14369,7 +14369,7 @@ skewer	n	串肉棒	a4d446640c2caed117ed5f56	B2	Thread the meat onto a skewer.	�
 skiff	n	小艇	5b5bc28bb027b34c95f83beb	B2	We rowed a skiff across the lake.	我们划着小艇过湖。	batch-07	55
 skillet	n	长柄浅锅	1862fbb406bacad15fdce815	B2	Fry the onions in a skillet.	用长柄浅锅煎洋葱。	batch-07	56
 skinflint	n	吝啬鬼	e99609cba3912e848bc6b806	B2	The skinflint refused to tip the waiter.	那个吝啬鬼不肯给服务员小费。	batch-07	57
-skirmish	n	前哨战	45013ef9ce8c29c3127049e8	B2	A brief skirmish preceded the battle.	大战之前发生了一场短暂的前哨战。	batch-07	58
+skirmish	n	小规模冲突，短暂交战	45013ef9ce8c29c3127049e8	B2	A brief skirmish preceded the battle.	大战之前发生了一场短暂的前哨战。	batch-07	58
 skit	n	小喜剧	c03fdeb4fe17c109709f5d25	B2	The students performed a comic skit.	学生们演了个喜剧小品。	batch-07	59
 skittish	adj	易惊的	5126e91c368603cfdb34f281	B2	The skittish mare jumped at every sound.	那匹易受惊的母马一有动静就跳起来。	batch-07	60
 skullduggery	n	欺骗	2bf37a460df77b124c4b5f08	C1	Voters suspected political skullduggery.	选民怀疑有人在政治上弄虚作假。	batch-07	61
@@ -14384,7 +14384,7 @@ sledgehammer	n	大锤	09b7e69876e60f1d2dc7824d	B2	A sledgehammer broke the concr
 sleigh	n	雪撬	fbb100907ea0cd42f8edd027	B2	Two horses drew the sleigh.	两匹马拉着雪橇。	batch-07	70
 sleight	n	技巧	574d104fdefcc6384940caaf	B2	The trick relies on sleight of hand.	这个戏法靠的是巧妙的手法。	batch-07	71
 slew	n	大量	b0cb4a5ac916266bc2f12650	B2	The change triggered a slew of complaints.	这项变动引发了大量投诉。	batch-07	72
-slick	adj	光滑的	01506144590778a16977fd12	B2	Rain made the steps slick.	雨水让台阶变得很滑。	batch-07	73
+slick	adj	湿滑的，光滑的	01506144590778a16977fd12	B2	Rain made the steps slick.	雨水让台阶变得很滑。	batch-07	73
 sling	n	投石器	42f419f609fc43237dcb8743	B2	A leather sling lay beside the stones.	石头旁放着一个皮制投石器。	batch-07	74
 slippage	n	滑移	c013dc2ce2e6596add4145b6	B2	The rubber mat prevents slippage.	橡胶垫可以防止滑移。	batch-07	75
 slipshod	adj	马虎的	2ff7c8b37615c772e9505767	B2	Slipshod bookkeeping caused costly errors.	马虎的记账造成了代价高昂的错误。	batch-07	76
@@ -14402,7 +14402,7 @@ slurp	v	出声地吃(或喝)	0f12b49f17cb6d61e1a31e03	B2	I could hear him slurp 
 smarmy	adj	虚情假意的	c5b41c06c2f7c1017d872c03	B2	The salesman gave a smarmy smile.	销售员露出虚情假意的笑容。	batch-07	88
 smattering	n	肤浅的知识	8a9f625222c0a985e5801df7	B2	I know only a smattering of Italian.	我只懂一点意大利语。	batch-07	89
 smirch	v	沾污	4d7ef0cb470b5cc6b54f664f	C1	False accusations can smirch a reputation.	不实指控会玷污名誉。	batch-07	90
-smirk	v	傻笑，假笑	b621ade12c6bdae7b74f9943	B2	He tried to smirk for the camera.	他试着对镜头挤出一丝假笑。	batch-07	91
+smirk	v	得意地笑，坏笑	b621ade12c6bdae7b74f9943	B2	I saw him smirk when his rival missed the shot.	对手投篮没进时，我看见他得意地笑了。	batch-07	91
 smudge	n	污点	5297fc6774da65bc1329793e	B2	There’s an ink smudge on the envelope.	信封上有块墨渍。	batch-07	92
 snappish	adj	要咬人的	17321690f89e8535d4fb8ca1	B2	The snappish dog bared its teeth.	那条爱咬人的狗龇着牙。	batch-07	93
 snappy	adj	厉声说话的	cd12761340961ce045f57d8e	B2	His snappy reply startled me.	他厉声回答，吓了我一跳。	batch-07	94
@@ -14427,7 +14427,7 @@ somnolent	adj	想睡的	95500f61a3c80174ba77b2c3	C1	The warm bus made me somnole
 sonata	n	奏鸣曲	82984d6840d07bd4d6a1d798	B2	She practiced a piano sonata.	她练习了一首钢琴奏鸣曲。	batch-07	113
 sonnet	n	十四行诗	e942a864979f0c3ca685a575	B2	A sonnet has fourteen lines.	十四行诗有十四行。	batch-07	114
 sonorous	adj	声音浑厚的	f0fbb23ebf12a851f2bc2841	B2	His sonorous voice suited the role.	他浑厚的嗓音很适合这个角色。	batch-07	115
-soot	n	煤烟	10e6eaf19519edadf823d6a1	B2	Black soot coated the chimney.	烟囱里积满了黑色煤烟灰。	batch-07	116
+soot	n	烟灰，煤烟灰	10e6eaf19519edadf823d6a1	B2	Black soot coated the chimney.	烟囱里积满了黑色煤烟灰。	batch-07	116
 sop	v	吸干，吸去	241b0b149792ab610ed847a6	B2	Use bread to sop up the gravy.	用面包吸干肉汁。	batch-07	117
 sophism	n	诡辩	6e6858ab3f2595567efdbb1d	C1	The apparent proof was a clever sophism.	这个看似成立的证明其实是巧妙的诡辩。	batch-07	118
 sophistry	n	诡辩	8f2632cf57c742080d58102a	C1	No amount of sophistry can hide the facts.	再多诡辩也掩盖不了事实。	batch-07	119
@@ -14437,7 +14437,7 @@ sorcery	n	巫术	7f29a7398be6d3abeb8bfd14	B2	Villagers accused him of sorcery.	�
 sordid	adj	肮脏的	dea31203454d624fe450c9c3	B2	They rented a sordid basement room.	他们租了间脏兮兮的地下室。	batch-07	123
 souse	v	腌制	8479d8af7ac970489c813ee2	C1	Some cooks souse herring in vinegar.	有些厨师用醋腌鲱鱼。	batch-07	124
 spackle	n	墙面修补膏	d2387cf9811fbb34ab7f7fc5	B2	I filled the nail holes with spackle before painting.	刷漆前我用墙面修补膏填平了钉孔。	batch-07	125
-spank	v	打	0e9b692ea5a2fcb138b83499	B2	He threatened to spank the boy.	他威胁要打那个男孩的屁股。	batch-07	126
+spank	v	打屁股	0e9b692ea5a2fcb138b83499	B2	He threatened to spank the boy.	他威胁要打那个男孩的屁股。	batch-07	126
 sparing	adj	节约的	01adeb7b577e0d5bb5f46a97	B2	Be sparing with the oil.	用油要节省。	batch-07	127
 sparring	n	对打	1e3ed144879878ca61cd9bf0	B2	The boxers began sparring after lunch.	拳击手午饭后开始对练。	batch-07	128
 spartan	adj	简朴的	83319cbab28aca5778e4e207	B2	Our spartan lodging contained only two beds.	我们简朴的住处只有两张床。	batch-07	129
@@ -14456,7 +14456,7 @@ spindly	adj	细长的	07cc997645b218f2081bdf3e	B2	The table stood on spindly leg
 spire	n	尖塔	a4f01f4e6ca9434740bbc0e2	B2	The cathedral spire dominates the skyline.	大教堂尖塔在天际线上格外醒目。	batch-07	142
 splashy	adj	引人注目的	1fbdccc66433cb7e2f3b6228	B2	A splashy ad announced the opening.	一则醒目的广告宣布了开业消息。	batch-07	143
 splint	n	夹板	21474648b5ae9cf224b90c06	B2	The nurse checked the splint on my wrist.	护士检查了我手腕上的夹板。	batch-07	144
-splurge	v	挥霍	c931a5d11ce4714001079eba	B2	We decided to splurge on a fancy dinner.	我们决定奢侈一回，吃顿大餐。	batch-07	145
+splurge	v	大手大脚地花钱，特意奢侈一回	c931a5d11ce4714001079eba	B2	We decided to splurge on a fancy dinner.	我们决定奢侈一回，吃顿大餐。	batch-07	145
 spoke	n	轮辐	e7e8b7131cbdb839f64c06ce	B2	A spoke broke on my front wheel.	我的前轮断了一根辐条。	batch-07	146
 spongy	adj	海绵状的	daca33aeeb34016c3815b68d	B2	The moss felt spongy underfoot.	苔藓踩上去像海绵一样软。	batch-07	147
 spoof	n	幽默的讽刺诗文	57e7e7ff003fb5ee0e8f1d4e	B2	He wrote a spoof of a famous poem.	他戏仿一首名诗写了篇讽刺作品。	batch-07	148
@@ -14473,7 +14473,7 @@ spurn	v	摒弃	1056037d31ba102262d2cb72	B2	They chose to spurn material comforts
 squalid	adj	污秽的	e6807507bce123ee7349987a	B2	Workers slept in squalid quarters.	工人们睡在肮脏的宿舍里。	batch-07	159
 squalor	n	肮脏	fa1ab390ae3dea16186beca1	B2	The documentary exposed the squalor of the camps.	纪录片揭露了营地的脏乱。	batch-07	160
 squeamish	adj	易呕吐的	fa29b694236c1dcdb3b5efed	B2	I get squeamish at the sight of blood.	我一看见血就想吐。	batch-07	161
-squelch	n	嘎吱声	48167d4c193f40ceb84885ff	B2	My boots made a squelch in the mud.	我的靴子踩在泥里嘎吱响。	batch-07	162
+squelch	n	踩在湿软处的噗叽声	48167d4c193f40ceb84885ff	B2	My boots made a squelch in the mud.	我的靴子踩进泥里，发出噗叽一声。	batch-07	162
 squint	v	眯眼看	dbb08d62c0a44fdd5444abb0	B2	I had to squint in the sunlight.	阳光下我得眯着眼看。	batch-07	163
 staccato	adj	断奏的	6e31f8c014e9c29700828665	B2	Play these staccato notes lightly.	轻轻弹奏这些断音。	batch-07	164
 stagy	adj	戏剧的	031ba38f91712227c3545a06	B2	The production had a deliberately stagy quality.	这出剧刻意营造了舞台感。	batch-07	165
@@ -14550,7 +14550,7 @@ supercilious	adj	傲慢的	97197be84dcd026beb248f5e	C1	He gave the waiter a supe
 superficiality	n	肤浅	ef38f26f6f97b5f673ac7c7a	C1	Reviewers criticized the superficiality of the analysis.	评论者批评分析过于肤浅。	batch-07	236
 superfluity	n	多余	f90bfe5ca82e7bf19a9c10e6	C1	The editor removed a superfluity of adjectives.	编辑删去了多余的形容词。	batch-07	237
 superimpose	v	把(一物)放在另一物的上面	31d755b8faedf70485a538ee	B2	Superimpose the new map on the old one.	把新地图叠在旧地图上。	batch-07	238
-superlative	adj	最上的	1150e6f772a11900b31c5937	B2	The restaurant offers superlative service.	这家餐厅提供一流服务。	batch-07	239
+superlative	adj	极好的，最出色的	1150e6f772a11900b31c5937	B2	The restaurant offers superlative service.	这家餐厅提供一流服务。	batch-07	239
 supernova	n	超新星	f3054712c829dd0204a4d04c	B2	Astronomers spotted a distant supernova.	天文学家发现了一颗遥远的超新星。	batch-07	240
 supine	adj	仰卧的	c92408382ca19fda72b5936c	C1	The patient lay supine on the bed.	病人仰卧在床上。	batch-07	241
 suppliant	adj	恳求的	73e3d2aca0e106646777dcc5	C1	She raised her hands in a suppliant gesture.	她举起双手做出恳求的姿势。	batch-07	242
@@ -14565,7 +14565,7 @@ surveyor	n	测量员	8fe76eb2bc8578c62ce7eca6	B2	The surveyor marked the propert
 susceptibility	n	敏感性	89692d7ba9274788bf57eafb	C1	The test measures susceptibility to heat.	这项测试测量对热的敏感性。	batch-07	251
 suture	n	缝合	9e1cfbee7cf37720fd4c8051	C1	The surgeon completed the suture of the wound.	外科医生完成了伤口缝合。	batch-07	252
 svelte	adj	苗条的	d7b9bce1200be33d2623bc90	B2	The dancer had a svelte figure.	舞者身材苗条。	batch-07	253
-swagger	n	大摇大摆	8acb9012d716fda9089b6ede	B2	He walked in with a swagger.	他大摇大摆地走了进来。	batch-07	254
+swagger	n	大摇大摆的步态	8acb9012d716fda9089b6ede	B2	He walked in with a swagger.	他大摇大摆地走了进来。	batch-07	254
 swank	v	出风头	6bdd0928a2f5840a99fc5605	B2	He likes to swank about his new car.	他喜欢炫耀自己的新车。	batch-07	255
 swarthy	adj	黑黝黝的	dac4a6ec291d20981bd74933	B2	The portrait shows a man with a swarthy complexion.	肖像画中男子肤色黝黑。	batch-07	256
 sweltering	adj	闷热的	74cada481dffa5612a6c0740	B2	The train was sweltering by noon.	中午时车厢里闷热难耐。	batch-07	257
@@ -14809,7 +14809,7 @@ vagrancy	n	漂泊	98d5915736492efbce78b9a7	C1	Years of vagrancy had worn him dow
 vagrant	n	流浪汉	5442e9d8474315af3a92a3fc	B2	The shelter offered a vagrant a bed.	收容所给一名流浪汉提供了床位。	batch-07	495
 valediction	n	告别	0fca4b3b9cd67eb45aa7ad6c	C1	She whispered a final valediction.	她轻声作了最后的告别。	batch-07	496
 valedictory	adj	告别的	0b08b7b80faf6334daf9ecc9	B2	The retiring dean gave a valedictory address.	即将退休的院长发表了告别演说。	batch-07	497
-valetudinarian	adj	有病的	0a9530f28b537671ea3a843a	C1	Her valetudinarian uncle rarely left his sickroom.	她体弱多病的叔叔很少离开病房。	batch-07	498
+valetudinarian	adj	体弱多病的	0a9530f28b537671ea3a843a	C1	Her valetudinarian uncle rarely left his sickroom.	她体弱多病的叔叔很少离开病房。	batch-07	498
 valorous	adj	勇敢的	b53a11f45763fb4c0b3427f8	C1	The medal honored a valorous rescue.	这枚奖章表彰了一次英勇的救援。	batch-07	499
 vampire	n	吸血鬼	610299a054c968504587d597	B2	The vampire vanished at sunrise.	吸血鬼在日出时消失了。	batch-07	500
 vandalism	n	破坏他人财产的行为	aaa766d489c340aad831386e	B2	The broken windows were the result of vandalism.	窗户是被人故意砸坏的。	batch-07	501
@@ -14902,7 +14902,7 @@ wallow	v	打滚	1ec94e9162030bed0cd7bc57	B2	Pigs wallow in mud to cool down.	猪
 walrus	n	海象	8a0cba19941686cbd0cefb45	B2	The walrus rested on the ice.	海象在冰上休息。	batch-07	588
 wanderlust	n	漫游癖	c5afa676b4b624a012a44dca	B2	Reading atlases sparked my wanderlust.	阅读地图集激起了我四处旅行的渴望。	batch-07	589
 wangle	v	用计获得	9e6bfb9f1f71301b04091ea2	B2	She managed to wangle a backstage pass.	她想方设法弄到了后台通行证。	batch-07	590
-wanton	adj	恶意的	ea62760dcd10f1bdd510a3b7	B2	The police condemned the wanton destruction.	警方谴责了这种恶意破坏。	batch-07	591
+wanton	adj	肆意的，无端的	ea62760dcd10f1bdd510a3b7	B2	The police condemned the wanton destruction.	警方谴责了这种肆意破坏行为。	batch-07	591
 warble	n	用颤音唱的歌	5ea2213ba26bc2e667a3800a	B2	A bird’s warble woke us.	鸟儿婉转的歌声唤醒了我们。	batch-07	592
 warmonger	n	战争贩子	53151a122256ef4d9095665d	B2	Opponents denounced the minister as a warmonger.	反对者谴责这名部长是战争贩子。	batch-07	593
 warranted	adj	有正当理由的	240ab222dd492bac447f7e5d	B2	Her caution was fully warranted.	她的谨慎完全有道理。	batch-07	594
@@ -14935,12 +14935,12 @@ wince	v	因疼痛或尴尬而皱眉	b1b50ec24f1ee5f8b462a841	B2	The sharp pain m
 windbag	n	空话连篇的人	840f1872078d86df4fde65ad	B2	That windbag talked for hours without making a point.	那个满嘴空话的人讲了几个钟头也没说到点上。	batch-07	621
 windfall	n	横财	d47f1b03fcbdd4f49d233ae6	B2	An unexpected inheritance brought a windfall.	意外继承的遗产带来了一笔横财。	batch-07	622
 winkle	n	滨螺	34194404af5f81125eb1cf4a	B2	A winkle clung to the wet rock.	一只滨螺附在湿岩石上。	batch-07	623
-winnow	v	簸	09683d4d156ebb74109743e2	B2	Farmers winnow grain in the breeze.	农民借微风簸谷。	batch-07	624
+winnow	v	簸谷，扬去糠秕	09683d4d156ebb74109743e2	B2	Farmers winnow grain in the breeze.	农民借微风簸谷。	batch-07	624
 winsome	adj	迷人的	5439e1b6c284ca3b9011d72f	B2	Her winsome smile charmed the judges.	她迷人的微笑打动了评委。	batch-07	625
 wiretap	v	搭线窃听	98f72766b5cd3e229d7e782a	B2	The court denied permission to wiretap his phone.	法院拒绝批准窃听他的电话。	batch-07	626
 witticism	n	妙语	bcfa9e5f9186fdcbf1c60041	B2	His witticism eased the tension.	他的妙语缓和了紧张气氛。	batch-07	627
 wizardry	n	巫术	08d6a986709f99b123da8b90	B2	The tale is full of wizardry.	这个故事充满了巫术。	batch-07	628
-wizen	v	vi. (使)枯萎	e5a2e0911236d89c82b64ab2	C1	Dry winds can wizen fruit on the vine.	干风能让藤上的果实干瘪。	batch-07	629
+wizen	v	（使）干瘪，皱缩	e5a2e0911236d89c82b64ab2	C1	Dry winds can wizen fruit on the vine.	干风能让藤上的果实干瘪。	batch-07	629
 wizened	adj	干枯的	4ffbe5c777bbd4b19574c5fc	B2	A wizened apple lay in the bowl.	碗里放着一个干瘪的苹果。	batch-07	630
 wobble	n	摆动	668782ac8b216618c891b366	B2	I noticed a wobble in the front wheel.	我注意到前轮有点晃动。	batch-07	631
 wont	n	习惯	5b357fc150e272320f6cb178	C1	As was her wont, she rose before dawn.	她照例在黎明前起床。	batch-07	632
@@ -14952,7 +14952,7 @@ writ	n	令状	532904276d7da8e0f0189bf9	C1	The judge issued a writ.	法官签发�
 xenophobe	n	排外者	432d7216306fe93109a5ad9e	B2	The novel portrays the landlord as a xenophobe.	小说把房东描绘成一个仇外者。	batch-07	638
 xenophobia	n	无端畏惧和憎恨外国人/陌生人	be0e4eeaeb171d3496a920de	B2	The campaign challenges xenophobia in schools.	这场活动反对校园里的仇外心理。	batch-07	639
 xerophyte	n	旱生植物	49bfc853995c90441f1fb21f	C1	A cactus is a familiar xerophyte.	仙人掌是常见的旱生植物。	batch-07	640
-yaw	v	(船)偏荡	a9dc9370413d2a67fcf19e01	C1	The crosswind made the boat yaw.	侧风使船偏离了航向。	batch-07	641
+yaw	v	（船等）偏航，偏转	a9dc9370413d2a67fcf19e01	C1	The crosswind made the boat yaw.	侧风使船偏离了航向。	batch-07	641
 yeoman	n	自由民	a852e04d39cb7cc4cb449cb5	C1	The yeoman farmed his own land.	那位自由民耕种自己的土地。	batch-07	642
 yokel	n	(贬)乡巴佬	273d24c5bc16431e0826bf9d	B2	Calling a villager a yokel is insulting.	称村民为乡巴佬是一种侮辱。	batch-07	643
 zealotry	n	过度热心	c2af293a502d2818bffea338	C1	His zealotry left no room for compromise.	他的狂热让妥协变得不可能。	batch-07	644

@@ -1,6 +1,7 @@
 import { DatabaseSync } from "node:sqlite";
 import path from "node:path";
 import fs from "node:fs";
+import english from "./sense-english.json";
 import { learningContent } from "./learning-content";
 
 type Content = {word:string; zh:string; legacy:string; flags:string; extra:string};
@@ -39,9 +40,17 @@ export function publicExamples(word:string){
     WHERE s.word=? AND s.priority='main' AND e.source IN ('original-1','pilot-1','reviewed-1','additional-1') ORDER BY s.display_order,e.id`).all(word);
 }
 
+const definitions: Record<string, string[]> = english;
+// The stable ID alone is insufficient after an editorial correction.
+export function checkedEnglish(id:string,word:string,pos:string,gloss:string) {
+  const checked=definitions[id];
+  if(checked && checked[0]===word && checked[1]===pos && checked[2]===gloss) return checked[3];
+}
+
 export function publicSenses(word:string){
-  return senseDb().prepare(`SELECT id AS senseId,pos,gloss FROM public_sense
+  const rows=senseDb().prepare(`SELECT id AS senseId,pos,gloss FROM public_sense
     WHERE word=? ORDER BY display_order`).all(word) as {senseId:string;pos:string;gloss:string}[];
+  return rows.map(s=>({...s,definition:checkedEnglish(s.senseId,word,s.pos,s.gloss)}));
 }
 
 export function senseRelations(word:string){

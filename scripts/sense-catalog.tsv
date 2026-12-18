@@ -13,7 +13,7 @@ fdc3cf8513a1baca7c17b846	abash	v	使不安	local	public
 462e2ab7bcc9d78876de1f4d	abdomen	n	腹部	local	public
 c77f1797f10bc253ce019959	abdominal	adj	腹部的	local	public
 da3512336bd61344a8c90ac7	abduct	v	诱拐，绑架	local	public
-7c01f5fe46b02506cac0e663	aberrant	adj	偏离正路的	local	public
+7c01f5fe46b02506cac0e663	aberrant	adj	异常的，偏离常规的	local	public
 db103b99efae6bb1090a01fb	aberration	n	偏离	local	public
 341adffda43ffcc42b8a917a	abet	v	教唆	local	public
 7c38844255365ba02534498a	abeyance	n	中止	local	public
@@ -311,11 +311,11 @@ eebab8bfe0aaafd0c9478c12	affection	n	喜爱	local	public
 f16f2715379a9bed31c0921a	affectionate	adj	深情的	local	public
 643a05df97fe7d7be9ae0881	affective	adj	情感的	local	public
 f472aa9f46533299772dd306	affidavit	n	宣誓书	local	public
-01507a3aec072336c4ddcb1c	affiliate	v	使附属	local	public
+01507a3aec072336c4ddcb1c	affiliate	v	加入，成为附属机构	local	public
 2f7a8bd829e4511055e4fe58	affiliation	n	联系	local	public
 5be20826df194339bd4b8a62	affinity	n	喜爱，亲近感	local	public
 1a4aba66936666a3ff9aabe8	affirm	v	确认	local	public
-d6b8e5b2d18cebe5491df898	affix	v	使附于	local	public
+d6b8e5b2d18cebe5491df898	affix	v	粘贴，附上	local	public
 c876d90b8b1c413a3eef1a76	afflict	v	折磨	local	public
 f50f9112e27071e49c9140b3	affliction	n	苦恼	local	public
 2aef9cce38a67202d442dfd1	affluence	n	富裕	local	public
@@ -374,7 +374,7 @@ da308500a981f942e7e0f9f9	aid	n	帮助	local	public
 a55de78af0e10d790043c041	aids	n	爱滋病(获得性免疫缺陷综合征)	local	public
 3923af64ce41fbd26f24fce9	ail	v	使苦恼	local	public
 1a04448f9efbd05267ab8438	ailment	n	病痛	local	public
-ea89777687baa9d170ed6c1b	aim	v	致力	local	public
+ea89777687baa9d170ed6c1b	aim	v	旨在，力求	local	public
 acad712446fba9e7570ff413	air	n	空气	local	public
 2e415540410768e000516d4b	airborne	adj	升空的	local	public
 5706b4a04e76c10f079a7bb2	aircraft	n	飞机	local	public
@@ -398,7 +398,7 @@ e2f81e76ba3f682765f995d8	albeit	conj	尽管	local	public
 55defb04612ad7dcd4c54967	album	n	专辑	local	public
 27c274bed1a959a91bce298d	alchemy	n	炼金术	local	public
 f29737dab5de1f3d693ee636	alcohol	n	酒精	local	public
-d2a69316b54c23bc4d60d46c	alcoholic	adj	酒精的	local	public
+d2a69316b54c23bc4d60d46c	alcoholic	adj	含酒精的	local	public
 e469157d895db0652e57cf3d	alcove	n	凹室	local	public
 28235e26ed039ed8bcd53a10	alder	n	桤木	local	public
 56415274c30dda0eb74cd243	alert	adj	警觉的	local	public
@@ -495,7 +495,7 @@ d4f034c205e23d931099df61	ambivalence	n	矛盾情绪	local	public
 799c200002bd24c67edf8165	amble	v	从容漫步	local	public
 36a6756b1ea890d5a6bb52e0	ambrosial	adj	特别美味的	local	public
 97e44ea4ee44c04b8c98f180	ambulance	n	救护车	local	public
-ebb3ea757601aa8de00f2a05	ambulatory	adj	步行的	local	public
+ebb3ea757601aa8de00f2a05	ambulatory	adj	能走动的	local	public
 6c2521297875b457ba8fd093	ambush	n	埋伏	local	public
 82ba6790de9be9e1e35b2655	ameliorate	v	改善	local	public
 2816e601c8ea2c55426fd8ad	amenable	adj	会接纳的	local	public
@@ -1123,7 +1123,7 @@ e4b0fc103c803cad62929bd8	badge	n	徽章	local	public
 5f11e9b9e731f0bd190f5329	badinage	n	开玩笑	local	public
 af0cc56e55a3af5ffd533599	badly	adv	严重地	local	public
 80aa3eae82808a9ea3ccb378	badminton	n	羽毛球运动	local	public
-dfd2660fce7cdf8ada3a347a	baffle	v	困惑	local	public
+dfd2660fce7cdf8ada3a347a	baffle	v	使困惑	local	public
 33db8675f82ece8203dbc531	bag	n	袋子	local	public
 2da2b952cef6594b48efd166	baggage	n	行李	local	public
 c5de42a00db980658ed12346	bail	n	保释	local	public
@@ -1140,7 +1140,7 @@ c674c2007819f9a4227d99e2	bald	adj	秃头的	local	public
 b7c91a8b80d1949e0f83262d	baldness	n	秃头，脱发	local	public
 ffb072665d527e2ec427a5e0	bale	n	包	local	public
 0bce00f2c4bcbad2a4a2dbb1	baleful	adj	有害的	local	public
-0448fca1f65ac528d7a1a57c	balk	v	逡巡不前	local	public
+0448fca1f65ac528d7a1a57c	balk	v	犹豫不前，畏难退缩	local	public
 6c6cfd9a802375e9c9d22928	balky	adj	停蹄不前的	local	public
 49d273a7c415a1e6daf9476b	ball	n	球	local	public
 28c97ea93ca0afabab9c48f9	ballad	n	歌谣	local	public
@@ -1185,7 +1185,7 @@ d0fdba81f14ce53f384dbd04	banquet	n	宴会	local	public
 9c10831e1fe296d89dc3d0ca	barb	n	倒钩	local	public
 609e1706c925e3eb1844470d	barbarian	n	野蛮人	local	public
 e392ed1dcda10f41033cd463	barbarous	adj	野蛮的	local	public
-7de1c008df77ab89fe636c30	barbecue	v	烤肉	local	public
+7de1c008df77ab89fe636c30	barbecue	v	露天烧烤（食物）	local	public
 2bbe6209b14ab3be0af58776	barber	n	理发师	local	public
 99f35188658cbe50e9096f1b	barbershop	n	理发店	local	public
 9cda5d442626d206745e075c	bard	n	吟游诗人	local	public
@@ -1403,9 +1403,9 @@ e208fa7b6cc47292cc1f4d62	bilateral	adj	双边的	local	public
 bad887c17757e79e867be268	bilingual	adj	双语的	local	public
 ccaca90eab4f91afd045fa67	bilious	adj	坏脾气的	local	public
 0b73295b518024ff8db96d31	bilk	v	欺骗	local	public
-1a02d14da4d16418daa7c805	bill	n	帐单	local	public
+1a02d14da4d16418daa7c805	bill	n	账单	local	public
 abd248f7f5ddc004018c94d6	billion	num	十亿	local	public
-ab287dce78ac2482c42d0706	billow	v	象巨浪般汹涌	local	public
+ab287dce78ac2482c42d0706	billow	v	翻腾，滚滚涌动	local	public
 399103b1ef2749b5495977d2	billowy	adj	巨浪似的	local	public
 f1fb308d3904c42f7734975a	bin	n	垃圾箱	local	public
 c428d0d9a49e3e777eb3e0eb	binary	adj	二进位的	local	public
@@ -1502,11 +1502,11 @@ fc4caa644d5efe5c396c820a	blue	n	蓝色	local	public
 87fcdae2260d3ed2ee8f7e58	blunder	n	大错	local	public
 b9dbd560fe4eed0b44318d16	blunt	adj	坦率的	local	public
 775ec9d2aebf431065e26e1d	bluntly	adv	坦率地	local	public
-47d53dc7848ad9e4f89e52eb	blur	v	使模糊，弄脏	local	public
+47d53dc7848ad9e4f89e52eb	blur	v	使模糊	local	public
 bd682847ba2ff69a87c18871	blurb	n	推荐广告	local	public
 3066171cf0181f02f68bf98c	blurt	v	冲口说出	local	public
 ee11e09bc15240a3f5d2f819	blush	v	脸红	local	public
-7d72279866ad1cdebf417e86	bluster	v	风狂吹	local	public
+7d72279866ad1cdebf417e86	bluster	v	（风）呼啸，狂吹	local	public
 e29da1e6b8b2fd4aa09a4d6b	blustering	adj	狂风大作的	local	public
 4dbfcf69dd9a8df225063cba	board	n	木板	local	public
 f96e6312d4a9d063be70eb30	boarder	n	寄膳者	local	public
@@ -1693,7 +1693,7 @@ c78aeffd6efb3ed74066d16b	broaden	v	变宽	local	public
 06200feda2bbc172714a9ac9	brocade	n	织锦	local	public
 e0657dbd3d8f1a97b6469ba3	brochure	n	小册子	local	public
 87dbc975d4ae7b88dcac5638	brochures	n	宣传册	local	public
-d38e696766d88e77d4b0c9a2	broil	v	烤	local	public
+d38e696766d88e77d4b0c9a2	broil	v	（用上方热源）烤	local	public
 06ac8e7c1de5bbd2c7d3b59c	broken	adj	坏掉的	local	public
 c33ddacf47d6b7e161a45296	broker	n	经纪人	local	public
 fb57811cd7f1ddffb88422dc	bromide	n	溴化物	local	public
@@ -1853,7 +1853,7 @@ eb5ee9e9775ff808ae6f4bf5	calculus	n	微积分学	local	public
 d492312979e986b12f987d6b	calibration	n	校准	local	public
 dcb1b27be40c00410ebbf2bf	calibre	n	口径	local	public
 e91beea790b1e7675ee62ce7	calipers	n	卡钳	local	public
-eaefd3a85eb95f9bae770572	call	n	打电话	local	public
+eaefd3a85eb95f9bae770572	call	n	电话，通话	local	public
 4a419163806e62ea5c2dbb7f	calligraphy	n	书法	local	public
 d2a8e134f5221ca81b5eedd4	callous	adj	无情的	local	public
 469cb714fafd0b4721f67b36	callow	adj	年轻而无经验的	local	public
@@ -1935,7 +1935,7 @@ adeb1856ea1cc2a7dd943fb7	captious	adj	吹毛求疵的	local	public
 103108eb070327a7a3f0e889	captivate	v	迷住	local	public
 f491a880d9c6854e706cfd1e	captive	adj	被俘的	local	public
 58c7390421fc47f3fdce2636	captivity	n	囚禁	local	public
-eeb3d4cb5f0ef33c8aa5a4a9	capture	v	抓取	local	public
+eeb3d4cb5f0ef33c8aa5a4a9	capture	v	捕捉，捕获	local	public
 bdd3416728ed1186f9f3b491	car	n	汽车	local	public
 7a642207ddb2ce14fdb9f03a	carafe	n	卡拉夫瓶	local	public
 dd295af330acc9151ca17f3d	carapace	n	甲壳	local	public
@@ -2066,7 +2066,7 @@ bd5a47e4f84018b96e457b4a	cello	n	大提琴	local	public
 ac8408e398982337ed1d633e	celsius	n	摄氏度	local	public
 4e946608af7087462f025dfa	cement	n	水泥	local	public
 7afaa0c196753fcea0e0d85c	cemetery	n	墓地	local	public
-41e13e824e4269e91fe70b4c	censor	v	检查	local	public
+41e13e824e4269e91fe70b4c	censor	v	审查，删禁	local	public
 a76145bbcd5c8ff245b782cb	censure	n	责难	local	public
 17f76c63caf3e5d3836baf34	census	n	户口普查	local	public
 a357895a79f7ef2cf2ee26fc	cent	n	分	local	public
@@ -2361,7 +2361,7 @@ b6538a225804ee46b9c1f49a	clientele	n	客户	local	public
 935cd285de6664f01af015ca	climax	n	高潮	local	public
 64b4438a468eddfd7e0e80dc	climb	v	爬	local	public
 42bab6b60f85607b61e2040a	clinch	v	赢得，敲定	local	public
-a0e8b49609041926f3c54684	cling	v	粘紧	local	public
+a0e8b49609041926f3c54684	cling	v	紧贴，紧附	local	public
 a3b87e20c87a18e00eab5c25	clinic	n	诊所	local	public
 a25f8f367582988b753e9d4c	clinical	adj	临床的	local	public
 1f635c0c5f217e2b6da70d4f	clip	n	夹子	local	public
@@ -2399,7 +2399,7 @@ c359417a6591bb7f70d7f035	club	n	俱乐部	local	public
 2a20d2ebf4f9d14d9c64f8e5	clubs	n	俱乐部	local	public
 606d3c23a17660fc89918739	clue	n	线索	local	public
 08db4a49f8532c8db8e0e4e0	clumsy	adj	笨拙的	local	public
-52d9474b6c83aaa60058b95b	cluster	n	串	local	public
+52d9474b6c83aaa60058b95b	cluster	n	一串，一簇	local	public
 59d8ba9536a7a5b0e48e8820	clutch	v	抓住	local	public
 20e7d3054b61e2a00d411e69	clutter	n	杂乱	local	public
 6751f3c051557e82922207c3	co-operation	n	合作	local	public
@@ -2605,7 +2605,7 @@ ceeea9aa6b523578a8cecd00	complacent	adj	满足的	local	public
 2aa542b1f13bced367f43002	complaint	n	抱怨	local	public
 316fd5733c991e8fab39fe06	complaisance	n	殷勤，顺从	local	public
 6e38fbbda02cb5a7b3e4b6e9	complaisant	adj	殷勤的，顺从的	local	public
-50fb1be65f5d76dd66a12de2	complement	v	补充	local	public
+50fb1be65f5d76dd66a12de2	complement	v	补充，与……相辅相成	local	public
 953f224671dd8ed174e23323	complementary	adj	补充的	local	public
 5e5ed07e4be8bd5eb3c1ada1	complete	adj	完全的	local	public
 93f00a0ea17cf8b460f69729	completely	adv	完全地	local	public
@@ -2796,7 +2796,7 @@ a0d0aea9162c75fe531dcba7	conservationist	n	自然资源保护论者	local	public
 1448e40e7b4d2b4296aba446	conservatism	n	保守	local	public
 c7f915891febc48e137eab39	conservative	adj	保守的	local	public
 9c4cf27a885350959196cf3d	conservatory	n	温室	local	public
-538b072ea50aa692a582fe89	conserve	v	保存	local	public
+538b072ea50aa692a582fe89	conserve	v	节约，保护	local	public
 cb1f37d3c7388d5b13535eca	consider	v	考虑	local	public
 96a918fc2f8e21c4f140fbd4	consider	v	认为	local	public
 54e123ddab4eb50011b8635b	considerable	adj	相当的	local	public
@@ -2910,7 +2910,7 @@ a01c01185252eb7110a74948	contumacy	n	拒不服从	local	public
 cf464415e9bc36bc1506b052	contumely	n	无礼	local	public
 1a4619f3a589b218ab225994	conundrum	n	难题	local	public
 c9a09dd6e45927c5734126d0	convalesce	v	渐渐康复	local	public
-45b146a00142eff5aff2bd97	convalescent	adj	恢复健康的	local	public
+45b146a00142eff5aff2bd97	convalescent	adj	康复期的，供疗养的	local	public
 e8ceae30abb4e3bfaa415a29	convection	n	对流	local	public
 be5f6b72fa70c640a15f0a73	convene	v	召集	local	public
 f5794e611c458a84a453c30f	convenience	n	方便	local	public
@@ -3009,7 +3009,7 @@ db98cb9cadf8affe1334edd9	corruption	n	腐败	local	public
 de07f637faa15053089df647	cortex	n	皮层	local	public
 d7171221c13239e75a6f2895	coruscate	v	闪烁	local	public
 306d27dd17f00af7df8fc2e6	cosmic	adj	宇宙的	local	public
-4c902850043673c9c926c045	cosmopolitan	adj	世界性的	local	public
+4c902850043673c9c926c045	cosmopolitan	adj	国际化的，汇聚多元文化的	local	public
 62564b0f83f282d5b57b9aae	cosmopolitanism	n	世界主义	local	public
 4ece82e0b0651b5166cada7e	cosmos	n	宇宙	local	public
 42819d059a5002f0c68c70e9	cosset	v	宠爱	local	public
@@ -3039,7 +3039,7 @@ b965914ec7298938e0123182	count	v	计数	local	public
 93c404e300ffc9b07cb72245	counterbalance	v	使平衡	local	public
 32a7b823646e811b359461d2	counterclockwise	adj	反时针方向的	local	public
 8bf11095306eb0b0691a5526	counterfeit	n	赝品	local	public
-d39ff3f1423c0ee5a61a7b56	countermand	v	取消	local	public
+d39ff3f1423c0ee5a61a7b56	countermand	v	撤销（命令）	local	public
 151bdc9b8c71c91a2ba73cd3	counterpart	n	职务相当的人	local	public
 f7fd6fd419d9c094e5b42490	counterpoise	v	均衡	local	public
 8ab0d5b7863b3da48947de50	counterproductive	adj	使达不到预期目标的	local	public
@@ -3189,7 +3189,7 @@ b45017be574850a695f52f39	cruelty	n	残酷	local	public
 3a0f681234e28c5e837940c4	crumble	v	(使)粉碎	local	public
 555143718213268fc0935344	crumple	v	弄皱	local	public
 112c65c1fbd85329e187b591	crusade	n	改革运动	local	public
-17862371f68b6101034d34e6	crush	v	压破	local	public
+17862371f68b6101034d34e6	crush	v	压碎，压扁	local	public
 34a71ad72d38d22b636c0ed3	crust	n	外壳	local	public
 766c890ac8d73c7e86017c6f	crustacean	n	甲壳纲动物	local	public
 492d3e7db766154665f5994d	crutch	n	拐杖	local	public
@@ -3249,7 +3249,7 @@ b2ca7dda651b18689f00f505	curly	adj	卷曲的	local	public
 a31f3a9d93927a8e44b75131	curmudgeon	n	脾气坏的人	local	public
 957acf72a6efd1dac859de06	currency	n	货币	local	public
 f5a93e7faf66b35a7c2ed110	current	adj	当前的	local	public
-6d595ab3f40e2c933d4dfe3d	current	n	流	local	public
+6d595ab3f40e2c933d4dfe3d	current	n	水流，气流，电流	local	public
 43aa91431c8f4a288ee6bfb3	currently	adv	当前	local	public
 46e0bcceb087fdecd87dd5fb	curriculum	n	课程，课程体系	local	public
 3adf2d2795df743ffaaa6427	currish	adj	粗野的，无礼的	local	public
@@ -3384,7 +3384,7 @@ ed80d0c9a52b12e9612b9899	debris	n	碎片	local	public
 3fc2c4b2ed2e6822d10cf580	debut	n	初次登台	local	public
 e7c99893dabbb09da2cdddc6	decade	n	十年	local	public
 790b619f507b2402d7ba6d54	decadence	n	颓废	local	public
-8da49834ac6d3de9abebb0a6	decadent	adj	衰微的	local	public
+8da49834ac6d3de9abebb0a6	decadent	adj	衰败的，颓废的	local	public
 79f39c5ae3efc800c1962666	decamp	v	撤营	local	public
 c657afbb5722e983135aec19	decant	v	轻轻倒出	local	public
 271540a23fce50d66688022a	decay	v	(使)腐败	local	public
@@ -3549,7 +3549,7 @@ f9480376f7960e7b2922d245	demography	n	人口统计学	local	public
 0ef447c5d7db863df2adb89e	demonstrator	n	示威者	local	public
 e872586d55aadac770c11c25	demoralize	v	挫折锐气	local	public
 0b6b81d35922bcd68670d40e	demote	v	使降级	local	public
-86a171fa1662f443c726d0be	demotic	adj	人民的	local	public
+86a171fa1662f443c726d0be	demotic	adj	民众日常使用的，通俗的	local	public
 d05224c0008758ed0e4d1ae0	demur	v	提出异议	local	public
 3093cfe70e7dee193aed6e21	demure	adj	娴静的	local	public
 a26523da222fe4b1fdd519b0	demystify	v	使非神秘化	local	public
@@ -3724,7 +3724,7 @@ fc77c1821d1f9ae26ba806a4	deviation	n	背离	local	public
 1a40b336e314ff95b8dd6e7f	device	n	装置	local	public
 d3a044a5eedccad8e79361be	devil	n	魔鬼	local	public
 8d6bbb27e2e9262daf76beb1	devious	adj	不诚实的，狡猾的	local	public
-3416f6467d53f2438190ada5	devise	v	设计	local	public
+3416f6467d53f2438190ada5	devise	v	想出，设计出	local	public
 bff09bc59f0c75b3636b4198	devoid	adj	全无的	local	public
 b0fed0904105f52703f4d6d5	devolve	v	下放(权力等)	local	public
 b5833911e93dc079c5ce59eb	devote	v	投入于	local	public
@@ -3949,7 +3949,7 @@ f6f8f223e86f6df02df43674	disk	n	磁盘	local	public
 62e8a919961d0a7ac14fd6e3	dislodge	v	使移动	local	public
 87b17c08ff952f0bf0cc2058	dismal	adj	阴沉的	local	public
 b61884c7606d48fdb67eb292	dismantle	v	拆除……的设备	local	public
-fbcac3349d714fcb85c28d3d	dismay	n	沮丧	local	public
+fbcac3349d714fcb85c28d3d	dismay	n	失望，沮丧	local	public
 c82694a6182381f00efd4744	dismember	v	分割	local	public
 7396f7ec982b006bd8c4a833	dismembered	v	肢解了	local	public
 1e7084eb4ba32f1db15c6537	dismembered	v	拆分，分割（dismember的过去式和过去分词）	local	public
@@ -4095,7 +4095,7 @@ c5d036e6aff67803250658a5	doctors	n	医生	local	public
 fbbf604241734e6fc4a1e5ce	documentary	n	记录片	local	public
 433e331d1c54c0db7e6d142b	documentation	n	(总称)文件	local	public
 db7eabb2e185251b4017c524	documents	n	文件	local	public
-ad75e64e09080f082155f3fc	dodder	v	摇摆	local	public
+ad75e64e09080f082155f3fc	dodder	v	蹒跚而行	local	public
 c0adb3151c687a57f974fd36	dodge	v	避开	local	public
 5cde5c677854b09fa743a78e	does	aux	构成疑问或否定（第三人称单数）	local	public
 9fde462c7120aaf92e2a660b	doff	v	脱	local	public
@@ -4553,7 +4553,7 @@ b687a6f651f933f057d53727	enamored	adj	倾心于……的	local	public
 b01bbb02df75ee8237043aa0	encomiast	n	宣读或写作颂辞之人	local	public
 9fb18058588239eab9f18a17	encomium	n	赞辞	local	public
 b1f789a27230eb7f55d43f90	encompass	v	包括，包含	local	public
-c3dec67f2f005a473d91b526	encounter	v	遇见	local	public
+c3dec67f2f005a473d91b526	encounter	v	遇到，遭遇	local	public
 d7e6e6b9e80271607615e09b	encourage	v	鼓励，激励	local	public
 563ee0f026ba4172016112be	encouragement	n	鼓励，激励	local	public
 6d4c19d4e1406a2e862062f6	encroach	v	侵犯	local	public
@@ -4790,7 +4790,7 @@ bc6ddaa1920e37730db40061	ethic	n	道德规范	local	public
 81888aa527a0321aa67233e7	ethical	adj	伦理的	local	public
 ca2b587267fe7938dc539e94	ethically	adv	伦理上	local	public
 ecdb64ad4a984241cf22f8fe	ethics	n	道德规范	local	public
-73346bc0765a18876a32111b	ethnic	adj	种族的	local	public
+73346bc0765a18876a32111b	ethnic	adj	民族的，族群的	local	public
 815e1bf7e93fe8db155c7df7	ethnology	n	人种学	local	public
 6931c24c389adfafbbfbb835	ethos	n	气质	local	public
 c48f3fccefb2136c6d8eb3df	etiquette	n	礼仪	local	public
@@ -4994,11 +4994,11 @@ a37aa46fe59cb519e26c1ace	explode	v	爆炸	local	public
 1db8352036ebc68a86abacae	explore	v	探险	local	public
 ab25feb6bc64aa135b1bef34	explorer	n	探险家	local	public
 626b10d549c4530d7467787f	explosion	n	激增	local	public
-dc08e8b8a0d4798d06374fa7	explosive	adj	易爆发的	local	public
+dc08e8b8a0d4798d06374fa7	explosive	adj	易爆炸的	local	public
 b32702b62568aeabf94a0d4e	exponent	n	指数	local	public
-5e22c398aaf514cadbb9a8ba	exponential	adj	指数的	local	public
+5e22c398aaf514cadbb9a8ba	exponential	adj	指数的，按固定倍数变化的	local	public
 ee3812cf74910b273f98633a	exponentially	adv	以指数方式	local	public
-2225b4edd221bf3605b56473	export	v	输出	local	public
+2225b4edd221bf3605b56473	export	v	出口，输出	local	public
 a787b00e46ce0a89e6e00dc3	expose	v	使暴露	local	public
 3bce940086ebaf40169e4a6d	exposition	n	阐述	local	public
 c8bcc60a8b40e0ed1d7ad036	expository	adj	说明的	local	public
@@ -5110,7 +5110,7 @@ bd4dbb8a328157545657d4e9	fainthearted	adj	懦弱的	local	public
 7370313926b758802db9db2d	fairness	n	公平，公正	local	public
 4e3a67302a52cc935d622616	fairy	n	仙女	local	public
 1967c4504c9dc85da1fc451e	faith	n	信心	local	public
-1348ddd45b32792699407651	faithful	adj	忠实的	local	public
+1348ddd45b32792699407651	faithful	adj	忠实的，忠于原作的	local	public
 31b2c5a3da71d0080b78e906	faithfully	adv	忠实地	local	public
 0b46611dbdb241c79659bf4c	faithfulness	n	忠诚	local	public
 2af3681eb107808e891077aa	fake	adj	假的	local	public
@@ -5143,7 +5143,7 @@ a91182c3764577f1b134f995	fan	n	爱好者	local	public
 6b3ebef8d668c07589f8f0f0	fanatical	adj	狂热的，盲信的	local	public
 06b6bae05b841fc15a10dee9	fanaticism	n	狂热	local	public
 397953cd67f76247087772a0	fanciful	adj	富于想象的，不切实际的	local	public
-d76bc21c4cdea28b1515c7c6	fancy	adj	精美的	local	public
+d76bc21c4cdea28b1515c7c6	fancy	adj	精致的，高档的	local	public
 9bdad26d8e62c04df0559ffe	fanfare	n	嘹亮的号角声	local	public
 fd5196ce4275122550163c98	fang	n	尖牙	local	public
 6d86ebb160e5e39bd8a3baf1	fantasia	n	幻想曲	local	public
@@ -5240,7 +5240,7 @@ c4428bc163256aa8a6b9fc96	feet	n	脚	local	public
 1ba78002018da721a8a7058e	felony	n	重罪	local	public
 a8ef122141f3c6e8ced8214c	felt	n	毡	local	public
 d8d047c43c1814ec4f1f0cb6	female	adj	女性的	local	public
-933e778de0f988c47e2b56a7	feminine	adj	女性的	local	public
+933e778de0f988c47e2b56a7	feminine	adj	有女性特质的	local	public
 0f8885bba4fa56a9bd214a87	feminism	n	女权主义	local	public
 3029a680bd55890cac911a46	feminist	n	男女平等主义者	local	public
 c9e1daa452b9de97b1c0b3b9	fence	n	栅栏	local	public
@@ -5265,7 +5265,7 @@ c9f99dadbc13c3387de02c5e	fertilizer	n	肥料	local	public
 c5bf056c8734618de2bd3789	fervid	adj	热心的	local	public
 29cf7b8bdffac1cd754ec5ac	fervor	n	热情	local	public
 7d02ee81bfa50deac7bea88c	festal	adj	节日的	local	public
-00f9ba7c5ff0d7715882862e	fester	v	溃烂	local	public
+00f9ba7c5ff0d7715882862e	fester	v	（伤口）化脓，溃烂	local	public
 fc3c10c087dff80f9af5a654	festival	n	节日	local	public
 ed6fb4d383d6882f888cfa86	festive	adj	庆祝的	local	public
 e2f27ff349cfa97d6488a2e6	fetal	adj	胎儿的	local	public
@@ -5289,7 +5289,7 @@ e4049526e6518d1ce64dca5c	fickle	adj	变幻无常的	local	public
 ceaf8a3bcb6901c61a55d508	fictional	adj	虚构的	local	public
 768c08a6e19ca6c10af0d349	fictitious	adj	假想的	local	public
 474df231cdc12938ab6a22a8	fidelity	n	忠实	local	public
-33bf2afc65c7d44522cf470b	fidget	v	坐卧不安	local	public
+33bf2afc65c7d44522cf470b	fidget	v	坐立不安，动来动去	local	public
 a48306425fe888cd05bdf58d	field	n	田地	local	public
 4f25fba28f06eb55abbe5788	fiend	n	魔鬼	local	public
 b6ea22052605ed25e5ea6273	fierce	adj	猛烈的	local	public
@@ -5444,12 +5444,12 @@ abf925eab5a0b5ed5c913a3c	flight	n	班机	local	public
 4c6328b26846352ad2903459	flighty	adj	轻浮的	local	public
 b2ad7be341433dacf65de99d	flimsy	adj	易坏的	local	public
 6d8dd109e25f2a18f6d19ea1	flinch	v	畏缩	local	public
-69fadc8c3b1a53ef3589c642	fling	v	投	local	public
+69fadc8c3b1a53ef3589c642	fling	v	猛扔，猛地推开	local	public
 459ba3fcfd7cf9ab3f308964	flint	n	打火石	local	public
-19cb6590d8c2c5c29bd2f342	flip	v	掷	local	public
+19cb6590d8c2c5c29bd2f342	flip	v	抛（硬币等）使翻转	local	public
 8d1d805e4329c08cf4577704	flippant	adj	轻率的	local	public
 76de9cb122b50ef630605380	flirt	v	调情	local	public
-10ba5ac740ad79850ed4622c	flit	v	掠过	local	public
+10ba5ac740ad79850ed4622c	flit	v	轻快地飞来飞去	local	public
 2a4588a76163e70305237d1e	float	v	浮动	local	public
 bf081cddcec79e689fdb507b	flock	n	鸟群	local	public
 3c7ee28b8f39d25dde0c8058	flood	n	洪水	local	public
@@ -5481,10 +5481,10 @@ c5f1a7a4d923119ce1183661	flu	n	流感	local	public
 10a6b8dbbcaf28417bcb4c8e	fluke	n	侥幸	local	public
 1a41bbee5cb47567f59c19e5	flunk	v	考试不及格	local	public
 1a5aafa3c4f16e68c898e89c	fluorescent	adj	荧光的	local	public
-f0b2e92a5788fb8d63bc4d48	flush	v	脸发红	local	public
+f0b2e92a5788fb8d63bc4d48	flush	v	脸红，发红	local	public
 869e337264ec7088dfeb9c59	fluster	n	慌乱	local	public
 234d9e226887e65920256e42	flustered	adj	慌张的	local	public
-1cd42557a165be335c2005d6	flutter	v	摆动	local	public
+1cd42557a165be335c2005d6	flutter	v	飘动，轻轻摆动	local	public
 cd3b2603dd2f543330aa6a93	fluvial	adj	河流的	local	public
 c8a13f9ce07a8e591d065d20	flux	n	不断变化	local	public
 c80690c9d080828ae8c5accf	fly	v	飞	local	public
@@ -5566,7 +5566,7 @@ cdb1ebd9dc1f1047827d4ede	foreshadow	v	成为前兆	local	public
 9dc18ec1ddc21401d3a42ab0	foretell	v	预言，预示	local	public
 d233f735fe7b58b279974b7f	forever	adv	永远	local	public
 72462c117c61fe02f0d09647	foreword	n	前言，序	local	public
-bdce071fe5f6d42ec033a1d2	forfeit	v	丧失	local	public
+bdce071fe5f6d42ec033a1d2	forfeit	v	（因违约等）丧失	local	public
 d485e44325cae74c51a9471e	forfeiture	n	没收物	local	public
 253417727a3d4a6f9d681bb3	forge	v	锻造	local	public
 b59e5fbdbf9f691f66efe6a6	forger	n	伪造者	local	public
@@ -5584,7 +5584,7 @@ cb7f06ff13650a1c1573a10d	formality	n	礼节	local	public
 fdc05dbbd1f51f1c678b460c	formally	adv	正式地	local	public
 3c19b0c3b2c79388dd63e963	format	n	格式	local	public
 88616776b631683d5a022bcb	formation	n	形成	local	public
-4afa98d7addba354afd16574	formative	adj	有助于形成的	local	public
+4afa98d7addba354afd16574	formative	adj	对成长有重要影响的	local	public
 114f1d3068d4f5667a9ae9dd	former	adj	从前的	local	public
 301d3ed0419cb8c5c825b0f2	formerly	adv	从前	local	public
 d92f64cf357790a20904cce7	formidable	adj	难以对付的	local	public
@@ -5617,7 +5617,7 @@ c5ca07e50bedf7c38ccf371d	fortune	n	财富	local	public
 a423cc286c388227851f22fc	fossilized	adj	变成化石的	local	public
 d6000135f986cf43916869f0	fossils	n	化石	local	public
 1b025fe799eeea992a8ef631	foster	v	促进，培养	local	public
-37ea09aa242442c5beb4f518	foul	adj	污秽的	local	public
+37ea09aa242442c5beb4f518	foul	adj	难闻的，恶臭的	local	public
 f4cd9b6a4879ae3c2ae75d24	found	v	建立	local	public
 b4e5d7a127934a09e38de8ab	foundation	n	基础	local	public
 36879c1a50cb4fc76693d71f	founder	n	创立者	local	public
@@ -5827,7 +5827,7 @@ b910d9259e16781bb55047f9	gang	n	帮	local	public
 1f648fddaa3bbad2d01c6031	gangway	n	通道	local	public
 b12e9494f8d41db86e0f952e	gaol	n	监狱	local	public
 81d722f87d606bac703d94ed	gap	n	缝隙	local	public
-fd015053da4f6219741a9157	gape	v	张嘴	local	public
+fd015053da4f6219741a9157	gape	v	张口凝视	local	public
 b9b51fb6a21a9a0798d5d45a	garage	n	车库	local	public
 fd4e6d68210c3c7c01723e21	garb	n	打扮	local	public
 5fcb38ec31deca454c25183e	garbage	n	垃圾	local	public
@@ -5844,7 +5844,7 @@ b97b43487decebb6b4589d68	garbled	adj	混淆不清的	local	public
 e564e5f94f60670e9ebea9f9	garlic	n	大蒜	local	public
 3d8f8df4ae8a3f7f20e08f48	garment	n	衣服	local	public
 8acce56acc5546276d0a9d43	garner	v	获得，赢得	local	public
-3cf50f66e5cf1e04c8b51749	garnish	v	装饰	local	public
+3cf50f66e5cf1e04c8b51749	garnish	v	（用配料）装饰菜肴	local	public
 6bf8e114adf79125517a9205	garret	n	阁楼	local	public
 ee701d8b1229c228d85efcea	garrulity	n	饶舌	local	public
 2417a21992ae527afb95954c	garrulous	adj	饶舌的	local	public
@@ -5853,7 +5853,7 @@ afba5b8f51cd4bd1d4432cb0	gaseous	adj	气态的	local	public
 a9b991fe404dd400df4901d9	gash	n	深长的伤口	local	public
 3f6ac963425194197f8b6f51	gasification	n	气化	local	public
 76c9631ec75ff6203aaae3c8	gasoline	n	汽油	local	public
-9a866eefb50475627843a8b2	gasp	v	喘气	local	public
+9a866eefb50475627843a8b2	gasp	v	喘气，倒吸一口气	local	public
 2d60ee1989a029c44f300d04	gastric	adj	胃的	local	public
 03337998c1fd862ac209006d	gastritis	n	胃炎	local	public
 c995c82d4faf2c4ad9aa06e2	gastronomy	n	美食法	local	public
@@ -5877,7 +5877,7 @@ b28ab6060aa35396745eeee3	gender	n	性别	local	public
 fdaddb03ecd89c8abfa2cfa4	gene	n	基因	local	public
 b7c4803bb0e9ed64066372c4	genealogist	n	系谱学者	local	public
 8bfb41cae8cd092338591583	genealogy	n	系谱	local	public
-382921e90c07f603db4f9db8	general	adj	全面的	local	public
+382921e90c07f603db4f9db8	general	adj	总体的，概括的	local	public
 e79c7c8f4631f3d06de42140	generality	n	笼统的说法	local	public
 3f0c14f2fc7e0d1797dff500	generalization	n	概括	local	public
 62a10aed90334f06b9511c77	generalize	v	概括	local	public
@@ -6095,7 +6095,7 @@ e66d55259d904bdbfabf4605	grandma	n	奶奶	local	public
 60b5c6e5a28098816ce4edaa	grandstand	n	正面看台	local	public
 8e51cc54e8b923b852030adc	granite	n	花岗岩	local	public
 2542bb06155a13562b85563a	granny	n	奶奶，外婆	local	public
-bad804f36d7f38e315605335	grant	v	允许	local	public
+bad804f36d7f38e315605335	grant	v	准予，授予	local	public
 34353c11a036e739d74e0826	grants	n	补助金	local	public
 790e0a1e8c1fa2e6a974b73b	granular	adj	颗粒的	local	public
 15ed67e13534ea712da46026	granule	n	小粒	local	public
@@ -6109,7 +6109,7 @@ bb747a4622cf4d020723242a	grasping	adj	贪婪的	local	public
 abc7fa66a7b073b6d5158032	grass	n	草	local	public
 7a6834a19f695760dd3c0394	grasshopper	n	蚱蜢	local	public
 e3d483db9d13aa69e10938ef	grassy	adj	长满草的	local	public
-11436fbf8c893c6e3df63799	grate	v	磨碎	local	public
+11436fbf8c893c6e3df63799	grate	v	擦碎，擦成细丝	local	public
 5db0f27ac58e60b0ead6ef6a	grateful	adj	感谢的，感激的	local	public
 4974adee9fcb7344ff54c4d8	gratification	n	令人满足的事(或物)	local	public
 25f718d2ca7333c137b3262a	gratify	v	使满足	local	public
@@ -6166,8 +6166,8 @@ dc1bd65b448281235d3444b7	grocer	n	食品商	local	public
 e5e04130a30f6e0272eae130	groom	n	新郎	local	public
 b7e185d66dfd3e3d40a8f549	groove	n	凹槽	local	public
 0b89fb86c280a30db39707b6	grope	v	摸索	local	public
-5b56b7dd37b8f4c5c0750222	gross	adj	总共的	local	public
-4624003b4f3ae5c9678e5cc6	grotesque	adj	奇怪的	local	public
+5b56b7dd37b8f4c5c0750222	gross	adj	总的，未扣除税费的	local	public
+4624003b4f3ae5c9678e5cc6	grotesque	adj	怪诞的，奇形怪状的	local	public
 e0ff951abc779c05bc2f86e5	grotto	n	洞穴	local	public
 d52e455967e259d3cabeb2d8	grouch	v	发牢骚	local	public
 2e3116c9f70d1ee90eb22658	grouchy	adj	不高兴的	local	public
@@ -6188,7 +6188,7 @@ bc4557714e4f9a37dcbfd7f1	grueling	adj	折磨人的	local	public
 c9176e16faeb73c713c27529	gruff	adj	粗哑的	local	public
 1b5042395f42ebe8ca1d9ccc	grumble	v	抱怨	local	public
 f3729e4ac8a1d82b0c72af15	grumpy	adj	性情乖戾的	local	public
-6ecb7381a84f810e104dfe1f	grunt	v	作呼噜声	local	public
+6ecb7381a84f810e104dfe1f	grunt	v	发出低沉的哼声	local	public
 3f8331456508e920116c66eb	guarantee	v	保证	local	public
 32fc0c76791d83d9085f50e9	guard	n	守卫者	local	public
 45017feecbae69bd8a6e3f8d	guardian	n	监护人	local	public
@@ -6212,7 +6212,7 @@ aef25d1319657a1da4eba3a5	guitar	n	吉他	local	public
 e718c748a990f69fca2590ce	gull	n	鸥	local	public
 89cebfe155ccf940caef8abb	gullible	adj	易受骗的	local	public
 154c282735a3c615a1de6595	gully	n	小峡谷	local	public
-15177837795f5bc0f9443010	gulp	v	吞	local	public
+15177837795f5bc0f9443010	gulp	v	大口吞咽	local	public
 d907270a2005b08dfd3dc6ae	gum	n	口香糖	local	public
 2742893b983bef64381c7f1d	gun	n	枪	local	public
 e5363856827b13561bcd142e	gunpowder	n	火药	local	public
@@ -6248,7 +6248,7 @@ f6d401f23e4e2c6ca322ab70	habits	n	习惯	local	public
 b0bd3ba5281a4d81e0269502	hackneyed	adj	使用过于频繁的	local	public
 971732baabe31b65b2f19cce	haft	n	柄	local	public
 973ccc83db1eda827bd907e7	haggard	adj	憔悴的	local	public
-f2871093885f01dd1c7358e5	haggle	v	杀价	local	public
+f2871093885f01dd1c7358e5	haggle	v	讨价还价	local	public
 df7ddb13f1a030a4e20d8596	hail	n	冰雹	local	public
 3079e41c2541eeb9e5ca9e84	hair	n	头发	local	public
 f238851377f42bf690cd2c24	haircut	n	理发	local	public
@@ -6323,7 +6323,7 @@ f36c9957a106d5172b6edea0	hare	n	野兔	local	public
 adde840f72ce5fe311b1ae34	harm	v	伤害	local	public
 260324e096904166127e33c6	harmful	adj	有害的	local	public
 9d4d33ca4abdb4bfb38c1fd7	harmless	adj	无害处的	local	public
-de5849aa4ca220fef9b624e0	harmonic	adj	和谐的	local	public
+de5849aa4ca220fef9b624e0	harmonic	adj	和声的，与和声有关的	local	public
 c5deef2f3495efc4cfa556f8	harmonica	n	口琴	local	public
 4e0e05a1395959c3847c6001	harmonious	adj	和睦的	local	public
 aaa7947993a0327c132fa4dc	harmonize	v	协调	local	public
@@ -6345,7 +6345,7 @@ d3266d30481293ea6efa2b1e	haste	n	匆忙	local	public
 ef2861f70fb7c4f6e1d48ff7	hasten	v	加速，促使提前	local	public
 bee66a301c03137545aaada0	hasty	adj	轻率的	local	public
 20726eb05c4ba29631efc2d2	hat	n	帽子	local	public
-1ae1f009d32baa620d43f24f	hatch	v	孵	local	public
+1ae1f009d32baa620d43f24f	hatch	v	孵，孵化	local	public
 6d9922b4b4ea2ef55e02498c	hatchery	n	孵卵处	local	public
 981a43ec72573923894d7396	hatchet	n	斧头	local	public
 117be3f3b34e65edecc6ecb5	hatchling	n	人工孵化的鱼苗或小鸟	local	public
@@ -6503,14 +6503,14 @@ c3f7f60df57ce9688c39d2cc	hierarchy	n	等级制度	local	public
 5eebc5e115040a8330f6cba4	hieroglyph	n	象形文字	local	public
 c074f89d79059d36b03d3bcd	hieroglyphic	n	象形文字	local	public
 d9daae09d6e6aee4475333fa	high	adj	高的	local	public
-f6887031c33afb3259142daf	high-rise	adj	有多层的	local	public
+f6887031c33afb3259142daf	high-rise	adj	高层的	local	public
 3ea0ba104e745570a796a91f	highbrow	n	(自以为)文化修养高的人	local	public
 43a5e611f90aaeb97f337365	higher	adj	更高的	local	public
 30fc81b10160c1412c955e40	highland	n	高地	local	public
 a3ab3766781a766111d4a2dd	highlight	v	突出	local	public
 35debe01a2759a7e010e5fc0	highly	adv	非常	local	public
 7ba729df886c4ae801af4fb3	highway	n	公路	local	public
-883bc65d472dbaba2875bbfb	hijack	v	抢劫	local	public
+883bc65d472dbaba2875bbfb	hijack	v	劫持（飞机、车辆等）	local	public
 149266745506a7c8c8b402ae	hike	n	徒步旅行	local	public
 5ac52ee4883aa9efd99e6a4c	hilarious	adj	引人发笑的	local	public
 9717b838dcc2af7e54a9bf22	hilarity	n	欢喜	local	public
@@ -6561,7 +6561,7 @@ ca45c4d1fd5099f12db0235a	hold	v	拿住	local	public
 d3d3ab2db610bc614423f0eb	holder	n	持有人	local	public
 599ef4b96ada445f02b3df2b	hole	n	孔	local	public
 fbe2929a80f7b8088dfd9460	holiday	n	假日	local	public
-42076e928f356541442c1e45	hollow	adj	空的	local	public
+42076e928f356541442c1e45	hollow	adj	空心的	local	public
 17bc8e824fcc2bc794addb87	holocaust	n	大屠杀	local	public
 0ce3f988d00f8bae6f750222	holograph	n	亲笔文件	local	public
 4efb3dcb2ec4a452ca9d83a1	holster	n	手枪皮套	local	public
@@ -6608,7 +6608,7 @@ bb956046cf1899a360d5244b	hope	v	希望	local	public
 4c333db6050aacaa04008945	hopeless	adj	无希望的	local	public
 d6d030d3f0e1a2969b9589c7	horde	n	(一)群	local	public
 5bd5790686e9fa764af41f22	horizon	n	地平线	local	public
-c24b623b2ed11a24ba92136f	horizontal	adj	水平线的	local	public
+c24b623b2ed11a24ba92136f	horizontal	adj	水平的	local	public
 5250fae193e3d29dad78af7a	hormone	n	荷尔蒙	local	public
 e0bfbce9fe9c7b929c163247	horn	n	喇叭	local	public
 493883a38b0c32058c269284	hornbill	n	犀鸟	local	public
@@ -6703,7 +6703,7 @@ a4085e14920175035ebb9fbb	hurrah	interj	万岁	local	public
 2b414c2203fb176b3a00279e	hush	n	肃静	local	public
 ad6cfb1d157f5e3e9e4f2c7c	husk	n	外壳	local	public
 8ec0768aaf551478f37dc692	husky	adj	声音沙哑的	local	public
-48066ae9a21fc432e40458bd	hustle	n	拥挤喧嚷	local	public
+48066ae9a21fc432e40458bd	hustle	n	忙碌喧闹	local	public
 fecacf3f271ebca4ee5d3853	hut	n	小屋	local	public
 a2ceab675dc42e3165cab346	hybrid	adj	混合的	local	public
 b363b13eae5ee9eec843a31b	hydrant	n	给水栓	local	public
@@ -6909,12 +6909,12 @@ c76d1edc9a65261a2df15c12	imprecation	n	诅咒	local	public
 742bc655a85121611489ce80	imprecise	adj	不严密的	local	public
 95ec4a18612e37f9ab97bdae	impregnable	adj	无法攻取的	local	public
 1d3babc2a22a5fbe1a83ec67	impresario	n	演出经理，演出策划人	local	public
-3be097d486b212a047dee864	impress	v	使有印象	local	public
+3be097d486b212a047dee864	impress	v	给……留下深刻印象	local	public
 2b24bd82cde9a231257ba04d	impressed	adj	印象深刻的	local	public
 6861462fbb25f8a51c3de6b0	impression	n	印象	local	public
 38b64a83352b84e30b0e5111	impressionable	adj	易感的	local	public
 7199ed88552a5c55ab1e1468	impressive	adj	给人深刻印象的	local	public
-182db7462a5cbdf4396da005	imprint	v	印	local	public
+182db7462a5cbdf4396da005	imprint	v	印上，压印	local	public
 07d9421940de16649432c246	imprison	v	使下狱	local	public
 5160ea18c8145ee64b80c0ad	imprisonment	n	监禁	local	public
 2e9928815e6d4921cdabd28d	improbable	adj	不大可能的	local	public
@@ -7206,7 +7206,7 @@ f558464dac04567e079d3f5d	inimical	adj	有敌意的	local	public
 4247a5fd0e7c111203648db5	iniquity	n	不公正	local	public
 71e8969a3f1b2b8c24b094d2	initial	adj	最初的	local	public
 a6749b035c657f5aae074c04	initially	adv	最初	local	public
-814d2593d67d20cd4d16829e	initiate	v	开始	local	public
+814d2593d67d20cd4d16829e	initiate	v	发起，开始	local	public
 2c01c6d2c58b4ad83e0030a0	initiation	n	开始	local	public
 d6d4df615a24c93e14734a9e	initiative	n	主动权	local	public
 a08c83eb7efbe203d59711fe	inject	v	注入	local	public
@@ -7330,7 +7330,7 @@ e494f315ffd04a5e49de5a00	insulin	n	胰岛素	local	public
 5c509e7b667d36c2bf20478c	insuperable	adj	不能制胜的	local	public
 05efb33e793cc9b36c2c8b3d	insurance	n	保险	local	public
 04d758181877bdfbdcb63d8c	insure	v	保险	local	public
-a682944016c4408000eb897a	insurgent	adj	谋叛的	local	public
+a682944016c4408000eb897a	insurgent	adj	反叛的	local	public
 bd715aee12b0b4084d9e1a85	insurmountable	adj	难以克服的	local	public
 8d6a251566ab509c89b7eb6e	insurrection	n	起义	local	public
 0baa1900fcf3b041c4c64111	intact	adj	原封不动的	local	public
@@ -7386,7 +7386,7 @@ d98cf4213ba7c78001bdfbb0	interim	adj	暂时的	local	public
 125aaaa47ac6d6f359d8f0dc	interior	n	内部	local	public
 dc36e7b74d8445cd26ae4146	interjection	n	感叹词	local	public
 4cecc6b0bed93b11021a0fd2	interlace	v	使交织	local	public
-48d728e27a6acb0212b888d2	interlock	v	(使)连结	local	public
+48d728e27a6acb0212b888d2	interlock	v	相互扣合	local	public
 a8d39edd78cfbe5d68a777e0	interlocking	adj	连锁的	local	public
 10362f6c60f37f5ac3419ffa	interlocutor	n	对话者	local	public
 f549966c80c26e520c37bd06	interlope	v	闯入	local	public
@@ -8024,7 +8024,7 @@ e88fdab29c809bb41f4b1d4a	likelihood	n	可能，可能性	local	public
 b11a306f070c458ff194cf6a	likewise	adv	同样地，也	local	public
 2b00c4a1be596e0967944f97	lily	n	百合	local	public
 0723fdb006eedb269a2345c9	limb	n	枝干	local	public
-dde5b2dcf77790bd7f858ccd	limber	adj	柔软的	local	public
+dde5b2dcf77790bd7f858ccd	limber	adj	柔韧的	local	public
 2b9736fd3679e9bbf2eae68a	limbo	n	悬而未决的状态	local	public
 00527ae2bac34c792e21bcd6	lime	n	酸橙	local	public
 4edadc9daec2f99d6731dca3	limerick	n	五行打油诗	local	public
@@ -8197,7 +8197,7 @@ d1a6f53673411b66d6b75904	lucrative	adj	利润丰厚的，赚钱的	local	public
 fe9c0b3d3cd1758ee7d789c2	lucre	n	收益	local	public
 00dc55a35c0d110af1bc9cd4	lucubrate	v	在灯下用功	local	public
 5dc2bdb748ba8c97a634666b	ludicrous	adj	可笑的	local	public
-190d7e81fb548c2588d21475	lug	v	拖	local	public
+190d7e81fb548c2588d21475	lug	v	费力地搬运	local	public
 42c24c984fd9056bdc4706f2	luggage	n	行李	local	public
 bc72eabefc89655cca496e5a	lukewarm	adj	微温的	local	public
 4a4b8e0827f0674f5a3e8fd8	lull	n	暂停	local	public
@@ -8340,7 +8340,7 @@ b7387bd4eb413cb8cde5e3b2	managerial	adj	管理的	local	public
 004ebf91ad863fba03d6bb57	mandatory	adj	强制的，必须的	local	public
 3367b4ad374dbee0a657bedf	maneuver	n	策略	local	public
 2697af2d7d0b6a48102eb8f3	manful	adj	男子气概的	local	public
-53b576971938de91198e1ec8	mangle	v	损坏	local	public
+53b576971938de91198e1ec8	mangle	v	严重损坏，使变形	local	public
 2160936fe91ecb3ef4ab67d7	mangy	adj	疥癣的	local	public
 bcaf929076ac2e1be3c94349	mania	n	狂躁	local	public
 8ac57ebdea4c8ac9c3c047b2	maniac	n	狂人	local	public
@@ -8401,7 +8401,7 @@ e0848de30674adfa5474f413	mars	n	火星	local	public
 f1b422a06a55c58f10a3903a	marshal	n	元帅	local	public
 57223798c23d594040336b1f	marshy	adj	多沼地的	local	public
 fa898ca5c6e22b25013b938f	marsupial	n	有袋类动物	local	public
-2f444b3321759d835ffaff63	martial	adj	战争的	local	public
+2f444b3321759d835ffaff63	martial	adj	军事的，战争的	local	public
 e95beb0933748f0780d80bd4	martinet	n	严格执行纪律的人	local	public
 0a933fb129726dc6ac099e75	martyr	n	烈士	local	public
 3a04357f0807384f2aca1cf2	marvel	n	奇异事物	local	public
@@ -8449,7 +8449,7 @@ a16f681d1e807b15320dff16	maths	n	数学	local	public
 908df07d99837edb7624c151	matriculate	v	入学	local	public
 9a3a1655fbf8e099aa005696	matrimony	n	结婚	local	public
 4eb3fd113cfe746937a963ba	matrix	n	矩阵	local	public
-0ded8e87d32fb0cc8a36133e	matter	v	有关系	local	public
+0ded8e87d32fb0cc8a36133e	matter	v	要紧，有影响	local	public
 da86a9a227d929a00255706f	mattress	n	床垫	local	public
 ac0fe1a0ec8a9c4b395441c8	maturation	n	成熟	local	public
 aff10237f2ab292718bb9290	mature	adj	成熟的	local	public
@@ -8549,7 +8549,7 @@ e04b0d183fdf5cf201b02dae	mend	v	修理	local	public
 7cef33196a054566767a65e8	mendacious	adj	虚假的	local	public
 afc8554a13dc53412304dcb4	mendacity	n	虚伪	local	public
 547864fc16c0c4ecbe84fa19	mendicant	adj	行乞的	local	public
-11b3eaf7750397f6e62b7e9e	menial	adj	适合仆人做的	local	public
+11b3eaf7750397f6e62b7e9e	menial	adj	琐碎且不需要专门技能的	local	public
 025015414ac5a614c17595ee	mental	adj	心智的	local	public
 8774c0b488f101d4d652717a	mentality	n	心态	local	public
 614075c876b1437226f83443	mentally	adv	心理上	local	public
@@ -8589,7 +8589,7 @@ d02c6e968d2e5cfe223a9a00	messy	adj	散乱的	local	public
 640bfb70115f07d6d72a386b	metabolic	adj	新陈代谢的	local	public
 055edeb90c80595dcaf85213	metabolism	n	新陈代谢	local	public
 4845ba75d7357f9e2fedb740	metal	n	金属	local	public
-1e0f055d063137aa7729eb27	metallic	adj	金属的	local	public
+1e0f055d063137aa7729eb27	metallic	adj	金属的，像金属的	local	public
 37fb799077573c44aeb5dc9c	metallurgy	n	冶金学	local	public
 4d427ed33b766184ed0de52d	metamorphose	v	使变形	local	public
 bb0befab87e398690d385163	metaphor	n	隐喻	local	public
@@ -8655,7 +8655,7 @@ c08333a717b89e9fff21190a	mileage	n	英里数	local	public
 eca310ea64e84e9c18fb6e45	miles	n	英里	local	public
 3a03b55ea4c819fc6beb8077	milestone	n	里程碑	local	public
 e4f7de182fc2d80ac375c1d0	milieu	n	社会环境	local	public
-9ab82b5be5cc70375afe1e5a	militant	adj	好战的	local	public
+9ab82b5be5cc70375afe1e5a	militant	adj	强硬好斗的	local	public
 d92dd5909c1d76bdf554375d	military	adj	军事的	local	public
 34a7103874981873fb15af74	militia	n	义勇军	local	public
 8826586af738dff08ff0e9c2	milk	n	奶	local	public
@@ -8681,7 +8681,7 @@ d4c661fbf3c638176970bc08	mimic	v	模仿	local	public
 70a7807e104e49e71e9fe0df	miner	n	矿工	local	public
 5b8bdd1e64ba1aee15a4327c	mineral	n	矿物	local	public
 40d4bae3e21f54a881844c2a	mingle	v	(使)混合	local	public
-607114b671a9f0d8816e9bcb	mingling	v	与人交往	local	public
+607114b671a9f0d8816e9bcb	mingling	v	与人交谈，应酬（mingle 的现在分词）	local	public
 83f78cf7948da7f2047542e4	miniature	adj	小规模的	local	public
 661ae954984daebd5b090487	minibus	n	小型公共汽车	local	public
 0a4bd38e043e820b357be69d	minimal	adj	最小的	local	public
@@ -8798,7 +8798,7 @@ c43a35ea95a00d7cac144e33	molecular	adj	分子的	local	public
 1283ef88f8e186bb881461d7	molest	v	骚扰，侵扰	local	public
 2b36d72a1584bcac95149d1a	mollify	v	平息	local	public
 3a31f130d8cc5cf293a60105	mollycoddle	v	溺爱	local	public
-082556ccb876c31d90416d76	molt	v	换毛	local	public
+082556ccb876c31d90416d76	molt	v	换毛，换羽，蜕皮	local	public
 4b58424e5b5560e0f3a46602	molten	adj	熔化的	local	public
 57ebf334c1542b218159060e	mom	n	妈妈	local	public
 c170ab49189d430d1f7a36ab	moment	n	片刻	local	public
@@ -8881,14 +8881,14 @@ b214ae60c84ccffdf04eaba3	mote	n	尘埃	local	public
 1b4064896353126a14ab55d9	mother	n	母亲	local	public
 edab1d74b86c56c77341fb78	motherland	n	祖国	local	public
 56a0ae817d768e753b44bf75	motif	n	主题	local	public
-95f76574212e269948e4be49	motile	adj	能动的	local	public
+95f76574212e269948e4be49	motile	adj	能自行运动的	local	public
 d1fb90729565f85d94db6e3c	motility	n	运动性	local	public
 d45d4300f7f51e6aae4af5ac	motion	n	移动	local	public
 4ec15da54c8cf56632e68f2d	motionless	adj	不动的	local	public
 eae0b8a0065879795670d4ea	motivate	v	激励	local	public
 23b1f363f0b39cd5bf7c6e6c	motivation	n	动机	local	public
 082f7a7d9c375a1d226c481a	motive	n	动机	local	public
-8b00d8a931381e8d5e0b6f86	motley	adj	杂色的	local	public
+8b00d8a931381e8d5e0b6f86	motley	adj	形形色色的，混杂的	local	public
 930903fa808b04691d25b057	motor	n	马达	local	public
 9b38ec3eea5dda949169831c	motorbike	n	摩托车	local	public
 f11532fcc6db5d5c915f4819	motorcycle	n	摩托车	local	public
@@ -8965,7 +8965,7 @@ a440841ea21e938df1513877	mushroom	n	蘑菇	local	public
 f803ed5da090215adde94c0b	musket	n	火枪	local	public
 420e34c8344e6d0323d310ae	must	aux	必须	local	public
 a089bc9bd014485bea47aabe	mustard	n	芥末	local	public
-d6b426393e4fcc7ac300af51	muster	v	集中	local	public
+d6b426393e4fcc7ac300af51	muster	v	鼓起，集中	local	public
 5ffd286c3fad52132e4423c8	musty	adj	发霉的	local	public
 af5c6ea2f811a649b90bcb69	mutate	v	产生变异	local	public
 c2438caca95cf344ff4219cb	mutation	n	突变	local	public
@@ -9342,9 +9342,9 @@ a40090236199e766ab9a8374	obverse	n	(钱币、奖章等)正面	local	public
 18b71e5ac476fa311ad083e4	occasion	n	场合	local	public
 67a0f48ee3d3985448bf2ec2	occasional	adj	偶然的	local	public
 9a8e2f18c16cbca23b75c6e5	occasionally	adv	有时候	local	public
-a5d08d3582dd2f4ff952ac5b	occidental	adj	欧美的	local	public
+a5d08d3582dd2f4ff952ac5b	occidental	adj	西方的，欧美的（旧式用法）	local	public
 a2cd6acf2ed6d2e9d5b97ce6	occlude	v	使闭塞	local	public
-f2e3c2e8720a298a361ae72b	occult	adj	神秘的	local	public
+f2e3c2e8720a298a361ae72b	occult	adj	神秘的，超自然的	local	public
 1b938b1471ff98477d0c06a9	occupant	n	居住者	local	public
 9a8037f49073ee5b21301832	occupants	n	居住者	local	public
 19f1e2f9ef57bb4785c1def3	occupation	n	职业	local	public
@@ -9355,7 +9355,7 @@ a1e74aa4b6971df087dc921e	occupational	adj	职业的	local	public
 940f79852c31453c8e2d6c9e	ocean	n	海洋	local	public
 593b26847128e0bae73b45db	oceania	n	大洋洲	local	public
 51c4606e7aecb3f0aba009b3	october	n	十月	local	public
-b7de7324ed7ce4a59d68c882	octogenarian	adj	80岁到90岁(的人)的	local	public
+b7de7324ed7ce4a59d68c882	octogenarian	adj	八十至八十九岁的	local	public
 0d91216ecd95e8118c7888e5	octopus	n	章鱼	local	public
 cdf99be8309f7d713ee5f78e	ocular	adj	眼睛的	local	public
 6ffd0fe948252da6a2ec4671	odd	adj	古怪的	local	public
@@ -9526,7 +9526,7 @@ d629228eedbf04da5ad0e1d3	organism	n	生物	local	public
 2de6a3edd25bfb6aa03d2d76	organize	v	组织	local	public
 14fb0eabf72887e1bc897bc9	organizer	n	组织者	local	public
 870808337e608cf3d68f59d8	orient	v	确定方向	local	public
-e115fb8f5c36c0adaf894825	oriental	adj	东方诸国的	local	public
+e115fb8f5c36c0adaf894825	oriental	adj	东方的，亚洲的（多形容传统物品）	local	public
 f2f6c36960273b01138ff97e	orientation	n	入职或入学介绍	local	public
 217ed0df992a2876ee447c1d	orifice	n	孔口	local	public
 ed4b76f74b59b96260e6a33a	origin	n	起源	local	public
@@ -9534,7 +9534,7 @@ ed4b76f74b59b96260e6a33a	origin	n	起源	local	public
 fd8f183fe72c2cc1f51d0284	originality	n	创意	local	public
 c2f1d1ec1368c9b00f17a4c3	originally	adv	本来	local	public
 0f76483cde8afbcce01e072d	originate	v	发源	local	public
-4fc12589fd36f7daecf8b694	ornament	n	装饰	local	public
+4fc12589fd36f7daecf8b694	ornament	n	装饰品	local	public
 f10c7b277ca954e0355a60a2	ornamental	adj	观赏用的	local	public
 fcb7b4911c434d379936dd75	ornamentation	n	装饰	local	public
 7c953ccb4fd88f0e70fcc023	ornate	adj	华丽的	local	public
@@ -9619,7 +9619,7 @@ d9bf291016ab9bd73de87691	oven	n	烤箱	local	public
 4984208846cde99624f662bd	overbearing	adj	傲慢的	local	public
 77f31c2a0e5335f59e3cd668	overburden	v	装载过多	local	public
 e698a1c4d466c28417ba2866	overcast	adj	阴天的	local	public
-df06ee2740a28ab11dacbb20	overcharge	v	讨价过高	local	public
+df06ee2740a28ab11dacbb20	overcharge	v	多收费，索价过高	local	public
 950b68894578b83fa2d8f6ca	overcoat	n	外套大衣	local	public
 0256aa21fc52dcd34930f7fd	overcome	v	克服	local	public
 1afcbc696873034b9a20a02a	overconfident	adj	过于自信的	local	public
@@ -9629,7 +9629,7 @@ df06ee2740a28ab11dacbb20	overcharge	v	讨价过高	local	public
 892c4b5b12da97bdb358db86	overexposure	n	曝光过度	local	public
 73cb1b44aac5bff4df0d9fe6	overflow	v	(使)泛滥	local	public
 ef28c8ac2ff07ea25a7f7740	overhang	n	突出部份	local	public
-63a8cbc3cf3b3f69827065f4	overhaul	v	分解检查	local	public
+63a8cbc3cf3b3f69827065f4	overhaul	v	全面检修	local	public
 be1dece5993ee976eb9f259d	overhead	adj	在头上的	local	public
 2b3a04cbd3797f1d7c9c0e93	overhear	v	无意中听到	local	public
 f9145b341919d889b30073fe	overlap	v	重叠	local	public
@@ -9724,7 +9724,7 @@ ae833725f2d9e75cc2eb986a	palette	n	调色板	local	public
 78f2e2e24ae660d91edfbdfb	palings	n	尖木桩围栏	local	public
 2518bc99372daecdaa04f015	pall	n	棺罩	local	public
 c284333826489e2f368e783a	palliate	v	减轻	local	public
-01a02f199e8a760c671b19ea	palliative	adj	缓和的	local	public
+01a02f199e8a760c671b19ea	palliative	adj	缓解症状的，姑息性的	local	public
 9e28234d3c6b24a5fdd1c624	pallid	adj	苍白的	local	public
 022d3d3372cce9d3d9069fbc	palm	n	手掌	local	public
 f2570ce206d475d463faddd7	palmy	adj	棕榈的	local	public
@@ -9750,7 +9750,7 @@ f7d06fdeb66e522add5c481e	pane	n	窗玻璃	local	public
 7d5f87d20fbaedd212f8bf30	panic	n	恐慌	local	public
 7b9b6764851b615079f2ab99	panorama	n	全景	local	public
 3f6325f3918d399598ceb1b7	panoramic	adj	全景的	local	public
-c4ae391f60c8af3b3ae7f154	pant	v	喘息，渴望，气喘吁吁地说	local	public
+c4ae391f60c8af3b3ae7f154	pant	v	喘气，气喘吁吁	local	public
 5b537e76eb57224772171368	pantechnicon	n	家具搬运车	local	public
 383660c63f22bbbceef977af	pantheon	n	众神庙	local	public
 5cfe2e5864e76ef626438ca4	panther	n	豹	local	public
@@ -9782,7 +9782,7 @@ ae7d5a024ba5535d979f5c6e	paralyze	v	使瘫痪	local	public
 c9b58e2ec79d43f55caffe54	parameter	n	参数	local	public
 b665d7c8c160d174a729640e	paramount	adj	最重要的	local	public
 c3e702993fbfd624e10f9aff	paranoia	n	偏执狂	local	public
-0fc087ade2679c2cb5c8c6d5	paranoid	adj	(似)患妄想狂的	local	public
+0fc087ade2679c2cb5c8c6d5	paranoid	adj	多疑的，有被害妄想的	local	public
 737e3a125fd1d721e5847bd8	paraphernalia	n	随身用具	local	public
 19eed4158494bd7ff2f07927	paraphrase	n	释义	local	public
 9a207d7dde95ef4c51e6d494	parapsychology	n	心灵学	local	public
@@ -9826,7 +9826,7 @@ e76c8c201bba5a0f850c807a	participant	n	参加者	local	public
 258407a1c0c36c9f26302cb0	participate	v	参加	local	public
 0ef947c18913c29d48db65a8	participation	n	参与	local	public
 3911a0442807743d9fc2239e	particle	n	颗粒	local	public
-d4ddd1bace31959ed2feb02f	particular	adj	特别的	local	public
+d4ddd1bace31959ed2feb02f	particular	adj	特定的	local	public
 a57f94416d531954ccd21597	particularize	v	详细说明	local	public
 920f0e0b89e32d613688a162	particularly	adv	特别	local	public
 b532c659af51bf286b42426d	particulate	n	微粒	local	public
@@ -9937,7 +9937,7 @@ d3024e8a3ac81b3920e99a5a	pedal	n	踏板	local	public
 ab0abffcac540efb3478fdf6	peek	v	偷看	local	public
 5202ab098480b65ffe4e4d60	peel	v	削……皮	local	public
 99d436b60da987dc16b2dcad	peep	v	窥视	local	public
-27d8a8976002c379ebbf673b	peer	v	凝视	local	public
+27d8a8976002c379ebbf673b	peer	v	仔细看，费力地看	local	public
 b0710fceb158fdef37071dfa	peerless	adj	无比的	local	public
 9e71d1c144320d5d5f9658c6	peery	adj	多疑的（方言）	local	public
 a42642543001927e9e277a4f	peeve	v	(使)气恼	local	public
@@ -10093,7 +10093,7 @@ b101007f4b61a61ca97ce562	pestilential	adj	瘟疫的	local	public
 7e7b97feae594c24ce4924ea	pestle	n	杵	local	public
 efc49b36b77592f4d954f474	pet	n	宠物	local	public
 de997216b32f18a0e1066e64	petal	n	花瓣	local	public
-7b0581bc087d4dcce1a6e9f0	petition	n	请愿	local	public
+7b0581bc087d4dcce1a6e9f0	petition	n	请愿书，请求书	local	public
 4526a54820a9fa65b16dc784	petitioner	n	请愿人	local	public
 cadb70b2d48cb5386ff9e143	petrifaction	n	使变成石头	local	public
 58bec533b1887f9099a4340b	petrify	v	(非正式)使惊呆	local	public
@@ -10169,7 +10169,7 @@ e438ad2cffb3400681e446c1	piazza	n	广场	local	public
 2d6e6c8ff20259557d221e81	pickle	v	腌制	local	public
 6062723a20ac98f0960ba162	pickup	n	接人，取货	local	public
 bff9b52c391df08d08ad540d	picnic	n	野餐	local	public
-e133fcb842a9570943f313e9	pictorial	adj	绘画的	local	public
+e133fcb842a9570943f313e9	pictorial	adj	用图画展示的	local	public
 e1da8d6f433d072a7860fcbd	picture	n	图画	local	public
 cfe10011e56cbda2411c2fa9	pictures	n	图片	local	public
 afe24eaf60ec454b0093abc1	picturesque	adj	如画的	local	public
@@ -10235,7 +10235,7 @@ d093b5e6c16c5708c05e5ebb	pitiless	adj	无情的	local	public
 8a7bbabb0d2b1f7555c10b65	pity	n	遗憾	local	public
 ec95b6d9d56526c8e6bbed1a	pivot	n	枢轴	local	public
 41818212cd48f2be3f8d122c	pivotal	adj	关键的	local	public
-aa925ebb55d3726f504104fa	placard	n	小牌	local	public
+aa925ebb55d3726f504104fa	placard	n	标语牌，告示牌	local	public
 f88f0b338b7360fc16dc40e1	placate	v	抚慰	local	public
 61cdbd3b4994769df1a4b1c9	place	n	地方	local	public
 a982523e14b0ffe235139502	placebo	n	安慰剂	local	public
@@ -10477,7 +10477,7 @@ f5370915d93d35d211a8c282	potato	n	马铃薯	local	public
 0666a1dde84eac5b11511a82	potboiler	n	(以糊口而写的)粗制滥造文艺作品	local	public
 db7906f81a4de38663fd58f7	potent	adj	有力的	local	public
 a4c3f3cb0f99a37a3661e091	potentate	n	有权的人	local	public
-8102ba620f019019d0386fde	potential	adj	有潜力的	local	public
+8102ba620f019019d0386fde	potential	adj	潜在的，可能成为……的	local	public
 d288c2e6f0fd7e6c75c435e2	potentiality	n	潜力	local	public
 f362a437dd7100a8eb3078d9	potentially	adv	潜在地	local	public
 927d95de33090d99cb7f118a	potentiate	v	加强	local	public
@@ -10510,7 +10510,7 @@ ffa6ff6b2f27759fbc4aa3f9	pragmatic	adj	务实的，讲求实效的	local	public
 739c06ebb3d3ea21b7e8a7d0	prairie	n	大草原	local	public
 0a297b365aaa761153118b87	praise	n	赞美	local	public
 30544865e9a32f53666f0105	prance	n	(马)腾跃	local	public
-46cebfef7133b2be4e9d8dad	prank	n	开玩笑	local	public
+46cebfef7133b2be4e9d8dad	prank	n	恶作剧，玩笑	local	public
 dd799faaccf15bced42f0af7	prate	v	唠叨	local	public
 ae89e9e1c4c6a909606ff3ef	pray	v	祈祷	local	public
 a8e9a77db807ea77a6ddd3b0	prayer	n	祈祷	local	public
@@ -10612,7 +10612,7 @@ eb9b29f77f5cf847bd1fce13	preside	v	主持	local	public
 e0d761d16519c54bf7b67269	presidency	n	总统职权	local	public
 d1fb418d4e21a8097c022d04	president	n	总统	local	public
 e474ca5417e56b0d9bedf2b6	presidential	adj	总统的	local	public
-77eee5088905bcf35ffb55b3	press	v	压	local	public
+77eee5088905bcf35ffb55b3	press	v	按，压	local	public
 56704fc2edd2bd50159afb24	pressing	adj	紧迫的	local	public
 0a5aa441ad38d27533111159	pressure	n	压强	local	public
 cf8972f63076e13ef8429ded	prestige	n	声望	local	public
@@ -10725,7 +10725,7 @@ ec9226e2ee9420f21316f0a2	products	n	产品	local	public
 32ef3f64ad105c898386093a	profane	adj	世俗的	local	public
 5e529e49e32bf34175f764dc	profess	v	声称	local	public
 74391fcacea70f3bc22ff13d	profession	n	职业	local	public
-e2cd5ead6159836f9e1a2993	professional	adj	专业的	local	public
+e2cd5ead6159836f9e1a2993	professional	adj	职业的，专业的	local	public
 10a1c4a9be85423e7ad8a7b7	professionalism	n	职业作风	local	public
 05eb46bce58a51a94dd9bb2a	professions	n	职业	local	public
 61342d5c74ace4fd6d346a63	professor	n	教授	local	public
@@ -10809,7 +10809,7 @@ c8cd32ae5a9e709523800246	prophecy	n	预言	local	public
 441f257c208363e96fd58adc	propitious	adj	顺利的	local	public
 57b0dc518301b31eac5fed8b	proponent	n	支持者	local	public
 974504b89090b110a106288c	proportion	n	比例	local	public
-8721f6dfc8d94e63a94f57e3	proportional	adj	比例的	local	public
+8721f6dfc8d94e63a94f57e3	proportional	adj	成比例的	local	public
 e86f09c4cc344aa2a77ee837	proposal	n	提议	local	public
 ab8a409735937c1c66b0f6a0	propose	v	建议，提议	local	public
 4106d4d8a69214cd5eda46e8	proposition	n	建议	local	public
@@ -11052,7 +11052,7 @@ d5b4a6ba57ab15044866cc40	quisling	n	卖国贼	local	public
 63d0d58049566b322dff8924	quiz	n	课堂测验	local	public
 ee2cc1fc8d4c06721f2b4ee9	quota	n	配额	local	public
 a1f18fc3eafbe3c6f3db3dfc	quotation	n	引用语	local	public
-7c096aafe9491659812aeacb	quote	n	引用	local	public
+7c096aafe9491659812aeacb	quote	n	引文，引语	local	public
 b63d40b1418ef9482dce19e6	quotidian	adj	每日的	local	public
 4555bffd7f0dfa79ee3ae95e	rabbit	n	兔子	local	public
 d192e8b5139fea4c45ebfead	rabble	n	乌合之众	local	public
@@ -11167,7 +11167,7 @@ cec0580aea98f58c15a1d116	rattle	v	使嘎嘎响	local	public
 042b91cdda791d7d9ad9aeba	raucous	adj	沙哑的	local	public
 ad3f584569a7a13b538eeae9	ravage	v	毁坏，破坏	local	public
 d2241048874f7e46e073e4d0	rave	v	赞不绝口	local	public
-c4d22cf7940c7153dca25b20	ravel	v	使纠缠	local	public
+c4d22cf7940c7153dca25b20	ravel	v	（使）缠结	local	public
 9c18e43f50a7a9172de13ca5	raven	n	渡鸦	local	public
 d68e97584395c310a3d06d60	ravenous	adj	饿极的	local	public
 42076bd51d3befbdd95164ff	ravine	n	峡谷	local	public
@@ -11197,7 +11197,7 @@ f75f796a1209989ab8d798e3	read	v	显示，写着	local	public
 cd92462e67dfb2a7c61fd19d	ready	adj	准备好的	local	public
 dffc61727871b35d99eb4424	reagent	n	试剂	local	public
 52c8d86e501bf40aa34e33f5	real	adj	真实的	local	public
-e2849c9e6b3e238d8bb94d14	realign	v	vi. 重新排列	local	public
+e2849c9e6b3e238d8bb94d14	realign	v	重新对齐，校准	local	public
 7bd7703e126473ce5af43619	realise	v	认识到	local	public
 df689d115d44964832e2ab0d	realism	n	写实主义	local	public
 ddf9755b45c46840fbd39e2c	realistic	adj	现实的	local	public
@@ -11220,10 +11220,10 @@ d19328b64eed6c00b3438b43	reasons	n	原因	local	public
 3437419d5c6715394d3bbf91	reassure	v	使……安心	local	public
 3053716d32288842599d59f1	rebarbative	adj	厌烦的	local	public
 756476b1dfa025db06c5ff2b	rebate	n	部分退款	local	public
-9fb434649176a2f5346c307f	rebel	v	造反	local	public
+9fb434649176a2f5346c307f	rebel	v	反抗，造反	local	public
 7603b6e726709e9eebf8d45b	rebellion	n	叛乱，反抗	local	public
 f6b37177784934ded514a58a	rebellious	adj	造反的	local	public
-300da7caa8a495df7676f55b	rebroadcast	v	转播	local	public
+300da7caa8a495df7676f55b	rebroadcast	v	重新播出，重播	local	public
 e1d68e10a1c4add20a576327	rebuff	n	断然拒绝	local	public
 45946b0f3021724d0400661f	rebuild	v	重建	local	public
 c0eabb3b1c272540ffc2d471	rebuke	n	指责	local	public
@@ -11295,7 +11295,7 @@ c12c0f9c6d41fed44e553ed1	recourse	n	求援	local	public
 d080281c3ac6d34152d0b945	recovery	n	恢复	local	public
 8cd9da6e052ba28f680e47ed	recreation	n	娱乐	local	public
 a423b69302311897d4ffc5d6	recreational	adj	消遣的	local	public
-df0b218d8bf15c8e2f4d4e00	recruit	v	征募	local	public
+df0b218d8bf15c8e2f4d4e00	recruit	v	招募	local	public
 c5ab7ba886d3f77a83adc8ba	recruitment	n	招聘，招募	local	public
 577be043946e34a6e8bfbaad	rectangle	n	长方形	local	public
 9dc8ae7e1ce6b1c9717b793a	rectangular	adj	长方形的	local	public
@@ -11347,7 +11347,7 @@ d8e9b0c7b9e1ed6c70ffd22c	reformer	n	改革家	local	public
 ee4b184f54b87111317ea771	reformism	n	改良主义	local	public
 5188b8842040418d2f88aa2e	refraction	n	折光	local	public
 c52bec4d90946a74b6e84420	refractory	adj	不听话的	local	public
-51a03469685e71e0c4bb0b19	refrain	v	避免	local	public
+51a03469685e71e0c4bb0b19	refrain	v	克制，避免做某事	local	public
 b106478c388dd8348d7b47b4	refresh	v	使恢复	local	public
 3b783b0b3c76e0836557e1e4	refreshing	adj	使清爽的	local	public
 75602d4c66dbeae7cce34484	refreshment	n	点心	local	public
@@ -11359,7 +11359,7 @@ a05f1b2a222907c0298dcd75	refrigerate	v	使冷却	local	public
 3072e0b3cda25c2b9706e42e	refuge	n	避难所	local	public
 c6ea013bfe28066b443b6209	refugee	n	难民	local	public
 12dcc10502b17d5fe9eccbce	refulgent	adj	辉煌的	local	public
-eb59f8284ed1e6dcb1e91081	refund	v	付还	local	public
+eb59f8284ed1e6dcb1e91081	refund	v	退款，退还	local	public
 939009c02aaf09c52b1185ff	refurbish	v	翻新	local	public
 cc53730e21595520fef224ea	refusal	n	拒绝	local	public
 6e72d8c37d2fbba8be75afd8	refuse	v	拒绝	local	public
@@ -11544,7 +11544,7 @@ c1972aa628d47cf06df396c9	representative	n	代表	local	public
 115d5fe58ab2d7b5aa6025dc	repression	n	抑制	local	public
 ab37fa8a480afc7d8444a7b9	repressive	adj	压抑的	local	public
 c2c00d5cbd06a36e1679f25b	reprieve	n	缓刑	local	public
-ef090a91fee8c324aff6a8db	reprimand	n	谴责，非难	local	public
+ef090a91fee8c324aff6a8db	reprimand	n	正式训斥，申斥	local	public
 3bfd0c45ea2333e47027cf1c	reprisal	n	报复	local	public
 893e936755f7bdac48972513	reprise	v	重演	local	public
 add51f0d52c9c5113500df8c	reproach	n	责备	local	public
@@ -11654,7 +11654,7 @@ b13baf6f7efef3a9f3da6c0c	restraint	n	克制	local	public
 c3ce772d3dda40bfae0eac2b	restriction	n	限制	local	public
 afd9c5774a868fb0fe5c26ed	restrictive	adj	限制的	local	public
 4d0e8b1a9ea51fcaff102b1c	result	n	结果	local	public
-be87dad1575c6eac4cb13642	resultant	adj	结果的	local	public
+be87dad1575c6eac4cb13642	resultant	adj	由此产生的	local	public
 be4f23f3e98fcf9754a75874	results	n	结果	local	public
 20c9c6510e11f11867d8c6ed	resume	v	重新开始	local	public
 6329448013c1460a42f6b71b	resurge	v	再起	local	public
@@ -11702,7 +11702,7 @@ d79935ae01dc53b1e9e16359	reuse	v	再使用	local	public
 3336bf8951ed7925a96bd33f	revealing	adj	暴露的	local	public
 107305b0da79c7c58ff14b8f	revelation	n	揭露	local	public
 cd630ef1304cbb4b0e3caf53	revelry	n	闹饮	local	public
-47e95fe278c60c6e54edad72	revenge	n	报仇	local	public
+47e95fe278c60c6e54edad72	revenge	n	报复，复仇	local	public
 8358afdb1f9ab210d7a4c0d9	revenue	n	收入	local	public
 9a5cf7137c65c4e771830cf7	reverberate	v	回响	local	public
 2d8624598f7b7a0ec37e1495	revere	v	崇敬，敬畏，尊敬	local	public
@@ -11724,7 +11724,7 @@ dd8d37d88a5ed0160673f3c4	revitalization	n	振兴	local	public
 1934e8ac60a93ea1ea98ac6e	revitalize	v	使恢复生气	local	public
 8710e210b175f8e77b9f0838	revival	n	复兴	local	public
 569ba75fe3c912e944f425fb	revive	v	使复兴	local	public
-7080dbc4e7577d8fd5d799ee	revoke	v	撤回	local	public
+7080dbc4e7577d8fd5d799ee	revoke	v	撤销，废止	local	public
 3c9459b90eb363908bfb4769	revolt	n	叛乱	local	public
 84075956f45a43a87dde1ac5	revolution	n	大变革	local	public
 04fd1d74685322b4b801fc34	revolutionary	adj	革命的	local	public
@@ -11764,7 +11764,7 @@ a2294d7ac92d0c0e3eca0781	riffle	n	浅滩	local	public
 009083e1104820bd8c96e8ff	riffraff	n	流氓	local	public
 01ef233a0051259a82fb9689	rifle	n	来复枪	local	public
 d786fcfceafaa634995a3053	rift	n	裂痕，分歧	local	public
-6433fc5dc99c0926ec160971	rig	v	操纵	local	public
+6433fc5dc99c0926ec160971	rig	v	暗中操纵，做手脚	local	public
 ddf6c710a8a5e40238af24bc	right	adj	正确的	local	public
 1fa20b668ee2314d2bbf3698	right	adj	右边的	local	public
 0f683afe5c3e8685695b0f30	right	n	权利	local	public
@@ -11781,7 +11781,7 @@ e1cfdaa5debd84eb7ba870af	rigorous	adj	严格的	local	public
 c5a1b101edbc581e73714ba0	rile	v	惹怒	local	public
 3dec5dc4201c9e9003e3af6a	rim	n	边	local	public
 e90f5d48c089e8e456427368	rind	n	水果的外皮	local	public
-62777802adfafbf551f33016	ring	v	按铃	local	public
+62777802adfafbf551f33016	ring	v	按铃，使铃响	local	public
 67593e4afefc45274f37e795	ringlet	n	长鬈发	local	public
 1a6c500331e92dfd97e8a1d6	rinse	v	以清水冲洗	local	public
 6aac381235a031b468e3a8a1	riot	n	暴动	local	public
@@ -11830,7 +11830,7 @@ d747cf56850d323ff393175b	role	n	角色	local	public
 2432c112e2160d9133772635	roll	v	滚	local	public
 237cb9310eeea83167d4ce81	roller	n	滚筒	local	public
 9651216c4008a26d0a3449c3	rollicking	adj	欢乐的	local	public
-1acf1acba1316de422347381	roman	adj	罗马人的	local	public
+1acf1acba1316de422347381	roman	adj	古罗马的，罗马的	local	public
 83fe8402d7f7e5c1e1577292	romance	n	浪漫史	local	public
 2f7336f9326e1ac04068d540	romantic	adj	浪漫的	local	public
 100336a85c9d0dc9c211164e	roof	n	屋顶	local	public
@@ -11888,7 +11888,7 @@ abc4ede3a7f9e38ce6b71f6e	ruffian	n	恶棍	local	public
 3d2938e9f2a033b1bbba190f	rug	n	小块地毯	local	public
 de54dbd961f2bbbaf9421bcb	rugby	n	橄榄球	local	public
 2f87f2f3b4babdc00dcf955e	rugged	adj	高低不平的	local	public
-5fc406089654c89984f05793	ruin	v	毁灭	local	public
+5fc406089654c89984f05793	ruin	v	毁掉，破坏	local	public
 4bb463dbae2e3ea3246c5709	ruinous	adj	破坏性的	local	public
 164c0527f6ce79f71e7a1da7	ruins	n	遗迹	local	public
 a07b5281b88885c5a8fff4db	rule	n	规则	local	public
@@ -11969,7 +11969,7 @@ c0f4a5087076940292374d73	salesman	n	推销员	local	public
 32be5f3154b5615e9aaddd8d	saline	adj	盐的	local	public
 dc3c05600f2883b73fdfa6c6	salinity	n	盐性	local	public
 2194324994c99c91d3456350	saliva	n	唾液	local	public
-0aa8ad696cc61653df9bc824	sallow	adj	灰黄色的	local	public
+0aa8ad696cc61653df9bc824	sallow	adj	（肤色）蜡黄的	local	public
 3193a7d0e6a91130d7a538ee	salmon	n	鲑鱼	local	public
 1520702521e4b846301dc271	salt	n	盐	local	public
 d8255163cf0bf43720f75610	saltiness	n	咸性	local	public
@@ -12036,7 +12036,7 @@ fc45c1609a5e64f154381473	satisfy	v	满足	local	public
 7dd8760240c92136373f9542	saucer	n	茶碟	local	public
 68e6ce997fc274aab7957bb7	saunter	n	闲逛，漫步	local	public
 5bd00175ab299133089ddef0	sausage	n	香肠	local	public
-31298b4a11dbcfa39a8abef0	savage	adj	残酷的	local	public
+31298b4a11dbcfa39a8abef0	savage	adj	残暴的，猛烈的	local	public
 ef1ff2a40bc193470370d7b2	savant	n	学者	local	public
 f5cffc8f6fe834fbe5b263d3	save	v	节省	local	public
 424dce5a0f37753b69030485	saving	n	节约	local	public
@@ -12060,7 +12060,7 @@ a6675817c45d7024b4bea5ed	scald	n	烫伤	local	public
 664fbae5ea95dc5bf3b2ff98	scale	n	规模	local	public
 3e02450caf9195fe850a7d41	scaled	adj	有鳞(斑)的	local	public
 c3db03f1e630844dcac1dca0	scalpel	n	解剖刀	local	public
-f496f1e8dc5add2167f080b2	scamper	v	奔跑	local	public
+f496f1e8dc5add2167f080b2	scamper	v	轻快地奔跑	local	public
 a8d0e07e4a203d0b6a7c2c7e	scan	v	扫描	local	public
 128a481ed7a3280302193c4f	scandal	n	丑闻	local	public
 2ac54289d5eea64444fb8667	scant	adj	不充分的	local	public
@@ -12086,7 +12086,7 @@ e5727352cd75f76fbaf48cdc	scenic	adj	风景好的	local	public
 e2a0814a604b8774c94b828e	sceptical	adj	怀疑的	local	public
 aa76c3e038f9847eda4e5558	schedule	n	时间表，日程	local	public
 dd7f9e494b7978721ae1e9ee	schedule	v	安排，预定	local	public
-b58a02a8878f160f903de8ae	schematic	adj	概要的	local	public
+b58a02a8878f160f903de8ae	schematic	adj	图示的，简明示意的	local	public
 066de3566752c32fa1e2337a	schematize	v	把……图式化	local	public
 18ca474cff6cc47fd7cc8d68	scheme	n	计划	local	public
 13dfd647890b9d6a8a8d61cf	schism	n	分裂	local	public
@@ -12121,7 +12121,7 @@ ba0ad334656e085bd57c188e	scorpion	n	蝎子	local	public
 093516f89e07c67f0c8cda86	scotland	n	苏格兰	local	public
 05406dec0a8097f98e4cabdb	scotsman	n	苏格兰男子	local	public
 6b252700130cb06a48afa714	scottish	adj	苏格兰的	local	public
-5a846bd9c140c543d1bf66a9	scour	v	擦亮	local	public
+5a846bd9c140c543d1bf66a9	scour	v	用力擦洗，擦净	local	public
 a8741a7abd1bd50135fd00e4	scourge	n	灾祸	local	public
 c8120128c72968e3bcbf2da0	scout	n	侦察员	local	public
 cdf1264b2941386df0a175b4	scowl	n	阴沉脸色	local	public
@@ -12150,7 +12150,7 @@ a955fd8b98ef034cb13ed4a1	scrupulous	adj	小心谨慎的	local	public
 95a610d0af1f10038aba364b	scrutinize	v	仔细检查	local	public
 326944d181c931d2c5e8e138	scrutiny	n	仔细检查	local	public
 d3fa440919e236e271bd9b79	scuba	n	水肺（潜水呼吸装置）	local	public
-3b911ea25def01ae854a773d	scud	v	飞奔	local	public
+3b911ea25def01ae854a773d	scud	v	疾驰，飞掠	local	public
 e5e6aa192ecbbc88699b78fb	scuff	v	拖着脚走	local	public
 928ca0ee48907ad9d370cf88	scuffle	v	扭打	local	public
 84b4bcab3b223adfea76f0e1	sculpt	v	雕刻	local	public
@@ -12162,7 +12162,7 @@ ab79b343a70d87213312777e	scurrilous	adj	说话粗鄙恶劣的	local	public
 6450a3b00088df87fbd0f4eb	scurry	v	急赶	local	public
 ed65146eb05660fe1909fec0	scurvy	n	坏血病	local	public
 d6ece365cf7da60cec9a0ad4	scutter	v	急跑	local	public
-67955ef1fa216d5ee53065cf	scuttle	v	急速逃走	local	public
+67955ef1fa216d5ee53065cf	scuttle	v	急促地跑，迅速躲开	local	public
 25633b0604b9821ce0aa08d1	scythe	n	长柄大镰刀	local	public
 8789519650df23b1303c6133	sea	n	海	local	public
 61d8c64f65dea7a9f7982079	seabed	n	海底	local	public
@@ -12204,7 +12204,7 @@ e1ebfbcb864d565606600062	secretion	n	分泌	local	public
 5fb2ab8706d3a7f2a6ecccb8	secretive	adj	秘密的	local	public
 1496f4a7da979400438d459e	sect	n	宗派	local	public
 101ff2b852a15cef37722353	section	n	区段	local	public
-01c41008961d9be8ea04cdda	sectional	adj	部分的	local	public
+01c41008961d9be8ea04cdda	sectional	adj	分组的，分部的	local	public
 48779651dd3598eb737b0c6a	sector	n	部门	local	public
 3618e83b509174103702cdf9	secular	adj	世俗的	local	public
 963138742a9cdcae2546d406	secure	v	固定	local	public
@@ -12400,7 +12400,7 @@ a23918c6b0f70ad61f241161	shattered	adj	极度疲劳的	local	public
 47f8ad688662c8c94695cbe9	shawl	n	披肩	local	public
 e11dad2765d98ef553e1b836	she	pron	她	local	public
 898eadad03adc228faad418b	sheaf	n	束	local	public
-00093c58633682ecdf868e3a	shear	v	修剪	local	public
+00093c58633682ecdf868e3a	shear	v	剪（羊毛等）	local	public
 822122da22b7edbbb94b594f	sheath	n	鞘	local	public
 c4ba0c69227d0592cc96554a	sheathe	v	插入鞘	local	public
 ac2293a00ef0c0771668c175	shed	n	车棚	local	public
@@ -12442,7 +12442,7 @@ c8ba807f4d08cf5b8c40abb6	shipwreck	n	遇难船	local	public
 f3fa84fdba8c226dabbb5e90	shock	n	震惊	local	public
 ee519e334d84d5e205b80d2c	shocked	adj	震撼的	local	public
 3c207de1da66adf422a2bec7	shocking	adj	令人震惊的	local	public
-98e3329efb41875004d947c1	shoddy	adj	以次充好的	local	public
+98e3329efb41875004d947c1	shoddy	adj	劣质的，粗制滥造的	local	public
 b6e01417b4a6bb16a86f0fc4	shoe	n	鞋	local	public
 6e9c10a6b49b4d8ef2fa44be	shoes	n	鞋	local	public
 b57066d6f480654ab15bf845	shoot	v	射击	local	public
@@ -12484,7 +12484,7 @@ de96d1658d4ced4b3e787f17	shrinkage	n	收缩	local	public
 0bbbf175dd4c084cd6ba7210	shroud	n	尸衣	local	public
 f051119587446285e13dacf8	shrub	n	矮树	local	public
 c6b3ce89bf4fed62a370c2ee	shrug	n	耸肩	local	public
-f6de52495ddc8b6f8eea5b98	shuck	n	壳	local	public
+f6de52495ddc8b6f8eea5b98	shuck	n	外皮，苞叶	local	public
 8bd0ca505ac876381b9766f7	shudder	n	战栗	local	public
 c605d5a6b48725e54b69675d	shuffle	v	洗牌	local	public
 b3c73b1f904675d1e2d5a53a	shun	v	避开，避免	local	public
@@ -12497,7 +12497,7 @@ f347122f6ffd02fcafe56ff1	shutter	n	百叶窗	local	public
 53c63ae6c4b86701a78a6ed5	sibilant	adj	咝咝作声的	local	public
 42f0afa29e72361955908066	sibling	n	兄弟姐妹中的一人	local	public
 0737ff8f3a44b7371d9989bc	sibyl	n	女巫	local	public
-874013d213751eccd4b81a88	sick	adj	不舒服	local	public
+874013d213751eccd4b81a88	sick	adj	生病的，不舒服的，恶心的	local	public
 6dce415fb7d49ff3309dcac0	sicken	v	患病	local	public
 c3131a08825d3a3f7e24dfe3	sickness	n	疾病	local	public
 c21ccc5a473d477ab0bc3007	side	n	旁边	local	public
@@ -12533,7 +12533,7 @@ a1d31189150aa4ae58e4a7f4	silly	adj	愚蠢的	local	public
 76d0fbce3fc77b11d5c8db35	silt	n	淤泥	local	public
 01cdcba41c0ec2ae1ba96fad	silver	n	银	local	public
 1cc57d6bc00a58947bdcca52	silversmith	n	银(器)匠	local	public
-d85aededd6e79b22a3417dfe	simian	adj	类人猿的	local	public
+d85aededd6e79b22a3417dfe	simian	adj	猴或猿的，像猿猴的	local	public
 e1057c44f5d99846c8978088	similar	adj	相似的，类似的	local	public
 c6cba744e2cd46af497a57dc	similarity	n	类似	local	public
 a410987ffde5ced9e3281631	similarly	adv	相像地	local	public
@@ -12611,7 +12611,7 @@ cf4ec3ee0b50e4f8b8990ff2	skimpy	adj	不足的	local	public
 e99609cba3912e848bc6b806	skinflint	n	吝啬鬼	local	public
 da710dc4fe850cef5315e456	skip	v	跳过	local	public
 1a9e03980fdd1aed5a8ff9d1	skipping	n	跳绳	local	public
-45013ef9ce8c29c3127049e8	skirmish	n	前哨战	local	public
+45013ef9ce8c29c3127049e8	skirmish	n	小规模冲突，短暂交战	local	public
 b9cc70a481af9bf30e2d3984	skirt	n	裙子	local	public
 c03fdeb4fe17c109709f5d25	skit	n	小喜剧	local	public
 5126e91c368603cfdb34f281	skittish	adj	易惊的	local	public
@@ -12654,15 +12654,15 @@ fbb100907ea0cd42f8edd027	sleigh	n	雪撬	local	public
 3fb9a74003d5bebad532a015	slender	adj	苗条的	local	public
 b0cb4a5ac916266bc2f12650	slew	n	大量	local	public
 93df906efa6c5af0238e2e0f	slice	n	薄的切片	local	public
-01506144590778a16977fd12	slick	adj	光滑的	local	public
+01506144590778a16977fd12	slick	adj	湿滑的，光滑的	local	public
 84a4ce9188321499b8989ad0	slide	v	使滑动	local	public
 5ad49eb385742496c4353f61	slight	adj	轻微的	local	public
 c1355204d1e3e086859bae78	slightly	adv	些微地	local	public
 38705c18ce44dc2753e69124	slim	adj	瘦的	local	public
-40d753dbcc94cd6143ad2b60	slime	n	粘液	local	public
+40d753dbcc94cd6143ad2b60	slime	n	黏液	local	public
 3f56c3341a85023444f8f07b	slimy	adj	粘糊糊的	local	public
 42f419f609fc43237dcb8743	sling	n	投石器	local	public
-eef4370fc72102b7fb2ff708	slip	v	滑倒	local	public
+eef4370fc72102b7fb2ff708	slip	v	脚下打滑，滑倒	local	public
 c013dc2ce2e6596add4145b6	slippage	n	滑移	local	public
 00c54b1a64beed329835819d	slipper	n	拖鞋	local	public
 78717fd337af908355c9599c	slippery	adj	滑的	local	public
@@ -12703,12 +12703,12 @@ c5b41c06c2f7c1017d872c03	smarmy	adj	虚情假意的	local	public
 420b3fdd6e1a1f115ec64f60	smash	v	打碎	local	public
 8a9f625222c0a985e5801df7	smattering	n	肤浅的知识	local	public
 19ecb7b6c1d9b4d65d3c376b	smear	v	涂	local	public
-95f58709dc0d492899c6fc48	smell	v	闻	local	public
+95f58709dc0d492899c6fc48	smell	v	闻到，嗅到	local	public
 7aafb309329b2376e4d45f2a	smelly	adj	发臭的	local	public
 e83bfb71be7d1a28ab0a0c0a	smelting	n	冶炼	local	public
 5d836776bf13b4ea272f113e	smile	v	微笑	local	public
 4d7ef0cb470b5cc6b54f664f	smirch	v	沾污	local	public
-b621ade12c6bdae7b74f9943	smirk	v	傻笑，假笑	local	public
+b621ade12c6bdae7b74f9943	smirk	v	得意地笑，坏笑	local	public
 68c69be9aa67ec85210048f8	smog	n	烟雾	local	public
 534350c8379e272b198b38a7	smoke	n	烟	local	public
 ab4ca073f300ca101553d0dd	smoker	n	吸烟者	local	public
@@ -12729,9 +12729,9 @@ ae0e3096b79d4f44d1a198db	snap	v	折断	local	public
 17321690f89e8535d4fb8ca1	snappish	adj	要咬人的	local	public
 cd12761340961ce045f57d8e	snappy	adj	厉声说话的	local	public
 02ee2111a8d619ead322230f	snare	n	陷阱	local	public
-94f09996dc485306527a1f98	snarl	v	吼叫	local	public
+94f09996dc485306527a1f98	snarl	v	（动物）龇牙低吼	local	public
 5b0464ca0d30c58be8d0961c	snatch	v	夺取	local	public
-6756f692cf88316f177d664a	sneak	v	鬼鬼祟祟做事	local	public
+6756f692cf88316f177d664a	sneak	v	偷偷地走，溜走	local	public
 e24da625daea652f704e8de2	sneaker	n	帆布胶底运动鞋	local	public
 836c3415972a754f3cf8c749	sneaking	adj	暗中的	local	public
 318daa947a6f8f636f694f14	sneer	n	冷笑	local	public
@@ -12837,7 +12837,7 @@ c3c824994038df353c4bf812	son	n	儿子	local	public
 e942a864979f0c3ca685a575	sonnet	n	十四行诗	local	public
 f0fbb23ebf12a851f2bc2841	sonorous	adj	声音浑厚的	local	public
 b1a2dc8f218716bc6738b745	soon	adv	不久	local	public
-10e6eaf19519edadf823d6a1	soot	n	煤烟	local	public
+10e6eaf19519edadf823d6a1	soot	n	烟灰，煤烟灰	local	public
 05f820a9637839b9b9fcbb30	soothe	v	缓和	local	public
 241b0b149792ab610ed847a6	sop	v	吸干，吸去	local	public
 6e6858ab3f2595567efdbb1d	sophism	n	诡辩	local	public
@@ -12887,9 +12887,9 @@ d2387cf9811fbb34ab7f7fc5	spackle	n	墙面修补膏	local	public
 a6436e5f6dd61b633e6a5859	spade	n	铲子	local	public
 3631fe7a5d37d6c273644f0b	spain	n	西班牙	local	public
 299efd6d229f09f85164ac84	span	n	一段时间	local	public
-fdb73f718f15169dba8bdd80	spangle	n	亮晶晶的小物件	local	public
+fdb73f718f15169dba8bdd80	spangle	n	（衣物上的）闪亮饰片	local	public
 5036cc8b82e9499dc726b8b2	spanish	n	西班牙语	local	public
-0e9b692ea5a2fcb138b83499	spank	v	打	local	public
+0e9b692ea5a2fcb138b83499	spank	v	打屁股	local	public
 ddeb9137c8a17826dad6baa6	spanking	adv	非常，十足（常用于brand spanking new）	local	public
 45544036bbb4621dc89ae9a0	spare	adj	备用的	local	public
 01adeb7b577e0d5bb5f46a97	sparing	adj	节约的	local	public
@@ -12957,7 +12957,7 @@ a16a04a62eb5461793bb30db	spicy	adj	辛辣的	local	public
 b93c341dadc3e5bf94c42acd	spider	n	蜘蛛	local	public
 4d8b62293b7ebcad133bb5f2	spike	n	长钉	local	public
 d2264d75d75c6ddd237977ef	spiky	adj	长而尖的	local	public
-ab5f47ad0bf81afe074c35f4	spill	v	使溢出	local	public
+ab5f47ad0bf81afe074c35f4	spill	v	洒出，泼出	local	public
 a9ad479725c571e064fc9ea4	spin	v	使旋转	local	public
 ac362b5866ead27165384b6c	spinach	n	菠菜	local	public
 43816f4bb2c9822aa520cb3e	spinal	adj	脊骨的	local	public
@@ -12972,7 +12972,7 @@ fd6ff4a40236a02ed98c8a7b	spiral	n	螺旋形之物	local	public
 a4f01f4e6ca9434740bbc0e2	spire	n	尖塔	local	public
 3c642aaedf8eebabd77c2e77	spirit	n	精神	local	public
 b3f8f76088b9e13ece3ed211	spiritual	adj	精神上的	local	public
-2844f0ded8fd18b4bcd8e306	spit	v	唾吐	local	public
+2844f0ded8fd18b4bcd8e306	spit	v	吐出，吐唾沫	local	public
 7240b7e47a3b6ac68cbbe84e	spite	n	恶意	local	public
 1ddc0e314bb1c054f99a3f8d	splash	v	溅湿	local	public
 1fbdccc66433cb7e2f3b6228	splashy	adj	引人注目的	local	public
@@ -12981,9 +12981,9 @@ b3f8f76088b9e13ece3ed211	spiritual	adj	精神上的	local	public
 f16f6af870f0c3e6f6a280b7	splendor	n	光辉	local	public
 1e7c518572fba683a1a4e69c	splice	v	接合	local	public
 21474648b5ae9cf224b90c06	splint	n	夹板	local	public
-6810f3fd62d4c443cebf688e	split	v	分开	local	public
-c931a5d11ce4714001079eba	splurge	v	挥霍	local	public
-24cea2b59b4138de89fb576d	spoil	v	损坏	local	public
+6810f3fd62d4c443cebf688e	split	v	分摊，分开	local	public
+c931a5d11ce4714001079eba	splurge	v	大手大脚地花钱，特意奢侈一回	local	public
+24cea2b59b4138de89fb576d	spoil	v	破坏，毁掉	local	public
 a556f214de6a068106d81953	spoilage	n	变质	local	public
 e7e8b7131cbdb839f64c06ce	spoke	n	轮辐	local	public
 67145a4564fd9ebed64bc772	spoken	adj	口语的	local	public
@@ -13015,7 +13015,7 @@ d9efe26659eb505313ca5ade	spot	n	地点	local	public
 0aec684bc9dfedccbf4403b9	sprain	n	扭伤	local	public
 6b540cb1074b54cc4d8269e4	sprawl	v	伸开手足躺	local	public
 00fac9c655eb3b8de6d77a1d	sprawling	adj	蔓生的	local	public
-840b8f6407d8fdc994b42f03	spray	v	喷雾	local	public
+840b8f6407d8fdc994b42f03	spray	v	喷洒	local	public
 6d9a7829cc943c0433194f4a	spread	v	铺开	local	public
 b94040321e11095b16326b84	sprig	n	小树枝	local	public
 2fd46beece2bd49cd1932cac	sprightly	adj	活泼的	local	public
@@ -13030,7 +13030,7 @@ c271c8c69747debc4e7a4454	sprint	n	短距离赛跑	local	public
 e9615bba0b2841f3287b0f38	sprout	n	芽	local	public
 3862dae5cbfbacdf9cdb3369	spruce	n	云杉	local	public
 632ee6b570fc8f028c212631	spunk	n	精神	local	public
-caad30c29d296e0761069628	spur	v	刺激	local	public
+caad30c29d296e0761069628	spur	v	刺激，促进	local	public
 fb83a37bd8d5569fa9ba7ab9	spurious	adj	假造的	local	public
 1056037d31ba102262d2cb72	spurn	v	摒弃	local	public
 74e96e380523c68662075dc8	spurt	n	喷射	local	public
@@ -13048,7 +13048,7 @@ a5359012f25903eadfd6773e	square	adj	正方形的	local	public
 d5573ee1ddcc22e9eaa975bc	squeak	n	吱吱声	local	public
 fa29b694236c1dcdb3b5efed	squeamish	adj	易呕吐的	local	public
 7d56e664b6e295b4a8ed3043	squeeze	v	紧握	local	public
-48167d4c193f40ceb84885ff	squelch	n	嘎吱声	local	public
+48167d4c193f40ceb84885ff	squelch	n	踩在湿软处的噗叽声	local	public
 716e0aea9e3fee1c89513482	squid	n	鱿鱼	local	public
 dbb08d62c0a44fdd5444abb0	squint	v	眯眼看	local	public
 1f6d3dcf354aa4359625e969	squirrel	n	松鼠	local	public
@@ -13058,7 +13058,7 @@ e50a39d3086859f0e4eb5afe	stability	n	安定	local	public
 8afe2b5c7b4ef12bc91147ef	stabilize	v	使安定	local	public
 c8e0210fe477fff248bd619f	stable	adj	稳定的	local	public
 6e31f8c014e9c29700828665	staccato	adj	断奏的	local	public
-b99a95e993e3ec0dd14e0237	stack	v	堆积	local	public
+b99a95e993e3ec0dd14e0237	stack	v	堆放，码放	local	public
 f15e81fa752b47c0bf74e0e3	stadium	n	露天大型运动场	local	public
 79cfbe51e9f35ed33e28f563	staff	n	全体人员	local	public
 1c899ff90efca564e424b1d5	stage	n	舞台	local	public
@@ -13171,7 +13171,7 @@ d99f3ead1188c776eec0d767	stewardess	n	空中小姐	local	public
 3f6ae2c8f4b54a295fd56578	stickler	n	坚持要求某种品质的人	local	public
 1875ef5d24a1063ebc3ef9db	stickpin	n	领带夹	local	public
 fc852f6d4f5cc9c6faa64486	sticky	adj	粘的	local	public
-01bddf57b3f90c6f1185eaae	stiff	adj	坚硬的	local	public
+01bddf57b3f90c6f1185eaae	stiff	adj	硬挺的，不易弯曲的	local	public
 e91b2686609b0fc53b0cebe9	stiffen	v	使变硬	local	public
 a309fbf4f5403d34f5d9aef8	stiffness	n	僵硬	local	public
 121680d172f3a6c286048103	stifle	v	扼杀	local	public
@@ -13186,7 +13186,7 @@ a38defda6858936132bb2f02	stimulate	v	刺激	local	public
 6c0a23e9b0aecc2fa8c4e2f1	stimulation	n	刺激，激励	local	public
 2f15aba6a0ceddd2c847b8a9	stimuli	n	刺激因素	local	public
 6251390a16a13e678a4508c8	stimulus	n	激励	local	public
-bdf36031340b88b7e88da7b5	sting	v	叮	local	public
+bdf36031340b88b7e88da7b5	sting	v	蜇，刺痛	local	public
 410fb22cf1fa1f26ed25f477	stinginess	n	吝啬	local	public
 0a292caeddc448db3f5029c5	stingy	adj	小气的	local	public
 be8759ecd7ea4de7921177cd	stint	n	一段工作时间	local	public
@@ -13249,7 +13249,7 @@ ff000f09bd2f2cf6313546c2	stratify	v	(使)成层	local	public
 71a32300a0eb28c5e54deeb9	stratum	n	层	local	public
 8d520ff0c65a7b0a88401249	straw	n	稻草	local	public
 10d8fb654d376d49fd14b121	strawberry	n	草莓	local	public
-60d9e4948ab625e8a44f3aa9	stray	adj	迷途的	local	public
+60d9e4948ab625e8a44f3aa9	stray	adj	走失的，流浪的	local	public
 9cd02374c34ea4337c4cf7a0	streak	n	条纹，一道	local	public
 1f48290216e9d2d28468a2e0	stream	n	小河	local	public
 72c430bbf91b5321f55d3a40	streamline	v	精简，使更高效	local	public
@@ -13280,7 +13280,7 @@ e113ae319256d2017f69c6fe	strings	n	附带条件	local	public
 becb736ba61df24aa4c62e84	stripe	n	条纹	local	public
 af4d21d29f32cf63a3a27130	strive	v	努力	local	public
 4e90c905fd4da1dc72368eba	stroke	n	笔划	local	public
-0ebea44b7ca4708a8ccf0045	stroll	n	闲逛	local	public
+0ebea44b7ca4708a8ccf0045	stroll	n	散步，漫步	local	public
 703153e7de18486c912f84e2	strong	adj	坚固的	local	public
 8bc117b236d6ccd3f511207e	stronger	adj	更强壮的	local	public
 fe710a17a4a60b33e5b75872	strongly	adv	强有力地	local	public
@@ -13333,7 +13333,7 @@ f7b4becfd61b79eeaafa06ee	subjective	adj	主观的	local	public
 be468b31e906326cba198446	subjects	n	科目	local	public
 21bc63a48ba73dd2547856fb	subjugate	v	征服	local	public
 49cc17cd3351a32e639ef255	subjugation	n	征服	local	public
-f43481984f8eba0f08e4b940	sublimate	v	使升华	local	public
+f43481984f8eba0f08e4b940	sublimate	v	使（情绪或冲动）升华	local	public
 1a924c936a4df976d7951bc4	sublime	adj	高尚的	local	public
 d43cd437e3c02fbb49642fc9	subliminal	adj	下意识的	local	public
 f280cefb6195bc523c461bc5	submarine	n	潜水艇	local	public
@@ -13398,7 +13398,7 @@ b0721fb3edfcaec526b99708	succumb	v	屈从	local	public
 0fb3823b8b987d178bf4a36c	suck	v	吸	local	public
 9e4409bb3465eecec7161cf9	sudden	adj	突然的	local	public
 7ab2e1418a74a99ebadb3f10	suddenly	adv	突然	local	public
-a2c932d5a5788c8495cf646b	sue	v	控告	local	public
+a2c932d5a5788c8495cf646b	sue	v	起诉，控告	local	public
 15dfb1faf7fee7d024de621c	suffer	v	遭受	local	public
 98becc505852986f2eb5c2e5	suffering	n	苦难	local	public
 8163f77b9bace6bc7959eec2	suffice	v	足够	local	public
@@ -13422,7 +13422,7 @@ c1a8b42032860dfe54b17210	suit	n	套装	local	public
 d3adb95baf1f8e36cedbd566	suite	n	套房	local	public
 202f3686eda302e95bb13fcb	suited	adj	适合的	local	public
 5c75169ff6b48e4ebec03c99	sulfur	n	硫，硫磺	local	public
-9498fd1f4579a69d5be92162	sulky	adj	生气的	local	public
+9498fd1f4579a69d5be92162	sulky	adj	生闷气的，闷闷不乐的	local	public
 cec5b3f9463b76e7875568d0	sullen	adj	愠怒的	local	public
 6e7e4a1c482982267dea4d52	sully	v	玷污	local	public
 8f91a01aba6bfb6795acc5e9	sulphur	n	硫，硫磺	local	public
@@ -13467,7 +13467,7 @@ f90bfe5ca82e7bf19a9c10e6	superfluity	n	多余	local	public
 05673b35a04a670162e3f66c	superintendent	n	监督人	local	public
 09a5dbdd03e35ce72cfae0ea	superior	n	上级	local	public
 a90c23e5854bd43e4eaa8d28	superiority	n	优越	local	public
-1150e6f772a11900b31c5937	superlative	adj	最上的	local	public
+1150e6f772a11900b31c5937	superlative	adj	极好的，最出色的	local	public
 9a27937a126e3b3ffac17aed	superman	n	具有超人能力的人	local	public
 23e5a7c5ca2ad340630342ce	supermarket	n	超级市场	local	public
 6fe5036937b79e109b2b56e1	supernatural	adj	超自然的	local	public
@@ -13554,8 +13554,8 @@ b7b3caabc9e081bcf9352e7a	suspicion	n	怀疑	local	public
 8f6b74d86251f96495f0acac	sustenance	n	生活资料	local	public
 9e1cfbee7cf37720fd4c8051	suture	n	缝合	local	public
 d7b9bce1200be33d2623bc90	svelte	adj	苗条的	local	public
-8acb9012d716fda9089b6ede	swagger	n	大摇大摆	local	public
-b49b89c20288d2dd38c6481e	swallow	v	咽	local	public
+8acb9012d716fda9089b6ede	swagger	n	大摇大摆的步态	local	public
+b49b89c20288d2dd38c6481e	swallow	v	咽下，吞下	local	public
 3971577f3e5688fd904290c4	swamp	n	沼泽	local	public
 b4e302c129615788b5c7e6a3	swampy	adj	沼泽的	local	public
 8b2a8aeb79da703bb1e241c2	swan	n	天鹅	local	public
@@ -13755,7 +13755,7 @@ c68d6ade70ab1ac590daaf9d	telecommuter	n	远程办公者	local	public
 614c840fc4d0c549bd7b4781	telescope	n	望远镜	local	public
 8ad45401a2417ac371175a72	televise	v	用电视播放	local	public
 66bc29b3ae9005b7a15f7a6b	television	n	电视	local	public
-7a9016eb33e439f0944ad36e	telex	n	电传电报	local	public
+7a9016eb33e439f0944ad36e	telex	n	电传，电传通信	local	public
 1a24f3a1bd8fddb041469bf4	tell	v	告诉	local	public
 3fe7d91e14e8c308111b0164	telling	adj	说明问题的	local	public
 7524ee7afacdbba1af920674	temerity	n	鲁莽	local	public
@@ -13879,7 +13879,7 @@ bfd3da4ddf5bf2f465314b4d	thereby	adv	因此	local	public
 4b014a3ae82f591740e125c8	therefore	adv	因此	local	public
 7dc7c226bfd86b083cc55d36	therein	adv	在其中	local	public
 2eabb40d99646b216e7cfe96	thereof	adv	其中的，其	local	public
-028f2d75c98e08ab4a803f2b	thermal	adj	热的	local	public
+028f2d75c98e08ab4a803f2b	thermal	adj	热的，与热有关的	local	public
 238c103d77bfc36b35337548	thermodynamics	n	热力学	local	public
 ae47635fd7c8aabd5b676bfe	thermometer	n	温度计	local	public
 92537ccf9f2659daf2bb5f21	thermos	n	热水瓶	local	public
@@ -13921,7 +13921,7 @@ b965feb6e5a28c1eb2a02b26	thousand	num	千	local	public
 56a7c938fb93621f3244b172	thousand-fold	adv	千倍	local	public
 a05f3154d1b1efc74507c608	thousandfold	adj	一千倍的	local	public
 805363b798bdd4cd08b3a7c3	thrall	n	强烈吸引，控制（常用于in thrall to）	local	public
-38c5b41e84f1dc19ee1b8471	thrash	v	打	local	public
+38c5b41e84f1dc19ee1b8471	thrash	v	猛烈抽打	local	public
 69648be86ffa31dea4f37ed4	thread	n	线	local	public
 51330c9272fcc7dad75ee8bf	threadbare	adj	衣服磨薄了的	local	public
 a0d6629721241b25f23b9281	threadlike	adj	丝状的	local	public
@@ -13942,13 +13942,13 @@ eed8b7cbacfa6fa6c5674663	thrill	n	一阵激动	local	public
 2bef415f9c7caf9fc73b0f5f	throat	n	咽喉	local	public
 01c8993b583c738c3a27d1d1	throes	n	阵痛	local	public
 95df0464040f2a17c8ec9dec	throne	n	王座	local	public
-0cedb2a82cf9f4969b460a28	throng	n	群	local	public
+0cedb2a82cf9f4969b460a28	throng	n	人群，一大群人	local	public
 c7e47c0eb0317dcedf7a4cfb	throttle	n	节流阀	local	public
 aff6c39bbc22dc32b763e368	through	prep	经过	local	public
 228fa7b313e3293211afdca8	throughout	prep	遍及	local	public
 b246b75630972645f99d6b0b	throw	v	掷	local	public
 00939c746f7b7b23e7c9abc4	throwback	n	使人想起过去的事物	local	public
-1cc6a9dca64765aa9d21e6ca	thrust	v	插入	local	public
+1cc6a9dca64765aa9d21e6ca	thrust	v	猛地插入，迅速塞进	local	public
 850e2e154addc26d57388cae	thumb	n	拇指	local	public
 f32bf655d86d215f8cd6a8a4	thump	n	重打	local	public
 e26f433c46a205f330000df4	thunder	n	雷	local	public
@@ -13960,7 +13960,7 @@ e987d83e63e2e7a1af5b407c	thursday	n	星期四	local	public
 d1905ea1f3e7d36b456c4845	tick	n	滴答声	local	public
 e69c8727d751b7926479b320	ticket	n	票	local	public
 96877a17bf12acac35a5b9ba	tickets	n	票	local	public
-bfd344d21b1de32d723a75b7	tickle	v	胳肢	local	public
+bfd344d21b1de32d723a75b7	tickle	v	挠痒，使发痒	local	public
 ea2d0f292f76960963acb5e1	tickler	n	难题	local	public
 7f479a49d7e0e5d81e6f6ef3	ticklish	adj	怕痒的	local	public
 71007d2d5d0b734762ec02ff	tide	n	潮	local	public
@@ -13991,11 +13991,11 @@ f6be20d4bb2de7b5513f3dc4	timorous	adj	胆怯的	local	public
 d9f701c5f9e94547a5922708	tin	n	锡	local	public
 958c70a7ffded99b4bc89fb4	tinder	n	引火物	local	public
 bbc44f4a5379e84bfac20414	tined	adj	有齿的	local	public
-3e1040b4b2b3f72f0b717f3c	tinge	n	色调	local	public
+3e1040b4b2b3f72f0b717f3c	tinge	n	一丝颜色，淡淡的色调	local	public
 cac833690c10409273f689d5	tingle	v	感到刺痛	local	public
 b7d47969146fac379d9023f7	tinker	n	补锅匠	local	public
 59eeb9029f82b22eb135918b	tinplate	n	镀锡铁皮	local	public
-791a57220c05be304cba863e	tint	n	色彩	local	public
+791a57220c05be304cba863e	tint	n	淡淡的色彩，色调	local	public
 320255f37c98c4171255e0a4	tiny	adj	微小的	local	public
 ae611cba6e47292115fb6bb3	tip	n	小费	local	public
 4f54d0fac2f5638eb3d5dec5	tipple	v	(习惯性地)少量饮(酒)	local	public
@@ -14215,7 +14215,7 @@ b02a967f69ff93495aa6988e	treasurer	n	财务主管	local	public
 19c77d36ab05935ec23b748b	tree	n	树	local	public
 99cd0bbe5a7b0bc3d06ad92e	trees	n	树	local	public
 5b16a1d4e71fa50179addc0e	trek	n	艰苦跋涉	local	public
-b428706ff89416a2fa4e428d	tremble	v	战栗	local	public
+b428706ff89416a2fa4e428d	tremble	v	颤抖，发抖	local	public
 c0aaaa5eff515a554b08bbed	tremendous	adj	巨大的	local	public
 ed05bf8453d35faffe2ef6c2	tremendously	adv	极大地	local	public
 3e68225450093f0e2e7cabca	tremor	n	震动	local	public
@@ -14225,7 +14225,7 @@ ed05bf8453d35faffe2ef6c2	tremendously	adv	极大地	local	public
 aa596b0108c17d405897a57e	trend	n	趋势	local	public
 0aafa18a06ef828a4a916983	trends	n	趋势	local	public
 3a01e8ce2c3057c2a8dc1752	trepidation	n	恐惧	local	public
-33aec53a7a7ce1182fe224ed	trespass	v	侵入	local	public
+33aec53a7a7ce1182fe224ed	trespass	v	擅自进入，非法侵入	local	public
 e74bebe54f0391e404a5f8d2	trespasser	n	侵入者	local	public
 9ffb21298a25a5af752460a7	tresses	n	长发	local	public
 a490355ef9ad8c7e43094515	trial	n	审判	local	public
@@ -14240,7 +14240,7 @@ d62c9c53cfb0d570dda46bcf	tributary	n	支流	local	public
 34604b9c99b7d4aa0cdebeb0	tributes	n	表达敬意的言行	local	public
 f08a39d4454f2578983a776e	trick	v	愚弄	local	public
 336905ff79d60ee9731d2440	trickery	n	欺骗，诡计	local	public
-41e15af592e62471cdacbe97	trickle	n	滴	local	public
+41e15af592e62471cdacbe97	trickle	n	细流，涓流	local	public
 8c022fb1a784887dc44d00c4	tricky	adj	棘手的	local	public
 5be1547131b84d261bd612e2	trident	n	三齿鱼叉	local	public
 a37bc92315f9f30c6c531d3b	trifle	n	琐事	local	public
@@ -14285,7 +14285,7 @@ e8efa6abad2fc2dde64364b0	truck	n	卡车	local	public
 c6f5bbaf1f8d4bf1d239bbe1	truism	n	自明之理	local	public
 d8760674fab542bdb7177fe3	truly	adv	真实地	local	public
 8202d870a04df8e017650af3	trumpery	n	华而不实的东西	local	public
-bb554bbf5d9209779fc4aa9e	trumpet	n	喇叭	local	public
+bb554bbf5d9209779fc4aa9e	trumpet	n	小号（铜管乐器）	local	public
 e8e125c39d110d3ce11d8d6c	trumpeter	n	小号吹奏者	local	public
 7fc7f447c79ae30c22474d48	truncate	v	缩短	local	public
 cf038567f8965a06ae39f16f	trunk	n	树干	local	public
@@ -14529,7 +14529,7 @@ e7bc16d9bc871ebba7a88d55	univocal	adj	单一意思的	local	public
 02ba0c898cf82c4048fa6be8	unjustly	adv	不义地	local	public
 3d1465d091df46834f3f9215	unkempt	adj	蓬乱的	local	public
 a80f59e470411f95b1053327	unkind	adj	不仁慈的	local	public
-4087ea098fafa3a5c3b9ab3b	unknown	adj	不知道的	local	public
+4087ea098fafa3a5c3b9ab3b	unknown	adj	未知的，不明的	local	public
 15c36726b01fd8ba55f7bba3	unleash	v	解开……的皮带	local	public
 f8515bd897815271b2654249	unless	conj	除非	local	public
 b19ebdd5ce8b0a8ff0b49f92	unlike	prep	不像	local	public
@@ -14676,7 +14676,7 @@ a34c1f58bc9b8c4dc084b45f	usually	adv	通常	local	public
 e8eb561054275527d20c0834	usury	n	高利贷	local	public
 61f66f86f4f6981ac6774f40	utensil	n	器皿	local	public
 7afba351f4c6295102a01203	utensils	n	器具	local	public
-63f54c594331e8a79ad51683	utilitarian	adj	有效用的	local	public
+63f54c594331e8a79ad51683	utilitarian	adj	注重实用的	local	public
 1f48a77889343201ecfef3ad	utility	n	功用	local	public
 f951762bd56c50033e902604	utilization	n	利用	local	public
 1c687ef6d836187e2e7f7d9b	utilize	v	利用	local	public
@@ -14706,7 +14706,7 @@ f5198436a68cd37ab551ad54	vacuous	adj	空的	local	public
 91c9edcca75ddc8fd1e64448	vain	adj	徒然的	local	public
 0fca4b3b9cd67eb45aa7ad6c	valediction	n	告别	local	public
 0b08b7b80faf6334daf9ecc9	valedictory	adj	告别的	local	public
-0a9530f28b537671ea3a843a	valetudinarian	adj	有病的	local	public
+0a9530f28b537671ea3a843a	valetudinarian	adj	体弱多病的	local	public
 9ff68ad5a91919ab50eb9600	valiant	adj	英勇的	local	public
 f488eeef30c9729835c4ade0	valid	adj	有法律效力的	local	public
 a47f45b9cbebcd33ac6e65a4	validate	v	验证	local	public
@@ -14787,7 +14787,7 @@ bd91b5cdc11a219564655013	vent	n	排气口	local	public
 43ccd0f3aeb0de72628f88e0	ventilation	n	通风	local	public
 9a05736c53eb216930db04d8	ventral	adj	腹的	local	public
 b7a6236de3484395bb2af654	ventriloquist	n	口技艺人	local	public
-32e834cc5e7972442c710584	venture	v	敢于	local	public
+32e834cc5e7972442c710584	venture	v	敢于冒险，冒险前往	local	public
 73aa1cf13234e73e9d21b8b5	venturesome	adj	冒险的	local	public
 6ea81d26d2ace844ab1d056d	venue	n	活动场地	local	public
 423978bc1ae72a08791c352f	venus	n	金星	local	public
@@ -14960,7 +14960,7 @@ db6a91736c4e8cd99c0a119e	volume	n	音量	local	public
 048aa884375c892bc6fbda8c	volunteer	n	志愿者	local	public
 ff77cb6b89da89361fd5ec82	volunteers	n	志愿者	local	public
 22b0f4fd10c43ed1c262d049	voluptuous	adj	骄奢淫逸的	local	public
-93a4b4d3d6a90d83b95c9145	vomit	v	吐出	local	public
+93a4b4d3d6a90d83b95c9145	vomit	v	呕吐，吐出	local	public
 b97e3492a12d2f1040a6f894	voracious	adj	贪吃的	local	public
 dd19c4ccafebf1be2e8883c0	voracity	n	贪食	local	public
 62c562ad348592c42c01f85c	votary	n	支持者	local	public
@@ -14978,7 +14978,7 @@ db4a41ef530ae45dd7820359	vulnerable	adj	易受伤害的	local	public
 152848d92d7852679e8c6b8f	vulture	n	秃鹫	local	public
 9b9e624e41cd79701bfa49d7	vying	v	竞争	local	public
 17120cdaf3d23955604fe369	waddle	v	摇摇摆摆地走	local	public
-c68c6cc666942143c0714bd3	wade	v	跋涉	local	public
+c68c6cc666942143c0714bd3	wade	v	蹚水，涉水而行	local	public
 15a12d0b36de4b9b98f41fd6	waffle	n	华夫饼干	local	public
 bad1aa2566538e518cd57fa3	waft	v	随风传送	local	public
 5e222fa13f6471f6bcb23c41	wag	v	摇摆	local	public
@@ -15013,7 +15013,7 @@ c5afa676b4b624a012a44dca	wanderlust	n	漫游癖	local	public
 a5da90970e02d568d26e98bb	wane	v	衰落	local	public
 9e6bfb9f1f71301b04091ea2	wangle	v	用计获得	local	public
 fd462e08a947d9b6e42290dc	want	v	要	local	public
-ea62760dcd10f1bdd510a3b7	wanton	adj	恶意的	local	public
+ea62760dcd10f1bdd510a3b7	wanton	adj	肆意的，无端的	local	public
 5eb35a76c33c950921cebab4	war	n	战争	local	public
 5ea2213ba26bc2e667a3800a	warble	n	用颤音唱的歌	local	public
 f8b3e3a7cda17ad93648047a	ward	n	病房	local	public
@@ -15152,7 +15152,7 @@ c6c584ec24a589437545940e	whim	n	一时的兴致	local	public
 51703c38a98e665a3454a3bb	whimsical	adj	怪念头多的	local	public
 91434772cb4e19fd9b2d7860	whimsy	n	怪念头	local	public
 1a6672dd9cfbd7fa4c53ec7e	whine	n	哀叫声	local	public
-11c262831c2fba811a9e9ee7	whip	v	搅拌	local	public
+11c262831c2fba811a9e9ee7	whip	v	快速搅打，打发	local	public
 3b73c82ced06468d6cae430a	whir	n	呼呼声	local	public
 69b97fd8c0e4d3fe2ed80221	whirl	n	回旋	local	public
 5b802260547186949fb5aa26	whirlpool	n	漩涡	local	public
@@ -15163,7 +15163,7 @@ a1a119bb568acb2dbc408bb4	whisper	n	耳语	local	public
 58a065230457a0f714ca8a77	whit	n	些微	local	public
 416666b4a66ad34663fb58d0	white	adj	白色的	local	public
 7f7d5ff2a93dfe211634e799	whitewash	n	白色涂料	local	public
-0917519b1b5aeb73c995c895	whittle	v	逐渐削薄	local	public
+0917519b1b5aeb73c995c895	whittle	v	逐渐削细，削小	local	public
 42dd97e511cb61ceeeedd257	who	pron	谁	local	public
 96009f7651af37d8beb96dcd	whoever	pron	无论谁	local	public
 cc5bb1984060d2c2e27ce3e4	whole	adj	完整的	local	public
@@ -15219,7 +15219,7 @@ d11d460c95cbb7585292a735	wingspan	n	翼展	local	public
 a82069a2683fc2fdf2e48694	wink	n	眨眼，瞬间	local	public
 34194404af5f81125eb1cf4a	winkle	n	滨螺	local	public
 5457a0c27124e2b41024480e	winner	n	胜利者	local	public
-09683d4d156ebb74109743e2	winnow	v	簸	local	public
+09683d4d156ebb74109743e2	winnow	v	簸谷，扬去糠秕	local	public
 5439e1b6c284ca3b9011d72f	winsome	adj	迷人的	local	public
 e80dc58b5706362d9834318e	winter	n	冬季	local	public
 8b3ea25b12f66ca20c667afd	wipe	v	擦	local	public
@@ -15248,7 +15248,7 @@ c60365f26dca0092fd37c743	witness	n	目击者	local	public
 bcfa9e5f9186fdcbf1c60041	witticism	n	妙语	local	public
 d1ad6ec4405fce7750d2aa8f	witty	adj	富于机智的	local	public
 08d6a986709f99b123da8b90	wizardry	n	巫术	local	public
-e5a2e0911236d89c82b64ab2	wizen	v	vi. (使)枯萎	local	public
+e5a2e0911236d89c82b64ab2	wizen	v	（使）干瘪，皱缩	local	public
 4ffbe5c777bbd4b19574c5fc	wizened	adj	干枯的	local	public
 668782ac8b216618c891b366	wobble	n	摆动	local	public
 bbefa7ad5deb1c96c5fa2a03	woe	n	悲哀	local	public
@@ -15302,7 +15302,7 @@ c8d779fc4084f09586a576eb	worry	v	担心	local	public
 bc3c846cc999593517768a21	worth	adj	值……的	local	public
 084863922cc288aaca826c70	worthless	adj	无价值的	local	public
 522d6a0e5574ff99e7d1a8fc	worthwhile	adj	值得做的	local	public
-9c561e003c05b1be5bef9647	worthy	adj	有价值的	local	public
+9c561e003c05b1be5bef9647	worthy	adj	值得支持的，有价值的	local	public
 cd12f37b875663632f655455	would	aux	将会（过去将来）	local	public
 9670f0f18fa594c37fe6a3f5	would	aux	用于假设	local	public
 f8c59142a8edade5a320c2fd	would	aux	用于委婉请求	local	public
@@ -15345,7 +15345,7 @@ cfa58dd621e283d33098ba43	xerox	v	静电复印	local	public
 96edb0057b3d7ab59d885b6f	yard	n	庭院	local	public
 6bb66ad0c72b4ca3c9d00491	yardstick	n	码尺	local	public
 c179257368abce104ab03429	yarn	n	纱	local	public
-a9dc9370413d2a67fcf19e01	yaw	v	(船)偏荡	local	public
+a9dc9370413d2a67fcf19e01	yaw	v	（船等）偏航，偏转	local	public
 d2388c4f6ef8135c3dd30d36	yawn	v	打哈欠	local	public
 96019c9244860ce9e8b14bd4	yeah	adv	(非正式)是	local	public
 d92aa8e24ba9d568bdda7285	year	n	年	local	public
@@ -15354,7 +15354,7 @@ d92aa8e24ba9d568bdda7285	year	n	年	local	public
 df110d6b5b2a3146e4b13eb1	yeast	n	酵母	local	public
 b335ea2b3594832914409b63	yell	v	叫喊	local	public
 df33d0b398f4f14dc4da814c	yellow	adj	黄色的	local	public
-e773671062788a7024cfda3a	yelp	n	尖声急叫	local	public
+e773671062788a7024cfda3a	yelp	n	短促的尖叫声	local	public
 91cbc51ae091455097f7430b	yen	n	日元(日本货币单位)	local	public
 a852e04d39cb7cc4cb449cb5	yeoman	n	自由民	local	public
 e59f5f39bbf0b26736c5f995	yes	adv	是	local	public
@@ -15386,7 +15386,7 @@ c2af293a502d2818bffea338	zealotry	n	过度热心	local	public
 cef9e0646592677aa814e739	zenith	n	顶点	local	public
 5f7cda8b81c00e0f1c918d4d	zephyr	n	和风	local	public
 08701a498b980f33d0ef98c4	zero	n	零，无	local	public
-d2bab3b88dd6665a69c135a1	zest	n	兴趣	local	public
+d2bab3b88dd6665a69c135a1	zest	n	热情，兴致	local	public
 2f3ef8130ee0e625fe62d4d3	zesty	adj	味道鲜明的	local	public
 bfc1067b80a5e949fab06c3a	zigzag	n	曲折线条	local	public
 0c86e78bfc62c02733ae42cb	zinc	n	锌	local	public

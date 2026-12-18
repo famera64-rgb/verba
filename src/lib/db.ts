@@ -1,6 +1,6 @@
 import { ipaPair, hasPublicExamples } from "./learning-index";
 import { wordLevels } from "./word-profile";
-import { standardZh } from "./standard-zh";
+import { standardEntry } from "./standard-zh";
 import {checkedTranslation,withTranslations} from "./reading-text";
 import { AsyncLocalStorage } from "node:async_hooks";
 import fs from "node:fs";
@@ -491,7 +491,8 @@ function safeJsonParse<T>(raw: unknown, fallback: T): T {
 
 export function mapWordRow(row: Record<string, unknown>): VocabWord {
   const original = String(row.meaning_zh ?? "");
-  const meaningZh = standardZh(getAuthDb(),String(row.word),original,true);
+  const fields = standardEntry(getAuthDb(),String(row.word),original,
+    String(row.meaning_en ?? ""),String(row.part_of_speech ?? ""),true);
   return {
     id: Number(row.id),
     word: String(row.word),
@@ -499,10 +500,8 @@ export function mapWordRow(row: Record<string, unknown>): VocabWord {
     cefrLevels: wordLevels(String(row.word)),
     ipa:ipaPair(String(row.word)),
     phonetic: String(row.phonetic ?? ""),
-    partOfSpeech: String(row.part_of_speech ?? ""),
-    meaningZh,
-    originalMeaningZh: original && original !== meaningZh ? original : undefined,
-    meaningEn: String(row.meaning_en ?? ""),
+    ...fields,
+    originalMeaningZh: original && original !== fields.meaningZh ? original : undefined,
     topic: String(row.topic ?? "General"),
     band: String(row.band ?? "Band 7.0"),
     collocations: safeJsonParse<string[]>(row.collocations_json, []),

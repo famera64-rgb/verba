@@ -138,7 +138,7 @@ function ExtraStudy({word,forms,translations,translating,translate,accent,rate,r
     antonyms:approved.antonyms.filter(distinct),phrases:approved.phrases.filter(distinct)};
   const prior=reference?.prior!==word.meaningZh && reference?.prior!==word.originalMeaningZh ? reference?.prior : undefined;
   const hasExtras=reference?.relations.length || prior || word.synonyms.length || word.collocations.length || forms?.derivatives.length ||
-    forms?.inflections.length || word.meaningEn || word.originalMeaningZh || content?.definition ||
+    forms?.inflections.length || word.meaningEn || word.dictionaryEn || word.originalMeaningZh || content?.definition ||
     content?.synonyms.length || content?.antonyms.length || content?.phrases.length;
   return <div className="vb-word-extras">
     {!!collocations.length && <section>
@@ -175,6 +175,7 @@ function ExtraStudy({word,forms,translations,translating,translate,accent,rate,r
       {forms?.derivatives.map(f=><button type="button" className="vb-detail-row" key={f.pos+f.word}
         onClick={()=>speakEnglish(f.word,{accent})}><strong>{f.word}</strong><span>{f.pos} {f.meaningZh}</span><Volume2 size={14}/></button>)}
     </details>}
+    {word.dictionaryEn && <details><summary>词典原文（可能是其他词义）</summary><p data-word-lookup="true">{word.dictionaryEn}</p></details>}
     {word.meaningEn && <details><summary>英文释义</summary><p data-word-lookup="true">{word.meaningEn}</p></details>}
     {prior && <details><summary>词典参考释义</summary><p>{prior}</p></details>}
     {word.originalMeaningZh && <details><summary>原有释义</summary><p>{word.originalMeaningZh}</p></details>}
@@ -291,7 +292,7 @@ export function WordDetail(props:Props){
                 reference.failed?<button className="btn btn-secondary btn-sm" onClick={reference.retry}>加载失败，点击重试</button>:null)}
               {tab===0 && <>
                 {reference&&!reference.failed&&<>
-                  {groups.map(({senseId,pos,gloss,published,mine},index)=>{
+                  {groups.map(({senseId,pos,gloss,definition,published,mine},index)=>{
                     const full=mine.length>=exampleLimit;
                     const generating=props.busy===word.id+":"+senseId;
                     const visible=index<2||more;
@@ -299,7 +300,7 @@ export function WordDetail(props:Props){
                       className="vb-example-group" animate={{height:visible?"auto":0,opacity:visible?1:0}}
                       transition={timing} style={{overflow:visible?"visible":"hidden"}}>
                       <div className="vb-example-inner">
-                        {groups.length>1&&<div className="vb-sense-label">{pos&&<small>{pos}.</small>} {gloss}</div>}
+                        {groups.length>1&&<div className="vb-sense-label">{pos&&<small>{pos}.</small>} {gloss}{definition && <small lang="en"> · {definition}</small>}</div>}
                         {published.map(e=><div key={e.en}>
                           <div className="vb-example-context">
                             {groups.length===1&&word.meaningZh!==pos+". "+gloss&&<strong>{pos}. {gloss}</strong>}

@@ -64,7 +64,20 @@ try {
       }
     });
   });
+  async function alignedGloss(word, zh, en, pos) {
+    const {entry} = await request("vocab/lookup", {word});
+    const {entries} = await request("dict/search?q="+word);
+    for(const hit of [entry, entries.find(x=>x.word.toLowerCase()===word)]){
+      assert.ok(hit,word);
+      assert.ok(hit.meaningZh.includes(zh),word);
+      assert.match(hit.meaningEn,en,word);
+      assert.equal(hit.partOfSpeech,pos,word);
+    }
+  }
   const initial = await request();
+  await alignedGloss("major","主修专业",/main subject/,"n");
+  await alignedGloss("see","看见",/eyes/,"v");
+  await alignedGloss("tell","告诉",/information/,"v");
   const db = new DatabaseSync(resolve(dir, "verba.db"));
   db.exec("UPDATE words SET status='fuzzy',next_review_at='2020-01-01' WHERE id IN (1,2)");
   await request("settings", { dailyWordGoal: 3, reviewLimit: 1 });
@@ -188,6 +201,27 @@ try {
       assert.equal(db.prepare("SELECT count(*) n FROM words WHERE word='the' AND status='fuzzy'").get().n, 1);
     }
   }
+  await alignedGloss("major","主修专业",/main subject/,"n");
+  await alignedGloss("see","看见",/eyes/,"v");
+  await alignedGloss("kind","仁慈",/caring/,"adj");
+  await alignedGloss("bank","河岸",/financial institution.*river.*account/,"n");
+  await alignedGloss("baffle","使困惑",/unable to understand/,"v");
+  await alignedGloss("octogenarian","八十九岁",/eighty-nine/,"adj");
+  await alignedGloss("trumpet","小号",/brass instrument/,"n");
+  const oldLabel=db.prepare("SELECT meaning_zh,meaning_en FROM words WHERE word='hijack'").get();
+  const setLabel=db.prepare("UPDATE words SET meaning_zh=?,meaning_en=? WHERE word='hijack'");
+  setLabel.run("v. 抢劫","");
+  await alignedGloss("hijack","劫持",/vehicle by force/,"v");
+  assert.equal((await request("vocab/lookup",{word:"hijack"})).entry.originalMeaningZh,"v. 抢劫");
+  setLabel.run("v. 我的笔记","my own words");
+  const personal=(await request("vocab/lookup",{word:"hijack"})).entry;
+  assert.equal(personal.meaningZh,"v. 我的笔记");
+  assert.equal(personal.meaningEn,"my own words");
+  setLabel.run(oldLabel.meaning_zh,oldLabel.meaning_en);
+  const savedMajor=db.prepare("SELECT meaning_en FROM words WHERE word='major'").get();
+  db.exec("UPDATE words SET meaning_en='My own definition' WHERE word='major'");
+  assert.equal((await request("vocab/lookup",{word:"major"})).entry.meaningEn,"My own definition");
+  db.prepare("UPDATE words SET meaning_en=? WHERE word='major'").run(savedMajor.meaning_en);
   const sample = JSON.parse(readFileSync("src/lib/learning-sample.json", "utf8"));
   const learning = new DatabaseSync("resources/learning.sqlite",{readOnly:true});
   assert.equal(learning.prepare("SELECT count(*) n FROM content WHERE length(zh)>0").get().n,15116);
@@ -218,6 +252,9 @@ try {
   assert.equal(exampleTarget("go",future.senseId),"going to");
   assert.ok(future.en.includes("going to"));
   const light=await request("vocab/reference?word=light");
+  const bankSenses=(await request("vocab/reference?word=bank")).senses;
+  assert.match(bankSenses.find(s=>s.gloss==="银行").definition,/financial institution/);
+  assert.match(bankSenses.find(s=>s.gloss==="河岸，堤岸").definition,/river/);
   const weight=light.senses.find(s=>s.gloss==="轻的");
   assert.ok(light.relations.some(r=>r.senseId===weight.senseId && r.target==="heavy" && r.kind==="antonym"));
   assert.ok(light.relations.some(r=>r.senseId===weight.senseId && r.phrase==="light luggage" && r.phraseZh==="轻便的行李"));

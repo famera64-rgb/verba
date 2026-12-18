@@ -2,7 +2,7 @@ import {ipaPair} from "@/lib/learning-index";
 import { lookupHeadword } from "@/lib/word-match";
 import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
-import { standardZh } from "@/lib/standard-zh";
+import { standardEntry } from "@/lib/standard-zh";
 import { getAuthDb, getDb, getDictCache, mapWordRow, setDictCache } from "@/lib/db";
 import { lookupEcdict } from "@/lib/ecdict";
 import { callLLM, extractJSON, hasConfiguredActiveProvider } from "@/lib/llm";
@@ -39,16 +39,16 @@ export async function POST(req: NextRequest) {
       if (!body.forceAI) {
         const exact = lookupEcdict(cleaned, true);
         if (exact)
-          return NextResponse.json({ inVocab: false, cached: true, source: "ecdict", entry: { ...exact, ipa:ipaPair(exact.word), meaningZh:standardZh(getAuthDb(), exact.word,exact.meaningZh) } });
-        const published=standardZh(getAuthDb(),cleaned,"");
-        if(published)return NextResponse.json({inVocab:false,cached:true,source:"catalog",
-          entry:{word:cleaned,ipa:ipaPair(cleaned),meaningZh:published}});
+          return NextResponse.json({ inVocab: false, cached: true, source: "ecdict", entry: { ...exact, ipa:ipaPair(exact.word), ...standardEntry(getAuthDb(),exact.word,exact.meaningZh,exact.meaningEn,exact.partOfSpeech) } });
+        const published=standardEntry(getAuthDb(),cleaned,"");
+        if(published.meaningZh)return NextResponse.json({inVocab:false,cached:true,source:"catalog",
+          entry:{word:cleaned,ipa:ipaPair(cleaned),...published}});
         const cached = getDictCache(cleaned, db);
         if (cached && String(cached.word).toLowerCase() === cleaned)
           return NextResponse.json({ inVocab: false, cached: true, source: "cache", entry: cached });
         const fallback = lookupEcdict(cleaned);
         if (fallback)
-          return NextResponse.json({ inVocab: false, cached: true, source: "ecdict", entry: { ...fallback, ipa:ipaPair(fallback.word), meaningZh:standardZh(getAuthDb(),fallback.word,fallback.meaningZh) } });
+          return NextResponse.json({ inVocab: false, cached: true, source: "ecdict", entry: { ...fallback, ipa:ipaPair(fallback.word), ...standardEntry(getAuthDb(),fallback.word,fallback.meaningZh,fallback.meaningEn,fallback.partOfSpeech) } });
         return NextResponse.json({ inVocab: false, notFound: true, entry: { word: cleaned } });
       }
       if (!hasConfiguredActiveProvider())

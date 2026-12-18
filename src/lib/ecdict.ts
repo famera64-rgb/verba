@@ -53,6 +53,24 @@ const TAG_MAP: Record<string, string> = {
   zk: "中考",
 };
 
+// Compare with imported defaults, never cache a user's own text.
+const defaults = new Map<string, string[]>();
+let definitions: ReturnType<DatabaseSync["prepare"]> | undefined;
+export function isDictionaryEnglish(word:string, text:string) {
+  if(!defaults.has(word)) {
+    const db=getEcdictDb();
+    if(!db)return false;
+    // Compact dictionaries may have translations but no definition column.
+    definitions ??= db.prepare("SELECT * FROM stardict WHERE sw=?");
+    defaults.set(word,definitions.all(word).map(row=>firstEnglish(row.definition)));
+  }
+  return defaults.get(word)!.includes(text);
+}
+
+function firstEnglish(value:unknown) {
+  return String(value ?? "").replace(/\\n/g, "\n").split(/\r?\n/).map(s=>s.trim()).find(Boolean) ?? "";
+}
+
 function formatRow(row: Record<string, unknown>): EcdictEntry {
   const rawPhonetic = String(row.phonetic ?? "").trim();
   const phonetic = rawPhonetic
@@ -74,12 +92,6 @@ function formatRow(row: Record<string, unknown>): EcdictEntry {
     if (m) partOfSpeech = m[1];
   }
 
-  const rawEn = String(row.definition ?? "")
-    .replace(/\\n/g, "\n")
-    .split(/\r?\n/)
-    .map((s) => s.trim())
-    .filter(Boolean);
-
   const rawTags = String(row.tag ?? "")
     .split(/\s+/)
     .map((t) => t.trim().toLowerCase())
@@ -95,7 +107,7 @@ function formatRow(row: Record<string, unknown>): EcdictEntry {
     phonetic,
     partOfSpeech,
     meaningZh: rawZh.slice(0, 3).join("；"),
-    meaningEn: rawEn[0] ?? "",
+    meaningEn: firstEnglish(row.definition),
     collocations: [],
     band,
     tags: prettyTags,

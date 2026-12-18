@@ -22,6 +22,18 @@ def check(ok, message):
 def normalize(text):
     return ' '.join(text.casefold().replace('’', "'").split()).rstrip('.!?')
 
+definitions = json.loads((root/'src/lib/sense-english.json').read_text(encoding='utf8'))
+for sid, (word, pos, gloss, en) in definitions.items():
+    target = db.execute('SELECT word,pos,gloss FROM public_sense WHERE id=?',(sid,)).fetchone()
+    check(target == (word,pos,gloss) and en.strip() and not re.search('[一-鿿]',en),
+          f'English definition has a stale or invalid sense: {word} {sid}')
+
+earlier = json.loads((root/'src/lib/prior-standard-zh.json').read_text(encoding='utf8'))
+for word, labels in earlier.items():
+    check(isinstance(labels, list) and labels and all(isinstance(label,str) and label.strip() for label in labels)
+          and db.execute('SELECT 1 FROM public_sense WHERE word=?',(word,)).fetchone(),
+          f'Invalid previous dictionary label for {word}')
+
 official = set.union(*books.values())
 check(official == {w for w, in db.execute('SELECT word FROM headword WHERE official=1')}, 'Catalog differs')
 check(db.execute('PRAGMA integrity_check').fetchone()==('ok',), 'SQLite integrity failure')

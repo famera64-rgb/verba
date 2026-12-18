@@ -1,7 +1,7 @@
 import {ipaPair} from "@/lib/learning-index";
 import { wordMatchRank } from "@/lib/word-match";
 import { withUserDb } from "@/lib/auth";
-import { standards, standardZh } from "@/lib/standard-zh";
+import { standards, standardEntry } from "@/lib/standard-zh";
 import { getAuthDb, getDb, mapWordRow } from "@/lib/db";
 import { NextRequest, NextResponse } from "next/server";
 import { getWordInflections, lookupEcdict, searchEcdict } from "@/lib/ecdict";
@@ -37,7 +37,8 @@ export async function GET(req: NextRequest) {
         if (matches.size>=16) break;
       }
     }
-    for(const hit of matches.values()) hit.meaningZh=standardZh(getAuthDb(),hit.word,hit.meaningZh??"");
+    for(const hit of matches.values()) Object.assign(hit,
+      standardEntry(getAuthDb(),hit.word,hit.meaningZh??"",hit.meaningEn,hit.partOfSpeech));
     // Bound the account scan before loading examples. Include all dictionary hits
     // separately so even low-ranked duplicates keep their study state.
     const related = JSON.stringify([...new Set([...matches.keys(), ...forms.keys()])]);

@@ -19,6 +19,7 @@ export interface Wordbook {
 }
 
 export interface WordSense {
+  definition?: string;
   senseId: string;
   pos: string;
   gloss: string;
@@ -34,6 +35,7 @@ export interface WordExample {
 }
 
 export interface VocabWord {
+  dictionaryEn?: string;
   hasPublicExamples?: boolean;
   ipa?:{uk?:string;us?:string};
   originalMeaningZh?: string;

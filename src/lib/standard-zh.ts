@@ -1,7 +1,11 @@
+import { isDictionaryEnglish } from "./ecdict";
 import type {DatabaseSync} from "node:sqlite";
-import {senseDb,learningIndex} from "./learning-index";
+import {senseDb,learningIndex,checkedEnglish} from "./learning-index";
 import corrections from "./core-zh-edits.json";
 import pilot from "./pilot-zh.json";
+import earlier from "./prior-standard-zh.json";
+
+const earlierDefaults: Record<string, string[]> = earlier;
 
 export const lexiconRelease = "oewn-2025+cue-2026.1";
 export function cleanMeaning(raw:string) {
@@ -13,7 +17,8 @@ export function cleanMeaning(raw:string) {
 }
 
 // The deployment uses one application process. Share the index across route bundles.
-const root=globalThis as typeof globalThis & {verbaGloss?:{db:DatabaseSync;values:Map<string,string>;overrides:Set<string>;previous:Map<string,string>}};
+type Published = {pos:string; english:string[]};
+const root=globalThis as typeof globalThis & {verbaGloss?:{db:DatabaseSync;values:Map<string,string>;overrides:Set<string>;previous:Map<string,string>;published:Map<string,Published>}};
 export function invalidateGloss(){delete root.verbaGloss}
 export function standards(db:DatabaseSync){
   if(root.verbaGloss?.db===db)return root.verbaGloss.values;
@@ -28,9 +33,14 @@ export function standards(db:DatabaseSync){
   }
   // Keep the pre-catalog defaults distinguishable from user-authored definitions.
   const previous=new Map(values);
+  const published=new Map<string,Published>();
   let last="",lastPos="";
-  for(const row of senseDb().prepare("SELECT word,pos,gloss FROM public_sense ORDER BY word,display_order").all()){
+  for(const row of senseDb().prepare("SELECT id,word,pos,gloss FROM public_sense ORDER BY word,display_order").all()){
     const word=String(row.word);
+    const entry=published.get(word) ?? {pos:String(row.pos),english:[] as string[]};
+    const checked=checkedEnglish(String(row.id),word,String(row.pos),String(row.gloss));
+    if(checked) entry.english.push(row.pos+". "+checked);
+    published.set(word,entry);
     const definition=String(row.pos)+". "+String(row.gloss);
     const next=lastPos===row.pos ? "、"+row.gloss : "；"+definition;
     values.set(word,last===word ? values.get(word)+next : definition);
@@ -41,7 +51,7 @@ export function standards(db:DatabaseSync){
   for(const row of db.prepare("SELECT word,zh FROM lexicon_reviews WHERE release=? AND id IN (SELECT max(id) FROM lexicon_reviews WHERE release=? GROUP BY word)").all(lexiconRelease,lexiconRelease)){
     if(row.zh){overrides.add(String(row.word));values.set(String(row.word),String(row.zh));}
   }
-  root.verbaGloss={db,values,overrides,previous};
+  root.verbaGloss={db,values,overrides,previous,published};
   return values;
 }
 
@@ -60,4 +70,23 @@ export function priorMeaning(db:DatabaseSync,word:string) {
   const current=standards(db).get(word);
   const old=root.verbaGloss?.previous.get(word);
   return old && old!==current && !old.startsWith("[") ? old : undefined;
+}
+
+// Raw dictionary entries have no sense IDs. Keep those definitions separate from
+// the teaching gloss, including on cards imported before sense alignment.
+export function standardEntry(db:DatabaseSync, word:string, rawZh:string, rawEn="", pos="", personal=false) {
+  const key=word.trim().toLowerCase();
+  // A dictionary lookup saved to a book can contain an older catalog label.
+  // Match the full label exactly and leave independently authored pairs intact.
+  const previousDefault=personal && Object.hasOwn(earlierDefaults,key) &&
+    earlierDefaults[key].includes(rawZh) && (!rawEn || isDictionaryEnglish(key,rawEn));
+  const meaningZh=standardZh(db,word,rawZh,personal && !previousDefault);
+  const index=root.verbaGloss!;
+  const published=index.published.get(key);
+  const original={meaningZh,meaningEn:rawEn,partOfSpeech:pos};
+  if(!published || meaningZh!==index.values.get(key)) return original;
+  const meaningEn=index.overrides.has(key) ? "" : published.english.join(" / ");
+  if(personal && rawEn && rawEn!==meaningEn && !isDictionaryEnglish(key,rawEn)) return original;
+  return {meaningZh,meaningEn,partOfSpeech:index.overrides.has(key) ? "" : published.pos,
+    dictionaryEn:rawEn && rawEn!==meaningEn ? rawEn : undefined};
 }
