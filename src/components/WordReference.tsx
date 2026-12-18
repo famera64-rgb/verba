@@ -3,11 +3,15 @@ import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api";
 import { speakEnglish } from "@/lib/speech";
 import { type PublicExample, orderedExamples } from "@/lib/learning-content";
-import type { VocabWord } from "@/lib/types";
+import type { VocabWord, WordSense } from "@/lib/types";
 
 type Content = {definition?:string; synonyms:string[]; antonyms:string[]; phrases:string[]};
 
-type Reference = {key:string; content:Content|null; examples:PublicExample[]; failed?:boolean};
+export type Relation={senseId:string;note:string|null} & (
+  | {kind:"collocation";phrase:string;phraseZh:string;target:null;targetGloss:null}
+  | {kind:"synonym"|"antonym";target:string;targetGloss:string;phrase:null;phraseZh:null}
+);
+type Reference = {key:string;prior?:string;senses:WordSense[];relations:Relation[]; content:Content|null; examples:PublicExample[]; failed?:boolean};
 export function useReference(word?:string) {
   const key=word?.trim().toLowerCase();
   const [attempt,retry]=useState(0);
@@ -23,7 +27,7 @@ export function useReference(word?:string) {
         if(!controller.signal.aborted)setCurrent({...data,key});
       })
       .catch(()=>{
-        if(!controller.signal.aborted)setCurrent({key,content:null,examples:[],failed:true});
+        if(!controller.signal.aborted)setCurrent({key,content:null,senses:[],relations:[],examples:[],failed:true});
       });
     return ()=>controller.abort();
   },[key,attempt]);
@@ -33,12 +37,13 @@ export function useReference(word?:string) {
   }} : undefined;
 }
 
-export function LookupExample({word,accent}:{word:string;accent:"en-US"|"en-GB"}){
+export function LookupExample({word,accent,meaning}:{meaning?:string;word:string;accent:"en-US"|"en-GB"}){
   const reference=useReference(word);
   const example=orderedExamples(reference?.examples ?? [])[0];
+  if(reference?.failed)return <button className="btn btn-ghost btn-sm" onClick={reference.retry}>例句加载失败，重试</button>;
   if(!example)return null;
   return <div style={{padding:"10px 14px",lineHeight:1.55}}>
-    <small style={{color:"var(--ink-muted)"}}>{example.pos}. {example.gloss}</small><br/>
+    {meaning!==example.pos+". "+example.gloss && <small className="vb-sense-label">{example.pos}. {example.gloss}</small>}
     <button type="button" title="朗读例句" style={{textAlign:"left",fontFamily:"var(--font-reading)"}} onClick={()=>speakEnglish(example.en,{accent})}>{example.en}</button>
     <div style={{fontSize:13,color:"var(--ink-secondary)"}}>{example.zh}</div>
   </div>;

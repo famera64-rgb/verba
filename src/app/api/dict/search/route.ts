@@ -26,13 +26,14 @@ export async function GET(req: NextRequest) {
       if (matches.has(word)) continue;
       const entry = lookupEcdict(word, true);
       if (entry) matches.set(key(entry.word), entry);
+      else if(standards(getAuthDb()).has(word))matches.set(word,{word,source:"catalog",inBook:false});
     }
 
     if (/[一-龥]/.test(q)) {
       for (const [word,meaning] of standards(getAuthDb())) {
         if (!meaning.includes(q)) continue;
         const entry=lookupEcdict(word,true);
-        if (entry) matches.set(word,entry);
+        matches.set(word,entry??{word,source:"catalog",inBook:false});
         if (matches.size>=16) break;
       }
     }

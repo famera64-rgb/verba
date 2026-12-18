@@ -1,4 +1,5 @@
 import type { WordExample } from "./types";
+import { seedPhrases } from "./seed-phrases";
 
 export interface SeedWord {
   word: string;
@@ -23,7 +24,7 @@ export const SEED_VOCAB: SeedWord[] = [
     meaningEn: "to make something less harmful, unpleasant, or bad",
     topic: "Environment",
     band: "Band 7.5",
-    collocations: ["mitigate climate change", "mitigate the impact of", "mitigate potential risks"],
+    collocations: Object.keys(seedPhrases.mitigate),
     examples: [
       {
         en: "Expanding urban green spaces is an effective strategy to mitigate the heat island effect in major cities.",
@@ -46,7 +47,7 @@ export const SEED_VOCAB: SeedWord[] = [
     meaningEn: "able to continue over a period of time without causing damage to the environment",
     topic: "Environment",
     band: "Band 6.5",
-    collocations: ["sustainable development", "economically sustainable", "sustainable alternatives"],
+    collocations: Object.keys(seedPhrases.sustainable),
     examples: [
       {
         en: "Transitioning to renewable energy is essential for building a truly sustainable economy.",
@@ -69,7 +70,7 @@ export const SEED_VOCAB: SeedWord[] = [
     meaningEn: "to reduce something in size or amount, especially supplies of energy or resources",
     topic: "Environment",
     band: "Band 7.5",
-    collocations: ["deplete natural resources", "severely depleted", "deplete groundwater reserves"],
+    collocations: Object.keys(seedPhrases.deplete),
     examples: [
       {
         en: "Unchecked industrial growth has rapidly depleted fossil fuel reserves over the past century.",
@@ -92,7 +93,7 @@ export const SEED_VOCAB: SeedWord[] = [
     meaningEn: "to make something that is already bad even worse",
     topic: "Environment",
     band: "Band 8.0",
-    collocations: ["exacerbate the problem", "exacerbate inequality", "exacerbate air pollution"],
+    collocations: Object.keys(seedPhrases.exacerbate),
     examples: [
       {
         en: "Rapid urbanization without adequate public transit only serves to exacerbate traffic congestion.",
@@ -115,7 +116,7 @@ export const SEED_VOCAB: SeedWord[] = [
     meaningEn: "the number and types of plants and animals that exist in a particular area or in the world",
     topic: "Environment",
     band: "Band 7.0",
-    collocations: ["preserve biodiversity", "loss of biodiversity", "rich biodiversity"],
+    collocations: Object.keys(seedPhrases.biodiversity),
     examples: [
       {
         en: "Deforestation poses a direct threat to global biodiversity by destroying irreplaceable habitats.",
@@ -138,7 +139,7 @@ export const SEED_VOCAB: SeedWord[] = [
     meaningEn: "able to recover quickly after something unpleasant such as shock, injury, or crisis",
     topic: "Environment",
     band: "Band 7.5",
-    collocations: ["climate-resilient infrastructure", "resilient communities", "remarkably resilient"],
+    collocations: Object.keys(seedPhrases.resilient),
     examples: [
       {
         en: "Coastal cities are redesigning their drainage systems to become more resilient to rising sea levels.",
@@ -163,7 +164,7 @@ export const SEED_VOCAB: SeedWord[] = [
     meaningEn: "seeming to be everywhere or in several places at the same time",
     topic: "Technology",
     band: "Band 8.0",
-    collocations: ["become ubiquitous", "ubiquitous presence", "ubiquitous smartphones"],
+    collocations: Object.keys(seedPhrases.ubiquitous),
     examples: [
       {
         en: "Smartphones have become so ubiquitous that many people struggle to imagine daily life without them.",
@@ -186,7 +187,7 @@ export const SEED_VOCAB: SeedWord[] = [
     meaningEn: "changing the traditional way an industry operates, especially in a new and effective way",
     topic: "Technology",
     band: "Band 7.5",
-    collocations: ["disruptive technology", "disruptive innovation", "disruptive behavior"],
+    collocations: Object.keys(seedPhrases.disruptive),
     examples: [
       {
         en: "Generative AI is widely regarded as one of the most disruptive technologies of the twenty-first century.",
@@ -209,7 +210,7 @@ export const SEED_VOCAB: SeedWord[] = [
     meaningEn: "not in use any more, having been replaced by something newer and better",
     topic: "Technology",
     band: "Band 7.5",
-    collocations: ["render obsolete", "become obsolete", "obsolete equipment"],
+    collocations: Object.keys(seedPhrases.obsolete),
     examples: [
       {
         en: "Rapid advancements in automation may render certain repetitive manual jobs obsolete.",
@@ -232,7 +233,7 @@ export const SEED_VOCAB: SeedWord[] = [
     meaningEn: "to improve the effectiveness of an organization or process by making it simpler and faster",
     topic: "Technology",
     band: "Band 7.5",
-    collocations: ["streamline the workflow", "streamline administrative procedures", "streamline operations"],
+    collocations: Object.keys(seedPhrases.streamline),
     examples: [
       {
         en: "Cloud software allows remote teams to streamline collaboration across different time zones.",
@@ -255,7 +256,7 @@ export const SEED_VOCAB: SeedWord[] = [
     meaningEn: "the careful watching of a person or place, especially by the police or technology systems",
     topic: "Technology",
     band: "Band 7.0",
-    collocations: ["mass surveillance", "under constant surveillance", "surveillance cameras"],
+    collocations: Object.keys(seedPhrases.surveillance),
     examples: [
       {
         en: "Critics argue that widespread facial recognition surveillance infringes upon citizens' right to privacy.",
@@ -278,7 +279,7 @@ export const SEED_VOCAB: SeedWord[] = [
     meaningEn: "a set of mathematical instructions or rules used by a computer to solve problems or recommend content",
     topic: "Technology",
     band: "Band 7.0",
-    collocations: ["recommendation algorithm", "algorithmic bias", "driven by algorithms"],
+    collocations: Object.keys(seedPhrases.algorithm),
     examples: [
       {
         en: "Social media algorithms often reinforce users' existing beliefs by filtering out opposing viewpoints.",
@@ -303,7 +304,7 @@ export const SEED_VOCAB: SeedWord[] = [
     meaningEn: "to encourage the development or growth of ideas, feelings, or skills",
     topic: "Education",
     band: "Band 7.5",
-    collocations: ["foster critical thinking", "foster creativity", "foster a sense of belonging"],
+    collocations: Object.keys(seedPhrases.foster),
     examples: [
       {
         en: "Interactive classrooms are far more likely to foster independent thinking than rote memorization.",
@@ -326,7 +327,7 @@ export const SEED_VOCAB: SeedWord[] = [
     meaningEn: "the subjects studied in a school, college, etc. and what each subject includes",
     topic: "Education",
     band: "Band 6.5",
-    collocations: ["national curriculum", "broaden the curriculum", "integrate into the curriculum"],
+    collocations: Object.keys(seedPhrases.curriculum),
     examples: [
       {
         en: "Many educators advocate integrating financial literacy into the secondary school curriculum.",
@@ -349,7 +350,7 @@ export const SEED_VOCAB: SeedWord[] = [
     meaningEn: "connected with thinking or conscious mental processes",
     topic: "Education",
     band: "Band 7.5",
-    collocations: ["cognitive development", "cognitive load", "cognitive flexibility"],
+    collocations: Object.keys(seedPhrases.cognitive),
     examples: [
       {
         en: "Learning a second language has been shown to enhance cognitive flexibility well into adulthood.",
@@ -372,7 +373,7 @@ export const SEED_VOCAB: SeedWord[] = [
     meaningEn: "the study of the methods and activities of teaching",
     topic: "Education",
     band: "Band 8.0",
-    collocations: ["modern pedagogy", "student-centered pedagogy", "pedagogical approach"],
+    collocations: Object.keys(seedPhrases.pedagogy),
     examples: [
       {
         en: "Digital tools are most effective when paired with thoughtful, student-centered pedagogy.",
@@ -395,7 +396,7 @@ export const SEED_VOCAB: SeedWord[] = [
     meaningEn: "the fact of having the skill and experience for doing something",
     topic: "Education",
     band: "Band 7.0",
-    collocations: ["language proficiency", "achieve high proficiency", "proficiency test"],
+    collocations: Object.keys(seedPhrases.proficiency),
     examples: [
       {
         en: "Consistent speaking practice is the fastest route to genuine English proficiency.",
@@ -418,7 +419,7 @@ export const SEED_VOCAB: SeedWord[] = [
     meaningEn: "to see, recognize, or understand something that is not clear",
     topic: "Education",
     band: "Band 8.0",
-    collocations: ["discern truth from fiction", "discern subtle nuances", "hard to discern"],
+    collocations: Object.keys(seedPhrases.discern),
     examples: [
       {
         en: "Media literacy courses help students discern credible journalism from online misinformation.",
@@ -443,7 +444,7 @@ export const SEED_VOCAB: SeedWord[] = [
     meaningEn: "the situation when the members of a group or society are united",
     topic: "Society",
     band: "Band 7.5",
-    collocations: ["social cohesion", "community cohesion", "coherence and cohesion"],
+    collocations: Object.keys(seedPhrases.cohesion),
     examples: [
       {
         en: "Shared public spaces such as libraries and parks play a vital role in strengthening social cohesion.",
@@ -466,7 +467,7 @@ export const SEED_VOCAB: SeedWord[] = [
     meaningEn: "a lack of equality or similarity, especially in a way that is not fair",
     topic: "Society",
     band: "Band 7.5",
-    collocations: ["income disparity", "bridge the disparity", "regional disparity"],
+    collocations: Object.keys(seedPhrases.disparity),
     examples: [
       {
         en: "Targeted funding for rural schools is necessary to narrow the educational disparity between regions.",
@@ -489,7 +490,7 @@ export const SEED_VOCAB: SeedWord[] = [
     meaningEn: "existing very commonly or happening frequently",
     topic: "Society",
     band: "Band 7.5",
-    collocations: ["increasingly prevalent", "prevalent attitude", "prevalent among young people"],
+    collocations: Object.keys(seedPhrases.prevalent),
     examples: [
       {
         en: "Sedentary lifestyles have become increasingly prevalent in modern desk-based economies.",
@@ -512,7 +513,7 @@ export const SEED_VOCAB: SeedWord[] = [
     meaningEn: "showing a wish to help or bring advantages to others, even if it results in disadvantage for yourself",
     topic: "Society",
     band: "Band 8.0",
-    collocations: ["altruistic motives", "altruistic behavior", "purely altruistic"],
+    collocations: Object.keys(seedPhrases.altruistic),
     examples: [
       {
         en: "Volunteering is driven not only by altruistic motives but also by a desire for meaningful connection.",
@@ -535,7 +536,7 @@ export const SEED_VOCAB: SeedWord[] = [
     meaningEn: "solving problems in a sensible way that suits the conditions that really exist now, rather than obeying fixed theories",
     topic: "Society",
     band: "Band 7.5",
-    collocations: ["pragmatic approach", "pragmatic solution", "pragmatic compromise"],
+    collocations: Object.keys(seedPhrases.pragmatic),
     examples: [
       {
         en: "Policymakers need a pragmatic approach that balances environmental goals with economic realities.",
@@ -558,7 +559,7 @@ export const SEED_VOCAB: SeedWord[] = [
     meaningEn: "a very slight difference in appearance, meaning, sound, etc.",
     topic: "Society",
     band: "Band 8.0",
-    collocations: ["subtle nuance", "cultural nuances", "lose the nuance"],
+    collocations: Object.keys(seedPhrases.nuance),
     examples: [
       {
         en: "Short-form online debates often strip complex social issues of their essential nuance.",
@@ -583,7 +584,7 @@ export const SEED_VOCAB: SeedWord[] = [
     meaningEn: "to make someone want to do something by offering a reward or advantage",
     topic: "Economy",
     band: "Band 7.5",
-    collocations: ["incentivize innovation", "financially incentivize", "tax incentives"],
+    collocations: Object.keys(seedPhrases.incentivize),
     examples: [
       {
         en: "Governments can use tax rebates to incentivize companies to adopt cleaner manufacturing processes.",
@@ -606,7 +607,7 @@ export const SEED_VOCAB: SeedWord[] = [
     meaningEn: "producing a lot of money or profit",
     topic: "Economy",
     band: "Band 7.5",
-    collocations: ["lucrative career", "lucrative market", "highly lucrative"],
+    collocations: Object.keys(seedPhrases.lucrative),
     examples: [
       {
         en: "Many graduates are drawn to software engineering because it offers both creative work and a lucrative salary.",
@@ -629,7 +630,7 @@ export const SEED_VOCAB: SeedWord[] = [
     meaningEn: "to give something to someone as their share of a total amount, to use in a particular way",
     topic: "Economy",
     band: "Band 7.0",
-    collocations: ["allocate resources", "allocate funds to", "allocate sufficient time"],
+    collocations: Object.keys(seedPhrases.allocate),
     examples: [
       {
         en: "Municipalities must decide how to allocate limited budgets between healthcare, housing, and public transit.",
@@ -652,7 +653,7 @@ export const SEED_VOCAB: SeedWord[] = [
     meaningEn: "extreme tiredness or mental exhaustion usually caused by working too much",
     topic: "Economy",
     band: "Band 7.0",
-    collocations: ["prevent burnout", "suffer from burnout", "workplace burnout"],
+    collocations: Object.keys(seedPhrases.burnout),
     examples: [
       {
         en: "An always-on remote work culture has significantly increased the risk of employee burnout.",
@@ -675,7 +676,7 @@ export const SEED_VOCAB: SeedWord[] = [
     meaningEn: "able to work as intended or able to succeed",
     topic: "Economy",
     band: "Band 7.5",
-    collocations: ["economically viable", "viable alternative", "long-term viable"],
+    collocations: Object.keys(seedPhrases.viable),
     examples: [
       {
         en: "Falling battery costs have finally made electric vehicles a viable alternative for average commuters.",
@@ -698,7 +699,7 @@ export const SEED_VOCAB: SeedWord[] = [
     meaningEn: "to stay the same and not grow or develop",
     topic: "Economy",
     band: "Band 8.0",
-    collocations: ["wages stagnate", "economic stagnation", "stagnate professionally"],
+    collocations: Object.keys(seedPhrases.stagnate),
     examples: [
       {
         en: "Workers often change jobs when they feel their skills have begun to stagnate in a repetitive role.",

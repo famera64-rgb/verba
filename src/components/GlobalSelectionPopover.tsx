@@ -1,6 +1,6 @@
 "use client";
 import {preferredIpa} from "@/lib/phonetics";
-import {dottedHeadwordAt} from "@/lib/word-match";
+import {dottedHeadwordAt, isLookupText} from "@/lib/word-match";
 import { LookupExample } from "./WordReference";
 import { WordNote } from "./WordNote";
 import { Phonetic } from "./ui/Phonetic";
@@ -25,6 +25,9 @@ import { speakEnglish } from "@/lib/speech";
 import type { SentenceNote } from "@/lib/types";
 import { useToast } from "./ToastProvider";
 import { FormattedAIText } from "./ui/FormattedAIText";
+
+// Both text highlights must stay behind the card, including while dragging.
+const lookupLayer = { hover: 86, selection: 87, card: 88 } as const;
 
 interface GlobalSelectionPopoverProps {
   accent: "en-GB" | "en-US";
@@ -113,7 +116,7 @@ export function GlobalSelectionPopover({
       const text = node.textContent || "";
       if (!text.trim()) return null;
 
-      const isWordChar = (ch: string) => /[a-zA-Z'-]/.test(ch);
+      const isWordChar = (ch: string) => /[a-zA-Z'’-]/.test(ch);
       let idx = Math.min(offset, text.length - 1);
       if (idx < 0) return null;
       const dotted = dottedHeadwordAt(text, idx);
@@ -134,7 +137,7 @@ export function GlobalSelectionPopover({
         while (end > start && (text[end - 1] === "'" || text[end - 1] === "-")) end--;
       }
       const word = text.slice(start, end);
-      if (!dotted && !/^(?:[ai]|[a-z][a-z'-]{1,28})$/i.test(word)) return null;
+      if (!isLookupText(word)) return null;
 
       const range = document.createRange();
       range.setStart(node, start);
@@ -179,7 +182,7 @@ export function GlobalSelectionPopover({
 
         if (sel && !sel.isCollapsed && sel.rangeCount > 0) {
           raw = sel.toString().trim();
-          if ((raw.length < 2 && !/^[ai]$/i.test(raw)) || !/[a-zA-Z]/.test(raw)) return;
+          if (!/[a-zA-Z]/.test(raw)) return;
           range = sel.getRangeAt(0);
           rect = range.getBoundingClientRect();
         } else if (isClick && inWordLookupZone) {
@@ -218,9 +221,8 @@ export function GlobalSelectionPopover({
           // ignore DOM context extraction failure
         }
 
-        const wordCount = raw.split(/\s+/).filter(Boolean).length;
-        const isShortWord = wordCount <= 2 && /^[a-zA-Z][a-zA-Z\s-]{1,28}$/.test(raw);
-
+        const isShortWord = isLookupText(raw);
+        const request = ++dictionaryRequest.current;
         if (!pinned) {
           const cardW = isShortWord ? 340 : 380;
           const x = Math.max(16, Math.min(rect.left + 10, window.innerWidth - cardW - 16));
@@ -241,7 +243,6 @@ export function GlobalSelectionPopover({
         });
 
         if (isShortWord) {
-          const request=++dictionaryRequest.current;
           setMode("word");
           setBusy(true);
           setEntry({ word: raw.toLowerCase() });
@@ -255,6 +256,7 @@ export function GlobalSelectionPopover({
               inVocab?: boolean;
               entry?: LookupEntry;
             };
+            if(!res.ok)throw Error();
             if (request===dictionaryRequest.current && data.entry) {
               setEntry({
                 ...data.entry,
@@ -262,10 +264,13 @@ export function GlobalSelectionPopover({
                 inVocab: data.inVocab,
               });
             }
+          } catch {
+            if(request===dictionaryRequest.current)pushToast("查词失败，请重新选择","error");
           } finally {
             if(request===dictionaryRequest.current)setBusy(false);
           }
         } else {
+          setBusy(false);
           setMode("sentence");
           setEntry(null);
           setChatNote(null);
@@ -352,7 +357,7 @@ export function GlobalSelectionPopover({
       document.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("scroll", onScroll, true);
     };
-  }, [pinned, mode]);
+  }, [pinned, mode, pushToast]);
 
   const handleSaveWord = async () => {
     if (!entry) return;
@@ -497,7 +502,7 @@ export function GlobalSelectionPopover({
             background: "rgba(26, 127, 90, 0.08)",
             borderBottom: "1.5px dashed rgba(26, 127, 90, 0.55)",
             pointerEvents: "none",
-            zIndex: 88,
+            zIndex: lookupLayer.hover,
             transition: "left 0.07s ease-out, top 0.07s ease-out, width 0.07s ease-out, height 0.07s ease-out",
           }}
         />
@@ -516,7 +521,7 @@ export function GlobalSelectionPopover({
             border: "1px solid rgba(26, 127, 90, 0.48)",
             boxShadow: "0 0 0 2px rgba(26, 127, 90, 0.08)",
             pointerEvents: "none",
-            zIndex: 89,
+            zIndex: lookupLayer.selection,
           }}
         />
       )}
@@ -524,6 +529,7 @@ export function GlobalSelectionPopover({
       {mode && (
         <motion.div
           ref={cardRef}
+          data-guide="lookup-panel"
           drag={!pinned}
           dragMomentum={false}
           initial={{ opacity: 0, scale: 0.96, y: 6 }}
@@ -542,7 +548,7 @@ export function GlobalSelectionPopover({
             overflowY: mode === "word" ? "auto" : undefined,
             display: "flex",
             flexDirection: "column",
-            zIndex: 88,
+            zIndex: lookupLayer.card,
             borderRadius: 16,
             background: "rgba(255, 255, 255, 0.88)",
             backdropFilter: "blur(20px) saturate(160%)",
@@ -600,6 +606,7 @@ export function GlobalSelectionPopover({
                 style={{ width: 24, height: 24 }}
                 onClick={closeAll}
                 aria-label="关闭"
+                data-guide="close-lookup"
               >
                 <X size={13} />
               </button>
@@ -636,7 +643,7 @@ export function GlobalSelectionPopover({
               <div style={{ fontSize: 13.5, color: "var(--ink-primary)", marginTop: 5, lineHeight: 1.55 }}>
                 {busy ? "查询中..." : entry.meaningZh || "暂无释义，可点击下方按钮询问 AI。"}
               </div>
-              {!busy && <LookupExample word={entry.word || selectedText} accent={accent} />}
+              {!busy && <LookupExample meaning={entry.meaningZh} word={entry.word || selectedText} accent={accent} />}
                 {!busy && <WordNote word={selectedText} quote={contextSentence} />}
 
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 10, gap: 6 }}>
@@ -710,7 +717,7 @@ export function GlobalSelectionPopover({
                   type="button"
                   className="btn btn-accent btn-sm"
                   style={{ padding: "4px 10px", fontSize: 12 }}
-                  onClick={() => void handleAskOrAnalyze()}
+                  onClick={() => void handleAskOrAnalyze("")}
                 >
                   <Sparkles size={12} /> 拆解语法
                 </button>

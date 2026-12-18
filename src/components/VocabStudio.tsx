@@ -7,7 +7,7 @@ import { Phonetic } from "./ui/Phonetic";
 import { VerbaSearch } from "./ui/VerbaFields";
 import {VerbaToggle} from "./ui/VerbaToggle";
 
-import { wordMatchRank } from "@/lib/word-match";
+import { exampleTarget, wordMatchRank } from "@/lib/word-match";
 import { useTaskTarget } from "./TaskProvider";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
@@ -36,6 +36,7 @@ import { AddPreview, BatchTools } from "./WordManagement";
 import { StudyHome } from "./StudyHome";
 import type { StudyPlan, StudyAction, Kind } from "@/lib/study";
 import { DictationModal } from "./DictationModal";
+import { ActionError } from "./ui/VerbaConfirm";
 import { useToast } from "./ToastProvider";
 import { SpellingEngine } from "./ui/SpellingEngine";
 import { VerbaSegmented } from "./ui/VerbaMotion";
@@ -52,7 +53,7 @@ interface VocabStudioProps {
   onPracticeWords: (words: string[]) => void;
   bookSize?: number;
   plan: StudyPlan;
-  quick: boolean;
+  launch: "quick" | "books" | null;
   onStarted: () => void;
   onPlan: (p: StudyPlan) => void;
   accent: "en-GB" | "en-US";
@@ -122,7 +123,7 @@ export function VocabStudio({
   onPracticeWords,
   bookSize,
   plan,
-  quick,
+  launch,
   onStarted,
   onPlan,
   accent,
@@ -189,7 +190,8 @@ export function VocabStudio({
 
   // Detail Drawer
   const [detailWord, setDetailWord] = useState<VocabWord | null>(null);
-  const [genExampleBusy, setGenExampleBusy] = useState(false);
+  const [exampleBusy, setExampleBusy] = useState<string>();
+  const updatingExample=React.useRef(false);
   const [collocationZhMap, setCollocationZhMap] = useState<Record<string, string>>({});
   const [collocationLoading, setCollocationLoading] = useState<Record<string, boolean>>({});
 
@@ -519,15 +521,27 @@ export function VocabStudio({
     },
     [send],
   );
+  const changeView = useCallback((view: typeof viewMode) => {
+    setStage(null);
+    stopSpeaking();
+    setBatch(false);
+    setSelected([]);
+    if (view === "books") void fetchAll();
+    setViewMode(view);
+    setSpellingActive(false);
+    setPendingNextRating(null);
+  }, [fetchAll]);
+
   useEffect(() => {
-    if (quick && isActive && !loading && !ratingBusy) {
+    if (launch && isActive && !loading && !ratingBusy) {
       onStarted();
       queueMicrotask(() => {
+        if (launch === "books") return changeView("books");
         setViewMode("flashcards");
         void start("quick");
       });
     }
-  }, [quick, isActive, loading, ratingBusy, onStarted, start]);
+  }, [launch, isActive, loading, ratingBusy, onStarted, start, changeView]);
   const transition = auto && stage === "review" && !task.length && !!plan.queue.learn.length;
   useEffect(() => {
     if (!transition || !isActive || viewMode !== "flashcards") return;
@@ -765,41 +779,34 @@ export function VocabStudio({
     viewMode,
   ]);
 
-  const handleGenerateExample = async (wordObj: VocabWord, demoMode = false) => {
-    setGenExampleBusy(true);
+  const updateExample = async (word: VocabWord, senseId: string, index?: number) => {
+    if(updatingExample.current)throw new ActionError("请等待上一次操作完成");
+    updatingExample.current=true;
+    setExampleBusy(word.id+":"+senseId);
     try {
-      const res = await apiFetch(`/api/vocab/${wordObj.id}/example`, {
-        method: "POST",
+      const res = await apiFetch(`/api/vocab/${word.id}/example`, {
+        method: index===undefined ? "POST" : "DELETE",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ demoMode }),
+        body: JSON.stringify({word:word.word,createdAt:word.createdAt,senseId,
+          count:word.examples.filter(e=>e.senseId===senseId).length,
+          index,example:index===undefined?undefined:word.examples[index]}),
       });
-      const data = (await res.json()) as {
-        examples?: VocabWord["examples"];
-        error?: string;
-        code?: string;
-      };
-      if (!res.ok) {
-        if (data.code === "NO_API_KEY") {
-          pushToast(data.error ?? "AI 服务暂未启用", "info", {
-            label: "演示生成",
-            onClick: () => void handleGenerateExample(wordObj, true),
-          });
-        } else {
-          pushToast(data.error ?? "生成例句失败", "error");
-        }
-        return;
+      const data = await res.json() as {examples?: VocabWord["examples"];error?:string};
+      const examples=data.examples;
+      if(examples){
+        const sync=(w:VocabWord)=>w.id===word.id && w.createdAt===word.createdAt ? {...w,examples} : w;
+        setDetailWord(prev=>prev && sync(prev));
+        setWords(prev=>prev.map(sync));
+        onDataChanged();
       }
-      if (data.examples) {
-        const updated = { ...wordObj, examples: data.examples };
-        setDetailWord(prev => prev?.id === updated.id ? { ...prev, examples: updated.examples } : prev);
-        setWords(prev => prev.map(w => w.id === updated.id ? { ...w, examples: updated.examples } : w));
-
-        pushToast("已生成一条例句", "success");
-      }
-    } catch {
-      pushToast("例句请求失败，请检查网络", "error");
+      if(!res.ok||!examples)throw new ActionError(data.error??"操作未完成，请重试");
+      if(index===undefined)pushToast("个人例句已保存","success");
+    } catch(error) {
+      if(index!==undefined)throw error;
+      pushToast(error instanceof ActionError?error.message:"未收到生成结果，请刷新核对","error");
     } finally {
-      setGenExampleBusy(false);
+      updatingExample.current=false;
+      setExampleBusy(undefined);
     }
   };
 
@@ -883,16 +890,7 @@ export function VocabStudio({
             { value: "list", label: "单词表 (" + words.length + ")" },
             { value: "books", label: "单词书 (" + wordbooks.length + ")" },
           ]}
-          onChange={(v) => {
-            setStage(null);
-            stopSpeaking();
-            setBatch(false);
-            setSelected([]);
-            if (v === "books") void fetchAll();
-            setViewMode(v);
-            setSpellingActive(false);
-            setPendingNextRating(null);
-          }}
+          onChange={changeView}
         />
       </header>
 
@@ -928,7 +926,7 @@ export function VocabStudio({
             total={words.length}
             learned={words.filter((w) => w.status !== "new").length}
             settings={onOpenSettings}
-            books={() => setViewMode("books")}
+            books={() => changeView("books")}
             busy={ratingBusy}
             practice={() => {
               setWeakPractice(true);
@@ -1363,10 +1361,10 @@ export function VocabStudio({
                                       margin: 0,
                                     }}
                                   >
-                                    {cardPublic && <small className="vb-sense-label">{cardPublic.pos}. {cardPublic.gloss}</small>}
+                                    {cardPublic && currentCard.meaningZh!==cardPublic.pos+". "+cardPublic.gloss && <small className="vb-sense-label">{cardPublic.pos}. {cardPublic.gloss}</small>}
                                     {highlightWordInSentence(
                                       cardExample.en,
-                                      currentCard.word,
+                                      exampleTarget(currentCard.word,cardExample.senseId),
                                     )}
                                   </p>
                                   <ExamplePlay text={cardExample.en} accent={accent} rate={speechRate} />
@@ -1409,6 +1407,7 @@ export function VocabStudio({
                       type="button"
                       disabled={ratingBusy}
                       onClick={() => void handleRate(currentCard, pendingNextRating, true)}
+                      data-guide="next"
                       style={{
                         height: 48,
                         padding: "0 28px",
@@ -1457,6 +1456,7 @@ export function VocabStudio({
                   <div style={{ display: "flex", justifyContent: "center", marginTop: 18 }}>
                     <div
                       onMouseLeave={() => setHoveredRatingKey(null)}
+                      data-guide="rating"
                       style={{
                         display: "inline-flex",
                         alignItems: "center",
@@ -2339,7 +2339,7 @@ export function VocabStudio({
             accent={accent} rate={speechRate} level={exampleLevel} book={activeWordbook}
             forms={wordFormsMap[detailWord.word.trim().toLowerCase()]}
             translations={collocationZhMap} translating={collocationLoading} translate={lookupCollocationZh}
-            generating={genExampleBusy} generate={()=>void handleGenerateExample(detailWord)}
+            busy={exampleBusy} updateExample={updateExample}
             rating={ratingBusy} grade={value=>void handleRate(detailWord,value)}
             close={()=>setDetailWord(null)} changed={done} />
         )}

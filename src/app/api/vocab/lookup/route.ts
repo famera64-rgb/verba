@@ -40,6 +40,9 @@ export async function POST(req: NextRequest) {
         const exact = lookupEcdict(cleaned, true);
         if (exact)
           return NextResponse.json({ inVocab: false, cached: true, source: "ecdict", entry: { ...exact, ipa:ipaPair(exact.word), meaningZh:standardZh(getAuthDb(), exact.word,exact.meaningZh) } });
+        const published=standardZh(getAuthDb(),cleaned,"");
+        if(published)return NextResponse.json({inVocab:false,cached:true,source:"catalog",
+          entry:{word:cleaned,ipa:ipaPair(cleaned),meaningZh:published}});
         const cached = getDictCache(cleaned, db);
         if (cached && String(cached.word).toLowerCase() === cleaned)
           return NextResponse.json({ inVocab: false, cached: true, source: "cache", entry: cached });

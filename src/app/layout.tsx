@@ -35,9 +35,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Verba — AI 语境英语与雅思精进工作台",
-  description:
-    "以今日词汇为锚点，打通背词、AI 语境短文与点句语法拆解、双轨纠错 AI 口语对话的个人英语学习平台。",
+  title: "Verba · 在语境中学英语",
+  icons: { icon: { url: "/brand/v.svg", type: "image/svg+xml" } },
+  description: "让同一批词贯穿记忆、阅读和口语练习，把读得懂的词变成自己说得出的话。",
 };
 
 export default function RootLayout({

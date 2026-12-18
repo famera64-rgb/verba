@@ -45,7 +45,7 @@ export function WordRecord({
         ? "仅从《" + current?.name + "》移除。学习记忆和到期复习保留，其他词书不受影响。"
         : "将从全部 " +
           info.books.length +
-          " 本词书删除并清除该词的记忆和复习安排，已完成的任务数量保留。无法撤销。",
+          " 本词书删除并清除该词的个人例句、记忆和复习安排，已完成的任务数量保留。无法撤销。",
       action: removeOnly ? "移出词书" : "彻底删除",
       run: async () => {
         const res = await apiFetch(removeOnly ? "/api/vocab/batch" : "/api/vocab/" + word.id, {

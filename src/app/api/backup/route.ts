@@ -1,3 +1,4 @@
+import { readExamples } from "@/lib/word-examples";
 import { validProfile } from "@/lib/learning-profile";
 import { restoreNotes } from "@/lib/word-notes";
 import { pack, readBackup, jsonLimit, zipLimit } from "@/lib/portable-backup";
@@ -175,6 +176,7 @@ export async function POST(req: NextRequest) {
                   ")",
               );
               for (const row of body[table] as Record<string, unknown>[]) {
+                if(table==="words")readExamples(String(row.examples_json??"[]"));
                 if (
                   links &&
                   table === "speaking_messages" &&
@@ -269,6 +271,7 @@ export async function POST(req: NextRequest) {
 
             for (const w of body.words) {
               if (!w.word || !w.meaning_zh) continue;
+              readExamples(String(w.examples_json??"[]"));
               stmt.run(
                 String(w.word),
                 String(w.phonetic ?? ""),

@@ -19,10 +19,20 @@ let calls = 0;
 let translations = 0;
 const translating = Promise.withResolvers(),
   translated = Promise.withResolvers();
+const exampleStarted=Promise.withResolvers(), exampleRelease=Promise.withResolvers();
+let exampleCalls=0;
 const mock = createServer(async (req, res) => {
   let text = "";
   for await (const chunk of req) text += chunk;
   const body = JSON.parse(text);
+  if(body.messages[0].content.includes("exact target word")){
+    const n=++exampleCalls;
+    if(n===1){exampleStarted.resolve();await exampleRelease.promise;}
+    const en=["I will apply tomorrow.","Can we apply now?","These terms apply here.","Missing token.","You may apply online."][n-1];
+    res.writeHead(200,{"Content-Type":"application/json"});
+    res.end(JSON.stringify({choices:[{finish_reason:"stop",message:{content:JSON.stringify({en,zh:"本地测试译文"})}}]}));
+    return;
+  }
   if (body.messages[0].content.startsWith('Translate every entry in "lines"')) {
     translations++;
     translating.resolve();
@@ -386,6 +396,37 @@ try {
   ).article;
   assert.equal((await translate(a, longEnough.id)).status, 400);
   console.log("PASS · 双语生成、句子编号、重复请求、跨账号及译文缺失");
+  {
+    const old={en:"Old example.",zh:"历史例句。"};
+    const add=async cookie=>(await (await api(cookie,"vocab",{word:"apply",meaningZh:"申请",examples:[old]})).json()).word;
+    const word=await add(a),other=await add(b);
+    const ref=await (await api(a,"vocab/reference?word=apply")).json();
+    const [first,second]=["申请","适用"].map(g=>ref.senses.find(s=>s.gloss===g).senseId);
+    const endpoint="vocab/"+word.id+"/example";
+    const identity={word:word.word,createdAt:word.createdAt};
+    const generate=(senseId,count)=>api(a,endpoint,{...identity,senseId,count});
+    assert.equal((await generate("wrong",0)).status,400);
+    const inFlight=generate(first,0);
+    await Promise.race([exampleStarted.promise,inFlight.then(async r=>{throw Error(await r.text())})]);
+    assert.equal((await generate(first,0)).status,409);
+    assert.equal((await api(a,"backup",{version:1,words:[]})).status,409);
+    exampleRelease.resolve();
+    assert.equal((await inFlight).status,200);
+    assert.equal((await generate(first,1)).status,200);
+    assert.equal((await generate(first,2)).status,409);
+    assert.equal(exampleCalls,2);
+    const third=await (await generate(second,0)).json();
+    assert.deepEqual(third.examples.map(e=>e.senseId),[second,first,first,undefined]);
+    assert.deepEqual(third.examples[3],old);
+    assert.deepEqual((await (await api(b,"vocab/"+other.id)).json()).word.examples,[old]);
+    const del=()=>api(a,endpoint,{...identity,index:1,example:third.examples[1]},undefined,"DELETE");
+    assert.equal((await del()).status,200);
+    assert.equal((await del()).status,409);
+    assert.equal((await generate(first,1)).status,502);
+    assert.equal((await generate(first,1)).status,200);
+    assert.equal(exampleCalls,5);
+    console.log("PASS · 个人例句按义限额、并发互斥、失败释放、删除冲突、旧句和账号隔离");
+  }
   db.close();
   console.log("PASS · 任务状态、并发去重、恢复互斥、账号隔离、已读与超时核对");
 } finally {

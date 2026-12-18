@@ -18,7 +18,16 @@ export interface Wordbook {
   createdAt: string;
 }
 
+export interface WordSense {
+  senseId: string;
+  pos: string;
+  gloss: string;
+}
+
 export interface WordExample {
+  personalId?: string;
+  senseId?: string;
+  senseLabel?: string;
   en: string;
   zh: string;
   context?: string;
@@ -60,7 +69,7 @@ export interface DictionaryHit {
   meaningEn?: string;
   band?: string;
   collocations?: string[];
-  source: "vocab" | "ecdict" | "ai";
+  source: "vocab" | "ecdict" | "ai" | "catalog";
   personal?: VocabWord;
   inBook?: boolean;
   form?: string;

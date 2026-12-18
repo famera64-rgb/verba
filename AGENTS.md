@@ -24,5 +24,8 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 公共例句必须先锁定词义。按 docs/VOCAB_V2.md 的例句建设流程从当前数据库选取单词、词性、词义和编号，禁止先写句再猜编号或为迁就例句改义。
 
+## 品牌与产品定位交接
+理解产品定位，或涉及品牌、Logo、视觉、文案与动效时，先读 [Verba 品牌与产品定位](docs/BRAND.md)。仅记录用户明确确认的内容，区分暂用方向与正式定稿。关键设计先展示，确认后再继续。
+
 ## 设计交接
 界面变更前阅读 [统一设计规范](DESIGN_RULES.md)，按其中的维护流程原位整理，遇到特色组件先向用户确认。

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>欢迎来到 Verba · 首次体验预览</title>
+<link rel="icon" href="@mark">
+<style>/*home-styles*/
+/*guide-styles*/</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><!--sprite--></defs></svg>
+<div id="setup">
+<header class="g-head between">
+ <img width="116" src="@wordmark" alt="Verba">
+ <div id="step" aria-label="设置进度" hidden><i></i><i></i><i></i><i></i></div>
+ <button class="quiet" data-do="login">已有账号？<b>登录</b></button>
+</header>
+<div id="stage"></div>
+<footer class="between"><span>Verba · 离线体验</span><button class="quiet" data-do="restart">@i(RotateCcw) 重新开始</button></footer>
+</div>
+<div id="workspace" hidden><!--home--></div>
+<div id="lesson" hidden></div>
+<div id="hint" hidden role="region" aria-label="操作引导">
+ <div class="between"><small></small><button data-do="skip">跳过引导</button></div>
+ <strong></strong><p></p>
+</div>
+<dialog aria-labelledby="title"><div class="panel"><header class="between"><h2 id="title"></h2><button class="round" data-do="close" aria-label="关闭">@i(X)</button></header><div id="content"></div></div></dialog>
+<script>
+const $=selector=>document.querySelector(selector)
+const catalog=/*catalog*/, levels=/*levels*/
+/*home-art*/
+/*guide-script*/
+</script>
+</body>
+</html>

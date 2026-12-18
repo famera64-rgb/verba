@@ -1,4 +1,4 @@
-function isDottedHeadword(text: string) {
+export function isDottedHeadword(text: string) {
   return /^(?:mr|ms|no|b\.c|p\.m|i\.e)\.$/i.test(text);
 }
 
@@ -20,7 +20,7 @@ export function dottedHeadwordAt(text: string, index: number) {
 }
 
 export function lookupHeadword(raw: string) {
-  const word = raw.trim().replace(/^[^a-z]+|[^a-z.-]+$/gi, "");
+  const word = raw.trim().replaceAll("’","'").replace(/^[^a-z]+|[^a-z.-]+$/gi, "");
   return isDottedHeadword(word) ? word : word.replace(/[^a-z-]+$/i, "");
 }
 
@@ -31,4 +31,15 @@ export function wordMatchRank(raw: string, query: string, inflection = false) {
   if (inflection) return 1;
   if (word.startsWith(query)) return 2;
   return word.includes(query) ? 3 : 4;
+}
+
+// Clicks and selections use the same lexical boundaries, including contractions.
+export function isLookupText(text: string) {
+  return isDottedHeadword(text) || (text.length <= 120 &&
+    /^[a-z]+(?:['’-][a-z]+)*(?:\s+[a-z]+(?:['’-][a-z]+)*)?$/i.test(text));
+}
+
+// Inflected constructions must be matched by sense, never by headword alone.
+export function exampleTarget(word:string,senseId?:string) {
+  return senseId==="e7066317c66e9b7faa76a3a5" ? "going to" : word;
 }

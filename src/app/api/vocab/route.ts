@@ -265,7 +265,7 @@ Return JSON with exact keys:
             topic,
             band,
             JSON.stringify(collocations),
-            JSON.stringify(examples),
+            JSON.stringify(examples.map(({en,zh,context})=>({en,zh,context}))),
             JSON.stringify(synonyms),
           );
 

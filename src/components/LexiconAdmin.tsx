@@ -100,6 +100,7 @@ export function LexiconAdmin() {
           {item.triage.related && <> · 关联形式 {item.triage.related}</>}</p>}
         {item.plan.map(s=><div key={s.id} style={{marginTop:10}}>
           <span className="tag">{{main:"已编排",candidate:"规则候选",pending:"待核对",secondary:"次要或专业"}[s.priority]}</span>
+          {s.review!=="unreviewed" && <small> {s.review==="verified"?"已复审":s.review==="local"?"本地审校":"待复审"} · {s.publication==="public"?"已发布":s.publication==="retired"?"已停用":"草稿"}</small>}
           {" "}{s.pos==="unknown"||s.pos==="domain"?"":s.pos+". "}{s.gloss}
           {s.examples.map(ex=><p key={ex.difficulty}>{ex.difficulty==="basic"?"基础":ex.difficulty==="advanced"?"进阶":ex.difficulty}　{ex.en}<br/>{ex.zh}</p>)}
         </div>)}

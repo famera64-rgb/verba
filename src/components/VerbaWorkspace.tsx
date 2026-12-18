@@ -4,7 +4,8 @@ import React, { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   BookOpen,
-  Compass,
+  AudioLines,
+  House,
   Layers,
   LogOut,
   MessageSquareText,
@@ -20,7 +21,9 @@ import type { PersonalSettings, Article, DashboardData, SpeakingMode, VocabWord 
 import { AuthGate, type AuthUserInfo } from "./AuthGate";
 import { DailyOverview } from "./DailyOverview";
 import { GlobalDictBadge } from "./GlobalDictBadge";
-import { VerbaLogo } from "./ui/VerbaLogo";
+import dynamic from "next/dynamic";
+
+import Image from "next/image";
 import { GlobalSelectionPopover } from "./GlobalSelectionPopover";
 import { QANotesStudio } from "./QANotesStudio";
 import { ReadingGrammarLab } from "./ReadingGrammarLab";
@@ -31,6 +34,7 @@ import { TaskProvider, TaskBadge } from "./TaskProvider";
 import { ToastProvider } from "./ToastProvider";
 import { VocabStudio } from "./VocabStudio";
 
+const ProductTour = dynamic(() => import("./ProductTour"), { ssr: false });
 type NavTab = "today" | "vocab" | "reading" | "speaking" | "qa" | "settings";
 
 const NAV_ITEMS: Array<{
@@ -39,12 +43,12 @@ const NAV_ITEMS: Array<{
   shortLabel: string;
   icon: React.ComponentType<{ size?: number }>;
 }> = [
-  { id: "today", label: "今日闭环", shortLabel: "今日", icon: Compass },
-  { id: "vocab", label: "词库记忆", shortLabel: "单词", icon: Layers },
-  { id: "reading", label: "阅读与语法", shortLabel: "阅读", icon: BookOpen },
-  { id: "speaking", label: "AI 口语练习", shortLabel: "口语", icon: Mic },
-  { id: "qa", label: "AI 问答", shortLabel: "问答", icon: MessageSquareText },
-  { id: "settings", label: "个人设置", shortLabel: "设置", icon: Settings },
+  { id: "today", label: "首页", shortLabel: "首页", icon: House },
+  { id: "vocab", label: "单词", shortLabel: "单词", icon: Layers },
+  { id: "reading", label: "阅读", shortLabel: "阅读", icon: BookOpen },
+  { id: "speaking", label: "口语", shortLabel: "口语", icon: Mic },
+  { id: "qa", label: "问答", shortLabel: "问答", icon: MessageSquareText },
+  { id: "settings", label: "设置", shortLabel: "设置", icon: Settings },
 ];
 
 export function VerbaWorkspace() {
@@ -67,8 +71,11 @@ export function VerbaWorkspace() {
   const SpeakingPage = process.env.NODE_ENV === "development" && preview ? SpeakingPreview : SpeakingStudio;
   const [isReadingCanvasOpen, setIsReadingCanvasOpen] = useState(false);
 
-  const [quick, setQuick] = useState(false);
+  const [vocabLaunch, setVocabLaunch] = useState<"quick" | "books" | null>(null);
+  const [resumeArticle, setResumeArticle] = useState<number | null>(null);
+  const [dashError, setDashError] = useState(false);
   const [dashboard, setDashboard] = useState<DashboardData | null>(null);
+  const [guidePreview, setGuidePreview] = useState(false);
   const [settings, setSettings] = useState<PersonalSettings | null>(null);
   const [loadingDash, setLoadingDash] = useState(true);
   const [authUser, setAuthUser] = useState<AuthUserInfo | null>(null);
@@ -85,6 +92,7 @@ export function VerbaWorkspace() {
   const [pendingGenWords, setPendingGenWords] = useState<string[] | null>(null);
   const [pendingSpeakingLaunch, setPendingSpeakingLaunch] = useState<{
     mode: SpeakingMode;
+    live?: boolean;
     topic?: string;
     targetWords?: string[];
     articleId?: number | null;
@@ -94,10 +102,12 @@ export function VerbaWorkspace() {
   const refreshDashboard = useCallback(async (signal?: AbortSignal) => {
     try {
       const res = await apiFetch("/api/dashboard", { signal });
-      if (res.ok) {
-        const data = (await res.json()) as DashboardData;
-        if (!signal?.aborted)
-          setDashboard((prev) =>
+      if (!res.ok) throw new Error("Dashboard unavailable");
+      const data = (await res.json()) as DashboardData;
+      if (!signal?.aborted) {
+        setDashError(false);
+        setGuidePreview(res.headers.get("X-Verba-Guide") === "1");
+        setDashboard((prev) =>
             prev &&
             (prev.today > data.today ||
               (prev.today === data.today && prev.plan.version > data.plan.version))
@@ -106,7 +116,7 @@ export function VerbaWorkspace() {
           );
       }
     } catch {
-      /* Keep the last confirmed plan when offline. */
+      if (!signal?.aborted) setDashError(true);
     } finally {
       if (!signal?.aborted) setLoadingDash(false);
     }
@@ -215,6 +225,11 @@ export function VerbaWorkspace() {
     setActiveTab("reading");
   };
 
+  const openLive = () => {
+    setPendingSpeakingLaunch({ mode: "daily_vocab", live: true });
+    setActiveTab("speaking");
+  };
+
   const handleStartTodaySpeaking = (words: string[], articleId?: number | null) => {
     setPendingSpeakingLaunch({
       mode: "daily_vocab",
@@ -247,16 +262,12 @@ export function VerbaWorkspace() {
         navigate={setActiveTab}
         enabled={authChecked && (!requireAuth || !!authUser)}
       >
-        <div className="app-shell">
+        <div className={activeTab === "today" ? "app-shell home-shell" : "app-shell"}>
           {/* Desktop Persistent Sidebar */}
           <aside className="sidebar" aria-label="主导航">
-            <div className="brand-header">
-              <VerbaLogo size={34} />
-              <div>
-                <div className="brand-title">Verba</div>
-                <div className="brand-sub">English Context Studio</div>
-              </div>
-            </div>
+            <button type="button" className="brand-header" aria-label="Verba 首页" onClick={() => setActiveTab("today")}>
+              <Image src="/brand/wordmark.svg" alt="Verba" width={122} height={32} unoptimized />
+            </button>
 
             <button
               type="button"
@@ -283,7 +294,7 @@ export function VerbaWorkspace() {
             >
               <span style={{ display: "inline-flex", alignItems: "center", gap: 7 }}>
                 <Search size={14} style={{ color: "var(--ink-muted)" }} />
-                <span>词库查词</span>
+                <span>查词</span>
               </span>
               <span
                 className="mono"
@@ -295,7 +306,7 @@ export function VerbaWorkspace() {
                   color: "var(--ink-muted)",
                 }}
               >
-                ⌘K
+                Ctrl / ⌘ K
               </span>
             </button>
 
@@ -311,17 +322,12 @@ export function VerbaWorkspace() {
                     : `复${Math.max(0, p.cap - p.review)} · 新${Math.max(0, p.target - p.learn)}`;
                 } else if (item.id === "reading" && dashboard) {
                   badge = String(dashboard.recentArticlesCount);
-                } else if (
-                  item.id === "speaking" &&
-                  dashboard &&
-                  (dashboard.speakingSessionsCount ?? 0) > 0
-                ) {
-                  badge = String(dashboard.speakingSessionsCount);
                 }
 
                 return (
+                  <div className="nav-row" key={item.id}>
                   <motion.button
-                    key={item.id}
+                    aria-current={isActive ? "page" : undefined}
                     whileTap={{ scale: 0.98 }}
                     type="button"
                     id={`nav-${item.id}`}
@@ -349,6 +355,12 @@ export function VerbaWorkspace() {
                       </span>
                     )}
                   </motion.button>
+                  {item.id === "speaking" && (
+                    <button type="button" className="nav-live" aria-label="Live 实时对话" onClick={openLive}>
+                      <AudioLines size={15} /> Live
+                    </button>
+                  )}
+                  </div>
                 );
               })}
             </nav>
@@ -464,14 +476,19 @@ export function VerbaWorkspace() {
               <div style={{ display: activeTab === "today" ? "block" : "none" }}>
                 <DailyOverview
                   data={dashboard}
-                  loading={loadingDash}
+                  loading={loadingDash || !authChecked}
+                  name={authUser?.displayName}
+                  failed={dashError}
+                  retry={() => { setLoadingDash(true); void refreshDashboard(); }}
                   accent={accent}
-                  onNavigate={(tab) => {
-                    if (tab === "vocab") setQuick(true);
-                    setActiveTab(tab);
+                  onVocab={(launch) => {
+                    setVocabLaunch(launch);
+                    setActiveTab("vocab");
                   }}
+                  onArticle={(id) => { setResumeArticle(id); setActiveTab("reading"); }}
+                  onSpeaking={() => setActiveTab("speaking")}
                   onGenerateTodayArticle={handleGenerateTodayArticle}
-                  onStartTodaySpeaking={handleStartTodaySpeaking}
+                  onLive={openLive}
                   onInspectWord={handleInspectWord}
                 />
               </div>
@@ -486,8 +503,8 @@ export function VerbaWorkspace() {
                   bookSize={dashboard.activeWordbook?.totalWords}
                   key={dashboard.plan.day}
                   plan={dashboard.plan}
-                  quick={quick}
-                  onStarted={() => setQuick(false)}
+                  launch={vocabLaunch}
+                  onStarted={() => setVocabLaunch(null)}
                   onPlan={(plan) =>
                     setDashboard((prev) =>
                       prev && prev.today === plan.day && prev.plan.version <= plan.version
@@ -522,6 +539,8 @@ export function VerbaWorkspace() {
                 <ReadingGrammarLab
                   account={authUser?.id??0}
                   readingNote={readingNote}
+                  resumeArticle={resumeArticle}
+                  clearResumeArticle={() => setResumeArticle(null)}
                   clearReadingNote={() => setReadingNote(null)}
                   speechRate={speechRate}
                   plan={dashboard?.plan}
@@ -612,6 +631,9 @@ export function VerbaWorkspace() {
           </nav>
 
           {/* Global Dictionary Modal (triggered from sidebar or Ctrl/Cmd+K) */}
+          {guidePreview && dashboard && (
+            <ProductTour tab={activeTab} studied={dashboard.plan.studied} />
+          )}
           <GlobalDictBadge
             key={authUser?.id ?? 0}
             account={authUser?.id ?? 0}

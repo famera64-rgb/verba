@@ -1,5 +1,6 @@
 """Rebuild offline, on a clean checkout, before packaging the release. No user data."""
 from pathlib import Path
+from sense_catalog import publish_catalog, add_examples
 from sense_batch import triage, primary, display, examples
 from collections import defaultdict, Counter
 import json, csv, sqlite3, re, hashlib
@@ -190,6 +191,9 @@ db=sqlite3.connect(temp)
 db.executescript("""
 PRAGMA foreign_keys=ON;
 DROP TABLE IF EXISTS triage;
+DROP VIEW IF EXISTS public_sense;
+DROP TABLE IF EXISTS sense_relation;
+DROP TABLE IF EXISTS sense_history;
 DROP TABLE IF EXISTS example_link;
 DROP TABLE IF EXISTS example;
 DROP TABLE IF EXISTS sense;
@@ -197,7 +201,10 @@ DROP TABLE IF EXISTS headword;
 CREATE TABLE headword(word TEXT PRIMARY KEY, official INTEGER, original TEXT NOT NULL, flags TEXT NOT NULL, public_zh TEXT);
 CREATE TABLE sense(id TEXT PRIMARY KEY, word TEXT REFERENCES headword(word), pos TEXT NOT NULL,
     gloss TEXT NOT NULL, priority TEXT CHECK(priority IN ('main','secondary','candidate','pending')),
-    evidence TEXT NOT NULL, display_order INTEGER NOT NULL, UNIQUE(word,pos,gloss));
+    evidence TEXT NOT NULL, display_order INTEGER NOT NULL,
+    review TEXT NOT NULL DEFAULT 'unreviewed' CHECK(review IN ('unreviewed','pending','local','verified')),
+    publication TEXT NOT NULL DEFAULT 'draft' CHECK(publication IN ('draft','public','retired')),
+    CHECK(publication!='public' OR review IN ('local','verified')), UNIQUE(word,pos,gloss));
 CREATE TABLE triage(word TEXT PRIMARY KEY REFERENCES headword(word), category TEXT NOT NULL,
     suggestion TEXT NOT NULL, related TEXT, public_zh TEXT);
 CREATE INDEX sense_for_word ON sense(word,display_order);
@@ -229,7 +236,7 @@ for w in sorted(set(words)|set(pilot)):
             continue
         seen.add((pos,meaning))
         sid=uid('sense',w,pos,meaning)
-        db.execute("INSERT INTO sense VALUES(?,?,?,?,?,?,?)",(sid,w,pos,meaning,tier,basis,len(ids)))
+        db.execute("INSERT INTO sense(id,word,pos,gloss,priority,evidence,display_order) VALUES(?,?,?,?,?,?,?)",(sid,w,pos,meaning,tier,basis,len(ids)))
         ids.append(sid)
     assert ids,w
     if w not in edits and not primary(w):
@@ -251,6 +258,7 @@ for ex in examples:
     db.execute("INSERT INTO example VALUES(?,?,?,?,?,?)",(eid,ex['en'],ex['zh'],'original-1',
                'advanced' if ex['level'] in ('B2','C1','C2') else 'basic',ex['level']))
     db.execute("INSERT INTO example_link VALUES(?,?)",(sid,eid))
+publish_catalog(db)
 # Publish only the reviewed snapshot. Never resolve a changed ID by word alone.
 covered_words={w for w, in db.execute("SELECT DISTINCT word FROM sense JOIN example_link ON id=sense_id")}
 sentences={en.casefold() for en, in db.execute("SELECT en FROM example")}
@@ -274,7 +282,7 @@ with (ROOT/'scripts/reviewed-examples.tsv').open(encoding='utf8', newline='') as
             released.add(key)
         elif batch not in ('300','2000','new'):
             raise ValueError(f'Unknown batch {batch}')
-        target=db.execute("SELECT word,pos,gloss FROM sense WHERE id=? AND priority!='secondary'",(sid,)).fetchone()
+        target=db.execute("SELECT word,pos,gloss FROM public_sense WHERE id=? AND priority!='secondary'",(sid,)).fetchone()
         if target!=(w,row['pos'],row['gloss']) or w not in words:
             raise ValueError(f"Review changed sense for {w}: {sid}")
         if w in covered_words or en.casefold() in sentences:
@@ -308,10 +316,13 @@ with (ROOT/'scripts/example-holds.tsv').open(encoding='utf8', newline='') as src
 eligible=[key for key in planned_rows if key not in held]
 if released!=set(eligible[:len(released)]) or (len(released)%2000 and len(released)!=len(eligible)):
     raise ValueError('Incomplete delivery or skipped first-example targets')
+additional=add_examples(db,uid)
+if db.execute("SELECT 1 FROM example_link WHERE sense_id NOT IN (SELECT id FROM public_sense)").fetchone():
+    raise ValueError('Move or withdraw linked examples before withdrawing a sense')
 db.commit()
 assert not db.execute("PRAGMA foreign_key_check").fetchall()
 assert db.execute("PRAGMA integrity_check").fetchone()[0]=='ok'
-assert db.execute("SELECT COUNT(*) FROM example_link").fetchone()[0]==2*len(pilot)+len(examples)+reviewed
+assert db.execute("SELECT COUNT(*) FROM example_link").fetchone()[0]==2*len(pilot)+len(examples)+reviewed+additional
 assert not db.execute("SELECT 1 FROM example_link JOIN sense ON sense_id=id WHERE priority!='main'").fetchone()
 agg=Counter()
 report=ROOT/'docs/词义规划.csv'
@@ -343,6 +354,7 @@ agg['words']=len(words)
 agg['triage_published']=db.execute("SELECT count(public_zh) FROM triage").fetchone()[0]
 agg['original_examples']=len(examples)
 agg['reviewed_examples']=reviewed
+agg['additional_examples']=additional
 agg['minimum']=len(set(words)-covered_words)
 agg.setdefault('unassigned',0)
 agg['sample_links']=db.execute("SELECT COUNT(*) FROM example_link JOIN sense ON sense.id=sense_id JOIN headword USING(word) JOIN example e ON e.id=example_id WHERE official=1 AND e.source='pilot-1'").fetchone()[0]

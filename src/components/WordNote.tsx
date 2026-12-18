@@ -1,4 +1,5 @@
 "use client";
+import {isDottedHeadword} from "@/lib/word-match";
 import {useEffect,useRef,useState} from "react";
 import {NotebookPen} from "lucide-react";
 import {apiFetch,accountId} from "@/lib/api";
@@ -50,7 +51,7 @@ async function flush(key:string,d:Draft,owner:number,fail:()=>void){
 
 export function WordNote({word,quote=""}:{word:string;quote?:string}){
   const normalized=word.trim().toLowerCase().replaceAll("’","'").replace(/\s+/g," ");
-  if(!/^[a-z]+(?:[' -][a-z]+)*$/.test(normalized)||normalized.length>120)return null;
+  if(normalized.length>120 || (!isDottedHeadword(normalized) && !/^[a-z]+(?:[' -][a-z]+)*$/.test(normalized)))return null;
   return <Editor key={normalized} word={normalized} quote={quote.trim().slice(0,500)}/>;
 }
 

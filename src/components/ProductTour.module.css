@@ -1,0 +1,49 @@
+.ring,.tip,.restart {
+  position: fixed;
+  z-index: 100000;
+  box-sizing: border-box;
+  animation: appear .22s ease-out;
+}
+.ring {
+  pointer-events: none;
+  border: 2px solid #47de91;
+  box-shadow: 0 0 0 4px #cef9e251,0 0 0 200vmax rgb(10 24 22 / 34%);
+  transition: left .2s ease-out,top .2s ease-out,width .2s ease-out,height .2s ease-out,border-radius .2s;
+}
+.tip,.restart {
+  background: white;
+  color: var(--ink-primary);
+  border-radius: 18px;
+  box-shadow: 0 14px 44px #0a24182b,0 1px 6px #0a241810;
+}
+.tip {
+  width: min(300px,100vw - 24px);
+  padding: 16px 20px 19px;
+  transition: left .22s ease-out,top .22s ease-out;
+}
+.tip::before {
+  content: "";
+  position: absolute;
+  background: white;
+  width: 14px;
+  height: 14px;
+  transform: translate(-50%,-50%) rotate(45deg);
+}
+.tip[data-side=right]::before {left:0;top:var(--y)}
+.tip[data-side=left]::before {left:100%;top:var(--y)}
+.tip[data-side=top]::before {top:100%;left:var(--x)}
+.tip[data-side=bottom]::before {top:0;left:var(--x)}
+.tip header,.restart { display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px }
+.tip header span {color:#087a4b;font-weight:650}
+.tip header button,.restart {cursor:pointer;border:0}
+.tip header button {background:none;color:#656e7b;padding:4px 0;font:inherit}
+.tip header button:hover,.restart:hover {color:#087a4b}
+.tip div {animation:appear .24s ease-out;margin-top:10px}
+.tip strong {font-size:17px;line-height:1.5}
+.tip p {font-size:14px;line-height:1.65;margin:5px 0 0;color:#505968}
+.tip > button {margin-top:14px}
+.restart {bottom:78px;right:20px;padding:10px 15px}
+@keyframes appear {from {opacity:0;transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce) {
+  .ring,.tip,.tip div,.restart {animation:none;transition:none}
+}

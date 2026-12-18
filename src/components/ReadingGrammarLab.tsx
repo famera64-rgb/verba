@@ -1,7 +1,4 @@
 "use client";
-import {preferredIpa} from "@/lib/phonetics";
-import {lookupHeadword} from "@/lib/word-match";
-import { Phonetic } from "./ui/Phonetic";
 import { MessageField, VerbaSearch } from "./ui/VerbaFields";
 import { useTaskTarget, useMediaBoundary } from "./TaskProvider";
 import { ReadingShelf, NoteShelf, wordCount } from "./ReadingShelf";
@@ -20,21 +17,15 @@ import {
   ArrowLeft,
   Bookmark,
   BookMarked,
-  Check,
   ChevronLeft,
   FilePlus2,
-  GripHorizontal,
   History,
   Loader2,
   MessageSquare,
   Mic,
   PanelRightClose,
   Pause,
-  Pin,
-  PinOff,
   Play,
-  Plus,
-  Search,
   Send,
   SlidersHorizontal,
   Sparkles,
@@ -61,6 +52,8 @@ import { VerbaSelect } from "./ui/VerbaSelect";
 interface ReadingGrammarLabProps {
   account: number;
   readingNote: number | null;
+  resumeArticle: number | null;
+  clearResumeArticle: () => void;
   clearReadingNote: () => void;
   speechRate: number;
   plan?: StudyPlan;
@@ -83,6 +76,8 @@ const QUICK_GRAMMAR_QUESTIONS = [
 export function ReadingGrammarLab({
   account,
   readingNote,
+  resumeArticle,
+  clearResumeArticle,
   clearReadingNote,
   plan,
   speechRate,
@@ -100,9 +95,6 @@ export function ReadingGrammarLab({
   const [activeArticleId, commitArticle] = useState<number | null>(null);
   const [loadingArticles, setLoadingArticles] = useState(true);
 
-  // Reading interaction mode: 'sentence' (click sentence for grammar) vs 'word' (click word to look up)
-  const [clickMode, setClickMode] = useState<"sentence" | "word">("word");
-
   // Two-level architecture: 'library' (Article Library) vs 'reader' (Notion Unified Canvas)
   const [readingView, setReadingView] = useState<"library" | "reader">("library");
 
@@ -115,19 +107,11 @@ export function ReadingGrammarLab({
   const [libraryBandFilter, setLibraryBandFilter] = useState("all");
   const [librarySearch, setLibrarySearch] = useState("");
 
-  // Collapsible AI side panel (default closed for pure reading) & text selection floating popover
+  // Collapsible AI side panel (default closed for pure reading)
   const [panelOpen, setPanelOpen] = useState(false);
   const [panelTab, setPanelTab] = useState<"current" | "history">("current");
   const [allNotes, setAllNotes] = useState<SentenceNote[]>([]);
   const articleBodyRef = useRef<HTMLDivElement | null>(null);
-  const popoverRef = useRef<HTMLDivElement | null>(null);
-  const [selectionPopover, setSelectionPopover] = useState<{
-    text: string;
-    x: number;
-    y: number;
-  } | null>(null);
-  const [popoverQuestion, setPopoverQuestion] = useState("");
-
   // Full-article floating audio player state (sentence-by-sentence follow highlight)
   const [audioVisible, setAudioVisible] = useState(false);
   const [audioPaused, setAudioPaused] = useState(false);
@@ -176,22 +160,6 @@ export function ReadingGrammarLab({
   );
   const analyses = useRef(new Map<string, Promise<SentenceNote | null>>());
   const noteSequence = useRef(0);
-
-  // Instant word lookup floating card (pinnable & draggable)
-  const [lookupResult, setLookupResult] = useState<{
-    word: string;
-    ipa?: {uk?: string; us?: string}; phonetic?: string;
-    partOfSpeech?: string;
-    meaningZh?: string;
-    meaningEn?: string;
-    collocations?: string[];
-    band?: string;
-    inVocab?: boolean;
-  } | null>(null);
-  const lookupRequest = useRef(0);
-  const [lookupBusy, setLookupBusy] = useState(false);
-  const [lookupPos, setLookupPos] = useState<{ x: number; y: number }>({ x: 320, y: 180 });
-  const [lookupPinned, setLookupPinned] = useState(false);
 
   // Modals & Drawers
   const [genOpen, setGenOpen] = useState(false);
@@ -412,6 +380,23 @@ export function ReadingGrammarLab({
     };
   }, [fetchArticles, fetchBookmarkedNotes]);
 
+  const resume = React.useEffectEvent((id: number) => {
+    const article = articles.find((item) => item.id === id);
+    clearResumeArticle();
+    if (!article) {
+      pushToast("未找到这篇文章，请在阅读列表中重新选择", "info");
+      return;
+    }
+    setGenOpen(false);
+    setPasteOpen(false);
+    openArticle(article);
+  });
+  useEffect(() => {
+    if (!visible || !resumeArticle || loadingArticles) return;
+    const frame = requestAnimationFrame(() => resume(resumeArticle));
+    return () => cancelAnimationFrame(frame);
+  }, [visible, resumeArticle, loadingArticles]);
+
   // Handle cross-tab trigger ("用今日词生成短文")
   useEffect(() => {
     if (pendingGenerateWords) {
@@ -450,7 +435,7 @@ export function ReadingGrammarLab({
     setSelectedSentence(n && !n.wholeArticle ? n.sentence : null);
     setActiveNote(n ?? allNotes.find((note) => note.wholeArticle && note.articleId === art.id) ?? null);
     setFocus(n && !n.wholeArticle ? { sentence: n.sentence } : undefined);
-    setSelectionPopover(null);
+
     setPanelTab("current");
     setPanelOpen(!!n);
     setHistoryScope("here");
@@ -559,15 +544,6 @@ export function ReadingGrammarLab({
     window.addEventListener("verba:reading-ask", listen);
     return () => window.removeEventListener("verba:reading-ask", listen);
   }, []);
-  function handleAskFromPopover(e: React.FormEvent) {
-    e.preventDefault();
-    if (!selectionPopover) return;
-    askExcerpt(selectionPopover.text, popoverQuestion);
-    setSelectionPopover(null);
-    setPopoverQuestion("");
-    window.getSelection()?.removeAllRanges();
-  }
-
   const handleToggleBookmark = async () => {
     if (!activeNote) return;
     const nextState = !activeNote.isBookmarked;
@@ -583,71 +559,6 @@ export function ReadingGrammarLab({
       void fetchBookmarkedNotes();
       onDataChanged();
       pushToast(nextState ? "已收藏至难句本" : "已取消收藏", nextState ? "success" : "info");
-    }
-  };
-
-  const handleWordLookup = async (
-    rawWord: string,
-    sentence: string,
-    coords?: { x: number; y: number },
-  ) => {
-    const cleaned = lookupHeadword(rawWord);
-    if (cleaned.length < 2 && !/^[ai]$/i.test(cleaned)) return;
-    if (coords && !lookupPinned) {
-      const x = Math.max(16, Math.min(coords.x + 14, window.innerWidth - 360));
-      const y = Math.max(16, Math.min(coords.y + 14, window.innerHeight - 220));
-      setLookupPos({ x, y });
-    }
-    const lookupId = ++lookupRequest.current;
-    setLookupBusy(true);
-    setLookupResult({ word: cleaned.toLowerCase() });
-    try {
-      const res = await apiFetch("/api/vocab/lookup", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ word: cleaned, sentence }),
-      });
-      const data = (await res.json()) as {
-        inVocab?: boolean;
-        entry?: {
-          word: string;
-          ipa?: {uk?: string; us?: string}; phonetic?: string;
-          partOfSpeech?: string;
-          meaningZh?: string;
-          meaningEn?: string;
-          collocations?: string[];
-          band?: string;
-        };
-      };
-      if (lookupId === lookupRequest.current && data.entry) {
-        setLookupResult({ ...data.entry, inVocab: data.inVocab });
-      }
-    } finally {
-      if (lookupId === lookupRequest.current) setLookupBusy(false);
-    }
-  };
-
-  const handleSaveLookedUpWord = async () => {
-    if (!lookupResult) return;
-    const res = await apiFetch("/api/vocab", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        word: lookupResult.word,
-        phonetic: lookupResult.phonetic,
-        partOfSpeech: lookupResult.partOfSpeech,
-        meaningZh: lookupResult.meaningZh,
-        meaningEn: lookupResult.meaningEn,
-        collocations: lookupResult.collocations,
-        band: lookupResult.band,
-        topic: "Reading",
-        autoFillWithAI: false,
-      }),
-    });
-    if (res.ok) {
-      setLookupResult((prev) => (prev ? { ...prev, inVocab: true } : null));
-      onDataChanged();
-      pushToast(`已将 "${lookupResult.word}" 加入你的生词本`, "success");
     }
   };
 
@@ -735,7 +646,7 @@ export function ReadingGrammarLab({
         setPasteContent("");
         onDataChanged();
         pushToast(
-          shouldTranslate ? "英文已导入，正在生成中文" : "文章已导入，切换到点句模式即可解析",
+          shouldTranslate ? "英文已导入，正在生成中文" : "文章已导入，划选原文即可提问或拆解语法",
           "success",
         );
       } else pushToast(data.error || "导入失败，请检查正文后重试", "error");
@@ -955,7 +866,7 @@ export function ReadingGrammarLab({
                   style={{ paddingLeft: 4, color: "var(--ink-secondary)" }}
                   onClick={() => {
                     stopArticleAudio();
-                    setSelectionPopover(null);
+
                     setReadingView("library");
                   }}
                 >
@@ -1048,7 +959,7 @@ export function ReadingGrammarLab({
                           playing={isReadingNow}
                         >
                           <span
-                            data-word-lookup={clickMode === "word"}
+                            data-word-lookup="true"
                             data-sentence={pIdx + "-" + sIdx}
                             className={`sentence-span ${isSelected ? "selected" : ""}`}
                             style={
@@ -1060,22 +971,6 @@ export function ReadingGrammarLab({
                                   }
                                 : undefined
                             }
-                            onClick={(e) => {
-                              // Ignore click if user just dragged to select text
-                              const sel = window.getSelection();
-                              if (sel && !sel.isCollapsed && sel.toString().trim().length >= 2) {
-                                return;
-                              }
-                              if (clickMode === "sentence") {
-                                const el = e.currentTarget;
-                                const box = el.getBoundingClientRect();
-                                el.style.setProperty(
-                                  "--rd-origin",
-                                  ((e.clientX - box.left) / Math.max(box.width, 1)) * 100 + "%",
-                                );
-                                void analyzeSentence(sentence);
-                              }
-                            }}
                           >
                             {renderSentenceTokens(sentence)}
                           </span>
@@ -1341,9 +1236,7 @@ export function ReadingGrammarLab({
                             lineHeight: 1.6,
                           }}
                         >
-                          {clickMode === "word"
-                            ? "直接提问全文，或切换至点句模式分析句子。"
-                            : "直接提问全文，或点击左侧原句查看解析。"}
+                          可以直接提问全文，或划选原文后选择「拆解语法」。
                         </p>
                         <div className="rd-prompts">
                           {["概括全文", "解释文章结构", "提取重点表达"].map((q) => (
@@ -1357,14 +1250,6 @@ export function ReadingGrammarLab({
                             </button>
                           ))}
                         </div>
-                        {clickMode === "word" && (
-                          <button
-                            className="btn btn-ghost btn-sm"
-                            onClick={() => setClickMode("sentence")}
-                          >
-                            切换到点句模式
-                          </button>
-                        )}
                       </div>
                     ) : analyzing ? (
                       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -1843,18 +1728,6 @@ export function ReadingGrammarLab({
                     <button
                       type="button"
                       className="dock-icon-btn"
-                      data-tip={
-                        clickMode === "word"
-                          ? "当前点词查词，切换为点句解析"
-                          : "当前点句解析，切换为点词查词"
-                      }
-                      onClick={() => setClickMode((v) => (v === "word" ? "sentence" : "word"))}
-                    >
-                      {clickMode === "word" ? "点词" : "点句"}
-                    </button>
-                    <button
-                      type="button"
-                      className="dock-icon-btn"
                       onClick={() => onStartSpeakingFromArticle(activeArticle)}
                     >
                       <Mic size={14} />
@@ -1943,262 +1816,6 @@ export function ReadingGrammarLab({
             >
               <Square size={12} fill="currentColor" />
             </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Draggable & Pinnable Glassmorphism Word Lookup Popover */}
-      <AnimatePresence>
-        {lookupResult && (
-          <motion.div
-            drag
-            dragMomentum={false}
-            initial={{ opacity: 0, scale: 0.95, y: 6 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 4 }}
-            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            style={{
-              position: "fixed",
-              left: lookupPos.x,
-              top: lookupPos.y,
-              width: "min(340px, calc(100vw - 32px))",
-              zIndex: 85,
-              borderRadius: 16,
-              background: "rgba(255, 255, 255, 0.84)",
-              backdropFilter: "blur(20px) saturate(160%)",
-              WebkitBackdropFilter: "blur(20px) saturate(160%)",
-              border: lookupPinned ? "1.5px solid var(--accent)" : "1px solid var(--border-default)",
-              boxShadow: "0 14px 36px rgba(16, 18, 20, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9)",
-              padding: "12px 14px 14px",
-              cursor: "grab",
-            }}
-          >
-            {/* Top Drag Handle & Pin / Close Controls */}
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                marginBottom: 8,
-                paddingBottom: 6,
-                borderBottom: "1px solid var(--border-subtle)",
-              }}
-            >
-              <div
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 5,
-                  fontSize: 11.5,
-                  color: "var(--ink-muted)",
-                  fontWeight: 600,
-                }}
-              >
-                <GripHorizontal size={14} />
-                <span>{lookupPinned ? "已固定 · 可拖动" : "按住拖动"}</span>
-              </div>
-              <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
-                <button
-                  type="button"
-                  className="btn btn-ghost btn-icon"
-                  style={{
-                    width: 26,
-                    height: 26,
-                    color: lookupPinned ? "var(--accent-text)" : "var(--ink-muted)",
-                    background: lookupPinned ? "var(--accent-soft)" : "transparent",
-                  }}
-                  aria-label={lookupPinned ? "取消固定" : "固定在界面上（切词不移位）"}
-                  data-tip=""
-                  onClick={() => setLookupPinned((p) => !p)}
-                >
-                  {lookupPinned ? <PinOff size={13} /> : <Pin size={13} />}
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-ghost btn-icon"
-                  style={{ width: 26, height: 26 }}
-                  onClick={() => {
-                    setLookupPinned(false);
-                    lookupRequest.current++;
-                    setLookupResult(null);
-                  }}
-                  aria-label="关闭查词浮窗"
-                >
-                  <X size={14} />
-                </button>
-              </div>
-            </div>
-
-            <div style={{ display: "flex", alignItems: "center", gap: 7, flexWrap: "wrap" }}>
-              <strong style={{ fontSize: 17, color: "var(--ink-primary)" }}>{lookupResult.word}</strong>
-              {preferredIpa(lookupResult,accent) && (
-                <span className="mono" style={{ fontSize: 12, color: "var(--ink-muted)" }}>
-                  <Phonetic value={preferredIpa(lookupResult,accent)} />
-                </span>
-              )}
-              {lookupResult.partOfSpeech && (
-                <span className="tag" style={{ fontSize: 11 }}>
-                  {lookupResult.partOfSpeech}
-                </span>
-              )}
-              <button
-                type="button"
-                className="btn btn-ghost btn-icon"
-                style={{ width: 26, height: 26, marginLeft: "auto" }}
-                onClick={() => speakEnglish(lookupResult.word, { accent })}
-                aria-label="朗读单词"
-                data-tip=""
-              >
-                <Volume2 size={14} />
-              </button>
-            </div>
-
-            <div style={{ fontSize: 13.5, color: "var(--ink-primary)", marginTop: 6, lineHeight: 1.5 }}>
-              {lookupBusy
-                ? "正在查询释义..."
-                : lookupResult.meaningZh || "暂无释义，可在词库查词中选择 AI 解析。"}
-            </div>
-            {lookupResult.meaningEn && !lookupBusy && (
-              <div style={{ fontSize: 12, color: "var(--ink-muted)", marginTop: 4, lineHeight: 1.45 }}>
-                {lookupResult.meaningEn}
-              </div>
-            )}
-
-            <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 10 }}>
-              {!lookupBusy && !lookupResult.meaningZh && (
-                <button
-                  type="button"
-                  className="btn btn-soft-accent btn-sm"
-                  onClick={() =>
-                    window.dispatchEvent(
-                      new CustomEvent("verba:open-dict", { detail: lookupResult.word }),
-                    )
-                  }
-                >
-                  打开词库查词
-                </button>
-              )}
-              {!lookupBusy && !lookupResult.inVocab && lookupResult.meaningZh && (
-                <button
-                  type="button"
-                  className="btn btn-accent btn-sm"
-                  onClick={() => void handleSaveLookedUpWord()}
-                >
-                  <Plus size={13} /> 加入当前单词书
-                </button>
-              )}
-              {lookupResult.inVocab && (
-                <span className="tag tag-accent">
-                  <Check size={12} /> 已在词库
-                </span>
-              )}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Floating Text Selection Popover */}
-      <AnimatePresence>
-        {selectionPopover && (
-          <motion.div
-            ref={popoverRef}
-            className="selection-popover"
-            style={{ left: selectionPopover.x, top: selectionPopover.y }}
-            initial={{ opacity: 0, y: 6, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 4, scale: 0.96 }}
-            transition={{ duration: 0.14 }}
-            onMouseDown={(e) => e.stopPropagation()}
-          >
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: 6,
-                marginBottom: 8,
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-                <button
-                  type="button"
-                  className="btn btn-accent btn-sm"
-                  style={{ padding: "3px 9px", fontSize: 12 }}
-                  onClick={() => {
-                    const txt = selectionPopover.text;
-                    setSelectionPopover(null);
-                    window.getSelection()?.removeAllRanges();
-                    void analyzeSentence(txt);
-                  }}
-                >
-                  <Sparkles size={12} /> 拆解语法
-                </button>
-                {selectionPopover.text.split(/\s+/).length <= 2 && (
-                  <button
-                    type="button"
-                    className="btn btn-secondary btn-sm"
-                    style={{
-                      padding: "3px 9px",
-                      fontSize: 12,
-                    }}
-                    onClick={() => {
-                      const txt = selectionPopover.text;
-                      const pos = { x: selectionPopover.x, y: selectionPopover.y };
-                      setSelectionPopover(null);
-                      window.getSelection()?.removeAllRanges();
-                      void handleWordLookup(txt, activeArticle?.content ?? "", pos);
-                    }}
-                  >
-                    <Search size={12} /> 查词
-                  </button>
-                )}
-                <button
-                  type="button"
-                  className="btn btn-secondary btn-sm"
-                  style={{
-                    padding: "3px 9px",
-                    fontSize: 12,
-                  }}
-                  onClick={() => speakEnglish(selectionPopover.text, { accent })}
-                >
-                  <Volume2 size={12} /> 朗读
-                </button>
-              </div>
-              <button
-                type="button"
-                className="btn btn-ghost btn-icon"
-                style={{ width: 24, height: 24 }}
-                onClick={() => setSelectionPopover(null)}
-                aria-label="关闭浮窗"
-              >
-                <X size={14} />
-              </button>
-            </div>
-
-            <form onSubmit={(e) => void handleAskFromPopover(e)} style={{ display: "flex", gap: 6 }}>
-              <input
-                value={popoverQuestion}
-                onChange={(e) => setPopoverQuestion(e.target.value)}
-                placeholder="输入问题，回车带入右侧 AI 对话..."
-                className="input"
-                style={{
-                  flex: 1,
-                  padding: "6px 10px",
-                  fontSize: 12.5,
-                  borderRadius: 9,
-                  background: "rgba(255, 255, 255, 0.85)",
-                }}
-              />
-              <button
-                type="submit"
-                className="btn btn-accent btn-sm"
-                style={{ padding: "0 10px" }}
-                aria-label="带入右侧 AI 对话框提问"
-                data-tip=""
-              >
-                <Send size={13} />
-              </button>
-            </form>
           </motion.div>
         )}
       </AnimatePresence>

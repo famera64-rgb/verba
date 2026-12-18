@@ -10,21 +10,21 @@ import { invalidateGloss, lexiconRelease, standardZh } from "./standard-zh";
 export type Sense = { id:string; pos:string; definition:string; synonyms:string[]; antonyms:string[] };
 export type Review = { sense: string; phrases: string[]; updated: number; zh:string };
 type PlannedSense = {
-  id:string; pos:string; gloss:string; priority:"main"|"candidate"|"secondary"|"pending";
+  review:string; publication:string; id:string; pos:string; gloss:string; priority:"main"|"candidate"|"secondary"|"pending";
   examples:{difficulty:string;en:string;zh:string}[];
 };
 
 function sensePlan(word:string):PlannedSense[] {
   const planningDb = senseDb();
   const rows = planningDb.prepare(`
-    SELECT s.id,s.pos,s.gloss,s.priority,COALESCE(e.cefr,e.difficulty) AS difficulty,e.en,e.zh
+    SELECT s.id,s.pos,s.gloss,s.priority,s.review,s.publication,COALESCE(e.cefr,e.difficulty) AS difficulty,e.en,e.zh
     FROM sense s LEFT JOIN example_link l ON l.sense_id=s.id
     LEFT JOIN example e ON e.id=l.example_id
     WHERE s.word=? ORDER BY s.display_order,e.difficulty DESC
   `).all(word) as (Omit<PlannedSense,"examples"> & {difficulty:string|null;en:string;zh:string})[];
   const result = new Map<string,PlannedSense>();
-  for (const {id,pos,gloss,priority,difficulty,en,zh} of rows) {
-    const sense:PlannedSense = result.get(id) ?? {id,pos,gloss,priority,examples:[]};
+  for (const {id,pos,gloss,priority,review,publication,difficulty,en,zh} of rows) {
+    const sense:PlannedSense = result.get(id) ?? {id,pos,gloss,priority,review,publication,examples:[]};
     if (difficulty) sense.examples.push({difficulty,en,zh});
     result.set(id,sense);
   }

@@ -1,18 +1,22 @@
 "use client";
 import React, {useEffect, useId, useRef, useState} from "react";
 import {AnimatePresence, motion, useReducedMotion} from "framer-motion";
-import {ChevronDown, Loader2, Sparkles, Square, Volume2, X} from "lucide-react";
+import {ChevronDown, Ellipsis, Loader2, Sparkles, Square, Trash2, Volume2, X} from "lucide-react";
 import {speakEnglish, stopSpeaking} from "@/lib/speech";
 import type {VocabWord, Wordbook, WordExample} from "@/lib/types";
 import type {Level} from "@/lib/learning-profile";
 import {orderedExamples, type PublicExample} from "@/lib/learning-content";
 import {Phonetic} from "./ui/Phonetic";
+import {exampleLimit, privateSense} from "@/lib/word-examples";
+import {useToast} from "./ToastProvider";
+import {exampleTarget} from "@/lib/word-match";
+import {seedPhraseZh} from "@/lib/seed-phrases";
 import {WordNote} from "./WordNote";
 import {WordRecord} from "./WordManagement";
-import {WordReference, useReference} from "./WordReference";
+import {WordReference, useReference, type Relation} from "./WordReference";
 import "./word-detail.css";
 
-export function ExamplePlay({ text, accent, rate, children }: { children?:React.ReactNode; text: string; accent: "en-GB" | "en-US"; rate: number }) {
+export function ExamplePlay({ text, accent, rate, children, label }: { children?:React.ReactNode; label?:string; text: string; accent: "en-GB" | "en-US"; rate: number }) {
   const [state, setState] = useState<"idle" | "loading" | "playing">("idle");
   const active = React.useRef(false);
   useEffect(() => () => {
@@ -24,7 +28,7 @@ export function ExamplePlay({ text, accent, rate, children }: { children?:React.
   }
   return (
     <button type="button" className={children ? "btn btn-ghost btn-sm vb-detail-voice" : "btn btn-ghost btn-icon vb-example-voice"}
-      aria-label={state === "idle" ? (children ? (accent==="en-US"?"播放美音":"播放英音") : "朗读例句") : state === "loading" ? "取消加载" : "停止朗读"}
+      aria-label={state === "idle" ? (label ?? (children ? (accent==="en-US"?"播放美音":"播放英音") : "朗读例句")) : state === "loading" ? "取消加载" : "停止朗读"}
       onClick={event => {
         event.stopPropagation();
         if (active.current) { stopSpeaking(); return; }
@@ -90,43 +94,79 @@ type Props = {
   accent:"en-US"|"en-GB"; rate:number;
   forms?:{inflections:{label:string;form:string}[]; derivatives:{pos:string;word:string;meaningZh:string}[]};
   translations:Record<string,string>; translating:Record<string,boolean>; translate:(phrase:string)=>void;
-  generating:boolean; generate:()=>void; rating:boolean;
+  busy?:string; updateExample:(word:VocabWord,senseId:string,index?:number)=>Promise<void>; rating:boolean;
   grade:(rating:"unfamiliar"|"fuzzy"|"mastered")=>void; changed:()=>void; close:()=>void;
 };
 
-function Sentence({example,word,accent,rate}:{example:WordExample|PublicExample} & Pick<Props,"word"|"accent"|"rate">){
+function Sentence({example,word,accent,rate,children}:{example:WordExample|PublicExample;children?:React.ReactNode} & Pick<Props,"word"|"accent"|"rate">){
   return <article className="vb-sentence" data-word-lookup="true">
-    {"senseId" in example && <div className="vb-sense-label">
-      <span>{example.pos}. {example.gloss}</span><small>{example.context}</small>
-    </div>}
     <div className="vb-sentence-line">
-      <p>{highlightWordInSentence(example.en,word.word)}</p>
+      <p>{highlightWordInSentence(example.en,exampleTarget(word.word,example.senseId))}</p>
       <ExamplePlay text={example.en} accent={accent} rate={rate}/>
+      {children}
     </div>
     <p>{example.zh}</p>
   </article>;
 }
 
-function ExtraStudy({word,forms,translations,translating,translate,accent,reference}:Props & {reference:ReturnType<typeof useReference>}){
-  const missing=word.collocations.filter(c=>!/[\u4e00-\u9fa5]/.test(c)&&!translations[c]);
-  const content=reference?.content;
-  const hasExtras=word.synonyms.length || word.collocations.length || forms?.derivatives.length ||
+function RelationRow({item,accent,rate}:{item:Relation} & Pick<Props,"accent"|"rate">){
+  const text=item.target??item.phrase;
+  return <div className="vb-relation">
+    <small>{{synonym:"近义词",antonym:"反义词",collocation:"常用搭配"}[item.kind]}</small>
+    <div>
+      <strong data-word-lookup="true" lang="en">{text}</strong>
+      <span>{item.phraseZh??item.targetGloss}</span>
+      {item.note&&<small>{item.note}</small>}
+    </div>
+    <ExamplePlay text={text} accent={accent} rate={rate} label={"朗读 "+text}/>
+  </div>;
+}
+
+function ExtraStudy({word,forms,translations,translating,translate,accent,rate,reference}:Props & {reference:ReturnType<typeof useReference>}){
+  const [expanded,setExpanded]=useState(false);
+  const reduced=useReducedMotion();
+  const groups=reference?.senses.map(sense=>({...sense,items:reference.relations.filter(r=>r.senseId===sense.senseId)}))
+    .filter(group=>group.items.length)??[];
+  const known=new Set(reference?.relations.map(r=>(r.phrase??r.target??"").toLowerCase()));
+  const distinct=(text:string)=>!known.has(text.split("（")[0].trim().toLowerCase());
+  const collocations=word.collocations.filter(distinct);
+  const synonyms=word.synonyms.filter(distinct);
+  const translation=(phrase:string)=>translations[phrase]||seedPhraseZh(phrase);
+  const missing=collocations.filter(c=>!/[\u4e00-\u9fa5]/.test(c)&&!translation(c));
+  const approved=reference?.content;
+  const content=approved && {...approved,synonyms:approved.synonyms.filter(distinct),
+    antonyms:approved.antonyms.filter(distinct),phrases:approved.phrases.filter(distinct)};
+  const prior=reference?.prior!==word.meaningZh && reference?.prior!==word.originalMeaningZh ? reference?.prior : undefined;
+  const hasExtras=reference?.relations.length || prior || word.synonyms.length || word.collocations.length || forms?.derivatives.length ||
     forms?.inflections.length || word.meaningEn || word.originalMeaningZh || content?.definition ||
     content?.synonyms.length || content?.antonyms.length || content?.phrases.length;
   return <div className="vb-word-extras">
-    {!!word.collocations.length && <section>
+    {!!collocations.length && <section>
       <h4>常用搭配</h4>
-      {word.collocations.map(c=><button key={c} type="button" className="vb-detail-row"
+      {collocations.map(c=><button key={c} type="button" className="vb-detail-row"
         onClick={()=>speakEnglish(c.replace(/（.*）/,""),{accent})}>
-        <strong>{c}</strong><span>{translating[c]?"查义中…":translations[c]}</span><Volume2 size={14}/>
+        <strong>{c}</strong><span>{translating[c]?"查义中…":translation(c)}</span><Volume2 size={14}/>
       </button>)}
       {!!missing.length && <button type="button" className="btn btn-ghost btn-sm"
         disabled={missing.some(c=>translating[c])} onClick={()=>missing.forEach(translate)}>AI 补全搭配释义 · 消耗额度</button>}
     </section>}
-    {!!word.synonyms.length && <section><h4>近义词</h4>
-      <div className="vb-detail-chips">{word.synonyms.map(s=><button className="btn btn-secondary btn-sm"
+    {!!synonyms.length && <section><h4>近义词</h4>
+      <div className="vb-detail-chips">{synonyms.map(s=><button className="btn btn-secondary btn-sm"
         type="button" key={s} onClick={()=>speakEnglish(s,{accent})}>{s}</button>)}</div>
     </section>}
+    {!!groups.length&&<div>
+      <AnimatePresence initial={false}>
+        {groups.slice(0,expanded?undefined:3).map(sense=><motion.section key={sense.senseId}
+          initial={{height:0,opacity:0}} animate={{height:"auto",opacity:1}} exit={{height:0,opacity:0}}
+          transition={{duration:reduced?0:0.2}} style={{overflow:"hidden"}}>
+          <h4>{sense.pos}. {sense.gloss}</h4>
+          {sense.items.map(item=><RelationRow key={item.kind+(item.target??item.phrase)+item.targetGloss}
+            item={item} accent={accent} rate={rate}/>)}
+        </motion.section>)}
+      </AnimatePresence>
+      {groups.length>3&&<button type="button" className="btn btn-ghost btn-sm" aria-expanded={expanded}
+        onClick={()=>setExpanded(!expanded)}>{expanded?"收起其他词义":"查看其他词义（"+(groups.length-3)+"）"}<ChevronDown size={14}/></button>}
+    </div>}
     <WordReference word={word} content={content} accent={accent}/>
     {!!(forms?.inflections.length || forms?.derivatives.length) && <details open>
       <summary>词形与派生</summary>
@@ -136,6 +176,7 @@ function ExtraStudy({word,forms,translations,translating,translate,accent,refere
         onClick={()=>speakEnglish(f.word,{accent})}><strong>{f.word}</strong><span>{f.pos} {f.meaningZh}</span><Volume2 size={14}/></button>)}
     </details>}
     {word.meaningEn && <details><summary>英文释义</summary><p data-word-lookup="true">{word.meaningEn}</p></details>}
+    {prior && <details><summary>词典参考释义</summary><p>{prior}</p></details>}
     {word.originalMeaningZh && <details><summary>原有释义</summary><p>{word.originalMeaningZh}</p></details>}
     {!hasExtras && reference && !reference.failed && <p className="vb-detail-empty">暂无拓展内容</p>}
   </div>;
@@ -150,7 +191,36 @@ export function WordDetail(props:Props){
   const panel=useRef<HTMLElement>(null);
   const reference=useReference(word.word);
   const examples=orderedExamples(reference?.examples??[],level);
-  const personal=word.examples.filter(e=>!examples.some(p=>p.en===e.en && p.zh===e.zh));
+  const senses=reference?.senses.length ? reference.senses : [privateSense(word)];
+  const groups=senses.map(sense=>({
+    ...sense,
+    published:examples.filter(e=>e.senseId===sense.senseId),
+    mine:word.examples.filter(e=>e.senseId===sense.senseId),
+  })).sort((a,b)=>Number(!!b.published.length)-Number(!!a.published.length));
+  const legacy=reference?.failed ? word.examples : word.examples.filter(e=>!senses.some(s=>s.senseId===e.senseId));
+  const {confirmAction}=useToast();
+  const [menu,setMenu]=useState<number>();
+  function personalSentence(example:WordExample){
+    const index=word.examples.indexOf(example);
+    return <Sentence key={example.personalId??index} example={example} word={word} accent={accent} rate={rate}>
+      <div className="vb-example-menu" onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setMenu(undefined)}}
+        onKeyDown={e=>{if(e.key==="Escape"&&menu===index){e.stopPropagation();setMenu(undefined);e.currentTarget.querySelector("button")?.focus()}}}>
+        <button type="button" className="btn btn-ghost btn-icon vb-example-voice" aria-label="个人例句操作"
+          aria-expanded={menu===index} disabled={!!props.busy} onClick={()=>setMenu(menu===index?undefined:index)}>
+          <Ellipsis size={16}/>
+        </button>
+        {menu===index&&<button className="btn btn-secondary btn-sm" type="button" onClick={()=>{
+          setMenu(undefined);
+          confirmAction({tone:"danger",title:"删除这条个人例句？",subject:example.en,
+            detail:"将从你的所有词书中移除这条例句。已消耗的额度不退还，公共例句和学习记录保留。",
+            action:"删除例句",run:async()=>{
+              await props.updateExample(word,example.senseId??"legacy",index);
+              return "个人例句已删除";
+            }});
+        }}><Trash2 size={14}/>删除例句</button>}
+      </div>
+    </Sentence>;
+  }
   const timing={duration:reduced?0:0.18};
   const sentence={word,accent,rate};
 
@@ -220,27 +290,46 @@ export function WordDetail(props:Props){
               {tab!==2 && (!reference?<p role="status" className="vb-detail-empty">正在加载…</p>:
                 reference.failed?<button className="btn btn-secondary btn-sm" onClick={reference.retry}>加载失败，点击重试</button>:null)}
               {tab===0 && <>
-                {reference&&!reference.failed&&!examples.length&&!personal.length&&
-                  <p className="vb-detail-empty">这个单词暂时没有例句</p>}
-                {examples.slice(0,2).map(e=><Sentence key={e.senseId+e.en} example={e} {...sentence}/>)}
-                {examples.length>2&&<>
-                  <motion.div initial={false} animate={{height:more?"auto":0,opacity:more?1:0}} transition={timing}
-                    inert={!more} style={{overflow:"hidden"}}>
-                    {examples.slice(2).map(e=><Sentence key={e.senseId+e.en} example={e} {...sentence}/>)}
-                  </motion.div>
-                  <button type="button" className="btn btn-ghost btn-sm" aria-expanded={more} onClick={()=>setMore(!more)}>
-                    {more?"收起例句":"查看更多例句"}<ChevronDown size={14}/>
-                  </button>
+                {reference&&!reference.failed&&<>
+                  {groups.map(({senseId,pos,gloss,published,mine},index)=>{
+                    const full=mine.length>=exampleLimit;
+                    const generating=props.busy===word.id+":"+senseId;
+                    const visible=index<2||more;
+                    return <motion.section key={senseId} initial={false} inert={!visible}
+                      className="vb-example-group" animate={{height:visible?"auto":0,opacity:visible?1:0}}
+                      transition={timing} style={{overflow:visible?"visible":"hidden"}}>
+                      <div className="vb-example-inner">
+                        {groups.length>1&&<div className="vb-sense-label">{pos&&<small>{pos}.</small>} {gloss}</div>}
+                        {published.map(e=><div key={e.en}>
+                          <div className="vb-example-context">
+                            {groups.length===1&&word.meaningZh!==pos+". "+gloss&&<strong>{pos}. {gloss}</strong>}
+                            <small>{e.context}</small>
+                          </div>
+                          <Sentence example={e} {...sentence}/>
+                        </div>)}
+                        {!published.length&&!mine.length&&groups.length===1&&<p className="vb-detail-empty">暂无公共例句</p>}
+                        <div className="vb-personal-examples">
+                          <strong>我的例句 <small>{mine.length}/{exampleLimit}</small></strong>
+                          {full?<small role="status">已达上限，删除一条后可继续生成</small>:
+                            <button type="button" className="btn btn-ghost btn-sm" disabled={!!props.busy}
+                              onClick={()=>void props.updateExample(word,senseId)}>
+                              {generating?<Loader2 className="spin" size={14}/>:<Sparkles size={14}/>}
+                              {generating?"生成中…":"AI 生成例句"}<small>消耗个人额度</small>
+                            </button>}
+                        </div>
+                        {mine.map(personalSentence)}
+                      </div>
+                    </motion.section>;
+                  })}
+                  {groups.length>2&&<button type="button" className="btn btn-ghost btn-sm" aria-expanded={more}
+                    onClick={()=>setMore(!more)}>{more?"收起其他词义":"查看其他词义（"+(groups.length-2)+"）"}<ChevronDown size={14}/></button>}
                 </>}
-                <div className="vb-personal-examples">
-                  {!!personal.length&&<strong>我的例句</strong>}
-                  <button className="btn btn-secondary btn-sm" disabled={props.generating} onClick={props.generate}>
-                    {props.generating?<Loader2 className="spin" size={14}/>:<Sparkles size={14}/>}
-                    {props.generating?"正在生成…":"AI 生成个人例句"}
-                  </button>
-                  <small>消耗个人额度</small>
-                </div>
-                {personal.map((e,i)=><Sentence key={e.en+i} example={e} {...sentence}/>)}
+                {!!legacy.length&&reference&&<details className="vb-legacy-examples">
+                  <summary>历史例句 · {legacy.length}</summary>
+                  {legacy.map((e,i)=><div key={e.personalId??i}>
+                    {e.senseLabel&&<small>{e.senseLabel}</small>}{personalSentence(e)}
+                  </div>)}
+                </details>}
               </>}
               {tab===1&&<ExtraStudy {...props} reference={reference}/>}
               {tab===2&&<>

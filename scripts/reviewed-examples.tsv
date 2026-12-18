@@ -395,7 +395,7 @@ average	n	平均	81d55c50a845955a74fb7e7c	B1	My score was above the class averag
 aviary	n	大型鸟舍	1e9cc8a8ab631f3f7c2de7c1	B1	The children visited the aviary.	孩子们参观了鸟舍。	2000	1843
 bakery	n	面包店	f5f1f6c803fc258ed87e9910	A2	We'll meet at the bakery.	我们在面包店见。	2000	1337
 ball	n	球	49d273a7c415a1e6daf9476b	A1	I can't find the ball.	我找不到球了。	2000	1476
-balloon	n	气球	866c510a801628bc8e603f58	A1	Where's my balloon?	我的气球在哪儿？	2000	1402
+balloon	n	气球	866c510a801628bc8e603f58	A1	My balloon is stuck in a tree.	我的气球卡在树上了。	2000	1402
 ballot	n	投票	e7748f5340e355e9ab28ece8	B2	The vote took place by secret ballot.	投票以无记名方式进行。	2000	1760
 ban	v	禁止	23af674528889d956f4aa830	B2	The city will ban plastic bags.	该市将禁用塑料袋。	2000	984
 banana	n	香蕉	6ecad42750d9d0c39e222fd6	A1	This banana is green.	这根香蕉是青的。	2000	163
@@ -583,7 +583,7 @@ concept	n	观念	709a611d9be501e1a5221c6f	B2	The concept is easy to grasp.	这�
 concert	n	音乐会	65209d11cb12a57c57d5e40a	A2	The concert sold out.	音乐会的票卖完了。	2000	1441
 conclusion	n	结论	9b0aeaa83da85cac65203158	B2	The conclusion seems reasonable.	这个结论似乎很合理。	2000	599
 conference	n	会议	38c12ef671358f92110b8df0	B1	The conference starts tomorrow.	会议明天开始。	2000	1600
-confidence	n	信心	0b17182833577a3388847ae4	B1	I lost my confidence.	我失去了信心。	2000	1627
+confidence	n	信心	0b17182833577a3388847ae4	B1	Each short conversation gave me more confidence.	每一次简短的交谈都让我更有信心。	2000	1627
 confident	adj	有信心的	8238e6ea9e035bcba5094b50	B1	I feel more confident now.	我现在更有信心了。	2000	1132
 confidential	adj	机密的	77ff0607f03e3c3f88a7b7c1	B2	Our records are confidential.	我们的记录是保密的。	2000	1269
 connect	v	连接	b07d1186d2b6c54e366abfde	B1	Please connect the two cables.	请连接这两根电缆。	2000	942
@@ -596,7 +596,7 @@ continue	v	继续	86fdde9f02aa725d43994525	A2	Please continue your story.	请接
 contract	n	合约	ab1e477b6a6cb2d6371a7bbb	B1	Our contract ends in March.	我们的合同三月到期。	2000	619
 controversy	n	论争	04bec08a849cf62398346fb7	B2	The policy sparked controversy.	这项政策引发了争议。	2000	1562
 convenient	adj	方便的	d10eb547a00630d84d6dcf4b	B1	Is Friday convenient for you?	星期五你方便吗？	2000	1223
-cookie	n	饼干	c4ede23e5565ac3073807dde	A1	I made a cookie.	我做了一块饼干。	2000	1406
+cookie	n	饼干	c4ede23e5565ac3073807dde	A1	Would you like another cookie?	你还想再吃一块饼干吗？	2000	1406
 cool	adj	凉爽的	6f3bd4c9a998ee559825d6f7	A1	It's cool outside.	外面很凉快。	2000	1011
 cooperate	v	合作	bab6c3e6f98b5560860350b1	B2	Both sides agreed to cooperate.	双方同意合作。	2000	1001
 copper	n	铜	f8a14322c936806495ce593a	B1	We use copper in electrical wiring.	我们用铜制作电线。	2000	1811
@@ -803,7 +803,7 @@ farmer	n	农夫	3f03caf44063ad7b9078407d	A2	We followed the farmer.	我们跟着
 fast	adj	快速的	e85558ea3c52ced5bd6619e9	A2	The train is fast.	这趟火车很快。	2000	1086
 father	n	父亲	a02c3f4dbfcb3dc3875f4fd6	A1	Her father drives a bus.	她爸爸开公交车。	2000	58
 fault	n	过错	94e8dc8fbb104da16c8bf1d0	B1	The fault was mine.	是我的错。	2000	1683
-feather	n	羽毛	cd0f11b0176bda3ba13862c4	A2	I found a feather.	我捡到一根羽毛。	2000	486
+feather	n	羽毛	cd0f11b0176bda3ba13862c4	A2	A white feather floated past the window.	一根白色羽毛从窗前飘过。	2000	486
 feed	v	喂	fe026288abff595ae8876f89	A2	Please feed the cat.	请喂一下猫。	2000	801
 feedback	n	反馈	d9b84e24eb1d2518443ccae9	B1	I welcome honest feedback.	我欢迎坦诚的反馈。	2000	653
 feel	v	感觉	b7a72e44b089db1feef62ac3	A2	I feel much better.	我感觉好多了。	2000	794
@@ -832,7 +832,7 @@ fold	v	折叠	4f2a02fe0064d9ec2c4b126a	A2	Fold the paper twice.	把纸折两次�
 folder	n	文件夹	d3a925a170048c7d29783eeb	B1	Put it in the blue folder.	把它放进蓝色文件夹。	2000	675
 follow	v	跟随	c8e646e205c49d0bc02e6025	A1	Please follow me.	请跟我来。	2000	717
 football	n	足球	ac920b5a2db8b79bb1a158d1	A1	I play football after school.	我放学后踢足球。	2000	1473
-forecast	n	预想	d069164867f0ed71d665455b	B2	The forecast proved accurate.	预测被证实是准确的。	2000	1561
+forecast	n	预测，预报	d069164867f0ed71d665455b	B2	The forecast proved accurate.	预测被证实是准确的。	2000	1561
 forehead	n	额	0c86c6fc0758aba1382fe673	A2	Sweat ran down his forehead.	汗水顺着他的额头流下来。	2000	30
 foreign	adj	外国的	fa7806e7494fd4bdb0518c0a	B1	He collects foreign coins.	他收藏外国硬币。	2000	1185
 forest	n	森林	596d29e1baa136ad99b9ae8c	A2	This forest is protected.	这片森林受到保护。	2000	438
@@ -1028,7 +1028,7 @@ leaf	n	叶	c87c790ef26598e9d7eef768	A1	A leaf fell.	一片树叶落下来了。	
 lean	v	倚靠	ac9d1b4d35bd952535a713c2	B1	Lean against the wall.	靠在墙上。	2000	1920
 leave	v	离开	e31b70578bd17f315a25de62	A1	When do you leave?	你什么时候离开？	2000	713
 lecture	n	演讲	fc22a96c54134eacccf447d9	B1	The lecture lasted an hour.	讲座持续了一小时。	2000	553
-leg	n	腿	c151cf5e5358c41b7e0fd825	A1	My leg hurts.	我的腿疼。	2000	10
+leg	n	腿	c151cf5e5358c41b7e0fd825	A2	He broke his leg skiing.	他滑雪时摔断了腿。	2000	10
 legal	adj	法律的	03eec0f9af52cbf1d6277089	B2	The company faces legal action.	这家公司面临法律诉讼。	2000	1266
 lemon	n	柠檬	c0ab67882e6c5d4eb4752b14	A1	The lemon tastes sour.	柠檬尝起来很酸。	2000	166
 lend	v	借	9e68f6c07efd38f552ef2fef	A2	Could you lend me a pen?	你能借支笔给我吗？	2000	753
@@ -1060,13 +1060,13 @@ loudly	adv	高声地，大声地	3b3883a55a98cf33a4f653e6	A2	He laughed loudly.	
 love	v	爱	132fcf0e7f7b9079dec45734	A1	I love this song.	我爱这首歌。	2000	726
 low	adj	低的	37ae0ff770ce11435903e228	A1	Our chairs are too low.	我们的椅子太低了。	2000	1017
 lucky	adj	幸运的	0c13d3715f31b6982f04e604	A2	We were lucky to get tickets.	我们很幸运买到了票。	2000	1112
-luggage	n	行李	42c24c984fd9056bdc4706f2	A2	Where's my luggage?	我的行李呢？	2000	315
+luggage	n	行李	42c24c984fd9056bdc4706f2	A2	Can we leave our luggage here until noon?	我们的行李能在这儿寄存到中午吗？	2000	315
 lunch	n	午餐	6b43e80f91f783ecd9117c67	A1	Lunch is at twelve.	午餐在十二点。	2000	182
 machine	n	机器	d44b93878bf6e4268ad4c6e7	B2	The machine sorts bottles by size.	机器按大小给瓶子分类。	2000	1797
 magazine	n	杂志	9266ab88fba251bd48756e33	A2	She reads a magazine on the train.	她在火车上读杂志。	2000	529
 main	adj	主要的	8e9ea8b59d46b3951ae8d2aa	B1	This is the main entrance.	这是正门。	2000	1201
 mainly	adv	主要地	50e6a59b4c363ea1535253ea	B2	The town depends mainly on tourism.	小镇主要依靠旅游业。	2000	1392
-major	n	主修课	e160122c926f46a3e45a1043	B1	My major is chemistry.	我的专业是化学。	2000	558
+major	n	主修专业	e160122c926f46a3e45a1043	B1	My major is chemistry.	我的专业是化学。	2000	558
 majority	n	多数	53e4b6392bf8d5c935ec893a	B2	The majority voted in favour.	大多数人投了赞成票。	2000	1566
 manager	n	经理	5e60e2cb3e77ea051449fdf8	A2	Ask the manager.	问问经理吧。	2000	605
 manufacturer	n	制造业者	a2562f3dc3bc2bf46d14a809	B2	The manufacturer replaced the part.	制造商更换了零件。	2000	1558
@@ -1142,7 +1142,7 @@ neck	n	脖子	eff00a524df8344676b7df47	A2	My neck feels stiff.	我的脖子发�
 necklace	n	项链	93820caddc80afc7250245b7	A2	The necklace is silver.	这条项链是银的。	2000	223
 necktie	n	领带	140fcb0456505309ceb20eb2	A2	His necktie was crooked.	他的领带歪了。	2000	212
 need	v	需要	81e7f2b5494a15e9beee7836	A2	I need a larger size.	我需要大一号的。	2000	1078
-needle	n	针	d4bbd4809b41231c584aaeeb	A2	I need a needle.	我需要一根针。	2000	237
+needle	n	针	d4bbd4809b41231c584aaeeb	A2	Can you help me thread this needle?	你能帮我穿一下这根针吗？	2000	237
 neighbour	n	邻居	d1956fcb3ea6598fbed0ebf5	A2	Our neighbour has a dog.	我们的邻居养了一只狗。	2000	72
 nephew	n	侄子	596796205963882ec5cac6c9	A2	My nephew starts school tomorrow.	我侄子明天入学。	2000	73
 nervous	adj	神经紧张的	09e526cda00549616ed05da8	A2	I get nervous before exams.	我考前会紧张。	2000	1102
@@ -1407,10 +1407,10 @@ salary	n	薪水	2d527c6248195ade874ce983	B1	The salary seems fair.	这份薪水�
 salt	n	盐	1520702521e4b846301dc271	A1	Add some salt.	加点盐。	2000	150
 same	adj	相同的	1b4a84a212f319bcb7c5de59	A2	We're the same age.	我们同岁。	2000	1076
 sand	n	沙	f2c836472bfaed5e06c17f05	A2	The sand was hot.	沙子很烫。	2000	380
-sandwich	n	三明治	96f6bd584b18cde672a5dd5d	A1	I made a sandwich.	我做了一个三明治。	2000	139
+sandwich	n	三明治	96f6bd584b18cde672a5dd5d	A1	I had a cheese sandwich for lunch.	我午饭吃了个奶酪三明治。	2000	139
 satellite	n	人造卫星	c875b5501a5add66b872bc0a	B2	A satellite photographed the storm.	一颗卫星拍下了这场风暴。	2000	1864
 sauce	n	调味汁	27c2f87fb5601e544eaeac5d	A2	Would you like some sauce with your fish?	吃鱼要配点调味汁吗？	2000	156
-scarf	n	围巾	bcfd02258dc89eb2954c33e7	A1	I need a scarf.	我需要一条围巾。	2000	209
+scarf	n	围巾	bcfd02258dc89eb2954c33e7	A1	Mum gave me a red scarf.	妈妈送了我一条红围巾。	2000	209
 scene	n	场	270d676cde478a785e243d73	A2	The opening scene was funny.	开场那一幕很搞笑。	2000	1428
 science	n	科学	83937c1df5aaafcae05cb496	A2	My favourite subject is science.	我最喜欢的科目是科学。	2000	564
 score	n	得分	d794a26cfbc660427c6765d7	B1	Our average score improved.	我们的平均分提高了。	2000	1221
@@ -1528,7 +1528,7 @@ storm	n	暴风雨	716805d06a504bb91aa5df4a	A2	A storm is coming.	暴风雨要来
 story	n	故事	21648695f1bb1a50e8aa2f9c	A2	Who wrote this story?	这个故事是谁写的？	2000	525
 strange	adj	奇怪的	2b3f7ff1f4b95badc5f65abe	A2	That's a strange noise.	那声音很奇怪。	2000	1073
 strategy	n	战略	901b6529f9e2fd9ebce979c5	B2	Our strategy depends on local support.	我们的策略有赖于当地的支持。	2000	643
-strawberry	n	草莓	10d8fb654d376d49fd14b121	A1	I found a strawberry.	我找到了一颗草莓。	2000	171
+strawberry	n	草莓	10d8fb654d376d49fd14b121	A1	Who ate the last strawberry?	谁吃了最后一颗草莓？	2000	171
 street	n	街道	feaf00650ebaaaeccaaa5326	A2	We live on a quiet street.	我们住在一条安静的街上。	2000	82
 strengthen	v	加强	a01d841c57107c4f1e1004e9	B2	These exercises strengthen your legs.	这些练习能增强腿部力量。	2000	990
 stress	n	压力	1e3780211058dfa4b4505481	B1	Music helps me handle stress.	音乐帮我缓解压力。	2000	1637
@@ -1560,7 +1560,7 @@ surgery	n	外科	82f6788b7dc22a91c0e63484	B1	She wants to specialise in surgery.
 surplus	n	剩余	b13395c59d01e808894b7152	B2	The surplus went into storage.	剩余物资被存入仓库。	2000	1556
 surprise	n	惊奇	d271a2b2b01fb58d4a51fbc4	A2	It's a nice surprise.	这是个惊喜。	2000	1611
 surround	v	包围，环绕	9a6d6af13dda4e3f9c3c1c0a	B2	The mountains surround the lake.	群山环绕着湖泊。	2000	1988
-sweater	n	毛衣	c377db36542b213d4684b197	A1	Where's my sweater?	我的毛衣在哪儿？	2000	208
+sweater	n	毛衣	c377db36542b213d4684b197	A1	This sweater is too big for me.	这件毛衣我穿太大了。	2000	208
 sweet	adj	甜的	da16beff950d427d891a34c4	A2	These grapes are sweet.	这些葡萄很甜。	2000	1094
 swim	v	游泳	4b33e9aa21f3fa5f3677265d	A1	Can you swim?	你会游泳吗？	2000	706
 switch	n	开关	1844d72164dce920f84f8e87	A2	I can't reach the switch.	我够不着开关。	2000	117
@@ -1617,7 +1617,7 @@ tonight	adv	今晚	de9630dd0d733141d5ffac7b	B1	I'll upload the photos tonight.	�
 too	adv	也	9471c79a38c267616dfd9d4b	A2	I'm tired too.	我也累了。	2000	1347
 tool	n	工具	77b6cb0063e3eda2bedb7eb6	B2	The tool works without electricity.	这种工具不用电就能用。	2000	1799
 tooth	n	牙齿	e795b85155372a9a85e0e299	A2	I broke a tooth.	我磕断了一颗牙。	2000	23
-toothbrush	n	牙刷	16c1a5a100ff31abfc7ab9dd	A1	I lost my toothbrush.	我把牙刷弄丢了。	2000	106
+toothbrush	n	牙刷	16c1a5a100ff31abfc7ab9dd	A1	Don't forget your toothbrush.	别忘了带牙刷。	2000	106
 total	n	总数	e5e103913fde7ec1cbebd8e0	B1	Round the total up.	把总数向上取整。	2000	573
 totally	adv	完全地	5d33df400c420061f105f8dd	B1	I totally agree.	我完全同意。	2000	1368
 tourism	n	观光业	b14e8ad85fa74d8b6cf1bc14	B2	The island depends on tourism.	这座岛依赖旅游业。	2000	1858
@@ -2159,7 +2159,7 @@ examine	v	检查	2346b405b1df0101019631f0	B1	Please examine the parcel for damag
 excellent	adj	出色的	adc654d492c033ac209459d4	B1	The food was excellent.	饭菜非常好。	2000	1145
 exchange	n	交换	6370b229b3d0706637959087	B1	The visit led to an exchange of ideas.	这次访问促进了思想交流。	2000	1545
 exercise	n	运动	8d1f1c7dd1296bf4c0de38f2	B1	Regular exercise helps me sleep.	规律运动有助于我睡眠。	2000	1500
-exhausting	adj	使人筋疲力尽的	b5f808141ed77e1928022455	B2	The climb was exhausting.	爬山累极了。	2000	1299
+exhausting	adj	使人筋疲力尽的	b5f808141ed77e1928022455	B1	The climb was exhausting.	爬完这段山路，我们都累坏了。	2000	1299
 exhibition	n	展览会	2adb022dca5086daf14e255a	B1	The exhibition ends next week.	展览下周结束。	2000	1462
 expand	v	扩张	a0e5bc720126843fa6f21a65	B1	The team hopes to expand.	团队希望扩大规模。	2000	898
 fall	v	落下	c87b0cdfe47bfbae6dde689a	A1	Leaves fall from the trees in autumn.	秋天树叶从树上落下来。	2000	848
@@ -2245,7 +2245,7 @@ relief	n	减轻	434ff2a9515a1cc0288d1c38	B1	The cool breeze brought relief from 
 rely	v	依赖	5347b2e69de8af46729b6cd8	B2	We rely on volunteers.	我们依靠志愿者。	2000	962
 renovate	v	修复	66a8b3b86d264313e3abfb84	B2	The city will renovate the station.	市政府将翻新车站。	2000	1997
 replace	v	替换	43a00a6e7a3fbd7e807ec50d	B1	I need to replace the battery.	我需要更换电池。	2000	883
-reservation	n	预定	185fe26e05b5fbc37f2aff7a	A2	I confirmed the reservation.	我确认了预订。	2000	344
+reservation	n	预订	185fe26e05b5fbc37f2aff7a	A2	I confirmed the reservation.	我确认了预订。	2000	344
 reveal	v	显示	4bdd0514e0f22922aaa04a1d	B2	The tests reveal hidden cracks.	测试能揭示隐藏的裂缝。	2000	965
 risk	n	危险	09bd6ff90ffdc59d2944ad42	B1	The risk seems low.	风险看起来很低。	2000	669
 roughly	adv	概略地	bced33a89e180079b2d900f3	B1	The repairs cost roughly $50.	维修大约花了五十美元。	2000	1371
@@ -2716,7 +2716,7 @@ expert	n	专家	d68cbaf89d5000b95509ca74	A2	Ask an expert for advice.	向专家�
 south	n	南方	53b048a1972cd27682c0346b	A2	Birds fly south for the winter.	鸟儿飞往南方过冬。	batch-01	402
 labor	n	劳动	899800d14533115727cf47fb	B1	The job involves manual labor.	这份工作需要体力劳动。	batch-01	403
 edge	n	边缘	2fa53921eaef99483bf59213	A2	Stay away from the edge.	离边缘远一点。	batch-01	404
-global	adj	通用的	b8f1ca0ebe7d0a72e08cab06	B1	Air travel connects us to a global network.	航空旅行让我们接入全球网络。	batch-01	405
+global	adj	全球的	5a87db50ef9c8f54e7768875	B1	Air travel connects us to a global network.	航空旅行让我们接入全球网络。	batch-01	405
 advertise	v	做广告	e75f2b3a3f77c4a364b4d1d9	A2	Where do you advertise your classes?	你们在哪里给课程做广告？	batch-01	406
 roll	v	滚	2432c112e2160d9133772635	A2	Roll the ball to me.	把球滚过来给我。	batch-01	407
 reality	n	事实	b059f849d22e5308ba3f2c86	B1	In reality, the task took months.	事实上，这项工作花了好几个月。	batch-01	408
@@ -3532,7 +3532,7 @@ transportation	n	运输	c81713d05e7a5c40e9809d8b	B1	The price includes transport
 harbor	n	港	4a156c8c2ecd9a60035d0eb8	A2	The harbor was full of boats.	港里停满了船。	batch-01	1218
 comedy	n	喜剧	b80bf53437010b29be0d8fbe	A2	We watched a comedy after dinner.	晚饭后我们看了部喜剧。	batch-01	1219
 storage	n	储藏	b31d996f7d9479df3838c3cb	A2	We use the attic for storage.	我们用阁楼储物。	batch-01	1220
-horrible	adj	遭透的	cadfd1ba23ddde96f973c79d	A2	The soup tasted horrible.	汤难喝极了。	batch-01	1221
+horrible	adj	糟透的	cadfd1ba23ddde96f973c79d	A2	The soup tasted horrible.	汤难喝极了。	batch-01	1221
 lover	n	爱好者	3d60861ba9c5e99ffae733d2	A2	She's a music lover.	她是音乐爱好者。	batch-01	1222
 rat	n	鼠	d82a10661400ae7369a521e2	A2	A rat ran under the fence.	一只老鼠从篱笆下钻了过去。	batch-01	1223
 innocent	adj	无罪的	45adb67993ab48f8de1d4776	A2	The jury found him innocent.	陪审团认定他无罪。	batch-01	1224
@@ -5992,7 +5992,7 @@ exquisite	adj	精致的	2f70dde85c8bbac404db0794	B1	The box has exquisite carvin
 extinguish	v	熄灭	b7b8dfdfecb2380f183a4df2	B1	Firefighters managed to extinguish the flames.	消防员成功扑灭了火焰。	batch-02	1690
 fabricate	v	伪造	5e27556b9afeada139fd5f2a	B2	He refused to fabricate evidence.	他拒绝伪造证据。	batch-02	1691
 facet	n	方面	4a55fab760e0c9eeea6dc78b	B2	We studied every facet of the problem.	我们研究了问题的每个方面。	batch-02	1692
-fake	adj	假的	2af3681eb107808e891077aa	B1	The painting turned out to be a fake.	这幅画原来是赝品。	batch-02	1693
+fake	adj	假的	2af3681eb107808e891077aa	B1	The tickets looked real, but they were fake.	这些票看上去像真的，其实是假的。	batch-02	1693
 fiber	n	纤维	d7b2bb0a218091bbc99f10c3	B1	Cotton is a plant fiber.	棉是植物纤维。	batch-02	1694
 finite	adj	有限的	93362d375828be0c2c0a46ee	B2	We have a finite supply of water.	我们的水供应有限。	batch-02	1695
 flatter	v	奉承	378955a8556ec0872b4a5d74	B1	You don't have to flatter me.	你不用奉承我。	batch-02	1696
@@ -7950,7 +7950,7 @@ prelude	n	前奏	fc3f238aa88ef3d5b4d4b97f	B1	The pianist opened with a short pre
 presumption	n	假定	fbd8a881eedf7c800a780b12	B2	The policy rests on a false presumption.	这项政策建立在错误的假定之上。	batch-03	1636
 pretentious	adj	自负的	dd51d3a27c68d0752579e52f	B1	His writing can sound pretentious.	他的文章有时显得自命不凡。	batch-03	1637
 prodigious	adj	庞大的	20803501b8ae6f1801c6ec78	B2	The task required a prodigious amount of work.	这项任务需要付出巨大的劳动。	batch-03	1638
-profane	adj	世俗的	32ef3f64ad105c898386093a	C1	The exhibition juxtaposes the sacred and the profane.	展览将神圣与世俗并置。	batch-03	1639
+profane	adj	世俗的	32ef3f64ad105c898386093a	C1	The festival combines sacred music with profane songs about everyday life.	这个节日既有宗教音乐，也有描绘日常生活的世俗歌曲。	batch-03	1639
 profuse	adj	很多的	8919c177f813fadaa43101a1	B1	She offered profuse apologies.	她再三道歉。	batch-03	1640
 prolific	adj	多产的	3a4c131cecdf0657d42c798c	B1	He was a prolific writer of short stories.	他是一位多产的短篇小说作家。	batch-03	1641
 propriety	n	礼貌	528010483909a10fb1358aa6	B2	She behaved with perfect propriety.	她的举止十分得体。	batch-03	1642
@@ -9302,7 +9302,7 @@ formative	adj	有助于形成的	4afa98d7addba354afd16574	B2	He spent his format
 forthright	adj	直率的	13b5ae00fc90b65ba8e0e449	B2	I appreciate your forthright reply.	我欣赏你直率的回答。	batch-04	988
 fortitude	n	刚毅	611022eb25e3b282581834e3	B2	She faced hardship with fortitude.	她坚毅地面对困难。	batch-04	989
 fortuitous	adj	偶然的	0890873538c3c90e00ddf908	C1	A fortuitous encounter changed his plans.	一次偶遇改变了他的计划。	batch-04	990
-fossilize	v	使成化石	24899d021e9da71a9bfb0ee7	B2	Few organisms fossilize.	很少有生物能形成化石。	batch-04	991
+fossilize	v	使成化石	24899d021e9da71a9bfb0ee7	B2	Under the right conditions, minerals can fossilize wood.	在合适的条件下，矿物质能使木材形成化石。	batch-04	991
 founder	n	创立者	36879c1a50cb4fc76693d71f	B2	The founder still runs the company.	创始人至今仍在经营公司。	batch-04	992
 fractious	adj	易怒的	0876c06728f53e598664a9e2	B2	The tired children grew fractious.	孩子们累得烦躁起来。	batch-04	993
 fraternal	adj	兄弟的	98ebf6191b399909b4b92d6c	C1	They shared a bond of fraternal affection.	他们之间有着兄弟般的情谊。	batch-04	994
@@ -9816,7 +9816,7 @@ shingle	n	屋顶板	663bfe5cba3764ae2cbe5037	B2	A roof shingle came loose.	一�
 shipwright	n	造船木匠	01b6459dba4c06486065156c	B2	The shipwright repaired the hull.	造船木匠修好了船体。	batch-04	1502
 shrivel	v	(使)起皱纹	84e4a06b94849aaf622242bc	B2	Grapes shrivel as they dry.	葡萄变干时会皱缩。	batch-04	1503
 shuffle	v	洗牌	c605d5a6b48725e54b69675d	B1	Shuffle the cards before dealing.	发牌前先洗牌。	batch-04	1504
-shun	v	避开，避免	b3c73b1f904675d1e2d5a53a	B2	Some shoppers shun plastic packaging.	一些购物者避开塑料包装。	batch-04	1505
+shun	v	避开，避免	b3c73b1f904675d1e2d5a53a	B2	Some shoppers shun plastic packaging.	有些顾客尽量不买用塑料包装的商品。	batch-04	1505
 sidestep	v	回避	b282116dbf5a188763cb3dc8	B2	He tried to sidestep the question.	他试图回避这个问题。	batch-04	1506
 silt	n	淤泥	76d0fbce3fc77b11d5c8db35	B2	The river deposits silt here.	河水在这里沉积淤泥。	batch-04	1507
 silversmith	n	银(器)匠	1cc57d6bc00a58947bdcca52	B2	A silversmith made these earrings.	这对耳环出自一位银匠之手。	batch-04	1508
@@ -10446,7 +10446,7 @@ exclusion	n	排除	801beeb432ea83ab81dd61a4	B2	Her exclusion from the team surpr
 exemption	n	免除	fdc4092a95e7bef18274cfe2	B2	He applied for an exemption from the fee.	他申请免交费用。	batch-05	132
 exertion	n	努力	541c45c57ed451ba90adc53f	B2	The climb required considerable exertion.	爬这座山相当费力。	batch-05	133
 exhausted	adj	疲惫的	856063f120663f2d463d2cee	B1	I was exhausted after work.	我下班后累坏了。	batch-05	134
-exhilarating	adj	使人愉快的	91c064ed73ef512db42f975a	B2	The ride was exhilarating.	这趟乘车体验令人兴奋。	batch-05	135
+exhilarating	adj	使人愉快的	91c064ed73ef512db42f975a	B2	The bike ride down the mountain was exhilarating.	骑车从山上一路冲下来，真让人畅快。	batch-05	135
 exocrine	adj	外分泌的	144c3547295635aae1fe1966	C1	The pancreas has an exocrine function.	胰腺具有外分泌功能。	batch-05	136
 expanse	n	宽阔区域	2d3a3c8e2a524cf4d8ccefc6	B2	A vast expanse of sand stretched ahead.	前方是一望无际的沙地。	batch-05	137
 expedite	v	加快	8d6eee208276e370b5c973dd	B2	Can we expedite delivery?	能加快送货吗？	batch-05	138
@@ -10510,7 +10510,7 @@ fragility	n	脆弱	5c46e7a22c6e107ad0dfcf77	B2	The storm exposed the bridge's fr
 fragmentary	adj	碎片的	4d39c09063dd7f4a0b2ac7cb	B2	Only fragmentary records survive.	留存下来的只有零散记录。	batch-05	196
 freighter	n	货船	83ea15a8e4e8c0762bdce973	B2	The freighter carried wheat.	货船运载着小麦。	batch-05	197
 freshly	adv	新	af58d65af5d92863cc76a592	B2	I love freshly baked bread.	我喜欢刚烤好的面包。	batch-05	198
-freshness	n	新	5562d78ee4fa5966fdd84bf1	B2	The packaging preserves freshness.	包装能保鲜。	batch-05	199
+freshness	n	新鲜度	5562d78ee4fa5966fdd84bf1	B2	The packaging preserves freshness.	包装能保鲜。	batch-05	199
 frightening	adj	令人恐惧的	b9745c99b55ae0c8b9a6a63c	B2	The experience was frightening.	这段经历令人害怕。	batch-05	200
 frivolity	n	轻薄	385c78872de4eba607e96850	C1	They mistook her humour for frivolity.	他们把她的幽默误当成了轻浮。	batch-05	201
 frugality	n	节俭	77e6723d9f85050e47d231e5	B2	Frugality helped us survive the recession.	节俭帮我们熬过了经济衰退。	batch-05	202
@@ -11317,7 +11317,7 @@ urbane	adj	彬彬有礼的	2e7d04de38858d31d66f0dd0	B2	The host was charming and
 urbanism	n	城市生活方式	b112dfbfc311875f2f4a78e4	B2	The course explores modern urbanism.	课程探讨现代城市生活方式。	batch-05	1003
 urbanite	n	城市居民	a2a1b5994c1d696e8e30e52b	B2	As an urbanite, she rarely sees stars.	她住在城市里，很少看见星星。	batch-05	1004
 urbanization	n	都市化	834517c7089e40acb7a40e05	B2	Rapid urbanization changed the landscape.	快速城市化改变了地貌。	batch-05	1005
-urbanize	v	使都市化	0e936f328692fe7ef8dc0ef6	B2	The region began to urbanize.	这一地区开始城市化。	batch-05	1006
+urbanize	v	使都市化	0e936f328692fe7ef8dc0ef6	B2	The government plans to urbanize the area around the new station.	政府计划推动新车站周边地区的城市化。	batch-05	1006
 urgency	n	紧急	c7e095ae33d871ebb795a444	B2	I could hear the urgency in her voice.	我听出了她语气中的急切。	batch-05	1007
 usher	n	引座员	7301279d067f298c022094e9	B2	An usher showed us to our seats.	引座员带我们入座。	batch-05	1008
 vacate	v	腾出	0ef1ee9c8aead4f4d40687a4	B2	Please vacate the room by noon.	请在中午前腾出房间。	batch-05	1009
@@ -12640,7 +12640,7 @@ fad	n	时尚	e7b09932d2df2a33c459019f	B2	The craze proved a passing fad.	这阵�
 faddish	adj	趋于时尚的	e0813e51eabd2a0fcb434340	B2	He avoids faddish diets.	他不跟风尝试时髦的饮食法。	batch-06	326
 fag	n	苦差事（旧式英式用法，用于称人可能严重冒犯）	e82a87569a1c208146fed0e8	B2	In older British writing, “a fag” can mean a tedious task.	在较早的英国作品中，a fag 可以指苦差事。	batch-06	327
 fail-safe	n	自动防故障装置	91ffce2cce149b1515346050	B2	The lift has a mechanical fail-safe.	电梯装有机械防故障装置。	batch-06	328
-fainthearted	adj	懦弱的	bd4dbb8a328157545657d4e9	B2	The climb is not for the fainthearted.	胆怯的人不适合这种攀登。	batch-06	329
+fainthearted	adj	懦弱的	bd4dbb8a328157545657d4e9	B2	Even the most fainthearted member of our group crossed the bridge.	即使是我们当中最胆怯的那个人也过了桥。	batch-06	329
 fallibility	n	易错	8fab436c4e659c6fc23db081	B2	Good scientists acknowledge their fallibility.	优秀的科学家承认自己也会犯错。	batch-06	330
 falsehood	n	谎言	6309d3e355c05b3a7f41d66e	B2	The story was a deliberate falsehood.	这个故事是故意编造的谎言。	batch-06	331
 falsify	v	伪造	8a3268fbe01abb4d27e07f6e	B2	Never falsify research data.	绝不能伪造研究数据。	batch-06	332
@@ -13967,7 +13967,7 @@ prude	n	拘守礼仪的人	78f3103789e888e0f3fd2477	B2	He called me a prude for 
 prudish	adj	拘守礼仪的	00263b24c5f337a5f9d18147	B2	They found his views on dating prudish.	他们觉得他对约会的看法太拘谨。	batch-06	1653
 psalm	n	圣诗	7d2adbecdbb95cbd704be7d6	B2	The choir sang a psalm at dawn.	唱诗班在黎明时唱了一首圣诗。	batch-06	1654
 puberty	n	青春期	e9dde4411c02a3e39bb45c58	B2	His voice changed during puberty.	他在青春期变了嗓音。	batch-06	1655
-pucker	v	使起皱	8a30261ce599a2525be844ca	B2	Sour lemons make my lips pucker.	酸柠檬让我噘起嘴。	batch-06	1656
+pucker	v	使起皱	8a30261ce599a2525be844ca	B2	Tight stitches can pucker the fabric.	针脚过紧会使布料起皱。	batch-06	1656
 puckish	adj	顽皮的	ac93d4cbf08bee9a80d72a56	B2	A puckish grin gave away his prank.	他顽皮的笑容暴露了他的恶作剧。	batch-06	1657
 puerile	adj	孩子气的	9d77c1fa1025f2fc50990cf1	C1	We soon tired of his puerile jokes.	我们很快就厌倦了他幼稚的笑话。	batch-06	1658
 puffery	n	夸大广告	7d44d3f89535b653c64c168e	C1	Buyers dismissed the claim as advertising puffery.	买家认为这种说法只是广告吹嘘。	batch-06	1659

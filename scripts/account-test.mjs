@@ -295,6 +295,7 @@ try {
   assert.equal(demo.translation.paragraphs.flat().length, 5);
   const getNote = async (word,account=b) => (await request("/api/word-notes?word="+encodeURIComponent(word),account)).json();
   const putNote = (note,account=b) => request("/api/word-notes",account,note,{},"PUT");
+  assert.equal((await getNote("P.M.")).word,"p.m.");
   const blank = await getNote("maintains");
   assert.equal(blank.word,"maintain");
   assert.equal((await getNote("maintaining")).word,"maintain");
@@ -312,6 +313,18 @@ try {
   const backup = await (await request("/api/backup", b)).json();
   assert.equal(backup.word_notes.length,1);
   const restore = (data) => request("/api/backup", b, data, { "X-Restore": "replace" });
+  const withExamples=structuredClone(backup);
+  const targetWord=withExamples.words[0];
+  const two=[1,2].map(i=>({en:"Personal "+i,zh:"个人句"+i,personalId:crypto.randomUUID(),senseId:"private",senseLabel:"自定义"}));
+  const historical={en:"Earlier.",zh:"之前。"};
+  targetWord.examples_json=JSON.stringify([historical,...two]);
+  assert.equal((await restore(withExamples)).status,200);
+  const restoredBackup=await (await request("/api/backup",b)).json();
+  assert.deepEqual(JSON.parse(restoredBackup.words.find(w=>w.id===targetWord.id).examples_json),[historical,...two]);
+  targetWord.examples_json=JSON.stringify([...two,{...two[0],personalId:crypto.randomUUID()}]);
+  assert.equal((await restore(withExamples)).status,400);
+  assert.equal((await restore(backup)).status,200);
+  storedNote.revision=(await getNote("maintain")).revision;
   const withoutNotes=structuredClone(backup);
   delete withoutNotes.word_notes;
   assert.equal((await restore(withoutNotes)).status,200);
@@ -431,6 +444,7 @@ try {
   assert.equal((await put("/api/settings", b, { providers: {} })).status, 403);
   assert.equal((await put(adminEndpoint, b, { providerId: "custom" })).status, 403);
   const db = new DatabaseSync(adminDb);
+  try {
   const checkAdmin = (...args) =>
     spawnSync(process.execPath, ["scripts/model-admin.mjs", ...args], {
       env: { ...process.env, VERBA_DATA_DIR: root },
@@ -456,7 +470,7 @@ try {
   const { item, release } = await (await request(lex+"?word=maintain",admin)).json();
   assert.equal(item.review,null);
   assert.deepEqual(item.plan.filter(s=>s.examples.length).map(s=>[s.gloss,s.examples[0].difficulty]),
-    [["维持，保持","advanced"],["保养，维修","basic"]]);
+    [["维持，保持","advanced"],["保养，维修","basic"],["坚持认为","B2"]]);
   assert.equal((await (await request(ref,b)).json()).content,null);
   const choice = {word:item.word,release,updated:0,sense:item.senses[0].id,phrases:[],zh:"测试统一词义"};
   assert.equal((await put(lex,admin,{...choice,phrases:["unknown"]})).status,400);
@@ -533,7 +547,9 @@ try {
   assert.equal((await request("/api/dashboard", fresh)).status, 401);
   db.exec("UPDATE users SET password_hash='test-change' WHERE id=2");
   assert.equal((await request("/api/dashboard", b)).status, 401);
-  db.close();
+  } finally {
+    db.close();
+  }
   for (let i = 0; i < 8; i++)
     assert.equal(
       (await request("/api/auth/login", "", { username: "test_owner", password: "wrong" })).status,

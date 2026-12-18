@@ -1,5 +1,6 @@
 "use client";
 import {preferredIpa} from "@/lib/phonetics";
+import {seedPhraseZh} from "@/lib/seed-phrases";
 import { LookupExample } from "./WordReference";
 import { WordNote } from "./WordNote";
 import { VerbaToggle } from "./ui/VerbaToggle";
@@ -530,7 +531,7 @@ function DictionaryPanel({
                 <>
                   <div className="vb-lex-head">{detail.source === "ai" ? "AI 解析" : "词条详情"}</div>
                   <DictionaryRow {...shared} hit={detail} detail index={0} featured />
-                  <LookupExample word={detail.word} accent={accent} />
+                  <LookupExample meaning={detail.meaningZh} word={detail.word} accent={accent} />
                 <WordNote word={detail.word} />
                 </>
               ) : (
@@ -664,7 +665,10 @@ function DictionaryRow({
         <span className="vb-lex-meaning">{highlight(hit.meaningZh || "暂无中文释义", query)}</span>
         {featured && hit.meaningEn && <span className="vb-lex-en">{hit.meaningEn}</span>}
         {detail && hit.collocations?.length ? (
-          <span className="vb-lex-en">{hit.collocations.join(" · ")}</span>
+          hit.collocations.map(phrase=>{
+            const zh=seedPhraseZh(phrase);
+            return <span className="vb-lex-en" key={phrase}>{phrase}{zh&&" · "+zh}</span>;
+          })
         ) : null}
       </button>
       <div className="vb-lex-actions">

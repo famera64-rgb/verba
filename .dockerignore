@@ -1,6 +1,7 @@
 .git
 .next
 node_modules
+build
 data
 .env
 .env.*

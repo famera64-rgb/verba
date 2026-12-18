@@ -70,11 +70,42 @@
 .vb-sentence-line p {font:17px/1.6 var(--font-reading);margin:0;color:var(--ink-primary)}
 .vb-sentence>p {margin:4px 32px 0 0;color:var(--ink-secondary);font-size:14px;line-height:1.65}
 .btn.vb-example-voice {width:28px;height:28px;flex-shrink:0}
-.vb-personal-examples {margin:8px 0 16px;font-size:14px}
-.vb-personal-examples strong {margin-right:auto}
+.vb-example-inner {padding:18px 0;border-bottom:1px solid var(--border-subtle)}
+.vb-example-group:first-child .vb-example-inner {padding-top:0}
+.vb-example-inner .vb-sense-label {font-size:15px;gap:7px;color:var(--ink-primary);margin:0 0 8px}
+.vb-example-inner .vb-sense-label small {font-size:13px;color:var(--ink-secondary)}
+.vb-example-context {display:flex;gap:10px;align-items:center;color:var(--ink-secondary);font-size:13px;margin-bottom:5px}
+.vb-example-context small {font-size:12px;color:var(--ink-muted)}
+.vb-example-inner>.vb-sense-label+div .vb-example-context {float:right;margin:-27px 0 0 0}
+.vb-example-inner>.vb-sense-label {padding-right:50px}
+.vb-example-inner .vb-sentence {padding:0 0 10px}
+.vb-example-inner .vb-sentence-line p,.vb-legacy-examples .vb-sentence-line p {flex:1;min-width:0}
+.vb-personal-examples {margin:2px 0 0;font-size:13px;justify-content:space-between;color:var(--ink-secondary)}
+.vb-personal-examples strong {font-weight:550}
+.vb-personal-examples strong small {margin-left:4px;font-variant-numeric:tabular-nums}
+.vb-personal-examples .btn {gap:6px;color:var(--accent-text);margin-right:-8px}
+.vb-personal-examples .btn small {font-weight:400;color:var(--ink-secondary)}
+.vb-personal-examples ~ .vb-sentence {margin-top:12px;padding:0 0 0 12px;border:0;border-left:2px solid var(--border-default)}
+.vb-example-menu {position:relative}
+.vb-example-menu button+button {position:absolute;right:0;bottom:100%;white-space:nowrap;z-index:2;background:var(--bg-surface);box-shadow:var(--shadow-lg);color:var(--danger)}
+.vb-example-group+button,.vb-legacy-examples {margin-top:14px}
+.vb-legacy-examples summary {cursor:pointer;font-size:14px;margin-bottom:14px;color:var(--ink-secondary)}
+.vb-example-group+button svg {transition:transform .2s}
+.vb-example-group+button[aria-expanded=true] svg {transform:rotate(180deg)}
+@media (prefers-reduced-motion:no-preference) {
+  .vb-example-menu button+button,.vb-personal-examples ~ .vb-sentence {animation:vb-example-enter .18s ease-out}
+  @keyframes vb-example-enter {from {opacity:0;transform:translateY(3px)}}
+}
 .vb-detail-empty {margin:0;padding:16px 0;color:var(--ink-secondary);font-size:14px}
 .vb-word-extras {display:grid;gap:20px;font-size:14px;line-height:1.65}
 .vb-word-extras h4 {margin:0 0 8px}
+.vb-relation {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:4px 0}
+.vb-relation:last-child {padding-bottom:16px}
+.vb-relation>div {display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px}
+.vb-relation span,.vb-relation small {color:var(--ink-secondary);font-size:13px}
+.vb-relation>div small {flex-basis:100%}
+.vb-relation strong {cursor:pointer}
+.vb-relation .vb-example-voice {align-self:start}
 .vb-word-extras summary {font-weight:600;cursor:pointer}
 .vb-detail-row {text-align:left;width:100%;padding:8px 4px;border-radius:8px}
 .vb-detail-row span {margin-left:auto;font-size:13px}

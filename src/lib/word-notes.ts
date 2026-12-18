@@ -1,3 +1,4 @@
+import {isDottedHeadword} from "@/lib/word-match";
 import { randomUUID } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
 import { noteLemma } from "./ecdict";
@@ -5,7 +6,7 @@ import { noteLemma } from "./ecdict";
 export function noteKey(input:unknown) {
   if(typeof input!=="string")return "";
   const word=input.trim().replaceAll("’","'").toLowerCase().replace(/\s+/g," ");
-  return word.length<=120 && /^[a-z]+(?:[' -][a-z]+)*$/.test(word) ? word : "";
+  return word.length<=120 && (isDottedHeadword(word)||/^[a-z]+(?:[' -][a-z]+)*$/.test(word)) ? word : "";
 }
 export function validNote(body:unknown,quote:unknown) {
   return typeof body==="string" && body.length<=2000 && typeof quote==="string" &&

@@ -85,6 +85,7 @@ interface SpeakingStudioProps {
   defaultAutoSpeak: boolean;
   pendingLaunch?: {
     mode: SpeakingMode;
+    live?: boolean;
     topic?: string;
     targetWords?: string[];
     articleId?: number | null;
@@ -143,10 +144,11 @@ export function SpeakingStudio({plan,
 
 
   const [cefrLevel, setCefrLevel] = useState("B2");
-  const [practiceMode, setPracticeMode] = useState<"practice" | "free" | "live">("practice");
+  const [practiceMode, setPracticeMode] = useState<"practice" | "free" | "live">(pendingLaunch?.live ? "live" : "practice");
   const [reviewing, setReviewing] = useState(false);
   const visible=useModuleActive("speaking");
-  const isLive = practiceMode === "live";
+  // Suppress ordinary speech preloading during a handoff from the home page.
+  const isLive = practiceMode === "live" || !!pendingLaunch?.live;
   const personaId = isLive ? liveTeacher : practiceTeacher;
   const setPersonaId = isLive ? setLiveTeacher : setPracticeTeacher;
   const restoreTeacher = useCallback((session: SpeakingSession) => {
@@ -292,7 +294,7 @@ export function SpeakingStudio({plan,
   const releaseCaptureRef=useRef<(()=>void)|null>(null);
   const micRun=useRef(0);
   const capture=useRef(0);
-  const epoch=useMediaBoundary(visible,releaseMedia);
+  const epoch=useMediaBoundary(visible, () => releaseCaptureRef.current?.());
   const canPlay=useCallback((ticket:number)=>epoch()===ticket && !document.hidden,[epoch]);
 
   // Real-time word-by-word KTV matching (fault-tolerant skip matching)
@@ -608,6 +610,20 @@ export function SpeakingStudio({plan,
     [epoch,canPlay,accent, activePersona.accent, activePersona.name,activePersona.voice, autoSpeak, cancelIntroSequence, cefrLevel, personaId, practiceMode, pushToast, speakWithSync, restoreTeacher]
   );
 
+  const prepareLive = React.useEffectEvent(() => {
+    if (activeSession?.practiceMode === "live") return;
+    releaseCaptureRef.current?.();
+    cancelIntroSequence();
+    owner.current++;
+    setReviewing(false);
+    setActiveSession(null);
+    setMessages([]);
+    setNoKeyPendingText(null);
+    setPracticeMode("live");
+    setCreatorMode(todayCandidateWords.length ? "vocab" : "scenario");
+    setManualDay("");
+  });
+
   // Handle cross-module launch (from Home or Reading Lab)
   useEffect(() => {
     if (pendingLaunch) {
@@ -615,7 +631,15 @@ export function SpeakingStudio({plan,
       consumed.current=pendingLaunch;launching.current=true;
       const payload = pendingLaunch;
       onClearPendingLaunch?.();
-      queueMicrotask(()=>{if(!payload.articleId&&payload.mode==="daily_vocab"){owner.current++;setActiveSession(null);setCreatorMode("vocab");setManualDay("")}else void createNewSession(payload)});
+      queueMicrotask(() => {
+        if (payload.live) return prepareLive();
+        if (!payload.articleId && payload.mode === "daily_vocab") {
+          owner.current++;
+          setActiveSession(null);
+          setCreatorMode("vocab");
+          setManualDay("");
+        } else void createNewSession(payload);
+      });
     }
   }, [createNewSession, onClearPendingLaunch, pendingLaunch]);
 

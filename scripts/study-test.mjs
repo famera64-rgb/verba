@@ -4,12 +4,16 @@ import { DatabaseSync } from "node:sqlite";
 import { spawn } from "node:child_process";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
+import {isLookupText,dottedHeadwordAt,exampleTarget} from "../src/lib/word-match.ts";
 import { learningAudio } from "../src/lib/learning-audio.ts";
 import { resolve } from "node:path";
 import { once } from "node:events";
 import { createServer } from "node:net";
 import { empty, typeLetter } from "../src/lib/spell.ts";
 
+for(const word of ["I","a","Mr.","Ms.","No.","p.m.","B.C.","i.e.","don't","look up"])assert.ok(isLookupText(word),word);
+assert.equal(isLookupText("This is a sentence."),false);
+assert.deepEqual(dottedHeadwordAt("at 3 p.m.",7),{start:5,end:9});
 let s = empty;
 for (const letter of "xxx") s = typeLetter(s, letter, "cat");
 assert.equal(s.hint, 1);
@@ -193,7 +197,7 @@ try {
   assert.equal(senses.prepare("SELECT public_zh FROM triage WHERE word='reservior'").get().public_zh,null);
   assert.equal(senses.prepare("SELECT count(*) n FROM example WHERE source='original-1'").get().n,60);
   for(const word of ["feet","goods","children"]){
-    const zh=senses.prepare("SELECT public_zh FROM triage WHERE word=?").get(word).public_zh;
+    const zh=senses.prepare("SELECT pos||'. '||gloss AS zh FROM public_sense WHERE word=?").get(word).zh;
     assert.equal((await request("dict/search?q="+word)).entries.find(e=>e.word===word).meaningZh,zh);
     assert.equal((await request("vocab/lookup",{word})).entry.meaningZh,zh);
     const active=(await request("vocab?wordbookId=all&q="+word)).words.find(w=>w.word===word);
@@ -204,11 +208,34 @@ try {
     assert.ok(examples[0].en.toLowerCase().includes(word) && examples[0].zh && examples[0].context);
   }
   const apply = (await request("vocab/reference?word=apply")).examples;
-  assert.deepEqual(apply.map(e=>[e.pos,e.gloss,e.context]),[["v","申请","基础"],["v","适用","进阶"]]);
-  assert.equal(new Set(apply.map(e=>e.senseId)).size,2);
+  assert.deepEqual(apply.map(e=>[e.pos,e.gloss,e.context]),[["v","申请","基础"],["v","应用","B1"],["v","适用","进阶"]]);
+  assert.equal(new Set(apply.map(e=>e.senseId)).size,3);
   for (const e of apply) {
     assert.ok(senses.prepare("SELECT 1 FROM example_link l JOIN example e ON e.id=l.example_id WHERE l.sense_id=? AND e.en=?").get(e.senseId,e.en));
   }
+  const go=await request("vocab/reference?word=go");
+  const future=go.examples.find(e=>e.gloss.startsWith("be going to"));
+  assert.equal(exampleTarget("go",future.senseId),"going to");
+  assert.ok(future.en.includes("going to"));
+  const light=await request("vocab/reference?word=light");
+  const weight=light.senses.find(s=>s.gloss==="轻的");
+  assert.ok(light.relations.some(r=>r.senseId===weight.senseId && r.target==="heavy" && r.kind==="antonym"));
+  assert.ok(light.relations.some(r=>r.senseId===weight.senseId && r.phrase==="light luggage" && r.phraseZh==="轻便的行李"));
+  const charge=await request("vocab/reference?word=charge");
+  const charging=charge.senses.find(s=>s.gloss==="充电");
+  assert.equal(charge.relations.find(r=>r.phrase==="charge your phone").senseId,charging.senseId);
+  assert.ok(charge.relations.filter(r=>r.kind==="collocation").every(r=>r.phraseZh && !r.target));
+  assert.ok((await request("vocab/reference?word=large")).relations.some(r=>r.target==="big" && r.note && r.targetGloss));
+  const right=await request("vocab/reference?word=right");
+  for(const [gloss,opposite] of [["正确的","wrong"],["右边的","left"]]){
+    const {senseId}=right.senses.find(s=>s.pos==="adj" && s.gloss===gloss);
+    assert.deepEqual(right.relations.filter(r=>r.senseId===senseId && r.kind==="antonym").map(r=>r.target),[opposite]);
+  }
+  const globalWord=await request("vocab/reference?word=global");
+  assert.deepEqual(globalWord.senses.slice(0,2).map(s=>s.gloss),["全球的","全局的"]);
+  assert.ok(globalWord.examples.some(e=>e.gloss==="全球的" && e.en.includes("global network")));
+  assert.ok(globalWord.examples.some(e=>e.gloss==="全局的" && e.en.includes("global setting")));
+  assert.equal(light.examples.length,5);
   assert.deepEqual((await request("vocab/reference?word=newexample")).examples,[]);
   for (const [word,pos,gloss] of [
     ["tram","n","有轨电车"], ["subtle","adj","细微的，不易察觉的"],
@@ -223,8 +250,9 @@ try {
     ["weekday","n","工作日（周一至周五）"], ["cd-rom","n","只读光盘"],
   ]) {
     const {examples} = await request("vocab/reference?word="+word);
-    assert.deepEqual(examples.map(e=>[e.pos,e.gloss]),[[pos,gloss]],word);
-    const [example] = examples;
+    const example=examples.find(e=>e.pos===pos && e.gloss===gloss);
+    assert.ok(example,word);
+    assert.equal(examples.length,senses.prepare("SELECT count(*) n FROM public_sense JOIN example_link ON id=sense_id WHERE word=?").get(word).n);
     if (word === "pi") assert.ok(example.en.includes("3.14") && example.zh.includes("3.14"));
     assert.ok(senses.prepare(`SELECT 1 FROM sense s JOIN example_link l ON s.id=l.sense_id
       JOIN example e ON l.example_id=e.id WHERE s.id=? AND s.word=? AND s.priority='main'
@@ -232,7 +260,7 @@ try {
       .get(example.senseId,word,example.en,example.zh,example.context),word);
   }
   for (const word of ["p.m.","b.c.","tram","subtle","stereotype","mm","mr.","ms.","kilo","weekday","cd-rom","album","closely","appointment","judgment","kettle"]) {
-    const expected=senses.prepare("SELECT public_zh FROM headword WHERE word=?").get(word).public_zh;
+    const expected=senses.prepare("SELECT pos||'. '||gloss AS zh FROM public_sense WHERE word=?").get(word).zh;
     const {entry}=await request("vocab/lookup",{word:word.toUpperCase()});
     assert.equal(entry.word.toLowerCase(),word);
     assert.equal(entry.meaningZh,expected,word);
@@ -245,7 +273,7 @@ try {
   const lookup = (await request("vocab/lookup",{word:target})).entry;
   const card = (await request("vocab?wordbookId=all&q="+target)).words.find(w=>w.word===target);
   assert.equal(card.hasPublicExamples,true);
-  assert.equal(dictionary.meaningZh,learning.prepare("SELECT zh FROM content WHERE word=?").get(target).zh);
+  assert.equal(dictionary.meaningZh,"n. 申请、申请表、应用，运用、应用程序");
   assert.equal(lookup.meaningZh,dictionary.meaningZh);
   assert.equal(card.meaningZh,dictionary.meaningZh);
   assert.deepEqual(card.ipa,lookup.ipa);
