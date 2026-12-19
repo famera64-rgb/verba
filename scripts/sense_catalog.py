@@ -35,8 +35,11 @@ def publish_catalog(db):
         if old is None:
             # A new editorial identity must be supplied explicitly. Never renumber old entries.
             db.execute("""INSERT INTO sense(id,word,pos,gloss,priority,evidence,display_order)
-                SELECT ?,?,?,?,'main','catalog',coalesce(max(display_order),-1)+1
-                FROM sense WHERE word=?""",(sid,word,pos,gloss,word))
+                SELECT ?,?,?,?,?,'catalog',coalesce(max(display_order),-1)+1
+                FROM sense WHERE word=? HAVING count(*)>0""",
+                (sid,word,pos,gloss,"main" if item["publication"]=="public" else "pending",word))
+            if not db.execute("SELECT 1 FROM sense WHERE id=?", (sid,)).fetchone():
+                raise ValueError(f"Unknown catalog word: {word}")
         elif old[0] != word:
             raise ValueError(f'Cannot transfer a sense identity: {sid}')
         db.execute("""UPDATE sense SET pos=?,gloss=?,review=?,publication=? WHERE id=?""",

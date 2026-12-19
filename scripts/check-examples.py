@@ -5,6 +5,7 @@ import re
 import sqlite3
 from collections import Counter, defaultdict
 from pathlib import Path
+from teaching_catalog import decisions, projection, coverage_counts, supplements
 from sense_catalog import target_pattern, rows
 
 root = Path(__file__).resolve().parents[1]
@@ -51,6 +52,9 @@ with (root/'scripts/sense-catalog.tsv').open(encoding='utf8',newline='') as src:
              for row in csv.DictReader(src,delimiter='\t')]
 check(sorted(catalog)==db.execute("SELECT id,word,pos,gloss,review,publication FROM sense WHERE review!='unreviewed' ORDER BY id").fetchall(),
       'Editorial catalog and database differ')
+check(not db.execute("""SELECT 1 FROM sense WHERE publication='draft'
+    AND (priority='main' OR EXISTS (SELECT 1 FROM example_link WHERE sense_id=sense.id))""").fetchone(),
+    'Draft entered the main list or acquired a public sentence')
 expected = defaultdict(list)
 for sid,word,_,_,_,publication in catalog:
     if publication=='public':
@@ -60,6 +64,50 @@ for word,sid,priority in db.execute("SELECT word,id,priority FROM public_sense O
     check(priority=='main', f'Published sense without primary review: {word} {sid}')
     actual[word].append(sid)
 check(expected==actual, 'Published sense order differs from catalog')
+# Display summaries are not example targets. Reject silent drift from standard-zh.ts.
+def unique_items(pairs):
+    result = dict(pairs)
+    check(len(result)==len(pairs), 'Duplicate teaching gloss decision')
+    return result
+
+teaching = json.loads((root/'src/lib/teaching-glosses.json').read_text(encoding='utf8'),
+                      object_pairs_hook=unique_items)
+# Keep no-change decisions out of the client bundle, but pin their catalog text too.
+retained = unique_items([(r['word'],r['standard_zh']) for r in rows('teaching-retained.tsv')])
+check(not (retained.keys() & teaching.keys()), 'Conflicting teaching decisions')
+reviewed_words = retained.keys() | teaching.keys()
+check(reviewed_words == official, f'Review missing or obsolete words: {sorted(official ^ reviewed_words)[:20]}')
+labels = {}
+previous_pos = {}
+for word,pos,gloss in db.execute("SELECT word,pos,gloss FROM public_sense ORDER BY word,display_order"):
+    if word not in reviewed_words:
+        continue
+    prefix = '、' if previous_pos.get(word)==pos else ('；' if word in labels else '') + pos + '. '
+    labels[word] = labels.get(word,'') + prefix + gloss
+    previous_pos[word] = pos
+for word,label in retained.items():
+    check(label and label==labels.get(word), f'Review unchanged catalog entry: {word}')
+for word,row in teaching.items():
+    check(isinstance(row,list) and len(row) in (2,3)
+          and all(isinstance(v,str) and v and v==v.strip() for v in row)
+          and row[0]==labels.get(word)
+          and all(part.strip() for text in row[1:] for part in text.split('；'))
+          and all(text.count('（')==text.count('）') for text in row[1:])
+          and row!=[row[0],row[0]]
+          and (len(row)==2 or row[1]!=row[2]), f'Review teaching gloss: {word}')
+
+# These everyday noun uses should remain visible alongside the verbs.
+for word, noun in {'run':'跑步', 'walk':'散步', 'drink':'饮料', 'work':'工作',
+                   'park':'公园', 'object':'物体', 'bill':'账单', 'bark':'树皮',
+                   'play':'戏剧', 'study':'学习', 'swim':'游泳', 'sleep':'睡眠'}.items():
+    core = teaching[word][1]
+    check(re.search(r'(?:^|；)v\. ',core) and re.search(r'(?:^|；)n\. [^；]*'+noun,core),
+          f'Missing default noun or verb: {word}')
+
+for word,verb in [('fell','砍倒'),('operate','动手术')]:
+    check(any(group.startswith('v. ') and verb in group for group in
+              re.split(r'；(?=[a-z]+\. )', teaching[word][1])),
+          f'Action assigned to wrong part of speech: {word}')
 covered, sentences, reviewed = set(), {}, {}
 frames = defaultdict(list)
 additional = {}
@@ -91,6 +139,31 @@ with (root/'scripts/reviewed-examples.tsv').open(encoding='utf8',newline='') as 
             batches[row['batch']].add(w)
 check(not reviewed,'Untracked sentences')
 stats=json.loads((root/'resources/sense-stats.json').read_text(encoding='utf8'))
+entries, tiers = {}, {}
+for (word, standard, core, extra), links in decisions(db):
+    entries[word]=(standard,core,extra)
+    tiers.update(links)
+check(entries=={w:(s,c,x) for w,s,c,x in db.execute('SELECT word,standard,core,extra FROM teaching_entry')},
+      'Teaching text differs from decisions')
+check(tiers==dict(db.execute('SELECT sense_id,tier FROM teaching_sense')), 'Unexpected teaching tiers')
+check(projection(db)==teaching, 'Rebuild the teaching client snapshot')
+check(stats['teaching']==coverage_counts(db), 'Stale teaching coverage')
+# A draft can be in the correct tier yet absent from the text shown to learners.
+# Allow punctuation, reordered equivalents and the optional object marker.
+def teaching_terms(label):
+    return [term.replace('…','') for term in re.split(r'[、，](?![^（]*）)',label)]
+
+for word, sid, gloss, tier, label in db.execute("""
+    SELECT word,sense_id,gloss,tier,CASE tier WHEN 'core' THEN core ELSE extra END
+    FROM teaching_coverage JOIN teaching_entry USING(word) WHERE publication='draft'"""):
+    check(all(term in label.replace('…','') for term in teaching_terms(gloss)),
+          f'Draft missing from {tier} text: {word} {sid} {gloss}')
+
+for word,pos,gloss,tier in [('run','n','跑步','core'),('power','n','功率','extra'),
+                           ('bat','n','球棒','core'),('handle','v','握住','core'),
+                           ('bill','n','法案','core'),('contract','v','感染（疾病）','core')]:
+    check(db.execute('SELECT 1 FROM teaching_coverage WHERE word=? AND pos=? AND gloss=? AND tier=?',
+                     (word,pos,gloss,tier)).fetchone(), f'Review tier: {word} {pos} {gloss}')
 check(len(additional)==stats['additional_examples'],'Additional total differs')
 for row in rows('additional-examples.tsv'):
     check(additional.pop(row['sense_id'],None)==tuple(row[k] for k in ('word','pos','gloss','level','en','zh')),
@@ -113,3 +186,19 @@ for name, batch in sorted(batches.items()):
 for tag, words in sorted(books.items()):
     print(f'{tag}: {len(words & covered)}/{len(words)}')
 print(f'Official: {len(official & covered)}/{len(official)}, remaining: {len(official-covered)}')
+
+expected_tables = {k:[] for k in ('teaching_special','teaching_inflection','teaching_phrase','teaching_pronunciation')}
+for name, items in supplements(db):
+    expected_tables[name].append(items)
+for name, items in expected_tables.items():
+    check(sorted(items)==sorted(tuple(r) for r in db.execute(f'SELECT * FROM {name}')), f'Stale {name}')
+check(dict(db.execute('SELECT sense_id,level FROM teaching_dictionary'))==
+      {sid:1 if tier=='core' else dict(expected_tables['teaching_special']).get(sid,2)
+       for sid,tier in tiers.items()},'Dictionary level mismatch')
+check(set(db.execute("SELECT lemma,form FROM teaching_inflection WHERE word='rose'"))==
+      {('rise','过去式')},'rose must not be a past participle')
+check(db.execute("SELECT count(*) FROM teaching_inflection WHERE word='read' AND us='rɛd'").fetchone()[0]==2,
+      'Check past forms of read')
+for w,g,l in [('power','功率',3),('power','能力，本领',1),('run','跑步',1)]:
+    check(db.execute('SELECT 1 FROM teaching_dictionary WHERE word=? AND gloss=? AND level=?',
+                     (w,g,l)).fetchone(),f'Check {w} {g}')

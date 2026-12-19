@@ -1,20 +1,30 @@
 {
-  "main": 15394,
-  "covered_main": 15394,
+  "main": 15467,
+  "covered_main": 15467,
   "secondary": 5327,
   "edited_words": 180,
-  "no_flags": 2319,
-  "planned": 7002,
-  "pending": 35610,
-  "candidate": 7002,
+  "no_flags": 2162,
+  "planned": 6992,
+  "pending": 37657,
+  "candidate": 6992,
   "single": 573,
   "merged": 421,
   "words": 15116,
   "triage_published": 616,
   "original_examples": 60,
   "reviewed_examples": 14959,
-  "additional_examples": 245,
+  "additional_examples": 318,
   "minimum": 0,
   "unassigned": 0,
-  "sample_links": 194
+  "sample_links": 194,
+  "teaching": {
+    "core": 19251,
+    "extra": 1645,
+    "missing_core": 3866,
+    "missing_extra": 1563,
+    "multiple_words": 3228,
+    "level_1": 19251,
+    "level_2": 1605,
+    "level_3": 40
+  }
 }

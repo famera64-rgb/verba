@@ -1,4 +1,5 @@
 "use client";
+import { TeachingGloss, coreGloss } from "./TeachingGloss";
 import {preferredIpa} from "@/lib/phonetics";
 import {seedPhraseZh} from "@/lib/seed-phrases";
 import { LookupExample } from "./WordReference";
@@ -531,7 +532,9 @@ function DictionaryPanel({
                 <>
                   <div className="vb-lex-head">{detail.source === "ai" ? "AI 解析" : "词条详情"}</div>
                   <DictionaryRow {...shared} hit={detail} detail index={0} featured />
-                  <LookupExample meaning={detail.meaningZh} word={detail.word} accent={accent} />
+                  <div style={{paddingInline:14,fontSize:14}}><TeachingGloss entry={detail} extraOnly /></div>
+                  {detail.meaningEn?.includes(" / ") && <details style={{paddingInline:14,fontSize:13}}><summary>英文释义</summary>{detail.meaningEn}</details>}
+                  <LookupExample meaning={coreGloss(detail)} word={detail.word} accent={accent} />
                 <WordNote word={detail.word} />
                 </>
               ) : (
@@ -662,8 +665,8 @@ function DictionaryRow({
           {hit.form && <small>{hit.form}</small>}
           {hit.personal && <small>{labels[hit.personal.status]}</small>}
         </span>
-        <span className="vb-lex-meaning">{highlight(hit.meaningZh || "暂无中文释义", query)}</span>
-        {featured && hit.meaningEn && <span className="vb-lex-en">{hit.meaningEn}</span>}
+        <span className="vb-lex-meaning">{highlight(coreGloss(hit) || "暂无中文释义", query)}</span>
+        {featured && hit.meaningEn && !hit.meaningEn.includes(" / ") && <span className="vb-lex-en">{hit.meaningEn}</span>}
         {detail && hit.collocations?.length ? (
           hit.collocations.map(phrase=>{
             const zh=seedPhraseZh(phrase);

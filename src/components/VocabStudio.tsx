@@ -1,4 +1,5 @@
 "use client";
+import { TeachingGloss, coreGloss, matchesGloss } from "./TeachingGloss";
 import {preferredIpa} from "@/lib/phonetics";
 import { WordNote } from "./WordNote";
 import { WordDetail, ExamplePlay, highlightWordInSentence } from "./WordDetail";
@@ -392,7 +393,7 @@ export function VocabStudio({
         const q = searchQuery.trim().toLowerCase();
         return (
           w.word.toLowerCase().includes(q) ||
-          w.meaningZh.includes(searchQuery.trim()) ||
+          matchesGloss(w, searchQuery.trim()) ||
           w.meaningEn.toLowerCase().includes(q)
         );
       }
@@ -1307,7 +1308,7 @@ export function VocabStudio({
                                 lineHeight: 1.45,
                               }}
                             >
-                              {currentCard.meaningZh}
+                              <TeachingGloss entry={currentCard} />
                             </div>
                             <WordNote word={currentCard.word} />
                             {currentCard.meaningEn && (
@@ -1321,7 +1322,12 @@ export function VocabStudio({
                                   cursor: "text",
                                 }}
                               >
-                                {currentCard.meaningEn}
+                                {currentCard.meaningEn.includes(" / ") ? (
+                                  <details onKeyDown={e => e.stopPropagation()}>
+                                    <summary style={{cursor:"pointer"}}>英文释义</summary>
+                                    {currentCard.meaningEn}
+                                  </details>
+                                ) : currentCard.meaningEn}
                               </div>
                             )}
                           </div>
@@ -1361,7 +1367,7 @@ export function VocabStudio({
                                       margin: 0,
                                     }}
                                   >
-                                    {cardPublic && currentCard.meaningZh!==cardPublic.pos+". "+cardPublic.gloss && <small className="vb-sense-label">{cardPublic.pos}. {cardPublic.gloss}</small>}
+                                    {cardPublic && coreGloss(currentCard)!==cardPublic.pos+". "+cardPublic.gloss && <small className="vb-sense-label">{cardPublic.pos}. {cardPublic.gloss}</small>}
                                     {highlightWordInSentence(
                                       cardExample.en,
                                       exampleTarget(currentCard.word,cardExample.senseId),
@@ -2109,7 +2115,7 @@ export function VocabStudio({
                             className={hideChinese ? "meaning-masked" : ""}
                             style={{ fontSize: 13.5, color: "var(--ink-secondary)" }}
                           >
-                            {w.meaningZh}
+                            {coreGloss(w)}
                           </div>
                           <div
                             style={{ display: "flex", alignItems: "center", gap: 8 }}
@@ -2235,7 +2241,7 @@ export function VocabStudio({
                             className={hideChinese ? "meaning-masked" : ""}
                             style={{ fontSize: 14, color: "var(--ink-primary)", fontWeight: 550 }}
                           >
-                            {w.meaningZh}
+                            {coreGloss(w)}
                           </div>
 
                           <div

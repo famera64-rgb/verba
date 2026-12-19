@@ -1,5 +1,6 @@
 """Rebuild offline, on a clean checkout, before packaging the release. No user data."""
 from pathlib import Path
+from teaching_catalog import build_teaching, projection
 from sense_catalog import publish_catalog, add_examples
 from sense_batch import triage, primary, display, examples
 from collections import defaultdict, Counter
@@ -190,6 +191,14 @@ temp=dest.with_suffix('.tmp')
 db=sqlite3.connect(temp)
 db.executescript("""
 PRAGMA foreign_keys=ON;
+DROP VIEW IF EXISTS teaching_dictionary;
+DROP TABLE IF EXISTS teaching_special;
+DROP TABLE IF EXISTS teaching_pronunciation;
+DROP TABLE IF EXISTS teaching_inflection;
+DROP TABLE IF EXISTS teaching_phrase;
+DROP VIEW IF EXISTS teaching_coverage;
+DROP TABLE IF EXISTS teaching_sense;
+DROP TABLE IF EXISTS teaching_entry;
 DROP TABLE IF EXISTS triage;
 DROP VIEW IF EXISTS public_sense;
 DROP TABLE IF EXISTS sense_relation;
@@ -317,6 +326,7 @@ eligible=[key for key in planned_rows if key not in held]
 if released!=set(eligible[:len(released)]) or (len(released)%2000 and len(released)!=len(eligible)):
     raise ValueError('Incomplete delivery or skipped first-example targets')
 additional=add_examples(db,uid)
+teaching_counts=build_teaching(db)
 if db.execute("SELECT 1 FROM example_link WHERE sense_id NOT IN (SELECT id FROM public_sense)").fetchone():
     raise ValueError('Move or withdraw linked examples before withdrawing a sense')
 db.commit()
@@ -325,10 +335,13 @@ assert db.execute("PRAGMA integrity_check").fetchone()[0]=='ok'
 assert db.execute("SELECT COUNT(*) FROM example_link").fetchone()[0]==2*len(pilot)+len(examples)+reviewed+additional
 assert not db.execute("SELECT 1 FROM example_link JOIN sense ON sense_id=id WHERE priority!='main'").fetchone()
 agg=Counter()
+missing_by_word=defaultdict(Counter)
+for word,tier in db.execute('SELECT word,tier FROM teaching_coverage WHERE examples=0'):
+    missing_by_word[word][tier]+=1
 report=ROOT/'docs/词义规划.csv'
 with report.open('w',encoding='utf-8-sig',newline='') as f:
     writer=csv.writer(f,lineterminator='\n')
-    writer.writerow(['单词','优先义（编排）','优先义（规则估计）','待判别','次要或专业义','已有例句覆盖义数','计划补句数','复核原因'])
+    writer.writerow(['单词','优先义（编排）','优先义（规则估计）','待判别','次要或专业义','已有例句覆盖义数','规则估算（含未审候选）','复核原因','重点义无公共句','展开义无公共句'])
     for w in words:
         rows=db.execute("""SELECT pos,gloss,priority,evidence,EXISTS(SELECT 1 FROM example_link WHERE sense_id=id)
             FROM sense WHERE word=? ORDER BY display_order""",(w,)).fetchall()
@@ -348,7 +361,8 @@ with report.open('w',encoding='utf-8-sig',newline='') as f:
         if not flags:agg['no_flags']+=1
         required=max(1,count)-covered
         agg['planned']+=required
-        writer.writerow([w,*[' ｜ '.join(sets[k]) for k in ('main','candidate','pending','secondary')],covered,required,'、'.join(flags)])
+        writer.writerow([w,*[' ｜ '.join(sets[k]) for k in ('main','candidate','pending','secondary')],covered,required,'、'.join(flags),
+                         missing_by_word[w]['core'],missing_by_word[w]['extra']])
 agg['merged']=merged
 agg['words']=len(words)
 agg['triage_published']=db.execute("SELECT count(public_zh) FROM triage").fetchone()[0]
@@ -359,7 +373,11 @@ agg['minimum']=len(set(words)-covered_words)
 agg.setdefault('unassigned',0)
 agg['sample_links']=db.execute("SELECT COUNT(*) FROM example_link JOIN sense ON sense.id=sense_id JOIN headword USING(word) JOIN example e ON e.id=example_id WHERE official=1 AND e.source='pilot-1'").fetchone()[0]
 assert agg['planned']==agg['main']+agg['candidate']+agg['unassigned']-agg['covered_main']
+agg['teaching']=teaching_counts
+client=projection(db)
 db.close()
 temp.replace(dest)
+(ROOT/'src/lib/teaching-glosses.json').write_text('{\n'+',\n'.join(
+    '  '+json.dumps(w)+': '+json.dumps(v,ensure_ascii=False) for w,v in client.items())+'\n}\n',encoding='utf8')
 print(dict(agg))
 (R/'sense-stats.json').write_text(json.dumps(agg,indent=2)+'\n',encoding='utf8')

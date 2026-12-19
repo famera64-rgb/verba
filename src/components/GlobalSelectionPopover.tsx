@@ -1,4 +1,5 @@
 "use client";
+import { TeachingGloss, coreGloss } from "./TeachingGloss";
 import {preferredIpa} from "@/lib/phonetics";
 import {dottedHeadwordAt, isLookupText} from "@/lib/word-match";
 import { LookupExample } from "./WordReference";
@@ -641,9 +642,9 @@ export function GlobalSelectionPopover({
               </div>
 
               <div style={{ fontSize: 13.5, color: "var(--ink-primary)", marginTop: 5, lineHeight: 1.55 }}>
-                {busy ? "查询中..." : entry.meaningZh || "暂无释义，可点击下方按钮询问 AI。"}
+                {busy ? "查询中..." : entry.meaningZh ? <TeachingGloss entry={{word:entry.word || selectedText, meaningZh:entry.meaningZh}} /> : "暂无释义，可点击下方按钮询问 AI。"}
               </div>
-              {!busy && <LookupExample meaning={entry.meaningZh} word={entry.word || selectedText} accent={accent} />}
+              {!busy && <LookupExample meaning={coreGloss({word:entry.word || selectedText, meaningZh:entry.meaningZh})} word={entry.word || selectedText} accent={accent} />}
                 {!busy && <WordNote word={selectedText} quote={contextSentence} />}
 
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 10, gap: 6 }}>

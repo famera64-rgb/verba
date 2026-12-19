@@ -1,8 +1,9 @@
 "use client";
+import { coreGloss } from "@/components/TeachingGloss";
 import {preferredIpa} from "@/lib/phonetics";
 import { Phonetic } from "./ui/Phonetic";
 import { useEffect, useState } from "react";
-import { Trash2, Check } from "lucide-react";
+import { Trash2, Check, BookOpen } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import type { VocabWord, Wordbook, DictionaryHit } from "@/lib/types";
 import { VerbaSelect } from "./ui/VerbaSelect";
@@ -19,7 +20,7 @@ export function WordRecord({
   current: Book | null;
   changed: () => void;
 }) {
-  const [info, setInfo] = useState<{ books: Book[]; studyCount: number } | null>(null);
+  const [info, setInfo] = useState<{ books: Book[]; studyCount: number; studyZone: string; word: VocabWord } | null>(null);
   const [error, setError] = useState(false);
   const { confirmAction } = useToast();
   useEffect(() => {
@@ -64,53 +65,46 @@ export function WordRecord({
       },
     });
   }
-  const date = (s: string | null) => (s ? new Date(s).toLocaleDateString("zh-CN") : "—");
-  return (
-    <section className="vb-word-record">
-      <div className="vb-record-grid">
-        <div>
-          任务学习次数<strong>{info?.studyCount ?? "—"}</strong>
-        </div>
-        <div>
-          最近学习<strong>{date(word.lastReviewedAt)}</strong>
-        </div>
-        <div>
-          下次复习<strong>{date(word.nextReviewAt)}</strong>
-        </div>
-      </div>
-      {error ? (
-        <p>无法加载词书，请重新打开。</p>
-      ) : (
-        info && (
-          <>
-            <div className="vb-book-tags">
-              {info.books.map((book) => (
-                <span key={book.id}>{book.name}</span>
-              ))}
-              {!info.books.length && "暂未加入词书"}
-            </div>
-            <div className="vb-between">
-              {info.books.some((b) => b.id === current?.id) && (
-                <button className="btn btn-ghost btn-sm" onClick={() => confirm(true)}>
-                  从当前词书移除
-                </button>
-              )}
-              {word.isCustom && (
-                <button
-                  className="btn btn-ghost btn-sm"
-                  style={{ color: "var(--danger)" }}
-                  onClick={() => confirm(false)}
-                >
-                  <Trash2 size={14} />
-                  彻底删除
-                </button>
-              )}
-            </div>
-          </>
-        )
-      )}
-    </section>
-  );
+  if (error) return <p role="alert">无法加载学习记录，请重新打开。</p>;
+  if (!info) return <p role="status" className="vb-detail-empty">正在加载学习记录…</p>;
+  const {books, studyZone: timeZone, studyCount} = info;
+  const day = new Intl.DateTimeFormat("sv-SE", {timeZone});
+  const today = day.format(new Date());
+  const stamp = (date: string) => Date.parse(date + "T00:00:00Z");
+  function describe(value: string | null, upcoming = false) {
+    if (!value) return {label: upcoming ? "尚未安排" : "暂无记录", date: ""};
+    const when = new Date(value);
+    const key = day.format(when);
+    const delta = (stamp(key) - stamp(today)) / 86400000;
+    const date = when.toLocaleDateString("zh-CN", {
+      timeZone, year: key.slice(0,4) === today.slice(0,4) ? undefined : "numeric", month:"long", day:"numeric"
+    });
+    const label = delta === 0 ? "今天" : delta === 1 ? "明天" : delta === -1 ? "昨天" : "";
+    if (upcoming && delta < 0) return {label:"已到复习时间", date:"原定 " + date};
+    return label ? {label,date} : {label:date,date:""};
+  }
+  const next = describe(info.word.nextReviewAt, true);
+  const last = describe(info.word.lastReviewedAt);
+  const removable = books.some(book => book.id === current?.id);
+  return <section className="vb-word-record">
+    <div className="vb-review-label">下次复习</div>
+    <div className="vb-review-date"><strong>{next.label}</strong>{next.date && <span>{next.date}</span>}</div>
+    <dl>
+      <div><dt>最近学习</dt><dd>{[last.label,last.date].filter(Boolean).join(" · ")}</dd></div>
+      <div><dt>任务学习次数</dt><dd>{studyCount} 次</dd></div>
+    </dl>
+    <h3>所在词书 <small>{books.length} 本</small></h3>
+    {books.map(book => <div key={book.id} className="vb-record-book">
+      <BookOpen size={17} aria-hidden/>{book.name}{book.id === current?.id && <small>当前词书</small>}
+    </div>)}
+    {!books.length && <p className="vb-detail-empty">暂未加入词书</p>}
+    {(removable || word.isCustom) && <details>
+      <summary>管理词书</summary>
+      {removable && <button type="button" className="btn btn-ghost btn-sm" onClick={()=>confirm(true)}>从当前词书移除</button>}
+      {word.isCustom && <button type="button" className="btn btn-ghost btn-sm" style={{color:"var(--danger)"}} onClick={()=>confirm(false)}>
+        <Trash2 size={14}/>彻底删除自定义词</button>}
+    </details>}
+  </section>;
 }
 
 export function AddPreview({ query, choose,accent }: { accent:"en-US"|"en-GB"; query: string; choose: (word: string) => void }) {
@@ -153,7 +147,7 @@ export function AddPreview({ query, choose,accent }: { accent:"en-US"|"en-GB"; q
           <strong>
             {first.word}　<Phonetic value={preferredIpa(first,accent)} />
           </strong>
-          <span>{first.meaningZh}</span>
+          <span>{coreGloss(first)}</span>
           {first.personal && <small>已有学习记录，将沿用原释义和进度，不重复建词。</small>}
         </>
       ) : (

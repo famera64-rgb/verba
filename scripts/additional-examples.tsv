@@ -244,3 +244,76 @@ right	adj	右边的	1fa20b668ee2314d2bbf3698	A1	She has a ring on her right hand
 spring	n	弹簧	587cb6378009cb86af12c0e8	B1	A broken spring was sticking out of the sofa.	沙发里露出了一截断掉的弹簧。
 spring	n	泉	c92b9d3752ff5df18727295f	B1	We filled our bottles at a mountain spring.	我们在山泉边把水瓶灌满了。
 watch	v	观看	2d6abd060a9197ec10fb11a5	A2	Can we watch the game at your place?	我们能去你家看比赛吗？
+address	n	电子邮箱地址	9dc0d647589023b35a913839	A2	Which email address should I use for the photos?	照片要发到哪个邮箱？
+address	n	演讲	584c69e37aff4330f9e445a1	B2	In her graduation address, she thanked the school cooks by name.	她在毕业致辞中逐一念出学校厨师的名字，向他们致谢。
+address	v	处理，应对	44983e1d9402714d8bae4c91	B2	To address the parking problem, the hospital opened a new lot.	为了解决停车难的问题，医院新开了一个停车场。
+address	v	向…讲话	ce85967c8c637f78be67496c	B1	The coach stood up to address the team.	教练站起来向全队讲话。
+bear	v	忍受	0ad2cfc002d629be2f735bc0	B1	I can't bear the sound of a fork scraping a plate.	我受不了叉子刮盘子的声音。
+bear	v	承担（费用、责任等）	3eff714f6051bd2bead74463	B2	Who will bear the cost of moving the equipment?	搬运设备的费用由谁承担？
+bear	v	支撑，承受（重量）	18da5129a1581e7b1372ba70	B2	Can the roof bear the weight of all that snow?	屋顶能承受那么厚的积雪吗？
+call	v	打电话	57a3559a1d9ff0ae24cbaadc	A1	Can I call you after lunch?	我午饭后给你打电话好吗？
+call	v	称呼，叫作	2e3a2b30b4ad74ff453678dc	A1	My name is Samuel, but you can call me Sam.	我叫塞缪尔，你可以叫我萨姆。
+call	v	大声喊	7e0d43d81e56ad9816a7f86c	B1	I heard someone call my name from across the river.	我听见有人在河对岸喊我的名字。
+call	n	号召	3ee14c266cbfdc4d4df1f8a3	B2	Hundreds answered the call for volunteers after the flood.	洪水过后，数百人响应号召，报名当志愿者。
+case	n	案件	2659ddb691fc4fd54b214213	B1	New evidence helped the police solve the case.	新证据帮助警方破了案。
+case	n	病例	da49626f8e44585d0224551e	B1	The school reported its first case of flu this winter.	学校报告了今冬首例流感病例。
+case	n	案例	7355b26b9ced89f8bff7aa83	B2	We studied the case of a small shop that beat a national chain.	我们研究了一家小店战胜全国连锁企业的案例。
+case	n	盒，套	fcefb202cbf78f9b7b28409b	A2	I put my glasses back in their case.	我把眼镜放回了眼镜盒。
+class	n	课	4bf9d2d6aed50239e38844f9	A1	My English class starts at nine.	我的英语课九点开始。
+class	n	社会阶层	54a00d044d837dae8980b408	B2	The growth of the middle class changed how people shopped.	中产阶层的壮大改变了人们的购物方式。
+class	n	类别	af3afc74fc425255e2582728	B2	These two drugs belong to the same class.	这两种药属于同一类。
+cover	v	包括，涉及	26287b49b8f2cf26ec23837a	B1	Will the test cover the last two chapters?	考试会考最后两章吗？
+cover	v	足以支付	97102bb60a540aaec955613c	B1	My weekend job pays enough to cover the rent.	我周末打工赚的钱够付房租。
+cover	v	报道	5f0443b77312e04962781acc	B1	The paper sent two reporters to cover the race.	报社派了两名记者去报道这场比赛。
+cover	n	封面	0a022703cf269f92c2217fe8	A2	There's a red bike on the cover of the book.	这本书的封面上有一辆红色自行车。
+date	n	约会	0a8bde2642fa3038669f7ec2	A2	We went skating on our first date.	我们第一次约会时去滑了冰。
+date	v	与…约会	1f405120561cfce8a43a801a	B1	How long did you two date before you got married?	你们俩结婚前交往了多久？
+date	v	追溯到	d6f7beff5c3bd26986434d42	B1	The oldest houses here date back to the 1700s.	这里最古老的房屋可以追溯到十八世纪。
+draw	v	拉，拉动	33ac5447abc9f1a6d33943a4	B1	Please draw the curtains to keep the sun out.	请把窗帘拉上，挡一挡阳光。
+draw	v	吸引	52d5f9fc738ee2c2e3c56288	B1	The street musicians always draw a crowd.	这些街头乐手总能吸引一群人围观。
+draw	v	得出（结论）	99f25684655019759825bc5e	B2	It's too early to draw a conclusion from just one test.	只做了一次测试就下结论还为时过早。
+draw	n	平局	56c0d84eccc88cc9cf913f35	B1	A late goal gave us a 2–2 draw.	终场前的一粒进球让我们以二比二战平了对手。
+energy	n	能量	c11465e7567cfd544999e86b	B1	Plants store energy in the form of sugar.	植物以糖的形式储存能量。
+energy	n	能源	9bbcb4d441fbf33245dca285	B1	Wind is an important source of renewable energy here.	风是这里重要的可再生能源。
+fair	adj	尚可的，一般的	241791553d73c75a49d0c129	B1	The car is in fair condition, but it needs new tires.	这辆车车况一般，需要换新轮胎。
+fair	adj	浅色的（头发或皮肤）	ca17bcc136c4bc9432e726c9	A2	Both sisters have fair hair and blue eyes.	姐妹俩都有浅色的头发和蓝眼睛。
+fair	n	集市	6945081f9d56fdc999bd31b6	A2	We sold cakes at the village fair.	我们在村里的集市上卖蛋糕。
+fair	n	展览会	0a960710cbc27d2c8dde2ebb	B1	We met three publishers at the book fair.	我们在书展上见到了三家出版商。
+force	n	力（物理）	ab8fc206c0051fd64cef91ff	B1	The force of gravity pulls the ball back toward the ground.	重力使球落向地面。
+force	n	武力	74fe649a8faf89d9051b35a0	B2	The two sides settled the dispute without using force.	双方没有动用武力就解决了争端。
+force	n	推动力	f3bf409aa35b09a71a098c78	B2	Local parents were the driving force behind the new library.	当地家长是促成新图书馆落成的主要力量。
+hold	v	举行，举办	27ae0f8a4da59eaa84e155bf	A2	We'll hold the meeting in the school hall.	我们将在学校礼堂开会。
+hold	v	容纳	662b43c19f578f75a2a0ed49	A2	How much water can this bottle hold?	这个瓶子能装多少水？
+hold	v	持有	f8ff67d16aa5df86a9230edb	B1	My sisters and I each hold shares in the family business.	我和姐妹们都持有家族企业的股份。
+hold	v	保持	b4c50b8d654d94930c0611f2	A2	Hold this position for ten seconds.	保持这个姿势十秒钟。
+matter	n	事情，议题	c558eb503d7f8ff9e75559c6	B1	I'd like to discuss a private matter with you.	我想跟你谈件私事。
+matter	n	问题，麻烦	4608f0a764d5e2c152db347b	A2	What's the matter with the printer?	打印机怎么了？
+matter	n	物质	ce87484d2589c4b64c52cbe5	B1	Air is a form of matter, even though we can't see it.	虽然我们看不见空气，但它也是物质的一种。
+mind	n	头脑，心思	c45d1a23f419de1b7b0f3d2a	B1	When I smell cinnamon, my grandmother's kitchen comes to mind.	一闻到肉桂味，我就想起奶奶家的厨房。
+mind	n	想法，主意	667789a8eb8960bdf6500a29	A2	I was going to stay home, but I changed my mind.	我本来打算待在家里，后来改了主意。
+mind	v	注意，留心	f81e25eb2b6cae6d29d216f2	A2	Mind your head as you go through the low doorway.	从这扇矮门过去时小心碰头。
+order	n	订单	502abe0f0113cd9242d75b16	A2	Can I cancel my order before it ships?	发货前我能取消订单吗？
+order	n	命令	0d5f7e0552cee06ae9ee3780	B1	The captain gave the order to leave the ship.	船长下令离船。
+order	n	秩序	c1bf3df3143792e93dcaf71b	B2	The referee stopped the game to restore order.	裁判暂停比赛以恢复秩序。
+order	v	订购	e6ddc1c439314552e54d0a1e	A2	I need to order a new charger for my laptop.	我得给笔记本电脑订个新充电器。
+order	v	点餐	d3c6658e1460e0f6688dc98e	A1	Are you ready to order, or do you need more time?	您现在要点餐吗，还是想再看看？
+order	v	命令	9e0899a92efce423e186b4cd	B2	Only a judge can order the company to release these records.	只有法官才有权命令这家公司公开这些记录。
+plant	n	工厂	d0d0ea088992a7593e49abb1	B1	My aunt works at a car plant near the river.	我姑姑在河边的一家汽车制造厂工作。
+plant	v	种植	bfdfb297a00f7a0e662d7797	A2	Let's plant tomatoes along the fence.	我们沿着篱笆种些番茄吧。
+plant	v	暗中放置	60edfe55d5cb3f284eac023f	B2	Did someone plant the stolen watch in his bag to make him look guilty?	有人把偷来的手表偷偷塞进他的包里，想嫁祸给他吗？
+power	n	权力，控制权	3b3c034adc256bef526ccd07	B1	Who has the power to close the school during a storm?	暴风雨期间，谁有权决定学校停课？
+power	n	力量，影响力	f29a5e7dfbca9d25c4b241fb	B1	I felt the power of music when the whole crowd began to sing.	全场一起唱起来时，我感受到了音乐的力量。
+power	n	电力，电源	5aa3f79332414bc733748c0e	A2	The power went out while I was cooking.	我正做饭时停电了。
+power	n	能力，本领	8eaedecb12d77c4afc7edb6b	B2	The stroke left him without the power of speech.	那次中风使他失去了说话的能力。
+power	n	动力	1541e5a1ecc046accfee6c6e	B1	The boat crossed the lake using only wind power.	这艘船只靠风力就驶过了湖面。
+power	n	强国	a8af6692b63b71e91044651b	B2	Trade helped the island nation become a major economic power.	贸易帮助这个岛国成为经济大国。
+power	v	为…提供动力	eb83218cab577297bd511292	B1	Two small batteries power the clock.	两节小电池给这个钟供电。
+state	n	状态	25e4257dec1ae7f48374f5f1	B1	The house was in a terrible state when we bought it.	我们买下这栋房子时，房子破旧不堪。
+state	n	国家	40ef8e2dfbeda7e805a90ea7	B2	The island became an independent state in 1960.	这个岛于1960年成为独立国家。
+state	v	陈述，说明	7c0a1298009fb8a1d4839dd0	B1	Please state your full name for the record.	请说出您的全名，以便记录。
+strength	n	长处，优势	3e3fc2e443f70efd3fbdd9b4	B1	Her greatest strength is explaining complex ideas in simple words.	她最大的长处是能用简单的话把复杂的概念讲清楚。
+strength	n	强度	4d18ec79f22af07f546c300a	B1	The bars on your phone show the strength of the signal.	手机上的格数表示信号强度。
+turn	v	转弯	acffc621e885c69160c0d1a1	A1	Turn right at the next light.	在下一个红绿灯处右转。
+turn	v	变成	f7a3c81fd3245a4f4bc390a6	A2	The leaves turn yellow in autumn.	秋天树叶会变黄。
+turn	v	翻动，翻转	3528966b43eedc10e169a70f	A2	Turn the card over to see the answer.	把卡片翻过来就能看到答案。
+turn	n	轮到的机会	6e057f09fbb749da7a1cfdd1	A2	It's your turn to roll the dice.	轮到你掷骰子了。

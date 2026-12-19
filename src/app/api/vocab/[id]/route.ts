@@ -1,6 +1,6 @@
 import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
-import { computeSM2, getDb, getTodayDateStr, incrementDailyLog, mapWordRow } from "@/lib/db";
+import { computeSM2, getDb, getStudyZone, getTodayDateStr, incrementDailyLog, mapWordRow } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
@@ -24,7 +24,8 @@ export async function GET(_req: NextRequest, context: { params: Promise<{ id: st
         "SELECT COUNT(*) n FROM study_days d,json_each(d.value,'$.records') r WHERE json_extract(r.value,'$.id')=?",
       )
       .get(Number(id));
-    return NextResponse.json({ word: mapWordRow(row), books, studyCount: Number(sessions?.n ?? 0) });
+    const studyZone = getStudyZone();
+    return NextResponse.json({ word: mapWordRow(row), books, studyZone, studyCount: Number(sessions?.n ?? 0) });
   });
 }
 

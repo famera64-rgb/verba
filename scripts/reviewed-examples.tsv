@@ -917,7 +917,7 @@ headline	n	大标题	e4c23ff7974069de689bee4d	B1	The headline caught my eye.	标
 health	n	健康	170a5fac6904f1473b4a12be	B1	We discussed mental health.	我们讨论了心理健康。	2000	1892
 hear	v	听到	1fda4aef36c20179acc943cd	A1	I can hear music.	我能听见音乐。	2000	722
 hearing	n	听觉	2be9db2d32244306a5f56fee	B1	My grandfather still has excellent hearing.	我爷爷的听觉依然很敏锐。	2000	46
-heart	n	心	b188007a631385bb74df4eac	A2	My heart beat faster.	我的心跳加快了。	2000	27
+heart	n	心，心脏	b188007a631385bb74df4eac	A2	My heart beat faster.	我的心跳加快了。	2000	27
 heat	n	热	18b9283fa552f45c9cd6fac4	A2	I can't stand the heat.	我受不了这酷热。	2000	418
 heavy	adj	重的	92061f11440872babaaa7a20	A1	My bag is heavy.	我的包很重。	2000	1034
 heel	n	脚后跟	1178534963cbf95820fa1e9c	A2	There's mud on your heel.	你脚后跟上有泥。	2000	28
@@ -2261,7 +2261,7 @@ shy	adj	羞怯的	0d1d7a789e79c7a3895115b8	A2	He was shy at school.	他上学时
 sign	n	符号	248fd809395c2fa423d56d5d	A2	What does the plus sign mean?	加号是什么意思？	2000	327
 significant	adj	重要的	917065c02f7ec0bf8aa89f2d	B1	She played a significant role in the talks.	她在谈判中发挥了重要作用。	2000	1241
 simplify	v	简单化	cfce5391cb9cd5c15e5a8063	B2	The new rules will simplify the process.	新规定会简化流程。	2000	1998
-sister	n	妹	5d7b0b34febf2cf80e4a2cdb	A1	My younger sister is nine.	我妹妹九岁。	2000	52
+sister	n	姐姐或妹妹	5d7b0b34febf2cf80e4a2cdb	A1	My younger sister is nine.	我妹妹九岁。	2000	52
 sorry	adj	遗憾的	6cc4e3faafa44fbd340205ed	A2	I'm sorry to hear that you're leaving.	听说你要走，我很遗憾。	2000	1111
 specific	adj	明确的	88ccc279bf014f8fd330d7a3	B2	Can you be more specific?	能说得更具体些吗？	2000	1238
 stream	n	小河	1f48290216e9d2d28468a2e0	A2	A stream runs through the farm.	一条小溪流过农场。	2000	389
@@ -2449,7 +2449,7 @@ state	n	州	0e9388b2f59a14105c80c2a7	A2	Which state do you live in?	你住在哪
 top	n	顶部	8f256ee61c7b13bdf05c8bbd	A2	We reached the top by noon.	我们中午前到了山顶。	batch-01	135
 concern	n	关心	0e24ffe28f129f476b003568	A2	She showed genuine concern for my family.	她真心关心我的家人。	batch-01	136
 since	prep	自……以后	2f50729428cc12aa1b7d3e8c	A2	I've lived here since May.	我从五月起就住在这里。	batch-01	137
-parent	n	父母	5fb025ca543ee6203b1a7dd1	A2	Each child must bring a parent.	每个孩子都得有一位家长陪同。	batch-01	138
+parent	n	父亲或母亲，家长	5fb025ca543ee6203b1a7dd1	A2	Each child must bring a parent.	每个孩子都得有一位家长陪同。	batch-01	138
 within	prep	在……之内	d7d5bcac614c15db40060109	A2	We'll reply within two days.	我们会在两天内回复。	batch-01	139
 sense	v	感觉	91d19ede6e12677a1dd44b7a	B1	I could sense her disappointment.	我能感觉到她的失望。	batch-01	140
 basically	adv	基本上	25ea8bb04195d2dbd212d473	B1	The two designs are basically the same.	这两种设计基本一样。	batch-01	141
@@ -3132,7 +3132,7 @@ profile	n	个人资料	7f3a98c4dc8f2d715c001100	A2	You can edit your profile her
 crack	n	裂缝	7e9896272af7ea7c7ed5e5ce	A2	There's a crack in the glass.	玻璃上有道裂缝。	batch-01	818
 numerous	adj	很多的	078861b8ef25481df88046a8	B1	We received numerous requests.	我们收到了很多请求。	batch-01	819
 symptom	n	症状	3fea972fede596d9737215a3	B1	What was the first symptom?	最初的症状是什么？	batch-01	820
-virtually	adv	事实上	746d27ed4fd7f8f951020f38	B1	She virtually runs the whole department.	事实上，整个部门几乎都由她管理。	batch-01	821
+virtually	adv	几乎，实际上	746d27ed4fd7f8f951020f38	B1	She virtually runs the whole department.	事实上，整个部门几乎都由她管理。	batch-01	821
 era	n	时代	f4993d0c000867a6362accb1	B1	This marks the end of an era.	这标志着一个时代的结束。	batch-01	822
 coverage	n	覆盖的范围	3560bcf196444458d80f09d3	B1	Mobile coverage is poor here.	这里的移动信号覆盖很差。	batch-01	823
 tension	n	紧张	1d8a36be9b4a719b6f635815	B1	Her joke eased the tension.	她的笑话缓和了紧张气氛。	batch-01	824
@@ -3447,7 +3447,7 @@ humor	n	幽默	26a50589c33909719e0e0792	A2	His humor helped us relax.	他的幽�
 indication	n	迹象	80b5b497ebb6e35bd17f2546	B1	The smell was the first indication of trouble.	这股气味是出问题的第一个迹象。	batch-01	1133
 wise	adj	明智的	24e80d65a7290fb7f0a408aa	A2	It's wise to book ahead.	提前预订是明智的。	batch-01	1134
 neglect	v	疏忽	4b649379bc116de3b7dca9cb	A2	Don't neglect your studies.	别荒废学业。	batch-01	1135
-compose	v	写作	508b0c612da8ef9df5ce2489	A2	She likes to compose music.	她喜欢作曲。	batch-01	1136
+compose	v	创作（乐曲、文章等）	508b0c612da8ef9df5ce2489	A2	She likes to compose music.	她喜欢作曲。	batch-01	1136
 jail	n	监牢	e0dc93276290106c995d2a12	A2	He wrote letters from jail.	他从监狱里寄出了几封信。	batch-01	1137
 shelter	n	庇护所	6cb6ee10a80daee44c4b5b50	A2	We found an animal shelter nearby.	我们在附近找到了一家动物收容所。	batch-01	1138
 mere	adj	仅仅的	0ae6ffecd17043baa2566126	B1	The journey took a mere ten minutes.	旅程只花了十分钟。	batch-01	1139
@@ -3855,7 +3855,7 @@ container	n	容器	b4e4072b7647d639c7737ce2	A2	Use a clean container.	用一个�
 continent	n	大陆	3206c31506d17ae52ba4561b	A2	Asia is the largest continent.	亚洲是最大的洲。	batch-01	1541
 convenience	n	方便	f5794e611c458a84a453c30f	A2	We chose the hotel for convenience.	我们图方便选了这家酒店。	batch-01	1542
 convey	v	传达	96f7d9510911c0616388d88f	B1	Words alone cannot convey my gratitude.	单靠语言无法表达我的感激之情。	batch-01	1543
-cure	v	治疗	7f9f5b087e5afdf98635a28d	A2	Can this treatment cure the disease?	这种疗法能治愈这种病吗？	batch-01	1544
+cure	v	治愈（疾病）	7f9f5b087e5afdf98635a28d	A2	Can this treatment cure the disease?	这种疗法能治愈这种病吗？	batch-01	1544
 cushion	n	垫子	76dc301ef7811c1ecb0ea29e	A2	She put a cushion behind her back.	她在背后放了一个靠垫。	batch-01	1545
 decorate	v	装饰	64bfb05b003483e879d522f5	A2	Let's decorate the cake.	我们来装饰蛋糕吧。	batch-01	1546
 delicate	adj	微妙的	187fd14eefb65215d6d5a505	B1	The issue requires a delicate balance.	这个问题需要微妙的平衡。	batch-01	1547
@@ -4481,7 +4481,7 @@ wrestle	v	摔跤	e7c5fe3ee720b4b436e271db	A2	They learnt to wrestle at school.	�
 addicted	adj	沉溺于……的	4bad42c6616341708edfa018	A2	He's addicted to video games.	他沉迷于电子游戏。	batch-02	167
 admirable	adj	可钦佩的	3f9143d30443f5888be7029e	B1	Her honesty is admirable.	她的诚实令人钦佩。	batch-02	168
 adolescence	n	青春期	d0c64668e860de753175bfc1	B1	Friendships often change during adolescence.	青春期的友谊常常会发生变化。	batch-02	169
-aids	n	爱滋病(获得性免疫缺陷综合征)	a55de78af0e10d790043c041	B1	The exhibition traces the history of AIDS research.	展览回顾了艾滋病研究的历史。	batch-02	170
+aids	n	艾滋病（AIDS）	a55de78af0e10d790043c041	B1	The exhibition traces the history of AIDS research.	展览回顾了艾滋病研究的历史。	batch-02	170
 alley	n	巷	04ccdf10e24bbc798300c0c4	A2	We walked down a narrow alley.	我们沿着一条窄巷走。	batch-02	171
 amusement	n	娱乐	8345cb89fc1b65d8396143fb	A2	The children put on a show for our amusement.	孩子们给我们演了个节目逗乐。	batch-02	172
 astronomer	n	天文学家	fd3045c3eac49bbd37607a5f	A2	An astronomer spotted the comet.	一位天文学家发现了那颗彗星。	batch-02	173
@@ -12161,7 +12161,7 @@ crescendo	n	声音渐强	18c10a9b173c19bd130e8948	B2	The music rose to a crescen
 crest	n	冠	848fcae5b6c3b226944b0ca5	B2	The bird raised its crest.	鸟竖起了冠羽。	batch-05	1847
 crestfallen	adj	垂头丧气的	f100ccd5b81bb0812412fa41	B2	He looked crestfallen after the defeat.	落败后他垂头丧气。	batch-05	1848
 cringe	v	畏缩	9a5bcee1de803c3b2de831ff	B2	The thunder made the puppy cringe.	雷声吓得小狗缩作一团。	batch-05	1849
-cringing	adj	畏缩的，卑躬屈膝的	e821c597c2a736d688eb089e	B2	His cringing manner made us uncomfortable.	他卑躬屈膝的样子让我们不自在。	batch-05	1850
+cringing	adj	卑躬屈膝的	e821c597c2a736d688eb089e	B2	His cringing manner made us uncomfortable.	他卑躬屈膝的样子让我们不自在。	batch-05	1850
 crinkle	n	皱	562ee12aadf754c275ff0e73	B2	A tiny crinkle appeared beside her eye.	她眼角出现了一道细纹。	batch-05	1851
 croak	n	呱呱叫声	3754de670470ff14dc799124	B2	A frog's croak broke the quiet.	青蛙呱的一声打破了寂静。	batch-05	1852
 crochet	n	钩针编织品	22cf05555bd91c7dbaf39ba1	B2	The tablecloth was edged with crochet.	桌布镶着钩针花边。	batch-05	1853

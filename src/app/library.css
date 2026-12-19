@@ -3,7 +3,6 @@
 .vb-batch,
 .vb-next-actions,
 .vb-book-ops,
-.vb-book-tags,
 .vb-totals {
   display: flex;
   align-items: center;
@@ -36,7 +35,6 @@
 .vb-settings-card p,
 .vb-book small,
 .vb-shelf h2 small,
-.vb-word-record,
 .vb-add-preview,
 .vb-totals {
   color: var(--ink-secondary);
@@ -291,7 +289,6 @@
 .vb-library > div:first-child,
 .vb-batch,
 .vb-library-empty,
-.vb-word-record,
 .vb-add-preview {
   padding: 16px;
   border-radius: 16px;
@@ -346,30 +343,6 @@
   gap: 5px;
   margin-top: 8px;
   overflow-wrap: anywhere;
-}
-.vb-word-record {
-  display: grid;
-  gap: 12px;
-  margin: 18px 0;
-  background: #f7faf9;
-}
-.vb-record-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  font-size: 12px;
-}
-.vb-record-grid strong {
-  display: block;
-  color: var(--ink-primary);
-  font-size: 14px;
-  font-variant-numeric: tabular-nums;
-}
-.vb-book-tags span {
-  background: #e1f2e9;
-  color: #176343;
-  padding: 4px 9px;
-  border-radius: 9px;
 }
 .vb-next-actions,
 .vb-totals {

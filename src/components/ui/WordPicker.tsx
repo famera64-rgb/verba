@@ -1,4 +1,5 @@
 "use client";
+import { coreGloss } from "@/components/TeachingGloss";
 
 import { useId, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -98,8 +99,8 @@ export function WordPicker({
                     key={w.id}
                     type="button"
                     aria-pressed={picked}
-                    aria-label={w.word + " · " + w.meaningZh}
-                    data-tip={w.meaningZh}
+                    aria-label={w.word + " · " + coreGloss(w)}
+                    data-tip={coreGloss(w)}
                     disabled={!picked && selection.length >= max}
                     className={
                       "filter-pill vb-word" + (picked ? " active" : "")

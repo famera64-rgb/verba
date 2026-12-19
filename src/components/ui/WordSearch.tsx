@@ -1,4 +1,5 @@
 "use client";
+import { coreGloss } from "@/components/TeachingGloss";
 
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -292,7 +293,7 @@ export function WordSearch({ candidates, selection, max, change }: Props) {
                   onClick={() => add(entry)}
                 >
                   <strong>{entry.word}</strong>
-                  <span>{entry.meaningZh}</span>
+                  <span>{coreGloss(entry)}</span>
                   {selected ? <Check size={15} /> : <Plus size={15} />}
                 </button>
               );

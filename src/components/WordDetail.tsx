@@ -1,4 +1,5 @@
 "use client";
+import { TeachingGloss, coreGloss } from "./TeachingGloss";
 import React, {useEffect, useId, useRef, useState} from "react";
 import {AnimatePresence, motion, useReducedMotion} from "framer-motion";
 import {ChevronDown, Ellipsis, Loader2, Sparkles, Square, Trash2, Volume2, X} from "lucide-react";
@@ -43,7 +44,7 @@ export function ExamplePlay({ text, accent, rate, children, label }: { children?
   );
 }
 
-export function highlightWordInSentence(sentence: string, targetWord: string): React.ReactNode {
+export function highlightWordInSentence(sentence: string, targetWord: string, plain = false): React.ReactNode {
   const clean = targetWord.trim();
   if (clean.length < 2 && !/^[ai]$/i.test(clean)) return sentence;
   const escaped = clean.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -69,7 +70,7 @@ export function highlightWordInSentence(sentence: string, targetWord: string): R
     parts.push(
       <mark
         key={`${match.index}-${match[0]}`}
-        style={{
+        style={plain ? undefined : {
           background: "var(--accent-soft)",
           color: "var(--accent-text)",
           fontWeight: 750,
@@ -109,20 +110,72 @@ function Sentence({example,word,accent,rate,children}:{example:WordExample|Publi
   </article>;
 }
 
-function RelationRow({item,accent,rate}:{item:Relation} & Pick<Props,"accent"|"rate">){
-  const text=item.target??item.phrase;
+const categories = [
+  {name:"动词", labels:["过去式","过去分词","三单","现在分词"]},
+  {name:"名词", labels:["复数"]},
+  {name:"比较", labels:["比较级","最高级"]},
+];
+
+function difference(base:string, form:string) {
+  let start=0, tail=0;
+  const limit=Math.min(base.length,form.length);
+  while(start<limit && form[start]===base[start]) start++;
+  while(tail<limit-start && form.at(-1-tail)===base.at(-1-tail)) tail++;
+  const end=form.length-tail;
+  return <>{form.slice(0,start)}<em>{form.slice(start,end)}</em>{form.slice(end)}</>;
+}
+
+function WordForms({word,items,accent,rate}:{
+  word:string; items:{label:string;form:string}[]; accent:"en-US"|"en-GB";rate:number;
+}) {
+  const [selected,setSelected]=useState("");
+  const options=categories.filter(c=>items.some(f=>c.labels.includes(f.label)));
+  const current=options.find(c=>c.name===selected)??options[0];
+  if(!current)return null;
+  const forms=current.labels.flatMap(label=>items.filter(f=>f.label===label));
+  const secondary=({label}:{label:string})=>label==="三单"||label==="现在分词";
+  const main=[{label:current.name==="名词"?"单数":"原形",form:word},...forms.filter(f=>!secondary(f))];
+  const extra=forms.filter(secondary);
+  function node({label,form}:typeof items[number]){
+    return <div key={label+form} className="vb-form-node">
+      <ExamplePlay text={form} accent={accent} rate={rate} label={"朗读 "+form}>
+        <small>{label==="三单"?"第三人称单数":label}</small>
+        <strong lang="en">{difference(word,form)}</strong>
+      </ExamplePlay>
+    </div>;
+  }
+  return <section className="vb-forms">
+    <div className="vb-extra-heading"><h3>词形变化</h3>
+      {options.length>1 && <div className="vb-form-switch">
+        {options.map(c=><button type="button" key={c.name} aria-pressed={current===c}
+          onClick={()=>setSelected(c.name)}>{c.name}</button>)}
+      </div>}
+    </div>
+    <div key={current.name} className="vb-form-body">
+      <div className="vb-form-chain" data-long={main.some(f=>f.form.length>10)}>{main.map(node)}</div>
+      {!!extra.length && <div className="vb-form-extra">{extra.map(node)}</div>}
+    </div>
+  </section>;
+}
+
+function RelationRow({text,translation,note,word,accent,rate}:{
+  text:string; translation?:string|null; note?:string|null;
+} & Pick<Props,"word"|"accent"|"rate">){
   return <div className="vb-relation">
-    <small>{{synonym:"近义词",antonym:"反义词",collocation:"常用搭配"}[item.kind]}</small>
     <div>
-      <strong data-word-lookup="true" lang="en">{text}</strong>
-      <span>{item.phraseZh??item.targetGloss}</span>
-      {item.note&&<small>{item.note}</small>}
+      <strong data-word-lookup="true" lang="en">{highlightWordInSentence(text,word.word,true)}</strong>
+      {translation && <span>{translation}</span>}
+      {note && <small>{note}</small>}
     </div>
     <ExamplePlay text={text} accent={accent} rate={rate} label={"朗读 "+text}/>
   </div>;
 }
 
+const relationLabels={collocation:"常用搭配",synonym:"近义词",antonym:"反义词"} as const;
+
 function ExtraStudy({word,forms,translations,translating,translate,accent,rate,reference}:Props & {reference:ReturnType<typeof useReference>}){
+  const formsRef=useRef<HTMLDivElement>(null);
+  const voice={word,accent,rate};
   const [expanded,setExpanded]=useState(false);
   const reduced=useReducedMotion();
   const groups=reference?.senses.map(sense=>({...sense,items:reference.relations.filter(r=>r.senseId===sense.senseId)}))
@@ -134,19 +187,52 @@ function ExtraStudy({word,forms,translations,translating,translate,accent,rate,r
   const translation=(phrase:string)=>translations[phrase]||seedPhraseZh(phrase);
   const missing=collocations.filter(c=>!/[\u4e00-\u9fa5]/.test(c)&&!translation(c));
   const approved=reference?.content;
+  const otherPhrases=approved?.phrases.filter(p=>distinct(p) &&
+    !word.collocations.some(c=>c.split("（")[0].trim().toLowerCase()===p.toLowerCase()))??[];
   const content=approved && {...approved,synonyms:approved.synonyms.filter(distinct),
-    antonyms:approved.antonyms.filter(distinct),phrases:approved.phrases.filter(distinct)};
+    antonyms:approved.antonyms.filter(distinct),phrases:[]};
   const prior=reference?.prior!==word.meaningZh && reference?.prior!==word.originalMeaningZh ? reference?.prior : undefined;
   const hasExtras=reference?.relations.length || prior || word.synonyms.length || word.collocations.length || forms?.derivatives.length ||
     forms?.inflections.length || word.meaningEn || word.dictionaryEn || word.originalMeaningZh || content?.definition ||
-    content?.synonyms.length || content?.antonyms.length || content?.phrases.length;
+    content?.synonyms.length || content?.antonyms.length || otherPhrases.length;
   return <div className="vb-word-extras">
-    {!!collocations.length && <section>
-      <h4>常用搭配</h4>
-      {collocations.map(c=><button key={c} type="button" className="vb-detail-row"
-        onClick={()=>speakEnglish(c.replace(/（.*）/,""),{accent})}>
-        <strong>{c}</strong><span>{translating[c]?"查义中…":translation(c)}</span><Volume2 size={14}/>
-      </button>)}
+    {!!groups.length&&<div>
+      <div className="vb-extra-heading">
+        <h3>{groups.every(g=>g.items.every(i=>i.kind==="collocation"))?"常用搭配":"搭配与辨析"}</h3>
+        {!!forms?.inflections.length && <button type="button" className="btn btn-ghost btn-sm" onClick={()=>{
+          formsRef.current?.focus({preventScroll:true});
+          formsRef.current?.scrollIntoView({block:"start",behavior:reduced?"auto":"smooth"});
+        }}>看词形 <ChevronDown size={14}/></button>}
+      </div>
+      <AnimatePresence initial={false}>
+        {groups.slice(0,expanded?undefined:3).map((sense,index)=><motion.section key={sense.senseId}
+          initial={{height:0,opacity:0}} animate={{height:"auto",opacity:1}} exit={{height:0,opacity:0}}
+          transition={{duration:reduced?0:0.2}} style={{overflow:"hidden"}}>
+          <div className="vb-relation-group">
+            <h4><span>{String(index+1).padStart(2,"0")}</span> {sense.pos}. {sense.gloss}</h4>
+            {(Object.keys(relationLabels) as Relation["kind"][]).map(kind=>{
+              const items=sense.items.filter(item=>item.kind===kind);
+              if(!items.length)return null;
+              return <React.Fragment key={kind}>
+                {(kind!=="collocation"||items.length!==sense.items.length)&&<h5>{relationLabels[kind]}</h5>}
+                {items.map(item=><RelationRow key={(item.target??item.phrase)+item.targetGloss}
+                  {...voice} text={item.target??item.phrase} translation={item.phraseZh??item.targetGloss} note={item.note}/>)}
+              </React.Fragment>;
+            })}
+          </div>
+        </motion.section>)}
+      </AnimatePresence>
+      {groups.length>3&&<button type="button" className="btn btn-ghost btn-sm" aria-expanded={expanded}
+        onClick={()=>setExpanded(!expanded)}>{expanded?"收起其他词义":"查看其他词义（"+(groups.length-3)+"）"}<ChevronDown size={14}/></button>}
+    </div>}
+    {!!forms?.inflections.length && <div ref={formsRef} tabIndex={-1} className="vb-form-anchor">
+      <WordForms word={word.word} items={forms.inflections} accent={accent} rate={rate}/>
+    </div>}
+    {!!(collocations.length || otherPhrases.length) && <section>
+      <h4>{groups.length?"其他搭配":"常用搭配"}</h4>
+      {collocations.map(c=><RelationRow key={c} {...voice} text={c.replace(/（.*）/,"")}
+        translation={translating[c]?"查义中…":translation(c)||c.match(/（(.*)）/)?.[1]}/> )}
+      {otherPhrases.map(c=><RelationRow key={"ref-"+c} {...voice} text={c} translation={translation(c)}/>)}
       {!!missing.length && <button type="button" className="btn btn-ghost btn-sm"
         disabled={missing.some(c=>translating[c])} onClick={()=>missing.forEach(translate)}>AI 补全搭配释义 · 消耗额度</button>}
     </section>}
@@ -154,26 +240,10 @@ function ExtraStudy({word,forms,translations,translating,translate,accent,rate,r
       <div className="vb-detail-chips">{synonyms.map(s=><button className="btn btn-secondary btn-sm"
         type="button" key={s} onClick={()=>speakEnglish(s,{accent})}>{s}</button>)}</div>
     </section>}
-    {!!groups.length&&<div>
-      <AnimatePresence initial={false}>
-        {groups.slice(0,expanded?undefined:3).map(sense=><motion.section key={sense.senseId}
-          initial={{height:0,opacity:0}} animate={{height:"auto",opacity:1}} exit={{height:0,opacity:0}}
-          transition={{duration:reduced?0:0.2}} style={{overflow:"hidden"}}>
-          <h4>{sense.pos}. {sense.gloss}</h4>
-          {sense.items.map(item=><RelationRow key={item.kind+(item.target??item.phrase)+item.targetGloss}
-            item={item} accent={accent} rate={rate}/>)}
-        </motion.section>)}
-      </AnimatePresence>
-      {groups.length>3&&<button type="button" className="btn btn-ghost btn-sm" aria-expanded={expanded}
-        onClick={()=>setExpanded(!expanded)}>{expanded?"收起其他词义":"查看其他词义（"+(groups.length-3)+"）"}<ChevronDown size={14}/></button>}
-    </div>}
     <WordReference word={word} content={content} accent={accent}/>
-    {!!(forms?.inflections.length || forms?.derivatives.length) && <details open>
-      <summary>词形与派生</summary>
-      {forms?.inflections.map(f=><button type="button" className="vb-detail-row" key={f.label+f.form}
-        onClick={()=>speakEnglish(f.form,{accent})}><strong>{f.form}</strong><span>{f.label}</span><Volume2 size={14}/></button>)}
-      {forms?.derivatives.map(f=><button type="button" className="vb-detail-row" key={f.pos+f.word}
-        onClick={()=>speakEnglish(f.word,{accent})}><strong>{f.word}</strong><span>{f.pos} {f.meaningZh}</span><Volume2 size={14}/></button>)}
+    {!!forms?.derivatives.length && <details open>
+      <summary>派生词</summary>
+      {forms.derivatives.map(f=><RelationRow key={f.pos+f.word} {...voice} text={f.word} translation={f.pos+" "+f.meaningZh}/>)}
     </details>}
     {word.dictionaryEn && <details><summary>词典原文（可能是其他词义）</summary><p data-word-lookup="true">{word.dictionaryEn}</p></details>}
     {word.meaningEn && <details><summary>英文释义</summary><p data-word-lookup="true">{word.meaningEn}</p></details>}
@@ -188,6 +258,13 @@ export function WordDetail(props:Props){
   const id=useId();
   const reduced=useReducedMotion();
   const [tab,setTab]=useState(0);
+  const [compact,setCompact]=useState(false);
+  const scroller=useRef<HTMLDivElement>(null);
+  function switchTab(index:number){
+    if (index === tab) return;
+    if (scroller.current) scroller.current.scrollTop=0;
+    setTab(index);
+  }
   const [more,setMore]=useState(false);
   const panel=useRef<HTMLElement>(null);
   const reference=useReference(word.word);
@@ -254,32 +331,44 @@ export function WordDetail(props:Props){
           e.preventDefault();buttons[0]?.focus();
         }
       }}>
-      <div className="vb-detail-scroll">
-        <header>
+      <div className="vb-detail-scroll" ref={scroller} data-compact={compact}
+        onScroll={e=>setCompact(e.currentTarget.scrollTop>52)}>
           <div className="vb-detail-title">
-            <h2 id={id+"-word"}>{word.word}</h2>
-            <span className="tag">{word.cefrLevels?.join(" / ")||"未分级"}</span>
-            <span className="tag tag-accent">{props.status}</span>
+            <h2 id={id+"-word"} title={word.word} style={{"--letters":Math.max(1,word.word.length)} as React.CSSProperties}>{word.word}</h2>
+            {compact && <ExamplePlay text={word.word} accent={accent} rate={rate} label={"朗读 "+word.word}>
+              <Phonetic value={(accent==="en-US"?word.ipa?.us:word.ipa?.uk)||word.phonetic}/>
+            </ExamplePlay>}
             <button type="button" className="btn btn-ghost btn-icon" aria-label="关闭单词详情" onClick={close}><X size={19}/></button>
           </div>
+        <header>
           <div className="vb-detail-chips vb-large-ipa">
             <ExamplePlay text={word.word} accent="en-GB" rate={rate}>英 <Phonetic value={word.ipa?.uk}/></ExamplePlay>
             <ExamplePlay text={word.word} accent="en-US" rate={rate}>美 <Phonetic value={word.ipa?.us}/></ExamplePlay>
             {!(accent==="en-US"?word.ipa?.us:word.ipa?.uk)&&<Phonetic value={word.phonetic}/>}
+            <div className="vb-detail-badges">
+            <span className="tag">{word.cefrLevels?.join(" / ")||"未分级"}</span>
+            <span className="tag tag-accent">{props.status}</span>
+            </div>
           </div>
           <div className="vb-detail-gloss">
-            {!/^[a-z]+\./i.test(word.meaningZh)&&<small>{word.partOfSpeech} </small>}
-            {word.meaningZh}
+            {coreGloss(word).split(/；(?=[a-z]+\.)/i).map((line,i)=>{
+              const pos=line.match(/^([a-z]+\.(?:\/[a-z]+\.)*)\s*/i);
+              return <div className="vb-gloss-line" key={i}>
+                {(pos||!i&&word.partOfSpeech)&&<i>{pos?.[1]??word.partOfSpeech}</i>}
+                <span>{line.slice(pos?.[0].length??0)}</span>
+              </div>;
+            })}
+            <TeachingGloss entry={word} extraOnly/>
           </div>
           <WordNote word={word.word}/>
         </header>
         <div className="vb-detail-tabs" role="tablist" aria-label="单词详情">
           {tabs.map((label,i)=><button key={label} id={id+i} type="button" role="tab"
             aria-controls={id+"-content"} aria-selected={tab===i} tabIndex={tab===i?0:-1}
-            onClick={()=>setTab(i)} onKeyDown={e=>{
+            onClick={()=>switchTab(i)} onKeyDown={e=>{
               const next=({ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3,Home:0,End:2} as Record<string,number>)[e.key];
               if(next===undefined)return;
-              e.preventDefault();e.stopPropagation();setTab(next);document.getElementById(id+next)?.focus();
+              e.preventDefault();e.stopPropagation();switchTab(next);document.getElementById(id+next)?.focus();
             }}>
             {label}{tab===i&&<motion.span layoutId={id+"-line"} transition={timing}/>}
           </button>)}
@@ -303,7 +392,7 @@ export function WordDetail(props:Props){
                         {groups.length>1&&<div className="vb-sense-label">{pos&&<small>{pos}.</small>} {gloss}{definition && <small lang="en"> · {definition}</small>}</div>}
                         {published.map(e=><div key={e.en}>
                           <div className="vb-example-context">
-                            {groups.length===1&&word.meaningZh!==pos+". "+gloss&&<strong>{pos}. {gloss}</strong>}
+                            {groups.length===1&&coreGloss(word)!==pos+". "+gloss&&<strong>{pos}. {gloss}</strong>}
                             <small>{e.context}</small>
                           </div>
                           <Sentence example={e} {...sentence}/>
@@ -334,8 +423,8 @@ export function WordDetail(props:Props){
               </>}
               {tab===1&&<ExtraStudy {...props} reference={reference}/>}
               {tab===2&&<>
-                {word.topic&&<p className="vb-detail-topic">{word.topic}</p>}
                 <WordRecord word={word} current={props.book} changed={props.changed}/>
+                {word.topic&&<p className="vb-detail-topic">主题 · {word.topic}</p>}
               </>}
             </motion.div>
           </AnimatePresence>

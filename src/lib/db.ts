@@ -56,9 +56,13 @@ export function currentOwner() {
   return uid;
 }
 
-export function getTodayDateStr() {
+export function getStudyZone() {
   const zone = getDb().prepare("SELECT value FROM settings WHERE key='study_zone'").get()?.value;
-  return new Intl.DateTimeFormat("sv-SE", {timeZone: String(zone || "Asia/Shanghai")}).format(new Date());
+  return String(zone || "Asia/Shanghai");
+}
+
+export function getTodayDateStr() {
+  return new Intl.DateTimeFormat("sv-SE", {timeZone: getStudyZone()}).format(new Date());
 }
 
 export const DEFAULT_PROVIDERS: Record<string, ProviderConfig> = {
