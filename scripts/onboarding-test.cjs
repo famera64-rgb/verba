@@ -49,6 +49,32 @@ async function run(){
  assert.equal(entry.status,200)
  const html=await entry.text()
  assert(html.includes("connect-src 'self'")&&!html.includes('V-DEMO-01'))
+ // Run the generated questionnaire's pure renderers against the current catalog.
+ const script=html.split('<script>')[1].split('</script>')[0]
+ const setup=script.slice(script.indexOf('const $=selector'),script.indexOf('function backdrop()'))
+ const questionnaire=new Function('draft','matchMedia','location','sessionStorage','document',
+   setup+';return {state,ability,goals,plan,currentBook,counts,tests}')
+ const render=draft=>questionnaire(draft,()=>({matches:true}),{pathname:'/welcome',search:''},
+   {getItem:()=>JSON.stringify(draft)},{querySelector:()=>null})
+ const ui=render({name:'Alex',goal:'daily',level:'A2',count:10})
+ assert.equal((ui.ability().match(/class="facet"/g)||[]).length,6)
+ assert.equal((ui.goals().match(/class="scene"/g)||[]).length,3)
+ assert.equal(ui.currentBook().tag,'spoken')
+ assert(ui.plan().includes('73 天')&&!ui.plan().includes('不创建真实账号'))
+ ui.state.goal='general'
+ assert.equal(ui.currentBook().tag,'ngsl')
+ assert(ui.plan().includes('281 天'))
+ ui.state.goal='exam'
+ for(const exam of Object.keys(ui.tests)){
+   ui.state.exam=exam
+   assert.equal(ui.currentBook().tag,exam)
+ }
+ const sizes=load('src/lib/ecdict').catalogCounts()
+ for(const [tag,n] of Object.entries(ui.counts))assert.equal(sizes[tag],n,tag)
+ const oldDraft=render({page:'plan',goal:'read',level:'B2'})
+ assert.equal(oldDraft.state.goal,'general')
+ assert.equal(oldDraft.currentBook().tag,'nawl')
+ assert.equal(render({goal:'work',book:'cet4'}).currentBook().tag,'cet4')
  const ticket=entry.cookies.get('verba_start').value
  assert(entry.cookies.get('verba_start').httpOnly)
  const guest=await welcome.GET(new NextRequest('http://localhost/welcome?sample=1'))

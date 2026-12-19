@@ -1,14 +1,34 @@
 // Real account actions are compiled only into /welcome. The offline demo has no network access.
 let pending=false
 function accountForm(recovery=false,username=''){
+ const previousHeight=panel.open?$('.panel').offsetHeight:0
+ const title=recovery?'找回账号':'欢迎回来'
  const fields=recovery?'<label>一次性恢复码<input required name="code" autocomplete="off" maxlength="80"></label>':
    '<label>Verba ID 或原有账号<input required name="username" autocomplete="username" maxlength="24" value="'+safe(username)+'"></label>'
- open(recovery?'找回账号':'很高兴再次见面','<form class="authBox">'+emblem+fields+
-  '<label>'+(recovery?'新密码 · 8–128 位':'密码')+'<input type="password" name="password" required autocomplete="'+(recovery?'new-password':'current-password')+'" maxlength="'+(recovery?128:256)+'"></label>'+
-  (recovery?'<label>确认新密码<input type="password" name="again" required autocomplete="new-password"></label><p>恢复后原来的登录和恢复码会失效。</p>':'')+
-  '<p role="alert"></p><button class="primary" type="submit">'+(recovery?'重设密码':'登录')+'</button>'+
+ function password(label,name){
+   return '<div class="secretField"><label for="'+name+'">'+label+'</label><div class="pwd"><input id="'+name+'" type="password" name="'+name+'" required autocomplete="'+(recovery?'new-password':'current-password')+'" maxlength="'+(recovery?128:256)+'" '+(recovery?'minlength="8"':'')+'><button type="button" class="peek" aria-label="显示'+label+'" aria-controls="'+name+'">@i(Eye)</button></div></div>'
+ }
+ open(title,'<form class="authBox signBody">'+emblem+'<h3 aria-hidden="true">'+title+'</h3><p>'+(recovery?'使用保存的恢复码重新设置密码':'继续你的英语学习之旅')+'</p>'+fields+
+  password(recovery?'新密码 · 8–128 位':'密码','password')+
+  (recovery?password('确认新密码','again')+'<p>恢复后原来的登录和恢复码会失效。</p>':'')+
+  '<p role="alert"></p><button class="primary" type="submit">'+(recovery?'重设密码':'登录')+' @i(ArrowRight)</button>'+
   button(recovery?'login':'recover',recovery?'返回登录':'使用恢复码')+'</form>')
  const form=$('.authBox')
+ for(const eye of form.querySelectorAll('.peek')){
+   eye.onclick=()=>{
+     const field=eye.previousElementSibling
+     const reveal=field.type==='password'
+     field.type=reveal?'text':'password'
+     eye.innerHTML=reveal?'@i(EyeOff)':'@i(Eye)'
+     eye.setAttribute('aria-label',(reveal?'隐藏':'显示')+field.labels[0].textContent)
+   }
+ }
+ if(!reduced.matches){
+   const area=$('.panel')
+   if(previousHeight)area.animate([{height:previousHeight+'px'},{height:area.offsetHeight+'px'}],{duration:280,easing:'cubic-bezier(.2,.7,.2,1)'})
+   all('.signBody>label,.secretField,.signBody>.primary,.signBody>.quiet').forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:230,delay:80+i*36,fill:'backwards'}))
+ }
+ form.elements.namedItem(username?'password':recovery?'code':'username').focus({preventScroll:true})
  form.onsubmit=e=>{
   e.preventDefault()
   const body=Object.fromEntries(new FormData(form))
@@ -23,7 +43,7 @@ async function send(action,body){
  const msg=panel.open?$('.authBox [role=alert]'):$('#stage .notice')
  const original=submit.innerHTML
  submit.disabled=true
- submit.textContent=action==='onboard'?'正在准备词书…':'请稍候…'
+ submit.innerHTML='<span class="waitingV" aria-hidden="true"></span>'+(action==='onboard'?'正在准备词书…':action==='recover'?'正在重设…':'正在登录…')
  msg.textContent=''
  try{
   const response=await fetch('/api/auth/'+action,{method:'POST',headers:{'Content-Type':'application/json','X-Verba-Form':'1'},body:JSON.stringify(body)})
@@ -36,6 +56,10 @@ async function send(action,body){
    accountForm(false,result.username)
    $('.authBox [role=alert]').textContent='密码已重设，请使用下方账号登录。'
    return
+  }
+  if(action==='login'&&!reduced.matches){
+    panel.classList.add('arriving')
+    await new Promise(resolve=>setTimeout(resolve,280))
   }
   try{
    sessionStorage.removeItem(cacheKey)
@@ -88,6 +112,6 @@ if(typeof BroadcastChannel!=='undefined'){
  accountEvents.onmessage=()=>location.replace('/')
 }
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
-if(!stages.includes(state.page)||state.created||state.guest||(!validName(state.name)&&stages.indexOf(state.page)>1))state=fresh()
+if((['pace','plan'].includes(state.page)&&(!picker.some(row=>row[0]===state.goal)||(state.goal==='exam'&&!Object.hasOwn(tests,state.exam))))||!stages.includes(state.page)||state.created||state.guest||(!validName(state.name)&&stages.indexOf(state.page)>1))state=fresh()
 render()
 try{if(state.page==='welcome'&&localStorage.getItem('verba:known'))accountForm()}catch{}
