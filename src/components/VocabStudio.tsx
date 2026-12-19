@@ -29,6 +29,8 @@ import {
   Volume2,
   X,
 } from "lucide-react";
+import type { StudySync } from "./StudySync";
+import { maxPending, remaining } from "@/lib/study-outbox";
 import { apiFetch } from "@/lib/api";
 import { preloadEnglish, speakEnglish, stopSpeaking } from "@/lib/speech";
 import type { VocabWord, Wordbook } from "@/lib/types";
@@ -39,6 +41,8 @@ import type { StudyPlan, StudyAction, Kind } from "@/lib/study";
 import { DictationModal } from "./DictationModal";
 import { ActionError } from "./ui/VerbaConfirm";
 import { useToast } from "./ToastProvider";
+import { SpellingResult, SpellMeaning } from "./ui/SpellingFeedback";
+import { defaultSpelling, type SpellingPreferences } from "@/lib/spelling-preferences";
 import { SpellingEngine } from "./ui/SpellingEngine";
 import { VerbaSegmented } from "./ui/VerbaMotion";
 import { VerbaSelect } from "./ui/VerbaSelect";
@@ -49,11 +53,13 @@ import { WordbookManager } from "./WordbookManager";
 
 interface VocabStudioProps {
   englishLevel?: Level | null;
+  spelling?: SpellingPreferences;
   autoSpeak: boolean;
   speechRate: number;
   onPracticeWords: (words: string[]) => void;
   bookSize?: number;
   plan: StudyPlan;
+  sync: StudySync;
   launch: "quick" | "books" | null;
   onStarted: () => void;
   onPlan: (p: StudyPlan) => void;
@@ -66,6 +72,7 @@ interface VocabStudioProps {
   onGenerateWithWords: (words: string[]) => void;
 }
 
+type PageIndex = Record<"new"|"familiar"|"mastered",number[]>;
 const EMPTY: VocabWord[] = [];
 const STATUS_LABELS: Record<string, { label: string; cls: string }> = {
   new: { label: "新词", cls: "tag" },
@@ -119,11 +126,13 @@ function StatusRollerPill({ status, onToggle }: { status: "new" | "familiar"; on
 
 export function VocabStudio({
   englishLevel,
+  spelling=defaultSpelling,
   autoSpeak,
   speechRate,
   onPracticeWords,
   bookSize,
   plan,
+  sync,
   launch,
   onStarted,
   onPlan,
@@ -149,9 +158,17 @@ export function VocabStudio({
   const [weakPractice, setWeakPractice] = useState(false);
   const [group, setGroup] = useState("all");
   const retrying = stage === "review" && !plan.queue.review.length && !!plan.retry.length;
-  const task = stage ? (retrying ? plan.retry : plan.queue[stage]) : EMPTY;
-  const typing = stage === "review" && (method !== "cards" || retrying);
-  const queue = typing ? EMPTY : task;
+  const [result,setResult]=useState<VocabWord|null>(null);
+  const advance=useCallback(()=>setResult(null),[]);
+  const pending=sync.items.length>0;
+  const blocked=sync.phase==="conflict" || (sync.phase==="storage" && pending);
+  const offered = stage ? (retrying ? plan.retry : plan.queue[stage]) : EMPTY;
+  const task = pending ? remaining<VocabWord>(offered,sync.items,retrying) : offered;
+  const awaiting = pending && (!task.length || blocked || sync.items.length>=maxPending ||
+    sync.items.some(item=>item.day!==plan.day || item.kind!==stage || !!item.retry!==retrying || item.bookId!==plan.bookId));
+  const reviewWord=task[0] as StudyPlan["retry"][number] | undefined;
+  const typing = stage === "review" && (result!==null || method !== "cards" || retrying);
+  const queue = typing || awaiting ? EMPTY : task;
   const cardIndex = 0;
 
   // Filters & Word list display controls
@@ -287,45 +304,110 @@ export function VocabStudio({
   }, [initialInspectWord, onClearInspectWord]);
 
   const loadSequence = React.useRef(0);
+  const [rest,setRest]=useState<PageIndex>();
+  const [loadedBook,setLoadedBook]=useState<number|null>(null);
+  const [paging,setPaging]=useState(false);
+  const [loadFailed,setLoadFailed]=useState(false);
+  const listRequested = viewMode==="list" || dictationOpen;
+  // Cross-book lookup, local teaching gloss search and dictation need complete data.
+  const needsAll = dictationOpen || listScope!=="all" || selectedListUnit!=="all" ||
+    !!searchQuery.trim() || selectedTopic!=="All" || selectedStatus!=="all";
+  const [fullList,setFullList]=useState<number | null>(null);
+  const full = listRequested && (needsAll || fullList===plan.bookId);
   const fetchAll = useCallback(async () => {
     const sequence = ++loadSequence.current;
+    setLoadFailed(false);
 
     try {
       const [booksRes, listRes] = await Promise.all([
         apiFetch("/api/wordbooks"),
-        apiFetch("/api/vocab?wordbookId=active"),
+        listRequested ? apiFetch("/api/vocab?wordbookId=active"+(full?"":"&mode=first")) : null,
       ]);
       if (sequence !== loadSequence.current) return;
-      if (!booksRes.ok || !listRes.ok) throw Error();
+      if (!booksRes.ok || (listRes && !listRes.ok)) throw Error();
       const booksData = (await booksRes.json()) as {
         wordbooks: Wordbook[];
         activeWordbook: Wordbook | null;
       };
+      if(sequence!==loadSequence.current)return;
       setWordbooks(booksData.wordbooks ?? []);
       setActiveWordbook(booksData.activeWordbook ?? null);
 
+      if(!listRes){
+        setLoading(false);
+        setLoadedBook(null);
+        setFullList(null);
+        setRest(undefined);
+        setWords([]);
+        return;
+      }
       const listData = (await listRes.json()) as {
         words: VocabWord[];
         topics: string[];
+        rest?:PageIndex;
+        activeWordbook:Wordbook|null;
       };
+      if(sequence!==loadSequence.current)return;
+      if(listData.activeWordbook?.id!==booksData.activeWordbook?.id)throw Error("Book changed");
+      setLoadedBook(booksData.activeWordbook?.id??0);
       setWords(listData.words ?? []);
+      setRest(listData.rest);
+      if(full)setFullList(booksData.activeWordbook?.id??null);
+      else setVisibleLimits({new:60,familiar:60,mastered:40});
       setTopics(listData.topics ?? []);
       setLoading(false);
     } catch {
+      if(sequence!==loadSequence.current)return;
+      setLoadFailed(true);
       pushToast("加载词库失败", "error");
       setLoading(false);
     }
-  }, [pushToast]);
+  }, [pushToast,listRequested,full]);
 
   useEffect(() => {
     let active = true;
     queueMicrotask(() => {
-      if (active) void fetchAll();
+      if (active) {if(listRequested&&!full)setLoading(true);void fetchAll();}
     });
     return () => {
       active = false;
     };
-  }, [fetchAll, plan.bookId, bookSize]);
+  }, [fetchAll, plan.bookId, bookSize,listRequested,full]);
+
+  async function expandGroup(key:keyof PageIndex){
+    if(paging)return;
+    const ids=rest?.[key].slice(0,100);
+    const sequence=loadSequence.current;
+    if(ids?.length){
+      setPaging(true);
+      try{
+        const res=await apiFetch("/api/vocab?wordbookId=active&mode=page&ids="+ids.join(","));
+        if(!res.ok)throw Error();
+        const page=await res.json() as {words:VocabWord[];bookId?:number};
+        if(sequence!==loadSequence.current)return;
+        if(page.bookId!==activeWordbook?.id || page.words.length!==ids.length){
+          onDataChanged();
+          void fetchAll();
+          return;
+        }
+        setWords(prev=>prev.concat(page.words));
+        setRest(prev=>prev && {...prev,[key]:prev[key].slice(ids.length)});
+      }catch{
+        pushToast("加载失败，请重试","error");
+        return;
+      }finally{setPaging(false)}
+    }
+    setVisibleLimits(prev=>({...prev,[key]:prev[key]+100}));
+  }
+  const total=activeWordbook?.totalWords??words.length;
+  const waitingForAll=listRequested && (loadedBook!==(activeWordbook?.id??0) || (needsAll && !!rest));
+  const unseen=(key:keyof PageIndex)=>needsAll?0:rest?.[key].length??0;
+
+  const previouslyPending=React.useRef(false);
+  useEffect(()=>{
+    if(previouslyPending.current && !pending && (!stage || viewMode!=="flashcards"))void fetchAll();
+    previouslyPending.current=pending;
+  },[pending,stage,viewMode,fetchAll]);
 
   useTaskTarget("vocab", () => {
     setViewMode("books");
@@ -353,16 +435,16 @@ export function VocabStudio({
     );
   };
   const listUnitOptions = useMemo(() => {
-    const opts = [{ value: "all", label: `全部词表 (${words.length})` }];
+    const opts = [{ value: "all", label: `全部词表 (${total})` }];
     const unitSize = 50;
-    const totalUnits = Math.ceil(words.length / unitSize);
+    const totalUnits = Math.ceil(total / unitSize);
     for (let i = 0; i < totalUnits; i++) {
       const start = i * unitSize + 1;
-      const end = Math.min((i + 1) * unitSize, words.length);
+      const end = Math.min((i + 1) * unitSize, total);
       opts.push({ value: String(i), label: `List ${i + 1} (${start}–${end})` });
     }
     return opts;
-  }, [words.length]);
+  }, [total]);
 
   const todayStudiedList = useMemo(
     () =>
@@ -462,8 +544,25 @@ export function VocabStudio({
   const isGoalCompleted = !currentCard;
   const lock = React.useRef(false);
   const send = useCallback(
-    async (action: Omit<StudyAction, "token" | "version" | "day">) => {
+    async (action: Omit<StudyAction, "token" | "version" | "day">, accepted?:()=>void) => {
       if (lock.current) return;
+      const token=crypto.randomUUID?.() ?? Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-");
+      if (action.op==="answer" && action.id && sync.box?.enqueue(plan,{
+        id:action.id,kind:action.kind,attempt:action.attempt,retry:action.retry,
+      },token)){
+        accepted?.();
+        setIsFlipped(false);
+        setPendingNextRating(null);
+        setSpellingActive(false);
+        setSpellingInitChar(null);
+        setRatingBusy(false);
+        return;
+      }
+      if (pending || sync.box?.read().items.length) {
+        setRatingBusy(false);
+        pushToast("请等待上一条记录同步后再继续","info");
+        return;
+      }
       lock.current = true;
       setRatingBusy(true);
       try {
@@ -471,8 +570,7 @@ export function VocabStudio({
           method: "POST",
           body: JSON.stringify({
             ...action,
-            token:
-              crypto.randomUUID?.() ?? Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-"),
+            token,
             day: plan.day,
             version: plan.version,
           }),
@@ -483,6 +581,7 @@ export function VocabStudio({
           throw Error();
         }
         const next = data as StudyPlan;
+        accepted?.();
         onPlan(next);
         setIsFlipped(false);
         setPendingNextRating(null);
@@ -502,10 +601,11 @@ export function VocabStudio({
         lock.current = false;
       }
     },
-    [plan.day, plan.version, onPlan, fetchAll, pushToast, onDataChanged],
+    [plan, sync.box, pending, onPlan, fetchAll, pushToast, onDataChanged],
   );
   const start = useCallback(
     async (k: Kind | "quick") => {
+      setResult(null);
       const p = await send({ op: "start", kind: k === "quick" ? "review" : k });
       if (!p) return;
       setMethod(p.mode);
@@ -524,17 +624,17 @@ export function VocabStudio({
   );
   const changeView = useCallback((view: typeof viewMode) => {
     setStage(null);
+    setResult(null);
     stopSpeaking();
     setBatch(false);
     setSelected([]);
-    if (view === "books") void fetchAll();
     setViewMode(view);
     setSpellingActive(false);
     setPendingNextRating(null);
-  }, [fetchAll]);
+  }, []);
 
   useEffect(() => {
-    if (launch && isActive && !loading && !ratingBusy) {
+    if (launch && isActive && !loading && !ratingBusy && !pending) {
       onStarted();
       queueMicrotask(() => {
         if (launch === "books") return changeView("books");
@@ -542,8 +642,8 @@ export function VocabStudio({
         void start("quick");
       });
     }
-  }, [launch, isActive, loading, ratingBusy, onStarted, start, changeView]);
-  const transition = auto && stage === "review" && !task.length && !!plan.queue.learn.length;
+  }, [launch, isActive, loading, ratingBusy, pending, onStarted, start, changeView]);
+  const transition = !result && !pending && auto && stage === "review" && !task.length && !!plan.queue.learn.length;
   useEffect(() => {
     if (!transition || !isActive || viewMode !== "flashcards") return;
     const t = setTimeout(() => setStage("learn"), 1550);
@@ -568,7 +668,20 @@ export function VocabStudio({
     }
   }, [detailWord, loadWordForms]);
 
-  // Reset spelling mode, auto-pronounce current card & preload next 2 cards (skip when hidden or completion card is showing)
+  // Only warm the visible word and a short look-ahead window. Never start playback here.
+  const upcoming=JSON.stringify(task.slice(0,4).map(w=>w.word));
+  useEffect(()=>{
+    if(!isActive || viewMode!=="flashcards" || awaiting || result || dictationOpen || document.hidden)return;
+    const connection=(navigator as Navigator & {connection?:{saveData?:boolean;effectiveType?:string}}).connection;
+    if(connection?.saveData || connection?.effectiveType?.includes("2g"))return;
+    const words:string[]=JSON.parse(upcoming);
+    const timer=setTimeout(()=>{
+      if(!document.hidden)for(const word of words)void preloadEnglish(word,accent);
+    },220);
+    return ()=>clearTimeout(timer);
+  },[isActive,viewMode,awaiting,result,dictationOpen,upcoming,accent]);
+
+  // Keep automatic playback independent of prefetch.
   const pronounce = React.useEffectEvent(() => {
     if (
       autoSpeak &&
@@ -579,10 +692,6 @@ export function VocabStudio({
       !isGoalCompleted
     ) {
       speakEnglish(currentCard.word, { accent, rate: speechRate });
-      const next1 = queue[cardIndex + 1];
-      const next2 = queue[cardIndex + 2];
-      if (next1) preloadEnglish(next1.word, accent);
-      if (next2) preloadEnglish(next2.word, accent);
     }
   });
   useEffect(() => {
@@ -888,14 +997,16 @@ export function VocabStudio({
           value={viewMode}
           options={[
             { value: "flashcards", label: "今日任务" },
-            { value: "list", label: "单词表 (" + words.length + ")" },
+            { value: "list", label: "单词表 (" + (activeWordbook?.totalWords ?? words.length) + ")" },
             { value: "books", label: "单词书 (" + wordbooks.length + ")" },
           ]}
           onChange={changeView}
         />
       </header>
 
-      {loading ? (
+      {loadFailed && listRequested ? (
+        <button type="button" className="btn btn-secondary" onClick={()=>{setLoading(true);void fetchAll()}}>重新加载词库</button>
+      ) : loading ? (
         <div className="shimmer" style={{ height: 360, borderRadius: 20 }} />
       ) : viewMode === "books" ? (
         <WordbookManager
@@ -924,11 +1035,11 @@ export function VocabStudio({
           <StudyHome
             p={plan}
             book={activeWordbook?.name ?? "全部词汇"}
-            total={words.length}
-            learned={words.filter((w) => w.status !== "new").length}
+            total={activeWordbook?.totalWords ?? words.length}
+            learned={activeWordbook?.learnedWords ?? words.filter((w) => w.status !== "new").length}
             settings={onOpenSettings}
             books={() => changeView("books")}
-            busy={ratingBusy}
+            busy={ratingBusy || pending}
             practice={() => {
               setWeakPractice(true);
               setDictationScope("today");
@@ -953,6 +1064,8 @@ export function VocabStudio({
                 className="btn btn-ghost"
                 onClick={() => {
                   setStage(null);
+                  setResult(null);
+                  void fetchAll();
                   setAuto(false);
                   setSpellingActive(false);
                   stopSpeaking();
@@ -971,7 +1084,7 @@ export function VocabStudio({
               <button type="button" className="btn btn-ghost btn-sm" onClick={onOpenSettings}>
                 学习偏好
               </button>
-              {stage === "review" && !retrying && !!task.length && (
+              {stage === "review" && !result && !retrying && !!task.length && (
                 <VerbaSegmented
                   disabled={ratingBusy}
                   label="复习方式"
@@ -994,7 +1107,7 @@ export function VocabStudio({
               {plan.undo && plan.undoKind === stage && !typing && (
                 <button
                   className="btn btn-ghost"
-                  disabled={ratingBusy}
+                  disabled={ratingBusy || pending}
                   onClick={() => void send({ op: "undo", kind: stage, id: plan.undo! })}
                 >
                   撤回
@@ -1017,21 +1130,28 @@ export function VocabStudio({
                 />
               )}
             </div>
-            {retrying && <small role="status">首轮已完成，重新独立拼写错词，不重复计入复习进度。</small>}
-            {typing && task[0] ? (
+            {!result && retrying && <small role="status">首轮已完成，重新独立拼写错词，不重复计入复习进度。</small>}
+            {result && !blocked ? (
+              <SpellingResult word={result} active={isActive} accent={accent} rate={speechRate}
+                preferences={spelling} advance={advance}/>
+            ) : awaiting ? <p role="status" className="muted">
+              {blocked?"请先核对未同步的学习记录":"正在确认学习进度…"}
+            </p> : typing && task[0] ? (
               <ReviewInput
                 active={isActive}
                 key={plan.day + ":" + task[0].id + ":" + retrying + method}
                 word={task[0]}
                 mode={
-                  (retrying ? plan.retry[0].method : method) === "spelling" ? "spelling" : "dictation"
+                  (retrying ? reviewWord?.method : method) === "spelling" ? "spelling" : "dictation"
                 }
                 accent={accent}
+                prompt={spelling.prompt}
                 repeats={plan.repeats}
                 gap={plan.gap}
                 busy={ratingBusy}
                 finish={(attempt) =>
-                  send({ op: "answer", kind: "review", id: task[0].id, retry: retrying, attempt })
+                  send({ op: "answer", kind: "review", id: task[0].id, retry: retrying, attempt },
+                    spelling.pause===0 ? undefined : ()=>setResult(task[0]))
                 }
               />
             ) : currentCard ? (
@@ -1101,10 +1221,11 @@ export function VocabStudio({
                               <SpellingEngine
                                 key={currentCard.id}
                                 word={currentCard.word}
-                                active={spellingActive}
+                                active={spellingActive && isActive}
+                                meaning={spelling.meaning && <SpellMeaning word={currentCard}/>}
                                 initialChar={spellingInitChar}
                                 onComplete={() => {
-                                  speakEnglish(currentCard.word, { accent, rate: speechRate });
+                                  if(spelling.pronounce) speakEnglish(currentCard.word, { accent, rate: speechRate });
                                 }}
                                 onCancel={() => {
                                   setSpellingActive(false);
@@ -1169,7 +1290,7 @@ export function VocabStudio({
                               fontSize: 12,
                             }}
                           >
-                            <span>按 Space 揭晓释义 · 直接敲字母拼写</span>
+                            <span>{spellingActive ? "拼对后按空格翻面 · Esc 退出" : "按 Space 揭晓释义 · 直接敲字母拼写"}</span>
                             <button
                               type="button"
                               className="btn btn-ghost btn-sm"
@@ -1657,6 +1778,7 @@ export function VocabStudio({
                           setSelectedStatus("all");
                           setSearchQuery("");
                           setStage(null);
+                          setResult(null);
                           setViewMode("list");
                         }}
                       >
@@ -1690,6 +1812,8 @@ export function VocabStudio({
                     className="btn btn-accent"
                     onClick={() => {
                       setStage(null);
+                      setResult(null);
+                      void fetchAll();
                       onDataChanged();
                     }}
                   >
@@ -1744,7 +1868,7 @@ export function VocabStudio({
                 />
               )}
 
-              {listScope === "all" && words.length > 50 && (
+              {listScope === "all" && total > 50 && (
                 <VerbaSelect
                   size="sm"
                   width={156}
@@ -1964,7 +2088,8 @@ export function VocabStudio({
           </div>
 
           {batch && <BatchTools books={wordbooks} ids={selected} done={done} />}
-          {!filteredWords.length && (
+          {waitingForAll && <p role="status">正在读取完整词表…</p>}
+          {!waitingForAll && !filteredWords.length && (
             <div className="vb-library-empty">
               {words.length ? "没有符合条件的单词" : "这本词书还没有单词"}
               <button
@@ -1987,6 +2112,7 @@ export function VocabStudio({
               </button>
             </div>
           )}
+          {!waitingForAll && <>
           {/* Group navigation */}
           <nav
             aria-label="词表分组快速导航"
@@ -2011,7 +2137,7 @@ export function VocabStudio({
             {groupedWords.map((g) => (
               <button
                 key={g.key}
-                disabled={!g.items.length}
+                disabled={!(g.items.length+unseen(g.key))}
                 type="button"
                 onClick={() => {
                   document
@@ -2028,19 +2154,19 @@ export function VocabStudio({
                   borderRadius: 999,
                   fontSize: 11.5,
                   fontWeight: 700,
-                  color: g.items.length > 0 ? "var(--ink-primary)" : "var(--ink-muted)",
-                  opacity: g.items.length > 0 ? 1 : 0.45,
+                  color: (g.items.length+unseen(g.key)) > 0 ? "var(--ink-primary)" : "var(--ink-muted)",
+                  opacity: (g.items.length+unseen(g.key)) > 0 ? 1 : 0.45,
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "center",
                   lineHeight: 1.2,
                 }}
-                aria-label={`跳转到${g.title} (${g.items.length})`}
+                aria-label={`跳转到${g.title} (${(g.items.length+unseen(g.key))})`}
                 data-tip=""
               >
                 <span>{g.key === "new" ? "新词" : g.key === "familiar" ? "熟悉" : "掌握"}</span>
                 <span className="mono" style={{ fontSize: 10, color: "var(--accent-text)" }}>
-                  {g.items.length}
+                  {(g.items.length+unseen(g.key))}
                 </span>
               </button>
             ))}
@@ -2048,10 +2174,10 @@ export function VocabStudio({
           {/* Grouped 3-Tier Word List (Chunked for 60fps with 5,000+ words) */}
           <div className="vb-word-groups">
             {groupedWords.map((group) => {
-              if (group.items.length === 0) return null;
+              if (!group.items.length && !unseen(group.key)) return null;
               const limit = visibleLimits[group.key];
               const slice = group.items.slice(0, limit);
-              const remaining = group.items.length - slice.length;
+              const remaining = group.items.length + unseen(group.key) - slice.length;
 
               return (
                 <section key={group.key} id={group.id} style={{ scrollMarginTop: 20 }}>
@@ -2069,7 +2195,7 @@ export function VocabStudio({
                       <h3 style={{ fontSize: 15, fontWeight: 800, color: "var(--ink-primary)" }}>
                         {group.title}
                       </h3>
-                      <span className="tag mono">{group.items.length}</span>
+                      <span className="tag mono">{group.items.length+unseen(group.key)}</span>
                       <span style={{ fontSize: 12, color: "var(--ink-muted)" }}>{group.subtitle}</span>
                     </div>
                   </div>
@@ -2304,12 +2430,8 @@ export function VocabStudio({
                       <button
                         type="button"
                         className="btn btn-secondary btn-sm"
-                        onClick={() =>
-                          setVisibleLimits((prev) => ({
-                            ...prev,
-                            [group.key]: prev[group.key] + 100,
-                          }))
-                        }
+                        disabled={paging}
+                        onClick={()=>void expandGroup(group.key)}
                       >
                         展开更多 {group.title}（还有 {remaining} 词）
                       </button>
@@ -2319,11 +2441,12 @@ export function VocabStudio({
               );
             })}
           </div>
+          </>}
         </div>
       )}
 
       {/* ---------- Full-Screen Immersive Dictation Mode ---------- */}
-      {dictationOpen && (
+      {dictationOpen && !loading && !waitingForAll && !loadFailed && (
         <DictationModal
           active={isActive}
           open={dictationOpen}

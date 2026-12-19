@@ -26,15 +26,27 @@ import dynamic from "next/dynamic";
 
 import Image from "next/image";
 import { GlobalSelectionPopover } from "./GlobalSelectionPopover";
-import { QANotesStudio } from "./QANotesStudio";
-import { ReadingGrammarLab } from "./ReadingGrammarLab";
-import { SettingsStudio, QuickPreferences } from "./SettingsStudio";
-import { SpeakingPreview } from "./SpeakingPreview";
-import { SpeakingStudio } from "./SpeakingStudio";
+
+
+
+
+
 import { TaskProvider, TaskBadge } from "./TaskProvider";
 import { ToastProvider } from "./ToastProvider";
-import { VocabStudio } from "./VocabStudio";
 
+
+import portraits from "@/lib/avatar-preload.json";
+import { StudySyncStatus, useStudySync } from "./StudySync";
+import type { StudyPlan } from "@/lib/study";
+
+const loading = () => <div className="shimmer" role="status" aria-label="正在加载" style={{height:220}}/>;
+const QANotesStudio = dynamic(() => import("./QANotesStudio").then(m => m.QANotesStudio), {loading});
+const ReadingGrammarLab = dynamic(() => import("./ReadingGrammarLab").then(m => m.ReadingGrammarLab), {loading});
+const SettingsStudio = dynamic(() => import("./SettingsStudio").then(m => m.SettingsStudio), {loading});
+const QuickPreferences = dynamic(() => import("./SettingsStudio").then(m => m.QuickPreferences), {loading});
+const SpeakingPreview = dynamic(() => import("./SpeakingPreview").then(m => m.SpeakingPreview), {loading});
+const SpeakingStudio = dynamic(() => import("./SpeakingStudio").then(m => m.SpeakingStudio), {loading});
+const VocabStudio = dynamic(() => import("./VocabStudio").then(m => m.VocabStudio), {loading});
 const ProductTour = dynamic(() => import("./ProductTour"), { ssr: false });
 type NavTab = "today" | "vocab" | "reading" | "speaking" | "qa" | "settings";
 
@@ -127,6 +139,22 @@ export function VerbaWorkspace() {
     }
   }, []);
 
+  const acceptPlan=useCallback((plan:StudyPlan)=>{
+    setDashboard(prev=>prev && prev.today===plan.day && prev.plan.version<=plan.version
+      ? {...prev,plan,todayStudiedCount:plan.learn,todayTargetWords:plan.candidates.slice(0,8)}
+      : prev);
+  },[]);
+  const sync=useStudySync(authChecked ? authUser?.id ?? (requireAuth?null:0) : null,acceptPlan,refreshDashboard);
+
+  const recovering=React.useRef(false);
+  useEffect(()=>{
+    if(!dashboard && sync.items.length)recovering.current=true;
+    if(recovering.current && !sync.items.length){
+      recovering.current=false;
+      void refreshDashboard();
+    }
+  },[sync.items.length,dashboard,refreshDashboard]);
+
   useEffect(() => {
     stopSpeaking();
     const controller = new AbortController();
@@ -197,6 +225,27 @@ export function VerbaWorkspace() {
     };
   }, [refreshDashboard, refreshSettings]);
 
+  // Only prefetch small, versioned public portraits once the home screen is ready.
+  const homeReady=!!dashboard && authChecked && activeTab==="today";
+  useEffect(()=>{
+    const link=(navigator as Navigator & {connection?:{saveData?:boolean; effectiveType?:string}}).connection;
+    if(!homeReady || link?.saveData || /2g/.test(link?.effectiveType??""))return;
+    const warm=()=>{
+      if(document.hidden || !navigator.onLine)return;
+      for(const src of portraits){
+        const img=new window.Image();
+        img.fetchPriority="low";
+        img.decoding="async";
+        img.src=src;
+      }
+    };
+    if(typeof window.requestIdleCallback==="function"){
+      const id=window.requestIdleCallback(warm,{timeout:4000});
+      return ()=>window.cancelIdleCallback(id);
+    }
+    const id=setTimeout(warm,2200);
+    return ()=>clearTimeout(id);
+  },[homeReady]);
   const end = dashboard?.plan.end;
   useEffect(() => {
     if (!end) return;
@@ -280,6 +329,7 @@ export function VerbaWorkspace() {
   const profile=authUser?.firstUse;
   return (
     <ToastProvider>
+      <StudySyncStatus sync={sync}/>
       <TaskProvider
         active={activeTab}
         navigate={setActiveTab}
@@ -526,6 +576,7 @@ export function VerbaWorkspace() {
               <div style={{ display: activeTab === "vocab" ? "block" : "none" }}>
                 <VocabStudio
                   englishLevel={settings?.englishLevel}
+                  spelling={settings?.spelling}
                   autoSpeak={autoSpeak}
                   speechRate={speechRate}
                   bookSize={dashboard.activeWordbook?.totalWords}
@@ -533,20 +584,10 @@ export function VerbaWorkspace() {
                   plan={dashboard.plan}
                   launch={vocabLaunch}
                   onStarted={() => setVocabLaunch(null)}
-                  onPlan={(plan) =>
-                    setDashboard((prev) =>
-                      prev && prev.today === plan.day && prev.plan.version <= plan.version
-                        ? {
-                            ...prev,
-                            plan,
-                            todayStudiedCount: plan.learn,
-                            todayTargetWords: plan.candidates.slice(0, 8),
-                          }
-                        : prev,
-                    )
-                  }
+                  onPlan={acceptPlan}
+                  sync={sync}
                   accent={accent}
-                  isActive={activeTab === "vocab"}
+                  isActive={activeTab === "vocab" && !quickPrefs}
                   initialInspectWord={inspectWord}
                   onClearInspectWord={() => setInspectWord(null)}
                   onDataChanged={() => void refreshDashboard()}

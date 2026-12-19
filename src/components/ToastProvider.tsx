@@ -76,6 +76,11 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
         : [...prev, { id, message, kind, action, count: 1 }];
     });
   }, []);
+  useEffect(()=>{
+    const failed=()=>pushToast("语音暂时无法播放，请再次点击朗读。","error");
+    window.addEventListener("verba:speech-failed",failed);
+    return ()=>window.removeEventListener("verba:speech-failed",failed);
+  },[pushToast]);
   const startToast = useCallback<Feedback["startToast"]>((message) => {
     const id = ++seq.current;
     let shown = false;

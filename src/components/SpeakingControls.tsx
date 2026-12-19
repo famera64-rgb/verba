@@ -58,7 +58,7 @@ export const TeacherPicker = memo(function TeacherPicker({live, value, select, r
         <button type="button" className="spk-pick" aria-pressed={selected}
           aria-label={p.name+" · "+p.role} onClick={()=>{if(current.current!==p.id)stop();select(p.id);}}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={p.avatarUrl} alt="" className="spk-persona-img"/>
+          <img src={p.avatarUrl} decoding="async" style={{backgroundColor:p.avatarBg}} alt="" className="spk-persona-img"/>
           <span className="spk-persona-sheen" aria-hidden="true"/>
           <span className="spk-persona-scrim" aria-hidden="true"/>
           {selected&&!reduce&&<motion.span className="spk-persona-edge-sweep" aria-hidden="true"

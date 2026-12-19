@@ -48,14 +48,16 @@ export function GET(req: NextRequest) {
     }
 
     const text = rawText.slice(0, 1200);
+    if(requestedVoice&&!ALLOWED_VOICES.has(requestedVoice))
+      return NextResponse.json({error:"音色不可用"},{status:400});
     const voice =
       requestedVoice && ALLOWED_VOICES.has(requestedVoice)
         ? requestedVoice
         : (VOICE_MAP[accent] ?? VOICE_MAP["en-US"]);
     // Only published asset keys may address the optional recording pack.
     // Explicit persona voices always keep their own fixed-scene and dynamic caches.
+    const asset = !requestedVoice ? recordingPath(text,accent):null;
     if (!requestedVoice) {
-      const asset = recordingPath(text,accent);
       if (asset) {
         const clip = await readMP3(path.join(DB_DIR, "tts-learning", ...asset));
         if (clip) return new NextResponse(new Uint8Array(clip), { headers: {
@@ -79,11 +81,11 @@ export function GET(req: NextRequest) {
       });
     }
 
-    const {bytes,source,timing}=await dynamicSpeech(currentOwner(),voice,text);
+    const {bytes,source,timing}=await dynamicSpeech(currentOwner(),voice,text,false,!!asset);
     return new NextResponse(new Uint8Array(bytes),{
       headers:{
         "Content-Type":"audio/mpeg",
-        "Cache-Control":"private, max-age=31536000, immutable",
+        "Cache-Control":asset?"private, max-age=86400":"private, no-store",
         "X-TTS-Cache":source,
         "Server-Timing":[timing,"route;dur="+Math.round(performance.now()-started)].filter(Boolean).join(", "),
       }

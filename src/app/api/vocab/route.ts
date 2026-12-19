@@ -78,10 +78,29 @@ export async function GET(req: NextRequest) {
       }
 
       const where = conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
-      const rows = db
-        .prepare(`SELECT w.* FROM words w ${joinSql} ${where} ORDER BY w.is_custom DESC, w.id ASC`)
-        .all(...params) as Record<string, unknown>[];
-
+      // Keep group counts and ordering exact without reading every example and
+      // dictionary entry. Page requests are still scoped to this account and book.
+      const order = " ORDER BY w.is_custom DESC, w.id ASC";
+      const select = " FROM words w "+joinSql+" "+where;
+      const byIds = (ids:number[]) => db.prepare("SELECT w.*"+select+
+        (where?" AND ":" WHERE ")+"w.id IN (SELECT value FROM json_each(?))"+order)
+        .all(...params,JSON.stringify(ids)).map(mapWordRow);
+      if(mode==="page"){
+        const ids = (searchParams.get("ids")??"").split(",").map(Number);
+        if(ids.length>100 || ids.some(id=>!Number.isSafeInteger(id)||id<=0))
+          return NextResponse.json({error:"单词编号无效"},{status:400});
+        return NextResponse.json({words:byIds(ids),bookId:activeBook?.id});
+      }
+      const rest:Record<"new"|"familiar"|"mastered",number[]>={new:[],familiar:[],mastered:[]};
+      function firstPage(){
+        const index=db.prepare("SELECT w.id,w.status"+select+order).all(...params);
+        for(const {id,status} of index){
+          const group=status==="mastered"?"mastered":status==="new"?"new":"familiar";
+          rest[group].push(Number(id));
+        }
+        return byIds([...rest.new.splice(0,60),...rest.familiar.splice(0,60),...rest.mastered.splice(0,40)]);
+      }
+      const words=mode==="first"?firstPage():db.prepare("SELECT w.*"+select+order).all(...params).map(mapWordRow);
       const topics = (
         filterBookId
           ? (db
@@ -98,7 +117,8 @@ export async function GET(req: NextRequest) {
       ).map((r) => r.topic);
 
       return NextResponse.json({
-        words: rows.map(mapWordRow),
+        words,
+        rest:mode==="first"?rest:undefined,
         topics,
         activeWordbook: activeBook,
       });

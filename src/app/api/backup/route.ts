@@ -6,6 +6,7 @@ import { RecordingError, cleanupRecordings, restorableRecordings } from "@/lib/r
 import { withUserDb } from "@/lib/auth";
 import {calls} from "@/lib/live-settings";
 import { NextRequest, NextResponse } from "next/server";
+import {validSpelling} from "@/lib/spelling-preferences";
 import { currentOwner, getDb, getRawSettings, saveSettings } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
@@ -30,6 +31,7 @@ export async function GET(req: NextRequest) {
           dailyWordGoal,
           reviewLimit,
           reviewMode,
+          spelling,
           repeats,
           gap,
           englishLevel,
@@ -44,6 +46,7 @@ export async function GET(req: NextRequest) {
             dailyWordGoal,
             reviewLimit,
             reviewMode,
+            spelling,
             repeats,
             gap,
             englishLevel,
@@ -216,6 +219,7 @@ export async function POST(req: NextRequest) {
             } = prefs;
             if (
               !validProfile(prefs) ||
+              (prefs.spelling !== undefined && !validSpelling(prefs.spelling)) ||
               !Number.isInteger(dailyWordGoal) ||
               dailyWordGoal < 1 ||
               !Number.isInteger(reviewLimit) ||
@@ -231,6 +235,7 @@ export async function POST(req: NextRequest) {
               throw Error("Invalid preferences");
             saveSettings({
               ...getRawSettings(),
+              ...(prefs.spelling !== undefined && {spelling: prefs.spelling}),
               dailyWordGoal,
               reviewLimit,
               reviewMode,
@@ -248,6 +253,8 @@ export async function POST(req: NextRequest) {
                 body.zone,
               );
             }
+            // Offline submissions from before a replacement must not edit the restored day.
+            db.exec("INSERT OR REPLACE INTO settings(key,value) VALUES('study_generation',lower(hex(randomblob(16))))");
             importedWords = body.words.length;
             if (clips && !preview) for (const clip of clips) clip.write();
           } else if (body.version !== undefined && body.version !== 1) throw Error("Invalid version");

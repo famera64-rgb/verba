@@ -37,7 +37,7 @@ const proc = spawn(
   ["node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", String(port)],
   {
     stdio: ["ignore", "pipe", "inherit"],
-    env: { ...process.env, VERBA_DATA_DIR: dir, VERBA_REQUIRE_AUTH: "false", VERBA_LOCAL_ONLY:"true", VERBA_DEFAULT_API_KEY: "" },
+    env: { ...process.env, VERBA_DATA_DIR: dir, VERBA_PREPARE_SPEECH:"false", VERBA_SPEECH_CACHE_ONLY:"true", VERBA_REQUIRE_AUTH: "false", VERBA_LOCAL_ONLY:"true", VERBA_DEFAULT_API_KEY: "" },
   },
 );
 async function request(path = "study", data, status = 200) {
@@ -154,12 +154,17 @@ try {
   const generated = await request("articles/generate", { words: [], demoMode: true }, 200);
   assert.deepEqual(generated.article.targetWords, []);
   const profile = { englishLevel: "B1", learningGoal: "日常提升" };
-  await request("settings", profile);
+  const spelling = {prompt:false, meaning:true, pronounce:false, pause:"manual"};
+  await request("settings", { ...profile, spelling });
+  await request("settings", {spelling: {...spelling,pause:7}}, 400);
+  assert.deepEqual((await request("settings")).spelling, spelling);
   await request("settings", { englishLevel: "Z9" }, 400);
   assert.deepEqual((await request("wordbooks?includeCatalog=1")).recommendations, ["ngsl"]);
   const backup = await request("backup");
   assert.equal(backup.preferences.englishLevel, "B1");
   const legacy = structuredClone(backup);
+  assert.deepEqual(backup.preferences.spelling, spelling);
+  delete legacy.preferences.spelling;
   delete legacy.preferences.englishLevel;
   delete legacy.preferences.learningGoal;
   for (const book of legacy.wordbooks) {
@@ -168,8 +173,10 @@ try {
   }
   await request("backup", legacy);
   assert.equal((await request("settings")).englishLevel, "B1");
-  await request("settings", { englishLevel: null, learningGoal: null });
+  assert.deepEqual((await request("settings")).spelling, spelling);
+  await request("settings", { englishLevel: null, learningGoal: null, spelling:{...spelling,pause:0} });
   await request("backup", backup);
+  assert.deepEqual((await request("settings")).spelling, spelling);
   assert.equal((await request("settings")).learningGoal, profile.learningGoal);
   assert.equal((await request("settings")).englishLevel, profile.englishLevel);
   assert.equal((await request("dashboard")).plan.version, p.version);
@@ -351,7 +358,13 @@ try {
     const key = createHash("sha256").update(voice + ":book").digest("hex");
     mkdirSync(resolve(dir, "tts-cache"), {recursive:true});
     writeFileSync(resolve(dir, "tts-cache", key + ".mp3"), bytes);
-    assert.equal((await fetch(url + "&voice=" + voice)).headers.get("x-tts-cache"), "HIT");
+    // Explicit persona audio uses the account namespace, distinct from the shared word pack.
+    const personal=createHash("sha256").update("1:"+voice+":book").digest("hex");
+    writeFileSync(resolve(dir,"tts-cache",personal+".mp3"),bytes);
+    const actor=await fetch(url+"&voice="+voice);
+    assert.equal(actor.headers.get("x-tts-cache"),"HIT");
+    assert.equal(actor.headers.get("cache-control"),"private, no-store");
+    assert.equal((await fetch(url+"&voice=unknown")).status,400);
     writeFileSync(resolve(folder, "book.mp3"), "broken");
     assert.equal((await fetch(url)).headers.get("x-tts-cache"), "HIT");
   }

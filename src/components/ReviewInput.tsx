@@ -1,4 +1,6 @@
 "use client";
+import {SpellingLetters} from "./ui/SpellingFeedback";
+import {coreGloss} from "./TeachingGloss";
 import {preferredIpa} from "@/lib/phonetics";
 import { Phonetic } from "./ui/Phonetic";
 import { useEffect, useState, useRef } from "react";
@@ -17,6 +19,7 @@ export function ReviewInput({
   repeats,
   gap,
   finish,
+  prompt=true,
   busy = false,
 }: {
   active?: boolean;
@@ -26,6 +29,7 @@ export function ReviewInput({
   repeats: number;
   gap: number;
   finish: (a: Attempt) => void;
+  prompt?:boolean;
   busy?: boolean;
 }) {
   const [s, set] = useState(empty),
@@ -124,39 +128,17 @@ export function ReviewInput({
           </motion.div>
         )}
       </AnimatePresence>
-      {(s.hint > 0 || mode === "spelling") && (
+      {(s.hint > 0 || (mode === "spelling" && prompt)) && (
         <motion.h3
           layout
           initial={{ opacity: 0, y: 4, filter: "blur(2px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           transition={{ duration: 0.18 }}
         >
-          {w.meaningZh}
+          {coreGloss(w)}
         </motion.h3>
       )}
-      <motion.div layout className="study-letters" aria-live="polite">
-        {Array.from(answer).map((c, i) => (
-          <motion.span
-            key={i === s.typed.length ? "at" + s.errors : i}
-            data-cursor={i === s.typed.length}
-            initial={
-              i < s.typed.length
-                ? { opacity: 0.55, y: 3 }
-                : i === s.typed.length && s.consecutive
-                  ? { x: -4, color: "var(--danger)" }
-                  : false
-            }
-            animate={{
-              y: 0,
-              opacity: 1,
-              x: 0,
-              color: i < s.typed.length ? "var(--ink-primary)" : "var(--ink-muted)",
-            }}
-            transition={{ duration: 0.16 }}
-          >
-            {s.typed[i] ?? " "}
-          </motion.span>
-        ))}
+      <SpellingLetters answer={answer} typed={s.typed} error={s.consecutive ? s.errors : 0}>
         <input
           ref={input}
           aria-label="输入英文拼写"
@@ -198,7 +180,7 @@ export function ReviewInput({
               enter(v);
           }}
         />
-      </motion.div>
+      </SpellingLetters>
       <motion.p layout>
         {done ? (
           busy || saving ? (
@@ -213,7 +195,7 @@ export function ReviewInput({
         ) : s.hint ? (
           "根据释义继续拼写"
         ) : mode === "spelling" ? (
-          "根据释义拼写单词"
+          prompt ? "根据释义拼写单词" : "点击上方听发音，输入单词"
         ) : (
           "听发音，输入单词"
         )}

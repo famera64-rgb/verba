@@ -20,6 +20,11 @@ type State = {
 const root = globalThis as typeof globalThis & { verbaSpeechPool?: State };
 const pool = root.verbaSpeechPool ??= { slots: new Map<string, Slot>(), jobs: new Map<string, Promise<AudioResult>>(), active: 0 };
 const maxSlots = 16;
+// The provider can accept a turn long before sending audio. Allow a healthy
+// stream to finish within a single budget, below the browser's 12 s deadline.
+const inactivityMs = 8500;
+const totalMs = 10000;
+const minRetryMs = 2700;
 const timings=(root.verbaSpeechPool!.timings??=new Map<string,{at:number;value:string}>());
 
 function discard(key: string, slot: Slot) {
@@ -36,7 +41,7 @@ function release(key: string, slot: Slot) {
 }
 
 function create(key: string, voice: string): Slot {
-  const client = new MsEdgeTTS({ connectionTimeoutMs: 3400, synthesisTimeoutMs: 5500 });
+  const client = new MsEdgeTTS({ connectionTimeoutMs: 3400, synthesisTimeoutMs: inactivityMs });
   const slot: Slot = {
     client, busy: false,
     connected: client.setMetadata(voice, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3),
@@ -47,6 +52,7 @@ function create(key: string, voice: string): Slot {
 
 export function warmSpeech(owner: number, voice: string) {
   const key = owner + ":" + voice;
+  if (typeof process!=="undefined" && process.env.VERBA_SPEECH_CACHE_ONLY==="true")return;
   if (pool.slots.has(key) || pool.slots.size >= maxSlots) return;
   const slot = create(key, voice);
   void slot.connected.then(() => {
@@ -54,8 +60,8 @@ export function warmSpeech(owner: number, voice: string) {
   }, () => { if (!slot.busy) discard(key, slot); });
 }
 
-async function render(owner: number, voice: string, text: string): Promise<AudioResult> {
-  const path = join(speechCache, speechKey(voice,text)+".mp3");
+async function render(owner: number, voice: string, text: string, shared:boolean): Promise<AudioResult> {
+  const path = join(speechCache, speechKey(shared?voice:owner+":"+voice,text)+".mp3");
   const cached = await readMP3(path);
   if (cached) {
     const key=owner+":"+speechKey(voice,text);
@@ -63,6 +69,7 @@ async function render(owner: number, voice: string, text: string): Promise<Audio
     timings.delete(key);
     return {bytes:cached,source:"HIT",timing:prepared&&performance.now()-prepared.at<15000?prepared.value:""};
   }
+  if (typeof process!=="undefined" && process.env.VERBA_SPEECH_CACHE_ONLY==="true") throw Error("Cache miss");
   if (pool.active >= maxSlots) throw Error("Speech capacity reached");
   pool.active++;
   const key = owner + ":" + voice;
@@ -75,19 +82,23 @@ async function render(owner: number, voice: string, text: string): Promise<Audio
       clearTimeout(slot.timer);
       slot.busy = true;
       let deadline: ReturnType<typeof setTimeout> | undefined;
+      let phase="connect";
       try {
         const run = async () => {
           await slot.connected;
           // The library reopens an idle socket that has been closed by the service.
           if (reused) await slot.client.setMetadata(voice, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
           const connected = performance.now();
+          phase="first";
           let first = 0;
           const parts: Buffer[] = [];
           for await (const part of slot.client.toStream(text).audioStream) {
             first ||= performance.now();
+            phase="download";
             parts.push(Buffer.from(part));
           }
           const bytes = Buffer.concat(parts);
+          phase="validate";
           if (!validMP3(bytes)) throw Error("Incomplete MP3");
           const end = performance.now();
           const timing = [
@@ -100,7 +111,7 @@ async function render(owner: number, voice: string, text: string): Promise<Audio
           return {bytes,timing};
         };
         const result = await Promise.race([run(),new Promise<never>((_,reject)=>{
-          deadline=setTimeout(()=>reject(Error("Speech deadline")),Math.max(1,9300-(performance.now()-started)));
+          deadline=setTimeout(()=>reject(Error("Speech deadline")),Math.max(1,totalMs-(performance.now()-started)));
         })]);
         clearTimeout(deadline);
         release(key,slot);
@@ -108,19 +119,26 @@ async function render(owner: number, voice: string, text: string): Promise<Audio
         return {...result,source:"MISS"};
       } catch (error) {
         clearTimeout(deadline);
+        const message=error instanceof Error?error.message:"";
+        const reason=/timeout|timed out|deadline/i.test(message)?"timeout":
+          /429|rate limit/i.test(message)?"rate_limit":/403|forbidden/i.test(message)?"refused":
+          /closed|disconnect/i.test(message)?"closed":phase==="validate"?"invalid_mp3":"unknown";
+        console.warn("[speech.request]",{phase,reason,attempt:attempt+1,reused:!!reused,ms:Math.round(performance.now()-started)});
         discard(key,slot);
-        if (attempt || performance.now()-started>7300) throw error;
+        if (attempt || reason==="rate_limit" || reason==="refused" || totalMs-(performance.now()-started)<minRetryMs) throw error;
       }
     }
   } finally {pool.active--}
 }
 
-export function dynamicSpeech(owner:number,voice:string,raw:string,early=false) {
+export function dynamicSpeech(owner:number,voice:string,raw:string,early=false,shared=false) {
   const text=raw.trim().slice(0,1200);
-  const id=owner+":"+speechKey(voice,text);
+  const id=(shared?"public":owner)+":"+speechKey(voice,text);
   const current=pool.jobs.get(id);
   if(current)return current;
-  const task=render(owner,voice,text).then(result=>{
+  const started=performance.now();
+  const task=render(owner,voice,text,shared).then(result=>{
+    console.info("[speech.ready]",{source:result.source,early,ms:Math.round(performance.now()-started)});
     if(early&&result.source==="MISS"){
       if(timings.size>=64)timings.delete(timings.keys().next().value!);
       timings.set(id,{at:performance.now(),value:result.timing});

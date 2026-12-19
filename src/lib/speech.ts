@@ -1,4 +1,5 @@
 "use client";
+import { accountId, apiFetch } from "./api";
 import { audioIdentity } from "./learning-audio";
 
 let currentAudio: HTMLAudioElement | null = null;
@@ -54,16 +55,24 @@ function fetchTtsBlobUrl(
   accent: "en-GB" | "en-US",
   voice?: string,
   report?: (detail:string)=>void,
-  onTransient?: () => void
+  onTransient?: () => void,
+  high=false
 ): Promise<string | null> {
   const cached = getCachedBlobUrl(key);
   if (cached) return Promise.resolve(cached);
 
   const inFlight = inFlightPreloads.get(key);
-  if (inFlight) return inFlight;
+  if (inFlight) {
+    if(high)waiting.get(key)?.(true);
+    return inFlight;
+  }
 
   const start=performance.now();
-  const task = fetch(buildTtsUrl(text, accent, voice),{signal:AbortSignal.timeout(12000),cache:report?"no-store":"default"})
+  const owner=accountId();
+  const task = schedule(key,async ()=>{
+    if(owner!==accountId())return null;
+    return apiFetch(buildTtsUrl(text, accent, voice),{signal:AbortSignal.timeout(12000),
+      priority:high?"high":"low",cache:report?"no-store":"default"})
     .then(async (res) => {
       if (!res.ok) {
         if ([502, 503, 504].includes(res.status)) onTransient?.();
@@ -94,7 +103,7 @@ function fetchTtsBlobUrl(
       report?.(error?.name === "TimeoutError" ? "音频请求超时" : "音频下载失败");
       return null;
     })
-    .finally(() => {
+    },high).finally(() => {
       inFlightPreloads.delete(key);
     });
 
@@ -114,6 +123,7 @@ export interface SpeakOptions {
   voice?: string;
   rate?: number;
   onStart?: () => void;
+  onError?: () => void;
   onInterrupted?: () => void;
   onProgress?: (currentTime: number, duration: number) => void;
   onBoundary?: (charIndex: number) => void;
@@ -122,49 +132,31 @@ export interface SpeakOptions {
 
 function buildTtsUrl(text: string, accent: "en-GB" | "en-US", voice?: string): string {
   const voiceParam = voice ? `&voice=${encodeURIComponent(voice)}` : `&edition=${encodeURIComponent(audioIdentity(accent))}`;
-  return `/api/tts?accent=${encodeURIComponent(accent)}${voiceParam}&text=${encodeURIComponent(text.trim().slice(0, 1200))}`;
+  return `/api/tts?accent=${encodeURIComponent(accent)}${voiceParam}&v=3&text=${encodeURIComponent(text.trim().slice(0, 1200))}`;
 }
 
-function fallbackBrowserSpeak(
-  text: string,
-  options?: SpeakOptions
-) {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) {
-    options?.onEnd?.();
-    return;
-  }
-  window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  const accent = options?.accent ?? "en-US";
-  utterance.lang = accent;
-  utterance.rate = options?.rate ?? 0.96;
-
-  if (options?.onStart) {
-    utterance.onstart = options.onStart;
-  }
-  if (options?.onBoundary) {
-    utterance.onboundary = (e) => {
-      if (typeof e.charIndex === "number") {
-        options.onBoundary?.(e.charIndex);
-      }
+// Speculative requests cannot occupy every connection. A tap promotes queued work.
+const waiting=new Map<string,(promote?:boolean)=>void>();
+let speculative=0;
+function nextPreload(){
+  while(speculative<2 && waiting.size)waiting.values().next().value?.();
+}
+function schedule(key:string,run:()=>Promise<string|null>,high:boolean){
+  return new Promise<string|null>(resolve=>{
+    const begin=(background:boolean)=>{
+      waiting.delete(key);
+      if(background)speculative++;
+      void run().then(resolve,()=>resolve(null)).finally(()=>{
+        if(background)speculative--;
+        nextPreload();
+      });
     };
-  }
-  if (options?.onEnd) {
-    utterance.onend = options.onEnd;
-    utterance.onerror = options.onEnd;
-  }
-
-  const voices = window.speechSynthesis.getVoices();
-  const preferred =
-    voices.find((v) => v.localService && v.lang.toLowerCase() === accent.toLowerCase()) ??
-    voices.find((v) => v.lang.toLowerCase() === accent.toLowerCase()) ??
-    voices.find((v) => v.lang.toLowerCase().startsWith("en"));
-
-  if (preferred) {
-    utterance.voice = preferred;
-  }
-
-  window.speechSynthesis.speak(utterance);
+    if(high)begin(false);
+    else {
+      waiting.set(key,promote=>begin(!promote));
+      nextPreload();
+    }
+  });
 }
 
 /** Silently preload full neural TTS MP3 into an in-memory Blob URL for 0ms jitter-free playback */
@@ -179,7 +171,7 @@ export function preloadEnglish(
 ): Promise<boolean> {
   if(typeof window==="undefined"||!text.trim()||allowed&&!allowed())return Promise.resolve(false);
   const clean=text.trim();
-  const key=audioIdentity(accent,voice)+":"+clean;
+  const key=accountId()+":"+audioIdentity(accent,voice)+":"+clean;
   if(getCachedBlobUrl(key)){
     report?.("内存命中");
     return Promise.resolve(true);
@@ -222,8 +214,23 @@ export function speakEnglish(
   const accent = options?.accent ?? "en-US";
   const voice = options?.voice;
   const rate = options?.rate ?? 1.0;
-  const key = `${audioIdentity(accent, voice)}:${clean}`;
+  const key = accountId()+":"+audioIdentity(accent,voice)+":"+clean;
 
+  const start=performance.now();
+  const fail=()=>{
+    if(playSeq!==mySeq)return;
+    playSeq++;
+    onInterrupted=undefined;
+    cancelProgressRaf();
+    currentAudio?.pause();
+    currentAudio=null;
+    console.info("[speech.play]",{outcome:"failed",ms:Math.round(performance.now()-start)});
+    if(options?.onError)options.onError();
+    else{
+      options?.onInterrupted?.();
+      window.dispatchEvent(new Event("verba:speech-failed"));
+    }
+  };
   const playFromUrl = (srcUrl: string) => {
     if (playSeq !== mySeq) return;
     const audio = new Audio(srcUrl);
@@ -251,6 +258,7 @@ export function speakEnglish(
       if (playSeq !== mySeq) return;
       if (!started) {
         started = true;
+        if(performance.now()-start>800) console.info("[speech.play]",{outcome:"slow",ms:Math.round(performance.now()-start)});
         options?.onStart?.();
       }
       if (options?.onProgress) {
@@ -259,27 +267,29 @@ export function speakEnglish(
     };
 
     audio.onended = () => {
-      cancelProgressRaf();
       if (playSeq === mySeq) {
+        cancelProgressRaf();
+        onInterrupted=undefined;
+        currentAudio=null;
         options?.onEnd?.();
       }
     };
 
     audio.onerror = () => {
-      cancelProgressRaf();
       if (playSeq !== mySeq) return;
+      cancelProgressRaf();
       const stale = blobUrlCache.get(key);
       if (stale) {
         URL.revokeObjectURL(stale);
         blobUrlCache.delete(key);
       }
-      fallbackBrowserSpeak(clean, options);
+      fail();
     };
 
     void audio.play().catch(() => {
-      cancelProgressRaf();
       if (playSeq !== mySeq) return;
-      fallbackBrowserSpeak(clean, options);
+      cancelProgressRaf();
+      fail();
     });
   };
 
@@ -290,12 +300,12 @@ export function speakEnglish(
   }
 
   // Not yet cached: download full Blob first so playback never stutters mid-sentence
-  void fetchTtsBlobUrl(key, clean, accent, voice).then((blobUrl) => {
+  void fetchTtsBlobUrl(key, clean, accent, voice,undefined,undefined,true).then((blobUrl) => {
     if (playSeq !== mySeq) return;
     if (blobUrl) {
       playFromUrl(blobUrl);
     } else {
-      fallbackBrowserSpeak(clean, options);
+      fail();
     }
   });
 }
@@ -304,17 +314,12 @@ export function pauseSpeaking() {
   if (currentAudio && !currentAudio.paused) {
     currentAudio.pause();
   }
-  if (typeof window !== "undefined" && "speechSynthesis" in window) {
-    window.speechSynthesis.pause();
-  }
 }
 
 export function resumeSpeaking() {
   if (currentAudio && currentAudio.paused) {
-    void currentAudio.play().catch(() => {});
-  }
-  if (typeof window !== "undefined" && "speechSynthesis" in window) {
-    window.speechSynthesis.resume();
+    const audio=currentAudio;
+    void audio.play().catch(() => {if(currentAudio===audio)audio.dispatchEvent(new Event("error"))});
   }
 }
 
@@ -331,9 +336,6 @@ export function stopSpeaking() {
     currentAudio.pause();
     currentAudio.currentTime = 0;
     currentAudio = null;
-  }
-  if (typeof window !== "undefined" && "speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
   }
 }
 

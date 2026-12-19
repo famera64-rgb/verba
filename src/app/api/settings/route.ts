@@ -1,3 +1,4 @@
+import {validSpelling} from "@/lib/spelling-preferences";
 import { validProfile } from "@/lib/learning-profile";
 import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
@@ -8,6 +9,7 @@ function personal({
   dailyWordGoal,
   reviewLimit,
   reviewMode,
+  spelling,
   repeats,
   gap,
   speechAccent,
@@ -21,6 +23,7 @@ function personal({
     dailyWordGoal,
     reviewLimit,
     reviewMode,
+    spelling,
     repeats,
     gap,
     speechAccent,
@@ -55,8 +58,11 @@ export async function PUT(req: NextRequest) {
         return NextResponse.json({ error: "请使用管理员入口配置模型" }, { status: 403 });
       if (!validProfile(body))
         return NextResponse.json({ error: "无效的英语水平或学习目标" }, { status: 400 });
+      if (body.spelling !== undefined && !validSpelling(body.spelling))
+        return NextResponse.json({error:"无效的拼写偏好"}, {status:400});
       const updated: AppSettings = {
         ...current,
+        spelling: body.spelling ?? current.spelling,
         englishLevel: body.englishLevel === undefined ? current.englishLevel : body.englishLevel,
         learningGoal: body.learningGoal === undefined ? current.learningGoal : body.learningGoal,
 

@@ -328,6 +328,7 @@ export function ReadingGrammarLab({
     const current = sentences[idx];
     setReadingSentence(idx);
     speakEnglish(current, {
+      onInterrupted:()=>{if(readingSessionRef.current===sessionId){setAudioPaused(true);setReadingSentence(null);}},
       accent,
       rate,
       onEnd: () => {

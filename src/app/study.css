@@ -158,16 +158,19 @@
 .study-letters {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.16em;
+  gap: .14em;
   position: relative;
   justify-content: center;
-  font: 500 clamp(20px, 3vw, 34px) var(--font-code);
+  font: 750 clamp(22px, 3vw, 34px)/1.3 var(--font-ui);
+  padding-block: 6px;
   max-width: 100%;
   min-width: 0;
 }
 .study-letters span {
-  width: 0.78em;
-  border-bottom: 2px solid var(--border-strong);
+  width: .84em;
+  text-align: center;
+  border-bottom: 2px solid var(--border-default);
+  color:var(--ink-muted);
 }
 .study-letters input {
   position: absolute;
@@ -447,3 +450,49 @@
     padding-block: 8px 16px;
   }
 }
+
+.study-sync {
+  position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:50%;transform:translateX(-50%);
+  z-index:80;max-width:94vw;width:max-content;padding:6px 12px;border:1px solid var(--border-subtle);
+  background:var(--bg-surface);color:var(--ink-secondary);border-radius:12px;box-shadow:var(--shadow-lg);
+  font-size:13px;
+}
+.study-sync button {margin-left:10px;color:var(--accent-text);font-weight:600;min-height:32px}
+.study-sync.sending {pointer-events:none;animation:study-notice .1s .55s backwards}
+@keyframes study-notice {from{opacity:0}to{opacity:1}}
+
+.study-letters span[data-space=true] {width:.45em;border-color:transparent}
+.study-letters span.spell-typed,.study-letters span.spell-wave {
+  border-color:transparent;
+  color:var(--accent-text);
+  animation:spell-in .2s cubic-bezier(.18,.9,.34,1.45);
+}
+.study-letters span.spell-wave {animation:spell-wave .36s var(--delay) ease-in-out}
+.study-letters span.spell-miss {animation:spell-miss .28s ease-out}
+@keyframes spell-in {from{opacity:.45;transform:translateY(6px) scale(.86)}}
+@keyframes spell-wave {45%{transform:translateY(-6px) scale(1.09)}}
+@keyframes spell-miss {
+  0%,50%{border-color:var(--danger); transform:translateX(-4px)}
+  25%,75%{border-color:var(--danger); transform:translateX(4px)}
+}
+.spell-result {gap:16px}
+.spell-success {display:inline-flex;align-items:center;gap:6px;color:var(--accent-text);font-size:13px;font-weight:650}
+.spell-result .spell-audio {margin-top:-15px;color:var(--ink-secondary)}
+.spell-meaning {font-size:17px;font-weight:550;line-height:1.7;overflow-wrap:anywhere;max-width:32em;animation:spell-reveal .25s .1s ease-out both}
+.spell-meaning em {color:var(--ink-muted);font-size:.86em;margin-right:.6em;font-weight:500}
+@keyframes spell-reveal {from{opacity:0;transform:translateY(5px)}}
+.spell-next {position:relative;overflow:hidden;margin-top:10px}
+.spell-next kbd {font:inherit;font-size:11px;color:var(--ink-secondary);border:1px solid var(--border-default);border-radius:5px;padding:0 4px}
+.spell-next span {position:absolute;inset:auto 0 0;height:2px;background:var(--accent-text);transform-origin:left;animation:spell-time linear forwards}
+@keyframes spell-time {from{transform:scaleX(0)}}
+.vb-spell-prefs {display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px;align-items:center;border-top:1px solid var(--border-default);padding-top:16px}
+.vb-spell-prefs strong,.vb-spell-prefs small {grid-column:1/-1}
+.vb-spell-prefs small {color:var(--ink-secondary)}
+@media (pointer:coarse){.spell-next kbd{display:none}}
+@media (prefers-reduced-motion:reduce){
+  .study-letters span,.spell-meaning {animation:none!important}
+  .spell-next span{display:none}
+}
+.spk-recovery{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;background:var(--accent-soft);border-radius:14px;font-size:13px}
+.spk-recovery>div{flex:1 1 220px;min-width:0}
+.spk-recovery p{color:var(--ink-secondary);overflow-wrap:anywhere;max-height:4.5em;overflow:auto}

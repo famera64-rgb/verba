@@ -52,6 +52,7 @@ export async function atomicAudio(file:string,b:Buffer){
  finally{await fs.unlink(tmp).catch(()=>{})}
 }
 export async function synthesize(text:string,voice:string){
+ if(process.env.VERBA_SPEECH_CACHE_ONLY==="true")throw Error("Cache miss");
  const tts=new MsEdgeTTS();
  let timer:ReturnType<typeof setTimeout>|undefined;
  try{

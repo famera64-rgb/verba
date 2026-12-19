@@ -2,13 +2,12 @@ import {
   getDb,
   getRawSettings,
   getTodayDateStr,
-  getActiveWordbook,
   mapWordRow,
   computeSM2,
   incrementDailyLog,
 } from "./db";
 import type { VocabWord, AppSettings } from "./types";
-import { randomInt } from "node:crypto";
+import { createHash, randomInt } from "node:crypto";
 
 export type Kind = "learn" | "review";
 type Grade = "mastered" | "fuzzy" | "unfamiliar";
@@ -40,6 +39,7 @@ type Day = {
   free: boolean;
   records: Result[];
   last?: string;
+  receipts?: Array<[string, string]>;
 };
 export type StudyAction = {
   op: "start" | "answer" | "extra" | "stop" | "free" | "undo";
@@ -51,6 +51,9 @@ export type StudyAction = {
   day: string;
   version: number;
   token: string;
+  // Present for durable answers. Old clients still use the version check.
+  parent?: string;
+  generation?: string;
   bookId?: number;
 };
 export type StudyPlan = ReturnType<typeof build>;
@@ -119,10 +122,45 @@ function readDay() {
   // V1 only retained a date, not the training method. Do not infer historical outcomes.
   return d;
 }
+function generation() {
+  return String(getDb().prepare("SELECT value FROM settings WHERE key='study_generation'").get()?.value ?? "initial");
+}
+
+function activeBookId() {
+  const row = getDb().prepare("SELECT id FROM wordbooks ORDER BY is_active DESC,id LIMIT 1").get();
+  return row ? Number(row.id) : undefined;
+}
+
+const due = " FROM words WHERE status!='new' AND (next_review_at IS NULL OR next_review_at<=?) AND studied_today_date IS NOT ?";
+const freshFilter = ` FROM words w WHERE w.status='new' AND w.studied_today_date IS NOT ?
+ AND (? IS NULL OR EXISTS(SELECT 1 FROM wordbook_words WHERE wordbook_id=? AND word_id=w.id))`;
+const dueOrder = " ORDER BY next_review_at, ease_factor,id LIMIT 12";
+const freshOrder = " ORDER BY w.id LIMIT 12";
+const freshParams = (d: Day, id?: number) => [d.day, id ?? null, id ?? null];
+const dueParams = (d: Day) => [d.end ?? dayEnd(d.day), d.day];
+
+// Check only the submitted lane under the write lock. Never build the whole
+// before-image (including glosses, candidates and all of today's history).
+function eligible(d: Day, a: StudyAction) {
+  const db = getDb();
+  const reviewed = d.records.filter(r=>r.kind==="review").length;
+  const remaining = d.limit + d.more - reviewed;
+  if (a.retry) {
+    if (a.kind !== "review" || !a.id || (remaining > 0 &&
+        db.prepare("SELECT 1"+due+" LIMIT 1").get(...dueParams(d)))) return;
+    return db.prepare("SELECT * FROM words WHERE id=? AND studied_today_date=?").get(a.id,d.day);
+  }
+  const learn = a.kind === "learn";
+  const limit = learn ? (d.free ? 12 : d.base + d.extra - (d.records.length-reviewed)) : remaining;
+  if (limit <= 0) return;
+  const rows = learn
+    ? db.prepare("SELECT w.*"+freshFilter+freshOrder).all(...freshParams(d,activeBookId()))
+    : db.prepare("SELECT *"+due+dueOrder).all(...dueParams(d));
+  return rows.slice(0,limit).find(row=>row.id===a.id);
+}
+
 function build(d: Day) {
-  const db = getDb(),
-    book = getActiveWordbook(),
-    settings = getRawSettings();
+  const db = getDb(), bookId = activeBookId(), settings = getRawSettings();
   const rows = db.prepare("SELECT * FROM words WHERE studied_today_date=?").all(d.day).map(mapWordRow);
   const byId = new Map(d.records.map((r) => [r.id, r]));
   const studied = rows
@@ -147,20 +185,16 @@ function build(d: Day) {
       const word = studiedMap.get(r.id);
       return word ? [{ ...word, method: r.first.mode }] : [];
     });
-  const due =
-    " FROM words WHERE status!='new' AND (next_review_at IS NULL OR next_review_at<=?) AND studied_today_date IS NOT ?";
-  const params = [d.end ?? dayEnd(d.day), d.day];
+  const params = dueParams(d);
   const dueCount = Number(db.prepare("SELECT count(*) n" + due).get(...params)?.n);
   const old = db
-    .prepare("SELECT *" + due + " ORDER BY next_review_at, ease_factor,id LIMIT 12")
+    .prepare("SELECT *" + due + dueOrder)
     .all(...params)
     .map(mapWordRow);
-  const freshFilter = ` FROM words w WHERE w.status='new' AND w.studied_today_date IS NOT ?
- AND (? IS NULL OR EXISTS(SELECT 1 FROM wordbook_words WHERE wordbook_id=? AND word_id=w.id))`;
-  const freshArgs = [d.day, book?.id ?? null, book?.id ?? null];
+  const freshArgs = freshParams(d,bookId);
   const freshCount = Number(db.prepare("SELECT count(*) n" + freshFilter).get(...freshArgs)?.n);
   const fresh = db
-    .prepare("SELECT w.*" + freshFilter + " ORDER BY w.id LIMIT 12")
+    .prepare("SELECT w.*" + freshFilter + freshOrder)
     .all(...freshArgs)
     .map(mapWordRow);
   const target = d.base + d.extra,
@@ -181,7 +215,9 @@ function build(d: Day) {
       learn: Math.min(1000, Math.max(0, freshCount - Math.max(0, target - learn))),
       review: Math.min(1000, Math.max(0, dueCount - (cap - review))),
     },
-    bookId: book?.id,
+    bookId,
+    generation: generation(),
+    head: d.last ?? "",
     day: d.day,
     end: d.end,
     version: d.version,
@@ -234,7 +270,7 @@ function restore(id: number, m: ReturnType<typeof memory>) {
       id,
     );
 }
-function submit(d: Day, p: StudyPlan, a: StudyAction) {
+function submit(d: Day, a: StudyAction) {
   const t = a.attempt;
   if (
     (a.kind === "learn" && t?.mode !== "cards") ||
@@ -244,23 +280,24 @@ function submit(d: Day, p: StudyPlan, a: StudyAction) {
     t.errors < 0 ||
     ![0, 1, 2].includes(t.hint)
   )
-    throw Error("invalid");
+    throw new StudyConflict("invalid");
   if (
     t.mode === "cards" &&
     (!t.grade || !["mastered", "fuzzy", "unfamiliar"].includes(t.grade) || t.errors !== 0)
   )
-    throw Error("rating");
-  const w = (a.retry ? p.retry : p.queue[a.kind]).find((x) => x.id === a.id);
-  if (!w) throw Error("queue");
+    throw new StudyConflict("rating");
+  const row = eligible(d,a);
+  if (!row) throw new StudyConflict("queue");
+  const w = mapWordRow(row);
   let r = d.records.find((x) => x.id === w.id);
   if (a.retry) {
-    if (p.queue.review.length || !r || r.retry || t.mode === "cards" || t.mode !== r.first.mode)
-      throw Error("retry");
+    if (!r || !r.first.errors || r.retry || t.mode === "cards" || t.mode !== r.first.mode)
+      throw new StudyConflict("retry");
     r.retry = t;
     r.retryAt = new Date().toISOString();
     r.rank = t.errors ? 1 : r.first.hint === 2 ? 2 : r.first.hint === 1 ? 3 : 6;
   } else {
-    if (r) throw Error("duplicate");
+    if (r) throw new StudyConflict("duplicate");
     const rank =
       a.kind === "learn"
         ? t.grade === "mastered"
@@ -301,55 +338,75 @@ function submit(d: Day, p: StudyPlan, a: StudyAction) {
     studiedTodayDate: d.day,
   });
 }
+// Bind a durable receipt to the exact attempt, not just to the last request.
+function signature(a: StudyAction) {
+  const t = a.attempt;
+  return createHash("sha256").update(JSON.stringify([a.day,a.version,a.kind,a.id,
+    !!a.retry,t?.mode,t?.errors,t?.hint,t?.grade,a.parent,a.generation,a.bookId])).digest("base64url");
+}
+
+export class StudyConflict extends Error {}
+
 export function change(a: StudyAction) {
   const db = getDb();
   db.exec("BEGIN IMMEDIATE");
   try {
-    const d = readDay(),
-      p = build(d);
-    if (!a.token || !["learn", "review"].includes(a.kind) || d.day !== a.day) throw Error("day");
-    if (typeof a.token !== "string" || a.token.length > 100) throw Error("token");
-    if (d.last !== a.token) {
-      if (a.version !== d.version) throw Error("version");
+    const d = readDay();
+    if (!a.token || !["learn", "review"].includes(a.kind) || d.day !== a.day) throw new StudyConflict("day");
+    if (typeof a.token !== "string" || a.token.length > 100) throw new StudyConflict("token");
+    const receipt = d.receipts?.find(([token])=>token===a.token);
+    if (!receipt && a.op==="answer" && a.parent!==undefined && d.last===a.token) throw new StudyConflict("token reused");
+    if (receipt && (a.op !== "answer" || receipt[1] !== signature(a))) throw new StudyConflict("token reused");
+    if (!receipt && d.last !== a.token) {
+      if (a.parent !== undefined && (a.parent !== (d.last ?? "") ||
+          a.generation !== generation() || a.bookId !== activeBookId())) throw new StudyConflict("stale base");
+      if (a.version !== d.version) throw new StudyConflict("version");
       const learn = a.kind === "learn";
       switch (a.op) {
         case "start":
           break;
         case "answer":
-          submit(d, p, a);
+          submit(d, a);
+          (d.receipts ??= []).push([a.token,signature(a)]);
           break;
         case "undo": {
+          const p = build(d);
           const last = d.records.at(-1);
-          if (!last?.previous || p.undo !== a.id || last.kind !== a.kind) throw Error("undo");
+          if (!last?.previous || p.undo !== a.id || last.kind !== a.kind) throw new StudyConflict("undo");
           restore(last.id, last.previous);
           d.records.pop();
           incrementDailyLog("words_reviewed", -1);
           break;
         }
         case "extra": {
-          if (learn && a.bookId !== undefined && a.bookId !== p.bookId) throw Error("book");
+          const p = build(d);
+          if (learn && a.bookId !== undefined && a.bookId !== p.bookId) throw new StudyConflict("book");
           if (learn ? p.learn < p.base : p.review < p.limit || p.retry.length > 0)
-            throw Error("incomplete");
+            throw new StudyConflict("incomplete");
           if (!a.amount || !Number.isInteger(a.amount) || a.amount < 1 || a.amount > p.available[a.kind])
-            throw Error("amount");
+            throw new StudyConflict("amount");
           if (learn) {
             d.extra = Math.max(d.extra, p.learn - p.base) + a.amount;
             d.free = false;
           } else d.more += a.amount;
           break;
         }
-        case "free":
-          if (p.learn < p.base || !p.freshCount) throw Error("incomplete");
+        case "free": {
+          const p = build(d);
+          if (p.learn < p.base || !p.freshCount) throw new StudyConflict("incomplete");
           d.free = true;
           break;
-        case "stop":
+        }
+        case "stop": {
+          const p = build(d);
           if (learn) {
             d.free = false;
             d.extra = Math.max(0, p.learn - p.base);
           } else d.more = Math.max(0, p.review - p.limit);
           break;
+        }
         default:
-          throw Error("op");
+          throw new StudyConflict("op");
       }
       d.version++;
       d.last = a.token;

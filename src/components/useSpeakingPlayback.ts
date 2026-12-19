@@ -42,6 +42,7 @@ export function useSpeakingPlayback({accent,voice,speechRate,visible,epoch,canPl
   const setHeld=useCallback((held:boolean)=>{holdReply.current=held;},[]);
   const isCurrent=useCallback((turn:number)=>audioTurn.current===turn,[]);
   const tracePlayback=useCallback((value:typeof playbackTrace.current)=>{playbackTrace.current=value;},[]);
+  const [failedAudio,failAudio]=useState<number|null>(null);
   const [timing,setTiming]=useState("");
   const [sample,setSample]=useState<number|null>(null);
   const [speakingMsgId,setSpeakingMsgId]=useState<number|null>(null);
@@ -102,6 +103,7 @@ export function useSpeakingPlayback({accent,voice,speechRate,visible,epoch,canPl
     };
     const clean=text.trim();
     if(!clean){done();return;}
+    failAudio(null);
     if(!demo)setSpeakingMsgId(id);
     const progress=track(clean,clock,valid);
     speakEnglish(clean,{accent,voice,rate:slow?Math.min(.8,speechRate):speechRate,...progress,
@@ -115,13 +117,13 @@ export function useSpeakingPlayback({accent,voice,speechRate,visible,epoch,canPl
           setTiming(trace.label+" · 起播 "+Math.round(now-trace.ready)+"ms · 总计 "+Math.round(now-trace.start)+"ms");
           playbackTrace.current=null;
         }
-      },onEnd:done,onInterrupted:done});
+      },onError(){if(valid())failAudio(id);done()},onEnd:done,onInterrupted:done});
   },[visible,epoch,canPlay,stopUserAudioPlayback,sample,speakingMsgId,clock,accent,voice,speechRate]);
   const speakWithSync=useCallback((id:number,text:string,end?:()=>void)=>play(id,text,false,false,end),[play]);
   function playSample(id:number,text:string,slow=false){
     holdReply.current=true;
     play(id,text,true,slow);
   }
-  return {cancelPending,isHeld,setHeld,isCurrent,tracePlayback,timing,setTiming,sample,speakingMsgId,clock,playingUserAudioId,
+  return {failedAudio,failAudio,cancelPending,isHeld,setHeld,isCurrent,tracePlayback,timing,setTiming,sample,speakingMsgId,clock,playingUserAudioId,
     stopUserAudioPlayback,togglePlayUserAudio,resetPlayback,speakWithSync,playSample};
 }

@@ -1,7 +1,9 @@
-import { saveTurn, cleanFeedback, generateTurn } from "@/lib/speaking-turn";
+import {checkTurn,StaleTurn,type TurnRequest} from "@/lib/turn-receipt";
+import {repairTurn} from "@/lib/turn-repair";
+import { usableReply, saveTurn, cleanFeedback, generateTurn } from "@/lib/speaking-turn";
 import { dynamicSpeech, warmSpeech } from "@/lib/dynamic-speech";
 import { currentOwner } from "@/lib/db";
-import { FREE_CHAT_TOPIC } from "@/lib/speaking-presets";
+
 import { compareReading } from "@/lib/read-aloud";
 import { withTask } from "@/lib/task-server";
 import { NextRequest, NextResponse } from "next/server";
@@ -22,26 +24,9 @@ export async function POST(req: NextRequest, context: { params: Promise<{ id: st
     try {
       const { id } = await context.params;
       const sessionId = Number(id);
-      const body = (await req.json()) as {
-        content?: string;
-        step?: number;
-        reference?: string;
-        voiceInput?: boolean;
-        demoMode?: boolean;
-        autoSpeak?: boolean;
-        cefrLevel?: string;
-        personaId?: string;
-        practiceMode?: "practice" | "free";
-      };
-
-      const userText = body.content?.trim();
-      if (!userText) {
-        return NextResponse.json({ error: "请输入或说出你的回答" }, { status: 400 });
-      }
-
-      const persona = getPersonaById(body.personaId);
-      const cefr = getCEFRLevel(body.cefrLevel);
-
+      const body = (await req.json()) as TurnRequest;
+      const userText=body.content?.trim()??"";
+      if (!body.repair && !userText) return NextResponse.json({error:"请输入或说出你的回答"},{status:400});
       const db = getDb();
       const sessionRow = db.prepare("SELECT * FROM speaking_sessions WHERE id = ?").get(sessionId) as
         Record<string, unknown> | undefined;
@@ -54,6 +39,11 @@ export async function POST(req: NextRequest, context: { params: Promise<{ id: st
       const isPractice = session.practiceMode === "practice";
       if (session.practiceMode === "live")
         return NextResponse.json({ error: "请在 Live 中继续练习" }, { status: 409 });
+      if(body.repair)return await repairTurn(session,body);
+      const {record,replay}=checkTurn(sessionId,body);
+      if(replay)return NextResponse.json(replay);
+      const persona=getPersonaById(session.personaId);
+      const cefr=getCEFRLevel(session.cefrLevel);
       const historyRows = db
         .prepare("SELECT * FROM speaking_messages WHERE session_id = ? ORDER BY id ASC")
         .all(sessionId) as Record<string, unknown>[];
@@ -73,7 +63,7 @@ export async function POST(req: NextRequest, context: { params: Promise<{ id: st
       const step = previous?.reading?.step ?? users.length;
       const fixed = matchedPreset?.script[step];
       const reference = fixed?.user || previous?.suggestedReply || body.reference?.slice(0,1200);
-      const repeating = !!fixed || !!(isPractice && session.mode==="free" && body.voiceInput && reference &&
+      const repeating = !!fixed || !!(isPractice && body.voiceInput && reference &&
         compareReading(reference,userText,session.cefrLevel).pass);
       if (matchedPreset && matchedPreset.script.length > 0) {
         if (!fixed || body.step !== step) return NextResponse.json({error:"进度已变化，请重新打开练习"},{status:409});
@@ -128,13 +118,17 @@ export async function POST(req: NextRequest, context: { params: Promise<{ id: st
         feedback = demo.feedback;
         isDemo = true;
       } else {
-        const recentTurns = history.slice(-8).map((m) => ({
+        const validHistory=history.filter(m=>m.role==="user" || usableReply(m.content));
+        const context=validHistory.slice(-12);
+        // Keep the opening topic and compact, verified vocabulary progress alongside recent turns.
+        const used=new Set(history.flatMap(m=>m.feedback?.usedTargetWords??[]));
+        const recentTurns = context.map((m) => ({
           role: m.role as "user" | "assistant",
           content: m.content,
         }));
 
         const hasTargetWords = session.mode === "daily_vocab" && session.targetWords.length > 0;
-        const chat = session.mode === "free" && session.topic === FREE_CHAT_TOPIC;
+        const chat = !matchedPreset;
         const owner = currentOwner();
         const start = performance.now();
         let englishMs = 0;
@@ -147,8 +141,10 @@ export async function POST(req: NextRequest, context: { params: Promise<{ id: st
           {
             role: "system",
             content:
-              chat && isPractice && repeating
+              isPractice && repeating
                 ? `${persona.stylePrompt}
+Topic: ${session.topic}. Respond to the learner's point first. Keep the same topic. Do not restart greetings.
+Target vocabulary: ${session.targetWords.join(", ")}.
 Conduct a natural English conversation at ${cefr.value}. ${cefr.strictRules}
 Reply to the latest utterance in English (${cefr.replyLimit}), ending with one follow-up question.
 Return ONLY JSON {"reply":"English reply","replyZh":"简洁中文翻译","feedback":{"suggestedReply":"A natural first-person answer to your NEW question (${cefr.suggestedReplyLimit})","suggestedReplyZh":"示范回答的中文翻译"}}.`
@@ -161,6 +157,9 @@ Mode: ${session.mode} | Practice Read-Aloud Mode: ${isPractice ? "ON" : "OFF"}
 Scenario / Topic: ${session.topic}
 ${hasTargetWords ? `Target vocabulary to activate naturally: ${session.targetWords.join(", ")}` : "No forced target vocabulary — keep words 100% natural for the learner's CEFR level."}
 
+Respond to the latest point first. Never restart the conversation or force vocabulary. Ask for clarification if speech is unclear.
+Opening context: ${JSON.stringify(validHistory.find(m=>m.role==="assistant" && m!==history[0])?.content.slice(0,360))}
+Previously used target words: ${JSON.stringify([...used].slice(-30))}
 CRITICAL DUAL-TRACK DESIGN:
 1. "reply": Respond naturally in English (${cefr.replyLimit}) strictly following ${cefr.value} rules and ending with ONE clear, natural follow-up question to keep the conversation flowing. Do NOT lecture about grammar inside "reply".
 2. "feedback": Independently analyze ONLY the learner's latest utterance ("${userText.replace(/"/g, "'")}"):
@@ -203,75 +202,21 @@ Return ONLY valid JSON. Emit reply first, then replyZh, then feedback, in this e
           },
           ...recentTurns,
           { role: "user", content: userText },
-        ],prepare,chat && isPractice,body.voiceInput===true);
+        ],prepare,isPractice,body.voiceInput===true,record,session.targetWords);
         if (typeof result !== "string") return NextResponse.json(result, {headers:{
           "Server-Timing": "english;dur="+englishMs+", reply;dur="+Math.round(performance.now()-start),
         }});
-        const raw = result;
-
-        let parsed: {
-          reply?: string;
-          replyZh?: string;
-          feedback?: SpeakingFeedback;
-        } = {};
-        try {
-          parsed = extractJSON<{
-            reply?: string;
-            replyZh?: string;
-            feedback?: SpeakingFeedback;
-          }>(raw);
-        } catch {
-          // Rescue fields via regex if the LLM produced slightly malformed JSON
-          const replyMatch = raw.match(/"reply"\s*:\s*"((?:[^"\\]|\\.)*)"/);
-          const replyZhMatch = raw.match(/"replyZh"\s*:\s*"((?:[^"\\]|\\.)*)"/);
-          parsed = {
-            reply: replyMatch
-              ? replyMatch[1].replace(/\\"/g, '"').replace(/\\n/g, "\n")
-              : raw
-                  .replace(/```[\s\S]*?```/g, "")
-                  .replace(/[{}"]/g, "")
-                  .trim(),
-            replyZh: replyZhMatch ? replyZhMatch[1].replace(/\\"/g, '"').replace(/\\n/g, "\n") : "",
-          };
-        }
-
-        reply =
-          parsed.reply?.trim() ||
-          "I'm doing great, thanks for asking! What would you like to talk about today?";
-        replyZh = parsed.replyZh?.trim() || (parsed.reply ? "" : "我很好，谢谢关心！今天你想聊点什么？");
-        feedback = parsed.feedback ?? {
-          hasError: false,
-          corrected: userText,
-          grammarNotes: [],
-          bandUpgrade: {
-            expression: userText,
-            expressionZh: "",
-            reason: "表达自然清晰。",
-            estimatedBand: cefr.value,
-          },
-          nativeAlternatives: [],
-          usedTargetWords: [],
-          encouragement: "继续保持流畅输出！",
-        };
-
-        if (chat && isPractice) {
-          if (!feedback.suggestedReply?.trim() || !parsed.reply?.trim())
-            throw Error("未能生成跟读示范，请重试");
-          if (!repeating) feedback=cleanFeedback(feedback,userText,session.targetWords);
-          else feedback = {
-            hasError: false,
-            corrected: userText,
-            grammarNotes: [],
-            bandUpgrade: { expression: "", reason: "", estimatedBand: cefr.value },
-            usedTargetWords: [],
-            encouragement: "",
-            suggestedReply: feedback.suggestedReply,
-            suggestedReplyZh: feedback.suggestedReplyZh,
-          };
-        } else feedback = cleanFeedback(feedback, userText, session.targetWords);
+        const parsed=extractJSON<{reply:string;replyZh?:string;feedback?:SpeakingFeedback}>(result);
+        reply=parsed.reply.trim();
+        replyZh=parsed.replyZh?.trim()??"";
+        const rawFeedback=parsed.feedback;
+        feedback=cleanFeedback(rawFeedback??{} as SpeakingFeedback,userText,session.targetWords);
+        if(!rawFeedback || !feedback.corrected.trim() || !Array.isArray(rawFeedback.grammarNotes) ||
+           rawFeedback.grammarNotes.length!==feedback.grammarNotes.length || (rawFeedback.hasError&&!feedback.grammarNotes.length))
+          feedback.analysisMode="incomplete";
       }
       delete feedback.reading;
-      feedback.analysisMode=repeating?"repeat":"expression";
+      feedback.analysisMode=repeating?"repeat":feedback.analysisMode??"expression";
       if (!repeating && !isDemo && (!feedback.corrected?.trim() || !Array.isArray(feedback.grammarNotes)))
         feedback.analysisMode="incomplete";
       if (body.voiceInput) {
@@ -281,11 +226,12 @@ Return ONLY valid JSON. Emit reply first, then replyZh, then feedback, in this e
         };
       }
       return NextResponse.json({
-        ...saveTurn(sessionId, userText, { reply, replyZh }, feedback),
+        ...saveTurn(sessionId, userText, { reply, replyZh }, feedback,undefined,record),
         isDemo,
         scriptCompleted,
       });
     } catch (err) {
+      if(err instanceof StaleTurn)return NextResponse.json({error:"会话进度已变化，请核对记录",code:"STALE_TURN"},{status:409});
       if (err instanceof LLMConfigError && err.code === "NO_API_KEY") {
         return NextResponse.json({ error: err.message, code: "NO_API_KEY" }, { status: 400 });
       }

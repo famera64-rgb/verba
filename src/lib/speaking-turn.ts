@@ -15,7 +15,7 @@ function replyPrefix(raw: string): Reply | undefined {
   if (!match) return;
   try {
     const reply = JSON.parse(match[1]).trim();
-    if (reply) return { reply, replyZh: JSON.parse(match[2]).trim() };
+    if (usableReply(reply)) return { reply, replyZh: JSON.parse(match[2]).trim() };
   } catch {
     return;
   }
@@ -27,6 +27,8 @@ export function saveTurn(
   answer: Reply,
   feedback?: SpeakingFeedback,
   completion?: Promise<string>,
+  record?:(user:number,reply:number)=>void,
+  targets:string[]=[],
 ) {
   const db = getDb();
   db.exec("BEGIN IMMEDIATE");
@@ -49,8 +51,9 @@ export function saveTurn(
       userMessage: mapSpeakingMessageRow(user),
       assistantMessage: mapSpeakingMessageRow(ai),
     };
+    record?.(result.userMessage.id,result.assistantMessage.id);
     if (completion) {
-      finishCoaching(sessionId, result.userMessage.id, content, answer, completion);
+      finishCoaching(sessionId, result.userMessage.id, content, answer, completion, targets);
       result.userMessage.coachState = "pending";
     }
     db.exec("COMMIT");
@@ -61,7 +64,7 @@ export function saveTurn(
   }
 }
 
-export function cleanFeedback(data: SpeakingFeedback, text: string, targets: string[]) {
+export function cleanFeedback(data: SpeakingFeedback, text: string, targets: string[]): SpeakingFeedback {
   const norm = (s: string) =>
     s
       .toLowerCase()
@@ -79,13 +82,24 @@ export function cleanFeedback(data: SpeakingFeedback, text: string, targets: str
           typeof n.reason === "string",
       )
     : [];
-  const detected = new Set((data.usedTargetWords ?? []).map((w) => w.toLowerCase()));
+  const detected = new Set<string>();
   for (const tw of targets) {
     const lower = tw.toLowerCase();
-    if (text.toLowerCase().includes(lower.slice(0, Math.max(4, lower.length - 1)))) detected.add(tw);
+    const forms=[lower,lower+"s",lower+"es",lower+"ed",lower.replace(/e$/,"")+"ing",lower+"d"];
+    if(forms.some(form=>(" "+source+" ").includes(" "+form+" "))) detected.add(tw);
   }
   return {
-    ...data,
+    corrected: typeof data.corrected==="string"?data.corrected:"",
+    encouragement: typeof data.encouragement==="string"?data.encouragement:"",
+    bandUpgrade: typeof data.bandUpgrade?.expression==="string" ? {
+      expression:data.bandUpgrade.expression,
+      expressionZh:typeof data.bandUpgrade.expressionZh==="string"?data.bandUpgrade.expressionZh:"",
+      reason:typeof data.bandUpgrade.reason==="string"?data.bandUpgrade.reason:"",
+      estimatedBand:typeof data.bandUpgrade.estimatedBand==="string"?data.bandUpgrade.estimatedBand:"",
+    }:{expression:"",reason:"",estimatedBand:""},
+    nativeAlternatives:Array.isArray(data.nativeAlternatives)?data.nativeAlternatives.filter(a=>typeof a?.en==="string"&&typeof a.zh==="string"):[],
+    suggestedReply:typeof data.suggestedReply==="string"?data.suggestedReply.trim():undefined,
+    suggestedReplyZh:typeof data.suggestedReplyZh==="string"?data.suggestedReplyZh.trim():undefined,
     grammarNotes: notes,
     hasError: notes.length > 0,
     usedTargetWords: Array.from(detected),
@@ -99,6 +113,7 @@ function finishCoaching(
   text: string,
   answer: Reply,
   completion: Promise<string>,
+  targets:string[],
 ) {
   const db = getDb(),
     id = randomUUID();
@@ -117,13 +132,14 @@ function finishCoaching(
         !Array.isArray(f.grammarNotes)
       )
         throw Error();
-      const feedback = cleanFeedback(f, text, []);
+      const feedback = cleanFeedback(f, text, targets);
+      if(!feedback.corrected.trim() || feedback.grammarNotes.length!==f.grammarNotes.length || (f.hasError && !feedback.grammarNotes.length))throw Error();
       const row=db.prepare("SELECT feedback_json FROM speaking_messages WHERE id=? AND session_id=?").get(message,session);
       const previous=JSON.parse(String(row?.feedback_json || "{}")) as SpeakingFeedback;
       feedback.analysisMode="expression";
       if(previous.reading) feedback.reading=previous.reading;
       else delete feedback.reading;
-      feedback.usedTargetWords = [];
+
       if (
         !db
           .prepare(
@@ -140,17 +156,22 @@ function finishCoaching(
   after(() => work);
 }
 
-function responseProblem(raw: string, coaching: boolean) {
+export function usableReply(text:unknown):text is string {
+  return typeof text==="string" && !!text.trim() && text.length<=1200 && /[a-z]/i.test(text) &&
+    !/^i['’]m doing great, thanks for asking! what would you like to talk about today\?$/i.test(text.trim());
+}
+
+export function responseProblem(raw: string, coaching: boolean) {
   if (!raw) return "blank";
   const present = (v: unknown) => typeof v === "string" && v.trim().length > 0;
   try {
     const data = extractJSON<Partial<Reply> & { feedback?: Partial<SpeakingFeedback> }>(raw);
-    if (!present(data?.reply)) return "missing_reply";
+    if (!usableReply(data?.reply)) return "missing_reply";
     if (data.replyZh != null && typeof data.replyZh !== "string") return "invalid_translation";
     const f = data.feedback;
     if (coaching) {
       if (!present(f?.corrected) || !Array.isArray(f?.grammarNotes)) return "missing_coaching";
-    } else if (!present(f?.suggestedReply)) return "missing_example";
+    } else if (!present(f?.suggestedReply)) return data.replyZh?.trim() ? "" : "missing_example";
     else if (f?.suggestedReplyZh != null && typeof f.suggestedReplyZh !== "string") return "invalid_example_translation";
     return "";
   } catch {
@@ -167,12 +188,14 @@ export async function generateTurn(
   prepare?: (english: string) => void,
   practiceChat = false,
   voiceInput = false,
+  record?:(user:number,reply:number)=>void,
+  targets:string[]=[],
 ) {
   const options = { jsonMode: true, temperature, maxTokens: 2600 };
-  if (!coaching && !practiceChat) return callLLM(messages, options);
+
   const trace = randomUUID().slice(0, 12);
   const request = messages.slice();
-  const fields = coaching ? "reply, replyZh, feedback.corrected and feedback.grammarNotes"
+  const fields = !practiceChat ? "reply, replyZh, feedback.corrected and feedback.grammarNotes"
     : "reply, replyZh, feedback.suggestedReply and feedback.suggestedReplyZh";
   request[request.length - 1] = {
     role: "user",
@@ -185,7 +208,7 @@ export async function generateTurn(
     if(!match)return;
     let english: string;
     try { english = JSON.parse(match[1]).trim(); } catch { return; }
-    if(english){
+    if(usableReply(english)){
       prepared=true;
       prepare(english);
     }
@@ -207,12 +230,16 @@ export async function generateTurn(
         if(error instanceof QuotaError)throw error;
         const config = error instanceof LLMConfigError && error.code === "NO_API_KEY";
         log(config ? "not_configured" : diag.failure ?? "request_error", sent ? "feedback_failed" : "failed");
+        if(!sent && attempt===1 && !config && !diag.fallback && !diag.chars && diag.status && [502,503].includes(diag.status)){
+          prepared=false;
+          continue;
+        }
         if (config) throw new LLMConfigError(`${error.message}（排查编号 ${trace}）`, error.code);
         throw Error(`AI 服务暂时不可用，请稍后重试（排查编号 ${trace}）`);
       }
       const reason = diag.finish && diag.finish !== "stop" ? "incomplete" : responseProblem(raw, coaching);
       if (!reason) {
-        if (attempt === 2) log("valid", "recovered");
+        log("valid", attempt===2?"recovered":"ok");
         return raw;
       }
       // Never regenerate a reply already published by the early coaching path.
@@ -223,7 +250,7 @@ export async function generateTurn(
     }
     throw Error(`AI 回复不完整，请重试（排查编号 ${trace}）`);
   }
-  if (!coaching) return collect(prepare ? prepareFirst : undefined);
+  if (practiceChat || !coaching) return collect(prepare ? prepareFirst : undefined);
   // Resolve as soon as both display fields are valid. Unknown field order falls back to full JSON.
   let publish!: (reply: Reply) => void;
   const early = new Promise<Reply>((resolve) => {
@@ -244,5 +271,5 @@ export async function generateTurn(
     bandUpgrade:{expression:"",reason:"",estimatedBand:""},
     reading:{reference:text,match:100,attempts:[]},
   } : undefined;
-  return typeof result === "string" ? result : saveTurn(session, text, result, initial, completion);
+  return typeof result === "string" ? result : saveTurn(session, text, result, initial, completion, record, targets);
 }

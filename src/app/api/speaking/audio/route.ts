@@ -12,7 +12,7 @@ export async function POST(request: NextRequest) {
       const data = await request.formData();
       const audio = data.get("audio");
       if (!(audio instanceof Blob)) throw new RecordingError("缺少音频数据");
-      const audioUrl = await saveRecording(audio, Number(data.get("messageId")));
+      const audioUrl = await saveRecording(audio, Number(data.get("messageId")),String(data.get("turnId")??""));
       return NextResponse.json({ audioUrl });
     } catch (err) {
       if (err instanceof RecordingError)

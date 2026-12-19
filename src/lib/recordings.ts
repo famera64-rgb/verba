@@ -194,7 +194,7 @@ export function prepareRecording(source: Buffer | string, ext: string) {
   };
 }
 
-export async function saveRecording(file: Blob, messageId: number) {
+export async function saveRecording(file: Blob, messageId: number, turn?:string) {
   if (!Number.isSafeInteger(messageId) || messageId <= 0 || !file.size)
     throw new RecordingError("缺少录音或消息");
   if (file.size > maxBytes) throw new RecordingError("单条录音不能超过 2MB", 413);
@@ -202,6 +202,11 @@ export async function saveRecording(file: Blob, messageId: number) {
   const type = file.type.split(";")[0].toLowerCase();
   const ext = recordingExtension(bytes, type);
   const db = getDb();
+  if(turn){
+    const match=db.prepare("SELECT audio_url FROM speaking_messages m JOIN speaking_receipts r ON m.id=r.user_id WHERE m.id=? AND r.token=?").get(messageId,turn);
+    if(!match)throw new RecordingError("消息已变化，请核对录音",409);
+    if(match.audio_url)return String(match.audio_url);
+  }
   if (!db.prepare("SELECT 1 FROM speaking_messages WHERE id=? AND role='user'").get(messageId))
     throw new RecordingError("未找到对应的口语消息", 404);
   const { url, write } = prepareRecording(bytes, ext);

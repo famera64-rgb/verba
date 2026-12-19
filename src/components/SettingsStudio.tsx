@@ -484,7 +484,7 @@ export function Preferences({
         body: JSON.stringify(
           voice
             ? { speechAccent, speechRate, autoSpeak }
-            : { dailyWordGoal, reviewLimit, reviewMode, repeats, gap, englishLevel: draft.englishLevel, learningGoal: draft.learningGoal },
+            : { dailyWordGoal, reviewLimit, reviewMode, repeats, gap, spelling: draft.spelling, englishLevel: draft.englishLevel, learningGoal: draft.learningGoal },
         ),
       });
       if (!response.ok) throw Error();
@@ -600,6 +600,24 @@ export function Preferences({
                 options={[1, 1.5, 2, 3].map((v) => ({ value: String(v), label: v + " 秒" }))}
               />
             </label>
+          </div>
+          <div className="vb-spell-prefs">
+            <strong>拼写反馈</strong>
+            <label className="vb-pref-select">复习拼对后
+              <VerbaSelect ariaLabel="复习拼对后" disabled={saving}
+                value={String(draft.spelling.pause)}
+                onChange={v=>setDraft({...draft,spelling:{...draft.spelling,
+                  pause:v==="manual" ? v : Number(v) as 0|1|2|3}})}
+                options={[{value:"0",label:"立即切题"},...[1,2,3].map(n=>({value:String(n),label:"停留 "+n+" 秒"})),
+                  {value:"manual",label:"手动继续"}]} />
+            </label>
+            {([["prompt","拼写前显示中文"],["meaning","拼对后显示中文"],["pronounce","拼对后自动发音"]] as const).map(([key,label])=>
+              <label key={key} className="vb-inline">
+                <VerbaToggle variant="switch" checked={draft.spelling[key]}
+                  onChange={e=>setDraft({...draft,spelling:{...draft.spelling,[key]:e.target.checked}})} />
+                {label}
+              </label>)}
+            <small>听写保留原有提示规则。{draft.spelling.pause===0 ? "立即切题时，完成反馈仅用于卡片拼写。" : "复习时按空格可提前继续，卡片仍由你评分。"}</small>
           </div>
         </>
       )}

@@ -288,6 +288,7 @@ export interface ModelSettings {
   catalog?: ModelCatalogEntry[];
 }
 export interface AppSettings {
+  spelling: import("./spelling-preferences").SpellingPreferences;
   englishLevel?: import("./learning-profile").Level | null;
   learningGoal?: import("./learning-profile").Goal | null;
   activeProvider: ProviderId;

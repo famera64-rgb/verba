@@ -1,3 +1,4 @@
+import {defaultSpelling, validSpelling} from "./spelling-preferences";
 import { ipaPair, hasPublicExamples } from "./learning-index";
 import { wordLevels } from "./word-profile";
 import { standardEntry } from "./standard-zh";
@@ -106,6 +107,7 @@ export const DEFAULT_PROVIDERS: Record<string, ProviderConfig> = {
 };
 
 export const DEFAULT_SETTINGS: AppSettings = {
+  spelling: defaultSpelling,
   activeProvider: "deepseek",
   providers: DEFAULT_PROVIDERS,
   dailyWordGoal: 10, reviewLimit: 50, reviewMode: "dictation", repeats: 2, gap: 1.5,
@@ -319,6 +321,11 @@ function initSchema(db: DatabaseSync) {
   }
 
   db.exec(`
+    CREATE TABLE IF NOT EXISTS speaking_receipts (
+      token TEXT PRIMARY KEY, signature TEXT NOT NULL,
+      user_id INTEGER UNIQUE REFERENCES speaking_messages(id) ON DELETE CASCADE,
+      reply_id INTEGER UNIQUE REFERENCES speaking_messages(id) ON DELETE CASCADE
+    );
     CREATE INDEX IF NOT EXISTS speaking_audio_url ON speaking_messages(audio_url) WHERE audio_url IS NOT NULL;
     CREATE TABLE IF NOT EXISTS audio_cleanup (url TEXT PRIMARY KEY);
     CREATE TRIGGER IF NOT EXISTS cleanup_removed_audio AFTER DELETE ON speaking_messages
@@ -632,6 +639,7 @@ export function getRawSettings(): AppSettings {
   return {
     ...DEFAULT_SETTINGS,
     ...parsed,
+    spelling: validSpelling(parsed.spelling) ? parsed.spelling : {...defaultSpelling, pause: 0},
     providers: mergedProviders,
   };
 }

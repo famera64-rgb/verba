@@ -53,3 +53,10 @@ const retry=await say(1,"again");
 assert.equal(retry.bytes.toString(),"Emma/again/5");
 assert.match(retry.timing,/retry/);
 console.log("PASS · prewarm, reuse, isolation, deduplication, parallel playback, cache and reconnect");
+for (const voice of ["en-US-EmmaMultilingualNeural","en-US-AndrewMultilingualNeural","en-US-AvaMultilingualNeural","en-GB-RyanNeural"]) {
+  const test=await say(8,"Same lesson",voice);
+  assert.ok(test.bytes.toString().startsWith(voice+"/"));
+  assert.equal((await say(8,"Same lesson",voice)).source,"HIT");
+  assert.equal((await say(9,"Same lesson",voice)).source,"MISS");
+}
+console.log("PASS · four persona voices use separate per-account caches");

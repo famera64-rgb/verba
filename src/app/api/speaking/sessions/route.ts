@@ -5,7 +5,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getDb, mapSpeakingMessageRow, mapSpeakingSessionRow } from "@/lib/db";
 import { callLLM, extractJSON, hasConfiguredActiveProvider } from "@/lib/llm";
 import type { SpeakingMode } from "@/lib/types";
-import { FREE_CHAT_TOPIC, getLivePersona, getPersonaById, matchScenarioByTopic } from "@/lib/speaking-presets";
+import { FREE_CHAT_TOPIC, getCEFRLevel, getLivePersona, getPersonaById, matchScenarioByTopic } from "@/lib/speaking-presets";
 
 export const dynamic = "force-dynamic";
 
@@ -107,6 +107,7 @@ export async function POST(req: NextRequest) {
         targetWords?: string[];
         articleId?: number | null;
         practiceMode?: string;
+        cefrLevel?: string;
         personaId?: string;
         articleTitle?: string;
       };
@@ -157,6 +158,7 @@ export async function POST(req: NextRequest) {
       const persona = live ? getLivePersona(body.personaId) : getPersonaById(body.personaId);
       let opener = "";
       let openerZh = "";
+      let prompt:string|null=null;
 
       const matchedPreset = mode === "free" ? matchScenarioByTopic(topic) : undefined;
       const isFreeChat = topic === FREE_CHAT_TOPIC;
@@ -188,18 +190,25 @@ ${articleSnippet ? `Related reading passage: ${articleSnippet}` : ""}
 Return JSON:
 {
   "opener": "Natural English opening question/prompt (concise, warm, inviting)",
-  "openerZh": "对应的简洁中文翻译提示"
+  "openerZh": "对应的简洁中文翻译提示"${body.practiceMode==="free"?"":`,
+  "suggestedReply": "One natural short first-person answer to your opening question at ${getCEFRLevel(body.cefrLevel).value} level",
+  "suggestedReplyZh": "示范回答的中文翻译"`}
 }`,
               },
             ],
             { jsonMode: true, temperature: 0.75, maxTokens: 320 },
           );
-          const parsed = extractJSON<{ opener: string; openerZh: string }>(raw);
+          const parsed = extractJSON<{ opener: string; openerZh: string; suggestedReply?:string; suggestedReplyZh?:string }>(raw);
           opener = parsed.opener?.trim() ?? "";
           openerZh = parsed.openerZh?.trim() ?? "";
-        } catch (e) {
-          console.warn("Opener AI generation fallback:", e);
+          if(typeof parsed.suggestedReply==="string" && parsed.suggestedReply.trim() && body.practiceMode!=="free"){
+            prompt=JSON.stringify({suggestedReply:parsed.suggestedReply.trim(),
+              suggestedReplyZh:typeof parsed.suggestedReplyZh==="string"?parsed.suggestedReplyZh.trim():""});
+          }
+        } catch {
+          console.warn("[speaking.opener] incomplete");
         }
+        if(!opener)return NextResponse.json({error:"开场问题暂未生成，请重试"},{status:502});
       }
 
       if (!opener) {
@@ -235,9 +244,9 @@ Return JSON:
       }
 
       db.prepare(
-        `INSERT INTO speaking_messages (session_id, role, content, reply_zh)
-       VALUES (?, 'assistant', ?, ?)`,
-      ).run(sessionId, opener, openerZh);
+        `INSERT INTO speaking_messages (session_id, role, content, reply_zh,feedback_json)
+       VALUES (?, 'assistant', ?, ?,?)`,
+      ).run(sessionId, opener, openerZh,prompt);
 
       }
       const sessionRow = db

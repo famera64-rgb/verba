@@ -1,11 +1,13 @@
 "use client";
 
 import React, { useCallback, useEffect, useEffectEvent, useState } from "react";
+import { SpellingLetters } from "./SpellingFeedback";
 import { motion } from "framer-motion";
 import { Check, RotateCcw, X } from "lucide-react";
 
 interface SpellingEngineProps {
   word: string;
+  meaning?: React.ReactNode;
   /** Whether the engine is actively listening to keyboard input */
   active: boolean;
   /** Optional first character that triggered spelling mode */
@@ -26,6 +28,7 @@ interface SpellingEngineProps {
 
 export function SpellingEngine({
   word,
+  meaning,
   active,
   initialChar,
   onComplete,
@@ -45,7 +48,6 @@ export function SpellingEngine({
   const [consecutiveErrors, setConsecutiveErrors] = useState(wrong ? 1 : 0);
   const [hadMistake, setHadMistake] = useState(wrong);
   const [shakeTick, setShakeTick] = useState(wrong ? 1 : 0);
-  const [errorFlash, setErrorFlash] = useState(wrong);
   const [completedCount, setCompletedCount] = useState(complete ? 1 : 0);
   const [justCompleted, setJustCompleted] = useState(complete);
 
@@ -59,9 +61,6 @@ export function SpellingEngine({
   const notifyComplete = useEffectEvent(() => onComplete?.(false));
   useEffect(() => {
     if (complete) notifyComplete();
-    if (!wrong) return;
-    const timer = window.setTimeout(() => setErrorFlash(false), 260);
-    return () => window.clearTimeout(timer);
   }, [complete, wrong]);
 
   useEffect(() => {
@@ -70,7 +69,7 @@ export function SpellingEngine({
     const onKeyDown = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.isComposing) return;
 
       if (e.key === "Escape") {
         e.preventDefault();
@@ -108,13 +107,16 @@ export function SpellingEngine({
           const expected = target[0]?.toLowerCase();
           if (e.key.toLowerCase() === expected) {
             setTyped(target[0]);
+            if (target.length === 1) {
+              setJustCompleted(true);
+              setCompletedCount(c=>c+1);
+              onComplete?.(false);
+            }
           } else {
             setTyped("");
             setConsecutiveErrors(1);
             setHadMistake(true);
             setShakeTick((t) => t + 1);
-            setErrorFlash(true);
-            setTimeout(() => setErrorFlash(false), 260);
           }
         }
         return;
@@ -146,8 +148,6 @@ export function SpellingEngine({
           setConsecutiveErrors((c) => c + 1);
           setHadMistake(true);
           setShakeTick((t) => t + 1);
-          setErrorFlash(true);
-          setTimeout(() => setErrorFlash(false), 260);
         }
       }
     };
@@ -168,75 +168,8 @@ export function SpellingEngine({
       }}
       onClick={(e) => e.stopPropagation()}
     >
-      {/* Letter-by-letter kinetic slots */}
-      <motion.div
-        key={shakeTick}
-        animate={shakeTick > 0 ? { x: [0, -7, 7, -5, 5, 0] } : { x: 0 }}
-        transition={{ duration: 0.28 }}
-        style={{
-          display: "inline-flex",
-          flexWrap: "wrap",
-          justifyContent: "center",
-          gap: 5,
-          padding: "8px 14px",
-          borderRadius: 14,
-          background: errorFlash ? "var(--danger-soft)" : "transparent",
-          transition: "background 0.2s ease",
-        }}
-      >
-        {target.split("").map((ch, idx) => {
-          const isTyped = idx < typed.length;
-          const isCurrent = idx === typed.length && !justCompleted;
-
-          if (ch === " ") {
-            return <span key={idx} style={{ width: 14 }} />;
-          }
-
-          return (
-            <motion.span
-              key={`${idx}-${isTyped ? "ok" : "wait"}`}
-              initial={isTyped ? { y: 8, scale: 0.85 } : false}
-              animate={
-                justCompleted
-                  ? {
-                      y: [0, -8, 0],
-                      scale: [1, 1.12, 1],
-                      transition: {
-                        delay: idx * 0.032,
-                        duration: 0.36,
-                        ease: [0.22, 1, 0.36, 1],
-                      },
-                    }
-                  : { y: 0, scale: 1 }
-              }
-              transition={{ type: "spring", stiffness: 560, damping: 24 }}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-                minWidth: 28,
-                height: 44,
-                fontSize: 34,
-                fontWeight: 800,
-                letterSpacing: "-0.02em",
-                borderBottom: isCurrent
-                  ? `2.5px solid ${errorFlash ? "var(--danger)" : "var(--accent)"}`
-                  : isTyped
-                    ? "2px solid transparent"
-                    : "2px solid var(--border-default)",
-                color: isTyped
-                  ? "var(--accent-text)"
-                  : showGhost
-                    ? "rgba(16, 18, 20, 0.22)"
-                    : "transparent",
-                userSelect: "none",
-              }}
-            >
-              {isTyped ? typed[idx] : showGhost ? ch : "_"}
-            </motion.span>
-          );
-        })}
-      </motion.div>
+      <SpellingLetters answer={target} typed={typed} error={consecutiveErrors ? shakeTick : 0} ghost={showGhost}/>
+      {justCompleted && meaning}
 
       {/* Status & Controls Pill */}
       <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", justifyContent: "center" }}>

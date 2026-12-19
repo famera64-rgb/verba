@@ -20,11 +20,31 @@ let translations = 0;
 const translating = Promise.withResolvers(),
   translated = Promise.withResolvers();
 const exampleStarted=Promise.withResolvers(), exampleRelease=Promise.withResolvers();
+let vocabAttempts=0;
 let exampleCalls=0;
 const mock = createServer(async (req, res) => {
   let text = "";
   for await (const chunk of req) text += chunk;
   const body = JSON.parse(text);
+  const instruction=body.messages[0].content;
+  if(instruction.includes("Start the session with one crisp")||instruction.includes("Mode: daily_vocab")||
+     instruction.startsWith("Return JSON only. Level")){
+    const input=body.messages.at(-1).content;
+    let value;
+    if(instruction.includes("Start the session"))value={opener:"Would you trust a new minister?",openerZh:"你会信任新部长吗？"};
+    else if(instruction.startsWith("Return JSON only.")){
+      value={replyZh:"你需要什么证据？",corrected:input,grammarNotes:[],suggestedReply:"I would need evidence.",suggestedReplyZh:"我需要证据。"};
+    }else{
+      vocabAttempts++;
+      assert.match(body.messages.at(-2).content,/minister/);
+      value=input.startsWith("broken")?{}:vocabAttempts===3 ?
+        {reply:"I'm doing great, thanks for asking! What would you like to talk about today?"}:
+        {reply:"Trust takes time. What evidence would you need?",feedback:{suggestedReply:"I would look at his record."}};
+    }
+    res.writeHead(200,{"Content-Type":"application/json"});
+    res.end(JSON.stringify({choices:[{finish_reason:"stop",message:{content:JSON.stringify(value)}}]}));
+    return;
+  }
   if(body.messages[0].content.includes("exact target word")){
     const n=++exampleCalls;
     if(n===1){exampleStarted.resolve();await exampleRelease.promise;}
@@ -356,6 +376,43 @@ try {
   }
   assert.equal(streams, 3);
   assert.equal(calls, 1);
+  const vocab=await (await api(a,"speaking/sessions",{mode:"daily_vocab",targetWords:["trust","minister"],personaId:"lukas",practiceMode:"practice"})).json();
+  const sessionPath="speaking/sessions/"+vocab.session.id;
+  const submit=body=>api(a,sessionPath+"/turn",body);
+  const request={content:"Trust takes time.",turnId:crypto.randomUUID(),generation:"initial",parent:vocab.messages.at(-1).id};
+  assert.equal((await submit({...request,content:"broken"})).status,500);
+  assert.equal((await (await api(a,sessionPath)).json()).messages.length,vocab.messages.length);
+  const reply=await (await submit(request)).json();
+  assert.match(reply.assistantMessage.content,/evidence/);
+  assert.equal(reply.userMessage.feedback.analysisMode,"incomplete");
+  assert.equal(vocabAttempts,4);
+  const upload=async(token)=>{
+    const form=new FormData();
+    form.append("messageId",String(reply.userMessage.id));
+    form.append("turnId",token);
+    form.append("audio",new Blob([Buffer.from("1a45dfa301020304","hex")],{type:"audio/webm"}),"example.webm");
+    return fetch("http://127.0.0.1:"+port+"/api/speaking/audio",{method:"POST",headers:{cookie:a},body:form});
+  };
+  assert.equal((await upload(crypto.randomUUID())).status,409);
+  const audio=(await (await upload(request.turnId)).json()).audioUrl;
+  assert.ok(audio);
+  assert.equal((await (await upload(request.turnId)).json()).audioUrl,audio);
+  const repeat=await (await submit(request)).json();
+  assert.equal(repeat.userMessage.audioUrl,audio);
+  assert.equal(repeat.replayed,true);
+  assert.equal(repeat.userMessage.id,reply.userMessage.id);
+  assert.equal((await submit({...request,content:"tampered"})).status,409);
+  assert.equal((await submit({...request,turnId:crypto.randomUUID()})).status,409);
+  assert.equal((await submit({...request,generation:"old"})).status,409);
+  assert.equal((await api(b,sessionPath+"/turn",request)).status,404);
+  assert.equal((await submit({repair:"analysis",messageId:reply.userMessage.id})).status,200);
+  assert.equal((await submit({repair:"translation",messageId:reply.assistantMessage.id})).status,200);
+  const history=(await (await api(a,sessionPath)).json()).messages;
+  assert.equal(history.length,vocab.messages.length+2);
+  assert.equal(history.at(-1).replyZh,"你需要什么证据？");
+  assert.equal(history.at(-2).feedback.analysisMode,"expression");
+  assert.equal(vocabAttempts,4);
+  console.log("PASS · vocabulary context, missing reply, safe partial results, independent repair, receipt replay and account isolation");
   const translate = (cookie, articleId) => api(cookie, "articles/translate", { articleId });
   const imported = async (title) =>
     (await (await api(a, "articles", { title, content: "Dr. Park paid $3.50. Why?\nYes." })).json())
