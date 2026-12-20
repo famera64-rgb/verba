@@ -1,3 +1,4 @@
+import {memberState} from "@/lib/beta";
 import { NextResponse } from "next/server";
 import { getAuthDb } from "@/lib/db";
 import { enrollmentEnabled, accepts } from "@/lib/enrollment";
@@ -35,6 +36,7 @@ export async function POST(request: Request) {
     }
 
     const userId = Number(row.id);
+  if(memberState(userId)==="blocked")return Response.json({error:"账号已暂停，请联系管理员"},{status:403});
     await setSessionCookie(userId);
 
     return NextResponse.json({

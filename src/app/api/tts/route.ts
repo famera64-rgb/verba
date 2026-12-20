@@ -1,8 +1,11 @@
+import {QuotaError} from "@/lib/module-usage";
+import {narrationVoice} from "@/lib/speaking-presets";
+import {readingLines} from "@/lib/reading-text";
 import path from "node:path";
 import { learningAudio } from "@/lib/learning-audio";
 import {recordingPath} from "@/lib/learning-asset";
 import { NextRequest, NextResponse } from "next/server";
-import { DB_DIR, currentOwner } from "@/lib/db";
+import { DB_DIR, currentOwner, getDb, mapArticleRow } from "@/lib/db";
 import { getCurrentUser, withUserDb } from "@/lib/auth";
 import { catalog, fixedSceneAudio } from "@/lib/speech-catalog";
 import { ensureClip, readMP3, speechKey } from "@/lib/speech-library";
@@ -87,13 +90,24 @@ export function GET(req: NextRequest) {
       });
     }
 
-    if (streamed) {
+    const articleId=searchParams.get("article");
+    let edition:string|undefined;
+    if(articleId!==null){
+      const row=getDb().prepare("SELECT * FROM articles WHERE id=?").get(Number(articleId));
+      const article=row&&mapArticleRow(row);
+      if(!article||requestedVoice!==(narrationVoice(accent)??"")||
+        !readingLines(article.content,article.translation).some(group=>group.some(line=>line.en.trim().slice(0,1200)===text)))
+        return NextResponse.json({error:"文章已变化，请重新打开"},{status:409});
+      if(article.content.length>30000)return NextResponse.json({error:"文章朗读最多支持 30000 个字符"},{status:413});
+      edition=speechKey(accent,article.content);
+    }
+    if (streamed && !edition) {
       return new Response(streamSpeech(currentOwner(),voice,text,false),{headers:{
         "Content-Type":"audio/mpeg", "Cache-Control":"private, no-store, no-transform",
         "X-Accel-Buffering":"no", "Accept-Ranges":"none",
       }});
     }
-    const {bytes,source,timing}=await dynamicSpeech(currentOwner(),voice,text,false,!!asset);
+    const {bytes,source,timing}=await dynamicSpeech(currentOwner(),voice,text,false,!!asset,edition);
     return new NextResponse(new Uint8Array(bytes),{
       headers:{
         "Content-Type":"audio/mpeg",
@@ -103,6 +117,7 @@ export function GET(req: NextRequest) {
       }
     });
   } catch (error) {
+    if(error instanceof QuotaError)return NextResponse.json({error:error.message},{status:429});
     const reason = error instanceof Error && ["Speech deadline","Incomplete MP3","Speech capacity reached"].includes(error.message)
       ? error.message : "Synthesis failed";
     console.warn("[speaking.tts]", JSON.stringify({ reason, ms: Math.round(performance.now()-started) }));

@@ -76,7 +76,7 @@ export function LiveAdmin() {
           <div>
             <h2>沉浸对话与云端语音（北京区百炼）</h2>
             <p>
-              驱动实时通话（Omni 3.8 Flash）与普通口语云端英文识别（Qwen3 ASR）。详细消耗与账单估算请在「用量与额度」页查看。
+              驱动实时通话（Omni 3.8 Flash）与普通口语云端英文识别（Qwen3 ASR）。详细消耗与账单估算请在「费用与额度」页查看。
             </p>
           </div>
           <span className={`tag ${form.enabled ? "tag-accent" : ""}`}>
@@ -170,7 +170,7 @@ export function LiveAdmin() {
             [
               ["idle", "静默挂机秒数（45–180）", 1],
               ["minutes", "单次最长分钟（1–60）", 1],
-              ["daily", "单人每日分钟上限", 1],
+
               ["budget", "单人每日费用上限（元）", 0.01],
             ] as const
           ).map(([k, title, step]) => (

@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { getAuthDb, getDb, runWithUserDbId, setActiveWordbook } from "./db";
 import { catalog } from "./wordbook-catalog";
+import {checkInvite,redeem,betaTransaction} from "./beta";
 import { catalogWords } from "./ecdict";
 import { levels } from "./learning-profile";
 import { fingerprint, requireAuth } from "./session-policy";
@@ -34,12 +35,13 @@ type Plan = NonNullable<ReturnType<typeof parsePlan>>;
 
 // Reserve a permanent id before touching a separate SQLite file. An interrupted
 // setup can only resume with the same short-lived browser ticket and plan.
-export async function enroll(plan:Plan, ticket:string) {
+export async function enroll(plan:Plan, ticket:string,invite?:unknown) {
   const auth=getAuthDb(), now=Date.now(), digest=ticketDigest(ticket);
   const signature=fingerprint(JSON.stringify(plan));
   const prior=auth.prepare("SELECT * FROM first_use WHERE ticket=?").get(digest);
   if(prior && (prior.signature!==signature || Number(prior.started)<now-600000 || prior.protected))return 0;
   if(prior?.ready)return Number(prior.user_id);
+  checkInvite(invite);
   if(!prior){
     auth.prepare("UPDATE first_use SET ticket=NULL WHERE ticket IS NOT NULL AND started<?").run(now-600000);
     const recent=auth.prepare("SELECT COUNT(*) AS n FROM first_use WHERE started>?").get(now-3600000);
@@ -60,7 +62,7 @@ export async function enroll(plan:Plan, ticket:string) {
       auth.exec("COMMIT");
     }catch(e){auth.exec("ROLLBACK");throw e}
   }
-  await runWithUserDbId(id,async()=>{
+  runWithUserDbId(id,()=>{
     const db=getDb();
     if(db.prepare("SELECT 1 FROM settings WHERE key='initial_plan'").get())return;
     db.exec("BEGIN IMMEDIATE");
@@ -84,6 +86,8 @@ export async function enroll(plan:Plan, ticket:string) {
       db.exec("COMMIT");
     }catch(e){db.exec("ROLLBACK");throw e}
   });
-  auth.prepare("UPDATE first_use SET ready=1 WHERE user_id=?").run(id);
+  betaTransaction(()=>{
+    if(auth.prepare("UPDATE first_use SET ready=1 WHERE user_id=? AND ready=0").run(id).changes)redeem(invite,id);
+  });
   return id;
 }

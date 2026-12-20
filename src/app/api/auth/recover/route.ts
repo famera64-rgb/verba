@@ -1,3 +1,4 @@
+import {memberState} from "@/lib/beta";
 import { getAuthDb } from "@/lib/db";
 import { getCurrentUser, hashPassword, recordLogin } from "@/lib/auth";
 import { accepts, recoveryDigest } from "@/lib/enrollment";
@@ -13,6 +14,7 @@ export async function POST(req: Request) {
   const db=getAuthDb();
   const row=db.prepare("SELECT user_id,username FROM first_use JOIN users ON users.id=user_id WHERE ready=1 AND recovery=?").get(digest);
   if(!row)return Response.json({error:"恢复码无效或已使用"},{status:400});
+  if(memberState(Number(row.user_id))==="blocked")return Response.json({error:"账号已暂停，请联系管理员"},{status:403});
   db.exec("BEGIN IMMEDIATE");
   try{
     const consumed=db.prepare("UPDATE first_use SET recovery=NULL,protected=1,ticket=NULL WHERE user_id=? AND recovery=?").run(row.user_id,digest);

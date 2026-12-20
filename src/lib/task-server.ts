@@ -2,6 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { after, NextRequest, NextResponse } from "next/server";
 import { getDb } from "./db";
 import { withUserDb } from "./auth";
+import { counted } from "./module-usage";
 import { taskKind } from "./tasks";
 
 // Requests run in the existing Next.js server. Never resubmit an ambiguous model call.
@@ -68,7 +69,7 @@ export function withTask(
     const finish = db.prepare("UPDATE background_tasks SET state=?, target=? WHERE id=?");
     const execute = async (progress?: (text: string) => void) => {
       try {
-        const res = await run(progress);
+        const res = await counted(kind,()=>run(progress));
         if (!res.ok) {
           finish.run("failed", null, id);
         } else {

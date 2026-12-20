@@ -1,3 +1,4 @@
+import {counted} from "@/lib/module-usage";
 import { randomUUID } from "node:crypto";
 import { exampleAudience } from "@/lib/example-audience";
 import { withUserDb } from "@/lib/auth";
@@ -46,7 +47,7 @@ export async function DELETE(req:Request,context:Context){
 }
 
 export async function POST(req:Request,context:Context){
-  return withUserDb(async()=>{
+  return withUserDb(()=>counted("example",async()=>{
     const id=Number((await context.params).id);
     const body=await req.json().catch(()=>null);
     const db=getDb();
@@ -103,5 +104,5 @@ export async function POST(req:Request,context:Context){
     } finally {
       if(locked)db.prepare("DELETE FROM background_tasks WHERE id=? AND kind='example'").run(task);
     }
-  });
+  }));
 }

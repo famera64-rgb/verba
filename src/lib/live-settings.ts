@@ -34,7 +34,7 @@ export function saveConfig(d: ReturnType<typeof config>) {
     d.idle > 180 ||
     d.minutes < 1 ||
     d.minutes > 60 ||
-    d.daily < d.minutes ||
+    d.daily < 1 ||
     d.daily > 1440 ||
     !Number.isFinite(d.budget) ||
     d.budget < 0.01 ||

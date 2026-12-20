@@ -89,6 +89,7 @@ assert.equal(presets.getLivePersona("anna").id,"live-aiden");
 const policy = (deps["./live-policy"] = deps["@/lib/live-policy"] = load("src/lib/live-policy.ts"));
 const settings = (deps["@/lib/live-settings"] = load("src/lib/live-settings.ts"));
 deps["./live-settings"]=settings;
+deps["./module-usage"]=deps["@/lib/module-usage"]={moduleLimits:()=>({live:settings.config().daily}),checkAccount(){},startTextOperation(){},QuotaError:class extends Error{}};
 deps["@/lib/ai-usage"]=load("src/lib/ai-usage.ts");
 const route = load("src/app/api/speaking/live/route.ts");
 const post = (data) =>

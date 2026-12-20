@@ -5,6 +5,7 @@ import { getAuthDb, runWithUserDbId } from "./db";
 import { fingerprint, idleMs, lifetime, requireAuth, secureCookies } from "./session-policy";
 
 const COOKIE_NAME = "verba_session";
+import {memberState,seen} from "./beta";
 export interface AuthUser {
   id: number;
   username: string;
@@ -51,6 +52,8 @@ function revoke(token: string | undefined) {
 }
 
 export async function setSessionCookie(userId: number) {
+  if(memberState(userId)==="blocked")throw Error("账号已停用");
+  seen(userId);
   const store = await cookies();
   const token = crypto.randomBytes(32).toString("base64url");
   const now = Date.now(),
@@ -97,10 +100,11 @@ function resolveUser(token: string | undefined, touch: boolean): AuthUser | null
     WHERE s.digest=? AND s.expires>? AND (s.last_seen>? OR EXISTS (SELECT 1 FROM first_use f WHERE f.user_id=u.id AND f.protected=0))`,
     )
     .get(digest, now, now - idleMs);
-  if (!row) {
+  if (!row || memberState(Number(row.id))==="blocked") {
     revoke(token);
     return null;
   }
+  if(touch && now-Number(row.last_seen)>=60000)seen(Number(row.id));
   if (touch && now - Number(row.last_seen) >= 60_000)
     db.prepare("UPDATE login_sessions SET last_seen=? WHERE digest=? AND last_seen<?").run(
       now,

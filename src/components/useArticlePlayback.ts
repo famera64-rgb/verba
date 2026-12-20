@@ -33,7 +33,7 @@ function restore(key: string, count: number): State {
   return initial;
 }
 
-export function useArticlePlayback(account: number, article: Article | null, sentences: string[], fallback: Accent, defaultRate: number) {
+export function useArticlePlayback(account: number, article: Article | null, sentences: string[], fallback: Accent, defaultRate: number,onDenied?:(message:string)=>void) {
   const key = article ? playbackKey(account, article) : "";
   const [state, setState] = useState(initial);
   const current = useRef(initial);
@@ -89,12 +89,12 @@ export function useArticlePlayback(account: number, article: Article | null, sen
     progress.set(index/count);
     update({ index, phase:"loading", switching:undefined, retry:undefined }, true);
     speakEnglish(sentences[index], {
-      accent, voice, rate:current.current.rate ?? defaultRate,
+      accent, voice, articleId:article?.id,onDenied, rate:current.current.rate ?? defaultRate,
       onStart() {
         if (!valid()) return;
         update({phase:"playing"});
         if (sentences[index+1] && !document.hidden)
-          void preloadEnglish(sentences[index+1], accent, 10000, voice, valid);
+          void preloadEnglish(sentences[index+1], accent, 10000, voice, valid,undefined,false,{articleId:article?.id});
       },
       onProgress(at, duration) {
         if (valid() && current.current.phase === "playing" && duration > 0)
@@ -159,7 +159,7 @@ export function useArticlePlayback(account: number, article: Article | null, sen
     const request = ++change.current;
     const valid = () => request === change.current;
     update({switching:target,retry:undefined});
-    const ok = await preloadEnglish(sentences[index],target,12000,narrationVoice(target),valid);
+    const ok = await preloadEnglish(sentences[index],target,12000,narrationVoice(target),valid,undefined,false,{articleId:article?.id,onDenied:message=>{if(valid())onDenied?.(message)}});
     if (!valid()) return;
     if (!ok) {
       update({phase:phase === "loading" ? "paused" : phase, switching:undefined,retry:target});

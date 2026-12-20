@@ -1,3 +1,5 @@
+import {reserveSpeech} from "./ai-usage";
+import {startModule} from "./module-usage";
 import { QwenSpeech } from "./qwen-speech";
 import { isQwenVoice } from "./speaking-presets";
 import { MsEdgeTTS, OUTPUT_FORMAT } from "msedge-tts";
@@ -68,7 +70,7 @@ export function warmSpeech(owner: number, voice: string) {
   }, () => { if (!slot.busy) discard(key, slot); });
 }
 
-async function render(owner: number, voice: string, text: string, shared:boolean, feed?:Feed): Promise<AudioResult> {
+async function render(owner: number, voice: string, text: string, shared:boolean, feed?:Feed, edition?:string): Promise<AudioResult> {
   const path = join(speechCache, speechKey(shared?voice:owner+":"+voice,text)+".mp3");
   const cached = await readMP3(path);
   if (cached) {
@@ -79,10 +81,13 @@ async function render(owner: number, voice: string, text: string, shared:boolean
   }
   if (typeof process!=="undefined" && process.env.VERBA_SPEECH_CACHE_ONLY==="true") throw Error("Cache miss");
   if (pool.active >= maxSlots) throw Error("Speech capacity reached");
+  const finish=edition?startModule(owner,"audio",edition):undefined;
+  let charge:ReturnType<typeof reserveSpeech>|undefined,success=false;
   pool.active++;
   const key = owner + ":" + voice;
   const started = performance.now();
   try {
+    if(isQwenVoice(voice))charge=reserveSpeech(owner,text);
     for (let attempt=0; ; attempt++) {
       const prior = pool.slots.get(key);
       const reused = prior && !prior.busy;
@@ -124,6 +129,7 @@ async function render(owner: number, voice: string, text: string, shared:boolean
           deadline=setTimeout(()=>reject(Error("Speech deadline")),Math.max(1,totalMs-(performance.now()-started)));
         })]);
         clearTimeout(deadline);
+        success=true;
         release(key,slot);
         await atomicAudio(path,result.bytes).then(()=>void trimSpeechCache()).catch(()=>{});
         return {...result,source:"MISS"};
@@ -138,10 +144,10 @@ async function render(owner: number, voice: string, text: string, shared:boolean
         if (attempt || (isQwenVoice(voice) && phase !== "connect") || reason==="rate_limit" || reason==="refused" || totalMs-(performance.now()-started)<minRetryMs) throw error;
       }
     }
-  } finally {pool.active--}
+  } finally {pool.active--;try{charge?.(success)}finally{finish?.(success)}}
 }
 
-export function dynamicSpeech(owner:number,voice:string,raw:string,early=false,shared=false) {
+export function dynamicSpeech(owner:number,voice:string,raw:string,early=false,shared=false,edition?:string) {
   const text=raw.trim().slice(0,1200);
   const id=(shared?"public":owner)+":"+speechKey(voice,text);
   const current=pool.jobs.get(id);
@@ -149,7 +155,7 @@ export function dynamicSpeech(owner:number,voice:string,raw:string,early=false,s
   const started=performance.now();
   const feed: Feed | undefined = isQwenVoice(voice) ? {chunks:[],listeners:new Set()} : undefined;
   if (feed) feeds.set(id,feed);
-  const task=render(owner,voice,text,shared,feed).then(result=>{
+  const task=render(owner,voice,text,shared,feed,edition).then(result=>{
     console.info("[speech.ready]",{source:result.source,early,ms:Math.round(performance.now()-started)});
     if(early&&result.source==="MISS"){
       if(timings.size>=64)timings.delete(timings.keys().next().value!);

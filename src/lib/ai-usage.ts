@@ -1,3 +1,4 @@
+import {QuotaError,checkAccount,startTextOperation} from "./module-usage";
 import { getAuthDb } from "./db";
 import { liveDay } from "./live-policy";
 import { ledger as liveLedger } from "./live-settings";
@@ -255,7 +256,7 @@ export function checkLlmQuota(accountId: number, requested=0, micro=0): { allowe
     if (used >= limit) {
       return {
         allowed: false,
-        reason: `今日 AI 文字额度（${limit.toLocaleString()} Tokens）已用完，明日 0 点自动恢复。`,
+        reason: "今日文字服务已达到安全上限，明日 0 点恢复。",
       };
     }
   }
@@ -267,8 +268,8 @@ export function checkLlmQuota(accountId: number, requested=0, micro=0): { allowe
   return {allowed:true};
 }
 
-export type Meter = "llm" | "live" | "asr" | "soe" | "avatar";
-export class QuotaError extends Error {}
+export type Meter = "tts" | "llm" | "live" | "asr" | "soe" | "avatar";
+export {QuotaError};
 
 function checkBudget(account:number, cfg:QuotaConfig, micro:number, day:string) {
   if(!cfg.dailyBudgetYuan || (cfg.exemptBudget && isModelAdminAccount(account))) return;
@@ -297,6 +298,8 @@ function atomic<T>(work:()=>T):T {
 export function reserveUsage(account:number, service:Meter, micro:number, tokens=0) {
   const day=liveDay();
   const db=usageLedger();
+  checkAccount(account);
+  if(service==="llm")startTextOperation(account);
   const id=atomic(()=>{
     const cfg=getQuotaConfig();
     db.prepare("DELETE FROM ai_holds WHERE expires<=?").run(Date.now());
@@ -326,6 +329,7 @@ export function reserveUsage(account:number, service:Meter, micro:number, tokens
     },
     // Recheck long-running sessions against the latest policy.
     renew(amount:number){
+      checkAccount(account);
       if(released || day!==liveDay())throw new QuotaError("本次服务已结束，请重新连接");
       atomic(()=>{
         if(!db.prepare("UPDATE ai_holds SET micro=0 WHERE id=?").run(id).changes)
@@ -407,9 +411,20 @@ export function recordPlatformSoeUsage(accountId: number, durationSeconds: numbe
   }
 }
 
-export type UsageRange = "today" | "7d" | "all";
+export function reserveSpeech(account:number,text:string){
+ const units=Array.from(text).reduce((sum,c)=>sum+(/[一-鿿]/.test(c)?2:1),0);
+ const micro=units*100,day=liveDay();
+ const hold=reserveUsage(account,"tts",micro);
+ return (success:boolean)=>hold.settle(success?()=>{
+ usageLedger().prepare(`INSERT INTO ai_usage_daily(account,day,service,model,calls,input_units,micro)
+ VALUES(?,?,'tts','qwen',1,?,?) ON CONFLICT(account,day,service,model) DO UPDATE SET
+ calls=calls+1,input_units=input_units+excluded.input_units,micro=micro+excluded.micro`).run(account,day,units,micro);
+ }:undefined);
+}
+export type UsageRange = "month" | "today" | "7d" | "all";
 
 function minDayForRange(range: UsageRange, today: string): string | null {
+  if(range==="month")return today.slice(0,8)+"01";
   if (range === "today") return today;
   if (range === "7d") {
     const [y, m, d] = today.split("-").map(Number);
@@ -545,7 +560,7 @@ export function getAdminUsageSummary(range: UsageRange = "today") {
 
   type ServiceSummary = {
     key: string;
-    service: "llm" | "live" | "asr" | "soe" | "avatar";
+    service: Meter;
     label: string;
     calls: number;
     units: number;
@@ -605,6 +620,8 @@ export function getAdminUsageSummary(range: UsageRange = "today") {
       totals.cachedTokens += cached;
       totals.llmCalls += calls;
       addService(`llm:${r.model}`, "llm", r.model, calls, tokens, "Tokens", micro);
+    } else if(r.service==="tts"){
+      addService("tts:qwen","tts","千问语音合成",calls,input,"字符",micro);
     } else if(r.service==="avatar"){
       addService("avatar:simli","avatar","数字人凭证（费用未计）",calls,calls,"次",0);
     } else if (r.service === "soe") {
@@ -644,7 +661,7 @@ export function getAdminUsageSummary(range: UsageRange = "today") {
     (a, b) => b.micro - a.micro || b.llmTokens - a.llmTokens || a.id - b.id,
   );
   for (const a of accounts) {
-    if (a.llmTokens > 0 || a.liveSeconds > 0 || a.asrMs > 0 || a.soeCalls > 0) {
+    if (a.micro>0 || a.llmTokens > 0 || a.liveSeconds > 0 || a.asrMs > 0 || a.soeCalls > 0) {
       totals.activeAccounts++;
     }
     if (a.tokenLimit !== null && (a.tokenLimit === 0 || a.todayTokens >= a.tokenLimit)) {

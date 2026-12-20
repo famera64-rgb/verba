@@ -295,7 +295,7 @@ export function ReadingGrammarLab({
   }, [genOpen, pasteOpen, notesDrawerOpen, visible]);
 
   const sentences = useMemo(() => lines.flat().map(line=>line.en), [lines]);
-  const player = useArticlePlayback(account, readingView==="reader" ? activeArticle : null, sentences, accent, speechRate);
+  const player = useArticlePlayback(account, readingView==="reader" ? activeArticle : null, sentences, accent, speechRate,message=>pushToast(message,"error"));
   const readingSentence = player.visible ? player.index : null;
   const mediaEpoch = useMediaBoundary(visible, () => {
     player.stop();
@@ -1023,7 +1023,7 @@ export function ReadingGrammarLab({
                             className="btn btn-ghost btn-icon"
                             aria-label="朗读本句"
                             data-tip=""
-                            onClick={() => speakEnglish(activeNote.sentence, { accent:player.accent, voice:narrationVoice(player.accent) })}
+                            onClick={() => speakEnglish(activeNote.sentence, { accent:player.accent, voice:narrationVoice(player.accent),articleId:sentences.includes(activeNote.sentence)?activeArticle?.id:undefined,onDenied:message=>pushToast(message,"error") })}
                           >
                             <Volume2 size={16} />
                           </button>

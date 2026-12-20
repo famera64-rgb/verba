@@ -1,3 +1,5 @@
+import * as asyncHooks from "node:async_hooks";
+import * as crypto from "node:crypto";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
@@ -62,6 +64,8 @@ function loadTs(relPath) {
   })(
     mod.exports,
     (id) => {
+      if (id==="node:async_hooks")return asyncHooks;
+      if (id==="node:crypto")return crypto;
       if (stubs[id]) return stubs[id];
       if (id.startsWith("./")) return loadTs(id.slice(2));
       throw new Error("Unexpected require: " + id);

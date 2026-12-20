@@ -26,9 +26,11 @@ import type { AuthUserInfo } from "./AuthGate";
 import { loadHistory, historyKeyFor } from "./GlobalDictBadge";
 
 const ADMIN_TABS = [
-  { value: "usage", label: "用量与额度" },
-  { value: "models", label: "文字模型" },
-  { value: "live", label: "沉浸对话 · Live" },
+  { value: "usage", label: "费用与额度" },
+  { value: "users", label: "用户管理" },
+  { value: "invites", label: "内测管理" },
+  { value: "models", label: "AI 模型设置" },
+  { value: "live", label: "Live 设置" },
   { value: "speech", label: "固定语音库" },
   { value: "lexicon", label: "词库管理" },
 ] as const;
@@ -1008,19 +1010,17 @@ export function SettingsStudio({
             返回个人设置
           </button>
         </header>
-        <div className="adm-nav-bar">
-          <VerbaSegmented
-            label="管理中心分区"
-            value={adminTab}
-            options={ADMIN_TABS}
-            onChange={setAdminTab}
-          />
-        </div>
-        {adminTab === "usage" && <UsageAdmin />}
+        <div className="adm-layout">
+        <nav className="adm-rail" aria-label="管理中心分区">
+          {ADMIN_TABS.map(tab=><button key={tab.value} aria-current={adminTab===tab.value?"page":undefined} onClick={()=>setAdminTab(tab.value)}>{tab.label}</button>)}
+        </nav>
+        <div className="adm-pane" key={adminTab}>
+        {(adminTab==="usage"||adminTab==="users"||adminTab==="invites") && <UsageAdmin section={adminTab} />}
         {adminTab === "lexicon" && <LexiconAdmin />}
         {adminTab === "models" && <Models refresh={refresh} />}
         {adminTab === "live" && <LiveAdmin />}
         {adminTab === "speech" && <SpeechAdmin />}
+        </div></div>
       </div>
     );
   return (

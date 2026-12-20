@@ -47,7 +47,7 @@ function getUserDbStorage(): AsyncLocalStorage<number> {
   return global.__verbaUserDbStorage;
 }
 
-export function runWithUserDbId<T>(userId: number, fn: () => Promise<T>): Promise<T> {
+export function runWithUserDbId<T>(userId: number, fn: () => T): T {
   return getUserDbStorage().run(userId > 1 ? userId : 1, fn);
 }
 

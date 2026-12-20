@@ -22,7 +22,12 @@ interface AuthGateProps {
 }
 
 export function AuthGate({ required = false, onSuccess, onClose }: AuthGateProps) {
+  const [invite,setInvite]=useState("");
+  const [registration,setRegistration]=useState("loading");
   const [mode, setMode] = useState<"login" | "register">("login");
+  React.useEffect(()=>{
+    if(mode==="register")void fetch("/api/auth/invite",{cache:"no-store"}).then(r=>r.json()).then(d=>setRegistration(d.mode)).catch(()=>setRegistration("error"));
+  },[mode]);
   const [username, setUsername] = useState(() => {
     if (typeof window !== "undefined") {
       return localStorage.getItem("verba_remembered_username") || "";
@@ -47,7 +52,7 @@ export function AuthGate({ required = false, onSuccess, onClose }: AuthGateProps
         body: JSON.stringify({
           username,
           password,
-          ...(mode === "register" ? { displayName } : {}),
+          ...(mode === "register" ? { displayName,invite } : {}),
         }),
       });
       const data = (await res.json()) as { user?: AuthUserInfo; error?: string };
@@ -212,6 +217,8 @@ export function AuthGate({ required = false, onSuccess, onClose }: AuthGateProps
             />
           </div>
 
+          {mode==="register"&&registration==="invite"&&<label>内测码<input className="input" required autoComplete="off" placeholder="VB-XXXXX-XXXXX" value={invite} onChange={e=>setInvite(e.target.value.toUpperCase())}/></label>}
+          {mode==="register"&&registration==="closed"&&<p>当前暂停注册，已有账号可直接登录。</p>}
           {mode === "register" && (
             <div>
               <label
@@ -311,7 +318,7 @@ export function AuthGate({ required = false, onSuccess, onClose }: AuthGateProps
 
           <motion.button
             type="submit"
-            disabled={loading}
+            disabled={loading||(mode==="register"&&registration==="closed")}
             whileHover={{ scale: 1.01 }}
             whileTap={{ scale: 0.985 }}
             style={{

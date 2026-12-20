@@ -1,547 +1,751 @@
 "use client";
-import { useRef, useEffect, useState } from "react";
-import { Coins, Cpu, Mic, RefreshCw, ShieldCheck, Users } from "lucide-react";
+import { useState, useEffect, type FormEvent } from "react";
 import { apiFetch } from "@/lib/api";
+import { features, modules, type Limits } from "@/lib/modules";
 import { useToast } from "./ToastProvider";
-import { VerbaSegmented } from "./ui/VerbaMotion";
-import { VerbaToggle } from "./ui/VerbaToggle";
+import { ActionError } from "./ui/VerbaConfirm";
 import { VerbaSelect } from "./ui/VerbaSelect";
 import { VerbaSearch } from "./ui/VerbaFields";
+import { VerbaToggle } from "./ui/VerbaToggle";
+import { VerbaSegmented } from "./ui/VerbaMotion";
 
-type Range = "today" | "7d" | "all";
-type UsageData = {
-  range: Range;
-  day: string;
-  config: {
-    textEnabled:boolean;
-    dailyTokenLimit: number;
-    dailyBudgetYuan: number;
-    exemptAdmins: boolean;
-    exemptBudget:boolean;
-    soeDaily:number;
-    avatarDaily:number;
-    overrides: Record<string, number>;
-  };
-  totals: {
-    micro: number;
-    llmTokens: number;
-    promptTokens: number;
-    completionTokens: number;
-    cachedTokens: number;
-    llmCalls: number;
-    liveSeconds: number;
-    asrMs: number;
-    soeCalls: number;
-    activeAccounts: number;
-    limitedAccounts: number;
-  };
-  byService: {
-    key: string;
-    service: "llm" | "live" | "asr" | "soe" | "avatar";
-    label: string;
-    calls: number;
-    units: number;
-    unitLabel: string;
-    micro: number;
-  }[];
-  accounts: {
-    id: number;
-    username: string;
-    role: string;
-    llmTokens: number;
-    promptTokens: number;
-    completionTokens: number;
-    cachedTokens: number;
-    llmCalls: number;
-    liveSeconds: number;
-    asrMs: number;
-    soeCalls: number;
-    micro: number;
-    todayTokens: number;
-    tokenLimit: number | null;
-    override: number | null;
-  }[];
+type Batch = {
+  id: number;
+  name: string;
+  note: string;
+  expires: number | null;
+  closed: number;
 };
+type Code = {
+  id: number;
+  code: string;
+  batch: number;
+  status: string;
+  name: string;
+  account: number;
+  used: number;
+};
+type Cost = { month: number; today: number };
+type User = Cost & {
+  id: number;
+  username: string;
+  name: string;
+  role: string;
+  seen: number;
+  source: string | null;
+  batch: number;
+  limits: Partial<Limits>;
+  used: Partial<Limits>;
+  state: string;
+};
+type Fees = Cost & {
+  limits: Limits;
+  dailyBudgetYuan: number;
+  textEnabled: boolean;
+  exemptBudget: boolean;
+  soeDaily: number;
+  avatarDaily: number;
+  services: (Cost & { label: string })[];
+};
+type Invites = { mode: string; batches: Batch[]; codes: Code[] };
+type Members = { limits: Limits; batches: Batch[]; users: User[] };
+type Section = "users" | "usage" | "invites";
+type Save = (
+  body: object,
+  success: string,
+  confirmation?: [string, string, string],
+  onSaved?:(data:Invites)=>void,
+) => void;
+const time = (ms: number) =>
+  ms
+    ? new Date(ms).toLocaleString("zh-CN", {
+        timeZone: "Asia/Shanghai",
+        dateStyle: "short",
+        timeStyle: "short",
+      })
+    : "暂无记录";
+const money = (micro: number) =>
+  "¥" + (micro / 1e6).toFixed(micro > 0 && micro < 10000 ? 4 : 2);
+const choices = (items: Record<string, string>) =>
+  Object.entries(items).map(([value, label]) => ({ value, label }));
 
-const RANGES = [
-  { value: "today", label: "今日" },
-  { value: "7d", label: "近 7 天" },
-  { value: "all", label: "累计" },
-] as const;
-
-const TOKEN_PRESETS = [
-  { label: "5 万", value: 50000 },
-  { label: "15 万", value: 150000 },
-  { label: "30 万", value: 300000 },
-  { label: "不限", value: 0 },
-];
-
-const OVERRIDE_OPTIONS = [
-  { value: "default", label: "沿用默认限额" },
-  { value: "50000", label: "5 万 / 天" },
-  { value: "150000", label: "15 万 / 天" },
-  { value: "500000", label: "50 万 / 天" },
-  { value: "-1", label: "不限额度" },
-  { value: "0", label: "暂停文字 AI" },
-];
-
-function fmtTokens(n: number) {
-  if (n >= 1000000) return `${(n / 1000000).toFixed(2)}M`;
-  if (n >= 10000) return `${(n / 1000).toFixed(1)}k`;
-  return n.toLocaleString();
-}
-
-function fmtYuan(micro: number) {
-  return `¥${(micro / 1e6).toFixed(4)}`;
-}
-
-export function UsageAdmin() {
-  const { pushToast } = useToast();
-  const [range, setRange] = useState<Range>("today");
-  const [data, setData] = useState<UsageData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
-  const [query, setQuery] = useState("");
-  const [tokenLimit, setTokenLimit] = useState("150000");
-  const [budgetYuan, setBudgetYuan] = useState("20");
-  const [exemptAdmins, setExemptAdmins] = useState(true);
-
-  const dirty=useRef(false);
-  const [textEnabled,setTextEnabled]=useState(true);
-  const [reload,refresh]=useState(0);
-  const [exemptBudget,setExemptBudget]=useState(false);
-  const [soe,setSoe]=useState("-1");
-  const [avatar,setAvatar]=useState("-1");
-  const [confirmed,confirmUnlimited]=useState(false);
-
+export function UsageAdmin({ section }: { section: Section }) {
+  const { pushToast, confirmAction } = useToast();
+  const [data, setData] = useState<Fees | Invites | Members>();
+  const [failed, fail] = useState(false),
+    [busy, lock] = useState(false),
+    [reload, refresh] = useState(0);
+  const url = "/api/admin/beta?section=" + section;
   useEffect(() => {
     let active = true;
-    void apiFetch(`/api/admin/usage?range=${range}`)
-      .then(async (r) => {
+    apiFetch(url)
+      .then((r) => {
         if (!r.ok) throw Error();
-        const next = (await r.json()) as UsageData;
-        if (!active) return;
-        setData(next);
-        if(dirty.current)return;
-        setTextEnabled(next.config.textEnabled);
-        setExemptBudget(next.config.exemptBudget);
-        setSoe(String(next.config.soeDaily));
-        setAvatar(String(next.config.avatarDaily));
-        setTokenLimit(String(next.config.dailyTokenLimit));
-        setBudgetYuan(String(next.config.dailyBudgetYuan));
-        setExemptAdmins(next.config.exemptAdmins);
+        return r.json();
+      })
+      .then((d) => {
+        if (active) setData(d);
       })
       .catch(() => {
-        if (active) pushToast("读取 AI 用量失败，请稍后重试", "error");
-      })
-      .finally(() => {
-        if (active) setLoading(false);
+        if (active) fail(true);
       });
     return () => {
       active = false;
     };
-  }, [range, pushToast,reload]);
-
-  async function saveLimits() {
-    if(!tokenLimit.trim()||!budgetYuan.trim()||!soe.trim()||!avatar.trim()){
-      pushToast("请填写所有限额，空白不会保存","error");return;
-    }
-    if(Number(budgetYuan)===0 && data?.config.dailyBudgetYuan!==0 && !confirmed){
-      confirmUnlimited(true);return;
-    }
-    const parsedTokens = Number(tokenLimit);
-    const parsedBudget = Number(budgetYuan.trim() || "0");
-    if (!Number.isInteger(parsedTokens) || parsedTokens < 0) {
-      pushToast("单账号每日 Token 上限须为非负整数", "error");
-      return;
-    }
-    if (!Number.isFinite(parsedBudget) || parsedBudget < 0) {
-      pushToast("全站每日预算须为非负数字", "error");
-      return;
-    }
-    setSaving(true);
-    try {
-      const r = await apiFetch("/api/admin/usage", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          range,
-          textEnabled,dailyTokenLimit: parsedTokens,confirmUnlimited:confirmed,
-          dailyBudgetYuan: parsedBudget,
-          exemptAdmins,exemptBudget,soeDaily:Number(soe),avatarDaily:Number(avatar),
-        }),
-      });
-      const resData = await r.json();
-      if (!r.ok) {
-        pushToast(resData.error || "保存失败", "error");
-        return;
+  }, [url, reload]);
+  const save: Save = (body, success, confirmation,onSaved) => {
+    const run = async () => {
+      lock(true);
+      try {
+        const res = await apiFetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        const next = await res.json();
+        if (!res.ok) throw new ActionError(next.error || "保存失败，请重试");
+        setData(next);
+        if(next.codes)onSaved?.(next);
+        return success;
+      } catch (e) {
+        throw e instanceof ActionError
+          ? e
+          : new ActionError("未收到确认，请刷新核对");
+      } finally {
+        lock(false);
       }
-      setData(resData);
-      setBudgetYuan(String(resData.config.dailyBudgetYuan));
-      dirty.current=false;
-      confirmUnlimited(false);
-      pushToast("已更新 AI 用量限额策略", "success");
-    } catch {
-      pushToast("网络异常，未能保存限额设置", "error");
-    } finally {
-      setSaving(false);
-    }
-  }
-
-  async function updateAccountOverride(accountId: number, raw: string) {
-    if(saving||loading)return;
-    setSaving(true);
-    const val = raw === "default" ? null : Number(raw);
-    try {
-      const r = await apiFetch("/api/admin/usage", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          range,
-          overrides: { [String(accountId)]: val },
-        }),
+    };
+    if (confirmation) {
+      const [action, subject, detail] = confirmation;
+      confirmAction({
+        tone: "warning",
+        title: action + "？",
+        subject,
+        detail,
+        action,
+        run,
       });
-      const resData = await r.json();
-      if (!r.ok) {
-        pushToast(resData.error || "更新账号限额失败", "error");
-        return;
-      }
-      setData(resData);
-      pushToast("已更新该账号的今日 AI 限额", "success");
-    } catch {
-      pushToast("网络异常，请重试", "error");
-    } finally {setSaving(false);}
-  }
-
-  if (!data && loading) {
-    return <div className="shimmer" style={{ height: 420, borderRadius: 18 }} />;
-  }
-  if (!data) {
+    } else
+      void run()
+        .then((msg) => pushToast(msg, "success"))
+        .catch((e) => pushToast(e.message, "error"));
+  };
+  if (!data)
     return (
-      <section className="adm-card">
-        <p role="alert" style={{ margin: 0, color: "var(--ink-secondary)" }}>
-          未能加载 AI 成本监控数据，请检查管理员权限后刷新重试。
-        </p>
-      </section>
+      <div className="adm-card">
+        {failed ? (
+          <button
+            className="btn btn-secondary"
+            onClick={() => {
+              fail(false);
+              refresh((v) => v + 1);
+            }}
+          >
+            读取失败，重试
+          </button>
+        ) : (
+          "正在读取…"
+        )}
+      </div>
+    );
+  return (
+    <div className="adm-section beta" aria-busy={busy} inert={busy}>
+      {"codes" in data ? (
+        <Invitations data={data} save={save} />
+      ) : "users" in data ? (
+        <Users data={data} save={save} />
+      ) : (
+        <Budget data={data} save={save} />
+      )}
+    </div>
+  );
+}
+
+function Overview({ values }: { values: Record<string, string | number> }) {
+  return (
+    <div className="beta-overview">
+      {Object.entries(values).map(([label, value]) => (
+        <div className="adm-kpi" key={label}>
+          <span className="adm-kpi-label">{label}</span>
+          <strong className="adm-kpi-value">{value}</strong>
+        </div>
+      ))}
+    </div>
+  );
+}
+function Limit({
+  name,
+  label,
+  value,
+  base,
+  unit = "次",
+}: {
+  name: string;
+  label: string;
+  value?: number;
+  base?: number;
+  unit?: string;
+}) {
+  const [mode, setMode] = useState(
+    value === undefined
+      ? "inherit"
+      : value === 0
+        ? "off"
+        : value < 0
+          ? "unlimited"
+          : "limit",
+  );
+  return (
+    <div className="beta-limit">
+      <span>{label}</span>
+      <VerbaSelect
+        ariaLabel={label + "策略"}
+        size="sm"
+        value={mode}
+        onChange={setMode}
+        options={[
+          ...(base === undefined
+            ? []
+            : [
+                {
+                  value: "inherit",
+                  label:
+                    "默认 · " +
+                    (base < 0 ? "不限" : base === 0 ? "暂停" : base + unit),
+                },
+              ]),
+          ...choices({ limit: "限量", off: "暂停", unlimited: "不限" }),
+        ]}
+      />
+      {mode === "limit" ? (
+        <label>
+          <input
+            className="input"
+            type="number"
+            name={name}
+            aria-label={label}
+            min="1"
+            max={name === "live" ? 1440 : 100000}
+            required
+            defaultValue={
+              value && value > 0 ? value : base && base > 0 ? base : 1
+            }
+          />
+          {unit}
+        </label>
+      ) : (
+        <input
+          type="hidden"
+          name={name}
+          value={mode === "inherit" ? "" : mode === "off" ? 0 : -1}
+        />
+      )}
+    </div>
+  );
+}
+function readLimits(form: FormData) {
+  return Object.fromEntries(
+    features
+      .filter((k) => form.get(k) !== "")
+      .map((k) => [k, Number(form.get(k))]),
+  );
+}
+function Budget({ data, save }: { data: Fees; save: Save }) {
+  const [textEnabled, text] = useState(data.textEnabled),
+    [exemptBudget, exempt] = useState(data.exemptBudget);
+  function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = new FormData(e.currentTarget),
+      dailyBudgetYuan = Number(form.get("budget"));
+    save(
+      {
+        action: "limits",
+        limits: readLimits(form),
+        dailyBudgetYuan,
+        textEnabled,
+        exemptBudget,
+        soeDaily: Number(form.get("soe")),
+        avatarDaily: Number(form.get("avatar")),
+        confirmUnlimited: dailyBudgetYuan === 0,
+      },
+      "额度已更新",
+      dailyBudgetYuan === 0 && data.dailyBudgetYuan > 0
+        ? ["解除预算限制", "全站 AI 服务", "付费调用将不再受全站每日预算保护。"]
+        : undefined,
     );
   }
-
-  const cacheHitRate =
-    data.totals.promptTokens > 0
-      ? Math.round((data.totals.cachedTokens / data.totals.promptTokens) * 100)
-      : 0;
-  const maxServiceMicro = Math.max(1, ...data.byService.map((s) => s.micro));
-  const filteredAccounts = data.accounts.filter((a) => {
-    const q = query.trim().toLowerCase();
-    if (!q) return true;
-    return a.username.toLowerCase().includes(q) || String(a.id).includes(q);
-  });
-
   return (
-    <div className="adm-section">
-      <div className="adm-toolbar">
-        <VerbaSegmented label="统计周期" value={range} options={RANGES} disabled={saving} onChange={v=>{setLoading(true);setRange(v);}} />
-        <div className="adm-toolbar-right">
-          <span className="adm-disclaimer">
-            按北京时间 {data.day} 结算 · 费用为参考估算值，以服务商账单为准
-          </span>
-          <button
-            type="button"
-            className="btn btn-secondary btn-sm"
-            disabled={loading||saving}
-            onClick={() => {setLoading(true);refresh(n=>n+1);}}
-          >
-            <RefreshCw size={13} />
-            刷新
-          </button>
-        </div>
-      </div>
-
-      <div className="adm-kpi-grid">
-        <div className="adm-kpi">
-          <span className="adm-kpi-label">
-            <Coins size={14} /> 估算总费用
-          </span>
-          <strong className="adm-kpi-value">{fmtYuan(data.totals.micro)}</strong>
-          <span className="adm-kpi-sub">
-            {data.config.dailyBudgetYuan > 0
-              ? `全站日预算 ¥${data.config.dailyBudgetYuan}`
-              : "全站日预算不限"}
-          </span>
-        </div>
-
-        <div className="adm-kpi">
-          <span className="adm-kpi-label">
-            <Cpu size={14} /> 文字模型 Token
-          </span>
-          <strong className="adm-kpi-value">{fmtTokens(data.totals.llmTokens)}</strong>
-          <span className="adm-kpi-sub">
-            {data.totals.llmCalls} 次调用 · 缓存命中 {cacheHitRate}%
-          </span>
-        </div>
-
-        <div className="adm-kpi">
-          <span className="adm-kpi-label">
-            <Mic size={14} /> 语音与评测
-          </span>
-          <strong className="adm-kpi-value">
-            {Math.ceil(data.totals.liveSeconds / 60)} 分 · {data.totals.soeCalls} 次
-          </strong>
-          <span className="adm-kpi-sub">
-            Live {Math.ceil(data.totals.liveSeconds / 60)}m · ASR {Math.ceil(data.totals.asrMs / 1000)}s · 评测 {data.totals.soeCalls}
-          </span>
-        </div>
-
-        <div className="adm-kpi">
-          <span className="adm-kpi-label">
-            <Users size={14} /> 活跃测试账号
-          </span>
-          <strong className="adm-kpi-value">
-            {data.totals.activeAccounts} / {data.accounts.length}
-          </strong>
-          <span className="adm-kpi-sub">
-            {data.totals.limitedAccounts > 0
-              ? `${data.totals.limitedAccounts} 个账号已达今日上限`
-              : "所有账号额度充裕"}
-          </span>
-        </div>
-      </div>
-
-      <section className="adm-card" onChangeCapture={()=>{dirty.current=true;}} inert={saving}>
+    <>
+      <Overview
+        values={{
+          今日预估: money(data.today),
+          本月预估: money(data.month),
+          每日预算: data.dailyBudgetYuan ? "¥" + data.dailyBudgetYuan : "不限",
+        }}
+      />
+      <form className="adm-card" onSubmit={submit}>
         <div className="adm-card-head">
-          <div>
-            <h2>每日额度与预算保护</h2>
-            <p>
-              按预计用量预留额度，完成后结算。预算不足时限制新请求和后续通话，次日北京时间 0 点恢复。
-            </p>
-          </div>
-          <span className="tag tag-accent">
-            <ShieldCheck size={12} /> 保存后生效
-          </span>
+          <h2>每人每日额度</h2>
+          <small>北京时间 0 点重置</small>
         </div>
-
-        <div className="adm-form-grid">
-          <div className="adm-field">
-            <div className="adm-switch-row">
-              <strong>启用文字 AI</strong>
-              <VerbaToggle aria-label="启用文字 AI" variant="switch" checked={textEnabled} onChange={e=>{dirty.current=true;setTextEnabled(e.target.checked);}}/>
-            </div>
-            <label htmlFor="adm-token-limit">普通账号每日文字 Token 上限（0 表示不限）</label>
-            <input
-              id="adm-token-limit"
-              className="input mono"
-              type="number"
-              min={0}
-              step={10000}
-              value={tokenLimit}
-              onChange={(e) => setTokenLimit(e.target.value)}
+        {features.map((k) => (
+          <Limit
+            key={k}
+            name={k}
+            label={modules[k][0]}
+            unit={modules[k][1]}
+            value={data.limits[k]}
+          />
+        ))}
+        <small>
+          文章语音按篇和口音计次。同一版本续听不重复扣次，固定音频和缓存播放免费。
+        </small>
+        <details>
+          <summary>更多服务与预算设置</summary>
+          <Limit name="soe" label="发音评测" value={data.soeDaily} />
+          <Limit name="avatar" label="数字人凭证" value={data.avatarDaily} />
+          <label className="beta-row">
+            启用文字 AI
+            <VerbaToggle
+              variant="switch"
+              checked={textEnabled}
+              onChange={(e) => text(e.target.checked)}
             />
-            <div className="adm-presets">
-              {TOKEN_PRESETS.map((p) => (
-                <button
-                  key={p.value}
-                  type="button"
-                  className={`filter-pill ${Number(tokenLimit) === p.value ? "active" : ""}`}
-                  style={{ fontSize: 11.5, padding: "3px 9px" }}
-                  onClick={() => {dirty.current=true;setTokenLimit(String(p.value));}}
-                >
-                  {p.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="adm-field">
-            <label htmlFor="adm-daily-budget">全站每日估算费用总上限 · 元（0 表示不限）</label>
-            <input
-              id="adm-daily-budget"
-              className="input mono"
-              type="number"
-              min={0}
-              step={0.01}
-              value={budgetYuan}
-              onChange={(e) => {confirmUnlimited(false);setBudgetYuan(e.target.value);}}
+          </label>
+          <label className="beta-row">
+            管理员不受全站预算限制
+            <VerbaToggle
+              variant="switch"
+              checked={exemptBudget}
+              onChange={(e) => exempt(e.target.checked)}
             />
-            <span className="adm-field-hint">
-              含文字模型、百炼 Live、百炼 ASR 与腾讯云口语评测的当日汇总估算。
+          </label>
+        </details>
+        <div className="beta-row">
+          <label>
+            全站每天{" "}
+            <input
+              name="budget"
+              className="input"
+              type="number"
+              min="0"
+              max="10000"
+              step=".01"
+              required
+              defaultValue={data.dailyBudgetYuan}
+            />{" "}
+            元
+          </label>
+          <button className="btn btn-primary">保存额度</button>
+        </div>
+        <small>
+          填 0 解除预算限制。余额不足时暂停新的付费请求，已有内容仍可使用。
+        </small>
+      </form>
+      <section className="adm-card">
+        <div className="adm-card-head">
+          <h2>费用明细</h2>
+          <small>今日 / 本月</small>
+        </div>
+        {data.services.map((r) => (
+          <div className="beta-row" key={r.label}>
+            {r.label}
+            <span>
+              {money(r.today)} / {money(r.month)}
             </span>
           </div>
-        </div>
-
-        <div className="adm-switch-row">
-          <div>
-            <strong>管理员豁免全站预算</strong>
-            <span>开启后管理员仍计入费用，超出预算后仍可调用服务。</span>
-          </div>
-          <VerbaToggle aria-label="管理员豁免全站预算" variant="switch" checked={exemptBudget} onChange={e=>{dirty.current=true;setExemptBudget(e.target.checked);}}/>
-        </div>
-        <div className="adm-form-grid">
-          <div className="adm-field">
-            <label htmlFor="soe-limit">发音评测 · 每人每日次数</label>
-            <input className="input mono" type="number" min={-1} id="soe-limit" value={soe} onChange={e=>setSoe(e.target.value)}/>
-            <span className="adm-field-hint">0 暂停，-1 不限。暂停后仍提供文字核对。</span>
-          </div>
-          <div className="adm-field">
-            <label htmlFor="avatar-limit">数字人 · 每人每日连接凭证数</label>
-            <input className="input mono" type="number" min={-1} id="avatar-limit" value={avatar} onChange={e=>setAvatar(e.target.value)}/>
-            <span className="adm-field-hint">0 暂停，-1 不限。仅统计签发次数，费用未计入预算。</span>
-          </div>
-        </div>
-        <div className="adm-switch-row">
-          <div>
-            <strong>管理员豁免个人文字额度</strong>
-            <span>开启后管理员（sen）调试与测试不受普通测试账号限额影响</span>
-          </div>
-          <VerbaToggle
-            variant="switch"
-            checked={exemptAdmins}
-            onChange={(e) => {dirty.current=true;setExemptAdmins(e.target.checked);}}
-          />
-        </div>
-
-        <div className="adm-actions-foot">
-          <span className="adm-field-hint">
-            Live 实时通话的分钟上限与单人费用上限请在「沉浸对话 · Live」标签页中单独配置。
-          </span>
+        ))}
+        <small>
+          {!data.services.length && "本月暂无调用。"}
+          费用为估算值，数字人费用未计入，以服务商账单为准。
+        </small>
+      </section>
+    </>
+  );
+}
+function Filter({
+  batches,
+  value,
+  change,
+  users = false,
+}: {
+  batches: Batch[];
+  value: string;
+  change: (v: string) => void;
+  users?: boolean;
+}) {
+  return (
+    <VerbaSelect
+      ariaLabel="筛选批次"
+      value={value}
+      onChange={change}
+      options={[
+        { value: "", label: "全部批次" },
+        ...(users ? [{ value: "none", label: "未分批次" }] : []),
+        ...batches.map((b) => ({
+          value: String(b.id),
+          label: b.name + " · #" + b.id,
+        })),
+      ]}
+    />
+  );
+}
+function Users({ data, save }: { data: Members; save: Save }) {
+  const [batch, filter] = useState(""),
+    [query, search] = useState(""),
+    [active, open] = useState(0);
+  const states: Record<string, string> = {
+    active: "正常",
+    paused: "暂停 AI",
+    blocked: "暂停账号",
+  };
+  const list = data.users.filter(
+    (u) =>
+      (!batch || String(u.batch ?? "none") === batch) &&
+      [u.name, u.username, u.id]
+        .join(" ")
+        .toLowerCase()
+        .includes(query.trim().toLowerCase()),
+  );
+  return (
+    <section className="adm-card">
+      <div className="adm-card-head">
+        <h2>用户管理 · {list.length}</h2>
+        <small>预估费用为今日 / 本月</small>
+      </div>
+      <div className="beta-row">
+        <Filter batches={data.batches} value={batch} change={filter} users />
+        <VerbaSearch
+          value={query}
+          onChange={search}
+          placeholder="姓名、账号或编号"
+        />
+      </div>
+      {list.map((u) => (
+        <div key={u.id}>
           <button
-            type="button"
-            className="btn btn-accent"
-            disabled={saving||loading}
-            onClick={() => void saveLimits()}
+            className="beta-row beta-user"
+            aria-expanded={active === u.id}
+            onClick={() => open(active === u.id ? 0 : u.id)}
           >
-            {saving ? "保存中…" : confirmed?"确认解除全站预算限制":"保存限额设置"}
+            <span>
+              {u.name || u.username} · #{u.id}
+              <small>
+                {data.batches.find((b) => b.id === u.batch)?.name ?? (u.source==="open"?"开放注册":"原有账号 · 未分批次")}{" "}
+                · {states[u.state]}
+              </small>
+            </span>
+            <span>
+              {money(u.today)} / {money(u.month)}
+              <small>最近活跃 · {time(u.seen)}</small>
+            </span>
+            <span>{active === u.id ? "收起" : "详情"}</span>
+          </button>
+          {active === u.id && (
+            <UserForm
+              key={JSON.stringify(u)}
+              user={u}
+              limits={data.limits}
+              save={save}
+            />
+          )}
+        </div>
+      ))}
+      {!list.length && <small>暂无匹配账号</small>}
+    </section>
+  );
+}
+function UserForm({
+  user: u,
+  limits,
+  save,
+}: {
+  user: User;
+  limits: Limits;
+  save: Save;
+}) {
+  const [state, change] = useState(u.state);
+  const admin = u.role === "admin" || u.username === "sen";
+  return (
+    <form
+      className="beta-edit"
+      onSubmit={(e) => {
+        e.preventDefault();
+        save(
+          {
+            action: "user",
+            state,
+            id: u.id,
+            limits: readLimits(new FormData(e.currentTarget)),
+          },
+          "账号策略已更新",
+          state !== u.state && state !== "active"
+            ? [
+                state === "blocked" ? "暂停账号" : "暂停 AI",
+                u.username,
+                state === "blocked"
+                  ? "所有设备将退出登录，学习数据保留。"
+                  : "暂停新的付费调用，不影响已有学习内容。",
+              ]
+            : undefined,
+        );
+      }}
+    >
+      <strong>{u.username} · 今日已用</strong>
+      <small>
+        {features
+          .map((k) => modules[k][0] + " " + (u.used[k] ?? 0) + modules[k][1])
+          .join("　")}
+      </small>
+      {admin ? (
+        <small>管理员账号受保护</small>
+      ) : (
+        <>
+          <VerbaSegmented
+            label="账号状态"
+            value={state}
+            options={choices({
+              active: "正常",
+              paused: "暂停 AI",
+              blocked: "暂停账号",
+            })}
+            onChange={change}
+          />
+          {features.map((k) => (
+            <Limit
+              key={k}
+              name={k}
+              label={modules[k][0]}
+              unit={modules[k][1]}
+              value={u.limits[k]}
+              base={limits[k]}
+            />
+          ))}
+          <button className="btn btn-primary">保存个人设置</button>
+        </>
+      )}
+    </form>
+  );
+}
+
+function Invitations({ data, save }: { data: Invites; save: Save }) {
+  const { pushToast } = useToast();
+  const [batch, filter] = useState(""),
+    [status, select] = useState(""),
+    [query, search] = useState("");
+  const current = data.batches.find((b) => String(b.id) === batch);
+  const codes = data.codes.filter((c) => !batch || String(c.batch) === batch);
+  const visible = codes.filter(
+    (c) =>
+      (!status || c.status === status) &&
+      c.code
+        .replaceAll("-", "")
+        .includes(query.toUpperCase().replace(/[-\s]/g, "")),
+  );
+  const ready = visible.filter((c) => c.status === "可使用").map((c) => c.code);
+  async function copy(lines: string[]) {
+    try {
+      await navigator.clipboard.writeText(lines.join("\n"));
+      pushToast("已复制 " + lines.length + " 枚内测码", "success");
+    } catch {
+      pushToast("复制失败，请手动选择内测码", "error");
+    }
+  }
+  const modes = { closed: "关闭注册", invite: "邀请注册", open: "开放注册" };
+  return (
+    <>
+      <section className="adm-card">
+        <div className="adm-card-head">
+          <h2>注册方式</h2>
+          <small>仅影响新账号</small>
+        </div>
+        <VerbaSegmented
+          label="注册方式"
+          value={data.mode}
+          options={choices(modes)}
+          onChange={(mode) =>
+            save({ action: "mode", mode }, "注册方式已更新", [
+              "切换注册方式",
+              modes[mode as keyof typeof modes],
+              "立即生效，已有账号仍可登录。",
+            ])
+          }
+        />
+        <details>
+          <summary>生成一批内测码</summary>
+          <form
+            className="beta-create"
+            key={data.batches.length}
+            onSubmit={(e) => {
+              e.preventDefault();
+              const form = new FormData(e.currentTarget),
+                day = form.get("date");
+              save(
+                {
+                  action: "batch",
+                  name: form.get("name"),
+                  count: Number(form.get("count")),
+                  note: form.get("note"),
+                  expires: day ? Date.parse(day + "T23:59:59.999+08:00") : 0,
+                },
+                "内测码已生成",undefined,next=>{
+                  filter(String(next.batches[0].id));
+                  search("");
+                  select("");
+                }
+              );
+            }}
+          >
+            <label>
+              批次名称
+              <input
+                name="name"
+                className="input"
+                placeholder="例如 首轮体验"
+                required
+                maxLength={40}
+              />
+            </label>
+            <label>
+              数量 · 1–200
+              <input
+                type="number"
+                name="count"
+                className="input"
+                required
+                min={1}
+                max={200}
+                defaultValue={10}
+              />
+            </label>
+            <label>
+              有效至 · 留空长期有效
+              <input type="date" className="input" name="date" />
+            </label>
+            <label>
+              备注
+              <input className="input" name="note" maxLength={150} />
+            </label>
+            <button className="btn btn-primary">生成内测码</button>
+          </form>
+        </details>
+      </section>
+      <div className="beta-row">
+        <Filter value={batch} change={filter} batches={data.batches} />
+        {current && (
+          <>
+            <small>
+              {current.note} ·{" "}
+              {current.closed
+                ? "已停用"
+                : current.expires
+                  ? time(current.expires) + " 到期"
+                  : "长期有效"}
+            </small>
+            {!current.closed && (
+              <button
+                className="btn btn-secondary"
+                onClick={() =>
+                  save({ action: "close", id: current.id }, "批次已停用", [
+                    "停用批次",
+                    current.name,
+                    "未使用的码将全部失效，已注册账号保留。",
+                  ])
+                }
+              >
+                停用批次
+              </button>
+            )}
+          </>
+        )}
+      </div>
+      <Overview
+        values={{
+          已生成: codes.length,
+          ...Object.fromEntries(
+            ["可使用", "已使用", "已过期", "已停用"].map((s) => [
+              s,
+              codes.filter((c) => c.status === s).length,
+            ]),
+          ),
+        }}
+      />
+      <section className="adm-card">
+        <div className="beta-row">
+          <VerbaSelect
+            ariaLabel="状态"
+            value={status}
+            onChange={select}
+            options={["", "可使用", "已使用", "已过期", "已停用"].map(
+              (value) => ({ value, label: value || "全部状态" }),
+            )}
+          />
+          <VerbaSearch
+            value={query}
+            onChange={search}
+            placeholder="搜索内测码"
+          />
+          <button
+            className="btn btn-secondary"
+            disabled={!ready.length}
+            onClick={() => copy(ready)}
+          >
+            复制可用码 · {ready.length}
           </button>
         </div>
-      </section>
-
-      <section className="adm-card">
-        <div className="adm-card-head">
-          <div>
-            <h2>分服务与模型消耗分布</h2>
-            <p>按服务维度拆解当前周期内的调用量与估算成本。</p>
+        {visible.map((c) => (
+          <div className="beta-row" key={c.id}>
+            <span>
+              <strong>{c.code}</strong>
+              <small>
+                {data.batches.find((b) => b.id === c.batch)?.name} · {c.status}
+              </small>
+            </span>
+            {c.status === "可使用" ? (
+              <div className="beta-tools">
+                <button onClick={() => copy([c.code])}>复制</button>
+                <button
+                  onClick={() =>
+                    save(
+                      { action: "replace", id: c.id },
+                      "新码已生成，旧码已停用",
+                      [
+                        "补发新码",
+                        c.code,
+                        "旧码立即失效，在原批次生成一枚新码。",
+                      ],
+                    )
+                  }
+                >
+                  补发
+                </button>
+                <button
+                  onClick={() =>
+                    save({ action: "revoke", id: c.id }, "内测码已停用", [
+                      "停用内测码",
+                      c.code,
+                      "停用后不能再用于注册。",
+                    ])
+                  }
+                >
+                  停用
+                </button>
+              </div>
+            ) : c.account ? (
+              <small>
+                {c.name} · #{c.account} · {time(c.used)}
+              </small>
+            ) : null}
           </div>
-        </div>
-        {data.byService.length === 0 ? (
-          <div className="adm-empty">当前统计周期内暂无外部 AI 消耗记录。</div>
-        ) : (
-          <div className="adm-service-list">
-            {data.byService.map((s) => {
-              const pct = Math.max(4, Math.round((s.micro / maxServiceMicro) * 100));
-              return (
-                <div key={s.key} className="adm-service-row">
-                  <div className="adm-service-top">
-                    <span className="adm-service-name">
-                      <span className="tag" style={{ fontSize: 11 }}>
-                        {{ llm: "文字模型", live: "Live", asr: "语音识别", soe: "口语评测",avatar:"数字人" }[s.service]}
-                      </span>
-                      <span className={s.service === "llm" ? "mono" : undefined}>{s.label}</span>
-                    </span>
-                    <span className="adm-service-meta">
-                      {s.units.toLocaleString()} {s.unitLabel}
-                      {s.calls > 0 && s.service === "llm" ? ` · ${s.calls} 次` : ""} ·{" "}
-                      <strong>{s.service==="avatar"?"待核对":fmtYuan(s.micro)}</strong>
-                    </span>
-                  </div>
-                  <div className="adm-bar">
-                    <i style={{ width: `${pct}%` }} />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+        ))}
+        {!visible.length && (
+          <small>
+            {data.codes.length
+              ? "没有匹配的内测码"
+              : "从上方生成第一批内测码，每枚仅可注册一个账号。"}
+          </small>
         )}
       </section>
-
-      <section className="adm-card">
-        <div className="adm-card-head">
-          <div>
-            <h2>账号用量与专属额度</h2>
-            <p>查看每位测试成员的资源消耗，可按账号单独放宽限额或暂停文字 AI。</p>
-          </div>
-          <div style={{ width: 220 }}>
-            <VerbaSearch
-              value={query}
-              onChange={setQuery}
-              placeholder="搜索账号名或编号…"
-            />
-          </div>
-        </div>
-
-        {filteredAccounts.length === 0 ? (
-          <div className="adm-empty">没有匹配的账号。</div>
-        ) : (
-          <div className="adm-account-list">
-            {filteredAccounts.map((acc) => {
-              const ratio =
-                acc.tokenLimit && acc.tokenLimit > 0
-                  ? Math.min(100, Math.round((acc.todayTokens / acc.tokenLimit) * 100))
-                  : 0;
-              const barClass =
-                acc.tokenLimit === 0 || ratio >= 100
-                  ? "adm-bar is-danger"
-                  : ratio >= 80
-                    ? "adm-bar is-warn"
-                    : "adm-bar";
-              const selectValue = acc.override === null ? "default" : String(acc.override);
-              return (
-                <div key={acc.id} className="adm-account-row">
-                  <div className="adm-account-id">
-                    <span className="adm-account-name">
-                      {acc.username}
-                      {acc.role === "admin" && (
-                        <span className="tag tag-accent" style={{ fontSize: 10.5 }}>
-                          管理员
-                        </span>
-                      )}
-                    </span>
-                    <span className="adm-account-sub">账号 #{acc.id}</span>
-                  </div>
-
-                  <div className="adm-account-quota">
-                    <div className="adm-account-quota-text">
-                      <span>今日文字额度</span>
-                      <span>
-                        {acc.tokenLimit === 0
-                          ? "已暂停"
-                          : acc.tokenLimit === null
-                            ? `${fmtTokens(acc.todayTokens)} / 不限`
-                            : `${fmtTokens(acc.todayTokens)} / ${fmtTokens(acc.tokenLimit)}`}
-                      </span>
-                    </div>
-                    <div className={barClass}>
-                      <i
-                        style={{
-                          width:
-                            acc.tokenLimit === 0
-                              ? "100%"
-                              : acc.tokenLimit === null
-                                ? `${acc.todayTokens > 0 ? 12 : 0}%`
-                                : `${ratio}%`,
-                        }}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="adm-account-metrics">
-                    <span>Token {fmtTokens(acc.llmTokens)}</span>
-                    <span>Live {Math.ceil(acc.liveSeconds / 60)}m</span>
-                    <span>ASR {Math.ceil(acc.asrMs / 1000)}s</span>
-                    <span>评测 {acc.soeCalls}次</span>
-                    <span className="adm-account-cost">{fmtYuan(acc.micro)}</span>
-                  </div>
-
-                  <VerbaSelect
-                    ariaLabel={`${acc.username} 的每日 AI 限额`}
-                    value={selectValue}
-                    options={OVERRIDE_OPTIONS} disabled={saving||loading}
-                    onChange={(v) => void updateAccountOverride(acc.id, v)}
-                  />
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </section>
-    </div>
+    </>
   );
 }

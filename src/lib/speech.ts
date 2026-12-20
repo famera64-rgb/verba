@@ -56,10 +56,15 @@ function fetchTtsBlobUrl(
   text: string,
   accent: "en-GB" | "en-US",
   voice?: string,
-  report?: (detail:string)=>void,
-  onTransient?: () => void,
-  high=false
+  request: {
+    report?: (detail:string)=>void;
+    onTransient?: () => void;
+    high?:boolean;
+    articleId?:number;
+    denied?:(reason:string)=>void;
+  }={}
 ): Promise<string | null> {
+  const {report,onTransient,high=false,articleId,denied}=request;
   const cached = getCachedBlobUrl(key);
   if (cached) return Promise.resolve(cached);
 
@@ -73,10 +78,14 @@ function fetchTtsBlobUrl(
   const owner=accountId();
   const task = schedule(key,async ()=>{
     if(owner!==accountId())return null;
-    return apiFetch(buildTtsUrl(text, accent, voice),{signal:AbortSignal.timeout(12000),
+    return apiFetch(buildTtsUrl(text, accent, voice,articleId),{signal:AbortSignal.timeout(12000),
       priority:high?"high":"low",cache:report?"no-store":"default"})
     .then(async (res) => {
       if (!res.ok) {
+        if(articleId && denied && [413,429].includes(res.status)){
+          const result=await res.json().catch(()=>null);
+          if(result?.error)denied(result.error);
+        }
         if ([502, 503, 504].includes(res.status)) onTransient?.();
         report?.("音频接口 HTTP " + res.status + " " + (res.headers.get("X-TTS-Reason") || ""));
         return null;
@@ -121,6 +130,8 @@ function cancelProgressRaf() {
 }
 
 export interface SpeakOptions {
+  articleId?:number;
+  onDenied?:(reason:string)=>void;
   accent?: "en-GB" | "en-US";
   voice?: string;
   rate?: number;
@@ -132,9 +143,9 @@ export interface SpeakOptions {
   onEnd?: () => void;
 }
 
-function buildTtsUrl(text: string, accent: "en-GB" | "en-US", voice?: string): string {
+function buildTtsUrl(text: string, accent: "en-GB" | "en-US", voice?: string,articleId?:number): string {
   const voiceParam = voice ? `&voice=${encodeURIComponent(voice)}` : `&edition=${encodeURIComponent(audioIdentity(accent))}`;
-  return `/api/tts?accent=${encodeURIComponent(accent)}${voiceParam}&v=3&text=${encodeURIComponent(text.trim().slice(0, 1200))}`;
+  return `/api/tts?${articleId?"article="+articleId+"&":""}accent=${encodeURIComponent(accent)}${voiceParam}&v=3&text=${encodeURIComponent(text.trim().slice(0, 1200))}`;
 }
 
 // Speculative requests cannot occupy every connection. A tap promotes queued work.
@@ -169,7 +180,7 @@ export function preloadEnglish(
   voice?: string,
   allowed?:()=>boolean,
   report?:(detail:string)=>void,
-  retryTransient = false
+  retryTransient = false, narration?:Pick<SpeakOptions,"articleId"|"onDenied">
 ): Promise<boolean> {
   if(typeof window==="undefined"||!text.trim()||allowed&&!allowed())return Promise.resolve(false);
   const clean=text.trim();
@@ -191,11 +202,12 @@ export function preloadEnglish(
     const poll=allowed?window.setInterval(()=>{if(!allowed()){report?.("已取消待播");finish(false)}},60):undefined;
     const started = performance.now();
     let transient = false;
-    void fetchTtsBlobUrl(key,clean,accent,voice,report,()=>{transient=true}).then(async url => {
+    const request={report,articleId:narration?.articleId,denied:narration?.onDenied};
+    void fetchTtsBlobUrl(key,clean,accent,voice,{...request,onTransient:()=>{transient=true}}).then(async url => {
       if (!url && retryTransient && transient && !settled && allowed?.() &&
           performance.now() - started < timeoutMs - 3000) {
         report?.("重新获取音频");
-        url = await fetchTtsBlobUrl(key,clean,accent,voice,report);
+        url = await fetchTtsBlobUrl(key,clean,accent,voice,request);
       }
       finish(!!url);
     });
@@ -304,13 +316,16 @@ export function speakEnglish(
     return;
   }
 
-  if (voice && isQwenVoice(voice) && !inFlightPreloads.has(key) && accountId() !== null) {
+  if (!options?.articleId && voice && isQwenVoice(voice) && !inFlightPreloads.has(key) && accountId() !== null) {
     playFromUrl(buildTtsUrl(clean,accent,voice)+"&stream=1&viewer="+accountId(),true);
     return;
   }
 
   // Not yet cached: download full Blob first so playback never stutters mid-sentence
-  void fetchTtsBlobUrl(key, clean, accent, voice,undefined,undefined,true).then((blobUrl) => {
+  void fetchTtsBlobUrl(key, clean, accent, voice,{
+    high:true,articleId:options?.articleId,
+    denied:reason=>{if(mySeq===playSeq)options?.onDenied?.(reason)}
+  }).then((blobUrl) => {
     if (playSeq !== mySeq) return;
     if (blobUrl) {
       playFromUrl(blobUrl);

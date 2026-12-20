@@ -1,3 +1,4 @@
+import {redeem,InviteError,betaTransaction,checkInvite} from "@/lib/beta";
 import { enrollmentEnabled } from "@/lib/enrollment";
 import { NextResponse } from "next/server";
 import { getAuthDb } from "@/lib/db";
@@ -7,7 +8,7 @@ export async function POST(request: Request) {
   if(enrollmentEnabled)return NextResponse.json({error:"请从欢迎页创建学习计划"},{status:403});
   try {
     const body = (await request.json()) as {
-      username?: string;
+      invite?:string; username?: string;
       password?: string;
       displayName?: string;
     };
@@ -38,14 +39,16 @@ export async function POST(request: Request) {
 
     const role = "user";
 
+    checkInvite(body.invite);
     const passwordHash = hashPassword(password);
+    const userId=betaTransaction(()=>{
     const result = db
       .prepare(
         "INSERT INTO users (username, password_hash, display_name, role) VALUES (?, ?, ?, ?)"
       )
       .run(username, passwordHash, displayName, role);
 
-    const userId = Number(result.lastInsertRowid);
+    const id=Number(result.lastInsertRowid); redeem(body.invite,id);return id;});
     await setSessionCookie(userId);
 
     return NextResponse.json({
@@ -56,7 +59,8 @@ export async function POST(request: Request) {
         role,
       },
     });
-  } catch {
+  } catch(e) {
+    if(e instanceof InviteError)return NextResponse.json({error:e.message},{status:403});
     return NextResponse.json(
       { error: "注册失败，请稍后重试" },
       { status: 500 }

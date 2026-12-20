@@ -1,5 +1,42 @@
 // Real account actions are compiled only into /welcome. The offline demo has no network access.
-let pending=false
+let pending=false, invite=''
+async function startPlan(page){
+ if(pending)return
+ pending=true
+ try{
+ const response=await fetch('/api/auth/invite',{cache:'no-store'})
+ if(!response.ok)throw Error()
+ const {mode}=await response.json()
+ if(mode==='open')return navigate(page)
+ if(mode==='closed')return open('暂未开放注册','<p>已有账号可以继续学习。</p>'+next('login','登录')+button('close','返回'))
+ inviteForm(page)
+ }catch{open('连接中断','<p>请检查网络后重试。</p>'+button('close','返回'))}
+ finally{pending=false}
+}
+function inviteForm(page){
+ open('输入内测码','<form class="authBox signBody">'+emblem+'<h3>输入内测码</h3><p>完成注册后才会使用这枚内测码。</p><label>内测码<input name="invite" placeholder="VB-XXXXX-XXXXX" autocomplete="off" maxlength="24" required></label><p role="alert"></p><button class="primary" type="submit" disabled>继续 @i(ArrowRight)</button>'+button('login','已有账号，直接登录')+'</form>')
+ const form=$('.authBox'),input=form.elements.namedItem('invite'),msg=form.querySelector('[role=alert]'),submit=form.querySelector('[type=submit]')
+ let version=0,verified=''
+ input.focus({preventScroll:true})
+ input.oninput=async()=>{
+ const n=++version
+ const clean=input.value.toUpperCase().replace(/[^A-Z0-9]/g,'')
+ if(clean==='V'||clean==='VB'){input.value=clean;verified='';submit.disabled=true;msg.textContent='';return}
+ const raw=clean.replace(/^VB/,'').slice(0,10)
+ const value=input.value=raw?'VB-'+raw.slice(0,5)+(raw.length>5?'-'+raw.slice(5):''):''
+ verified='';submit.disabled=true;msg.textContent=''
+ if(raw.length!==10)return
+ msg.textContent='正在验证…'
+ try{
+ const res=await fetch('/api/auth/invite',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({invite:value})})
+ const data=await res.json()
+ if(n!==version)return
+ if(!res.ok){msg.textContent=data.error;return}
+ verified=value;msg.textContent='';submit.disabled=false;submit.textContent='验证通过，继续'
+ }catch{if(n===version)msg.textContent='网络异常，请重新输入'}
+ }
+ form.onsubmit=e=>{e.preventDefault();if(verified&&verified===input.value){invite=verified;navigate(page)}}
+}
 function accountForm(recovery=false,username=''){
  const previousHeight=panel.open?$('.panel').offsetHeight:0
  const title=recovery?'找回账号':'欢迎回来'
@@ -50,6 +87,7 @@ async function send(action,body){
   const result=await response.json()
   if(!response.ok){
    if(action==='onboard'&&response.status===409&&result.code==='SIGNED_IN'){location.replace('/');return}
+   if(result.invite){invite='';pending=false;return startPlan('plan')}
    msg.textContent=result.error||'请稍后重试';return
   }
   if(action==='recover'){
@@ -77,7 +115,8 @@ function go(action,el){
  case 'recover':return accountForm(true)
  case 'close':return dismiss()
  case 'quick':location.assign('/welcome?sample=1');return
- case 'create':return send('onboard',{name:state.name,level:state.level,goal:state.goal,exam:state.exam,book:currentBook().tag,count:state.count})
+ case 'profile':if(state.page==='welcome'&&!invite)return startPlan('profile');return navigate('profile')
+ case 'create':return send('onboard',{invite,name:state.name,level:state.level,goal:state.goal,exam:state.exam,book:currentBook().tag,count:state.count})
  case 'restart':return open('重新开始？','<p>只清空当前问卷。</p>'+next('reset','重新开始')+button('close','取消','secondary'))
  case 'reset':state=fresh();return navigate('welcome')
  case 'books':return open('选择词书',catalog.map(c=>button('pick-'+c.tag,safe(c.name)+'<small>'+c.suggestedLevel+'</small>','option')).join(''))
