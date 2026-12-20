@@ -54,6 +54,7 @@ import {
   FREE_CHAT_SCENARIO_ID,
   FREE_CHAT_TOPIC,
   SPEAKING_PERSONAS,
+  practiceTeacher as selectableTeacher,
   LIVE_PERSONAS,
   getLivePersona,
   SPEAKING_SCENARIOS,
@@ -154,7 +155,7 @@ export function SpeakingStudio({plan,
   const setPersonaId = isLive ? setLiveTeacher : setPracticeTeacher;
   const restoreTeacher = useCallback((session: SpeakingSession) => {
     if (session.practiceMode === "live") setLiveTeacher(getLivePersona(session.personaId).id);
-    else setPracticeTeacher(getPersonaById(session.personaId).id);
+    else setPracticeTeacher(selectableTeacher(session.personaId).id);
     setCefrLevel(session.cefrLevel || "B2");
     setPracticeMode(session.practiceMode ?? "practice");
   }, []);
@@ -204,7 +205,7 @@ export function SpeakingStudio({plan,
   const [retryingTarget, setRetryingTarget] = useState<{ msgId: number; refText: string } | null>(null);
   const retryingTargetRef = useRef<{ msgId: number; refText: string } | null>(null);
   const [ghostDockCollapsed, setGhostDockCollapsed] = useState(false);
-  const activePersona = isLive ? getLivePersona(personaId) : getPersonaById(personaId);
+  const activePersona = isLive ? getLivePersona(personaId) : getPersonaById(activeSession?.personaId ?? personaId);
 
   // A hint belongs to one confirmed question. Never invent a continuation for missing history.
   const [introInProgress, setIntroInProgress] = useState(false);
@@ -350,12 +351,12 @@ export function SpeakingStudio({plan,
     ? activeSession.topic===FREE_CHAT_TOPIC && activeSession.mode==="free"
     : creatorMode==="scenario" && selectedScenarioId===FREE_CHAT_SCENARIO_ID;
   useEffect(()=>{
-    if(!visible||isLive||!autoSpeak||(!freeConversation && !activeSession?.id))return;
+    if(!visible||isLive||isPresetReadAloudLocked||!autoSpeak||(!freeConversation && !activeSession?.id))return;
     const id=setTimeout(()=>{
       if(!document.hidden)void apiFetch("/api/tts?warm="+encodeURIComponent(activePersona.voice),{method:"POST"}).catch(()=>{});
     },180);
     return ()=>clearTimeout(id);
-  },[visible,isLive,autoSpeak,freeConversation,activePersona.voice,activeSession?.id]);
+  },[visible,isLive,isPresetReadAloudLocked,autoSpeak,freeConversation,activePersona.voice,activeSession?.id]);
 
   // Early browser preload: warm up the selected preset scenario's first 2 turns before the user clicks Start
   useEffect(() => {
@@ -2237,7 +2238,6 @@ export function SpeakingStudio({plan,
                                   setHeld(true);
                                   stopUserAudioPlayback();
                                   speakEnglish(w.word, {
-                                    voice: activePersona.voice,
                                     accent: activePersona.accent || accent,
                                     rate: slow ? 0.85 : speechRate,
                                   });

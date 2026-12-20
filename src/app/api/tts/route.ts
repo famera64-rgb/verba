@@ -3,11 +3,11 @@ import { learningAudio } from "@/lib/learning-audio";
 import {recordingPath} from "@/lib/learning-asset";
 import { NextRequest, NextResponse } from "next/server";
 import { DB_DIR, currentOwner } from "@/lib/db";
-import { withUserDb } from "@/lib/auth";
-import { catalog } from "@/lib/speech-catalog";
+import { getCurrentUser, withUserDb } from "@/lib/auth";
+import { catalog, fixedSceneAudio } from "@/lib/speech-catalog";
 import { ensureClip, readMP3, speechKey } from "@/lib/speech-library";
-import { dynamicSpeech, warmSpeech } from "@/lib/dynamic-speech";
-import { SPEAKING_PERSONAS } from "@/lib/speaking-presets";
+import { dynamicSpeech, streamSpeech, warmSpeech } from "@/lib/dynamic-speech";
+import { SPEAKING_PERSONAS, isQwenVoice } from "@/lib/speaking-presets";
 
 export function POST(req: NextRequest) {
   return withUserDb(async () => {
@@ -23,6 +23,7 @@ export const dynamic = "force-dynamic";
 
 const VOICE_MAP = learningAudio.voices;
 const ALLOWED_VOICES = new Set([
+  ...SPEAKING_PERSONAS.map(p=>p.voice),
   "en-US-EmmaMultilingualNeural",
   "en-GB-LibbyNeural",
   "en-GB-SoniaNeural",
@@ -67,10 +68,15 @@ export function GET(req: NextRequest) {
     }
     const hash = speechKey(voice, text);
 
-    // 0. Permanent fixed speech library hit (never evicted, silence-trimmed & loudnorm-mastered)
+    const streamed = isQwenVoice(voice) && searchParams.get("stream") === "1";
+    // Native audio requests cannot set X-Verba-Account.
+    if (streamed && searchParams.get("viewer") !== String((await getCurrentUser())?.id ?? 0))
+      return new Response(null,{status:401});
     const fixedClip = catalog.get(hash);
     if (fixedClip) {
-      const fixedBuf = await ensureClip(DB_DIR, fixedClip);
+      const fixedBuf = isQwenVoice(voice)
+        ? await fixedSceneAudio(fixedClip)
+        : await ensureClip(DB_DIR, fixedClip);
       return new NextResponse(new Uint8Array(fixedBuf), {
         status: 200,
         headers: {
@@ -81,6 +87,12 @@ export function GET(req: NextRequest) {
       });
     }
 
+    if (streamed) {
+      return new Response(streamSpeech(currentOwner(),voice,text,false),{headers:{
+        "Content-Type":"audio/mpeg", "Cache-Control":"private, no-store, no-transform",
+        "X-Accel-Buffering":"no", "Accept-Ranges":"none",
+      }});
+    }
     const {bytes,source,timing}=await dynamicSpeech(currentOwner(),voice,text,false,!!asset);
     return new NextResponse(new Uint8Array(bytes),{
       headers:{

@@ -96,7 +96,7 @@ export function SpeechAdmin() {
 
             {!!info.failed && !info.busy && info.ready < info.total && (
               <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--ink-secondary)" }}>
-                部分音频未能生成（{info.failed} 条），请检查微软语音服务网络后点击补齐重试。
+                部分音频未能生成（{info.failed} 条），请检查语音服务配置和网络后重试。
               </p>
             )}
           </>

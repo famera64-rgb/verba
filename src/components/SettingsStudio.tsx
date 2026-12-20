@@ -1,4 +1,5 @@
 "use client";
+import { narrationVoice } from "@/lib/speaking-presets";
 import "../app/admin.css";
 import { LexiconAdmin } from "./LexiconAdmin";
 import { VocabLicenses } from "./VocabLicenses";
@@ -632,7 +633,7 @@ export function Preferences({
                 onClick={() => {
                   setDraft({ ...draft, speechAccent: "en-GB" });
                   speakEnglish("Sustainable progress requires pragmatic habits.", {
-                    accent: "en-GB",
+                    accent: "en-GB", voice: narrationVoice("en-GB"),
                     rate: draft.speechRate,
                   });
                 }}
@@ -645,7 +646,7 @@ export function Preferences({
                 onClick={() => {
                   setDraft({ ...draft, speechAccent: "en-US" });
                   speakEnglish("Sustainable progress requires pragmatic habits.", {
-                    accent: "en-US",
+                    accent: "en-US", voice: narrationVoice("en-US"),
                     rate: draft.speechRate,
                   });
                 }}

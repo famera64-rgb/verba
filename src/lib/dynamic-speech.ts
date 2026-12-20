@@ -1,16 +1,23 @@
+import { QwenSpeech } from "./qwen-speech";
+import { isQwenVoice } from "./speaking-presets";
 import { MsEdgeTTS, OUTPUT_FORMAT } from "msedge-tts";
 import { join } from "node:path";
 import { atomicAudio, readMP3, speechKey, validMP3 } from "./speech-library";
 import { speechCache, trimSpeechCache } from "./storage-maintenance";
 
 type Slot = {
-  client: MsEdgeTTS;
+  client: MsEdgeTTS | QwenSpeech;
   connected: Promise<void>;
   busy: boolean;
   timer?: ReturnType<typeof setTimeout>;
 };
 type AudioResult = { bytes: Buffer; source: "HIT" | "MISS"; timing: string };
+type Feed = {
+  chunks: Buffer[];
+  listeners: Set<ReadableStreamDefaultController<Uint8Array>>;
+};
 type State = {
+  feeds?: Map<string, Feed>;
   timings?: Map<string, { at:number; value:string }>;
   slots: Map<string, Slot>;
   jobs: Map<string, Promise<AudioResult>>;
@@ -19,6 +26,7 @@ type State = {
 // Route handlers may live in separate Next bundles in the same server process.
 const root = globalThis as typeof globalThis & { verbaSpeechPool?: State };
 const pool = root.verbaSpeechPool ??= { slots: new Map<string, Slot>(), jobs: new Map<string, Promise<AudioResult>>(), active: 0 };
+const feeds = root.verbaSpeechPool!.feeds ??= new Map<string, Feed>();
 const maxSlots = 16;
 // The provider can accept a turn long before sending audio. Allow a healthy
 // stream to finish within a single budget, below the browser's 12 s deadline.
@@ -41,7 +49,7 @@ function release(key: string, slot: Slot) {
 }
 
 function create(key: string, voice: string): Slot {
-  const client = new MsEdgeTTS({ connectionTimeoutMs: 3400, synthesisTimeoutMs: inactivityMs });
+  const client = isQwenVoice(voice) ? new QwenSpeech() : new MsEdgeTTS({ connectionTimeoutMs: 3400, synthesisTimeoutMs: inactivityMs });
   const slot: Slot = {
     client, busy: false,
     connected: client.setMetadata(voice, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3),
@@ -60,7 +68,7 @@ export function warmSpeech(owner: number, voice: string) {
   }, () => { if (!slot.busy) discard(key, slot); });
 }
 
-async function render(owner: number, voice: string, text: string, shared:boolean): Promise<AudioResult> {
+async function render(owner: number, voice: string, text: string, shared:boolean, feed?:Feed): Promise<AudioResult> {
   const path = join(speechCache, speechKey(shared?voice:owner+":"+voice,text)+".mp3");
   const cached = await readMP3(path);
   if (cached) {
@@ -91,11 +99,13 @@ async function render(owner: number, voice: string, text: string, shared:boolean
           const connected = performance.now();
           phase="first";
           let first = 0;
-          const parts: Buffer[] = [];
+          const parts: Buffer[] = feed?.chunks ?? [];
           for await (const part of slot.client.toStream(text).audioStream) {
             first ||= performance.now();
             phase="download";
-            parts.push(Buffer.from(part));
+            const chunk = Buffer.from(part);
+            parts.push(chunk);
+            if (feed) for (const reader of feed.listeners) reader.enqueue(new Uint8Array(chunk));
           }
           const bytes = Buffer.concat(parts);
           phase="validate";
@@ -125,7 +135,7 @@ async function render(owner: number, voice: string, text: string, shared:boolean
           /closed|disconnect/i.test(message)?"closed":phase==="validate"?"invalid_mp3":"unknown";
         console.warn("[speech.request]",{phase,reason,attempt:attempt+1,reused:!!reused,ms:Math.round(performance.now()-started)});
         discard(key,slot);
-        if (attempt || reason==="rate_limit" || reason==="refused" || totalMs-(performance.now()-started)<minRetryMs) throw error;
+        if (attempt || (isQwenVoice(voice) && phase !== "connect") || reason==="rate_limit" || reason==="refused" || totalMs-(performance.now()-started)<minRetryMs) throw error;
       }
     }
   } finally {pool.active--}
@@ -137,14 +147,44 @@ export function dynamicSpeech(owner:number,voice:string,raw:string,early=false,s
   const current=pool.jobs.get(id);
   if(current)return current;
   const started=performance.now();
-  const task=render(owner,voice,text,shared).then(result=>{
+  const feed: Feed | undefined = isQwenVoice(voice) ? {chunks:[],listeners:new Set()} : undefined;
+  if (feed) feeds.set(id,feed);
+  const task=render(owner,voice,text,shared,feed).then(result=>{
     console.info("[speech.ready]",{source:result.source,early,ms:Math.round(performance.now()-started)});
     if(early&&result.source==="MISS"){
       if(timings.size>=64)timings.delete(timings.keys().next().value!);
       timings.set(id,{at:performance.now(),value:result.timing});
     }
     return result;
-  }).finally(()=>pool.jobs.delete(id));
+  }).finally(()=>{pool.jobs.delete(id);feeds.delete(id);});
   pool.jobs.set(id,task);
   return task;
+}
+
+// A reply can start synthesizing before its translation reaches the client.
+// Replay the prefix to late subscribers, then follow the same job to completion.
+// Stopping a player detaches just that reader; only validated audio is cached.
+export function streamSpeech(owner:number,voice:string,text:string,shared:boolean) {
+  text = text.trim().slice(0,1200);
+  const job = dynamicSpeech(owner,voice,text,false,shared);
+  const feed = feeds.get((shared?"public":owner)+":"+speechKey(voice,text));
+  let reader: ReadableStreamDefaultController<Uint8Array> | undefined;
+  return new ReadableStream<Uint8Array>({
+    start(controller) {
+      reader = controller;
+      if (feed) {
+        for (const chunk of feed.chunks) controller.enqueue(new Uint8Array(chunk));
+        feed.listeners.add(controller);
+      }
+      void job.then(result=>{
+        if (!reader) return;
+        if (!feed?.chunks.length) reader.enqueue(new Uint8Array(result.bytes));
+        reader.close();
+      },()=>reader?.error(Error("Speech unavailable"))).finally(()=>feed?.listeners.delete(controller));
+    },
+    cancel() {
+      if (reader) feed?.listeners.delete(reader);
+      reader = undefined;
+    },
+  });
 }

@@ -1,9 +1,11 @@
 "use client";
 import { accountId, apiFetch } from "./api";
+import { isQwenVoice } from "./speaking-presets";
 import { audioIdentity } from "./learning-audio";
 
 let currentAudio: HTMLAudioElement | null = null;
 let playSeq = 0;
+let pendingRate = 1;
 let onInterrupted: (() => void) | undefined;
 let progressRafId: number | null = null;
 export function speechTime() { return performance.now(); }
@@ -213,7 +215,7 @@ export function speakEnglish(
   onInterrupted = options?.onInterrupted;
   const accent = options?.accent ?? "en-US";
   const voice = options?.voice;
-  const rate = options?.rate ?? 1.0;
+  pendingRate = options?.rate ?? 1.0;
   const key = accountId()+":"+audioIdentity(accent,voice)+":"+clean;
 
   const start=performance.now();
@@ -231,20 +233,23 @@ export function speakEnglish(
       window.dispatchEvent(new Event("verba:speech-failed"));
     }
   };
-  const playFromUrl = (srcUrl: string) => {
+  const playFromUrl = (srcUrl: string, streaming=false) => {
     if (playSeq !== mySeq) return;
     const audio = new Audio(srcUrl);
-    audio.currentTime = 0;
-    audio.playbackRate = Math.max(0.5, Math.min(2.0, rate));
+    if (!streaming) audio.currentTime = 0;
+    audio.playbackRate = Math.max(0.5, Math.min(2.0, pendingRate));
     currentAudio = audio;
 
+    const estimate = streaming ? clean.split(/\s+/).length * .38 : 0;
     let started = false;
     const startClockLoop = () => {
       cancelProgressRaf();
       const tick = () => {
         if (playSeq !== mySeq || !currentAudio || currentAudio !== audio) return;
         if (!audio.paused && !audio.ended) {
-          const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
+          // The browser learns a progressive MP3's duration only at EOF.
+          const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration :
+            streaming ? Math.max(audio.currentTime + .4, estimate) : 0;
           if (dur > 0) {
             options?.onProgress?.(audio.currentTime, dur);
           }
@@ -299,6 +304,11 @@ export function speakEnglish(
     return;
   }
 
+  if (voice && isQwenVoice(voice) && !inFlightPreloads.has(key) && accountId() !== null) {
+    playFromUrl(buildTtsUrl(clean,accent,voice)+"&stream=1&viewer="+accountId(),true);
+    return;
+  }
+
   // Not yet cached: download full Blob first so playback never stutters mid-sentence
   void fetchTtsBlobUrl(key, clean, accent, voice,undefined,undefined,true).then((blobUrl) => {
     if (playSeq !== mySeq) return;
@@ -308,6 +318,11 @@ export function speakEnglish(
       fail();
     }
   });
+}
+
+export function setSpeakingRate(rate: number) {
+  pendingRate = Math.max(0.5, Math.min(2.0, rate));
+  if (currentAudio) currentAudio.playbackRate = pendingRate;
 }
 
 export function pauseSpeaking() {
@@ -334,7 +349,10 @@ export function stopSpeaking() {
     currentAudio.onended = null;
     currentAudio.onerror = null;
     currentAudio.pause();
-    currentAudio.currentTime = 0;
+    if (currentAudio.src?.includes("&stream=1")) {
+      currentAudio.removeAttribute("src");
+      currentAudio.load();
+    } else currentAudio.currentTime = 0;
     currentAudio = null;
   }
 }

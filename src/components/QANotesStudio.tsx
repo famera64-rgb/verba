@@ -1,5 +1,6 @@
 "use client";
 
+import { narrationVoice } from "@/lib/speaking-presets";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
@@ -248,7 +249,7 @@ export function QANotesStudio({ accent, demo, onRead }: Props) {
     return <button aria-label={active ? "停止朗读" : "朗读英文"} data-tip="" onClick={() => {
       if (active) { stopSpeaking(); setPlaying(""); return; }
       const done = () => setPlaying(old => old === id ? "" : old);
-      speakEnglish(english, { accent, onEnd: done, onInterrupted: done });
+      speakEnglish(english, { accent, voice:english.includes(" ") ? narrationVoice(accent) : undefined, onEnd: done, onInterrupted: done });
       setPlaying(id);
     }}>{active ? <Square size={15} /> : <Volume2 size={16} />}</button>;
   }

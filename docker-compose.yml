@@ -1,6 +1,9 @@
 services:
   verba:
-    build: .
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_VERBA_QWEN_TTS: "${NEXT_PUBLIC_VERBA_QWEN_TTS:-false}"
     container_name: verba-app
     restart: unless-stopped
     logging:

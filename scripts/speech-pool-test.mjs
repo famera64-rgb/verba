@@ -23,6 +23,7 @@ class Client {
   }
 }
 const libs = {
+  "./speaking-presets": {isQwenVoice:()=>false}, "./qwen-speech": {},
   "node:path": {join: (...parts) => parts.join("/")},
   "msedge-tts": {MsEdgeTTS:Client, OUTPUT_FORMAT:{}},
   "./storage-maintenance": {speechCache:"test", trimSpeechCache(){}},

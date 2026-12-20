@@ -43,6 +43,7 @@ async function replay(events) {
     }
   }
   const libs={
+    "./speaking-presets":{isQwenVoice:()=>false}, "./qwen-speech":{},
     "node:path":{join:()=>""},
     "msedge-tts":{MsEdgeTTS:Client,OUTPUT_FORMAT:{}},
     "./storage-maintenance":{speechCache:"",trimSpeechCache(){}},

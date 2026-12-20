@@ -10,6 +10,8 @@ COPY package.json package-lock.json ./
 RUN npm ci --include=dev
 
 COPY . .
+ARG NEXT_PUBLIC_VERBA_QWEN_TTS=false
+ENV NEXT_PUBLIC_VERBA_QWEN_TTS=$NEXT_PUBLIC_VERBA_QWEN_TTS
 RUN npm run build && npm prune --omit=dev
 
 RUN mkdir -p /app/data

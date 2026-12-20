@@ -7,6 +7,7 @@ import ts from "typescript";
 import vm from "node:vm";
 const db = new DatabaseSync(":memory:");
 db.exec(`CREATE TABLE speaking_sessions(id INTEGER PRIMARY KEY,practice_mode TEXT,review_json TEXT,updated_at TEXT);
+ CREATE TABLE first_use(user_id INTEGER PRIMARY KEY,protected INTEGER);
  CREATE TABLE users(id INTEGER PRIMARY KEY,username TEXT,role TEXT);
  INSERT INTO speaking_sessions VALUES(1,'live',NULL,NULL);
  CREATE TABLE speaking_messages(id INTEGER PRIMARY KEY,session_id INTEGER,role TEXT,content TEXT,live_order INTEGER);

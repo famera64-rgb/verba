@@ -1,4 +1,5 @@
 "use client";
+import { narrationVoice } from "@/lib/speaking-presets";
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api";
 import { speakEnglish } from "@/lib/speech";
@@ -44,7 +45,7 @@ export function LookupExample({word,accent,meaning}:{meaning?:string;word:string
   if(!example)return null;
   return <div style={{padding:"10px 14px",lineHeight:1.55}}>
     {meaning!==example.pos+". "+example.gloss && <small className="vb-sense-label">{example.pos}. {example.gloss}</small>}
-    <button type="button" title="朗读例句" style={{textAlign:"left",fontFamily:"var(--font-reading)"}} onClick={()=>speakEnglish(example.en,{accent})}>{example.en}</button>
+    <button type="button" title="朗读例句" style={{textAlign:"left",fontFamily:"var(--font-reading)"}} onClick={()=>speakEnglish(example.en,{accent,voice:narrationVoice(accent)})}>{example.en}</button>
     <div style={{fontSize:13,color:"var(--ink-secondary)"}}>{example.zh}</div>
   </div>;
 }

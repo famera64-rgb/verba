@@ -1,4 +1,5 @@
 "use client";
+import { narrationVoice } from "@/lib/speaking-presets";
 import { MessageField, VerbaSearch } from "./ui/VerbaFields";
 import { useTaskTarget, useMediaBoundary } from "./TaskProvider";
 import { ReadingShelf, NoteShelf, wordCount } from "./ReadingShelf";
@@ -12,7 +13,7 @@ import { WordPicker } from "./ui/WordPicker";
 import type { StudyPlan } from "@/lib/study";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowLeft,
   Bookmark,
@@ -24,18 +25,18 @@ import {
   MessageSquare,
   Mic,
   PanelRightClose,
-  Pause,
-  Play,
+  LocateFixed,
   Send,
   SlidersHorizontal,
   Sparkles,
-  Square,
   ChevronDown,
   Volume2,
   X,
 } from "lucide-react";
 import { apiFetch } from "@/lib/api";
-import { pauseSpeaking, resumeSpeaking, speakEnglish, stopSpeaking } from "@/lib/speech";
+import { MiniPlayer, ReaderPlayer } from "./ReaderPlayer";
+import { forgetPlayback, useArticlePlayback } from "./useArticlePlayback";
+import { speakEnglish, stopSpeaking } from "@/lib/speech";
 import type { Article, SentenceNote } from "@/lib/types";
 import { ActionError } from "./ui/VerbaConfirm";
 import { useToast } from "./ToastProvider";
@@ -102,6 +103,7 @@ export function ReadingGrammarLab({
     onReaderModeChange?.(readingView === "reader");
     return () => onReaderModeChange?.(false);
   }, [readingView, onReaderModeChange]);
+  const reduceMotion = useReducedMotion();
   const [dockOpen, setDockOpen] = useState(true);
   const [librarySourceFilter, setLibrarySourceFilter] = useState<"all" | "ai" | "custom" | "seed">("all");
   const [libraryBandFilter, setLibraryBandFilter] = useState("all");
@@ -112,15 +114,6 @@ export function ReadingGrammarLab({
   const [panelTab, setPanelTab] = useState<"current" | "history">("current");
   const [allNotes, setAllNotes] = useState<SentenceNote[]>([]);
   const articleBodyRef = useRef<HTMLDivElement | null>(null);
-  // Full-article floating audio player state (sentence-by-sentence follow highlight)
-  const [audioVisible, setAudioVisible] = useState(false);
-  const [audioPaused, setAudioPaused] = useState(false);
-  const [rateOverride, setRateOverride] = useState<{ base: number; rate: number } | null>(null);
-  const audioRate = rateOverride?.base === speechRate ? rateOverride.rate : speechRate;
-  const [readingSentence, setReadingSentence] = useState<number | null>(null);
-  const readingSessionRef = useRef(0);
-  const readingIndexRef = useRef(0);
-
   // Reading typography size control (A- / A+)
   const [proseFontSize, setProseFontSize] = useState(17);
 
@@ -301,72 +294,32 @@ export function ReadingGrammarLab({
     };
   }, [genOpen, pasteOpen, notesDrawerOpen, visible]);
 
+  const sentences = useMemo(() => lines.flat().map(line=>line.en), [lines]);
+  const player = useArticlePlayback(account, readingView==="reader" ? activeArticle : null, sentences, accent, speechRate);
+  const readingSentence = player.visible ? player.index : null;
   const mediaEpoch = useMediaBoundary(visible, () => {
-    readingSessionRef.current++;
-    setAudioVisible(false);
-    setAudioPaused(false);
-    setReadingSentence(null);
+    player.stop();
     stopSpeaking();
   });
 
-  // Stop speech on unmount
-  useEffect(() => {
-    return () => {
-      stopSpeaking();
-    };
+  const locate = useCallback((index:number, force=false) => {
+    const body = articleBodyRef.current;
+    const root = body?.closest<HTMLElement>(".notion-reader-article");
+    const sentence = body?.querySelector<HTMLElement>('[data-audio-index="'+index+'"]');
+    if (!root || !sentence) return;
+    const box = sentence.getBoundingClientRect();
+    const bounds = root.getBoundingClientRect();
+    const top = bounds.top + (root.querySelector<HTMLElement>(".rd-reader-top")?.offsetHeight ?? 60) + 8;
+    const height = bounds.bottom - top;
+    if (!force && box.top >= top && box.bottom <= bounds.bottom-12) return;
+    root.scrollBy({top:box.top-top-Math.max(0,(height-box.height)*.35),
+      behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
   }, []);
-
-  const playSentenceAt = (sentences: string[], idx: number, rate: number, sessionId: number) => {
-    if (readingSessionRef.current !== sessionId) return;
-    if (idx >= sentences.length) {
-      setAudioVisible(false);
-      setAudioPaused(false);
-      setReadingSentence(null);
-      return;
-    }
-    readingIndexRef.current = idx;
-    const current = sentences[idx];
-    setReadingSentence(idx);
-    speakEnglish(current, {
-      onInterrupted:()=>{if(readingSessionRef.current===sessionId){setAudioPaused(true);setReadingSentence(null);}},
-      accent,
-      rate,
-      onEnd: () => {
-        if (readingSessionRef.current !== sessionId) return;
-        playSentenceAt(sentences, idx + 1, rate, sessionId);
-      },
-    });
-  };
-
-  const startArticleAudio = (rate = audioRate, fromIndex = 0) => {
-    if (!activeArticle) return;
-    const sentences = lines.flat().map((line) => line.en);
-    if (sentences.length === 0) return;
-
-    const sessionId = ++readingSessionRef.current;
-    setRateOverride({ base: speechRate, rate });
-    setAudioVisible(true);
-    setAudioPaused(false);
-    playSentenceAt(sentences, fromIndex, rate, sessionId);
-  };
-
-  const toggleArticlePause = () => {
-    if (audioPaused) {
-      resumeSpeaking();
-      setAudioPaused(false);
-    } else {
-      pauseSpeaking();
-      setAudioPaused(true);
-    }
-  };
-
-  const stopArticleAudio = () => {
-    readingSessionRef.current += 1;
-    stopSpeaking();
-    setAudioVisible(false);
-    setAudioPaused(false);
-    setReadingSentence(null);
-  };
+  useEffect(()=>{
+    if (!visible || readingSentence===null) return;
+    const frame = requestAnimationFrame(()=>locate(readingSentence));
+    return ()=>cancelAnimationFrame(frame);
+  },[visible,readingSentence,locate,dockOpen]);
 
   useEffect(() => {
     let active = true;
@@ -430,7 +383,7 @@ export function ReadingGrammarLab({
     (n) => (n.articleId === activeArticle?.id) === (historyScope === "here"),
   );
   function openArticle(art: Article, n?: SentenceNote) {
-    stopArticleAudio();
+    player.stop();
     bilingual.reset();
     setActiveArticleId(art.id);
     setSelectedSentence(n && !n.wholeArticle ? n.sentence : null);
@@ -669,6 +622,7 @@ export function ReadingGrammarLab({
       run: async () => {
         const res = await apiFetch("/api/articles/" + id, { method: "DELETE" });
         if (!res.ok || !(await res.json()).ok) throw new ActionError("文章删除失败，请稍后重试。");
+        forgetPlayback(account, article);
         setArticles((prev) => prev.filter((item) => item.id !== id));
         void fetchBookmarkedNotes();
         if (activeArticleId === id) {
@@ -836,7 +790,7 @@ export function ReadingGrammarLab({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.992 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="notion-reader-canvas"
+            className="notion-reader-canvas" data-audio-open={player.visible && dockOpen}
           >
             {/* Left: Pure Article Canvas */}
             <ReadingPage
@@ -866,7 +820,7 @@ export function ReadingGrammarLab({
                   className="btn btn-ghost btn-sm"
                   style={{ paddingLeft: 4, color: "var(--ink-secondary)" }}
                   onClick={() => {
-                    stopArticleAudio();
+                    player.stop();
 
                     setReadingView("library");
                   }}
@@ -961,6 +915,7 @@ export function ReadingGrammarLab({
                         >
                           <span
                             data-word-lookup="true"
+                            data-audio-index={index}
                             data-sentence={pIdx + "-" + sIdx}
                             className={`sentence-span ${isSelected ? "selected" : ""}`}
                             style={
@@ -1068,7 +1023,7 @@ export function ReadingGrammarLab({
                             className="btn btn-ghost btn-icon"
                             aria-label="朗读本句"
                             data-tip=""
-                            onClick={() => speakEnglish(activeNote.sentence, { accent })}
+                            onClick={() => speakEnglish(activeNote.sentence, { accent:player.accent, voice:narrationVoice(player.accent) })}
                           >
                             <Volume2 size={16} />
                           </button>
@@ -1599,12 +1554,21 @@ export function ReadingGrammarLab({
             {dockOpen && visible && bilingual.menu && (
               <TranslationMenu reader={bilingual} article={activeArticle} />
             )}
-            <div className="notion-floating-dock" role="toolbar" aria-label="阅读悬浮工具栏">
+            <div className="notion-floating-dock" data-mini={!dockOpen && player.visible} role="toolbar" aria-label="阅读悬浮工具栏">
+              <AnimatePresence initial={false}>
+                {dockOpen && player.visible && (
+                  <motion.div key="reader-player" initial={{height:0,opacity:0}} animate={{height:"auto",opacity:1}}
+                    exit={{height:0,opacity:0}} transition={{duration:reduceMotion ? 0 : .22,ease:[.22,1,.36,1]}}>
+                    <ReaderPlayer player={player}/>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+              <div className="rd-dock-row">
               <motion.button
                 whileTap={{ scale: 0.94 }}
                 type="button"
                 className="dock-icon-btn"
-                style={{
+                style={!dockOpen && player.visible ? {padding:0} : {
                   padding: "7px 9px",
                   background: dockOpen ? "rgba(16,18,20,0.06)" : "var(--accent)",
                   color: dockOpen ? "var(--ink-primary)" : "var(--accent-ink)",
@@ -1616,7 +1580,7 @@ export function ReadingGrammarLab({
                 aria-label={dockOpen ? "收起工具栏" : "展开阅读工具栏"}
                 data-tip=""
               >
-                {dockOpen ? <ChevronLeft size={15} /> : <SlidersHorizontal size={15} />}
+                {dockOpen ? <ChevronLeft size={15} /> : player.visible ? <MiniPlayer player={player}/> : <SlidersHorizontal size={15} />}
               </motion.button>
 
               <AnimatePresence initial={false}>
@@ -1626,7 +1590,7 @@ export function ReadingGrammarLab({
                     initial={{ width: 0, opacity: 0 }}
                     animate={{ width: "auto", opacity: 1 }}
                     exit={{ width: 0, opacity: 0 }}
-                    transition={{ type: "spring", stiffness: 460, damping: 36 }}
+                    transition={reduceMotion ? {duration:0} : { type: "spring", stiffness: 460, damping: 36 }}
                     style={{
                       display: "flex",
                       alignItems: "center",
@@ -1645,47 +1609,15 @@ export function ReadingGrammarLab({
                       <Sparkles size={14} /> AI 解析
                     </button>
 
-                    <button
-                      type="button"
-                      className={`dock-icon-btn ${audioVisible ? "active" : ""}`}
-                      onClick={() => (audioVisible ? toggleArticlePause() : startArticleAudio())}
-                      data-tip="朗读全文"
-                    >
-                      {audioVisible && !audioPaused ? <Pause size={14} /> : <Volume2 size={14} />}
-                      {audioVisible ? (audioPaused ? "继续" : "暂停") : "朗读"}
+                    <button type="button"
+                      className={`dock-icon-btn ${player.visible ? "active" : ""}`}
+                      disabled={!sentences.length}
+                      onClick={() => player.visible ? locate(player.index,true) : player.toggle()}
+                      aria-label={player.visible ? "定位当前句" : "朗读全文"}
+                      data-tip={!player.visible && player.index ? `从第 ${player.index+1} 句继续` : undefined}>
+                      {player.visible ? <LocateFixed size={14}/> : <Volume2 size={14}/>}
+                      {player.visible ? "定位" : player.index ? "续听" : "朗读"}
                     </button>
-
-                    {audioVisible && (
-                      <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
-                        {[0.75, 0.9, 1.0, 1.2].map((r) => (
-                          <button
-                            key={r}
-                            type="button"
-                            className="mono"
-                            onClick={() => startArticleAudio(r, readingIndexRef.current)}
-                            style={{
-                              fontSize: 11,
-                              padding: "3px 6px",
-                              borderRadius: 999,
-                              background: audioRate === r ? "var(--accent-soft)" : "rgba(16,18,20,0.05)",
-                              color: audioRate === r ? "var(--accent-text)" : "var(--ink-secondary)",
-                            }}
-                          >
-                            {r}x
-                          </button>
-                        ))}
-                        <button
-                          type="button"
-                          className="dock-icon-btn"
-                          style={{ padding: "5px 7px" }}
-                          onClick={stopArticleAudio}
-                          aria-label="停止朗读"
-                          data-tip=""
-                        >
-                          <Square size={11} fill="currentColor" />
-                        </button>
-                      </div>
-                    )}
 
                     <span
                       style={{
@@ -1737,86 +1669,8 @@ export function ReadingGrammarLab({
                   </motion.div>
                 )}
               </AnimatePresence>
+              </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Floating Full-Article Audio Player Bar */}
-      <AnimatePresence>
-        {audioVisible && (
-          <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.96 }}
-            transition={{ duration: 0.18 }}
-            style={{
-              position: "fixed",
-              left: "50%",
-              bottom: 24,
-              transform: "translateX(-50%)",
-              zIndex: 65,
-              display: "flex",
-              alignItems: "center",
-              gap: 10,
-              padding: "9px 14px",
-              borderRadius: 999,
-              background: "var(--ink-primary)",
-              color: "#ffffff",
-              boxShadow: "var(--shadow-lg)",
-              border: "1px solid rgba(255,255,255,0.14)",
-            }}
-          >
-            <button
-              type="button"
-              className="btn btn-accent btn-sm"
-              style={{ borderRadius: 999, padding: "5px 12px" }}
-              onClick={toggleArticlePause}
-            >
-              {audioPaused ? <Play size={13} /> : <Pause size={13} />}
-              {audioPaused ? "继续" : "暂停"}
-            </button>
-
-            <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
-              <span style={{ fontSize: 11.5, opacity: 0.7, marginRight: 2 }}>语速</span>
-              {[0.75, 0.9, 1.0, 1.2].map((r) => (
-                <button
-                  key={r}
-                  type="button"
-                  onClick={() => startArticleAudio(r, readingIndexRef.current)}
-                  className="mono"
-                  style={{
-                    fontSize: 11.5,
-                    fontWeight: audioRate === r ? 750 : 500,
-                    padding: "3px 7px",
-                    borderRadius: 999,
-                    background: audioRate === r ? "rgba(0, 224, 101, 0.22)" : "rgba(255,255,255,0.08)",
-                    color: audioRate === r ? "var(--accent)" : "rgba(255,255,255,0.85)",
-                  }}
-                >
-                  {r}x
-                </button>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              onClick={stopArticleAudio}
-              aria-label="停止朗读"
-              data-tip=""
-              style={{
-                width: 28,
-                height: 28,
-                borderRadius: 999,
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-                background: "rgba(255,255,255,0.12)",
-                color: "#fff",
-              }}
-            >
-              <Square size={12} fill="currentColor" />
-            </button>
           </motion.div>
         )}
       </AnimatePresence>

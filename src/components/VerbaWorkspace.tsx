@@ -35,7 +35,7 @@ import { TaskProvider, TaskBadge } from "./TaskProvider";
 import { ToastProvider } from "./ToastProvider";
 
 
-import portraits from "@/lib/avatar-preload.json";
+import { SPEAKING_PERSONAS } from "@/lib/speaking-presets";
 import { StudySyncStatus, useStudySync } from "./StudySync";
 import type { StudyPlan } from "@/lib/study";
 
@@ -232,7 +232,7 @@ export function VerbaWorkspace() {
     if(!homeReady || link?.saveData || /2g/.test(link?.effectiveType??""))return;
     const warm=()=>{
       if(document.hidden || !navigator.onLine)return;
-      for(const src of portraits){
+      for(const {avatarUrl:src} of SPEAKING_PERSONAS){
         const img=new window.Image();
         img.fetchPriority="low";
         img.decoding="async";

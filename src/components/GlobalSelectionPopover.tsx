@@ -22,6 +22,7 @@ import {
   X,
 } from "lucide-react";
 import { apiFetch } from "@/lib/api";
+import { narrationVoice } from "@/lib/speaking-presets";
 import { speakEnglish } from "@/lib/speech";
 import type { SentenceNote } from "@/lib/types";
 import { useToast } from "./ToastProvider";
@@ -705,7 +706,7 @@ export function GlobalSelectionPopover({
                   type="button"
                   className="btn btn-ghost btn-icon"
                   style={{ position: "absolute", right: 5, top: 6, width: 24, height: 24 }}
-                  onClick={() => speakEnglish(selectedText, { accent })}
+                  onClick={() => speakEnglish(selectedText, { accent, voice:narrationVoice(accent) })}
                   aria-label="朗读选中内容"
                   data-tip=""
                 >

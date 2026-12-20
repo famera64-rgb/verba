@@ -5,7 +5,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getDb, mapSpeakingMessageRow, mapSpeakingSessionRow } from "@/lib/db";
 import { callLLM, extractJSON, hasConfiguredActiveProvider } from "@/lib/llm";
 import type { SpeakingMode } from "@/lib/types";
-import { FREE_CHAT_TOPIC, getCEFRLevel, getLivePersona, getPersonaById, matchScenarioByTopic } from "@/lib/speaking-presets";
+import { FREE_CHAT_TOPIC, getCEFRLevel, getLivePersona, practiceTeacher, matchScenarioByTopic } from "@/lib/speaking-presets";
 
 export const dynamic = "force-dynamic";
 
@@ -155,7 +155,7 @@ export async function POST(req: NextRequest) {
       const title = `${MODE_LABELS[mode]} · ${topic}`;
 
       const live=body.practiceMode==="live";
-      const persona = live ? getLivePersona(body.personaId) : getPersonaById(body.personaId);
+      const persona = live ? getLivePersona(body.personaId) : practiceTeacher(body.personaId);
       let opener = "";
       let openerZh = "";
       let prompt:string|null=null;

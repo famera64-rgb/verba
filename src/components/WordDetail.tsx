@@ -1,4 +1,5 @@
 "use client";
+import { narrationVoice } from "@/lib/speaking-presets";
 import { TeachingGloss, coreGloss } from "./TeachingGloss";
 import React, {useEffect, useId, useRef, useState} from "react";
 import {AnimatePresence, motion, useReducedMotion} from "framer-motion";
@@ -17,7 +18,7 @@ import {WordRecord} from "./WordManagement";
 import {WordReference, useReference, type Relation} from "./WordReference";
 import "./word-detail.css";
 
-export function ExamplePlay({ text, accent, rate, children, label }: { children?:React.ReactNode; label?:string; text: string; accent: "en-GB" | "en-US"; rate: number }) {
+export function ExamplePlay({ text, accent, rate, children, label, sentence }: { sentence?:boolean; children?:React.ReactNode; label?:string; text: string; accent: "en-GB" | "en-US"; rate: number }) {
   const [state, setState] = useState<"idle" | "loading" | "playing">("idle");
   const active = React.useRef(false);
   useEffect(() => () => {
@@ -35,7 +36,7 @@ export function ExamplePlay({ text, accent, rate, children, label }: { children?
         if (active.current) { stopSpeaking(); return; }
         active.current = true;
         setState("loading");
-        speakEnglish(text, { accent, rate, onStart: () => setState("playing"), onInterrupted: reset, onEnd: reset });
+        speakEnglish(text, { accent, voice: sentence ? narrationVoice(accent) : undefined, rate, onStart: () => setState("playing"), onInterrupted: reset, onEnd: reset });
       }}>
       {state === "loading" ? <Loader2 size={14} className="spin" /> :
         state === "playing" ? <Square size={12} fill="currentColor" /> : <Volume2 size={15} />}
@@ -103,7 +104,7 @@ function Sentence({example,word,accent,rate,children}:{example:WordExample|Publi
   return <article className="vb-sentence" data-word-lookup="true">
     <div className="vb-sentence-line">
       <p>{highlightWordInSentence(example.en,exampleTarget(word.word,example.senseId))}</p>
-      <ExamplePlay text={example.en} accent={accent} rate={rate}/>
+      <ExamplePlay sentence text={example.en} accent={accent} rate={rate}/>
       {children}
     </div>
     <p>{example.zh}</p>

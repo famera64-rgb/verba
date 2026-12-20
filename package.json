@@ -14,7 +14,7 @@
     "test:accounts": "node scripts/account-test.mjs",
     "test:tasks": "node scripts/task-test.mjs",
     "test:study": "node --experimental-strip-types scripts/study-test.mjs",
-    "test:speech": "node scripts/speech-pool-test.mjs && node scripts/speaking-controls-test.mjs && node scripts/speech-failure-test.mjs && node scripts/speech-timing-test.mjs",
+    "test:speech": "node scripts/speech-pool-test.mjs && node scripts/speaking-controls-test.mjs && node scripts/speech-failure-test.mjs && node scripts/speech-timing-test.mjs && node scripts/qwen-speech-test.mjs && node scripts/reading-playback-test.mjs && node --experimental-strip-types scripts/scene-store-test.mjs",
     "test:performance": "node scripts/study-performance.cjs",
     "test:smoke": "node scripts/smoke-test.mjs"
   },

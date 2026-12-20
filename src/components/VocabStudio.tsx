@@ -1,4 +1,5 @@
 "use client";
+import { narrationVoice } from "@/lib/speaking-presets";
 import { TeachingGloss, coreGloss, matchesGloss } from "./TeachingGloss";
 import {preferredIpa} from "@/lib/phonetics";
 import { WordNote } from "./WordNote";
@@ -701,7 +702,7 @@ export function VocabStudio({
   useEffect(() => {
     if (!isActive || !autoSpeak || viewMode !== "flashcards" || dictationOpen || isGoalCompleted ||
         !cardReference?.examples.length || !cardExample?.en || (!isFlipped && cardDisplayMode !== "direct")) return;
-    const timer = setTimeout(() => void preloadEnglish(cardExample.en, accent), 450);
+    const timer = setTimeout(() => void preloadEnglish(cardExample.en, accent, 4500, narrationVoice(accent)), 450);
     return () => clearTimeout(timer);
   }, [accent, autoSpeak, cardReference?.examples.length, cardDisplayMode, cardExample?.en, dictationOpen, isActive, isFlipped, isGoalCompleted, viewMode]);
 
@@ -1494,7 +1495,7 @@ export function VocabStudio({
                                       exampleTarget(currentCard.word,cardExample.senseId),
                                     )}
                                   </p>
-                                  <ExamplePlay text={cardExample.en} accent={accent} rate={speechRate} />
+                                  <ExamplePlay sentence text={cardExample.en} accent={accent} rate={speechRate} />
                                 </div>
                                 <p
                                   style={{

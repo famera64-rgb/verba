@@ -20,6 +20,7 @@ class Audio {
   }
 }
 const dependencies={
+  "./speaking-presets":{isQwenVoice:()=>false},
   "./api":{accountId:()=>owner,apiFetch:async url=>{
     calls++;
     if(behavior==="hold")await new Promise(resolve=>jobs.push({url,resolve}));

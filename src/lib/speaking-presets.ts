@@ -142,7 +142,7 @@ export function inferMinCefrForWords(words: Array<{ band?: string | null; word?:
   return CEFR_LEVELS.find((l) => l.rank === maxRank)?.value ?? "B2";
 }
 
-export const SPEAKING_PERSONAS: SpeakingPersona[] = [
+export const EDGE_PERSONAS: SpeakingPersona[] = [
   {
     id: "anna",
     name: "Anna",
@@ -206,6 +206,36 @@ export const SPEAKING_PERSONAS: SpeakingPersona[] = [
   },
 ];
 
+// The same build flag selects the catalog on the client and the server.
+export const qwenEnabled = process.env.NEXT_PUBLIC_VERBA_QWEN_TTS === "true";
+export const qwenModel = "qwen3-tts-flash-realtime";
+function tutor(name: string, accent: SpeakingPersona["accent"], role: string, tagline: string, style: string): SpeakingPersona {
+  const slug = name.toLowerCase();
+  return {
+    id: "qwen-" + slug, name, role, tagline, accent, voice: qwenModel + ":" + name,
+    avatarUrl: "/avatars/thumbs/" + slug + "-v1.webp", avatarBg: "#354a50",
+    initials: name.slice(0,2).toUpperCase(), simliFaceId: "",
+    stylePrompt: "You are " + name + ", " + style,
+  };
+}
+const aiden = tutor("Aiden", "en-US", "美式口语伙伴", "自然闲聊 · 日常美式表达",
+  "a friendly American English coach. Keep your replies conversational and concise.");
+const jennifer = tutor("Jennifer", "en-US", "美式表达导师", "情境对话 · 自然表达",
+  "an encouraging American English teacher. Guide learners with practical, everyday expressions.");
+const andre = tutor("Andre", "en-GB", "英式口语导师", "从容交流 · 英式表达",
+  "a thoughtful British English tutor. Use natural British vocabulary and phrasing.");
+export const QWEN_PERSONAS = [aiden, jennifer, andre];
+export const SPEAKING_PERSONAS = qwenEnabled ? QWEN_PERSONAS : EDGE_PERSONAS;
+export function narrationVoice(accent: SpeakingPersona["accent"]) {
+  return qwenEnabled ? (accent === "en-GB" ? andre : aiden).voice : undefined;
+}
+export function isQwenVoice(voice: string) {
+  return qwenEnabled && QWEN_PERSONAS.some(p => p.voice === voice);
+}
+export function practiceTeacher(id?: string | null) {
+  return SPEAKING_PERSONAS.find(p => p.id === id) ?? SPEAKING_PERSONAS[0];
+}
+
 // Live has its own catalog. Never pass these Omni voices to the Edge TTS player.
 export const LIVE_PERSONAS: SpeakingPersona[] = [
   {
@@ -228,7 +258,7 @@ export function getLivePersona(id?: string | null): SpeakingPersona {
   const chosen = LIVE_PERSONAS.find(p => p.id === id);
   if (chosen) return chosen;
   // Pre-split sessions used the practice catalog. Preserve their stored IDs.
-  const old = SPEAKING_PERSONAS.find(p => p.id === id);
+  const old = [...EDGE_PERSONAS, ...QWEN_PERSONAS].find(p => p.id === id);
   return LIVE_PERSONAS.find(p => p.accent === old?.accent) ?? LIVE_PERSONAS[0];
 }
 
@@ -240,7 +270,7 @@ export const SPEAKING_SCENARIOS: SpeakingScenario[] = [
     title: "咖啡店点单",
     subtitle: "日常高频 · 轻松热身",
     topic: "Ordering a coffee at a cozy neighborhood café",
-    defaultPersonaId: "sara",
+    defaultPersonaId: qwenEnabled ? jennifer.id : "sara",
     opener: "Welcome in! What can I get for you today?",
     openerZh: "欢迎光临！今天想喝点什么？",
     suggestedReply: "Hi! Can I have an iced latte, please?",
@@ -319,7 +349,7 @@ export const SPEAKING_SCENARIOS: SpeakingScenario[] = [
     title: "餐厅点餐",
     subtitle: "旅游生活 · 礼貌实用",
     topic: "Ordering food and drinks at a casual restaurant",
-    defaultPersonaId: "anna",
+    defaultPersonaId: qwenEnabled ? jennifer.id : "anna",
     opener: "Hi there! Are you ready to order, or do you need a few more minutes?",
     openerZh: "你好！现在可以点餐了吗，还是需要再看几分钟？",
     suggestedReply: "I'm ready, thanks. I'd like the chicken salad and some water.",
@@ -400,7 +430,7 @@ export const SPEAKING_SCENARIOS: SpeakingScenario[] = [
     title: "酒店入住与咨询",
     subtitle: "出国旅行 · 预订与早餐",
     topic: "Checking into a hotel abroad and asking about breakfast and local tips",
-    defaultPersonaId: "anna",
+    defaultPersonaId: qwenEnabled ? jennifer.id : "anna",
     opener: "Good afternoon and welcome! Do you have a reservation with us today?",
     openerZh: "下午好，欢迎入住！请问您今天有预订房间吗？",
     suggestedReply: "Yes, I booked a room for three nights under my name.",
@@ -479,7 +509,7 @@ export const SPEAKING_SCENARIOS: SpeakingScenario[] = [
     title: "周末日常闲聊",
     subtitle: "朋友互动 · 电影与生活",
     topic: "Casual weekend catch-up with a friend about movies and plans",
-    defaultPersonaId: "sara",
+    defaultPersonaId: qwenEnabled ? jennifer.id : "sara",
     opener: "Hey! How was your weekend? Did you get a chance to relax or do anything fun?",
     openerZh: "嗨！周末过得怎么样？有好好放松或者做什么好玩的事吗？",
     suggestedReply: "It was pretty nice! I caught up on some sleep and watched a great movie.",
@@ -560,7 +590,7 @@ export const SPEAKING_SCENARIOS: SpeakingScenario[] = [
     title: "外企英文面试",
     subtitle: "自我介绍 · 岗位匹配",
     topic: "A professional English job interview covering background and role fit",
-    defaultPersonaId: "jordan",
+    defaultPersonaId: qwenEnabled ? andre.id : "jordan",
     opener:
       "Thanks for coming in today. To kick things off, could you walk me through your background and what drew you to this role?",
     openerZh: "感谢今天来面试。我们先聊聊你的经历，以及是什么吸引你申请这个岗位的？",
@@ -641,7 +671,7 @@ export const SPEAKING_SCENARIOS: SpeakingScenario[] = [
     title: "职场站会同步",
     subtitle: "进度汇报 · 卡点协作",
     topic: "A focused workplace team sync covering progress, blockers, and next steps",
-    defaultPersonaId: "lukas",
+    defaultPersonaId: qwenEnabled ? aiden.id : "lukas",
     opener:
       "Morning! Let's do a quick sync—how's your main task coming along, and are there any blockers we should look at?",
     openerZh: "早安！我们快速同步一下——你手头的核心任务进展如何，有没有需要一起解决的卡点？",
@@ -724,7 +754,7 @@ export const SPEAKING_SCENARIOS: SpeakingScenario[] = [
     title: "AI 与未来工作思辨",
     subtitle: "深度思辨 · 观点权衡",
     topic: "Debating whether AI tools elevate human creativity or erode critical thinking",
-    defaultPersonaId: "jordan",
+    defaultPersonaId: qwenEnabled ? andre.id : "jordan",
     opener:
       "With AI tools advancing so rapidly, do you see them primarily as a catalyst for human creativity, or a risk to deeper critical thinking?",
     openerZh: "随着 AI 工具飞速演进，你认为它主要是人类创造力的催化剂，还是会削弱深度批判性思维？",
@@ -805,7 +835,7 @@ export const SPEAKING_SCENARIOS: SpeakingScenario[] = [
     title: "产品与商业复盘",
     subtitle: "增长取舍 · 长期留存",
     topic: "Reviewing quarterly product metrics and balancing acquisition against retention",
-    defaultPersonaId: "lukas",
+    defaultPersonaId: qwenEnabled ? aiden.id : "lukas",
     opener:
       "Looking back at our last quarter, we drove strong short-term sign-ups, yet retention lagged. Where would you focus our effort next?",
     openerZh: "复盘上个季度，我们短期新增注册很亮眼，但留存偏弱。下阶段你会把重心放在哪里？",
@@ -904,7 +934,7 @@ export function matchScenarioByTopic(topic?: string | null): SpeakingScenario | 
 }
 
 export function getPersonaById(id?: string | null): SpeakingPersona {
-  return SPEAKING_PERSONAS.find((p) => p.id === id) ?? SPEAKING_PERSONAS[0];
+  return EDGE_PERSONAS.find(p => p.id === id) ?? practiceTeacher(id);
 }
 
 export function getCEFRLevel(value?: string | null): CEFRLevelOption {

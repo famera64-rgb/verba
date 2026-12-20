@@ -4,6 +4,11 @@
 
 ## 1. 服务器环境信息
 
+### 千问固定场景与朗读
+
+在服务器项目根目录 .env 中设 NEXT_PUBLIC_VERBA_QWEN_TTS=true 后用 docker compose build verba 构建，开关编入客户端和服务端，单独重启不会切换。默认关闭。密钥只来自服务端百炼配置，禁止放进构建参数。单词和 Live 分别保留原有发音服务与 Omni。
+发布前单独传输 data/tts-fixed/qwen-v1.sqlite，放在宿主机同名路径，核对校验值并用新镜像运行 node --experimental-strip-types scripts/scene-audio.mjs --check。当前三位老师各 166 条。不要用本地测试库覆盖线上个人数据。固定场景命中应返回 X-TTS-Cache 为 FIXED。动态合成会计费，尚未接入统一额度。保留旧镜像、配置与旧音频目录，回退时恢复对应构建版本。
+
 ### 口语发布验收
 
 1. 确认容器运行新版本、管理中心固定音频已就绪。访问 [口语计时入口](https://verbacube.com/?speechDebug=1)，登录后进入普通外教的随心聊，开启自动朗读。正常入口不显示计时。

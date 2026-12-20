@@ -5,7 +5,7 @@ export function GET(){
 }
 export function POST(){
  return withModelAdmin(async()=>{
-  prepareSpeech();
+  prepareSpeech(true);
   return Response.json(await speechStatus());
  });
 }
