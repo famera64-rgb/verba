@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion, useIsPresent } from "framer-motion";
 import { ArrowLeft, CheckCircle2, Headphones, RotateCcw } from "lucide-react";
 import { stopSpeaking } from "@/lib/speech";
 import type { VocabWord } from "@/lib/types";
@@ -10,59 +10,44 @@ import { VerbaSelect } from "./ui/VerbaSelect";
 
 interface DictationModalProps {
   active?: boolean;
-  open: boolean;
   onClose: () => void;
   accent: "en-GB" | "en-US";
-  todayWords: VocabWord[];
-  allWords: VocabWord[];
-  initialScope?: string; // 'today' | '0' | '1' ...
+  words: VocabWord[];
+  label: string;
+  repeats: number;
+  gap: number;
 }
 
 export function DictationModal({
-  active = true,
-  open,
-  onClose,
-  accent,
-  todayWords,
-  allWords,
-  initialScope = "today",
+  active = true, onClose, accent, words, label, repeats, gap,
 }: DictationModalProps) {
-  const [scope, setScope] = useState(initialScope);
-  const [repeatCount, setRepeatCount] = useState("2");
-  const [intervalSec, setIntervalSec] = useState("1.5");
+  const present = useIsPresent();
+  const [scope, setScope] = useState("0");
+  const [repeatCount, setRepeatCount] = useState(String(repeats));
+  const [intervalSec, setIntervalSec] = useState(String(gap));
+  const [skipped, setSkipped] = useState(0);
   const [index, setIndex] = useState(0);
   const [results, setResults] = useState<Array<{ word: VocabWord; clean: boolean }>>([]);
   const [finished, setFinished] = useState(false);
 
   useEffect(() => () => stopSpeaking(), []);
-  const scopeOptions = useMemo(() => {
-    const opts = [{ value: "today", label: `今日单词 (${todayWords.length})` }];
-    const unitSize = 50;
-    const totalUnits = Math.ceil(allWords.length / unitSize);
-    for (let i = 0; i < totalUnits; i++) {
-      const start = i * unitSize + 1;
-      const end = Math.min((i + 1) * unitSize, allWords.length);
-      opts.push({ value: String(i), label: `List ${i + 1} (${start}–${end})` });
-    }
-    return opts;
-  }, [todayWords.length, allWords.length]);
-
-  const targetList = useMemo(() => {
-    if (scope === "today") return todayWords;
-    const unitIdx = Number(scope);
-    if (Number.isNaN(unitIdx)) return todayWords;
-    return allWords.slice(unitIdx * 50, (unitIdx + 1) * 50);
-  }, [scope, todayWords, allWords]);
+  const scopeOptions = useMemo(() => Array.from({ length: Math.ceil(words.length / 50) }, (_, i) => {
+    const range = words.length <= 50 ? String(words.length)
+      : (i * 50 + 1) + "–" + Math.min((i + 1) * 50, words.length);
+    return { value: String(i), label: label + " (" + range + ")" };
+  }), [words.length, label]);
+  const targetList = useMemo(() => words.slice(+scope * 50, (+scope + 1) * 50), [words, scope]);
 
   const [retry, setRetry] = useState<VocabWord[]>([]);
   const list = retry.length ? retry : targetList;
   const currentWord = list[index] ?? null;
 
   const handleWordComplete = useCallback(
-    (hadMistake: boolean) => {
+    (hadMistake: boolean | null) => {
       if (!currentWord) return;
 
-      const next = [...results, { word: currentWord, clean: !hadMistake }];
+      if (hadMistake === null) setSkipped(v => v + 1);
+      const next = hadMistake === null ? results : [...results, { word: currentWord, clean: !hadMistake }];
       if (!retry.length) setResults(next);
 
       if (index + 1 < list.length) {
@@ -82,13 +67,16 @@ export function DictationModal({
     [currentWord, index, list.length, results, retry.length],
   );
 
-  if (!open) return null;
 
   const cleanCount = results.filter((r) => r.clean).length;
 
   return (
-    <AnimatePresence>
       <motion.div
+        role="dialog" aria-modal="true" aria-label="自由听写"
+        onKeyDown={e => {
+          if (e.key === "Escape" && !e.defaultPrevented && !e.nativeEvent.isComposing &&
+              !e.currentTarget.querySelector('[aria-expanded="true"]')) onClose();
+        }}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -136,10 +124,13 @@ export function DictationModal({
           <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
             <VerbaSelect
               size="sm"
-              width={160}
+              width={188}
+              disabled={scopeOptions.length === 1}
               value={scope}
               onChange={(v) => {
+                if (v === scope) return;
                 setScope(v);
+                setSkipped(0);
                 setIndex(0);
                 setResults([]);
                 setRetry([]);
@@ -169,7 +160,9 @@ export function DictationModal({
               options={[
                 { value: "1", label: "间隔 1 秒" },
                 { value: "1.5", label: "间隔 1.5 秒" },
+                { value: "2", label: "间隔 2 秒" },
                 { value: "2.5", label: "间隔 2.5 秒" },
+                { value: "3", label: "间隔 3 秒" },
               ]}
             />
           </div>
@@ -201,17 +194,19 @@ export function DictationModal({
               style={{ padding: "32px 36px", maxWidth: 500, width: "100%", textAlign: "center" }}
             >
               <CheckCircle2 size={42} style={{ color: "var(--accent-text)", marginBottom: 10 }} />
-              <h2 style={{ fontSize: 22, fontWeight: 800 }}>听写完成！</h2>
+              <h2 style={{ fontSize: 22, fontWeight: 800 }}>{skipped ? "本组练习结束" : "听写完成！"}</h2>
               <p style={{ fontSize: 14, color: "var(--ink-secondary)", marginTop: 6 }}>
-                首轮共听写 <strong>{results.length}</strong> 词，一次拼对{" "}
-                <strong style={{ color: "var(--accent-text)" }}>{cleanCount}</strong> 词（正确率{" "}
-                {results.length > 0 ? Math.round((cleanCount / results.length) * 100) : 100}%）
+                首轮已答 <strong>{results.length}</strong> 词，一次拼对{" "}
+                <strong style={{ color: "var(--accent-text)" }}>{cleanCount}</strong> 词
+                {results.length > 0 && "（正确率 " + Math.round(cleanCount / results.length * 100) + "%）"}
+                {skipped > 0 && <span> · 暂跳 {skipped} 次，未计分</span>}
               </p>
               <div style={{ display: "flex", justifyContent: "center", gap: 10, marginTop: 22 }}>
                 <button
                   type="button"
                   className="btn btn-secondary"
                   onClick={() => {
+                    setSkipped(0);
                     setIndex(0);
                     setResults([]);
                     setRetry([]);
@@ -250,19 +245,19 @@ export function DictationModal({
                 </span>
               </div>
               <ReviewInput
-                active={active}
+                active={active && present}
                 key={scope + ":" + index + ":" + retry.length}
                 word={currentWord}
                 accent={accent}
                 mode="dictation"
                 repeats={Number(repeatCount)}
                 gap={Number(intervalSec)}
+                skip={() => handleWordComplete(null)}
                 finish={(a) => handleWordComplete(a.errors > 0)}
               />
             </div>
           ) : null}
         </div>
       </motion.div>
-    </AnimatePresence>
   );
 }

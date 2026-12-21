@@ -55,7 +55,7 @@ export function SpellingResult({word,accent,rate,preferences,active,advance}:{
   useEffect(()=>{
     if(!active)return;
     const key=(e:KeyboardEvent)=>{
-      if(e.code!=="Space" || e.altKey || e.ctrlKey || e.metaKey ||
+      if(e.defaultPrevented || e.isComposing || e.shiftKey || e.code!=="Space" || e.altKey || e.ctrlKey || e.metaKey ||
         (e.target!==document.body && e.target!==button.current))return;
       e.preventDefault();
       if(!e.repeat)advance();

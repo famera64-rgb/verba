@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 2 96 96"><title>Verba</title>
+  <defs>
+    <linearGradient id="jade" x1="0%" y1="100%" x2="75%" y2="0%">
+      <stop stop-color="#004632"/>
+      <stop offset=".55" stop-color="#008453"/>
+      <stop offset="1" stop-color="#26ce89"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#jade)" fill-rule="evenodd" d="M3 12 C15 12 25 15 33 21 L58 89 H45 Z M47.470588 40 C59 25 74 15 93 12 L60.705882 76 Z"/>
+</svg>

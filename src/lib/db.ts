@@ -277,6 +277,9 @@ function initSchema(db: DatabaseSync) {
     );
   `);
 
+  if (!db.prepare("PRAGMA table_info(words)").all().some(c => c.name === "memory_revision"))
+    db.exec("ALTER TABLE words ADD COLUMN memory_revision TEXT NOT NULL DEFAULT ''");
+
   const bookColumns = db.prepare("PRAGMA table_info(wordbooks)").all();
   for (const column of ["catalog_tag", "catalog_version"]) {
     if (!bookColumns.some(c => c.name === column)) db.exec("ALTER TABLE wordbooks ADD COLUMN " + column + " TEXT");
@@ -531,6 +534,7 @@ export function mapWordRow(row: Record<string, unknown>): VocabWord {
     repetitions: Number(row.repetitions ?? 0),
     nextReviewAt: row.next_review_at ? String(row.next_review_at) : null,
     lastReviewedAt: row.last_reviewed_at ? String(row.last_reviewed_at) : null,
+    memoryRevision: String(row.memory_revision ?? ""),
     studiedTodayDate: row.studied_today_date ? String(row.studied_today_date) : null,
     isCustom: Boolean(row.is_custom),
     createdAt: String(row.created_at ?? ""),

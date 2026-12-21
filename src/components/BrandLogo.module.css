@@ -1,0 +1,85 @@
+.logo {
+  display: inline-block;
+  position: relative;
+  color: #102e24;
+}
+
+.logo svg {
+  display: block;
+  height: auto;
+}
+
+.letters path, .trace {
+  fill: currentColor;
+  fill-opacity: 0;
+  stroke: currentColor;
+  stroke-width: 3.6;
+  stroke-linejoin: round;
+}
+
+.trace {
+  stroke: #08754e;
+  opacity: 0;
+}
+
+.letters path:nth-child(1) { --step: 0 }
+.letters path:nth-child(2) { --step: 1 }
+.letters path:nth-child(3) { --step: 2 }
+.letters path:nth-child(4) { --step: 3 }
+
+:global(.brand-header):focus-visible .letters path {
+  fill-opacity: 1;
+  stroke-width: 1;
+}
+
+@media (hover: hover) {
+  .logo:hover .letters path, :global(.brand-header):hover .letters path {
+    fill-opacity: 1;
+    stroke-width: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .letters path {
+    transition: fill-opacity 230ms ease-out, stroke-width 230ms ease-out;
+    transition-delay: calc((3 - var(--step)) * 35ms);
+  }
+
+  .logo:hover .letters path, :global(.brand-header):is(:hover, :focus-visible) .letters path {
+    transition-delay: calc(var(--step) * 45ms);
+  }
+
+  /* Match the enlarged V in the 406 x 100 viewBox. */
+  .logo::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    inset: -6% auto -6% 0;
+    aspect-ratio: 96 / 100;
+    mask: url(/brand/v.svg) center / contain no-repeat;
+    background: linear-gradient(110deg, transparent 42%, #edfff798 50%, transparent 58%) 100% center / 320% 100% no-repeat;
+  }
+
+  .logo:hover::after, :global(.brand-header):is(:hover, :focus-visible) .logo::after {
+    animation: shine 650ms ease-out;
+  }
+
+  .logo[data-entering="true"] svg { animation: entrance 1.2s ease-out }
+  .logo[data-entering="true"] .trace {
+    animation: draw 560ms ease-out both, fadeTrace 300ms 490ms both;
+  }
+  .logo[data-entering="true"] .letters path {
+    animation: draw 570ms ease-out calc(140ms + var(--step) * 105ms) both;
+  }
+  .logo[data-entering="true"] .glass { animation: reveal 350ms 440ms both }
+  .logo[data-entering="true"]::after { animation: shine 540ms 660ms both }
+}
+
+@keyframes draw {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1 }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0 }
+}
+@keyframes fadeTrace { from { opacity: 1 } to { opacity: 0 } }
+@keyframes entrance { from { opacity: 0 } 15%, to { opacity: 1 } }
+@keyframes reveal { from { opacity: 0 } to { opacity: 1 } }
+@keyframes shine { to { background-position: 0% center } }

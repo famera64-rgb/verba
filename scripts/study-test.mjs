@@ -40,9 +40,9 @@ const proc = spawn(
     env: { ...process.env, VERBA_DATA_DIR: dir, VERBA_PREPARE_SPEECH:"false", VERBA_SPEECH_CACHE_ONLY:"true", VERBA_REQUIRE_AUTH: "false", VERBA_LOCAL_ONLY:"true", VERBA_DEFAULT_API_KEY: "" },
   },
 );
-async function request(path = "study", data, status = 200) {
+async function request(path = "study", data, status = 200, method) {
   const response = await fetch("http://127.0.0.1:" + port + "/api/" + path, {
-    method: data ? (path === "settings" ? "PUT" : "POST") : "GET",
+    method: method ?? (data ? (path === "settings" ? "PUT" : "POST") : "GET"),
     headers: {
       "Content-Type": "application/json",
       "X-Study-Zone": "Asia/Shanghai",
@@ -91,6 +91,36 @@ try {
     token: crypto.randomUUID(),
     ...fields,
   });
+  const edit = (w, rating) => ({
+    word:w.word, createdAt:w.createdAt, revision:w.memoryRevision, token:crypto.randomUUID(),
+    day:p.day, generation:p.generation, rating,
+  });
+  const patch = (w, data, status) => request("vocab/" + w.id, data, status, "PATCH");
+  const [first, second] = p.queue.learn;
+  const original = edit(first, "mastered");
+  await patch(first, {rating:"mastered"}, 400);
+  const [a, b, c] = await Promise.all([
+    patch(first, original), patch(first, original), patch(second, edit(second, "fuzzy")),
+  ]);
+  assert.deepEqual(a.word, b.word);
+  assert.equal(a.word.repetitions, 1);
+  assert.equal(c.word.status, "fuzzy");
+  assert.equal((await request()).learn, 0);
+  assert.equal(db.prepare("SELECT count(*) n FROM study_days").get().n, 0);
+  await patch(first, edit(first, "fuzzy"), 409);
+  assert.deepEqual((await patch(first, edit(a.word, "mastered"))).word, a.word);
+  await patch(first, edit(a.word, "new"));
+  await patch(second, edit(c.word, "new"));
+  await patch(first, original, 409);
+  const freshSecond = (await request("vocab/" + second.id)).word;
+  const staleBatch = {
+    action: "mastered", token: crypto.randomUUID(), day:p.day, generation:p.generation,
+    targets:[freshSecond, first].map(w => ({
+      id:w.id, word:w.word, createdAt:w.createdAt, revision:w.memoryRevision,
+    })),
+  };
+  await request("vocab/batch", staleBatch, 409);
+  assert.equal((await request("vocab/" + second.id)).word.memoryRevision, freshSecond.memoryRevision);
   p = await request("study", action("start"));
   await request("settings", { dailyWordGoal: 20, reviewLimit: 2 });
   assert.equal((await request()).base, 3);
@@ -98,6 +128,7 @@ try {
   const answer = action("answer", { id, attempt: { mode: "dictation", errors: 1, hint: 0 } });
   p = await request("study", answer);
   assert.equal(p.retry.length, 1);
+  await patch(p.retry[0], edit(p.retry[0], "mastered"), 409);
   assert.equal((await request()).retry[0].id, id);
   assert.equal((await request("study", answer)).version, p.version);
   await request("study", { ...answer, token: crypto.randomUUID() }, 409);
@@ -160,10 +191,23 @@ try {
   assert.deepEqual((await request("settings")).spelling, spelling);
   await request("settings", { englishLevel: "Z9" }, 400);
   assert.deepEqual((await request("wordbooks?includeCatalog=1")).recommendations, ["ngsl"]);
+  const latest = p.studied.find(w => w.id === p.undo);
+  assert.ok(latest);
+  const staleUndo = action("undo", {kind:latest.kind, id:latest.id});
+  const reset = await patch(latest, edit(latest, "new"));
+  assert.equal(reset.word.status, "new");
+  assert.equal(reset.word.studiedTodayDate, p.day);
+  await request("study", staleUndo, 409);
+  p = await request();
+  assert.equal(p.learn, 3);
+  assert.equal(p.undo, null);
+  await request("study", { ...staleUndo, version:p.version }, 409);
+  const preRestore = edit(reset.word, "mastered");
   const backup = await request("backup");
   assert.equal(backup.preferences.englishLevel, "B1");
   const legacy = structuredClone(backup);
   assert.deepEqual(backup.preferences.spelling, spelling);
+  for (const word of legacy.words) delete word.memory_revision;
   delete legacy.preferences.spelling;
   delete legacy.preferences.englishLevel;
   delete legacy.preferences.learningGoal;
@@ -172,6 +216,8 @@ try {
     delete book.catalog_version;
   }
   await request("backup", legacy);
+  await patch(latest, preRestore, 409);
+  assert.notEqual((await request("vocab/" + latest.id)).word.memoryRevision, reset.word.memoryRevision);
   assert.equal((await request("settings")).englishLevel, "B1");
   assert.deepEqual((await request("settings")).spelling, spelling);
   await request("settings", { englishLevel: null, learningGoal: null, spelling:{...spelling,pause:0} });

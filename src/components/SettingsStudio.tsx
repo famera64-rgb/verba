@@ -9,8 +9,9 @@ import { SpeechAdmin } from "./SpeechAdmin";
 import { VerbaToggle } from "./ui/VerbaToggle";
 
 import React, { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
-import { Check, Download, KeyRound, Loader2, PlugZap, Plus, Save, Upload, Volume2, X } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import protectionStyles from "./AccountProtection.module.css";
+import { Eye, EyeOff, Check, Download, KeyRound, Loader2, PlugZap, Plus, Save, Upload, Volume2, X } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import { speakEnglish } from "@/lib/speech";
 import type { PersonalSettings, ModelSettings, ProviderId } from "@/lib/types";
@@ -541,8 +542,8 @@ export function Preferences({
               />
             </div>
           </div>
-          <div className="study-tools">
-            <div className="vb-limit">
+          <div className="study-tools vb-review-options">
+            <div className="vb-limit vb-review-limit">
               <strong>每日复习上限</strong>
               <VerbaSegmented
                 label="每日复习上限"
@@ -558,10 +559,10 @@ export function Preferences({
                   setDraft({ ...draft, reviewLimit: v === "all" ? 0 : n });
                 }}
               />
-              {!!draft.reviewLimit && (
+              <div className="vb-limit-quantity" inert={!draft.reviewLimit}>
                 <VerbaNumberStepper
                   label="复习上限"
-                  disabled={saving}
+                  disabled={saving || !draft.reviewLimit}
                   raw={limit}
                   max={10000}
                   change={(v) => {
@@ -570,7 +571,7 @@ export function Preferences({
                     if (n) setDraft({ ...draft, reviewLimit: n });
                   }}
                 />
-              )}
+              </div>
             </div>
             <div className="vb-limit">
               <strong>复习方式</strong>
@@ -852,6 +853,74 @@ function Backups() {
   );
 }
 
+function ChangePassword({user, close, saved}: {user:AuthUserInfo; close:()=>void; saved:()=>void}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [busy,setBusy] = useState(false);
+  const [error,setError] = useState("");
+  const [shown,setShown] = useState("");
+  const {pushToast} = useToast();
+  const reduced = useReducedMotion();
+  useEffect(()=>{
+    const node=dialog.current!;
+    node.showModal();
+    return ()=>node.close();
+  },[]);
+  async function submit(e:React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if(busy)return;
+    const form=e.currentTarget;
+    const {password,newPassword,confirm}=Object.fromEntries(new FormData(form));
+    if(newPassword!==confirm){
+      setError("两次输入的新密码不一致");
+      form.querySelector<HTMLInputElement>('[name="confirm"]')?.focus();
+      return;
+    }
+    setBusy(true);
+    setError("");
+    try {
+      const response=await apiFetch("/api/auth/profile",{
+        method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({password,newPassword})
+      });
+      const data=await response.json();
+      if(!response.ok||!data.ok){setError(data.error || "密码修改失败，请重试");return}
+      form.reset();
+      saved();
+      close();
+      pushToast("密码已修改，其他设备需重新登录","success");
+    } catch {
+      setError("连接中断，暂时无法确认修改结果。请重新登录核对。");
+    } finally {setBusy(false)}
+  }
+  return <motion.dialog ref={dialog} className={protectionStyles.panel} aria-labelledby="change-password-title"
+    initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:5}}
+    transition={{duration:reduced?0:0.18}} onCancel={e=>{e.preventDefault();if(!busy)close()}}>
+    <h2 id="change-password-title">修改密码</h2>
+    <p>修改后，其他设备需重新登录。{user.firstUse?.hasRecovery?"原恢复码将失效，请重新生成。":""}</p>
+    <form onSubmit={submit} onChange={()=>setError("")}>
+      <input hidden readOnly autoComplete="username" value={user.username}/>
+      {([["password","当前密码"],["newPassword","新密码"],["confirm","确认新密码"]] as const).map(([name,label])=>
+        <fieldset key={name}>
+          <label htmlFor={"change-"+name}>{label}</label>
+          <span className={protectionStyles.secret}>
+            <input id={"change-"+name} className="input" name={name} required disabled={busy}
+              type={shown===name?"text":"password"} autoComplete={name==="password"?"current-password":"new-password"}
+              minLength={name==="password"?1:8} maxLength={name==="password"?256:128}
+              placeholder={name==="newPassword"?"8–128 位":undefined}/>
+            <button type="button" className="btn btn-ghost btn-icon" disabled={busy}
+              aria-label={(shown===name?"隐藏":"显示")+label} onClick={()=>setShown(shown===name?"":name)}>
+              {shown===name?<EyeOff size={16}/>:<Eye size={16}/>}
+            </button>
+          </span>
+        </fieldset>)}
+      {error&&<p role="alert">{error}</p>}
+      <div className={protectionStyles.actions}>
+        <button type="button" className="btn btn-secondary" disabled={busy} onClick={close}>取消</button>
+        <button className="btn btn-accent" disabled={busy}>{busy?"正在修改…":"确认修改"}</button>
+      </div>
+    </form>
+  </motion.dialog>
+}
+
 function Account({ user, logout }: { user: AuthUserInfo; logout: () => void }) {
   const { pushToast } = useToast();
   const [busy, setBusy] = useState(false);
@@ -861,10 +930,6 @@ function Account({ user, logout }: { user: AuthUserInfo; logout: () => void }) {
       onSubmit={async (e) => {
         e.preventDefault();
         const values = Object.fromEntries(new FormData(e.currentTarget));
-        if (values.newPassword !== values.confirm) {
-          pushToast("两次新密码不一致", "error");
-          return;
-        }
         setBusy(true);
         try {
           const response = await apiFetch("/api/auth/profile", {
@@ -898,36 +963,6 @@ function Account({ user, logout }: { user: AuthUserInfo; logout: () => void }) {
           pattern={user.firstUse?"[A-Za-z][A-Za-z0-9_]{0,19}":undefined}
         />
       </label>
-      {(!user.firstUse||user.firstUse.passwordSet)&&<details>
-        <summary>修改密码</summary>
-        <p>修改后其他设备需要重新登录。{user.firstUse?.hasRecovery?"原恢复码将失效，请重新生成。":""}</p>
-        <input
-          name="password"
-          className="input"
-          type="password"
-          autoComplete="current-password"
-          aria-label="当前密码"
-          placeholder="当前密码"
-        />
-        <input
-          name="newPassword"
-          className="input"
-          type="password"
-          autoComplete="new-password"
-          minLength={8}
-          maxLength={128}
-          aria-label="新密码"
-          placeholder="新密码，至少 8 位"
-        />
-        <input
-          name="confirm"
-          className="input"
-          type="password"
-          autoComplete="new-password"
-          aria-label="确认新密码"
-          placeholder="再输入一次新密码"
-        />
-      </details>}
       <div className="vb-between">
         <button type="button" className="btn btn-secondary" onClick={logout}>
           退出登录
@@ -978,18 +1013,19 @@ export function SettingsStudio({
   settings,
   onSettingsUpdated,
   user,
-  logout, protect, replay, books,
+  logout, protect, passwordChanged, replay, books,
   manage,
   openManage,
   refresh,
 }: PrefProps & {
   user: AuthUserInfo | null;
   logout: () => void;
-  protect:()=>void; replay:()=>void; books:()=>void;
+  passwordChanged:()=>void; protect:()=>void; replay:()=>void; books:()=>void;
   manage: boolean;
   openManage: (v: boolean) => void;
   refresh: () => void;
 }) {
+  const [changing, setChanging] = useState(false);
   const [page, setPage] = useState("学习计划");
   const [adminTab, setAdminTab] = useState<(typeof ADMIN_TABS)[number]["value"]>("usage");
   const admin = user?.canManageModels;
@@ -1058,11 +1094,19 @@ export function SettingsStudio({
             <button className="btn btn-secondary" onClick={books}>切换学习词书</button>
             <button className="btn btn-secondary" onClick={replay}>重新体验引导</button>
           </div>}
-          {page==="个人资料"&&user?.firstUse&&<section className="surface-card vb-settings-card">
-            <h2>账号保护</h2>
-            <p>Verba ID　{user.username}</p>
-            <p>{user.firstUse.passwordSet?"已设置密码":"未设置密码，登录到期后可能无法继续学习"} · {user.firstUse.hasRecovery?"已生成恢复码":"未生成恢复码"}</p>
-            <button className="btn btn-secondary" onClick={protect}>{user.firstUse.passwordSet?"生成恢复码":"设置密码或保存恢复码"}</button>
+          {page==="个人资料"&&user&&<section className="surface-card vb-settings-card">
+            <h2>账号安全</h2>
+            {(!user.firstUse || user.firstUse.passwordSet) && <div className="vb-between">
+              <span>登录密码</span>
+              <button type="button" className="btn btn-secondary" onClick={()=>setChanging(true)}>修改密码</button>
+            </div>}
+            {user.firstUse && <div className="vb-between">
+              <span>{user.firstUse.passwordSet ? (user.firstUse.hasRecovery?"已生成恢复码":"未生成恢复码") : "尚未设置登录密码，请先保护学习进度"}</span>
+              <button type="button" className="btn btn-secondary" onClick={protect}>{user.firstUse.passwordSet?"生成恢复码":"设置密码或保存恢复码"}</button>
+            </div>}
+            <AnimatePresence>
+              {changing && <ChangePassword user={user} close={()=>setChanging(false)} saved={passwordChanged}/>}
+            </AnimatePresence>
           </section>}
           {page === "使用偏好" && <LocalPreferences account={user?.id ?? 0} />}
           {page === "个人资料" && user && <Account user={user} logout={logout} />}

@@ -1,9 +1,12 @@
 "use client";
+import { DetailFold } from "./WordUsage";
 import { coreGloss } from "@/components/TeachingGloss";
 import {preferredIpa} from "@/lib/phonetics";
 import { Phonetic } from "./ui/Phonetic";
 import { useEffect, useState } from "react";
 import { Trash2, Check, BookOpen } from "lucide-react";
+import { memoryTarget, operationId } from "@/lib/manual-memory";
+import type { StudyPlan } from "@/lib/study";
 import { apiFetch } from "@/lib/api";
 import type { VocabWord, Wordbook, DictionaryHit } from "@/lib/types";
 import { VerbaSelect } from "./ui/VerbaSelect";
@@ -98,12 +101,11 @@ export function WordRecord({
       <BookOpen size={17} aria-hidden/>{book.name}{book.id === current?.id && <small>当前词书</small>}
     </div>)}
     {!books.length && <p className="vb-detail-empty">暂未加入词书</p>}
-    {(removable || word.isCustom) && <details>
-      <summary>管理词书</summary>
+    {(removable || word.isCustom) && <DetailFold label="管理词书">
       {removable && <button type="button" className="btn btn-ghost btn-sm" onClick={()=>confirm(true)}>从当前词书移除</button>}
       {word.isCustom && <button type="button" className="btn btn-ghost btn-sm" style={{color:"var(--danger)"}} onClick={()=>confirm(false)}>
         <Trash2 size={14}/>彻底删除自定义词</button>}
-    </details>}
+    </DetailFold>}
   </section>;
 }
 
@@ -171,12 +173,17 @@ export function AddPreview({ query, choose,accent }: { accent:"en-US"|"en-GB"; q
   );
 }
 
-export function BatchTools({ books, ids, done }: { books: Wordbook[]; ids: number[]; done: () => void }) {
+export function BatchTools({ books, ids, words, plan, busy, done }: {
+  books: Wordbook[]; ids: number[]; words: VocabWord[]; plan: StudyPlan; busy: boolean; done: () => void;
+}) {
   const [book, setBook] = useState("");
   const { confirmAction } = useToast();
   const target = books.find((b) => String(b.id) === book);
   function change(action: "mastered" | "fuzzy" | "copy") {
     const copy = action === "copy";
+    const payload = copy ? { action, ids, bookId: target?.id } : {
+      action, targets: words.map(memoryTarget), token: operationId(), day: plan.day, generation: plan.generation,
+    };
     const label = copy ? "加入词书" : action === "mastered" ? "标为已掌握" : "标为待巩固";
     confirmAction({
       tone: "normal",
@@ -190,7 +197,7 @@ export function BatchTools({ books, ids, done }: { books: Wordbook[]; ids: numbe
         const response = await apiFetch("/api/vocab/batch", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ids, action, bookId: target?.id }),
+          body: JSON.stringify(payload),
         });
         const data = await response.json();
         if (!response.ok || !data.ok) throw new ActionError(data.error || "更新失败");
@@ -207,12 +214,12 @@ export function BatchTools({ books, ids, done }: { books: Wordbook[]; ids: numbe
       </strong>
       <button
         className="btn btn-secondary btn-sm"
-        disabled={!ids.length}
+        disabled={busy || !ids.length || ids.length !== words.length}
         onClick={() => change("mastered")}
       >
         已掌握
       </button>
-      <button className="btn btn-secondary btn-sm" disabled={!ids.length} onClick={() => change("fuzzy")}>
+      <button className="btn btn-secondary btn-sm" disabled={busy || !ids.length || ids.length !== words.length} onClick={() => change("fuzzy")}>
         待巩固
       </button>
       <VerbaSelect

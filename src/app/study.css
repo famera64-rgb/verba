@@ -485,7 +485,23 @@
 .spell-next kbd {font:inherit;font-size:11px;color:var(--ink-secondary);border:1px solid var(--border-default);border-radius:5px;padding:0 4px}
 .spell-next span {position:absolute;inset:auto 0 0;height:2px;background:var(--accent-text);transform-origin:left;animation:spell-time linear forwards}
 @keyframes spell-time {from{transform:scaleX(0)}}
-.vb-spell-prefs {display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px;align-items:center;border-top:1px solid var(--border-default);padding-top:16px}
+.vb-spell-prefs {
+  container: spelling / inline-size;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  align-items: end;
+  border-top: 1px solid var(--border-default);
+  padding-top: 16px;
+}
+@container spelling (max-width: 641px) {
+  .vb-spell-prefs > label { grid-column: span 2; }
+}
+@container spelling (max-width: 313px) {
+  .vb-spell-prefs > label { grid-column: 1 / -1; }
+}
+.vb-spell-prefs .vb-inline {min-height:40px}
+.vb-spell-prefs .vb-pref-select > div > button {height:40px}
 .vb-spell-prefs strong,.vb-spell-prefs small {grid-column:1/-1}
 .vb-spell-prefs small {color:var(--ink-secondary)}
 @media (pointer:coarse){.spell-next kbd{display:none}}

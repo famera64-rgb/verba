@@ -157,8 +157,7 @@ a {
 .brand-header {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 9px 13px 30px;
+  padding: 8px 13px 29px;
 }
 
 .nav-list {

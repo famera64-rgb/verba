@@ -164,9 +164,16 @@ async function main() {
       assert(words.length > 0, "No words returned from /api/vocab");
       sampleWordId = words[0].id;
 
-      for (const mastery of ["unfamiliar", "mastered", "new"]) {
-        const upd = await userA.req("PATCH", `/api/vocab/${sampleWordId}`, { mastery });
-        assert(upd.status === 200, `PATCH /api/vocab/${sampleWordId} (${mastery}) failed: ${upd.status} ${upd.text}`);
+      const { day, generation } = (await userA.req("GET", "/api/study")).json;
+      let current = words[0];
+      for (const rating of ["unfamiliar", "mastered", "new"]) {
+        const upd = await userA.req("PATCH", "/api/vocab/" + sampleWordId, {
+          day, generation, rating, token: globalThis.crypto.randomUUID(),
+          word: current.word, createdAt: current.createdAt, revision: current.memoryRevision,
+        });
+        assert(upd.status === 200, "更新失败 " + upd.status);
+        current = upd.json.word;
+        assert(current.status === (rating === "unfamiliar" ? "learning" : rating), "状态未更新");
       }
     });
 

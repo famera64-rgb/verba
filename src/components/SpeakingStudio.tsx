@@ -1,4 +1,5 @@
 "use client";
+import {suggestedLiveWords} from "@/lib/learning-content";
 import { MessageField, WelcomeText } from "./ui/VerbaFields";
 import { useModuleActive, useTaskTarget, useMediaBoundary } from "./TaskProvider";
 import Image from "next/image";
@@ -460,7 +461,7 @@ export function SpeakingStudio({plan,
   }, [fetchSessions]);
 
   const [manualDay,setManualDay]=useState("");
-  const selectedVocabWords=manualDay===plan?.day?customSelection:todayCandidateWords.slice(0,6).map(w=>w.word);
+  const selectedVocabWords=manualDay===plan?.day?customSelection:suggestedLiveWords(todayCandidateWords);
   const setSelectedVocabWords=(v:React.SetStateAction<string[]>)=>{setManualDay(plan?.day??"");saveSelection(typeof v==="function"?v(selectedVocabWords):v)};
   const minVocabCefr = useMemo(() => {
     if (creatorMode !== "vocab") return "A1-A2";

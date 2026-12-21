@@ -167,7 +167,15 @@ try {
   const batch = (action, bookId, ids = [artId]) =>
     request("/api/vocab/batch", a, { action, ids, bookId });
   assert.equal((await batch("copy", otherBook.id)).status, 200);
-  assert.equal((await batch("mastered")).status, 200);
+  const { day:editDay, generation } = await (await request("/api/study", a)).json();
+  const art = (await (await request("/api/vocab/" + artId, a)).json()).word;
+  const mark = {
+    action: "mastered", day:editDay, generation, token:globalThis.crypto.randomUUID(),
+    targets:[{id:artId,word:art.word,createdAt:art.createdAt,revision:art.memoryRevision}],
+  };
+  assert.equal((await request("/api/vocab/batch", a, mark)).status, 200);
+  assert.equal((await request("/api/vocab/batch", a, mark)).status, 200);
+  assert.equal((await request("/api/vocab/batch", a, {...mark, action:"fuzzy"})).status, 409);
   const stats = (await (await request("/api/wordbooks", a)).json()).wordbooks.find(
     (book) => book.id === otherBook.id,
   );
@@ -523,12 +531,22 @@ try {
   assert.equal((await (await request("/api/dashboard", b)).json()).hasConfiguredProvider, true);
   assert.ok(!(await (await request("/api/backup", admin)).text()).includes(mockSecret));
   const previousLogin = await signin("sen");
+  const beforeName = db.prepare("SELECT display_name FROM users WHERE username='sen'").get().display_name;
+  const changedPassword = randomUUID();
   assert.equal(
-    (await put("/api/auth/profile", admin, { displayName: "test", password, newPassword: randomUUID() }))
+    (await put("/api/auth/profile", admin, { password, newPassword: changedPassword }))
       .status,
     200,
   );
+  assert.equal(db.prepare("SELECT display_name FROM users WHERE username='sen'").get().display_name, beforeName);
   assert.equal((await request(adminEndpoint, previousLogin)).status, 401);
+  const relogin = await request("/api/auth/login", "", { username:"sen", password:changedPassword });
+  assert.ok(relogin.ok);
+  const changedSession = relogin.headers.get("set-cookie").split(";")[0];
+  assert.equal((await put("/api/auth/profile", changedSession, {
+    displayName:"test", password:changedPassword, newPassword:randomUUID(),
+  })).status, 200);
+  assert.equal(db.prepare("SELECT display_name FROM users WHERE username='sen'").get().display_name, "test");
   const previous = Date.now() - 120000;
   db.prepare("UPDATE login_sessions SET last_seen=? WHERE user_id=1").run(previous);
   await request("/api/dashboard", a, undefined, { "X-Verba-Passive": "1" });

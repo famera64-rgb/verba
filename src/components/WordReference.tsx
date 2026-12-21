@@ -1,4 +1,5 @@
 "use client";
+import { RelationRow } from "./WordUsage";
 import { narrationVoice } from "@/lib/speaking-presets";
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api";
@@ -50,7 +51,7 @@ export function LookupExample({word,accent,meaning}:{meaning?:string;word:string
   </div>;
 }
 
-export function WordReference({word,accent,content}:{word:VocabWord;accent:"en-US"|"en-GB";content?:Content|null}) {
+export function WordReference({word,accent,rate,content}:{rate:number;word:VocabWord;accent:"en-US"|"en-GB";content?:Content|null}) {
   if(!content)return null;
   const known=new Set([...word.synonyms,...word.collocations].map(v=>v.split("（")[0].trim().toLowerCase()));
   const groups = [
@@ -60,11 +61,11 @@ export function WordReference({word,accent,content}:{word:VocabWord;accent:"en-U
   ].map(g=>({...g,words:g.words.filter(w=>!known.has(w.toLowerCase()))})).filter(g=>g.words.length);
   const showDefinition=content.definition && !word.meaningEn.includes(content.definition);
   if(!showDefinition&&!groups.length)return null;
-  return <section style={{display:"grid",gap:10}}>
-    {showDefinition && <p style={{lineHeight:1.6}}>{content.definition}</p>}
-    {groups.map(g=><div key={g.label} style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}>
-      <small>{g.label}</small>
-      {g.words.map(w=><button key={w} type="button" className="btn btn-secondary btn-sm" onClick={()=>speakEnglish(w,{accent})}>{w}</button>)}
+  return <section className="vb-reference">
+    {showDefinition && <p lang="en" data-word-lookup="true" className="vb-sense-definition">{content.definition}</p>}
+    {groups.map(g=><div key={g.label}>
+      <h4>{g.label}</h4>
+      {g.words.map(w=><RelationRow key={w} word={word} text={w} accent={accent} rate={rate}/>)}
     </div>)}
   </section>;
 }

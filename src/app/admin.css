@@ -105,8 +105,13 @@
   width: 88px;
   text-align: center;
 }
-.beta-limit span:first-child {
+.beta-limit > span:first-child {
   margin-right: auto;
+}
+.beta-limit .beta-unit {
+  width: 2em;
+  text-align: left;
+  white-space: nowrap;
 }
 .beta-user {
   border: 0;

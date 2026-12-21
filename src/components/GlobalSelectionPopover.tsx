@@ -62,6 +62,7 @@ export function GlobalSelectionPopover({
   const [pinned, setPinned] = useState(false);
   const [pos, setPos] = useState({ x: 280, y: 180 });
   const [hoverRect, setHoverRect] = useState<{
+    detail:boolean;
     left: number;
     top: number;
     width: number;
@@ -138,12 +139,15 @@ export function GlobalSelectionPopover({
         while (start < end && (text[start] === "'" || text[start] === "-")) start++;
         while (end > start && (text[end - 1] === "'" || text[end - 1] === "-")) end--;
       }
-      const word = text.slice(start, end);
+      // A highlighted affix may be in a separate text node from the stem.
+      const whole = node.parentElement?.closest("[data-lookup-whole]");
+      const word = whole?.textContent || text.slice(start, end);
       if (!isLookupText(word)) return null;
 
       const range = document.createRange();
       range.setStart(node, start);
       range.setEnd(node, end);
+      if (whole) range.selectNodeContents(whole);
       const rect = range.getBoundingClientRect();
       if (rect.width === 0 && rect.height === 0) return null;
 
@@ -317,6 +321,7 @@ export function GlobalSelectionPopover({
           return;
         }
         const next = {
+          detail: Boolean(targetEl?.closest(".vb-word-detail")),
           left: Math.round(hit.rect.left) - 2,
           top: Math.round(hit.rect.top) - 1,
           width: Math.round(hit.rect.width) + 4,
@@ -324,6 +329,7 @@ export function GlobalSelectionPopover({
         };
         setHoverRect((prev) =>
           prev &&
+          prev.detail === next.detail &&
           prev.left === next.left &&
           prev.top === next.top &&
           prev.width === next.width &&
@@ -501,8 +507,8 @@ export function GlobalSelectionPopover({
             width: hoverRect.width,
             height: hoverRect.height,
             borderRadius: 4,
-            background: "rgba(26, 127, 90, 0.08)",
-            borderBottom: "1.5px dashed rgba(26, 127, 90, 0.55)",
+            background: hoverRect.detail ? "rgba(30, 38, 48, 0.065)" : "rgba(26, 127, 90, 0.08)",
+            borderBottom: hoverRect.detail ? "none" : "1.5px dashed rgba(26, 127, 90, 0.55)",
             pointerEvents: "none",
             zIndex: lookupLayer.hover,
             transition: "left 0.07s ease-out, top 0.07s ease-out, width 0.07s ease-out, height 0.07s ease-out",

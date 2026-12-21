@@ -269,12 +269,19 @@
   align-items: start;
   gap: 18px;
 }
+.vb-settings .vb-inline,
+.vb-quick-settings .vb-inline,
+.vb-pref-select {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.55;
+}
 .vb-pref-select {
   display: flex;
   flex-direction: column;
   gap: 9px;
   align-items: flex-start;
-  font-weight: 650;
 }
 .vb-settings .study-tools,
 .vb-quick-settings .study-tools {
@@ -285,6 +292,47 @@
 .vb-settings .vb-limit,
 .vb-quick-settings .vb-limit {
   align-items: flex-start;
+}
+.vb-review-options {
+  container: review-options / inline-size;
+}
+.vb-review-options .vb-review-limit {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  justify-items: start;
+}
+.vb-review-limit > strong {
+  grid-column: 1 / -1;
+}
+.vb-review-options .vb-segment {
+  min-height: 44px;
+  align-items: center;
+}
+.vb-limit-quantity {
+  transition: opacity 180ms ease, transform 240ms var(--ease-out-expo), visibility 0s;
+}
+.vb-limit-quantity[inert] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 140ms ease, transform 180ms ease, visibility 0s 180ms;
+}
+@container review-options (max-width: 710px) {
+  .vb-review-options > .vb-limit { grid-column: 1 / -1; }
+}
+@container review-options (max-width: 350px) {
+  .vb-review-options .vb-review-limit {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+    transition: grid-template-rows 200ms var(--ease-out-expo);
+  }
+  .vb-review-limit:has(.vb-limit-quantity[inert]) { grid-template-rows: auto auto 0fr; }
+  .vb-limit-quantity { min-height: 0; overflow: clip; overflow-clip-margin: 4px; }
+  .vb-limit-quantity[inert] { transform: translateY(-6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vb-review-options .vb-review-limit { transition: none; }
+  .vb-limit-quantity, .vb-limit-quantity[inert] { transition: none; transform: none; }
 }
 .vb-library > div:first-child,
 .vb-batch,
@@ -535,30 +583,9 @@
     grid-column: 1/-1;
     gap: 8px;
   }
-  .vb-settings .study-tools > div:first-child,
-  .vb-quick-settings .study-tools > div:first-child {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: start;
-  }
-  .vb-settings .study-tools > div:first-child strong,
-  .vb-quick-settings .study-tools > div:first-child strong {
-    grid-column: 1/-1;
-  }
-  .vb-settings .study-tools > div:first-child > *:last-child,
-  .vb-quick-settings .study-tools > div:first-child > *:last-child {
-    max-width: 100%;
-    min-width: 0;
-  }
   .vb-pref-select > * {
     min-width: 0 !important;
     width: 100% !important;
-  }
-}
-@media (max-width: 385px) {
-  .vb-settings .study-tools > div:first-child,
-  .vb-quick-settings .study-tools > div:first-child {
-    display: flex;
   }
 }
 

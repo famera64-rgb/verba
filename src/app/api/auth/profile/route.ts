@@ -15,8 +15,9 @@ export function PUT(req: Request) {
     const user = await getCurrentUser();
     if (!user) return Response.json({ error: "请先登录" }, { status: 401 });
     const name = typeof body?.displayName === "string" ? body.displayName.trim() : "";
-    if(identity(user.id)&&!validHandle(name))return Response.json({error:"用户名需以英文字母开头，限 1–20 位英文字母、数字或下划线"},{status:400});
-    if (!name || name.length > 40)
+    const passwordOnly = !!body?.newPassword && body.displayName === undefined;
+    if(!passwordOnly && identity(user.id)&&!validHandle(name))return Response.json({error:"用户名需以英文字母开头，限 1–20 位英文字母、数字或下划线"},{status:400});
+    if (!passwordOnly && (!name || name.length > 40))
       return Response.json({ error: "昵称需为 1–40 个字符" }, { status: 400 });
     const db = getAuthDb();
     if (body.newPassword) {
@@ -34,8 +35,8 @@ export function PUT(req: Request) {
       const ok = !!row && verifyPassword(body.password, String(row.password_hash));
       recordLogin(user.username, ok);
       if (!ok) return Response.json({ error: "当前密码有误" }, { status: 400 });
-      db.prepare("UPDATE users SET display_name=?,password_hash=? WHERE id=?").run(
-        name,
+      db.prepare("UPDATE users SET display_name=COALESCE(?,display_name),password_hash=? WHERE id=?").run(
+        passwordOnly ? null : name,
         hashPassword(body.newPassword),
         user.id,
       );

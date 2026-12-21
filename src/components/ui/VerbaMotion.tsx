@@ -40,6 +40,8 @@ export function VerbaAnimatedNumber({ value }: { value: number }) {
   );
 }
 
+export const segmentSpring = { type: "spring", stiffness: 540, damping: 34, mass: 0.65 } as const;
+
 export function VerbaSegmented<T extends string>({
   label,
   options,
@@ -93,7 +95,7 @@ export function VerbaSegmented<T extends string>({
               className="vb-segment-thumb"
               layoutId={reduce ? undefined : uid}
               initial={false}
-              transition={{ type: "spring", stiffness: 540, damping: 34, mass: 0.65 }}
+              transition={segmentSpring}
             >
               <span />
             </motion.span>

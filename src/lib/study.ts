@@ -254,10 +254,10 @@ function build(d: Day) {
 export function plan() {
   return build(readDay());
 }
-function restore(id: number, m: ReturnType<typeof memory>) {
+function restore(id: number, m: ReturnType<typeof memory>, revision?: string) {
   getDb()
     .prepare(
-      "UPDATE words SET status=?,ease_factor=?,interval_days=?,repetitions=?,next_review_at=?,last_reviewed_at=?,studied_today_date=? WHERE id=?",
+      "UPDATE words SET status=?,ease_factor=?,interval_days=?,repetitions=?,next_review_at=?,last_reviewed_at=?,studied_today_date=?,memory_revision=coalesce(?,lower(hex(randomblob(16)))) WHERE id=?",
     )
     .run(
       m.status,
@@ -267,6 +267,7 @@ function restore(id: number, m: ReturnType<typeof memory>) {
       m.nextReviewAt ?? null,
       m.lastReviewedAt ?? null,
       m.studiedTodayDate ?? null,
+      revision ?? null,
       id,
     );
 }
@@ -346,6 +347,69 @@ function signature(a: StudyAction) {
 }
 
 export class StudyConflict extends Error {}
+
+export type MemoryTarget = Pick<VocabWord, "id" | "word" | "createdAt"> & { revision: string };
+export type MemoryChange = Pick<StudyPlan, "day" | "generation"> & {
+  token: string;
+  rating: Grade | "new";
+};
+
+// A single edit and a batch use the same comparison, schedule and undo rules.
+// The latest revision doubles as a receipt. A later edit makes old retries stale.
+export function changeMemory(targets: MemoryTarget[], edit: MemoryChange) {
+  if (!Array.isArray(targets) || !targets.length || targets.length > 200 ||
+      targets.some(t => !t || !Number.isSafeInteger(t.id) || t.id < 1 ||
+        typeof t.revision !== "string" || t.revision.length > 100) ||
+      new Set(targets.map(t => t.id)).size !== targets.length ||
+      typeof edit?.token !== "string" || !/^[a-zA-Z0-9_-]{16,100}$/.test(edit.token) ||
+      !["new", "unfamiliar", "fuzzy", "mastered"].includes(edit.rating))
+    throw new StudyConflict("invalid");
+
+  const db = getDb();
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    if (edit.day !== getTodayDateStr() || edit.generation !== generation())
+      throw new StudyConflict("stale");
+    const getWord = db.prepare("SELECT * FROM words WHERE id=?");
+    const stored = db.prepare("SELECT value FROM study_days WHERE day=?").get(edit.day);
+    const day: Day | undefined = stored ? JSON.parse(String(stored.value)) : undefined;
+    const records = new Map(day?.records.map(r => [r.id, r]));
+    const status = edit.rating === "unfamiliar" ? "learning" : edit.rating;
+    let last: string | undefined;
+    for (const target of targets) {
+      const { id } = target;
+      const row = getWord.get(id);
+      if (!row) throw new StudyConflict("missing");
+      const w = mapWordRow(row);
+      if (target.word !== w.word || target.createdAt !== w.createdAt) throw new StudyConflict("stale");
+      const revision = createHash("sha256")
+        .update(JSON.stringify([id, edit.token, edit.rating, target.revision])).digest("base64url");
+      if (w.memoryRevision === revision) continue;
+      if (w.memoryRevision !== target.revision) throw new StudyConflict("stale");
+      if (status === w.status) continue;
+      const record = records.get(id);
+      if (record?.first.errors && !record.retry) throw new StudyConflict("retry");
+      if (record?.first.mode === "cards") delete record.previous;
+      const next = edit.rating === "new"
+        ? { status: "new" as const, intervalDays: 0, repetitions: 0, nextReviewAt: null }
+        : { ...computeSM2(w, edit.rating), lastReviewedAt: new Date().toISOString() };
+      restore(id, { ...memory(w), ...next }, revision);
+      last = revision;
+    }
+    // Manual edits must not start a day or freeze the user's daily goal.
+    if (day && last) {
+      day.version++;
+      day.last = last;
+      db.prepare("UPDATE study_days SET value=? WHERE day=?").run(JSON.stringify(day), edit.day);
+    }
+    const word = targets.length === 1 ? mapWordRow(getWord.get(targets[0].id)!) : undefined;
+    db.exec("COMMIT");
+    return word;
+  } catch (error) {
+    db.exec("ROLLBACK");
+    throw error;
+  }
+}
 
 export function change(a: StudyAction) {
   const db = getDb();

@@ -24,7 +24,7 @@ import { DailyOverview } from "./DailyOverview";
 import { GlobalDictBadge } from "./GlobalDictBadge";
 import dynamic from "next/dynamic";
 
-import Image from "next/image";
+import BrandLogo from "./BrandLogo";
 import { GlobalSelectionPopover } from "./GlobalSelectionPopover";
 
 
@@ -46,6 +46,12 @@ const SettingsStudio = dynamic(() => import("./SettingsStudio").then(m => m.Sett
 const QuickPreferences = dynamic(() => import("./SettingsStudio").then(m => m.QuickPreferences), {loading});
 const SpeakingPreview = dynamic(() => import("./SpeakingPreview").then(m => m.SpeakingPreview), {loading});
 const SpeakingStudio = dynamic(() => import("./SpeakingStudio").then(m => m.SpeakingStudio), {loading});
+const HomeWordDetail = dynamic(() => import("./HomeWordDetail"), {
+  ssr:false,
+  loading:()=> <div className="overlay-backdrop" role="status" aria-label="正在加载单词详情">
+    <div className="drawer-panel shimmer"/>
+  </div>,
+});
 const VocabStudio = dynamic(() => import("./VocabStudio").then(m => m.VocabStudio), {loading});
 const ProductTour = dynamic(() => import("./ProductTour"), { ssr: false });
 type NavTab = "today" | "vocab" | "reading" | "speaking" | "qa" | "settings";
@@ -105,6 +111,8 @@ export function VerbaWorkspace() {
   const [showAuthModal, setShowAuthModal] = useState(false);
 
   // Cross-module handoff states
+  const homeTrigger=React.useRef<HTMLButtonElement|null>(null);
+  const [homeWord,setHomeWord]=useState<VocabWord|null>(null);
   const [inspectWord, setInspectWord] = useState<VocabWord | null>(null);
   const [pendingGenWords, setPendingGenWords] = useState<string[] | null>(null);
   const [pendingSpeakingLaunch, setPendingSpeakingLaunch] = useState<{
@@ -166,6 +174,7 @@ export function VerbaWorkspace() {
   function setActiveTab(activeTab: NavTab) {
     setManage(false);
     setQuickPrefs(null);
+    setHomeWord(null);
     selectTab(activeTab);
     setVisitedTabs((prev) => {
       if (prev.has(activeTab)) return prev;
@@ -339,7 +348,7 @@ export function VerbaWorkspace() {
           {/* Desktop Persistent Sidebar */}
           <aside className="sidebar" aria-label="主导航">
             <button type="button" className="brand-header" aria-label="Verba 首页" onClick={() => setActiveTab("today")}>
-              <Image src="/brand/wordmark.svg" alt="Verba" width={122} height={32} unoptimized />
+              <BrandLogo />
             </button>
 
             <button
@@ -567,7 +576,8 @@ export function VerbaWorkspace() {
                   onSpeaking={() => setActiveTab("speaking")}
                   onGenerateTodayArticle={handleGenerateTodayArticle}
                   onLive={openLive}
-                  onInspectWord={handleInspectWord}
+                  rate={speechRate}
+                  onInspectWord={(word,trigger)=>{homeTrigger.current=trigger;setHomeWord(word)}}
                 />
               </div>
             )}
@@ -660,6 +670,7 @@ export function VerbaWorkspace() {
 
             {activeTab === "settings" && settings && (
               <SettingsStudio
+                passwordChanged={()=>setAuthUser(old=>old?.firstUse?{...old,firstUse:{...old.firstUse,hasRecovery:false}}:old)}
                 protect={()=>protect("reminder")}
                 replay={()=>{setTourRun(n=>n+1);setTourDone(false);setActiveTab("today")}}
                 books={()=>{setVocabLaunch("books");setActiveTab("vocab")}}
@@ -714,6 +725,17 @@ export function VerbaWorkspace() {
               hasTask={!!(dashboard.plan.queue.learn.length || dashboard.plan.queue.review.length || dashboard.plan.retry.length)}
               hasArticle={!!dashboard.latestArticle} />
           )}
+          <AnimatePresence onExitComplete={()=>{
+            if(document.activeElement===document.body)homeTrigger.current?.focus({preventScroll:true});
+          }}>
+            {homeWord && dashboard && activeTab==="today" && (
+              <HomeWordDetail key={dashboard.plan.day+"-"+homeWord.id}
+                initial={homeWord} plan={dashboard.plan} book={dashboard.activeWordbook??null}
+                level={settings?.englishLevel} accent={accent} rate={speechRate}
+                pending={sync.items.length>0} close={()=>setHomeWord(null)}
+                refresh={()=>void refreshDashboard()}/>
+            )}
+          </AnimatePresence>
           <GlobalDictBadge
             key={authUser?.id ?? 0}
             account={authUser?.id ?? 0}

@@ -36,7 +36,7 @@ export async function POST(req: Request) {
       return reply(result,start);
     } catch (error) {
       if (error instanceof StudyConflict)
-        return reply({ error: "学习计划已变化，请核对进度后继续", plan: plan() },start,409);
+        return reply({ error: a.op === "undo" ? "进度已变化，未撤回。请核对最新记录" : "学习计划已变化，请核对进度后继续", plan: plan() },start,409);
       // An uncertain outcome must be retried under the original token.
       return reply({error:"暂时无法确认保存"},start,503);
     }

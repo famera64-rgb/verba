@@ -1,3 +1,5 @@
+import { publicExamples } from "@/lib/learning-index";
+import { readingLines } from "@/lib/reading-text";
 import { initZone, plan } from "@/lib/study";
 import { withUserDb } from "@/lib/auth";
 import { NextResponse } from "next/server";
@@ -58,6 +60,7 @@ export async function GET(req: Request) {
           words: Number(row?.words_reviewed ?? 0),
           speaking: Number(row?.speaking_turns ?? 0),
           sentences: Number(row?.sentences_analyzed ?? 0),
+          articles: Number(row?.articles_read ?? 0),
         });
       }
 
@@ -88,6 +91,30 @@ export async function GET(req: Request) {
         }
       }
 
+      const todayTargetWords=daily.candidates.slice(0,8);
+      const latestArticle=latestArticleRow ? mapArticleRow(latestArticleRow) : null;
+      let homeExample:DashboardData["homeExample"];
+      if(latestArticle && Array.isArray(latestArticle.targetWords)){
+        const targets=new Set(latestArticle.targetWords.filter(w=>typeof w==="string").map(w=>w.toLowerCase()));
+        const related=todayTargetWords.filter(w=>targets.has(w.word.toLowerCase()));
+        if(related.length){
+          const lines=readingLines(latestArticle.content,latestArticle.translation).flat();
+          for(const {word} of related){
+            const match=lines.find(line=>line.en.length<=125 &&
+              line.en.toLowerCase().split(/[^a-z'-]+/).includes(word.toLowerCase()));
+            if(match){homeExample={word,en:match.en,articleId:latestArticle.id};break}
+          }
+        }
+      }
+      if(!homeExample){
+        for(const {word} of todayTargetWords){
+          const example=publicExamples(word).find(row=>String(row.en).length<=125);
+          if(example){
+            homeExample={word,en:String(example.en),senseId:String(example.senseId)};
+            break;
+          }
+        }
+      }
       const payload: DashboardData = {
         today,
         plan: daily,
@@ -96,8 +123,7 @@ export async function GET(req: Request) {
         dueReviewCount: daily.dueCount,
         totalWords,
         masteredWords,
-        todayTargetWords: daily.candidates.slice(0, 8),
-        latestArticle: latestArticleRow ? mapArticleRow(latestArticleRow) : null,
+        todayTargetWords, homeExample, latestArticle,
         recentArticlesCount,
         bookmarkedSentencesCount,
         todaySpeakingTurns: Number(todayLog?.speaking_turns ?? 0),

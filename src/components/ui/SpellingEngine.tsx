@@ -1,5 +1,6 @@
 "use client";
 
+import { ignoresStudyKey } from "@/lib/study-keys";
 import React, { useCallback, useEffect, useEffectEvent, useState } from "react";
 import { SpellingLetters } from "./SpellingFeedback";
 import { motion } from "framer-motion";
@@ -67,9 +68,7 @@ export function SpellingEngine({
     if (!active) return;
 
     const onKeyDown = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement)?.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.isComposing) return;
+      if (ignoresStudyKey(e)) return;
 
       if (e.key === "Escape") {
         e.preventDefault();

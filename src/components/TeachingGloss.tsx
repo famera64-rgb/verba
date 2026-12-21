@@ -17,6 +17,29 @@ export function coreGloss(entry: Entry) {
   return lookup(entry)?.[1] ?? entry.meaningZh ?? "";
 }
 
+// The full drawer shows core and supplementary teaching glosses together.
+// Keep private wording intact and separate parts of speech even when translations coincide.
+export function detailGloss(entry: Entry & { partOfSpeech: string }) {
+  const row = lookup(entry);
+  const lines = new Map<string, string[]>();
+  const sections = row ? row.slice(1, 3) : [entry.meaningZh];
+  for (const section of sections) {
+    let pos = entry.partOfSpeech.replace(/\.$/, "");
+    for (const part of section?.split("；") ?? []) {
+      const value = part.trim();
+      if (!value) continue;
+      const prefix = value.match(/^([a-z]+(?:\.\/[a-z]+)*)\.\s*/i);
+      if (prefix) pos = prefix[1];
+      else if (row && /^[a-z]+(?: [a-z]+)+\s+[\u4e00-\u9fff]/i.test(value)) pos = "phr";
+      const gloss = value.slice(prefix?.[0].length ?? 0);
+      const group = lines.get(pos) ?? [];
+      if (gloss && !group.includes(gloss)) group.push(gloss);
+      if (group.length) lines.set(pos, group);
+    }
+  }
+  return Array.from(lines, ([pos, meanings]) => ({ pos, meanings }));
+}
+
 export function matchesGloss(entry: Entry, query: string) {
   const row = lookup(entry);
   return row ? row.some(text => text.includes(query)) : !!entry.meaningZh?.includes(query);

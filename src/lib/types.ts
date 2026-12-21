@@ -58,6 +58,7 @@ export interface VocabWord {
   nextReviewAt: string | null;
   lastReviewedAt: string | null;
   studiedTodayDate: string | null;
+  memoryRevision?: string;
   isCustom: boolean;
   createdAt: string;
 }
@@ -313,6 +314,7 @@ export interface DashboardData {
   totalWords: number;
   masteredWords: number;
   todayTargetWords: VocabWord[];
+  homeExample?: { word:string; en:string; articleId?:number; senseId?:string };
   latestArticle: Article | null;
   recentArticlesCount: number;
   bookmarkedSentencesCount: number;
@@ -329,5 +331,6 @@ export interface DashboardData {
     words: number;
     speaking: number;
     sentences: number;
+    articles: number;
   }>;
 }

@@ -231,7 +231,7 @@ function Limit({
               value && value > 0 ? value : base && base > 0 ? base : 1
             }
           />
-          {unit}
+          <span className="beta-unit">{unit}</span>
         </label>
       ) : (
         <input

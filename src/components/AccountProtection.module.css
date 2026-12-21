@@ -8,3 +8,10 @@
 .panel code{display:block;overflow-wrap:anywhere;padding:14px;background:#e9f7f0;border-radius:14px;font-size:17px;user-select:all}
 .panel div{display:flex}
 .panel [role=alert]{color:#ad4323}
+.panel .secret {display:block;position:relative}
+.panel .secret input {padding-right:44px}
+.panel .secret button {position:absolute;right:5px;top:50%;transform:translateY(-50%);width:32px;height:32px;margin:0;color:var(--ink-secondary)}
+.panel .actions {justify-content:flex-end;gap:10px}
+.panel .actions button {width:auto}
+.panel fieldset {border:0;padding:0;margin:12px 0;min-width:0}
+.panel fieldset label {margin:0}

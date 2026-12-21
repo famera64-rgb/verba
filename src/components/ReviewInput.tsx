@@ -19,6 +19,7 @@ export function ReviewInput({
   repeats,
   gap,
   finish,
+  skip,
   prompt=true,
   busy = false,
 }: {
@@ -28,12 +29,14 @@ export function ReviewInput({
   accent: "en-GB" | "en-US";
   repeats: number;
   gap: number;
+  skip: () => void;
   finish: (a: Attempt) => void;
   prompt?:boolean;
   busy?: boolean;
 }) {
   const [s, set] = useState(empty),
     [play, replay] = useState(0);
+  const [audioFailed, setAudioFailed] = useState(false);
   const [saving, mark] = useState(false);
   const [miss, setMiss] = useState(-1);
   const input = useRef<HTMLInputElement>(null);
@@ -58,6 +61,7 @@ export function ReviewInput({
       if (document.hidden || !alive) return;
       speakEnglish(answer, {
         accent,
+        onError: () => { if (alive) setAudioFailed(true); },
         onEnd: () => {
           if (alive && --left > 0) timer = setTimeout(say, gap * 1000);
         },
@@ -105,10 +109,17 @@ export function ReviewInput({
         layout
         type="button"
         className="btn btn-secondary"
-        onClick={() => replay((v) => v + 1)}
+        onClick={() => { setAudioFailed(false); replay(v => v + 1); }}
       >
-        <Volume2 size={18} /> 再听一遍
+        <Volume2 size={18} /> {audioFailed ? "重新播放" : "再听一遍"}
       </motion.button>
+      {audioFailed && !done && (
+        <motion.div key="audio-error" layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} role="status">
+          暂时无法播放
+          <button className="btn btn-ghost btn-sm" type="button" disabled={busy || saving}
+            onClick={e => { e.stopPropagation(); if (e.detail < 2) skip(); }}>暂跳此词</button>
+        </motion.div>
+      )}
       <AnimatePresence>
         {s.hint === 2 && (
           <motion.div

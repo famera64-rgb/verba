@@ -36,7 +36,6 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: "Verba · 在语境中学英语",
-  icons: { icon: { url: "/brand/v.svg", type: "image/svg+xml" } },
   description: "让同一批词贯穿记忆、阅读和口语练习，把读得懂的词变成自己说得出的话。",
 };
 

@@ -29,3 +29,8 @@ export function orderedExamples(examples:PublicExample[], level?:Level|null) {
   const sorted = Array.from(groups.values(), group => group.sort((a,b)=>distance(a)-distance(b)));
   return [...sorted.map(group=>group[0]), ...sorted.flatMap(group=>group.slice(1))];
 }
+
+// Both entry points show the same initial Live selection. The learner can edit it before starting.
+export function suggestedLiveWords(words:readonly {word:string}[]){
+  return words.slice(0,6).map(w=>w.word);
+}

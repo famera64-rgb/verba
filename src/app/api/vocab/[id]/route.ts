@@ -1,6 +1,7 @@
 import { withUserDb } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
-import { computeSM2, getDb, getStudyZone, getTodayDateStr, incrementDailyLog, mapWordRow } from "@/lib/db";
+import { changeMemory, StudyConflict, type MemoryChange, type MemoryTarget } from "@/lib/study";
+import { getDb, getStudyZone, mapWordRow } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
@@ -31,105 +32,22 @@ export async function GET(_req: NextRequest, context: { params: Promise<{ id: st
 
 export async function PATCH(req: NextRequest, context: { params: Promise<{ id: string }> }) {
   return withUserDb(async () => {
+    const id = Number((await context.params).id);
+    const edit: MemoryChange & MemoryTarget = await req.json().catch(() => null);
     try {
-      const { id } = await context.params;
-      const body = (await req.json()) as {
-        rating?: "unfamiliar" | "fuzzy" | "mastered";
-        resetToNew?: boolean;
-        markToday?: boolean;
-        skipTodayMark?: boolean;
-      };
-
-      const db = getDb();
-      const row = db.prepare("SELECT * FROM words WHERE id = ?").get(Number(id)) as
-        Record<string, unknown> | undefined;
-
-      if (!row) {
-        return NextResponse.json({ error: "单词不存在" }, { status: 404 });
+      return NextResponse.json({ word: changeMemory([{ ...edit, id }], edit) });
+    } catch (e) {
+      if (!(e instanceof StudyConflict)) {
+        return NextResponse.json({ error: "暂时无法确认保存" }, { status: 503 });
       }
-
-      const current = mapWordRow(row);
-      const today = getTodayDateStr();
-      const nowIso = new Date().toISOString();
-
-      if (body.resetToNew) {
-        db.prepare(
-          `UPDATE words SET
-          status = 'new',
-          interval_days = 0,
-          repetitions = 0,
-          next_review_at = NULL
-         WHERE id = ?`,
-        ).run(current.id);
-      } else if (body.rating) {
-        const next = computeSM2(
-          {
-            easeFactor: current.easeFactor,
-            intervalDays: current.intervalDays,
-            repetitions: current.repetitions,
-          },
-          body.rating,
-        );
-
-        if (body.skipTodayMark) {
-          db.prepare(
-            `UPDATE words SET
-            status = ?,
-            ease_factor = ?,
-            interval_days = ?,
-            repetitions = ?,
-            next_review_at = ?,
-            last_reviewed_at = ?
-           WHERE id = ?`,
-          ).run(
-            next.status,
-            next.easeFactor,
-            next.intervalDays,
-            next.repetitions,
-            next.nextReviewAt,
-            nowIso,
-            current.id,
-          );
-        } else {
-          db.prepare(
-            `UPDATE words SET
-            status = ?,
-            ease_factor = ?,
-            interval_days = ?,
-            repetitions = ?,
-            next_review_at = ?,
-            last_reviewed_at = ?,
-            studied_today_date = ?
-           WHERE id = ?`,
-          ).run(
-            next.status,
-            next.easeFactor,
-            next.intervalDays,
-            next.repetitions,
-            next.nextReviewAt,
-            nowIso,
-            today,
-            current.id,
-          );
-          incrementDailyLog("words_reviewed", 1);
-        }
-      } else if (body.markToday) {
-        db.prepare("UPDATE words SET studied_today_date = ?, last_reviewed_at = ? WHERE id = ?").run(
-          today,
-          nowIso,
-          current.id,
-        );
-      }
-
-      const updated = db.prepare("SELECT * FROM words WHERE id = ?").get(current.id) as Record<
-        string,
-        unknown
-      >;
-
-      return NextResponse.json({ word: mapWordRow(updated) });
-    } catch (err) {
-      console.error("PATCH /api/vocab/[id] error:", err);
-      return NextResponse.json({ error: "更新单词进度失败" }, { status: 500 });
+      if (e.message === "invalid")
+        return NextResponse.json({ error: "请求无效，请刷新页面后重试" }, { status: 400 });
+      const row = getDb().prepare("SELECT * FROM words WHERE id=?").get(id);
+      if (!row) return NextResponse.json({ error: "单词已移除" }, { status: 404 });
+      return NextResponse.json({
+        word: mapWordRow(row),
+        error: e.message === "retry" ? "请先完成今天的错词复练" : "学习状态已变化，请核对后再操作",
+      }, { status: 409 });
     }
   });
 }

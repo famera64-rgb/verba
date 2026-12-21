@@ -179,7 +179,10 @@ export async function POST(req: NextRequest) {
                   ")",
               );
               for (const row of body[table] as Record<string, unknown>[]) {
-                if(table==="words")readExamples(String(row.examples_json??"[]"));
+                if (table === "words") {
+                  readExamples(String(row.examples_json ?? "[]"));
+                  row.memory_revision = ""; // Older exports have no revision. Rotate after restore.
+                }
                 if (
                   links &&
                   table === "speaking_messages" &&
@@ -255,6 +258,7 @@ export async function POST(req: NextRequest) {
             }
             // Offline submissions from before a replacement must not edit the restored day.
             db.exec("INSERT OR REPLACE INTO settings(key,value) VALUES('study_generation',lower(hex(randomblob(16))))");
+            db.exec("UPDATE words SET memory_revision=lower(hex(randomblob(16)))");
             importedWords = body.words.length;
             if (clips && !preview) for (const clip of clips) clip.write();
           } else if (body.version !== undefined && body.version !== 1) throw Error("Invalid version");
@@ -273,6 +277,7 @@ export async function POST(req: NextRequest) {
           repetitions = excluded.repetitions,
           next_review_at = excluded.next_review_at,
           last_reviewed_at = excluded.last_reviewed_at,
+          memory_revision = lower(hex(randomblob(16))),
           studied_today_date = COALESCE(excluded.studied_today_date, words.studied_today_date)
       `);
 

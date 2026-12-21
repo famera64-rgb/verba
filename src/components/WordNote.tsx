@@ -1,7 +1,7 @@
 "use client";
 import {isDottedHeadword} from "@/lib/word-match";
 import {useEffect,useRef,useState} from "react";
-import {NotebookPen} from "lucide-react";
+import {NotebookPen,PenLine} from "lucide-react";
 import {apiFetch,accountId} from "@/lib/api";
 import {useToast} from "./ToastProvider";
 
@@ -49,13 +49,13 @@ async function flush(key:string,d:Draft,owner:number,fail:()=>void){
   }
 }
 
-export function WordNote({word,quote=""}:{word:string;quote?:string}){
+export function WordNote({word,quote="",detail=false}:{word:string;quote?:string;detail?:boolean}){
   const normalized=word.trim().toLowerCase().replaceAll("’","'").replace(/\s+/g," ");
   if(normalized.length>120 || (!isDottedHeadword(normalized) && !/^[a-z]+(?:[' -][a-z]+)*$/.test(normalized)))return null;
-  return <Editor key={normalized} word={normalized} quote={quote.trim().slice(0,500)}/>;
+  return <Editor detail={detail} key={normalized} word={normalized} quote={quote.trim().slice(0,500)}/>;
 }
 
-function Editor({word,quote}:{word:string;quote:string}){
+function Editor({word,quote,detail}:{word:string;quote:string;detail:boolean}){
   const {pushToast}=useToast();
   const [editing,setEditing]=useState(false);
   const [saved,setSaved]=useState(false);
@@ -151,13 +151,15 @@ function Editor({word,quote}:{word:string;quote:string}){
   const has=!!(note.body||note.quote);
   const current=draft?.conflict;
   const show=editing||!!current||!!draft?.error;
-  return <div className="vb-word-note" data-private-note="true"
+  const titled=detail&&(show||has);
+  return <div className="vb-word-note" data-detail-note={titled||undefined} data-private-note="true"
     onPointerDown={e=>e.stopPropagation()} onMouseDown={e=>e.stopPropagation()} onClick={e=>e.stopPropagation()} onKeyDown={e=>{if(e.key!=="Tab")e.stopPropagation()}}>
     <div className="vb-note-actions">
+      {titled&&<strong><NotebookPen size={16}/>我的笔记{note.word!==word?" · "+note.word:""}</strong>}
       <button type="button" className="btn btn-ghost btn-sm" aria-expanded={show} onClick={()=>{
         setSaved(false);
         setEditing(!show);
-      }}><NotebookPen size={14}/>{show?"收起":has?"编辑笔记":"添加笔记"}{note.word!==word?" · "+note.word:""}</button>
+      }}>{titled?<PenLine size={14}/>:<NotebookPen size={14}/>}{show?"收起":has?(titled?"编辑":"编辑笔记"):"添加笔记"}{!titled&&note.word!==word?" · "+note.word:""}</button>
       {quote&&!note.quote&&!draft?.pending&&<button type="button" className="btn btn-ghost btn-sm" onClick={()=>{change({quote});setEditing(true)}}>引用当前句</button>}
       <small role="status">{current?"其他设备已修改":draft?.error||(draft?.pending?"保存中…":draft?.dirty?"未保存":saved?"已保存":"")}</small>
       {undo&&!has&&<button className="btn btn-ghost btn-sm" type="button" onClick={()=>{change({body:undo.body,quote:undo.quote},true);setUndo(undefined)}}>撤销删除</button>}
