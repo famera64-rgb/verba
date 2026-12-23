@@ -31,7 +31,7 @@ export const DB_DIR = process.env.VERBA_DATA_DIR || path.join(process.cwd(), "da
 const DB_PATH = path.join(DB_DIR, "verba.db");
 const USERS_DB_DIR = path.join(DB_DIR, "users");
 
-const SCHEMA_VERSION = 15;
+const SCHEMA_VERSION = 16;
 
 declare global {
   var __verbaDb: DatabaseSync | undefined;
@@ -132,6 +132,16 @@ function initSchema(db: DatabaseSync) {
     CREATE UNIQUE INDEX IF NOT EXISTS one_active_task
       ON background_tasks(scope) WHERE state='running';
     CREATE TABLE IF NOT EXISTS study_days(day TEXT PRIMARY KEY, value TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS grammar_progress(
+      point TEXT PRIMARY KEY, version INTEGER NOT NULL, step INTEGER NOT NULL,
+      stage INTEGER NOT NULL, due INTEGER, revision TEXT NOT NULL, updated INTEGER NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS grammar_attempts(
+      id TEXT PRIMARY KEY, point TEXT NOT NULL REFERENCES grammar_progress(point) ON DELETE CASCADE,
+      version INTEGER NOT NULL, step INTEGER NOT NULL, hint INTEGER NOT NULL,
+      first_choice INTEGER, final_choice INTEGER, answered INTEGER,
+      UNIQUE(point, version, step)
+    );
     CREATE TABLE IF NOT EXISTS word_notes(
       word TEXT PRIMARY KEY, body TEXT NOT NULL, quote TEXT NOT NULL,
       revision TEXT NOT NULL, updated_at TEXT NOT NULL
@@ -484,7 +494,7 @@ export function getDb(): DatabaseSync {
   const cached = global.__verbaUserDbs.get(uid);
   if (cached) {
     if (!noteSchemaReady.has(cached)) {
-      if (!cached.prepare("SELECT 1 FROM sqlite_master WHERE name='word_notes'").get()) initSchema(cached);
+      if (cached.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('word_notes','grammar_progress','grammar_attempts')").all().length!==3) initSchema(cached);
       noteSchemaReady.add(cached);
     }
     return cached;

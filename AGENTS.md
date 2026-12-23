@@ -29,3 +29,6 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## 设计交接
 界面变更前阅读 [统一设计规范](DESIGN_RULES.md)，按其中的维护流程原位整理，遇到特色组件先向用户确认。
+
+## 语音合成费用
+每次调用 TTS 生成音频后，在最终回复中说明本次预估费用（人民币），包含试音、补录和重生成。优先按服务返回的计费用量和对应地区的模型单价估算，区分估算和实际账单。仅重听或复用已有录音时说明新增合成费用为 0 元。

@@ -1,0 +1,62 @@
+{
+  "lesson": {
+    "file": "classroom.mp3",
+    "teacher": "Maia",
+    "reader": "Jennifer",
+    "starts": {
+      "title": 0,
+      "invite": 2.836,
+      "listen": 4.556,
+      "first": 8.852,
+      "firstZh": 10.439,
+      "second": 12.505,
+      "secondZh": 14.357,
+      "refer": 16.593,
+      "notice": 20.341,
+      "girl": 21.911,
+      "question": 24.261,
+      "replace": 27.261,
+      "move": 30.491,
+      "listenAgain": 32.991,
+      "joined": 34.375,
+      "joinedZh": 36.858,
+      "focus": 39.608,
+      "explain": 43.438,
+      "rule": 45.318,
+      "try": 47.522,
+      "hide": 49.432,
+      "check": 51.862,
+      "main": 55.39,
+      "answer": 57.147,
+      "meaning": 58.537,
+      "detail": 62.177,
+      "restore": 64.227,
+      "whole": 67.011,
+      "turn": 69.744,
+      "task": 71.444
+    },
+    "seconds": 74.272
+  },
+  "en-US": {
+    "voice": "Jennifer",
+    "examples": {
+      "The woman who lives next door is a doctor.": "en-US-1.mp3",
+      "The price of the tickets that we bought went up.": "en-US-2.mp3",
+      "The nurse I thanked smiled.": "en-US-3.mp3",
+      "The measures that the government introduced last year have significantly reduced pollution.": "en-US-4.mp3",
+      "The writer who called me lives nearby.": "en-US-5.mp3",
+      "The writer who I called lives nearby.": "en-US-6.mp3"
+    }
+  },
+  "en-GB": {
+    "voice": "en-GB-SoniaNeural",
+    "examples": {
+      "The woman who lives next door is a doctor.": "en-GB-1.mp3",
+      "The price of the tickets that we bought went up.": "en-GB-2.mp3",
+      "The nurse I thanked smiled.": "en-GB-3.mp3",
+      "The measures that the government introduced last year have significantly reduced pollution.": "en-GB-4.mp3",
+      "The writer who called me lives nearby.": "en-GB-5.mp3",
+      "The writer who I called lives nearby.": "en-GB-6.mp3"
+    }
+  }
+}

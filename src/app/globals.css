@@ -366,11 +366,12 @@ a {
   }
 
   .mobile-nav-item {
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 3px;
-    padding: 7px 10px;
+    padding: 7px 0;
     border-radius: 14px;
     font-size: 11px;
     font-weight: 600;

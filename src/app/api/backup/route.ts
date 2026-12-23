@@ -1,6 +1,7 @@
 import { readExamples } from "@/lib/word-examples";
 import { validProfile } from "@/lib/learning-profile";
 import { restoreNotes } from "@/lib/word-notes";
+import { exportGrammar, restoreGrammar } from "@/lib/grammar/engine";
 import { pack, readBackup, jsonLimit, zipLimit } from "@/lib/portable-backup";
 import { RecordingError, cleanupRecordings, restorableRecordings } from "@/lib/recordings";
 import { withUserDb } from "@/lib/auth";
@@ -57,6 +58,7 @@ export async function GET(req: NextRequest) {
           },
           zone: db.prepare("SELECT value FROM settings WHERE key='study_zone'").get()?.value,
           study_days: db.prepare("SELECT * FROM study_days").all(),
+          grammar: exportGrammar(db),
           wordbooks: db.prepare("SELECT * FROM wordbooks").all(),
           wordbook_words: db.prepare("SELECT * FROM wordbook_words").all(),
           qa_history: db.prepare("SELECT * FROM qa_history").all(),
@@ -144,6 +146,7 @@ export async function POST(req: NextRequest) {
           }
           if (body.version === 2) {
             if ("word_notes" in body) restoreNotes(db,body.word_notes);
+            if ("grammar" in body) restoreGrammar(db,body.grammar);
             const tables = [
               "words",
               "wordbooks",

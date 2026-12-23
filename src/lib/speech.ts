@@ -353,6 +353,15 @@ export function resumeSpeaking() {
   }
 }
 
+// Let a seekable lesson recording share the same audio focus as dictionary playback.
+export function claimSpeechFocus(interrupt: () => void) {
+  stopSpeaking();
+  onInterrupted = interrupt;
+  return () => {
+    if (onInterrupted === interrupt) onInterrupted = undefined;
+  };
+}
+
 export function stopSpeaking() {
   playSeq += 1;
   const interrupted = onInterrupted;

@@ -64,6 +64,93 @@ try {
       }
     });
   });
+  {
+    const endpoint = "grammar/course";
+    const get = () => request(endpoint+"?id=F04");
+    const act = (v,op,choice,status=200) => request(endpoint,{
+      id:v.id,version:v.version,revision:v.revision,generation:v.generation,op,choice
+    },status);
+    const before = await request("backup");
+    const old = structuredClone(before);
+    delete old.grammar;
+    const start = await get();
+    assert.equal(start.question.feedback,null);
+    const wrong = await act(start,"answer",0);
+    assert.equal(wrong.question.first,0);
+    assert.ok(wrong.question.hint);
+    await act(start,"answer",1,409);
+    const saved = await request("backup");
+    await request("backup",old);
+    assert.equal((await get()).question.first,0);
+    await request("backup",saved);
+    await act(wrong,"answer",1,409);
+    let v = await act(await get(),"answer",1);
+    assert.equal(v.question.feedback.independent,false);
+    v = await act(v,"next");
+    v = await act(v,"hint");
+    v = await act(v,"answer",0);
+    assert.equal(v.question.feedback.independent,false);
+    v = await act(v,"next");
+    v = await act(v,"answer",1);
+    assert.equal(v.complete,true);
+    v = await act(v,"next");
+    assert.equal(v.review.length,3);
+    assert.equal(v.question,null);
+    await act(v,"answer",0,409);
+    const completed = await request("backup");
+    assert.equal(completed.grammar.attempts.length,3);
+    await request("backup",completed);
+    assert.equal((await get()).complete,true);
+    completed.grammar.attempts[0].first_choice=999;
+    await request("backup",completed,400);
+    assert.equal((await get()).step,3);
+    const legacy=await request("backup");
+    legacy.grammar.version=1;
+    await request("backup",legacy);
+    assert.equal((await get()).review.length,3);
+    await request("backup",await request("backup"));
+    assert.equal((await get()).complete,true);
+    await request("backup",before);
+    assert.equal((await get()).step,0);
+    const unit=()=>request(endpoint+"?id=relative-clauses");
+    const first=await unit();
+    v=await act(first,"advance");
+    assert.equal(v.step,1);
+    await act(first,"skip",undefined,409);
+    await request("backup",await request("backup"));
+    assert.equal((await unit()).step,1);
+    v=await act(await unit(),"skip");
+    const answers=["engineer","that Dad made","who","The teacher I met yesterday teaches physics.","不能","it","you found","宾语","risen","that researchers presented last week"];
+    const intro=v.step;
+    v=await act(v,"jump",intro+9);
+    v=await act(v,"answer",v.question.options.indexOf(answers[9]));
+    assert.equal(v.complete,false);
+    await act(v,"summary",undefined,409);
+    await act(v,"jump",intro+10,409);
+    v=await act(v,"next");
+    assert.equal(v.step,intro);
+    v=await act(v,"next");
+    v=await act(v,"hint");
+    v=await act(v,"jump",intro);
+    await request("backup",await request("backup"));
+    v=await unit();
+    assert.ok(v.items[0].visited&&!v.items[0].done&&v.items[1].helped&&v.items[9].done);
+    for(const [i,a] of answers.slice(0,9).entries()){
+      if(i===1)assert.ok(v.question.hint);
+      const choice=v.question.options.indexOf(a);
+      assert.ok(choice>=0);
+      v=await act(v,"answer",choice);
+      assert.equal(v.question.feedback.independent,i!==1);
+      v=await act(v,"next");
+    }
+    assert.deepEqual(v.helpedSteps,[1]);
+    assert.equal(v.complete,true);
+    assert.equal(v.review.length,10);
+    await request("backup",await request("backup"));
+    assert.equal((await unit()).review.length,10);
+    await request("backup",before);
+    console.log("PASS · 语法首答、提示、续学、过期写入、跳题、统一结算和备份兼容");
+  }
   async function alignedGloss(word, zh, en, pos) {
     const {entry} = await request("vocab/lookup", {word});
     const {entries} = await request("dict/search?q="+word);

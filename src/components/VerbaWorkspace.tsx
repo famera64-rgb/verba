@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   BookOpen,
+  BookText,
   AudioLines,
   House,
   Layers,
@@ -54,7 +55,8 @@ const HomeWordDetail = dynamic(() => import("./HomeWordDetail"), {
 });
 const VocabStudio = dynamic(() => import("./VocabStudio").then(m => m.VocabStudio), {loading});
 const ProductTour = dynamic(() => import("./ProductTour"), { ssr: false });
-type NavTab = "today" | "vocab" | "reading" | "speaking" | "qa" | "settings";
+const GrammarStudio = dynamic(() => import("./GrammarStudio"), {loading});
+type NavTab = "today" | "vocab" | "grammar" | "reading" | "speaking" | "qa" | "settings";
 
 const NAV_ITEMS: Array<{
   id: NavTab;
@@ -64,6 +66,8 @@ const NAV_ITEMS: Array<{
 }> = [
   { id: "today", label: "首页", shortLabel: "首页", icon: House },
   { id: "vocab", label: "单词", shortLabel: "单词", icon: Layers },
+  ...(process.env.NODE_ENV==="development" || process.env.NEXT_PUBLIC_VERBA_GRAMMAR==="true"
+    ? [{ id: "grammar" as const, label: "语法", shortLabel: "语法", icon: BookText }] : []),
   { id: "reading", label: "阅读", shortLabel: "阅读", icon: BookOpen },
   { id: "speaking", label: "口语", shortLabel: "口语", icon: Mic },
   { id: "qa", label: "问答", shortLabel: "问答", icon: MessageSquareText },
@@ -608,6 +612,7 @@ export function VerbaWorkspace() {
               </div>
             )}
 
+            {activeTab==="grammar" && <GrammarStudio key={authUser?.id ?? "local"} accent={accent} />}
             {visitedTabs.has("reading") && (
               <div
                 style={{

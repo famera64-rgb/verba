@@ -1,0 +1,62 @@
+.opening {max-width:780px;margin:auto;position:relative}
+.board {display:grid;align-items:center;min-height:clamp(290px,45vh,485px);padding-inline:10px}
+.cover em {font:italic clamp(22px,2.2vw,30px)/1.5 var(--font-reading);color:var(--green)}
+.cover h1 {font-size:clamp(34px,4.6vw,62px);line-height:1.4;letter-spacing:-.04em;margin:9px 0 0}
+.mark {position:relative;isolation:isolate;white-space:nowrap}
+.mark::before {content:"";position:absolute;inset:63% -.13em 0;z-index:-1;background:url("/brand/word-brush.svg") center/100% 100% no-repeat}
+.invite {font-size:clamp(22px,2.2vw,30px);font-weight:550}
+.pair {position:relative;font:clamp(24px,3.05vw,44px)/1.5 var(--font-reading);letter-spacing:-.025em}
+.row {display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;column-gap:.24em}
+.row>span {display:inline-block}
+.pair p,.pair strong {font:400 clamp(15px,1.25vw,18px)/1.6 var(--font-ui);letter-spacing:0;color:var(--muted);margin-top:5px}
+.pair p {position:absolute;left:0;right:0}
+.second {margin-top:clamp(56px,8vh,84px);min-height:1.5em}
+.pair strong {display:flex;gap:12px;justify-content:center;align-items:center;position:absolute;top:calc(100% + 54px);width:100%;font-weight:550;color:var(--green)}
+.pair strong span {width:24px;height:1px;background:currentColor}
+.subtitle {font-size:clamp(16px,1.5vw,20px);line-height:1.8;min-height:3.6em;text-wrap:balance}
+.opening[data-started=false] .subtitle {display:none}
+.start {display:grid;gap:13px;justify-items:center;margin-top:clamp(-65px,-6vh,-30px)}
+.start>button {min-width:164px;min-height:50px;font-size:16px}
+.meta,.actions,.actions>div,.actions button,.meta button,.scrub {display:flex;align-items:center;justify-content:center}
+.meta,.scrub,.transport small,.transport p {font-size:13px;color:var(--muted)}
+.actions button,.meta button {min-width:36px;min-height:36px;gap:6px;border-radius:10px}
+.actions>div>button:not(.play):enabled:hover,.meta button:hover,.skip:hover {background:var(--accent-soft);color:var(--green)}
+.transport {max-width:580px;margin:clamp(12px,3.5vh,36px) auto 0;opacity:1}
+.transport[data-quiet=true]:not(:has(:focus-visible)) {opacity:0;pointer-events:none}
+.scrub {font-variant-numeric:tabular-nums;gap:14px;margin-bottom:10px}
+.scrub input {appearance:none;cursor:pointer;border:0;box-shadow:none;padding:0;margin:0;flex:1;min-width:0;height:26px;
+  background:linear-gradient(var(--green),var(--green)) no-repeat left center,linear-gradient(var(--border-default),var(--border-default)) no-repeat left center}
+.scrub input::-webkit-slider-thumb {appearance:none;background:var(--green);width:12px;height:12px;border-radius:50%}
+.scrub input::-moz-range-thumb {background:var(--green);width:12px;height:12px;border-radius:50%;border:none}
+.scrub input:focus-visible {outline:2px solid var(--accent-ring)}
+.actions {display:grid;grid-template-columns:1fr auto 1fr;color:var(--muted)}
+.actions>div {gap:6px}
+.actions>:first-child {justify-self:start}
+.actions>:last-child {justify-self:end;font-size:14px}
+.actions .play {color:white;background:var(--green);border-radius:50%;width:46px;height:46px;margin-inline:6px}
+.play:hover {filter:brightness(1.12)}
+.actions button:disabled {opacity:.4}
+.skip {padding:0 8px}
+@media(max-width:540px){
+  .board {min-height:clamp(266px,40vh,380px)}
+  .actions {grid-template-columns:1fr auto}
+  .actions>:last-child {grid-column:1/-1;margin-top:12px}
+  .pair strong {font-size:14px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .cover em,.cover h1,.start,.invite,.pair p,.pair strong {animation:appear .34s ease-out both}
+  .subtitle p {animation:appear .2s ease-out both}
+  .transport {transition:opacity .16s ease-out,transform .24s var(--ease-out-expo)}
+  .transport[data-quiet=true]:not(:has(:focus-visible)) {
+    transform:translateY(5px);
+    transition:opacity .38s ease,transform .38s ease;
+  }
+  .cover h1 {animation-delay:.1s}
+  .mark::before {animation:swipe .65s .42s ease-out both}
+  .start {animation-delay:.35s}
+  .transport small {animation:appear .2s .4s both}
+  .actions button,.meta button {transition:background-color .18s,color .18s,transform .16s}
+  .actions button:enabled:active {transform:scale(.95)}
+}
+@keyframes appear {from {opacity:0;transform:translateY(5px)}}
+@keyframes swipe {from {clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
