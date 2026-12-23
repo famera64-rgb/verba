@@ -11,6 +11,39 @@ import { once } from "node:events";
 import { createServer } from "node:net";
 import { empty, typeLetter } from "../src/lib/spell.ts";
 
+import {scenes, selections} from "../src/lib/grammar/relative.ts";
+import {newExplanations,exerciseNotes} from "../src/lib/grammar/explanations.ts";
+import {speechKey,validMP3} from "../src/lib/speech-library.ts";
+const tracks=JSON.parse(readFileSync("src/lib/grammar/relative-audio.json","utf8"));
+const referenced=new Set([...scenes.flatMap(s=>[s.explanation,s.introAudio]),...Object.values(exerciseNotes)]);
+const scriptLines=new Set(scenes.flatMap(s=>[s.sentence,s.corrected,...(s.board??[])]));
+scriptLines.add("I bought it.");
+function checkTake(file,voice,text){
+  assert.equal(tracks.lesson.supplements[file],speechKey("qwen3-tts-flash-realtime:"+voice,text),file);
+  assert.ok(validMP3(readFileSync(resolve("public/grammar/relative",file))),file);
+}
+for(const [name,text] of Object.entries(newExplanations)){
+  assert.ok(referenced.has(name),name);
+  checkTake("explain-"+name+".mp3","Maia",text);
+}
+for(const [text,file] of Object.entries(tracks["en-US"].examples)){
+  if(!Object.hasOwn(tracks.lesson.supplements,file))continue;
+  assert.ok(scriptLines.has(text),text);
+  checkTake(file,"Jennifer",text);
+}
+for(const accent of ["en-US","en-GB"]){
+  for(const [sentence,file] of Object.entries(tracks[accent].examples)){
+    assert.ok(readFileSync(resolve("public/grammar/relative",file)).length>800,file);
+    assert.ok(!scenes.some(s=>s.corrected&&s.sentence===sentence),"Do not read incorrect examples");
+  }
+}
+for(const scene of scenes){
+  if(scene.revealSpan)assert.ok(scene.sentence.includes(scene.revealSpan));
+  if(!scene.answer) continue;
+  const options=selections(scene.kind,scene.sentence,scene.pieces);
+  assert.equal(options.filter(x=>x===scene.answer).length,1,scene.title);
+  if(scene.corrected)assert.equal(scene.sentence.replace(" "+scene.answer+" "," "),scene.corrected);
+}
 for(const word of ["I","a","Mr.","Ms.","No.","p.m.","B.C.","i.e.","don't","look up"])assert.ok(isLookupText(word),word);
 assert.equal(isLookupText("This is a sentence."),false);
 assert.deepEqual(dottedHeadwordAt("at 3 p.m.",7),{start:5,end:9});
@@ -112,7 +145,31 @@ try {
     assert.equal((await get()).complete,true);
     await request("backup",before);
     assert.equal((await get()).step,0);
-    const unit=()=>request(endpoint+"?id=relative-clauses");
+    const unit=()=>request(endpoint+"?id=relative-clauses-v2");
+    const initial=await request("backup");
+    const older=structuredClone(initial);
+    const point="relative-clauses",time=Date.now();
+    older.grammar.progress.push({point,version:1,step:10,stage:0,due:null,updated:time});
+    for(const [step,first,final] of [[8,1,1],[10,2,2],[15,2,1],[17,null,null]]){
+      older.grammar.attempts.push({point,version:1,step,hint:step===15?1:0,
+        first_choice:first,final_choice:final,answered:final===null?null:time});
+    }
+    await request("backup",older);
+    const upgraded=await unit();
+    assert.equal(upgraded.version,2);
+    assert.equal(upgraded.question.sentence,"The girl ___ sits next to me is my best friend.");
+    assert.deepEqual(upgraded.question.options,["who","who she","she","不填"]);
+    assert.ok(upgraded.items[0].done&&!upgraded.items[2].visited&&!upgraded.items[7].visited&&upgraded.items[9].visited);
+    await act({...upgraded,version:1},"answer",2,409);
+    const incorrect=await act(upgraded,"answer",1);
+    assert.ok(incorrect.question.hint&&!incorrect.question.feedback);
+    const revised=await act(incorrect,"answer",0);
+    assert.equal(revised.question.feedback.independent,false);
+    const both=await request("backup");
+    assert.equal(both.grammar.attempts.filter(a=>a.point===point).length,4);
+    await request("backup",both);
+    assert.equal((await unit()).question.selected,0);
+    await request("backup",initial);
     const first=await unit();
     v=await act(first,"advance");
     assert.equal(v.step,1);
@@ -122,6 +179,7 @@ try {
     v=await act(await unit(),"skip");
     const answers=["engineer","that Dad made","who","The teacher I met yesterday teaches physics.","不能","it","you found","宾语","risen","that researchers presented last week"];
     const intro=v.step;
+    assert.equal(intro,25);
     v=await act(v,"jump",intro+9);
     v=await act(v,"answer",v.question.options.indexOf(answers[9]));
     assert.equal(v.complete,false);

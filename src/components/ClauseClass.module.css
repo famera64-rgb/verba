@@ -121,7 +121,7 @@
 .board[data-correct=true] .strokes {filter:saturate(1.4)}
 .board[data-mistake=true] {border-color:#ecd0af}
 .back {margin:22px auto 0;font-size:13px}
-.feedback,.summary,.remedy {max-width:600px;margin:24px auto 0;font-size:15px;line-height:1.85;text-align:left}
+.feedback,.summary {max-width:600px;margin:24px auto 0;font-size:15px;line-height:1.85;text-align:left}
 .feedback strong {gap:6px;margin-bottom:3px;font-size:15px}
 .feedback p {color:var(--ink-secondary);text-wrap:pretty}
 .feedback[data-tone=right] strong,.summary strong {color:var(--green)}
@@ -132,7 +132,6 @@
 .skills>div+div {border-top:var(--rule)}
 .skills small {color:var(--green);font-size:13px;text-align:right}
 .skills small[data-review=true] {color:var(--amber)}
-.remedy {text-align:center;border-top:var(--rule);padding-top:18px}
 .stage>h1+.small {margin:32px 0 16px;font-size:17px}
 .bank,.builder {gap:12px;margin:22px auto}
 .bank button,.builder button {padding:9px 18px;border:var(--rule);border-radius:12px;background:var(--bg-surface);font:500 17px/1.6 var(--font-ui);letter-spacing:0}
@@ -173,7 +172,7 @@
   .tick path {stroke-dasharray:1;animation:trace .22s .06s ease-out both}
   .feedback p {animation:rise .32s .14s var(--ease-out-expo) both}
   .feedback[data-split=true] p {animation-delay:.46s}
-  .remedy,.controls[data-result] {animation:revealAction .32s .32s var(--ease-out-expo) both}
+  .controls[data-result] {animation:revealAction .32s .32s var(--ease-out-expo) both}
   .controls[data-result=split] {animation-delay:.62s}
   .track i::after {transition:transform .46s var(--ease-out-expo)}
   .track i,.numbers button,.track button span{transition:transform .22s,opacity .18s,visibility .18s,background-color .23s,border-color .2s}
@@ -189,3 +188,16 @@
 @keyframes rise {from {opacity:0;transform:translateY(5px)}}
 @keyframes brush {from {clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @keyframes trace {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+.before,.contrast {font:clamp(20px,2vw,27px)/1.55 var(--font-reading);text-wrap:balance}
+.before {color:var(--muted)}
+.contrast {margin-top:16px;color:var(--green)}
+.gloss {color:var(--muted);font-size:14px;line-height:1.8;margin:10px auto}
+.gloss summary {cursor:pointer;color:var(--green)}
+.stage>.line+.line {margin-top:8px}
+
+@media(prefers-reduced-motion:no-preference){
+  .before+.before {animation:rise .32s .25s both}
+  .before+.line {animation:rise .36s .62s both}
+  .contrast {animation:rise .3s both}
+}

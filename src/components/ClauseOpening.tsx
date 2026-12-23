@@ -16,7 +16,9 @@ const clock=(n:number)=>Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2
 const arrive={opacity:0,y:6};
 const rest={opacity:1,y:0};
 
-function Blackboard({time,relation,title}:Pick<Props,"relation"|"title">&{time:number}){
+type Checkpoint={choose:(word:string)=>void;hint:string};
+const stopAt=t.notice-.84;
+function Blackboard({time,relation,title,checkpoint}:Pick<Props,"relation"|"title">&{time:number;checkpoint?:Checkpoint}){
   const index=beats.findLastIndex(at=>at<=time);
   const [id,,line]=opening[Math.max(index,0)];
   const compare=time>=t.refer;
@@ -36,8 +38,9 @@ function Blackboard({time,relation,title}:Pick<Props,"relation"|"title">&{time:n
       </div>:!showFirst?<p key={id} className={s.invite}>{line}</p>:
         <div className={s.pair}>
           <motion.div className={s.row} initial={arrive} animate={rest} lang="en">
-            <motion.span layout="position">I met a <span data-from="true"
-              className={time>=t.girl&&!highlight&&!hidden?c.ink:undefined}>girl</span>{(!joined||hidden)&&"."}</motion.span>
+            {checkpoint?["I","met","a","girl"].map(word=><button key={word} className={s.pick}
+              onClick={()=>checkpoint.choose(word)}>{word}{word==="girl"&&"."}</button>):<motion.span layout="position">I met a <span data-from="true"
+              className={time>=t.girl&&!highlight&&!hidden?c.ink:undefined}>girl</span>{(!joined||hidden)&&"."}</motion.span>}
             {joined&&!hidden&&<motion.span layoutId="relative-tail" initial={arrive} animate={rest}
               className={highlight?c.ink:undefined}>who speaks French.</motion.span>}
           </motion.div>
@@ -55,7 +58,7 @@ function Blackboard({time,relation,title}:Pick<Props,"relation"|"title">&{time:n
           {time>=t.rule&&!hidden&&<strong>定语从句<span/>修饰前面的名词 girl</strong>}
         </div>}
     </div>
-    <div className={s.subtitle} aria-live="polite"><p key={id}>{subtitle}</p></div>
+    <div className={s.subtitle} aria-live="polite"><p key={id}>{checkpoint?checkpoint.hint||"She 指的是谁？点一下第一句里表示这个人的名词。":subtitle}</p></div>
   </>;
 }
 
@@ -113,9 +116,34 @@ export default function ClauseOpening({title,relation,next,busy,muted,mute}:Prop
   const reduced=useReducedMotion();
   const [started,start]=useState(false);
   const [time,update]=useState(0);
+  const [question,ask]=useState(false);
+  const [hint,tip]=useState("");
+  const [answered,markAnswered]=useState(false);
+  const resume=useRef(false);
   const end=time>=seconds;
+  const check=(playing:boolean)=>{
+    resume.current=playing;
+    player.pause();
+    player.seek(stopAt);
+    update(stopAt);
+    tip("");
+    ask(true);
+  };
+  const choose=(word:string)=>{
+    if(word==="I")return tip("I 是遇见女孩的人。再找找，被遇见的是谁？");
+    if(word==="met")return tip("met 表示遇见。找一个表示人的名词。");
+    if(word==="a")return tip("a 后面的词才说出了是谁。");
+    markAnswered(true);
+    ask(false);
+    const at=word==="girl"?t.girl:t.notice;
+    update(at);
+    if(resume.current&&!failed)player.play(at);
+    else player.seek(at);
+  };
   const failed=player.status==="error";
   const go=(at:number)=>{
+    if(!answered&&at>=stopAt&&at<seconds&&time<stopAt)return check(player.active);
+    ask(false);
     if(at>=seconds)player.pause();
     else if(!failed)player.seek(at);
     update(at);
@@ -125,7 +153,7 @@ export default function ClauseOpening({title,relation,next,busy,muted,mute}:Prop
     update(0);
     player.play(0);
   };
-  const toggle=()=>end?begin():player.active?player.pause():player.play(time);
+  const toggle=()=>question?undefined:end?begin():player.active?player.pause():player.play(time);
   const {panel,quiet}=useQuietControls(started,player.status==="playing"&&!end,toggle);
   const sound=<button onClick={()=>mute(!muted)} aria-label={muted?"开启声音":"静音"} title={muted?"开启声音":"静音"}>
     {muted?<VolumeX size={19}/>:<Volume2 size={19}/>}</button>;
@@ -134,18 +162,26 @@ export default function ClauseOpening({title,relation,next,busy,muted,mute}:Prop
     <audio {...player.events} muted={muted} preload="metadata"
       onTimeUpdate={e=>{
         const audio=e.currentTarget;
+        if(question)return;
+        if(!answered&&time<stopAt&&audio.currentTime>=stopAt&&!audio.paused){
+          check(true);
+          return;
+        }
         if(!audio.error&&!audio.ended&&audio.currentTime<seconds){
           const at=Math.round(audio.currentTime*1000)/1000;
           update(old=>old>=seconds?old:at);
         }
       }} onEnded={()=>update(seconds)}/>
-    <Blackboard title={title} relation={relation} time={time}/>
+    <Blackboard title={title} relation={relation} time={time} checkpoint={question?{choose,hint}:undefined}/>
     {!started?<div className={s.start}>
       <button className="btn btn-accent" onClick={begin}><Play size={17} fill="currentColor"/>开始上课</button>
       {reduced&&<button className="btn btn-ghost" onClick={()=>start(true)}>逐句阅读</button>}
       <div className={s.meta}>{sound}{muted?"静音字幕":"双语讲解"} · {clock(seconds)}</div>
     </div>:<div className={s.transport} ref={panel} data-quiet={quiet}>
       {failed&&!end&&<p role="status">音频加载失败，可重试或用前后按钮阅读讲解。</p>}
+      {question?<div className={c.controls}>{sound}
+        <button className="btn btn-secondary" onClick={()=>choose("")}>看老师演示 <ArrowRight size={15}/></button>
+      </div>:<>
       <div className={s.scrub}>
         <span>{clock(time)}</span>
         <input type="range" min={0} max={seconds} step=".001" value={time} aria-label="讲解进度"
@@ -171,6 +207,8 @@ export default function ClauseOpening({title,relation,next,busy,muted,mute}:Prop
         {end?<button disabled={busy} className="btn btn-accent" onClick={next}>跟着拆一句 <ArrowRight size={15}/></button>:
           <button className={s.skip} onClick={()=>go(seconds)}>跳过演示 <ArrowRight size={15}/></button>}
       </div>
+      {answered&&time>=t.refer&&time<t.question&&<button className={s.retry} onClick={()=>check(player.active)}>再试一次</button>}
+      </>}
       {player.status==="loading"&&<small role="status">正在加载音频…</small>}
     </div>}
   </div>;

@@ -1,0 +1,105 @@
+// Offline authoring only. No network unless explicitly run with --record.
+import {existsSync, readFileSync, appendFileSync, mkdirSync} from "node:fs";
+import {execFileSync} from "node:child_process";
+import {join} from "node:path";
+import {DatabaseSync} from "node:sqlite";
+import {randomUUID} from "node:crypto";
+import WebSocket from "ws";
+import {newExplanations} from "../src/lib/grammar/explanations.ts";
+import {atomicAudio,readMP3,speechKey,validMP3} from "../src/lib/speech-library.ts";
+
+const manifest="src/lib/grammar/relative-audio.json";
+const tracks=JSON.parse(readFileSync(manifest,"utf8"));
+const dir="public/grammar/relative";
+const cache="build/grammar-recordings";
+const model="qwen3-tts-flash-realtime";
+const takes=Object.entries(newExplanations).map(([id,text])=>({id,text,voice:"Maia",file:"explain-"+id+".mp3"}));
+for(const [text,file] of Object.entries(tracks["en-GB"].examples)){
+  if(/^en-GB-(7|8|9|10|11|12)\.mp3$/.test(file))takes.push({text,file:file.replace("en-GB","en-US"),voice:"Jennifer"});
+}
+for(const [i,text] of ["I bought a book.","The book is interesting.","I bought it."].entries()){
+  takes.push({text,file:"en-US-"+(13+i)+".mp3",voice:"Jennifer"});
+}
+if(takes.length!==27||new Set(takes.map(t=>t.file)).size!==takes.length)throw Error("Check the recording list");
+console.log("Planned clips",takes.length,"Text characters",takes.reduce((n,t)=>n+[...t.text].length,0));
+if(!process.argv.includes("--record"))process.exit(0);
+if(existsSync(".env.local"))process.loadEnvFile(".env.local");
+let space=process.env.DASHSCOPE_WORKSPACE_ID,secret=process.env.DASHSCOPE_API_KEY;
+const dbPath=join(process.env.VERBA_DATA_DIR||"data","verba.db");
+if(!space&&!secret&&existsSync(dbPath)){
+  const db=new DatabaseSync(dbPath,{readOnly:true});
+  try{
+    const conf=JSON.parse(db.prepare("SELECT value FROM settings WHERE key=?").get("live_config_v1")?.value||"{}");
+    space=conf.space;
+    secret=conf.secret;
+  }finally{db.close();}
+}
+if(!/^llm-[a-z0-9-]+$/i.test(space??"")||!/^sk-[\w.-]+$/.test(secret??""))throw Error("Missing Beijing workspace or API key");
+const ffmpeg=process.env.FFMPEG_PATH||"ffmpeg";
+execFileSync(ffmpeg,["-version"],{windowsHide:true,stdio:"ignore"});
+mkdirSync(cache,{recursive:true});
+
+function record({voice,text}){
+  return new Promise((resolve,reject)=>{
+    const socket=new WebSocket("wss://"+space+".cn-beijing.maas.aliyuncs.com/api-ws/v1/realtime?model="+model,{
+      headers:{Authorization:"Bearer "+secret},handshakeTimeout:10000
+    });
+    const chunks=[];
+    const send=(type,body={})=>socket.send(JSON.stringify({event_id:randomUUID(),type,...body}));
+    const timer=setTimeout(()=>fail("Timeout"),45000);
+    function fail(msg){clearTimeout(timer);reject(Error(msg));socket.terminate();}
+    socket.on("error",()=>fail("TTS connection failed"));
+    socket.on("close",()=>{clearTimeout(timer);reject(Error("Connection ended early"));});
+    socket.on("message",data=>{
+      try{
+        const e=JSON.parse(data.toString());
+        switch(e.type){
+          case "session.created":
+            send("session.update",{session:{voice,mode:"commit",language_type:voice==="Maia"?"Auto":"English",response_format:"mp3",sample_rate:24000}});
+            break;
+          case "session.updated":
+            if(e.session.voice!==voice)return fail("Voice mismatch");
+            send("input_text_buffer.append",{text});
+            send("input_text_buffer.commit");
+            break;
+          case "response.audio.delta":
+          case "response.output_audio.delta":chunks.push(Buffer.from(e.delta,"base64"));break;
+          case "response.done":
+            if(e.response.status!=="completed")return fail("Incomplete audio");
+            clearTimeout(timer);
+            resolve({data:Buffer.concat(chunks),usage:e.response.usage??e.usage??{}});
+            socket.close();
+            break;
+          case "error":fail("TTS rejected request: "+String(e.error?.code??"unknown").replace(/[^\w.-]/g,"").slice(0,60));break;
+        }
+      }catch{fail("Unexpected TTS event");}
+    });
+  });
+}
+
+const hashes=tracks.lesson.supplements??={};
+for(const take of takes){
+  const {file,text,voice}=take;
+  const hash=speechKey(model+":"+voice,text);
+  const dest=join(dir,file);
+  if(hashes[file]===hash&&await readMP3(dest))continue;
+  const raw=join(cache,hash+".mp3");
+  let data=await readMP3(raw);
+  if(!data){
+    const clip=await record(take);
+    data=clip.data;
+    const receipt={file,hash,usage:clip.usage,characters:[...text].length};
+    appendFileSync(join(cache,"usage.jsonl"),JSON.stringify(receipt)+"\n");
+    console.log(file,receipt.usage);
+    if(!validMP3(data))throw Error("Invalid recording "+file);
+    await atomicAudio(raw,data);
+  }
+  const filter=(voice==="Jennifer"?"atempo=0.90,":"")+"loudnorm=I=-18:TP=-2:LRA=8";
+  const mp3=execFileSync(ffmpeg,["-nostdin","-loglevel","error","-i","pipe:0","-af",filter,
+    "-ar","24000","-ac","1","-b:a","96k","-f","mp3","pipe:1"],{input:data,windowsHide:true});
+  if(!validMP3(mp3))throw Error("Encoding failed "+file);
+  await atomicAudio(dest,mp3);
+  hashes[file]=hash;
+  if(voice==="Jennifer")tracks["en-US"].examples[text]=file;
+  await atomicAudio(manifest,Buffer.from(JSON.stringify(tracks,null,2)+"\n"));
+}

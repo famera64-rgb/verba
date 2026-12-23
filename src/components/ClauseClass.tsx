@@ -84,7 +84,7 @@ function Omit({done,accent}:{accent:Accent;done:()=>void}){
         {!removed[i]?<motion.span layout="position" className={s.ink}>who</motion.span>:i===0?<span className={s.gap}>___</span>:null}
         <motion.span layout="position">{tail} lives nearby.</motion.span>
         {!removed[i]&&<ReadExample sentence={writerExamples[i]} accent={accent}/>}</div>
-      <div className={s.caption}><span aria-live="polite">{removed[i]?i===0?"缺少主语。是谁打给我的？这里不能直接删掉 who。":"句子完整。I 是主语，who 是 called 的宾语。":i===0?"给我打电话的作家住在附近。":"我给那位作家打过电话，他就住在附近。"}</span>
+      <div className={s.caption}><span aria-live="polite">{removed[i]?i===0?"缺少主语。是谁打给我的？这里不能直接删掉 who。":"句子完整。I 是主语，who 是 called 的宾语。":i===0?"给我打电话的作家住在附近。":"我给那位作家打过电话，那位作家住在附近。"}</span>
         <button onClick={()=>{
           set(removed.map((v,j)=>j===i?!v:v));
           remember(tried.map((v,j)=>j===i||v));
@@ -206,14 +206,15 @@ function SentenceInput(props:InputProps){
       onClick={()=>{const next=[...order,part];sort(next);onPick(next.length===pieces.length?next.join(" "):"");}}>{part}</motion.button>)}</div>
   </>;
   if(kind==="choice")return <>
-    <p className={/[a-z]{3}/i.test(sentence)?s.line:s.small}>{sentence}</p>
+    {sentence.split("\n").map(line=><p key={line} className={/[a-z]{3}/i.test(line)?s.line:s.small}>{line}</p>)}
     <div className={s.bank} data-correct={props.correct} data-mistake={mistake}>{pieces.map(item=><button key={item} disabled={locked} aria-pressed={value===item} onClick={()=>onPick(item)}>{item}</button>)}</div>
   </>;
   return <WordSelection {...props}/>;
 }
 
 function correction(scene:Scene,picked:string){
-  if(scene.kind==="word")return scene.wordHints?.[picked]??scene.hint;
+  if(scene.wordHints?.[picked])return scene.wordHints[picked];
+  if(scene.kind==="order"&&!picked.includes("I thanked this morning"))return "说明道谢的时间，把 this morning 紧接在 thanked 后面。";
   if(scene.kind!=="span")return scene.hint;
   const {answer,sentence}=scene;
   const selected=sentence.indexOf(picked),start=sentence.indexOf(answer);
@@ -240,6 +241,7 @@ function Coach({scene,complete,busy,returning,accent,sound,muted,mute}:{
   const sample=scene.kind==="omit";
   const last=scene===scenes.at(-1);
   const previous=wrong.at(-1);
+  const revealed=solved&&scene.revealSpan;
   const invalid=!!picked&&previous===picked;
   const correct=solved==="answer";
   const finish=(how:"answer"|"demo")=>{
@@ -247,8 +249,8 @@ function Coach({scene,complete,busy,returning,accent,sound,muted,mute}:{
     solve(how);
     if(how==="demo"){
       if(!sample)sound.play("demo");
-    }else if(scene.explanation)sound.play("right");
-    else if(last&&!returning)sound.play("practice");
+    }else if(last&&!returning)sound.play("practice");
+    else if(scene.explanation)sound.play("right");
     else if(previous)sound.play("corrected");
     else sound.play(scene===scenes[1]?"found":"right");
   };
@@ -259,29 +261,46 @@ function Coach({scene,complete,busy,returning,accent,sound,muted,mute}:{
     return ()=>window.clearTimeout(timer);
   },[scene,solved,reduced]);
 
+  if(scene.kind==="demo")return <>
+    <h1>{scene.title}</h1><p className={s.prompt}>{scene.prompt}</p>
+    <div className={s.board}>
+      {scene.board?.map(line=><p key={line} className={s.before} lang="en">{line}<ReadExample sentence={line} accent={accent}/></p>)}
+      <p className={s.line} lang="en">{scene.sentence}<ReadExample sentence={scene.sentence} accent={accent}/></p>
+    </div>
+    <Feedback title="看变化">{scene.note}</Feedback>
+    {scene.explanation&&<ExplanationAudio name={scene.explanation} auto muted={muted}/>}
+    <div className={s.controls}><button className="btn btn-accent" disabled={busy} onClick={complete}>{scene.next??"继续"}{nextIcon}</button></div>
+  </>;
   if(scene.kind==="merge")return <ClauseOpening muted={muted} mute={mute} title={scene.title} relation={<Relation/>} next={complete} busy={busy}/>;
   return <>
-    <h1>{scene.title}</h1><p className={s.prompt}>{scene.prompt}{!sample&&<ReadExample sentence={scene.sentence} accent={accent}/>}</p>
-    {scene.kind==="omit"?<Omit accent={accent} key={turn} done={()=>finish("demo")}/>:
-      <SentenceInput key={turn} kind={scene.kind} sentence={scene.sentence} pieces={[]} locked={!!solved}
+    <h1>{scene.title}</h1><p className={s.prompt}>{solved&&scene.corrected?"改好后的句子":scene.prompt}{!sample&&!scene.corrected&&<ReadExample sentence={scene.sentence} accent={accent}/>}</p>
+    {scene.gloss&&<details className={s.gloss}><summary>查看词义</summary>{scene.gloss}</details>}
+    {revealed?<WordSelection kind="span" sentence={scene.sentence} pieces={[]} locked correct
+      value={revealed} split={split} onPick={()=>{}} onToggle={()=>separate(!split)}/>:
+      solved&&scene.corrected?<p className={s.line} lang="en">{scene.corrected}<ReadExample sentence={scene.corrected} accent={accent}/></p>:
+      scene.kind==="omit"?<Omit accent={accent} key={turn} done={()=>finish("demo")}/>:
+      <SentenceInput key={turn} kind={scene.kind} sentence={scene.sentence} pieces={scene.pieces??[]} locked={!!solved}
         correct={correct} split={split} mistake={!solved&&invalid} value={picked} onPick={value=>{if(invalid)sound.stop();pick(value);}}
         onToggle={solved&&scene.split?()=>separate(!split):undefined}/>}
     <Reveal>
+      {solved&&scene.board?.map(line=><p key={line} lang="en" className={s.contrast}>{line}</p>)}
       {solved?<Feedback tone={correct?"right":"note"} split={scene.split}
         title={sample?"判断的关键是，谁在打电话":solved==="demo"?"看看这一步":scene.success??"答对了"}>{scene.note}</Feedback>:
         hint?<Feedback tone="hint" title={previous?(invalid?"再试一次":"上一次的提示"):"给你一个线索"}>{previous?correction(scene,previous):scene.hint}</Feedback>:
         scene.guide&&<Feedback title="怎么读这句话">{scene.guide}</Feedback>}
-      {solved&&scene.explanation&&<ExplanationAudio name={scene.explanation} auto={correct||sample} muted={muted} delay={scene.split?850:460}/>}
+      {!solved&&!picked&&!previous&&scene.introAudio&&<ExplanationAudio name={scene.introAudio} auto muted={muted}/>}
+      {!solved&&scene.introAudio==="repeat"&&<p className={s.before} lang="en">I bought it.<ReadExample sentence="I bought it." accent={accent}/></p>}
+      {solved&&scene.explanation&&<ExplanationAudio name={scene.explanation} auto={correct&&!sample&&!last} muted={muted} delay={scene.split?850:460}/>}
     </Reveal>
     {solved?<div key="done" className={s.controls} data-result={scene.split?"split":"done"}>
       <button disabled={busy} className="btn btn-ghost" onClick={clear}>{resetIcon}{sample?"再看一次":"重新试试"}</button>
       <button disabled={busy} className="btn btn-accent" onClick={complete}>{last?(returning?"结束回看":"进入课后练习"):scene.next??"继续"}{nextIcon}</button>
     </div>:scene.answer&&<div key="answer" className={s.controls}>
       <button className="btn btn-ghost" onClick={()=>{
-        if(wrong.length>=2){reset(turn+1);pick(scene.answer);finish("demo");}
+        if(wrong.length>=1){reset(turn+1);pick(scene.answer);finish("demo");}
         else show(!hint);
       }}>
-        <Lightbulb size={16}/>{wrong.length>=2?"看示范":hint?"收起提示":"给我提示"}</button>
+        <Lightbulb size={16}/>{wrong.length>=1?"看示范":hint?"收起提示":"给我提示"}</button>
       <button className="btn btn-accent" disabled={!picked||busy||invalid} onClick={()=>{
         if(picked===scene.answer)finish("answer");
         else{
@@ -294,27 +313,19 @@ function Coach({scene,complete,busy,returning,accent,sound,muted,mute}:{
   </>;
 }
 
-const drills=[
-  ["The pilot who landed first won.","谁先着陆？","pilot","first","who 指向 pilot，first 表示顺序。"],
-  ["The lamp I bought works.","哪一段修饰 lamp？","I bought","bought works","I bought the lamp. works 属于主句。"],
-  ["My dad, ___ loves jazz, sings.","逗号间补哪个词？","who","that","补充说明中，指人的主语用 who。"],
-  ["The coat I chose fits.","主句是什么？","The coat fits.","I chose fits.","I chose 说明是哪件外套。"],
-  ["The boy who ran fell.","能直接删 who 吗？","不能","能","ran 需要主语。"],
-  ["The book that I read ___ was long.","空格里还要加 it 吗？","不用","要","that 已经作 read 的宾语。"],
-  ["The car he drives is old.","补回关系词，放在哪个词后？","car","drives","he drives 修饰 car。"],
-  ["The train we missed left early.","省略的关系词作什么成分？","宾语","主语","We missed the train."],
-  ["The students who arrived sat down.","主句中哪一个词表示动作？","sat","arrived","主句是 The students sat down."],
-  ["The plan the board approved will save time.","哪部分是从句？","the board approved","approved will save","批准计划的是董事会。will save 是主句中的动作。"]
-];
-
-function Remedy({index}:{index:number}){
-  const [en,prompt,right,wrong,why]=drills[index];
-  const [attempt,choose]=useState("");
-  return <aside className={s.remedy}>
-    <strong>换一句再试试</strong><p>{en}</p>{prompt}
-    <div className={s.bank} data-correct={attempt===right} data-mistake={!!attempt&&attempt!==right}>{(index%2?[right,wrong]:[wrong,right]).map(x=><button key={x} aria-pressed={attempt===x} onClick={()=>choose(x)}>{x}</button>)}</div>
-    {attempt&&<Feedback tone={attempt===right?"right":"hint"} title={attempt===right?"答对了":"想一想"}>{why}</Feedback>}
-  </aside>;
+function practiceHint(index:number,picked:string,fallback:string){
+  switch(index){
+    case 0:return picked==="bridge"?"桥是被设计的。谁设计了桥？":picked==="who"?"你找到了关系词，往前找它指的人。":fallback;
+    case 1:return picked.includes("tastes")?"汤尝起来怎么样？把它留给主句。":picked==="Dad made"?"原句里有连接两部分的词，也要选上。":fallback;
+    case 2:return picked==="who she"?"who 和 she 都指那个女孩。sits 需要几个主语？":
+      picked==="she"?"想想开场。把两个句子接起来时，She 换成了什么？":picked==="不填"?"单看 sits next to me，谁坐在旁边？从句里缺了什么？":fallback;
+    case 3:return picked&&!picked.includes("I met yesterday")?"昨天发生的是见面。把 yesterday 放到 met 后面。":fallback;
+    case 5:return picked==="we"?"we 是听歌的人。找的是听了什么。":"保留 that，看看 heard 后哪个词也表示那首歌。";
+    case 6:return picked.includes("belong")?"钥匙属于谁，是主句说的事。":fallback;
+    case 8:return picked==="has"?"has 是助动词。哪个词说出了变化？":picked==="cycle"?"学生做什么和人数有什么变化是两件事。":fallback;
+    case 9:return picked.includes("have")?"把 have changed 留给主句。":picked.startsWith("that")?"研究人员什么时候展示了结果？":fallback;
+    default:return fallback;
+  }
 }
 
 function Practice({lesson,busy,send,sound,muted}:Props & {sound:Sound;muted:boolean}){
@@ -334,16 +345,19 @@ function Practice({lesson,busy,send,sound,muted}:Props & {sound:Sound;muted:bool
   };
   return <>
     <h1>{q.prompt}</h1>
+    {idx===0&&!result&&<p className={s.prompt}>共 10 题，可跳过再回来。需要时可以看提示。</p>}
+    {idx===5&&<p className={s.prompt}>{result?"我们听过的那首歌很好听。":"待修改 · 想表达“我们听过的那首歌很好听”。"}</p>}
+    {idx===9&&<details className={s.gloss}><summary>查看词义</summary>findings 研究结果 · presented 展示 · clinical practice 临床实践</details>}
+    {idx===5&&result?<p className={s.line} lang="en">The song that we heard was lovely.</p>:
     <SentenceInput kind={q.kind} sentence={q.sentence} pieces={q.kind==="choice"?q.options:q.pieces}
       locked={busy||!!result} correct={result?q.selected===result.answer:undefined}
       mistake={result?q.selected!==result.answer:chosen===q.first} value={current}
-      onPick={next=>{if(chosen===q.first)sound.stop();pick(next);}}/>
+      onPick={next=>{if(chosen===q.first)sound.stop();pick(next);}}/>}
     <Reveal>
       {result?<Feedback tone={q.selected===result.answer?"right":"hint"}
         title={result.independent?"回答正确":q.selected===result.answer?"在提示下答对了":"正确答案是 "+q.options[result.answer]}>
-        {result.explanation}</Feedback>:q.hint&&<Feedback tone="hint" title={q.first!==null?"再试一次":"给你一个线索"}>{q.hint}</Feedback>}
+        {result.explanation}</Feedback>:q.hint&&<Feedback tone="hint" title={q.first!==null?"再试一次":"给你一个线索"}>{practiceHint(idx,q.first===null?"":q.options[q.first],q.hint)}</Feedback>}
       {result&&explanation&&<ExplanationAudio name={explanation} muted={muted}/>}
-      {result&&!result.independent&&idx<drills.length&&<Remedy index={idx}/>}
     </Reveal>
     <div className={s.controls} key={result?"done":"answer"} data-result={result?"done":undefined}>
       {result?<button className="btn btn-accent" disabled={busy} onClick={()=>send("next")}>
@@ -483,6 +497,7 @@ export default function ClauseClass(props:Props){
         </button>;
       })}</nav>
       {retry}
+      {l.updatedEdition&&<p className={s.disclaimer}>课程已更新，已保留可沿用的进度。第 3 题已换题，请重新作答。</p>}
       {busy&&<span className={s.saving} role="status">正在同步…</span>}
       <div className={s.main} data-practice={phase===5}>
       <div className={s.body} tabIndex={-1} ref={heading}>
@@ -495,7 +510,8 @@ export default function ClauseClass(props:Props){
               <h1>{run?"重练完成":"定语从句 · 课堂回顾"}</h1>
               <p className={s.prompt}>共 {l.practiceCount} 题，独立答对 {completed} 题{completed<l.practiceCount?`，还需巩固 ${l.helpedSteps.length} 题`:""}。</p>
               <div className={s.summary}>
-                <p>先找被描述的名词，再把修饰它的从句单独拿出来，最后读一读剩下的主干。</p>
+                <p>先找被描述的名词，再把修饰它的从句单独拿出来，最后读一读剩下的主干。最后放回描述，确认说的是哪一个。</p>
+                <p>只省关系词时，先还原短句。本课这类限定性从句里，作主语不能直接省，作动词宾语可以省。</p>
                 <ExplanationAudio name="recap" auto={recap&&!run} muted={muted}/>
                 <div className={s.skills}>
                   {["找到修饰对象","拆出从句和主干","判断关系词的用法"].map((skill,k)=>{

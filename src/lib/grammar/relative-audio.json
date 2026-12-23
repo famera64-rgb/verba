@@ -35,7 +35,36 @@
       "turn": 69.744,
       "task": 71.444
     },
-    "seconds": 74.272
+    "seconds": 74.272,
+    "supplements": {
+      "explain-antecedent.mp3": "09b633e8133a1d7ff30421c5d331e9d7af5ed46f98ebff315f9d187266bd4c1b",
+      "explain-subject.mp3": "98950921457ac94684b0ec0fbae690efe6ee30f4053fafe7ab59d979672e29df",
+      "explain-book.mp3": "5817fcd5c6c08cb0b881b9cb60a00a241bfa607fdbd48b5a798823e68f199c52",
+      "explain-object.mp3": "20a6caaaadd3ab7d2d797c17a65896ea1a85b10d5ba6cd2a94c82334ae28f19a",
+      "explain-people.mp3": "415c996e60f8e7b56a94c39508df8878fb70c57a6c4e8626b1e46a3ac6ca5550",
+      "explain-price.mp3": "f4c99d9b45c9a06d5ae90822812c0b40858d25922d4181b9a562f250220e4bca",
+      "explain-caller.mp3": "f4d237d6ad910af621206339761a95518a20b31fac9593e4c7343d36283ba5e0",
+      "explain-receiver.mp3": "6f854e96a234cf4dc7223f477ff579b40e247b637c458cf9ed2a311f07a1db75",
+      "explain-omit.mp3": "5b5d0430cd2a3688df0075a435f8678cb332ecdaf80d4b3e0b21ac1d339672b3",
+      "explain-shelf.mp3": "e7555369ada495c267d5d3d982687105194146c5a3b651e4e29b69b2ed2cc0cb",
+      "explain-repeat.mp3": "07c60e19307e80d86b6b2192c2e811dd37191ce1120fb4d02e06c6db72110587",
+      "explain-redundant.mp3": "83b7f3d3b060fdc0d7085dc7b04205e5e8770b7f52cf3c7b68160a45cb60692b",
+      "explain-missing.mp3": "8662b518239ffb559679d6ef2d8d025dbdd6a6ff67b37811c1bd06cc09136ac4",
+      "explain-nurse.mp3": "f487f628ac75405fe689d7db3118c506b935e8b9cfc2b00760101ea045dc4a90",
+      "explain-order.mp3": "12204cfd33ffb204b63acba46c7f14a4b35fa027dd2b2eb2aed09a977b2fee5e",
+      "explain-verb.mp3": "8e15f4c3993012ca196892e90a647afd862a5279d63e091a71c2aa97d3b1be76",
+      "explain-restore.mp3": "add7903b6892f824601c4b93cf8f39573f063c1fe14135d86e9e6128cb1810cd",
+      "explain-girl.mp3": "3f3be1b1f8bc088a8b7feb842b2f1743049d115b3b5b5d24330d8491e93ac86c",
+      "en-US-7.mp3": "a25ecf53f3b269e6a2cee3b7e0dcb6bb0572e74830350fa2252989783f60fb34",
+      "en-US-8.mp3": "957169d88ff14885f98102c6f5aa41b9884752708d87464115f82f2ac3155632",
+      "en-US-9.mp3": "0e5252234274d0393b5e4d23fc945cb385d54fc08d586bb815d4c920a9c84bdd",
+      "en-US-10.mp3": "287347ded4899e159baba3731ffc459f8a4dd34b065744e4e91cec527e245be5",
+      "en-US-11.mp3": "5ef894ecf6105000273769ffb6e424370c527f5eae51324002bbc0b4c813e2c5",
+      "en-US-12.mp3": "75aa407ba188f1d0ea33139c298d2e88d6510c1f9bfc23ce6a78d81cf43e7aa8",
+      "en-US-13.mp3": "b4d9f1ef5eb5f09a287c89dc19f596ef3a26b73c7127fa7e8284cebfac354ef9",
+      "en-US-14.mp3": "b07fa072229aec41ede952920f8b62f3cd60d1100fe84faebb92351c7c8e211a",
+      "en-US-15.mp3": "9fdf11362295ac171c21e594dfaf2b65c43c63130224b570580e2554895b7d10"
+    }
   },
   "en-US": {
     "voice": "Jennifer",
@@ -45,7 +74,16 @@
       "The nurse I thanked smiled.": "en-US-3.mp3",
       "The measures that the government introduced last year have significantly reduced pollution.": "en-US-4.mp3",
       "The writer who called me lives nearby.": "en-US-5.mp3",
-      "The writer who I called lives nearby.": "en-US-6.mp3"
+      "The writer who I called lives nearby.": "en-US-6.mp3",
+      "The book that I bought is interesting.": "en-US-7.mp3",
+      "The book which I bought is interesting.": "en-US-8.mp3",
+      "The book which fell off the shelf is mine.": "en-US-9.mp3",
+      "The nurse I thanked this morning smiled.": "en-US-10.mp3",
+      "Ticket prices have significantly increased.": "en-US-11.mp3",
+      "The price of the tickets that we bought has doubled.": "en-US-12.mp3",
+      "I bought a book.": "en-US-13.mp3",
+      "The book is interesting.": "en-US-14.mp3",
+      "I bought it.": "en-US-15.mp3"
     }
   },
   "en-GB": {
@@ -56,7 +94,13 @@
       "The nurse I thanked smiled.": "en-GB-3.mp3",
       "The measures that the government introduced last year have significantly reduced pollution.": "en-GB-4.mp3",
       "The writer who called me lives nearby.": "en-GB-5.mp3",
-      "The writer who I called lives nearby.": "en-GB-6.mp3"
+      "The writer who I called lives nearby.": "en-GB-6.mp3",
+      "The book that I bought is interesting.": "en-GB-7.mp3",
+      "The book which I bought is interesting.": "en-GB-8.mp3",
+      "The book which fell off the shelf is mine.": "en-GB-9.mp3",
+      "The nurse I thanked this morning smiled.": "en-GB-10.mp3",
+      "Ticket prices have significantly increased.": "en-GB-11.mp3",
+      "The price of the tickets that we bought has doubled.": "en-GB-12.mp3"
     }
   }
 }

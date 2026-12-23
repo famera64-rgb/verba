@@ -1,4 +1,4 @@
-import { scenes, selections, unitId, type Interaction } from "./relative";
+import { legacyId, scenes, selections, unitId, type Interaction } from "./relative";
 // Teaching drafts. Revision freezes examples, exercise order and answer keys together.
 export type Example = [sentence: string, translation: string, explanation: string, contrast?:string];
 export type Question = [prompt: string, sentence: string, choices: string[], answer: number, hint: string, explanation: string, kind?:Interaction, pieces?:string[]];
@@ -14,23 +14,18 @@ function task(kind:Interaction,prompt:string,sentence:string,answer:string,hint:
 }
 export const lessons: Lesson[] = [
   {
-    id:unitId,version:1,unit:"互动课堂",title:"定语从句",goal:"从合并两句话到独立拆解长句",rule:"",examples:[],
+    id:unitId,version:2,unit:"互动课堂",title:"定语从句",goal:"从合并两句话到独立拆解长句",rule:"",examples:[],
     intro:scenes.length,practice:10,questions:[
       task("word","点出 who 指代的名词","The engineer who designed this bridge retired.","engineer","谁设计了桥？","设计桥的是工程师。bridge 是 designed 的宾语。"),
-      task("span","选出完整的定语从句","The soup that Dad made tastes great.","that Dad made","哪一段说明汤是谁做的？","Dad made the soup. 从句到 made 结束，tastes great 是主句的一部分。"),
-      task("choice","选词填空，保留逗号","My aunt, ___ lives in Leeds, is visiting us.","who","逗号中间是补充说明，缺少一个指人的主语。","这里是非限定性定语从句。who 作主语，不能用 that，也不能省略。",["whom","that","who","不填"]),
-      task("order","依次点选词组，把时间放在 met 后面","我昨天见到的那位老师教物理。","The teacher I met yesterday teaches physics.","先找老师，再补充是哪一位，最后说这位老师教什么。","I met yesterday 修饰 teacher，met 后的宾语由省略的关系代词充当。",["teaches physics.","yesterday","The teacher","I met"]),
-      task("choice","能只删掉 which 吗？","The camera which fell broke.","不能","是谁掉了下来？","which 是 fell 的主语。直接删除后，从句就缺了主语。",["能","不能"]),
-      task("word","找出重复的宾语，点一下删掉它","The song that we heard it was lovely.","it","that 已经表示听到的那首歌。","The song that we heard was lovely. 不再需要 it 重复指代 song。"),
+      task("span","选出完整的定语从句","The soup that Dad made tastes great.","that Dad made","哪一段说明汤是谁做的？","爸爸做的汤味道很好。Dad made the soup. 从句到 made 结束，tastes great 是主句的一部分。"),
+      task("choice","选出能填入空格的一项","The girl ___ sits next to me is my best friend.","who","谁坐在我旁边？想想 sits 前面需要什么。","坐在我旁边的那个女孩是我最好的朋友。who 作 sits 的主语，不能省，也不用再加 she。这里也可以用 that。",["who","who she","she","不填"]),
+      task("order","依次点选词组，把时间放在 met 后面","我昨天见到的那位老师教物理。","The teacher I met yesterday teaches physics.","先找老师，再补充是哪一位，最后说这位老师教什么。","I met the teacher yesterday. 说明是哪位老师。主句是 The teacher teaches physics. 这里省去了作 met 宾语的关系词。",["teaches physics.","yesterday","The teacher","I met"]),
+      task("choice","能只删掉 which 吗？","The camera which fell broke.","不能","什么掉了下来？fell 在从句里还需要谁作主语？","掉下来的那台相机坏了。which 是 fell 的主语。只删 which，从句就缺了主语。",["能","不能"]),
+      task("word","保留 that，点掉重复的宾语","The song that we heard it was lovely.","it","that 已经表示听到的那首歌。","The song that we heard was lovely. 不再需要 it 重复指代 song。"),
       task("span","选出省略了关系词的定语从句","The keys you found belong to Maya.","you found","试着补成 you found the keys。","你找到的钥匙是玛雅的。belong 是主句动词。"),
-      task("choice","从句里的 which 作什么成分？","The report which our team published won an award.","宾语","把 our team published 后面的对象补回来。","Our team published the report. 团队是主语，报告是宾语。",["主语","宾语","时间状语"]),
-      task("word","点出主句谓语中的实义动词","The number of students who cycle to school has risen.","risen","哪个动词表示人数的变化？","人数上升了。has risen 是主句谓语，cycle 在从句里。"),
-      task("span","独立拆句，选出完整的定语从句","The findings that researchers presented last week have changed clinical practice.","that researchers presented last week","先找主干，哪些信息说明了研究结果的来源和时间？","The findings have changed clinical practice. 研究人员上周公布的结果改变了临床实践。"),
-      task("span","找出修饰 proposal 的从句","The proposal we discussed on Monday was rejected.","we discussed on Monday","想想提案是何时被讨论的。","从句省去了作宾语的关系代词，主句是 The proposal was rejected."),
-      task("choice","哪一句能只省去 who？","比较两句中是谁在帮忙。","The child who we helped waved.","先找 helped 的主语。","第二句的 we 是主语，who 作宾语。第一句的 who 自己作主语。",["The child who helped us waved.","The child who we helped waved."]),
-      task("word","点出从句修饰的名词","The shoes of the boy who won were muddy.","boy","谁赢了？","赢的是男孩，沾着泥的是他的鞋。"),
-      task("span","独立选出定语从句","The books my father gave me still smell of coffee.","my father gave me","主句说的是书的气味。","My father gave me the books. 从句里省略了指代书的关系代词。"),
-      task("choice","这里可以直接省去 who 吗？","My brother, who works abroad, is coming home.","不能","注意逗号和从句的主语。","这是补充说明，且 who 作主语，不能直接删除。",["可以","不能"])
+      task("choice","从句里的 which 作什么成分？","The report which our team published won an award.","宾语","把这件事还原一下。谁发布了什么？","Our team published the report. 团队发布了报告。which 指报告，作 published 的宾语。报告在主句中获奖。",["主语","宾语"]),
+      task("word","点出主句谓语中的实义动词，只选一个词","The number of students who cycle to school has risen.","risen","哪个动词表示人数的变化？","骑车上学的学生人数增加了。has risen 是主句谓语动词组，cycle 在从句里。"),
+      task("span","独立拆句，选出完整的定语从句","The findings that researchers presented last week have changed clinical practice.","that researchers presented last week","先找主干，哪些信息说明了研究结果的来源和时间？","The findings have changed clinical practice. 研究人员上周展示的研究结果改变了临床实践。"),
     ]
   },
   {
@@ -147,3 +142,18 @@ export const lessons: Lesson[] = [
     ]
   },
 ];
+
+// Only used to validate older backups. No new work is assigned from this edition.
+const original=lessons.find(l=>l.id===unitId)!;
+export const legacyClass:Lesson={...original,id:legacyId,version:1,intro:8,questions:[
+  ...original.questions.slice(0,2),
+  task("choice","选词填空，保留逗号","My aunt, ___ lives in Leeds, is visiting us.","who","","",["whom","that","who","不填"]),
+  ...original.questions.slice(3,7),
+  task("choice","从句里的 which 作什么成分？","The report which our team published won an award.","宾语","","",["主语","宾语","时间状语"]),
+  ...original.questions.slice(8),
+      task("span","找出修饰 proposal 的从句","The proposal we discussed on Monday was rejected.","we discussed on Monday","想想提案是何时被讨论的。","从句省去了作宾语的关系代词，主句是 The proposal was rejected."),
+      task("choice","哪一句能只省去 who？","比较两句中是谁在帮忙。","The child who we helped waved.","先找 helped 的主语。","第二句的 we 是主语，who 作宾语。第一句的 who 自己作主语。",["The child who helped us waved.","The child who we helped waved."]),
+      task("word","点出从句修饰的名词","The shoes of the boy who won were muddy.","boy","谁赢了？","赢的是男孩，沾着泥的是他的鞋。"),
+      task("span","独立选出定语从句","The books my father gave me still smell of coffee.","my father gave me","主句说的是书的气味。","My father gave me the books. 从句里省略了指代书的关系代词。"),
+      task("choice","这里可以直接省去 who 吗？","My brother, who works abroad, is coming home.","不能","注意逗号和从句的主语。","这是补充说明，且 who 作主语，不能直接删除。",["可以","不能"])
+]};

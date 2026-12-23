@@ -60,3 +60,7 @@
 }
 @keyframes appear {from {opacity:0;transform:translateY(5px)}}
 @keyframes swipe {from {clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+
+.pick {font:inherit;letter-spacing:inherit;padding:0 .08em;border-bottom:2px solid var(--border-default);border-radius:4px}
+.pick:hover,.pick:focus-visible {color:var(--green);background:var(--accent-soft)}
+.retry {margin-top:10px;font-size:14px;color:var(--green)}

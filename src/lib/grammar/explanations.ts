@@ -1,5 +1,26 @@
 // Fixed classroom recordings. Text also serves as a transcript for muted playback.
+export const newExplanations={
+  antecedent:"住在隔壁的是这位女士。后面这段话，帮我们认出是哪位女士。这里被描述的名词，叫先行词。",
+  subject:"还记得开头那个会说法语的女孩吗？合并句子的时候，我们用关系词代替了原来的主语。这里也是一样。关系词已经指明了住在隔壁的人，再加一个代词，主语就重复了。",
+  book:"我买了一本书。这本书很有意思。要说清楚是哪一本，就把描述放在 book 后面。这里的 that 还可以换成 which。",
+  object:"我买了什么？买了这本书。书是 bought 的宾语，which 在从句里就担任这个角色。换成 that，作用也一样。",
+  people:"在今天这类说明是哪一个人、哪一件东西的句子里，指人常用 who，指物常用 which。刚才这两个例子都能用 that。",
+  price:"这句话说了两件事。我们买了什么？又是什么涨了？先把说买票的那一段找出来。",
+  caller:"打电话的是作家。放回从句里，who 就是 called 的主语。整句话还告诉我们，这位作家住在附近。",
+  receiver:"这次我打给作家。我是打电话的人，作家是我打电话的对象。所以这里的 who 作 called 的宾语。",
+  omit:"刚才遮住的是整段描述。现在只拿掉一个词。第一句，who 作主语，不能只删它。第二句，who 作动词的宾语。在这样的限定性定语从句里，这个宾语关系词可以省，也可以留。",
+  shelf:"掉下来的是书。这里 which 作 fell 的主语，和刚才第一句的 who 一样，不能直接省掉。",
+  repeat:"我们再看看那本书。单独说，我买了它，可以用 it。现在把这句话放回去，看看同一本书是不是被说了两次。",
+  redundant:"that 已经指这本书，作 bought 的宾语。再放一个 it 就重复了。即使省去 that，这个位置还是留给前面那本书的，也不用补 it。",
+  missing:"这次看不见 who 了。先找出表示道谢的那个动作。想一想，我向谁道了谢？",
+  nurse:"把 who 补在表示护士的名词后面，就看得更清楚了。我向护士道谢，护士是我道谢的对象。这里的 who 作动词的宾语，所以可以省略。",
+  order:"排好了。先读护士做了什么，再把中间那段放回来。现在我们还知道，是哪位护士笑了。",
+  verb:"看看第一句。have 是助动词，后面表示上涨的词，是实义动词。它们一起构成现在完成时。第二句中间多了一个副词，表示上涨的幅度很大。接下来，只找说出具体变化的那个动词。",
+  restore:"政府推出措施，措施减少污染。读懂主句以后，别忘了把政府去年推出的这层意思放回来。这样才知道说的是哪些措施。",
+  girl:"坐在我旁边的是那个女孩。这里，who 指的是女孩，又作 sits 的主语。只删掉它，从句就缺了主语。再加一个 she，主语又重复了。"
+} as const;
 export const explanations={
+  ...newExplanations,
   "neighbor": "现在，先把这段话拿开。剩下的句子依然完整，我们知道她是一位医生。再把它放回来，就知道说的是哪位女士了。",
   "tickets": "你看，买的是票，涨的却是票价。找主干的时候，先把描述票的那一段放到旁边，再看，究竟是什么涨了。",
   "writer": "先别急着记规则。第一句，是谁给我打电话？是那位作家。第二句呢？是我打给作家。只有第二句里的关系代词可以省略。",
@@ -10,4 +31,4 @@ export const explanations={
   "recap": "今天我们练了三个动作。先找被描述的名词，再把描述它的那一段单独拿出来，最后读一读剩下的主干。下次遇到长句，也试着这样拆一拆。"
 } as const;
 export type Explanation=keyof typeof explanations;
-export const exerciseNotes:Partial<Record<number,Explanation>>={3:"aunt",6:"song",9:"students"};
+export const exerciseNotes:Partial<Record<number,Explanation>>={3:"girl",6:"song",9:"students"};

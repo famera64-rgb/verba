@@ -3,7 +3,7 @@
 import { useEffectEvent, useEffect, useRef, useState } from "react";
 import { Pause, Volume2 } from "lucide-react";
 import { claimSpeechFocus } from "@/lib/speech";
-import { explanations, type Explanation } from "@/lib/grammar/explanations";
+import { newExplanations, explanations, type Explanation } from "@/lib/grammar/explanations";
 import tracks from "@/lib/grammar/relative-audio.json";
 import s from "./ClauseClass.module.css";
 
@@ -73,7 +73,12 @@ export function ReadExample({sentence,accent}:{sentence:string;accent:Accent}){
   </button>;
 }
 
-export function ExplanationAudio({name,auto=false,muted,delay=350}:{name:Explanation;auto?:boolean;muted:boolean;delay?:number}){
+type ExplanationProps={name:Explanation;auto?:boolean;muted:boolean;delay?:number};
+export function ExplanationAudio(props:ExplanationProps){
+  if(Object.hasOwn(newExplanations,props.name)&&!Object.hasOwn(tracks.lesson.supplements,"explain-"+props.name+".mp3"))return null;
+  return <ExplanationClip key={props.name} {...props}/>;
+}
+function ExplanationClip({name,auto=false,muted,delay=350}:ExplanationProps){
   const player=useRecording("explain-"+name+".mp3");
   const [show,toggle]=useState(false);
   const manual=useRef(false);

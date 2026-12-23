@@ -5,13 +5,15 @@ import {readFile,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 import {validMP3,atomicAudio} from "../src/lib/speech-library.ts";
 import {lessonTakes} from "../src/lib/grammar/relative-narration.ts";
-import {scenes,writerExamples} from "../src/lib/grammar/relative.ts";
 
 const source=process.argv[2]||".next/lesson-audition/relative";
 const dir="public/grammar/relative";
 const manifest="src/lib/grammar/relative-audio.json";
 const previous=JSON.parse(await readFile(manifest,"utf8"));
-const sentences=new Set([...scenes.map(s=>s.sentence).filter(Boolean),...writerExamples]);
+// This mix uses the six original takes only. Never synthesize error examples,
+// Chinese ordering instructions or multi-line comparisons as English.
+const sentences=Object.keys(previous["en-US"].examples).filter(line=>/^en-US-[1-6]\.mp3$/.test(previous["en-US"].examples[line]));
+if(sentences.length!==6)throw Error("Missing original example tracks");
 const ffmpeg=(input,args)=>execFileSync("ffmpeg",["-nostdin","-loglevel","error",...args,"pipe:1"],
   {input,windowsHide:true,maxBuffer:16000000,timeout:30000});
 const encode=pcm=>ffmpeg(pcm,["-f","s16le","-ar","24000","-ac","1","-i","pipe:0","-codec:a","libmp3lame","-b:a","96k","-f","mp3"]);
@@ -46,7 +48,7 @@ for(const {recording,pause,captions} of lessonTakes){
 
 const file="classroom.mp3";
 outputs.set(file,encode(Buffer.concat(audio)));
-const examples={};
+const examples={...previous["en-US"].examples};
 for(const text of sentences){
   // Keep the sentence-to-recording mapping stable when the order of the exercises changes.
   const filename=previous["en-US"].examples[text];
@@ -58,7 +60,7 @@ for(const text of sentences){
 for(const [name,data] of outputs)if(!validMP3(data))throw Error("Invalid output: "+name);
 const seconds=Number((samples/24000).toFixed(3));
 const result={
-  lesson:{file,teacher:"Maia",reader:"Jennifer",starts,seconds},
+  lesson:{...previous.lesson,file,teacher:"Maia",reader:"Jennifer",starts,seconds},
   "en-US":{voice:"Jennifer",examples},
   "en-GB":{voice:previous["en-GB"].voice,examples:previous["en-GB"].examples},
 };

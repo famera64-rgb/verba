@@ -1,7 +1,8 @@
 import type { DatabaseSync } from "node:sqlite";
 import { randomUUID } from "node:crypto";
 import { nextOpen, respond } from "./practice";
-import { lessons, type Lesson } from "./content";
+import { unitId } from "./relative";
+import { legacyClass, lessons, type Lesson } from "./content";
 
 type Progress = {point:string; version:number; step:number; stage:number; due:number|null; revision:string; updated:number};
 type Attempt = {id:string; point:string; version:number; step:number; hint:number; first_choice:number|null; final_choice:number|null; answered:number|null};
@@ -25,12 +26,35 @@ function attempts(db:DatabaseSync,lesson:Lesson){
     .all(lesson.id,lesson.version) as Attempt[];
 }
 
+// Project the old edition without mutating it on read. On the first accepted
+// action copy compatible rows into the new edition in the same transaction.
+const oldScenes=[0,1,2,8,10,17,21,24];
+function carryOver(lesson:Lesson,old:Progress|undefined,rows:Attempt[]){
+  if(!old||old.version!==legacyClass.version||lesson.id!==unitId)return;
+  const intro=lesson.intro!;
+  const items:Attempt[]=[];
+  for(const a of rows){
+    const i=a.step-legacyClass.intro!;
+    if(a.point!==old.point||a.version!==old.version||i<0||i>=lesson.practice!||i===2)continue;
+    const before=legacyClass.questions[i],after=lesson.questions[i];
+    const compatible=(n:number|null)=>n===null||before[2][n]===after[2][n];
+    if(before[1]!==after[1]||before[3]!==after[3]||!compatible(a.first_choice)||!compatible(a.final_choice))continue;
+    items.push({...a,point:lesson.id,version:lesson.version,step:intro+i});
+  }
+  const last=old.step-legacyClass.intro!;
+  const step=oldScenes[old.step]??(last>=0&&last<lesson.practice!?intro+last:intro+2);
+  return {items,progress:{...old,point:lesson.id,version:lesson.version,step,stage:0,due:null}};
+}
+
 export function course(db:DatabaseSync) {
   const records=db.prepare("SELECT * FROM grammar_progress ORDER BY updated DESC").all() as Progress[];
   const items=db.prepare("SELECT * FROM grammar_attempts WHERE answered IS NOT NULL").all() as Attempt[];
-  return lessons.map(({id,unit,title,goal,version,intro=0,practice=practiceCount})=>{
-    const p=records.find(r=>r.point===id);
-    const done=items.filter(a=>a.point===id&&a.version===version&&a.step<intro+practice);
+  return lessons.map(lesson=>{
+    const {id,unit,title,goal,version,intro=0,practice=practiceCount}=lesson;
+    const current=records.find(r=>r.point===id);
+    const prior=!current?carryOver(lesson,records.find(r=>r.point===legacyClass.id),items):undefined;
+    const p=current??prior?.progress;
+    const done=(prior?.items??items).filter(a=>a.point===id&&a.version===version&&a.step<intro+practice);
     const status=!p?"未开始":p.version!==version?"课程已更新":done.length<practice?"学习中":
       done.some(a=>a.hint)?"需要巩固":"已完成";
     return {id,title,goal,unit,status,updated:p?.updated??0,completed:done.length,practice};
@@ -39,12 +63,14 @@ export function course(db:DatabaseSync) {
 
 export function view(db: DatabaseSync, lesson:Lesson) {
   const {id,version,rule,examples,questions,intro=0,practice=practiceCount}=lesson;
-  const p=progress(db,id);
+  const current=progress(db,id);
+  const prior=!current&&id===unitId?carryOver(lesson,progress(db,legacyClass.id),attempts(db,legacyClass)):undefined;
+  const p=current??prior?.progress;
   if(p && p.version!==version) throw new Conflict("课程已更新，请重新加载");
   // Archived spaced reviews stay in storage, outside the current practice range.
   const total=intro+practice;
   const step=p&&(p.due!==null||p.stage>0)?total:Math.min(p?.step??0,total);
-  const history=new Map(attempts(db,lesson).map(a=>[a.step,a]));
+  const history=new Map((prior?.items??attempts(db,lesson)).map(a=>[a.step,a]));
   const items=questions.slice(0,practice).map((q,i)=>{
     const a=history.get(intro+i);
     const done=a?.answered!=null;
@@ -61,7 +87,7 @@ export function view(db: DatabaseSync, lesson:Lesson) {
   const complete=items.every(a=>a.done);
   // Only expose the complete set of solutions once all answers have been graded.
   const review=complete&&step===total?items.map((_,i)=>({...questionAt(i),hint:questions[i][4]})):[];
-  return {id,version,rule,examples,step,question,practiceCount:practice,items,complete,review,
+  return {id,version,rule,examples,step,updatedEdition:!!prior,question,practiceCount:practice,items,complete,review,
     helpedSteps:items.flatMap((a,i)=>a.done&&a.helped?[i]:[]),
     revision:p?.revision??"new",generation:generation(db),active:!!p,total};
 }
@@ -79,7 +105,14 @@ export function changeGrammar(db:DatabaseSync, lesson:Lesson, input:Record<strin
     const intro=lesson.intro??0;
     if(step===total)throw new Conflict("本次练习已结束");
     let next=step;
-    if(!progress(db,id)) db.prepare("INSERT INTO grammar_progress VALUES(?,?,0,0,NULL,?,?)").run(id,version,randomUUID(),now);
+    if(!progress(db,id)){
+      db.prepare("INSERT INTO grammar_progress VALUES(?,?,?,0,NULL,?,?)").run(id,version,step,randomUUID(),now);
+      if(v.updatedEdition){
+        const prior=carryOver(lesson,progress(db,legacyClass.id),attempts(db,legacyClass))!;
+        const insert=db.prepare("INSERT INTO grammar_attempts VALUES(?,?,?,?,?,?,?,?)");
+        for(const a of prior.items)insert.run(randomUUID(),id,version,a.step,a.hint,a.first_choice,a.final_choice,a.answered);
+      }
+    }
     if(step<intro && (op==="advance"||op==="skip")){
       next=op==="skip"?intro:step+1;
     }else if(op==="jump"&&intro&&typeof choice==="number"&&Number.isInteger(choice)&&choice>=0&&choice<total){
@@ -114,15 +147,16 @@ export function exportGrammar(db:DatabaseSync){
 
 // Restore by validating and replaying recorded choices. Never trust imported mastery or old revisions.
 export function restoreGrammar(db:DatabaseSync, data:unknown){
+  const editions=[...lessons,legacyClass];
   const backup=data as {version:number;progress:Progress[];attempts:Attempt[]};
   const invalid=()=>{throw new Error("Invalid grammar backup")};
   if((backup?.version!==1 && backup?.version!==2) || !Array.isArray(backup.progress)||!Array.isArray(backup.attempts)
-    || backup.progress.length>lessons.length || backup.attempts.length>lessons.reduce((n,l)=>n+l.questions.length,0)) invalid();
+    || backup.progress.length>editions.length || backup.attempts.length>editions.reduce((n,l)=>n+l.questions.length,0)) invalid();
   db.exec("DELETE FROM grammar_attempts; DELETE FROM grammar_progress");
   const seen=new Set<string>();
   let count=0;
   for(const p of backup.progress){
-    const lesson=lessons.find(l=>l.id===p.point && l.version===p.version);
+    const lesson=editions.find(l=>l.id===p.point && l.version===p.version);
     if(!lesson)throw new Error("Unsupported grammar revision");
     const {intro=0,practice=practiceCount}=lesson;
     if(seen.has(p.point)||!Number.isSafeInteger(p.step)||p.step<0||p.step>intro+lesson.questions.length)invalid();
