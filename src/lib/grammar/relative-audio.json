@@ -63,7 +63,18 @@
       "en-US-12.mp3": "75aa407ba188f1d0ea33139c298d2e88d6510c1f9bfc23ce6a78d81cf43e7aa8",
       "en-US-13.mp3": "b4d9f1ef5eb5f09a287c89dc19f596ef3a26b73c7127fa7e8284cebfac354ef9",
       "en-US-14.mp3": "b07fa072229aec41ede952920f8b62f3cd60d1100fe84faebb92351c7c8e211a",
-      "en-US-15.mp3": "9fdf11362295ac171c21e594dfaf2b65c43c63130224b570580e2554895b7d10"
+      "en-US-15.mp3": "9fdf11362295ac171c21e594dfaf2b65c43c63130224b570580e2554895b7d10",
+      "bridge-locate.mp3": "ec49c77d38363d40f6649cafaeecb7b9d5eb038c327dbf8613becd6999f1c314",
+      "bridge-compare.mp3": "2bce45300d1b90ed7324f43ae9b174ae94e22b375b25406287bbb71cbafdb9c2",
+      "bridge-fixed.mp3": "419f3f470d8a065d3e7a707d25f63b6cd0d89427fc2e10d5572bafd7eb4e8b4f",
+      "bridge-switch.mp3": "79265f1aa1e8166c0992a0df5a1a1aef9504d7d4cbf1199286bf2952a1c88ace",
+      "bridge-hold.mp3": "0d6362d497d70a352b1460baa06188150574901379c86bede48895b3bce8c570",
+      "bridge-insert.mp3": "724d523236221ae6c3b824dea7541e60dc36ab35892ffa729847fe4f2fe824a2",
+      "bridge-swap.mp3": "7887d9066393fefa9b95ed6cfbfd44e6c49d2758328dc7b171137a73bf63c6b0",
+      "bridge-point.mp3": "c0eb3d569aab12edd22b03cc497dbb9069dc00e2756ebe60a2a3c438318ce4bf",
+      "bridge-tryThat.mp3": "f7f6f72ec9cf32fbcfbad55717f7484e58a91a06b3cc19b14fdf5f757cf342b2",
+      "bridge-span.mp3": "3996acac2075365c07f4175afb10cc95c74cf1b10e8f386b09a417e2087c619d",
+      "bridge-returnBook.mp3": "341f94a0be9c3f2a4362087bf98756c357627feac2633f29dfeca31758a6ea9b"
     }
   },
   "en-US": {

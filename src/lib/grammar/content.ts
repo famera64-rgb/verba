@@ -1,4 +1,4 @@
-import { legacyId, scenes, selections, unitId, type Interaction } from "./relative";
+import { legacyId, introSteps, selections, unitId, type Interaction } from "./relative";
 // Teaching drafts. Revision freezes examples, exercise order and answer keys together.
 export type Example = [sentence: string, translation: string, explanation: string, contrast?:string];
 export type Question = [prompt: string, sentence: string, choices: string[], answer: number, hint: string, explanation: string, kind?:Interaction, pieces?:string[]];
@@ -15,7 +15,7 @@ function task(kind:Interaction,prompt:string,sentence:string,answer:string,hint:
 export const lessons: Lesson[] = [
   {
     id:unitId,version:2,unit:"互动课堂",title:"定语从句",goal:"从合并两句话到独立拆解长句",rule:"",examples:[],
-    intro:scenes.length,practice:10,questions:[
+    intro:introSteps,practice:10,questions:[
       task("word","点出 who 指代的名词","The engineer who designed this bridge retired.","engineer","谁设计了桥？","设计桥的是工程师。bridge 是 designed 的宾语。"),
       task("span","选出完整的定语从句","The soup that Dad made tastes great.","that Dad made","哪一段说明汤是谁做的？","爸爸做的汤味道很好。Dad made the soup. 从句到 made 结束，tastes great 是主句的一部分。"),
       task("choice","选出能填入空格的一项","The girl ___ sits next to me is my best friend.","who","谁坐在我旁边？想想 sits 前面需要什么。","坐在我旁边的那个女孩是我最好的朋友。who 作 sits 的主语，不能省，也不用再加 she。这里也可以用 that。",["who","who she","she","不填"]),

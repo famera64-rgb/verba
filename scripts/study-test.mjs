@@ -11,38 +11,71 @@ import { once } from "node:events";
 import { createServer } from "node:net";
 import { empty, typeLetter } from "../src/lib/spell.ts";
 
-import {scenes, selections} from "../src/lib/grammar/relative.ts";
-import {newExplanations,exerciseNotes} from "../src/lib/grammar/explanations.ts";
+import {interactions,introSteps,phaseStarts,selections} from "../src/lib/grammar/relative.ts";
+import {teacherTakes,readerTakes} from "../src/lib/grammar/relative-lesson.ts";
+import {newExplanations,exerciseNotes,explanations} from "../src/lib/grammar/explanations.ts";
+import {intro,teacher,notes,prompts} from "./grammar-class-takes.mjs";
 import {speechKey,validMP3} from "../src/lib/speech-library.ts";
 const tracks=JSON.parse(readFileSync("src/lib/grammar/relative-audio.json","utf8"));
-const referenced=new Set([...scenes.flatMap(s=>[s.explanation,s.introAudio]),...Object.values(exerciseNotes)]);
-const scriptLines=new Set(scenes.flatMap(s=>[s.sentence,s.corrected,...(s.board??[])]));
-scriptLines.add("I bought it.");
+const scenes=Object.values(interactions);
+const {voice,...mixes}=JSON.parse(readFileSync("src/lib/grammar/relative-guided.json","utf8"));
+assert.equal(voice.teacher,teacher);
+assert.equal(voice.reader,"Jennifer");
+for(const [files,lines] of [[voice.feedback,prompts],[voice.explanations,notes]]){
+  assert.deepEqual(Object.keys(files),Object.keys(lines));
+  for(const file of Object.values(files)){
+    assert.ok(file.startsWith(teacher.toLowerCase()+"/"));
+    assert.ok(validMP3(readFileSync(resolve("public/grammar/relative",file))),file);
+  }
+}
+assert.deepEqual(phaseStarts,[0,1,8,10,21,25]);
+assert.equal(introSteps,25);
+assert.deepEqual(Object.keys(mixes),["opening","book","tickets","roles","challenge","recap"]);
+const used=[];
+for(const {file,seconds,starts,lengths} of Object.values(mixes)){
+  assert.ok(validMP3(readFileSync(resolve("public/grammar/relative",file))),file);
+  let end=0;
+  for(const [id,at] of Object.entries(starts)){
+    assert.ok(at>=end && lengths[id]>0,id);
+    end=at+lengths[id];
+    if(id.startsWith("en-"))assert.ok(Object.values(tracks["en-US"].examples).includes("en-US-"+id.slice(3)+".mp3"));
+    else if(id!=="intro")used.push(id);
+  }
+  assert.ok(end<=seconds,file);
+}
+let previousCue=-1;
+for(const [id] of intro.flatMap(take=>take.captions)){
+  const at=mixes.opening.captions[id];
+  assert.ok(at>previousCue&&at<mixes.opening.lengths.intro,id);
+  previousCue=at;
+}
+assert.deepEqual(used.sort(),Object.keys({...teacherTakes,...readerTakes}).sort());
+for(const name of Object.values(exerciseNotes))assert.ok(explanations[name],name);
 function checkTake(file,voice,text){
   assert.equal(tracks.lesson.supplements[file],speechKey("qwen3-tts-flash-realtime:"+voice,text),file);
   assert.ok(validMP3(readFileSync(resolve("public/grammar/relative",file))),file);
 }
 for(const [name,text] of Object.entries(newExplanations)){
-  assert.ok(referenced.has(name),name);
   checkTake("explain-"+name+".mp3","Maia",text);
 }
 for(const [text,file] of Object.entries(tracks["en-US"].examples)){
   if(!Object.hasOwn(tracks.lesson.supplements,file))continue;
-  assert.ok(scriptLines.has(text),text);
   checkTake(file,"Jennifer",text);
 }
 for(const accent of ["en-US","en-GB"]){
   for(const [sentence,file] of Object.entries(tracks[accent].examples)){
     assert.ok(readFileSync(resolve("public/grammar/relative",file)).length>800,file);
-    assert.ok(!scenes.some(s=>s.corrected&&s.sentence===sentence),"Do not read incorrect examples");
+    assert.ok(!scenes.some(s=>s.remove&&s.sentence===sentence),"Do not read incorrect examples");
   }
 }
 for(const scene of scenes){
-  if(scene.revealSpan)assert.ok(scene.sentence.includes(scene.revealSpan));
-  if(!scene.answer) continue;
-  const options=selections(scene.kind,scene.sentence,scene.pieces);
-  assert.equal(options.filter(x=>x===scene.answer).length,1,scene.title);
-  if(scene.corrected)assert.equal(scene.sentence.replace(" "+scene.answer+" "," "),scene.corrected);
+  const options=scene.kind==="insert"?["book","end"]:selections(scene.kind,scene.sentence,scene.pieces);
+  assert.equal(options.filter(x=>x===scene.answer).length,1,scene.prompt);
+  if(scene.remove)assert.ok(tracks["en-US"].examples[scene.sentence.replace(" "+scene.answer+" "," ")]);
+}
+if(process.argv.includes("--grammar-audio-only")){
+  console.log("PASS grammar audio, captions and interactions");
+  process.exit(0);
 }
 for(const word of ["I","a","Mr.","Ms.","No.","p.m.","B.C.","i.e.","don't","look up"])assert.ok(isLookupText(word),word);
 assert.equal(isLookupText("This is a sentence."),false);

@@ -3,7 +3,9 @@
 import { useEffectEvent, useEffect, useRef, useState } from "react";
 import { Pause, Volume2 } from "lucide-react";
 import { claimSpeechFocus } from "@/lib/speech";
-import { newExplanations, explanations, type Explanation } from "@/lib/grammar/explanations";
+import { explanations, type Explanation } from "@/lib/grammar/explanations";
+import {teacherTakes} from "@/lib/grammar/relative-lesson";
+import mix from "@/lib/grammar/relative-guided.json";
 import tracks from "@/lib/grammar/relative-audio.json";
 import s from "./ClauseClass.module.css";
 
@@ -62,8 +64,10 @@ export function useRecording(file:string) {
 export function ReadExample({sentence,accent}:{sentence:string;accent:Accent}){
   const files:Record<string,string>=tracks[accent].examples;
   const file=files[sentence];
+  return file?<ExampleClip key={file} file={file}/>:null;
+}
+function ExampleClip({file}:{file:string}){
   const player=useRecording(file);
-  if(!file)return null;
   const label=player.status==="error"?"朗读失败，重试":player.active?"暂停朗读":"朗读原句";
   return <button type="button" aria-label={label} title={label} className={s.read}
     onClick={()=>player.active?player.pause():player.play()}>
@@ -75,11 +79,12 @@ export function ReadExample({sentence,accent}:{sentence:string;accent:Accent}){
 
 type ExplanationProps={name:Explanation;auto?:boolean;muted:boolean;delay?:number};
 export function ExplanationAudio(props:ExplanationProps){
-  if(Object.hasOwn(newExplanations,props.name)&&!Object.hasOwn(tracks.lesson.supplements,"explain-"+props.name+".mp3"))return null;
-  return <ExplanationClip key={props.name} {...props}/>;
+  const files:Partial<Record<Explanation,string>>=mix.voice.explanations;
+  const file=props.name==="recap"?mix.recap.file:files[props.name];
+  return file?<ExplanationClip key={file} {...props} file={file}/>:null;
 }
-function ExplanationClip({name,auto=false,muted,delay=350}:ExplanationProps){
-  const player=useRecording("explain-"+name+".mp3");
+function ExplanationClip({name,file,auto=false,muted,delay=350}:ExplanationProps & {file:string}){
+  const player=useRecording(file);
   const [show,toggle]=useState(false);
   const manual=useRef(false);
   const start=useEffectEvent(()=>{
@@ -100,6 +105,6 @@ function ExplanationClip({name,auto=false,muted,delay=350}:ExplanationProps){
       {player.active?"暂停讲解":player.status==="error"?"播放失败，重试":"听讲解"}
     </button>
     <button aria-expanded={show} onClick={()=>toggle(!show)}>{show?"收起文字":"看讲解稿"}</button>
-    {show&&<p>{explanations[name]}</p>}
+    {show&&<p>{name==="recap"?teacherTakes.recapLesson:explanations[name]}</p>}
   </div>;
 }

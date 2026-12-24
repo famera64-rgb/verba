@@ -1,0 +1,196 @@
+"use client";
+
+import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
+import { useReducedMotion } from "framer-motion";
+import { ArrowRight, Pause, Play, RotateCcw, SkipBack, SkipForward, Volume2, VolumeX } from "lucide-react";
+import { useRecording } from "./ClauseAudio";
+import s from "./ClauseOpening.module.css";
+
+type Stop={step:number;at:number;resume:number;label:string;review:number};
+type Track={file:string;seconds:number;beats:number[];checkpoints:Stop[]};
+export type LessonControls={
+  muted:boolean;mute:(value:boolean)=>void;busy:boolean;next:()=>void;
+  answered:number[];remember:(step:number)=>void;
+};
+type Props=LessonControls & {
+  track:Track;initial?:number;cover?:boolean;autoNext?:boolean;nextLabel:string;
+  board:(time:number)=>ReactNode;
+  question:(step:number,done:(resumeAt?:number)=>void,replay:()=>void)=>ReactNode;
+};
+function QuestionSlot({render,step,done,replay}:{render:Props["question"];step:number;done:(at?:number)=>void;replay:()=>void}){
+  return <>{render(step,done,replay)}</>;
+}
+const clock=(n:number)=>Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2,"0");
+
+function useQuietControls(started:boolean,playing:boolean,toggle:()=>void){
+  const panel=useRef<HTMLDivElement>(null);
+  const [idle,setIdle]=useState(false);
+  const onSpace=useEffectEvent(toggle);
+  useEffect(()=>{
+    if(!started)return;
+    const controls=panel.current!;
+    let timeout:number;
+    let pressing=false;
+    const wake=()=>{
+      window.clearTimeout(timeout);
+      setIdle(false);
+      if(playing&&!pressing)timeout=window.setTimeout(()=>setIdle(true),2300);
+    };
+    const down=(event:PointerEvent)=>{
+      pressing=controls.contains(event.target as Node);
+      wake();
+    };
+    const up=()=>{pressing=false;wake();};
+    const move=(event:PointerEvent)=>{
+      if(event.pointerType==="mouse"&&(event.movementX||event.movementY))wake();
+    };
+    const key=(event:KeyboardEvent)=>{
+      wake();
+      if(event.code!=="Space"||event.repeat||event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey)return;
+      const target=event.target as HTMLElement;
+      if(target!==document.body&&!target.contains(controls))return;
+      event.preventDefault();
+      onSpace();
+    };
+    const abort=new AbortController();
+    const options={signal:abort.signal};
+    window.addEventListener("pointermove",move,options);
+    window.addEventListener("pointerdown",down,options);
+    window.addEventListener("pointerup",up,options);
+    window.addEventListener("pointercancel",up,options);
+    window.addEventListener("keydown",key,options);
+    controls.addEventListener("focusin",wake,options);
+    if(playing)timeout=window.setTimeout(()=>setIdle(true),2300);
+    return ()=>{
+      abort.abort();
+      window.clearTimeout(timeout);
+      setIdle(false);
+    };
+  },[playing,started]);
+  return {panel,quiet:playing&&idle};
+}
+
+
+// Each chapter has one recording. Seeking only moves the playhead.
+// Only natural playback and explicit checkpoint buttons open an interaction.
+export default function ClauseGuided({track,initial=0,cover=false,autoNext=false,nextLabel,board,question,
+  muted,mute,busy,next,answered,remember}:Props){
+  const {file,seconds,beats,checkpoints}=track;
+  const player=useRecording(file);
+  const reduced=useReducedMotion();
+  const [started,start]=useState(!cover);
+  const [time,update]=useState(initial);
+  const [stop,ask]=useState<Stop|null>(null);
+  const [review,setReview]=useState<Stop|null>(null);
+  const [ended,finish]=useState(false);
+  const position=useRef(initial);
+  const autoResume=useRef(true);
+  const failed=player.status==="error";
+  const move=(at:number)=>{position.current=at;update(at);};
+  const begin=useEffectEvent(()=>{
+    if(cover)return;
+    if(document.hidden)player.seek(initial);
+    else player.play(initial);
+  });
+  useEffect(()=>{begin();},[]);
+
+  function go(at:number,play=player.active){
+    const target=Math.max(0,Math.min(seconds,Math.round(at*1000)/1000));
+    ask(null);
+    setReview(null);
+    finish(target>=seconds);
+    move(target);
+    if(target>=seconds||!play)player.pause();
+    if(play&&target<seconds)player.play(target);
+    else player.seek(target);
+  }
+  function check(item:Stop,resume:boolean){
+    autoResume.current=resume;
+    player.pause();
+    player.seek(item.at);
+    move(item.at);
+    finish(false);
+    setReview(null);
+    ask(item);
+  }
+  function onTime(audio:HTMLAudioElement){
+    if(stop||ended||audio.error||audio.seeking||audio.ended)return;
+    // Browsers round media seeks. Match the millisecond precision of the cue sheet.
+    const at=Math.round(audio.currentTime*1000)/1000;
+    const hit=checkpoints.find(c=>position.current<c.at&&at>=c.at&&
+      (!answered.includes(c.step)||review===c));
+    if(hit&&!audio.paused){check(hit,true);return;}
+    move(at);
+  }
+  function done(at?:number){
+    if(!stop)return;
+    if(!answered.includes(stop.step))remember(stop.step);
+    go(at??stop.resume,autoResume.current&&!document.hidden&&!failed);
+  }
+  function replay(){
+    if(!stop)return;
+    go(stop.review,true);
+    setReview(stop);
+  }
+  function toggle(){
+    if(stop)return;
+    if(ended)go(0,true);
+    else if(player.active)player.pause();
+    else player.play(time);
+  }
+  const {panel,quiet}=useQuietControls(started,player.status==="playing"&&!stop&&!ended,toggle);
+  const sound=<button onClick={()=>mute(!muted)} aria-label={muted?"开启声音":"静音"} title={muted?"开启声音":"静音"}>
+    {muted?<VolumeX size={19}/>:<Volume2 size={19}/>}</button>;
+  const label=ended?"重播":failed?"重试音频":player.active?"暂停":"继续播放";
+  function step(forward:boolean){
+    const at=forward?beats.find(t=>t>time+.05)??seconds:beats.filter(t=>t<time-.35).at(-1)??0;
+    const hit=checkpoints.find(c=>time<c.at&&at>=c.at&&!answered.includes(c.step));
+    if(forward&&hit)check(hit,player.active);
+    else go(at);
+  }
+  return <div className={s.opening} data-started={started}>
+    <audio {...player.events} muted={muted} preload="metadata" onTimeUpdate={e=>onTime(e.currentTarget)}
+      onEnded={e=>{
+        if(stop||ended||!e.currentTarget.ended)return;
+        move(seconds);finish(true);
+        if(autoNext&&!busy)next();
+      }}/>
+    {stop?<QuestionSlot key={stop.step} render={question} step={stop.step} done={done} replay={replay}/>:board(time)}
+    {!started?<div className={s.start}>
+      <button className="btn btn-accent" onClick={()=>{start(true);go(0,true);}}><Play size={17} fill="currentColor"/>开始上课</button>
+      {reduced&&<button className="btn btn-ghost" onClick={()=>start(true)}>逐句阅读</button>}
+      <div className={s.meta}>{sound}{muted?"静音字幕":"双语讲解"} · {clock(seconds)}</div>
+    </div>:<div className={s.transport} ref={panel} data-quiet={quiet} data-question={!!stop}>
+      {failed&&!ended&&<p role="status">音频加载失败，可重试或用前后按钮阅读讲解。</p>}
+      <div className={s.scrub}>
+        <span>{clock(time)}</span>
+        <div className={s.timeline}>
+          <input type="range" min={0} max={seconds} step=".001" value={time} aria-label="讲解进度"
+            aria-valuetext={clock(time)} onChange={e=>go(Number(e.target.value))}
+            onKeyDown={e=>{
+              if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;
+              e.preventDefault();go(time+(e.key==="ArrowLeft"?-5:5));
+            }} style={{backgroundSize:100*time/seconds+"% 3px,100% 3px"}}/>
+          {checkpoints.map(item=><button key={item.step} className={s.node}
+            style={{left:(item.at/seconds*100)+"%"}} aria-label={"互动 · "+item.label}
+            data-done={answered.includes(item.step)} aria-current={stop===item?"step":undefined}
+            onClick={()=>check(item,true)}><span>{item.label}</span></button>)}
+        </div>
+        <span>{clock(seconds)}</span>
+      </div>
+      {!stop&&<div className={s.actions}>
+        <div>{sound}{!ended&&<button title="从头播放" aria-label="从头播放" onClick={()=>go(0,true)}><RotateCcw size={17}/></button>}</div>
+        <div>
+          <button aria-label="上一句" title="上一句" onClick={()=>step(false)}><SkipBack size={17}/></button>
+          <button className={s.play} aria-keyshortcuts="Space" aria-label={label} title={label} onClick={toggle}>
+            {ended||failed?<RotateCcw size={18}/>:player.active?<Pause size={18}/>:<Play size={18} fill="currentColor"/>}
+          </button>
+          <button aria-label="下一句" title="下一句" disabled={ended} onClick={()=>step(true)}><SkipForward size={17}/></button>
+        </div>
+        {ended?<button disabled={busy} className="btn btn-accent" onClick={next}>{nextLabel} <ArrowRight size={15}/></button>:
+          <button className={s.skip} onClick={()=>go(seconds,false)}>跳过讲解 <ArrowRight size={15}/></button>}
+      </div>}
+      {player.status==="loading"&&<small role="status">正在加载音频…</small>}
+    </div>}
+  </div>;
+}

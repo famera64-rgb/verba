@@ -1,10 +1,15 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { LayoutGroup, MotionConfig, motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Check, Lightbulb, RotateCcw, Volume2, VolumeX, X } from "lucide-react";
-import { phases, scenes, writerExamples, type Interaction, type Scene } from "@/lib/grammar/relative";
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { LayoutGroup, MotionConfig, motion } from "framer-motion";
+import { ArrowRight, Check, Lightbulb, RotateCcw, Volume2, VolumeX, X } from "lucide-react";
+import { phases, phaseStarts, interactions, introSteps as intro, type Interaction, type Scene } from "@/lib/grammar/relative";
 import type { LessonView } from "@/lib/grammar/engine";
+import { chapters,resumeAt } from "@/lib/grammar/relative-guided";
+import ClauseGuided from "./ClauseGuided";
+import ClauseBoard from "./ClauseBoard";
+import g from "./ClauseGuided.module.css";
+import opening from "./ClauseOpening.module.css";
 import ClauseOpening from "./ClauseOpening";
 import { blankAnswer,nextOpen,respond,type Answer } from "@/lib/grammar/practice";
 import { exerciseNotes } from "@/lib/grammar/explanations";
@@ -15,7 +20,6 @@ import s from "./ClauseClass.module.css";
 type Props={accent:Accent;lesson:LessonView;busy:boolean;send:(op:string,choice?:number)=>Promise<LessonView|undefined>;exit:()=>void;retry:ReactNode};
 type Sound={play:(cue:GrammarCue)=>void;stop:()=>void};
 const glide={duration:.36,ease:[.2,.75,.2,1] as const};
-const intro=scenes.length;
 const nextIcon=<ArrowRight size={16}/>;
 const resetIcon=<RotateCcw size={15}/>;
 
@@ -43,59 +47,43 @@ function Feedback({title,children,tone="note",split=false}:{title:string;childre
 }
 
 // Measure resting positions, ignoring Motion's temporary layout transforms.
-function Relation({noun}:{noun?:string}){
+function Relation(){
   const ref=useRef<SVGSVGElement>(null);
-  const [line,setLine]=useState<string|null>("");
+  const [line,setLine]=useState("");
   useLayoutEffect(()=>{
-    const board=ref.current!.parentElement!;
-    const from=board.querySelector<HTMLElement>("[data-from=true]");
-    const to=board.querySelector<HTMLElement>("[data-to=true]");
+    const svg=ref.current!,board=svg.parentElement!;
+    const from=board.querySelector("[data-from=true]");
+    const to=board.querySelector("[data-to=true]");
     if(!from||!to)return;
+    // Each row may have its own positioned and animated parent. Use SVG-local coordinates for both.
+    let frame=0,until=0;
     const measure=()=>{
-      const x=from.offsetLeft+from.offsetWidth/2, y=from.offsetTop+from.offsetHeight-3;
-      const u=to.offsetLeft+to.offsetWidth/2, v=to.offsetTop+3;
-      const last=from.parentElement?.lastElementChild as HTMLElement|null;
-      if(noun&&last&&last.offsetTop>from.offsetTop){
-        setLine(null);
-        return;
-      }
-      const middle=(y+v)/2;
-      setLine(`M ${x} ${y} C ${x} ${middle+8} ${u} ${middle-8} ${u} ${v}`);
+      const box=svg.getBoundingClientRect(),a=from.getBoundingClientRect(),b=to.getBoundingClientRect();
+      const x=a.left+a.width/2-box.left,y=a.bottom-box.top-3;
+      const u=b.left+b.width/2-box.left,v=b.top-box.top+3;
+      const mid=(y+v)/2;
+      setLine(v>y?`M ${x} ${y} C ${x} ${mid+8} ${u} ${mid-8} ${u} ${v}`:"");
+      if(performance.now()<until)frame=requestAnimationFrame(measure);
     };
-    measure();
-    const observer=new ResizeObserver(measure);
-    [board,from,to].forEach(el=>observer.observe(el));
-    return ()=>observer.disconnect();
-  },[noun]);
-  return <>
-    <svg ref={ref} className={s.relation} aria-hidden="true">
-      {line&&<path key={line} d={line} pathLength="1"/>}
-    </svg>
-    {line===null&&<span className={s.relationLabel}>修饰 {noun}</span>}
-  </>;
-}
-
-function Omit({done,accent}:{accent:Accent;done:()=>void}){
-  const [removed,set]=useState([false,false]);
-  const [tried,remember]=useState([false,false]);
-  return <div className={s.duo}>{["called me","I called"].map((tail,i)=>
-    <div key={tail}>
-      <div className={s.line} lang="en"><motion.span layout="position">The writer</motion.span>
-        {!removed[i]?<motion.span layout="position" className={s.ink}>who</motion.span>:i===0?<span className={s.gap}>___</span>:null}
-        <motion.span layout="position">{tail} lives nearby.</motion.span>
-        {!removed[i]&&<ReadExample sentence={writerExamples[i]} accent={accent}/>}</div>
-      <div className={s.caption}><span aria-live="polite">{removed[i]?i===0?"缺少主语。是谁打给我的？这里不能直接删掉 who。":"句子完整。I 是主语，who 是 called 的宾语。":i===0?"给我打电话的作家住在附近。":"我给那位作家打过电话，那位作家住在附近。"}</span>
-        <button onClick={()=>{
-          set(removed.map((v,j)=>j===i?!v:v));
-          remember(tried.map((v,j)=>j===i||v));
-          if(tried[1-i])done();
-        }}>{removed[i]?"恢复":"拿掉"} who</button></div>
-    </div>)}</div>;
+    const follow=()=>{
+      cancelAnimationFrame(frame);
+      until=performance.now()+500;
+      frame=requestAnimationFrame(measure);
+    };
+    const observer=new ResizeObserver(follow);
+    [board,from,to,from.parentElement!,to.parentElement!].forEach(el=>observer.observe(el));
+    follow();
+    return ()=>{cancelAnimationFrame(frame);observer.disconnect();};
+  },[]);
+  return <svg ref={ref} className={s.relation} aria-hidden="true">
+    {line&&<path d={line} pathLength="1"/>}
+  </svg>;
 }
 
 type InputProps={
+  guided?:boolean;remove?:boolean;
   kind:Interaction;sentence:string;pieces:string[];locked:boolean;value:string;
-  onPick:(v:string)=>void;split?:boolean|null;mistake?:boolean;correct?:boolean;onToggle?:()=>void;
+  onPick:(v:string)=>void;mistake?:boolean;correct?:boolean;
 };
 
 // One stroke per visual line, even when the sentence wraps or fonts load late.
@@ -128,7 +116,7 @@ function SelectionInk({start,end}:{start:number;end:number}){
   </svg>;
 }
 
-function WordSelection({kind,sentence,locked,value,onPick,split,mistake,correct,onToggle}:InputProps){
+function WordSelection({guided,remove,kind,sentence,locked,value,onPick,mistake,correct}:InputProps){
   const [anchor,begin]=useState<number|null>(null);
   const [hover,preview]=useState<number|null>(null);
   const drag=useRef<number|null>(null);
@@ -149,10 +137,7 @@ function WordSelection({kind,sentence,locked,value,onPick,split,mistake,correct,
   }
   function token(word:string,i:number){
     const on=i>=start&&i<=end;
-    const noun=!!onToggle&&i===start-1;
-    return <motion.button key={i} layout="position" layoutId={"w"+i}
-      data-from={split&&noun}
-      data-noun={noun}
+    return <motion.button key={i} layout="position" layoutId={"w"+i} data-remove={remove&&locked&&on}
       disabled={locked} aria-pressed={on}
       onPointerDown={e=>{
         dragged.current=false;
@@ -174,23 +159,18 @@ function WordSelection({kind,sentence,locked,value,onPick,split,mistake,correct,
       onClick={e=>{if(!dragged.current||e.detail===0)pick(i);}}
     >{word}{i===words.length-1?sentence.slice(-1):""}</motion.button>;
   }
-  return <div className={s.board} data-correct={correct} data-mistake={mistake}>
+  return <div className={guided?g.pick:s.board} data-correct={correct} data-mistake={mistake}>
+    {remove&&<small>待修改</small>}
     <div className={s.diagram} data-mistake={mistake} onPointerLeave={()=>{drag.current=null;preview(null);}}>
       <div className={s.words} lang="en">
-        {!split&&start>=0&&<SelectionInk start={start} end={end}/>}
-        {words.map((w,i)=>split&&i>=start&&i<=end?null:token(w,i))}
+        {start>=0&&<SelectionInk start={start} end={end}/>}
+        {words.map(token)}
       </div>
-      {split&&<>
-        <div className={s.branch} data-to="true" lang="en"><SelectionInk start={start} end={end}/>{words.map((w,i)=>i>=start&&i<=end?token(w,i):null)}</div>
-        <Relation noun={words[start-1]}/>
-      </>}
     </div>
-    <Reveal>{onToggle?<button className={s.toggle} aria-expanded={!!split} disabled={split===null} onClick={onToggle}>
-      {resetIcon}{split?"还原句子":"再拆一次"}</button>:
-      (!locked||correct===undefined)&&<div className={s.instruction}>
+    {(!guided||range)&&<Reveal>{(!locked||correct===undefined)&&<div className={s.instruction}>
         {range?(anchor!==null?"再点另一个端点，选中整段":value?"已选中一段":"点选首尾两个词，或按住鼠标划选"):"点选一个单词"}
         {(anchor!==null||value)&&<button disabled={locked} onClick={()=>{begin(null);preview(null);onPick("");}}>清除选择</button>}
-      </div>}</Reveal>
+      </div>}</Reveal>}
   </div>;
 }
 
@@ -226,90 +206,54 @@ function correction(scene:Scene,picked:string){
   return scene.hint;
 }
 
-function Coach({scene,complete,busy,returning,accent,sound,muted,mute}:{
-  scene:Scene;accent:Accent;complete:()=>void;busy:boolean;returning:boolean;
-  sound:Sound;muted:boolean;mute:(value:boolean)=>void;
-}){
-  const [picked,pick]=useState("");
-  const [solved,solve]=useState<"answer"|"demo"|null>(null);
-  const [wrong,miss]=useState<string[]>([]);
-  const [hint,show]=useState(false);
-  const [split,separate]=useState<boolean|null>(null);
-  const [turn,reset]=useState(0);
-  const reduced=useReducedMotion();
-  const clear=()=>{sound.stop();solve(null);pick("");reset(turn+1);miss([]);show(false);separate(null);};
-  const sample=scene.kind==="omit";
-  const last=scene===scenes.at(-1);
-  const previous=wrong.at(-1);
-  const revealed=solved&&scene.revealSpan;
-  const invalid=!!picked&&previous===picked;
-  const correct=solved==="answer";
-  const finish=(how:"answer"|"demo")=>{
-    if(solved)return;
-    solve(how);
-    if(how==="demo"){
-      if(!sample)sound.play("demo");
-    }else if(last&&!returning)sound.play("practice");
-    else if(scene.explanation)sound.play("right");
-    else if(previous)sound.play("corrected");
-    else sound.play(scene===scenes[1]?"found":"right");
-  };
-  // Allow the learner to see the confirmed selection before moving the clause.
-  useEffect(()=>{
-    if(!solved||!scene.split)return;
-    const timer=window.setTimeout(()=>separate(true),reduced?0:320);
-    return ()=>window.clearTimeout(timer);
-  },[scene,solved,reduced]);
+function Insertion({value,locked,pick}:{value:string;locked:boolean;pick:(v:string)=>void}){
+  const phrase=<span className={s.ink}>that I bought</span>;
+  function slot(id:string,word:string){
+    return <button aria-label={"放在 "+word+" 后面"} aria-pressed={value===id}
+      disabled={locked} onClick={()=>pick(id)}>＋</button>;
+  }
+  return <div className={g.insert} lang="en">
+    {!locked&&<div>{phrase}</div>}
+    <div>The book {locked?phrase:slot("book","book")} is interesting{!locked&&slot("end","interesting")}.</div>
+  </div>;
+}
 
-  if(scene.kind==="demo")return <>
-    <h1>{scene.title}</h1><p className={s.prompt}>{scene.prompt}</p>
-    <div className={s.board}>
-      {scene.board?.map(line=><p key={line} className={s.before} lang="en">{line}<ReadExample sentence={line} accent={accent}/></p>)}
-      <p className={s.line} lang="en">{scene.sentence}<ReadExample sentence={scene.sentence} accent={accent}/></p>
-    </div>
-    <Feedback title="看变化">{scene.note}</Feedback>
-    {scene.explanation&&<ExplanationAudio name={scene.explanation} auto muted={muted}/>}
-    <div className={s.controls}><button className="btn btn-accent" disabled={busy} onClick={complete}>{scene.next??"继续"}{nextIcon}</button></div>
-  </>;
-  if(scene.kind==="merge")return <ClauseOpening muted={muted} mute={mute} title={scene.title} relation={<Relation/>} next={complete} busy={busy}/>;
+function GuidedQuestion({scene,accent,done,replay}:{scene:Scene;accent:Accent;done:()=>void;replay:()=>void}){
+  const [picked,pick]=useState("");
+  const [help,helped]=useState(false);
+  const [demo,show]=useState(false);
+  const correct=picked===scene.answer;
+  const locked=correct||demo;
+  const wrong=!!picked&&!locked;
+  const resume=useEffectEvent(done);
+  useEffect(()=>{
+    if(!locked)return;
+    const timer=window.setTimeout(()=>resume(),demo?1650:1350);
+    return ()=>window.clearTimeout(timer);
+  },[locked,demo]);
+  const value=demo?scene.answer:picked;
+  const remove=!!scene.remove;
+  const choose=(v:string)=>{pick(v);helped(false);};
+  const prompt=wrong?correction(scene,picked):help?scene.hint:scene.prompt;
   return <>
-    <h1>{scene.title}</h1><p className={s.prompt}>{solved&&scene.corrected?"改好后的句子":scene.prompt}{!sample&&!scene.corrected&&<ReadExample sentence={scene.sentence} accent={accent}/>}</p>
-    {scene.gloss&&<details className={s.gloss}><summary>查看词义</summary>{scene.gloss}</details>}
-    {revealed?<WordSelection kind="span" sentence={scene.sentence} pieces={[]} locked correct
-      value={revealed} split={split} onPick={()=>{}} onToggle={()=>separate(!split)}/>:
-      solved&&scene.corrected?<p className={s.line} lang="en">{scene.corrected}<ReadExample sentence={scene.corrected} accent={accent}/></p>:
-      scene.kind==="omit"?<Omit accent={accent} key={turn} done={()=>finish("demo")}/>:
-      <SentenceInput key={turn} kind={scene.kind} sentence={scene.sentence} pieces={scene.pieces??[]} locked={!!solved}
-        correct={correct} split={split} mistake={!solved&&invalid} value={picked} onPick={value=>{if(invalid)sound.stop();pick(value);}}
-        onToggle={solved&&scene.split?()=>separate(!split):undefined}/>}
-    <Reveal>
-      {solved&&scene.board?.map(line=><p key={line} lang="en" className={s.contrast}>{line}</p>)}
-      {solved?<Feedback tone={correct?"right":"note"} split={scene.split}
-        title={sample?"判断的关键是，谁在打电话":solved==="demo"?"看看这一步":scene.success??"答对了"}>{scene.note}</Feedback>:
-        hint?<Feedback tone="hint" title={previous?(invalid?"再试一次":"上一次的提示"):"给你一个线索"}>{previous?correction(scene,previous):scene.hint}</Feedback>:
-        scene.guide&&<Feedback title="怎么读这句话">{scene.guide}</Feedback>}
-      {!solved&&!picked&&!previous&&scene.introAudio&&<ExplanationAudio name={scene.introAudio} auto muted={muted}/>}
-      {!solved&&scene.introAudio==="repeat"&&<p className={s.before} lang="en">I bought it.<ReadExample sentence="I bought it." accent={accent}/></p>}
-      {solved&&scene.explanation&&<ExplanationAudio name={scene.explanation} auto={correct&&!sample&&!last} muted={muted} delay={scene.split?850:460}/>}
-    </Reveal>
-    {solved?<div key="done" className={s.controls} data-result={scene.split?"split":"done"}>
-      <button disabled={busy} className="btn btn-ghost" onClick={clear}>{resetIcon}{sample?"再看一次":"重新试试"}</button>
-      <button disabled={busy} className="btn btn-accent" onClick={complete}>{last?(returning?"结束回看":"进入课后练习"):scene.next??"继续"}{nextIcon}</button>
-    </div>:scene.answer&&<div key="answer" className={s.controls}>
-      <button className="btn btn-ghost" onClick={()=>{
-        if(wrong.length>=1){reset(turn+1);pick(scene.answer);finish("demo");}
-        else show(!hint);
-      }}>
-        <Lightbulb size={16}/>{wrong.length>=1?"看示范":hint?"收起提示":"给我提示"}</button>
-      <button className="btn btn-accent" disabled={!picked||busy||invalid} onClick={()=>{
-        if(picked===scene.answer)finish("answer");
-        else{
-          show(true);
-          miss([...wrong.filter(v=>v!==picked),picked]);
-          if(!previous)sound.play("again");
-        }
-      }}>确认选择 <Check size={16}/></button>
-    </div>}
+    <div className={opening.board}>
+      <div>
+        {scene.kind==="insert"?<Insertion value={value} pick={choose} locked={locked}/>:
+          <SentenceInput key={demo?"demo":"student"} guided remove={remove} kind={scene.kind} sentence={scene.sentence}
+            pieces={scene.pieces??[]} value={value} onPick={choose} locked={locked} correct={locked} mistake={wrong}/>}
+        {scene.gloss&&<details className={s.gloss}><summary>查看词义</summary>{scene.gloss}</details>}
+      </div>
+    </div>
+    <div className={opening.subtitle+" "+g.prompt} aria-live="polite">
+      {locked?<p className={g.result}>{demo?"示范":<><Check size={21} strokeWidth={3}/>答对了</>}</p>:
+        <p key={prompt} data-hint={wrong||help}>{prompt}</p>}
+    </div>
+    <div className={g.tools} data-locked={locked}>
+      {!locked&&!remove&&<ReadExample sentence={scene.sentence} accent={accent}/>}
+      <button disabled={locked} onClick={replay}><RotateCcw size={14}/>回看讲解</button>
+      {wrong||help?<button disabled={locked} onClick={()=>show(true)}>看示范</button>:
+        <button disabled={locked} onClick={()=>helped(true)}><Lightbulb size={14}/>给我提示</button>}
+    </div>
   </>;
 }
 
@@ -410,18 +354,24 @@ export default function ClauseClass(props:Props){
     {...saved,question:saved.review[browse],step:intro+browse}:saved;
   const index=replay??l.step;
   const sound=useGrammarFeedback(muted,index);
-  const scene=scenes[index];
-  const phase=scene?.phase??(l.question?5:6);
+  const inLesson=index<intro;
+  const phase=inLesson?phaseStarts.findLastIndex(start=>start<=index):l.question?5:6;
+  const chapter=chapters[phase-1];
+  const surface=inLesson?"lesson-"+phase:index;
+  const [answered,setAnswered]=useState<number[]>(()=>saved.step>=intro?[]:
+    chapters.flatMap(t=>t.checkpoints).filter(c=>c.step<saved.step).map(c=>c.step));
+  const controls={muted,mute,busy,answered,remember:(step:number)=>{
+    setAnswered(old=>old.includes(step)?old:[...old,step]);
+    // Persist only normal forward checkpoints. Revisiting another point must not overwrite a later position.
+    if(replay===null&&step>0&&step+1<phaseStarts[phase+1]&&step>=saved.step&&!busy)void send("jump",step+1);
+  }};
   const heading=useRef<HTMLDivElement>(null);
   useEffect(()=>{
     heading.current?.focus({preventScroll:true});
     heading.current?.closest(".main-viewport")?.scrollTo({top:0,behavior:"instant"});
-  },[index]);
+  },[surface]);
   const lessonNames=["指代","从句边界","关系词","语序","省略条件","重复宾语","省略结构","句子成分","主句谓语","长句拆解"];
-  const next=()=>{
-    if(replay!==null)seek(index+1===intro||index+1===l.step?null:index+1);
-    else void send("advance");
-  };
+  const next=()=>navigate(phase+1);
   const jump=(i:number)=>{
     readRecap(false);
     if(run)setRun({...run,cursor:i});
@@ -447,7 +397,7 @@ export default function ClauseClass(props:Props){
       if(!l.question)jump(Math.max(0,l.items.findIndex(a=>!a.done)));
       return;
     }
-    const target=scenes.findIndex(item=>item.phase===i);
+    const target=phaseStarts[i];
     if(l.step>=intro||target<l.step)seek(target);
     else{
       seek(null);
@@ -480,11 +430,11 @@ export default function ClauseClass(props:Props){
       <header className={s.bar}>
         <div className={s.headerStart}>
           <button disabled={busy} onClick={exit}><X size={17}/>退出课堂</button>
-          {index>0&&<button aria-label={muted?"开启课堂提示音":"关闭课堂提示音"} title={muted?"开启课堂提示音":"关闭课堂提示音"}
+          {index>0&&!inLesson&&<button aria-label={muted?"开启课堂提示音":"关闭课堂提示音"} title={muted?"开启课堂提示音":"关闭课堂提示音"}
             onClick={()=>mute(!muted)}>{muted?<VolumeX size={17}/>:<Volume2 size={17}/>}</button>}
         </div>
         <strong>定语从句</strong>
-        {replay!==null?<button disabled={busy} onClick={()=>seek(null)}>返回进度</button>:scene?
+        {replay!==null?<button disabled={busy} onClick={()=>seek(null)}>返回进度</button>:inLesson?
           <div className={s.links}>{index>0&&<button disabled={busy} onClick={()=>seek(0)}>从头回看</button>}<button disabled={busy} onClick={()=>navigate(5)}>直接练习</button></div>:
           <button disabled={busy} onClick={()=>navigate(0)}>回看讲解</button>}
       </header>
@@ -497,20 +447,24 @@ export default function ClauseClass(props:Props){
         </button>;
       })}</nav>
       {retry}
-      {l.updatedEdition&&<p className={s.disclaimer}>课程已更新，已保留可沿用的进度。第 3 题已换题，请重新作答。</p>}
+      {l.updatedEdition&&phase===5&&<p className={s.disclaimer}>课程已更新，已保留可沿用的进度。第 3 题已换题，请重新作答。</p>}
       {busy&&<span className={s.saving} role="status">正在同步…</span>}
       <div className={s.main} data-practice={phase===5}>
       <div className={s.body} tabIndex={-1} ref={heading}>
-        {index>0&&<div className={s.kicker}>0{phase+1} <span/> {phase===5&&run?"自主重练":phases[phase]}
+        {index>0&&!inLesson&&<div className={s.kicker}>0{phase+1} <span/> {phase===5&&run?"自主重练":phases[phase]}
           {phase===5&&" · "+(index-intro+1)+" / "+l.practiceCount}</div>}
-        <LayoutGroup id={"lesson-"+index}>
-          <div className={s.stage} key={index}>
-            {scene?<Coach muted={muted} mute={mute} sound={sound} accent={props.accent} scene={scene} complete={next} busy={busy} returning={replay!==null}/>:
+        <LayoutGroup id={"lesson-"+surface}>
+          <div className={s.stage} key={surface}>
+            {index===0?<ClauseOpening {...controls} next={next} title={phases[0]} relation={<Relation/>}/>:
+            inLesson?<ClauseGuided {...controls} track={chapter} initial={resumeAt[index]}
+              next={next} autoNext={phase<4} nextLabel={phase===4?"开始练习":phases[phase+1]}
+              board={time=><ClauseBoard phase={phase} {...(chapter.cues.findLast(c=>c.at<=time+.01)??chapter.cues[0])}/>}
+              question={(step,done,replay)=><GuidedQuestion scene={interactions[step]} accent={props.accent} done={done} replay={replay}/>}/>:
             l.question?<Practice sound={sound} muted={muted} {...props} lesson={l} send={act}/>:<>
               <h1>{run?"重练完成":"定语从句 · 课堂回顾"}</h1>
               <p className={s.prompt}>共 {l.practiceCount} 题，独立答对 {completed} 题{completed<l.practiceCount?`，还需巩固 ${l.helpedSteps.length} 题`:""}。</p>
               <div className={s.summary}>
-                <p>先找被描述的名词，再把修饰它的从句单独拿出来，最后读一读剩下的主干。最后放回描述，确认说的是哪一个。</p>
+                <p>读句子时，先找被描述的名词，暂时遮住整段定语从句。读通主句后，再放回细节。</p>
                 <p>只省关系词时，先还原短句。本课这类限定性从句里，作主语不能直接省，作动词宾语可以省。</p>
                 <ExplanationAudio name="recap" auto={recap&&!run} muted={muted}/>
                 <div className={s.skills}>
@@ -530,7 +484,6 @@ export default function ClauseClass(props:Props){
             </>}
           </div>
         </LayoutGroup>
-        {scene&&index>0&&<button className={s.back} disabled={busy} onClick={()=>seek(index-1)}><ArrowLeft size={15}/>上一步</button>}
         {run&&phase!==6&&<button className={s.back} onClick={()=>{setRun(null);seek(null);}}>结束重练，返回首次回顾</button>}
       </div>
       {phase===5&&<PracticeNav lesson={l} busy={busy} jump={jump}/>}

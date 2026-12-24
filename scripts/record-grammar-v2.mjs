@@ -6,23 +6,39 @@ import {DatabaseSync} from "node:sqlite";
 import {randomUUID} from "node:crypto";
 import WebSocket from "ws";
 import {newExplanations} from "../src/lib/grammar/explanations.ts";
+import {takes as classroom,model} from "./grammar-class-takes.mjs";
+import {bridges} from "../src/lib/grammar/relative-bridges.ts";
 import {atomicAudio,readMP3,speechKey,validMP3} from "../src/lib/speech-library.ts";
 
 const manifest="src/lib/grammar/relative-audio.json";
 const tracks=JSON.parse(readFileSync(manifest,"utf8"));
 const dir="public/grammar/relative";
 const cache="build/grammar-recordings";
-const model="qwen3-tts-flash-realtime";
-const takes=Object.entries(newExplanations).map(([id,text])=>({id,text,voice:"Maia",file:"explain-"+id+".mp3"}));
+const original=Object.entries(newExplanations).map(([id,text])=>({id,text,voice:"Maia",file:"explain-"+id+".mp3"}));
 for(const [text,file] of Object.entries(tracks["en-GB"].examples)){
-  if(/^en-GB-(7|8|9|10|11|12)\.mp3$/.test(file))takes.push({text,file:file.replace("en-GB","en-US"),voice:"Jennifer"});
+  if(/^en-GB-(7|8|9|10|11|12)\.mp3$/.test(file))original.push({text,file:file.replace("en-GB","en-US"),voice:"Jennifer"});
 }
 for(const [i,text] of ["I bought a book.","The book is interesting.","I bought it."].entries()){
-  takes.push({text,file:"en-US-"+(13+i)+".mp3",voice:"Jennifer"});
+  original.push({text,file:"en-US-"+(13+i)+".mp3",voice:"Jennifer"});
 }
-if(takes.length!==27||new Set(takes.map(t=>t.file)).size!==takes.length)throw Error("Check the recording list");
+const continuous=process.argv.includes("--continuous");
+const takes=continuous
+  ?classroom
+  :process.argv.includes("--bridges")
+  ?Object.entries(bridges).map(([id,text])=>({text,voice:"Maia",file:"bridge-"+id+".mp3"}))
+  :original;
+if(original.length!==27||new Set(takes.map(t=>t.file)).size!==takes.length)throw Error("Check the recording list");
 console.log("Planned clips",takes.length,"Text characters",takes.reduce((n,t)=>n+[...t.text].length,0));
-if(!process.argv.includes("--record"))process.exit(0);
+let estimate=0,missing=0;
+for(const {text,voice} of takes){
+  if(await readMP3(join(cache,speechKey(model+":"+voice,text)+".mp3")))continue;
+  estimate+=[...text].reduce((n,c)=>n+(/[\u3400-\u9fff]/u.test(c)?2:1),0);
+  missing++;
+}
+console.log("Uncached takes",missing,"Estimated billable characters",estimate);
+if(!process.argv.includes("--record")||!missing)process.exit(0);
+const maxUnits=Number(process.argv.find(arg=>arg.startsWith("--max-units="))?.split("=")[1]??Infinity);
+if(!(estimate<=maxUnits))throw Error("Recording exceeds approved character budget");
 if(existsSync(".env.local"))process.loadEnvFile(".env.local");
 let space=process.env.DASHSCOPE_WORKSPACE_ID,secret=process.env.DASHSCOPE_API_KEY;
 const dbPath=join(process.env.VERBA_DATA_DIR||"data","verba.db");
@@ -46,7 +62,7 @@ function record({voice,text}){
     });
     const chunks=[];
     const send=(type,body={})=>socket.send(JSON.stringify({event_id:randomUUID(),type,...body}));
-    const timer=setTimeout(()=>fail("Timeout"),45000);
+    const timer=setTimeout(()=>fail("Timeout"),90000);
     function fail(msg){clearTimeout(timer);reject(Error(msg));socket.terminate();}
     socket.on("error",()=>fail("TTS connection failed"));
     socket.on("close",()=>{clearTimeout(timer);reject(Error("Connection ended early"));});
@@ -55,7 +71,7 @@ function record({voice,text}){
         const e=JSON.parse(data.toString());
         switch(e.type){
           case "session.created":
-            send("session.update",{session:{voice,mode:"commit",language_type:voice==="Maia"?"Auto":"English",response_format:"mp3",sample_rate:24000}});
+            send("session.update",{session:{voice,mode:"commit",language_type:voice==="Jennifer"?"English":"Auto",response_format:"mp3",sample_rate:24000}});
             break;
           case "session.updated":
             if(e.session.voice!==voice)return fail("Voice mismatch");
@@ -82,18 +98,20 @@ for(const take of takes){
   const {file,text,voice}=take;
   const hash=speechKey(model+":"+voice,text);
   const dest=join(dir,file);
-  if(hashes[file]===hash&&await readMP3(dest))continue;
+  if(!continuous&&hashes[file]===hash&&await readMP3(dest))continue;
   const raw=join(cache,hash+".mp3");
   let data=await readMP3(raw);
   if(!data){
     const clip=await record(take);
     data=clip.data;
-    const receipt={file,hash,usage:clip.usage,characters:[...text].length};
+    const receipt={file,hash,voice,usage:clip.usage,characters:[...text].length};
     appendFileSync(join(cache,"usage.jsonl"),JSON.stringify(receipt)+"\n");
     console.log(file,receipt.usage);
     if(!validMP3(data))throw Error("Invalid recording "+file);
     await atomicAudio(raw,data);
   }
+  // The continuous chapter is normalized and encoded once by assemble-grammar-guided.
+  if(continuous)continue;
   const filter=(voice==="Jennifer"?"atempo=0.90,":"")+"loudnorm=I=-18:TP=-2:LRA=8";
   const mp3=execFileSync(ffmpeg,["-nostdin","-loglevel","error","-i","pipe:0","-af",filter,
     "-ar","24000","-ac","1","-b:a","96k","-f","mp3","pipe:1"],{input:data,windowsHide:true});

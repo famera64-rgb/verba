@@ -1,0 +1,187 @@
+{
+  "opening": {
+    "file": "cherry/class-opening.mp3",
+    "seconds": 86.568,
+    "starts": {
+      "intro": 0,
+      "name": 67.738,
+      "middle": 79.052
+    },
+    "lengths": {
+      "intro": 67.488,
+      "name": 8.064,
+      "middle": 6.696
+    },
+    "captions": {
+      "title": 0,
+      "invite": 3.388,
+      "listen": 4.708,
+      "first": 8.204,
+      "firstZh": 9.791,
+      "second": 12.025,
+      "secondZh": 13.877,
+      "refer": 15.945,
+      "notice": 20.341,
+      "girl": 21.501,
+      "question": 23.811,
+      "replace": 26.951,
+      "move": 30.171,
+      "listenAgain": 33.031,
+      "joined": 34.375,
+      "joinedZh": 36.858,
+      "focus": 39.718,
+      "explain": 43.388,
+      "rule": 45.108,
+      "try": 47.426,
+      "hide": 48.956,
+      "check": 50.926,
+      "main": 54.334,
+      "answer": 56.091,
+      "meaning": 57.241,
+      "detail": 60.291,
+      "restore": 62.051,
+      "whole": 64.755
+    }
+  },
+  "book": {
+    "file": "cherry/class-book.mp3",
+    "seconds": 83.527,
+    "starts": {
+      "en-14": 2.7,
+      "book": 4.69,
+      "boughtBook": 11.884,
+      "bought": 13.465,
+      "place": 22.023,
+      "insert": 34.661,
+      "en-7": 44.229,
+      "which": 47.011,
+      "en-8": 54.587,
+      "select": 57.897,
+      "back": 70.943
+    },
+    "lengths": {
+      "en-14": 1.44,
+      "book": 6.144,
+      "boughtBook": 1.031,
+      "bought": 7.008,
+      "place": 11.088,
+      "insert": 8.688,
+      "en-7": 2.232,
+      "which": 6.456,
+      "en-8": 2.76,
+      "select": 11.496,
+      "back": 11.184
+    }
+  },
+  "tickets": {
+    "file": "cherry/class-tickets.mp3",
+    "seconds": 56.138,
+    "starts": {
+      "en-2": 2.7,
+      "tickets": 5.816,
+      "price": 16.524,
+      "core": 30.58,
+      "turn": 46.414
+    },
+    "lengths": {
+      "en-2": 2.496,
+      "tickets": 8.928,
+      "price": 12.456,
+      "core": 13.584,
+      "turn": 8.544
+    }
+  },
+  "roles": {
+    "file": "cherry/class-roles.mp3",
+    "seconds": 176.414,
+    "starts": {
+      "en-5": 2.7,
+      "caller": 5.632,
+      "subject": 17.596,
+      "en-6": 29.244,
+      "receiver": 32.026,
+      "omit": 45.24,
+      "rule": 55.874,
+      "en-9": 72.42,
+      "shelf": 75.95,
+      "fell": 85.948,
+      "en-15": 96.052,
+      "repeat": 97.48,
+      "once": 112.228,
+      "en-3": 124.116,
+      "nurse": 127.354,
+      "gap": 139.702,
+      "order": 151.238,
+      "en-10": 165.556,
+      "ordered": 168.24
+    },
+    "lengths": {
+      "en-5": 2.352,
+      "caller": 10.464,
+      "subject": 9.648,
+      "en-6": 2.232,
+      "receiver": 11.664,
+      "omit": 8.784,
+      "rule": 13.896,
+      "en-9": 2.88,
+      "shelf": 8.448,
+      "fell": 8.304,
+      "en-15": 0.888,
+      "repeat": 13.248,
+      "once": 9.888,
+      "en-3": 2.688,
+      "nurse": 10.848,
+      "gap": 9.336,
+      "order": 12.768,
+      "en-10": 2.064,
+      "ordered": 6.624
+    }
+  },
+  "challenge": {
+    "file": "cherry/class-challenge.mp3",
+    "seconds": 97.022,
+    "starts": {
+      "en-11": 2.7,
+      "verb": 6.14,
+      "adverb": 19.028,
+      "en-4": 30.526,
+      "policy": 36.49,
+      "reduced": 52.344,
+      "restore": 67.74,
+      "finish": 82.686
+    },
+    "lengths": {
+      "en-11": 2.88,
+      "verb": 11.088,
+      "adverb": 9.648,
+      "en-4": 5.184,
+      "policy": 14.304,
+      "reduced": 13.896,
+      "restore": 12.696,
+      "finish": 12.936
+    }
+  },
+  "recap": {
+    "file": "cherry/class-recap.mp3",
+    "seconds": 14.278,
+    "starts": {
+      "recapLesson": 0
+    },
+    "lengths": {
+      "recapLesson": 13.728
+    }
+  },
+  "voice": {
+    "teacher": "Cherry",
+    "reader": "Jennifer",
+    "feedback": {
+      "again": "cherry/feedback-again.mp3",
+      "corrected": "cherry/feedback-corrected.mp3"
+    },
+    "explanations": {
+      "girl": "cherry/explain-girl.mp3",
+      "song": "cherry/explain-song.mp3",
+      "students": "cherry/explain-students.mp3"
+    }
+  }
+}

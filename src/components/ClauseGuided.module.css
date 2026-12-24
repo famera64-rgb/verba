@@ -1,0 +1,57 @@
+.sheet,.pick,.insert {
+  position:relative;
+  min-width:0;
+  font:clamp(24px,2.5vw,36px)/1.6 var(--font-reading);
+  letter-spacing:-.015em;
+}
+.sheet {display:grid;gap:clamp(45px,8vh,78px)}
+.sheet[data-long=true] {font-size:clamp(22px,2.15vw,31px)}
+.row span[data-tone=strike] {color:var(--amber);text-decoration:line-through;text-decoration-thickness:2px}
+.insert {display:grid;gap:1.35em}
+.insert button {
+  display:inline-grid;place-items:center;vertical-align:middle;
+  width:2.2em;height:1.85em;margin:0 .25em;
+  border:1px dashed currentColor;border-radius:9px;
+  color:var(--green);background:var(--accent-soft);font:500 .68em/1 var(--font-ui);
+}
+.insert button:is(:hover,:focus-visible) {border-style:solid}
+.insert button[aria-pressed=true] {color:var(--amber);background:transparent}
+.sheet p {margin:6px 0 0;font:400 clamp(15px,1.25vw,18px)/1.6 var(--font-ui);color:var(--muted);letter-spacing:0}
+.sheet .translation {position:absolute;top:100%;left:0;right:0}
+.sheet .row>span {max-width:100%;white-space:normal;text-wrap:balance}
+@media(prefers-reduced-motion:no-preference){
+  .sheet .row>span::before {animation-duration:.78s}
+  .sheet p {animation:show .36s ease-out both}
+}
+@media(max-width:540px){
+  .sheet .row>span {font-size:clamp(20px,5vw,24px)}
+  .sheet .row em {top:calc(100% + 4px)}
+}
+.row {display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap}
+.row>span {position:relative;display:inline-block;margin:0 .125em;}
+.row span[data-line=true] {text-decoration:underline;text-decoration-color:#40b27a;text-decoration-thickness:2px;text-underline-offset:.16em}
+.row em,.pick small,.sheet small {
+  position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;
+  font:550 14px/1.6 var(--font-ui);letter-spacing:0;
+}
+.row em {top:calc(100% + 18px);color:var(--green)}
+.pick small,.sheet small {bottom:calc(100% + 16px);color:var(--amber)}
+.pick>div:first-of-type {min-height:0}
+.pick>div:nth-of-type(2) {position:absolute;top:calc(100% + 12px);width:100%}
+.pick button[data-remove=true] {text-decoration:line-through;text-decoration-thickness:2px}
+.tools,.tools button,.result {display:flex;align-items:center;justify-content:center;gap:7px}
+.tools {gap:22px;min-height:46px;margin:clamp(12px,3.5vh,36px) auto 0}
+.tools button {padding:8px;font:500 14px/1.5 var(--font-ui);color:var(--muted);border-radius:10px}
+.tools button:hover {background:var(--accent-soft);color:var(--green)}
+.tools[data-locked=true] {visibility:hidden}
+.result {color:var(--green);font-weight:600}
+.prompt p[data-hint=true] {color:var(--amber)}
+@media(prefers-reduced-motion:no-preference){
+  .row em,.pick small,.sheet small,.tools {animation:show .25s ease-out both}
+  .result svg {animation:tick .28s var(--ease-out-expo) both}
+  .pick button[data-remove=true] {transition:opacity .28s .28s;opacity:.25}
+  .tools button,.insert button {transition:color .18s,background-color .18s,transform .18s}
+  .insert button:active {transform:scale(.94)}
+}
+@keyframes show {from{opacity:0}}
+@keyframes tick {from{opacity:0;transform:scale(.65)}to{opacity:1;transform:scale(1)}}
