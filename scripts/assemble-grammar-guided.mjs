@@ -1,6 +1,6 @@
 // Master public speech locally. Only record-grammar-v2 --continuous --record can request new takes.
-import {execFileSync} from "node:child_process";
-import {readFileSync} from "node:fs";
+import {execFileSync,spawnSync} from "node:child_process";
+import {existsSync,readFileSync} from "node:fs";
 import {join} from "node:path";
 import {intro,teacher,model,takes,notes,prompts} from "./grammar-class-takes.mjs";
 import {atomicAudio,speechKey,validMP3} from "../src/lib/speech-library.ts";
@@ -22,6 +22,20 @@ const openingOffsets={
 const seconds=n=>+(n/48000).toFixed(3);
 const encode=data=>run([...pcm,"-i","pipe:0","-b:a","96k","-f","mp3"],data);
 const normalize="loudnorm=I=-19:TP=-2:LRA=8";
+// FFmpeg 4.4 single-pass loudnorm can attenuate short sentences by 30 dB.
+// Measure first, then apply fixed gain and limit peaks without shifting the cues.
+function english(data){
+  const args=[...pcm,"-i","pipe:0"];
+  const meter=spawnSync(process.env.FFMPEG_PATH||"ffmpeg",["-hide_banner",...args,
+    "-af",normalize+":print_format=json","-f","null","-"],{input:data,encoding:"utf8"});
+  const level=Number(meter.stderr?.match(/"input_i"\s*:\s*"([^"]+)"/)?.[1]);
+  if(meter.status!==0||!Number.isFinite(level))throw Error("Cannot measure English clip");
+  // 5 ms lookahead at 24 kHz. Pad the end before trimming the limiter delay.
+  const filter=`volume=${-19-level}dB,apad=pad_len=120,alimiter=limit=0.79:attack=5:level=false,atrim=start_sample=120`;
+  const output=run([...args,"-af",filter,...pcm],data);
+  if(output.length!==data.length)throw Error("English clip timing changed");
+  return output;
+}
 function introduction(){
   const parts=[];
   let bytes=0;
@@ -53,29 +67,39 @@ function decode(id){
   if(id.startsWith("en-")){
     const file="en-US-"+id.slice(3)+".mp3";
     if(!Object.values(original["en-US"].examples).includes(file))throw Error(file);
-    return run(["-i",join(folder,file),"-af",normalize,...pcm]);
+    return english(run(["-i",join(folder,file),...pcm]));
   }
   const take=takes.find(t=>t.id===id);
   if(!take)throw Error("Unknown take "+id);
   const key=speechKey(model+":"+take.voice,take.text);
-  return run(["-i",join("build/grammar-recordings",key+".mp3"),"-af",
-    (take.voice==="Jennifer"?"atempo=0.90,":"")+normalize,...pcm]);
+  // Edited clips recovered from an earlier master are already normalized, mono 24 kHz.
+  const edited=join("build/grammar-recordings",key+".pcm");
+  if(existsSync(edited))return readFileSync(edited);
+  const input=["-i",join("build/grammar-recordings",key+".mp3"),"-af"];
+  if(take.voice==="Jennifer")return english(run([...input,"atempo=0.90",...pcm]));
+  return run([...input,normalize,...pcm]);
 }
 // Each pause belongs to the preceding utterance. Checkpoints sit inside these gaps.
 const chapters={
   opening:[["intro",.25],["name",3.25],["middle",.82]],
   book:[["en-14",.55],["book",1.05],["boughtBook",.55],["bought",1.55],["place",1.55],
-    ["insert",.88],["en-7",.55],["which",1.12],["en-8",.55],["select",1.55],["back",1.4]],
+    ["insert",.88],["en-7",.55],["which",1.55],["select",1.55],["back",1.4]],
   tickets:[["en-2",.62],["tickets",1.78],["price",1.6],["core",2.25],["turn",1.18]],
-  roles:[["en-5",.58],["caller",1.5],["subject",2],["en-6",.55],["receiver",1.55],["omit",1.85],
-    ["rule",2.65],["en-9",.65],["shelf",1.55],["fell",1.8],["en-15",.54],["repeat",1.5],["once",2],
-    ["en-3",.55],["nurse",1.5],["gap",2.2],["order",1.55],["en-10",.62],["ordered",1.55]],
+  roles:[["tryTicket",1.6],["ticketShort",.65],["ticketAnswer",1.35],
+    ["en-5",.58],["caller",1.65],["subject",1.6],["swapCaller",.65],["en-6",.55],["receiver",1.55],["omit",1.85],
+    ["rule",3.65],["en-9",.65],["shelf",1.55],["fell",1.8],["en-15",.54],["repeat",1.5],["once",2],
+    ["en-3",.55],["nurse",1.5],["gap",2.2],["order",1.8],["en-10",.62],["ordered",1.45],["leadVerb",1.05]],
   challenge:[["en-11",.56],["verb",1.8],["adverb",1.85],["en-4",.78],["policy",1.55],
     ["reduced",1.5],["restore",2.25],["finish",1.4]],
   recap:[["recapLesson",.55]]
 };
-const tracks={};
+const manifest="src/lib/grammar/relative-guided.json";
+const only=process.argv.find(arg=>arg.startsWith("--only="))?.slice(7).split(",");
+if(only?.some(id=>!Object.hasOwn(chapters,id)))throw Error("Unknown chapter");
+const tracks=only?JSON.parse(readFileSync(manifest,"utf8")):{};
+if(only&&tracks.voice.teacher!==teacher)throw Error("Cannot mix teacher voices");
 for(const [id,takes] of Object.entries(chapters)){
+  if(only&&!only.includes(id))continue;
   const parts=[],starts={},lengths={};
   let samples=0;
   function silence(sec){const count=Math.round(sec*24000);parts.push(Buffer.alloc(count*2));samples+=count;}
@@ -93,7 +117,7 @@ for(const [id,takes] of Object.entries(chapters)){
   tracks[id]={file,seconds:+(samples/24000).toFixed(3),starts,lengths};
   console.log(id,tracks[id].seconds);
 }
-tracks.opening.captions=captions;
+if(!only||only.includes("opening"))tracks.opening.captions=captions;
 async function extras(entries,prefix){
   const files={};
   for(const id of Object.keys(entries)){
@@ -106,5 +130,5 @@ async function extras(entries,prefix){
   }
   return files;
 }
-tracks.voice={teacher,reader:"Jennifer",feedback:await extras(prompts,"feedback"),explanations:await extras(notes,"explain")};
-await atomicAudio("src/lib/grammar/relative-guided.json",Buffer.from(JSON.stringify(tracks,null,2)+"\n"));
+if(!only)tracks.voice={teacher,reader:"Jennifer",feedback:await extras(prompts,"feedback"),explanations:await extras(notes,"explain")};
+await atomicAudio(manifest,Buffer.from(JSON.stringify(tracks,null,2)+"\n"));

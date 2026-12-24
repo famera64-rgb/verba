@@ -37,8 +37,6 @@ export const interactions:Record<number,Scene>={
     hint:"把 which 遮住，看看 fell 在从句里还有主语吗？"},
   16:{kind:"word",sentence:"The book that I bought it is interesting.",prompt:"保留 that，点掉重复的宾语。",answer:"it",remove:true,
     hint:"that 已经代替了书。bought 后面还有哪个词也指这本书？"},
-  20:{kind:"order",sentence:"我今天早上道过谢的那位护士笑了。",prompt:"依次点词组，把 this morning 紧接在 thanked 后面。",pieces:["smiled.","this morning","The nurse","I thanked"],
-    answer:"The nurse I thanked this morning smiled.",hint:"先搭出 The nurse smiled. 再把描述放在 nurse 后面。"},
   23:{kind:"word",sentence:policy,gloss:policyGloss,prompt:"点出主句里的实义动词，只选一个词。",answer:"reduced",
     hint:"措施使污染发生了什么变化？",wordHints:{introduced:"这是政府做的事。再找措施带来的变化。",have:"have 是助动词，后面哪个词说明了具体变化？",significantly:"它说明变化的程度，找一找发生了什么变化。"}},
   24:{kind:"span",sentence:policy,gloss:policyGloss,prompt:"完整划出描述措施的从句。去年是政府推出措施的时间。",answer:"that the government introduced last year",

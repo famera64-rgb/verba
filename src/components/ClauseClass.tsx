@@ -7,6 +7,7 @@ import { phases, phaseStarts, interactions, introSteps as intro, type Interactio
 import type { LessonView } from "@/lib/grammar/engine";
 import { chapters,resumeAt } from "@/lib/grammar/relative-guided";
 import ClauseGuided from "./ClauseGuided";
+import ClauseSuccess,{successMs} from "./ClauseSuccess";
 import ClauseBoard from "./ClauseBoard";
 import g from "./ClauseGuided.module.css";
 import opening from "./ClauseOpening.module.css";
@@ -163,7 +164,7 @@ function WordSelection({guided,remove,kind,sentence,locked,value,onPick,mistake,
     {remove&&<small>待修改</small>}
     <div className={s.diagram} data-mistake={mistake} onPointerLeave={()=>{drag.current=null;preview(null);}}>
       <div className={s.words} lang="en">
-        {start>=0&&<SelectionInk start={start} end={end}/>}
+        {start>=0&&!(guided&&remove&&locked)&&<SelectionInk start={start} end={end}/>}
         {words.map(token)}
       </div>
     </div>
@@ -194,7 +195,6 @@ function SentenceInput(props:InputProps){
 
 function correction(scene:Scene,picked:string){
   if(scene.wordHints?.[picked])return scene.wordHints[picked];
-  if(scene.kind==="order"&&!picked.includes("I thanked this morning"))return "说明道谢的时间，把 this morning 紧接在 thanked 后面。";
   if(scene.kind!=="span")return scene.hint;
   const {answer,sentence}=scene;
   const selected=sentence.indexOf(picked),start=sentence.indexOf(answer);
@@ -228,7 +228,7 @@ function GuidedQuestion({scene,accent,done,replay}:{scene:Scene;accent:Accent;do
   const resume=useEffectEvent(done);
   useEffect(()=>{
     if(!locked)return;
-    const timer=window.setTimeout(()=>resume(),demo?1650:1350);
+    const timer=window.setTimeout(()=>resume(),demo?1650:successMs);
     return ()=>window.clearTimeout(timer);
   },[locked,demo]);
   const value=demo?scene.answer:picked;
@@ -245,7 +245,7 @@ function GuidedQuestion({scene,accent,done,replay}:{scene:Scene;accent:Accent;do
       </div>
     </div>
     <div className={opening.subtitle+" "+g.prompt} aria-live="polite">
-      {locked?<p className={g.result}>{demo?"示范":<><Check size={21} strokeWidth={3}/>答对了</>}</p>:
+      {locked?<p className={g.result}>{demo?"示范":<ClauseSuccess/>}</p>:
         <p key={prompt} data-hint={wrong||help}>{prompt}</p>}
     </div>
     <div className={g.tools} data-locked={locked}>

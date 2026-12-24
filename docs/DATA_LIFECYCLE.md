@@ -141,7 +141,7 @@ V4.17 在独立目录重建公共库。旧词义编号、原公开编号与顺�
 
 定语从句本地试听使用 `public/grammar/relative/cherry/` 下六份课堂音轨、两段反馈和三段练习讲解。音轨、字幕、`src/lib/grammar/relative-guided.json` 和对应板书时点一起发布和回滚。四月原录音保留，旧开场母带仅用于提取英文。沿用 v2 进度和题号，课堂回看、暂停位置、随堂选择不增加作答记录。已在本地检查新音轨与时间表。
 
-定语从句试教录音随代码发布。示范原句按 `src/lib/grammar/relative-audio.json` 查找。成品、字幕、音频清单和课文一起发布和回滚。旧试音 en-US.mp3 和 en-GB.mp3 不再供开场使用。个人静音和播放位置只保留在当前课堂内存，不进入备份。课堂播放、构建和重播均不请求合成服务。`public/grammar/feedback/right.mp3` 提示音随课堂一起发布。已播放的语音种类仅保留在本次课堂内存，切题、退出或切到后台停止当前提示音。 旧版六条 Sonia 英式例句、四月 18 段讲解与 Jennifer 9 条美式原句随代码发布，只合成公开课文，不传学生资料。仅显式录制时读本地服务端配置。后续原始录音及用量回执存 build/grammar-recordings，排除在 Git、Docker 构建与个人备份之外。首批临时回执已随 .next 清理，用量合计见语法教学设计。专属讲解 explain-*.mp3 和 src/lib/grammar/explanations.ts 文字稿配套发布。目录数据来自 docs/语法知识目录.csv，需要随服务一起发布。
+定语从句试教录音随代码发布。第二、四段修订沿用进度编号和备份格式，旧排序节点转到同段演示。剪辑用的 PCM 与原始母带、回执一样仅存 build/grammar-recordings，不进入个人备份。示范原句按 `src/lib/grammar/relative-audio.json` 查找。成品、字幕、音频清单和课文一起发布和回滚。旧试音 en-US.mp3 和 en-GB.mp3 不再供开场使用。个人静音和播放位置只保留在当前课堂内存，不进入备份。课堂播放、构建和重播均不请求合成服务。`public/grammar/feedback/right.mp3` 提示音随课堂一起发布。已播放的语音种类仅保留在本次课堂内存，切题、退出或切到后台停止当前提示音。 旧版六条 Sonia 英式例句、四月 18 段讲解与 Jennifer 9 条美式原句随代码发布，只合成公开课文，不传学生资料。仅显式录制时读本地服务端配置。后续原始录音及用量回执存 build/grammar-recordings，排除在 Git、Docker 构建与个人备份之外。首批临时回执已随 .next 清理，用量合计见语法教学设计。专属讲解 explain-*.mp3 和 src/lib/grammar/explanations.ts 文字稿配套发布。目录数据来自 docs/语法知识目录.csv，需要随服务一起发布。
 
 第二阶段 B、C 对应旧教学步号 1 至 7。原有续学记录按步号映射到对应音轨位置。正常学习完成前两个停顿后沿用原进度保存接口，进入 D 仍从第 8 步开始。拖动和回看不改练习成绩。互动标记、播放秒数与当前选区不另建表。固定音轨 `public/grammar/relative/guided.mp3` 与 `relative-guided.json`、`relative-guided.ts`、`relative-lesson.ts` 配套发布和回滚。旧版短衔接录音不再参与第二阶段播放。
 

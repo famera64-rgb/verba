@@ -1,0 +1,103 @@
+.board {
+  min-width:0;
+  font:clamp(22px,2.5vw,36px)/1.6 var(--font-reading);
+  letter-spacing:-.015em;
+}
+.sentence {
+  position:relative;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  column-gap:.25em;
+  row-gap:.15em;
+}
+.sentence>span,.mark,.second,.slot,.example>span {
+  position:relative;
+  display:inline-block;
+  white-space:nowrap;
+  isolation:isolate;
+}
+.sentence .clause[data-aside=true],.example,.note {
+  position:absolute;
+  top:calc(100% + clamp(30px,6vh,60px));
+}
+.note {
+  top:calc(100% + 9px);
+  font:450 clamp(15px,1.25vw,18px)/1.5 var(--font-ui);
+  letter-spacing:0;
+  color:var(--muted);
+}
+.clause[data-aside=true] {opacity:.48}
+.board [data-visible=false] {opacity:0}
+.board [data-line]::after {
+  content:"";
+  position:absolute;
+  inset:auto 0 12%;
+  height:2px;
+  border-radius:2px;
+  background:#40b27a;
+  transform:scaleX(0);
+  transform-origin:left;
+}
+.board [data-line=true]::after {transform:scaleX(1)}
+.board [data-ink]::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:6% -.14em 1%;
+  background:url("/brand/word-brush.svg") center/100% 100% no-repeat;
+  clip-path:inset(0 100% 0 0);
+}
+.board [data-ink=true] {color:var(--green)}
+.board [data-ink=true]::before {clip-path:inset(0)}
+@media(prefers-reduced-motion:no-preference){
+  .board [data-line]::after {transition:transform .3s ease-in-out}
+  .board [data-line=true]::after {transition-duration:.44s}
+  .board .second[data-line=true]::after {transition-delay:.44s}
+  .board [data-ink]::before {transition:clip-path .32s ease-in-out}
+  .board [data-ink=true]::before {transition-duration:.65s}
+  .board [data-ink],.modifier,.example {transition:opacity .34s,color .3s}
+  .example[data-visible=true],.example [data-visible=true] {transition:none}
+  .note span {animation:reveal .32s ease-out both}
+}
+@keyframes reveal {from{opacity:0}}
+@media(max-width:540px){
+  .board {font-size:clamp(18px,5.4vw,23px)}
+}
+
+.sentence [data-muted=true] {opacity:.52}
+.subject::before {
+  content:"";
+  position:absolute;
+  inset:6% calc(var(--right) - .14em) 1% calc(var(--left) - .14em);
+  z-index:-1;
+  background:url("/brand/word-brush.svg") center/100% 100% no-repeat;
+}
+.subject[data-scope=none]::before {opacity:0}
+.subject[data-scope=whole]::before {left:-.14em;right:-.14em}
+.subject[data-scope=whole],.subject[data-scope=head]>.mark {color:var(--green)}
+.arc {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:visible;
+  pointer-events:none;
+  fill:none;
+  stroke:var(--green);
+  stroke-width:1.6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.arc path {stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+.sentence[data-frame=ticketClause] .arc path {stroke-dashoffset:0;opacity:1}
+@media(prefers-reduced-motion:no-preference){
+  .subject,.subject>.mark {transition:color .32s,opacity .32s}
+  .subject::before {transition:left .7s ease-in-out,right .7s ease-in-out,opacity .25s}
+  .sentence[data-frame=ticketClause] .clause::before {transition-delay:.28s;transition-duration:.5s}
+  .arc path {transition:stroke-dashoffset .36s ease-in,opacity .12s .32s}
+  .sentence[data-frame=ticketClause] .arc path {
+    transition:stroke-dashoffset .46s .56s ease-in-out,opacity .1s .54s;
+  }
+  .sentence[data-frame=release] .clause::before {transition-delay:.31s}
+}

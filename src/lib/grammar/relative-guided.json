@@ -45,7 +45,7 @@
   },
   "book": {
     "file": "cherry/class-book.mp3",
-    "seconds": 83.527,
+    "seconds": 78.27,
     "starts": {
       "en-14": 2.7,
       "book": 4.69,
@@ -55,9 +55,8 @@
       "insert": 34.661,
       "en-7": 44.229,
       "which": 47.011,
-      "en-8": 54.587,
-      "select": 57.897,
-      "back": 70.943
+      "select": 55.017,
+      "back": 65.686
     },
     "lengths": {
       "en-14": 1.44,
@@ -68,8 +67,7 @@
       "insert": 8.688,
       "en-7": 2.232,
       "which": 6.456,
-      "en-8": 2.76,
-      "select": 11.496,
+      "select": 9.119,
       "back": 11.184
     }
   },
@@ -93,32 +91,41 @@
   },
   "roles": {
     "file": "cherry/class-roles.mp3",
-    "seconds": 176.414,
+    "seconds": 206.907,
     "starts": {
-      "en-5": 2.7,
-      "caller": 5.632,
-      "subject": 17.596,
-      "en-6": 29.244,
-      "receiver": 32.026,
-      "omit": 45.24,
-      "rule": 55.874,
-      "en-9": 72.42,
-      "shelf": 75.95,
-      "fell": 85.948,
-      "en-15": 96.052,
-      "repeat": 97.48,
-      "once": 112.228,
-      "en-3": 124.116,
-      "nurse": 127.354,
-      "gap": 139.702,
-      "order": 151.238,
-      "en-10": 165.556,
-      "ordered": 168.24
+      "tryTicket": 2.7,
+      "ticketShort": 9.628,
+      "ticketAnswer": 12.637,
+      "en-5": 19.891,
+      "caller": 22.823,
+      "subject": 34.937,
+      "swapCaller": 46.185,
+      "en-6": 51.131,
+      "receiver": 53.913,
+      "omit": 67.127,
+      "rule": 77.761,
+      "en-9": 95.307,
+      "shelf": 98.837,
+      "fell": 108.835,
+      "en-15": 118.939,
+      "repeat": 120.367,
+      "once": 135.115,
+      "en-3": 147.003,
+      "nurse": 150.241,
+      "gap": 162.589,
+      "order": 174.125,
+      "en-10": 187.131,
+      "ordered": 189.815,
+      "leadVerb": 197.889
     },
     "lengths": {
+      "tryTicket": 5.328,
+      "ticketShort": 2.359,
+      "ticketAnswer": 5.904,
       "en-5": 2.352,
       "caller": 10.464,
       "subject": 9.648,
+      "swapCaller": 4.296,
       "en-6": 2.232,
       "receiver": 11.664,
       "omit": 8.784,
@@ -132,9 +139,10 @@
       "en-3": 2.688,
       "nurse": 10.848,
       "gap": 9.336,
-      "order": 12.768,
+      "order": 11.206,
       "en-10": 2.064,
-      "ordered": 6.624
+      "ordered": 6.624,
+      "leadVerb": 7.968
     }
   },
   "challenge": {

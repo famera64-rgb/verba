@@ -2,7 +2,7 @@
 
 import {useEffect,useState,useEffectEvent,type ReactNode} from "react";
 import {motion} from "framer-motion";
-import {Check} from "lucide-react";
+import ClauseSuccess,{successMs} from "./ClauseSuccess";
 import {opening} from "@/lib/grammar/relative-narration";
 import {closing} from "@/lib/grammar/relative-guided";
 import mix from "@/lib/grammar/relative-guided.json";
@@ -41,7 +41,7 @@ function Blackboard({time,relation,title,checkpoint,solved}:{relation:ReactNode;
       </div>:!showFirst?<p key={id} className={s.invite}>{line}</p>:
         <div className={s.pair}>
           <motion.div className={s.row} initial={describing?false:arrive} animate={rest} lang="en">
-            {checkpoint?["I","met","a","girl"].map(word=><button key={word} className={solved&&word==="girl"?c.ink:s.pick} disabled={solved}
+            {checkpoint?["I","met","a","girl"].map(word=><button key={word} className={solved&&word==="girl"?s.pick+" "+c.ink:s.pick} disabled={solved}
               onClick={()=>checkpoint.choose(word)}>{word}{word==="girl"&&"."}</button>):<motion.span layout="position">I met a <span data-from="true"
               className={time>=t.girl&&!highlight&&!hidden?c.ink:undefined}>girl</span>{(!joined||hidden)&&"."}</motion.span>}
             {joined&&!hidden&&<motion.span layoutId="relative-tail" initial={arrive} animate={rest}
@@ -61,7 +61,7 @@ function Blackboard({time,relation,title,checkpoint,solved}:{relation:ReactNode;
           {time>=t.rule&&!hidden&&<strong key={ending?.frame??"rule"}>{naming?<>girl<span/>先行词</>:<>定语从句<span/>{ending?"位于句尾":"修饰前面的名词 girl"}</>}</strong>}
         </div>}
     </div>
-    <div className={s.subtitle} aria-live="polite"><p key={ending?.text??id}>{solved?<span className={s.correct}><Check size={21} strokeWidth={3}/>答对了</span>:checkpoint?checkpoint.hint||"She 指的是谁？点一下第一句里表示这个人的名词。":subtitle}</p></div>
+    <div className={s.subtitle} aria-live="polite"><p key={ending?.text??id}>{solved?<ClauseSuccess/>:checkpoint?checkpoint.hint||"She 指的是谁？点一下第一句里表示这个人的名词。":subtitle}</p></div>
   </>;
 }
 
@@ -75,7 +75,7 @@ function FirstQuestion({relation,title,done,replay}:{relation:ReactNode;title:st
   const resume=useEffectEvent(()=>done(t.girl));
   useEffect(()=>{
     if(!solved)return;
-    const delay=window.setTimeout(()=>resume(),1350);
+    const delay=window.setTimeout(()=>resume(),successMs);
     return ()=>window.clearTimeout(delay);
   },[solved]);
   function choose(word:string){

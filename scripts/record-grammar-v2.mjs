@@ -22,16 +22,20 @@ for(const [i,text] of ["I bought a book.","The book is interesting.","I bought i
   original.push({text,file:"en-US-"+(13+i)+".mp3",voice:"Jennifer"});
 }
 const continuous=process.argv.includes("--continuous");
+const only=process.argv.find(arg=>arg.startsWith("--only="))?.slice(7).split(",");
+if(only&&(!continuous||only.some(id=>!classroom.some(t=>t.id===id))))throw Error("Unknown classroom take");
 const takes=continuous
-  ?classroom
+  ?classroom.filter(t=>!only||only.includes(t.id))
   :process.argv.includes("--bridges")
   ?Object.entries(bridges).map(([id,text])=>({text,voice:"Maia",file:"bridge-"+id+".mp3"}))
   :original;
 if(original.length!==27||new Set(takes.map(t=>t.file)).size!==takes.length)throw Error("Check the recording list");
 console.log("Planned clips",takes.length,"Text characters",takes.reduce((n,t)=>n+[...t.text].length,0));
+const edited=hash=>continuous&&existsSync(join(cache,hash+".pcm"));
 let estimate=0,missing=0;
 for(const {text,voice} of takes){
-  if(await readMP3(join(cache,speechKey(model+":"+voice,text)+".mp3")))continue;
+  const hash=speechKey(model+":"+voice,text);
+  if(edited(hash)||await readMP3(join(cache,hash+".mp3")))continue;
   estimate+=[...text].reduce((n,c)=>n+(/[\u3400-\u9fff]/u.test(c)?2:1),0);
   missing++;
 }
@@ -98,6 +102,7 @@ for(const take of takes){
   const {file,text,voice}=take;
   const hash=speechKey(model+":"+voice,text);
   const dest=join(dir,file);
+  if(edited(hash))continue;
   if(!continuous&&hashes[file]===hash&&await readMP3(dest))continue;
   const raw=join(cache,hash+".mp3");
   let data=await readMP3(raw);

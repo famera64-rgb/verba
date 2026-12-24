@@ -30,6 +30,10 @@ for(const [files,lines] of [[voice.feedback,prompts],[voice.explanations,notes]]
 }
 assert.deepEqual(phaseStarts,[0,1,8,10,21,25]);
 assert.equal(introSteps,25);
+assert.deepEqual(Object.keys(interactions).map(Number),[1,7,9,11,15,16,23,24]);
+assert.ok(!Object.hasOwn(mixes.book.starts,"en-8"));
+assert.ok(mixes.roles.starts.ticketShort<mixes.roles.starts["en-5"]);
+assert.ok(mixes.roles.starts.leadVerb>mixes.roles.starts.ordered);
 assert.deepEqual(Object.keys(mixes),["opening","book","tickets","roles","challenge","recap"]);
 const used=[];
 for(const {file,seconds,starts,lengths} of Object.values(mixes)){
