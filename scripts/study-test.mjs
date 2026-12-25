@@ -30,7 +30,13 @@ for(const [files,lines] of [[voice.feedback,prompts],[voice.explanations,notes]]
 }
 assert.deepEqual(phaseStarts,[0,1,8,10,21,25]);
 assert.equal(introSteps,25);
-assert.deepEqual(Object.keys(interactions).map(Number),[1,7,9,11,15,16,23,24]);
+assert.deepEqual(Object.keys(interactions),["1","7","8","9","11","15","16","23","24","measures"]);
+assert.equal(interactions.measures.answer,"measures");
+assert.ok(interactions.measures.sentence.split(" ").includes(interactions.measures.answer));
+assert.ok(mixes.challenge.starts.measures-mixes.challenge.starts.restore-mixes.challenge.lengths.restore>1);
+assert.ok(mixes.challenge.starts.finish>mixes.challenge.starts.measures);
+assert.equal(interactions[8].answer,"tickets");
+assert.equal(interactions[9].answer,"price");
 assert.ok(!Object.hasOwn(mixes.book.starts,"en-8"));
 assert.ok(mixes.roles.starts.ticketShort<mixes.roles.starts["en-5"]);
 assert.ok(mixes.roles.starts.leadVerb>mixes.roles.starts.ordered);
@@ -76,6 +82,16 @@ for(const scene of scenes){
   const options=scene.kind==="insert"?["book","end"]:selections(scene.kind,scene.sentence,scene.pieces);
   assert.equal(options.filter(x=>x===scene.answer).length,1,scene.prompt);
   if(scene.remove)assert.ok(tracks["en-US"].examples[scene.sentence.replace(" "+scene.answer+" "," ")]);
+}
+const tenseMix=JSON.parse(readFileSync("src/lib/grammar/tense-guided.json","utf8"));
+assert.equal(tenseMix.length,3);
+for(const [i,t] of tenseMix.entries()){
+  assert.ok(validMP3(readFileSync(resolve("public",t.file.slice(1)))));
+  assert.ok(t.cues.every((c,n)=>c.text&&c.at>(t.cues[n-1]?.at??0)&&c.at<t.seconds));
+  if(i){
+    const task=i===1?"team":"books";
+    assert.ok(t.cues.find(c=>c.id===task+"Answer").at-t.cues.find(c=>c.id===task&&c.part===1).at>2);
+  }
 }
 if(process.argv.includes("--grammar-audio-only")){
   console.log("PASS grammar audio, captions and interactions");
@@ -242,6 +258,29 @@ try {
     assert.equal(v.complete,true);
     assert.equal(v.review.length,10);
     await request("backup",await request("backup"));
+    assert.equal((await unit()).review.length,10);
+    const tense=()=>request(endpoint+"?id=T07");
+    let t=await tense();
+    assert.equal(t.total,8);
+    t=await act(t,"jump",2);
+    await request("backup",await request("backup"));
+    t=await tense();
+    assert.equal(t.step,2);
+    t=await act(t,"jump",7);
+    t=await act(t,"answer",t.question.options.indexOf("I’ve entered two races so far. I won last Saturday."));
+    await act(t,"summary",undefined,409);
+    t=await act(t,"next");
+    assert.equal(t.step,3);
+    t=await act(t,"answer",1);
+    assert.ok(t.question.hint&&!t.question.feedback);
+    for(const choice of ["worked","have known","loved","截至现在看过三次"]){
+      t=await act(t,"answer",t.question.options.indexOf(choice));
+      assert.equal(t.question.feedback.answer,t.question.selected);
+      t=await act(t,"next");
+    }
+    assert.deepEqual(t.helpedSteps,[0]);
+    await request("backup",await request("backup"));
+    assert.equal((await tense()).review.length,5);
     assert.equal((await unit()).review.length,10);
     await request("backup",before);
     console.log("PASS · 语法首答、提示、续学、过期写入、跳题、统一结算和备份兼容");

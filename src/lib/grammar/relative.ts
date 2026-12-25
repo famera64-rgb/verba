@@ -18,17 +18,26 @@ export function selections(kind:Interaction, sentence:string, pieces:string[]=[]
 export const introSteps=25;
 export const phaseStarts=[0,1,8,10,21, introSteps];
 export const phases=["看懂定语从句","把从句放进句中","读出主句","关系词的去留","拆解一个长句","课后练习","课堂回顾"];
-export const policy="The measures that the government introduced last year have significantly reduced pollution.";
+export const policyParts=["The measures","that the government introduced last year","have significantly reduced pollution."] as const;
+export const policy=policyParts.join(" ");
 export const policyGloss="measures 措施 · introduced 推出 · significantly 显著地 · reduced 减少 · pollution 污染";
+export const ticketSentence="The price of the tickets that we bought went up.";
 export type Scene={
   kind:Interaction|"insert";prompt:string;sentence:string;answer:string;hint:string;
   pieces?:string[];shortHint?:string;longHint?:string;wordHints?:Record<string,string>;remove?:boolean;gloss?:string;
 };
-export const interactions:Record<number,Scene>={
+// Named checks belong to the lesson, not the historical numbered progress slots.
+export type CheckpointId=number|"measures";
+export const interactions:Record<CheckpointId,Scene>={
+  measures:{kind:"word",sentence:policyParts[0]+" "+policyParts[2],answer:"measures",
+    prompt:"政府推出了什么？点一下上面句子里的名词。",hint:"政府推出了某样东西，用来减少污染。找出那个东西。",
+    wordHints:{pollution:"pollution 是被减少的污染。政府推出了什么来减少污染？"}},
   1:{kind:"insert",sentence:"The book is interesting.",prompt:"把 that I bought 放进句子。点一下合适的位置。",answer:"book",
     hint:"这段话要说明是哪本书。找到 book，把描述紧跟在它后面。"},
   7:{kind:"span",sentence:"The book which I bought is interesting.",prompt:"哪一段说明是哪本书？划出完整的从句。",answer:"which I bought",
     hint:"从 which 开始，把我买书的动作也带上。",shortHint:"再往后读，买的动作也属于描述。",longHint:"书怎么样，是主句要说的。把 is interesting 留在外面。"},
+  8:{kind:"word",sentence:ticketSentence,prompt:"我们买了什么？点一下原句中对应的名词。",answer:"tickets",
+    hint:"想一想，买完以后，你手里拿到的是什么？",wordHints:{price:"price 是价格。我们付了钱，买到的是什么呢？"}},
   9:{kind:"word",sentence:"The price of the tickets went up.",prompt:"究竟是什么涨了？点出表示它的名词。",answer:"price",
     hint:"看看 of 前面的名词。",wordHints:{tickets:"我们买的是票。票的什么发生了变化？",went:"went up 表示上涨，再看是什么涨了。"}},
   11:{kind:"choice",sentence:"The writer who I called lives nearby.",pieces:["主语","宾语"],prompt:"who 在从句里作什么成分？",answer:"宾语",

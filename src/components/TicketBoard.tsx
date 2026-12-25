@@ -1,45 +1,32 @@
-import {motion, useReducedMotion} from "framer-motion";
-import {useLayoutEffect, useRef, type RefObject} from "react";
+import {motion} from "framer-motion";
+import {useLayoutEffect, useRef} from "react";
+import {useCopy} from "./useClauseCopy";
+import {NounOption,type NounSelection} from "./NounOption";
 import type {TicketFrame} from "@/lib/grammar/relative-guided";
 import s from "./TicketBoard.module.css";
 
 const glide={duration:.8,ease:[.22,.72,.2,1] as const};
-
-// Only the copy travels. Keep the original sentence readable throughout.
-function useCopy(source:RefObject<HTMLSpanElement|null>,visible:boolean){
-  const copy=useRef<HTMLSpanElement>(null);
-  const reduced=useReducedMotion();
-  useLayoutEffect(()=>{
-    if(!visible||reduced||!source.current||!copy.current)return;
-    const from=source.current.getBoundingClientRect();
-    const to=copy.current.getBoundingClientRect();
-    const dx=from.left-to.left,dy=Math.max(from.top+from.height*.74-to.top,-to.height*1.4);
-    const flight=copy.current.animate([
-      {opacity:0,transform:`translate(${dx}px,${dy}px)`},
-      {opacity:.75,transform:`translate(0,${dy*.76}px)`,offset:.48},
-      {opacity:1,transform:"none"}
-    ],{duration:720,easing:"cubic-bezier(.25,.6,.24,1)"});
-    return ()=>flight.cancel();
-  },[source,visible,reduced]);
-  return copy;
-}
 
 const notes:Partial<Record<TicketFrame,string>>={
   ticketZh:"我们买的那些票涨价了。",priceHead:"中心词",subjectGroup:"完整主语",
   core:"票价上涨了。",relationOnly:"只拿掉关系词，也可以吗？"
 };
 
-export default function TicketBoard({frame}:{frame:TicketFrame}){
+type Props={frame:TicketFrame;selection?:never}|
+  {frame:"question";selection:NounSelection};
+
+export default function TicketBoard({frame,selection}:Props){
   const comparing=frame==="nouns";
-  const filled=frame==="ticketNoun";
-  const example=frame==="blank"||filled;
+  const filled=frame==="ticketNoun"||!!selection?.locked;
+  const example=!!selection||filled;
   const linking=frame==="ticketClause";
-  const head=frame==="answer"||frame==="priceHead"||frame==="core";
-  const aside=frame==="splitPrice"||frame==="priceOnly"||head||frame==="subjectGroup";
+  const head=frame==="answer"||frame==="priceHead";
+  const aside=frame==="splitPrice"||frame==="priceOnly"||head||frame==="subjectGroup"||frame==="core";
   const verb=useRef<HTMLSpanElement>(null);
   const object=useRef<HTMLSpanElement>(null);
-  const lowerVerb=useCopy(verb,example);
-  const lowerObject=useCopy(object,filled);
+  // Move only in the live question. On resume the teacher starts from the completed sentence.
+  const lowerVerb=useCopy(verb,!!selection&&!filled);
+  const lowerObject=useCopy(object,!!selection?.locked);
   const subject=useRef<HTMLSpanElement>(null);
   const noun=useRef<HTMLSpanElement>(null);
   const tickets=useRef<HTMLSpanElement>(null);
@@ -71,18 +58,19 @@ export default function TicketBoard({frame}:{frame:TicketFrame}){
     return ()=>observer.disconnect();
   },[linking]);
 
-  const quiet=example||frame==="think";
+  const quiet=filled||frame==="think";
+  const note=frame==="question"?undefined:notes[frame];
   return <div className={s.board}>
     <div className={s.sentence} lang="en" data-frame={frame}>
       <motion.span ref={subject} layout="position" transition={glide} className={s.subject}
         data-scope={head?"head":frame==="subjectGroup"?"whole":"none"} data-muted={quiet}>
-        The <span ref={noun} className={s.mark} data-line={comparing}>price</span>{" "}
+        The <span ref={noun} className={s.mark} data-line={comparing}><NounOption word="price" selection={selection}/></span>{" "}
         <span className={s.modifier} data-muted={frame==="core"}>of <span ref={object} className={s.mark}>
-          the <span ref={tickets} className={s.second} data-line={comparing}>tickets</span>
+          the <span ref={tickets} className={s.second} data-line={comparing}><NounOption word="tickets" selection={selection}/></span>
         </span></span>
       </motion.span>
       <motion.span ref={clause} layout="position" transition={glide} className={s.clause} data-aside={aside}
-        data-muted={example} data-ink={frame==="think"||linking} data-visible={!aside||frame==="splitPrice"}
+        data-muted={filled} data-ink={frame==="think"||linking} data-visible={!aside||frame==="splitPrice"}
         aria-hidden={aside&&frame!=="splitPrice"}>
         <span className={s.mark} data-ink={frame==="relationOnly"}>that</span>{" "}<span ref={verb}>we bought</span>
       </motion.span>
@@ -90,11 +78,11 @@ export default function TicketBoard({frame}:{frame:TicketFrame}){
       <svg className={s.arc} aria-hidden="true"><path ref={arc} pathLength="1"/></svg>
       <div className={s.example} data-visible={example} aria-hidden={!example}>
         <span ref={lowerVerb}>We bought</span>{" "}
-        <span className={s.slot} data-line={frame==="blank"}>
+        <span className={s.slot} data-line={!!selection&&!filled}>
           <span ref={lowerObject} className={s.mark} data-ink={filled} data-visible={filled} aria-hidden={!filled}>the tickets.</span>
         </span>
       </div>
-      <div className={s.note} lang="zh">{notes[frame]&&<span key={frame}>{notes[frame]}</span>}</div>
+      <div className={s.note} lang="zh">{note&&<span key={frame}>{note}</span>}</div>
     </div>
   </div>;
 }

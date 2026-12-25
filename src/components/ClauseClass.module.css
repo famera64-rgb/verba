@@ -11,7 +11,7 @@
 }
 .page button:focus-visible {outline:3px solid var(--accent-ring);outline-offset:3px}
 .page button:disabled {cursor:default}
-.bar button,.back,.kicker,.controls,.caption,.bank,.builder,.line,.branch,.words,.toggle,.instruction,.feedback strong,.skills>div {
+.bar button,.back,.kicker,.controls,.caption,.bank,.builder,.line,.branch,.words,.toggle,.instruction,.feedback strong,.skillTitle {
   display:flex;align-items:center;gap:8px;
 }
 .bar {display:grid;grid-template-columns:1fr auto 1fr;font-size:16px}
@@ -84,7 +84,6 @@
 .toggle:disabled {visibility:hidden}
 .instruction button,.toggle {padding:5px 9px;border-radius:8px}
 .instruction button:hover,.toggle:hover,.caption button:hover {background-color:var(--accent-soft)}
-.noun,.words button[data-noun=true] {color:var(--green);text-decoration:underline;text-decoration-color:#40b27a;text-decoration-thickness:2px;text-underline-offset:.17em}
 .ink,.words button,.branch button {isolation:isolate}
 .ink {display:inline-block;color:var(--green);position:relative}
 .strokes {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
@@ -98,7 +97,7 @@
 .words,.branch {gap:0}
 .words button,.branch button {position:relative;font:inherit;letter-spacing:inherit;padding:0 .125em;color:inherit;user-select:none;opacity:1;touch-action:manipulation}
 .words button[aria-pressed=true],.branch button {color:var(--green)}
-.words button:enabled:hover::after {content:"";position:absolute;inset:auto .13em 15%;height:2px;background:#49ac7c;border-radius:2px}
+.words button:enabled[aria-pressed=false]:hover::after {content:"";position:absolute;inset:auto .13em 15%;height:2px;background:#49ac7c;border-radius:2px}
 .diagram[data-mistake=true] .strokes {filter:hue-rotate(-100deg)}
 .diagram[data-mistake=true] button[aria-pressed=true] {color:var(--amber)}
 .branch {position:relative;grid-area:2/1;font-size:clamp(22px,2vw,30px)}
@@ -127,9 +126,27 @@
 .feedback[data-tone=right] strong,.summary strong {color:var(--green)}
 .feedback[data-tone=hint] strong {color:var(--amber)}
 .summary p {margin-bottom:14px}
-.skills {margin:20px 0;border-block:var(--rule)}
-.skills>div {justify-content:space-between;padding:12px 0}
-.skills>div+div {border-top:var(--rule)}
+.skills {margin:15px 0;border-block:var(--rule)}
+.skills section {padding:9px 0}
+.skills section+section {border-top:var(--rule)}
+.skillTitle {justify-content:space-between;font-weight:550}
+.previous {display:block;color:var(--amber);font-size:14px;margin-bottom:4px}
+.focusRow,.focusRow>div,.focusRow button {display:flex;align-items:center;gap:10px}
+.focusRow {justify-content:space-between;flex-wrap:wrap;gap:2px;margin-top:4px;font-size:14px;color:var(--ink-secondary)}
+.focusRow>div:last-child {margin-left:auto;gap:4px}
+.focusRow button {font-weight:500;min-height:34px;padding:3px 8px;gap:4px;color:var(--green);border-radius:8px}
+.focusRow button:first-child {color:var(--muted)}
+.focusRow button:is(:hover,:focus-visible) {color:var(--green);background:var(--accent-soft)}
+.focusRow small {white-space:nowrap}
+@media(min-width:760px) and (max-height:900px) {
+  .body:has(.summary) {margin-top:22px}
+  .summary {margin-top:14px}
+  .summary p {margin-bottom:6px}
+  .skills {margin:12px 0}
+  .skills section {padding:6px 0}
+  .focusRow {margin-top:0}
+  .summary+.controls {margin-top:16px}
+}
 .skills small {color:var(--green);font-size:13px;text-align:right}
 .skills small[data-review=true] {color:var(--amber)}
 .stage>h1+.small {margin:32px 0 16px;font-size:17px}
@@ -179,6 +196,8 @@
   .numberPanel,.explain p{animation:rise .32s var(--ease-out-expo) both}
   .explain{animation:rise .26s .24s ease-out both}
   .strokes image {animation:brush .18s ease-out}
+  .board[data-correct=true] .strokes image {animation:brush .52s var(--ease-out-expo) both}
+  .focusRow button {transition:background-color .18s,color .18s}
   .ink::before {animation:brush .52s cubic-bezier(.2,.55,.38,1)}
   .relation path {stroke-dasharray:1;animation:trace .3s .2s ease-out both}
   .words button,.caption button {transition:color .18s, background-color .18s}

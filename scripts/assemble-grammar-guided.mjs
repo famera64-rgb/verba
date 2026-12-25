@@ -1,14 +1,11 @@
 // Master public speech locally. Only record-grammar-v2 --continuous --record can request new takes.
-import {execFileSync,spawnSync} from "node:child_process";
+import {run,pcm,seconds,encode,normalize,english} from "./grammar-mix.mjs";
 import {existsSync,readFileSync} from "node:fs";
 import {join} from "node:path";
 import {intro,teacher,model,takes,notes,prompts} from "./grammar-class-takes.mjs";
 import {atomicAudio,speechKey,validMP3} from "../src/lib/speech-library.ts";
 const folder="public/grammar/relative";
 const original=JSON.parse(readFileSync("src/lib/grammar/relative-audio.json","utf8"));
-const pcm=["-ar","24000","-ac","1","-f","s16le"];
-const run=(args,input)=>execFileSync(process.env.FFMPEG_PATH||"ffmpeg",["-hide_banner","-loglevel","error",...args,"pipe:1"],
-  {input,maxBuffer:48*1024*1024,windowsHide:true});
 const subdir=teacher.toLowerCase();
 const source=run(["-i",join(folder,original.lesson.file),...pcm]);
 const captions={};
@@ -19,23 +16,6 @@ const openingOffsets={
   focus:2.86,explain:6.53,rule:8.25,hide:1.53,check:3.5,
   meaning:1.15,detail:4.2,restore:5.96
 };
-const seconds=n=>+(n/48000).toFixed(3);
-const encode=data=>run([...pcm,"-i","pipe:0","-b:a","96k","-f","mp3"],data);
-const normalize="loudnorm=I=-19:TP=-2:LRA=8";
-// FFmpeg 4.4 single-pass loudnorm can attenuate short sentences by 30 dB.
-// Measure first, then apply fixed gain and limit peaks without shifting the cues.
-function english(data){
-  const args=[...pcm,"-i","pipe:0"];
-  const meter=spawnSync(process.env.FFMPEG_PATH||"ffmpeg",["-hide_banner",...args,
-    "-af",normalize+":print_format=json","-f","null","-"],{input:data,encoding:"utf8"});
-  const level=Number(meter.stderr?.match(/"input_i"\s*:\s*"([^"]+)"/)?.[1]);
-  if(meter.status!==0||!Number.isFinite(level))throw Error("Cannot measure English clip");
-  // 5 ms lookahead at 24 kHz. Pad the end before trimming the limiter delay.
-  const filter=`volume=${-19-level}dB,apad=pad_len=120,alimiter=limit=0.79:attack=5:level=false,atrim=start_sample=120`;
-  const output=run([...args,"-af",filter,...pcm],data);
-  if(output.length!==data.length)throw Error("English clip timing changed");
-  return output;
-}
 function introduction(){
   const parts=[];
   let bytes=0;
@@ -87,10 +67,10 @@ const chapters={
   tickets:[["en-2",.62],["tickets",1.78],["price",1.6],["core",2.25],["turn",1.18]],
   roles:[["tryTicket",1.6],["ticketShort",.65],["ticketAnswer",1.35],
     ["en-5",.58],["caller",1.65],["subject",1.6],["swapCaller",.65],["en-6",.55],["receiver",1.55],["omit",1.85],
-    ["rule",3.65],["en-9",.65],["shelf",1.55],["fell",1.8],["en-15",.54],["repeat",1.5],["once",2],
-    ["en-3",.55],["nurse",1.5],["gap",2.2],["order",1.8],["en-10",.62],["ordered",1.45],["leadVerb",1.05]],
+    ["rule",3.65],["en-9",.65],["shelf",1.55],["fell",4.5],["en-15",.54],["repeat",1.5],["once",4.6],
+    ["en-3",.55],["nurse",1.5],["gap",2.2],["order",3.1],["en-10",.62],["ordered",1.45],["leadVerb",1.05]],
   challenge:[["en-11",.56],["verb",1.8],["adverb",1.85],["en-4",.78],["policy",1.55],
-    ["reduced",1.5],["restore",2.25],["finish",1.4]],
+    ["reduced",1.5],["restore",1.65],["measures",1.45],["finish",1.4]],
   recap:[["recapLesson",.55]]
 };
 const manifest="src/lib/grammar/relative-guided.json";

@@ -14,6 +14,7 @@ export type Accent = Exclude<keyof typeof tracks,"lesson">;
 export function useRecording(file:string) {
   const audio=useRef<HTMLAudioElement>(null);
   const release=useRef<(()=>void)|null>(null);
+  const cancelFade=useRef<(()=>void)|null>(null);
   const [status,setStatus]=useState<"paused"|"loading"|"playing"|"error">("paused");
   const active=status==="playing"||status==="loading";
 
@@ -23,6 +24,7 @@ export function useRecording(file:string) {
     document.addEventListener("visibilitychange",pause);
     return ()=>{
       document.removeEventListener("visibilitychange",pause);
+      cancelFade.current?.();
       release.current?.();
       player.pause();
     };
@@ -33,6 +35,7 @@ export function useRecording(file:string) {
     setStatus("error");
   }
   function play(from?:number){
+    cancelFade.current?.();
     const player=audio.current!;
     if(player.error)player.load();
     if(from!==undefined)player.currentTime=from;
@@ -44,7 +47,7 @@ export function useRecording(file:string) {
     });
   }
   const events={
-    ref:audio,src:"/grammar/relative/"+file,
+    ref:audio,src:file.startsWith("/grammar/")?file:"/grammar/relative/"+file,
     onPlaying:()=>{if(!audio.current?.paused)setStatus("playing");},
     onWaiting:()=>{if(!audio.current?.paused)setStatus("loading");},
     onPause:()=>{
@@ -55,10 +58,31 @@ export function useRecording(file:string) {
     onError:fail,
   };
   function seek(at:number){
+    cancelFade.current?.();
     const player=audio.current;
     if(player&&!player.error)player.currentTime=at;
   }
-  return {events,status,active,play,seek,pause:()=>audio.current?.pause()};
+  // Only fade this recording. Replaying or switching tasks must cancel the old pause.
+  function finishPrompt(onFinished:()=>void){
+    const player=audio.current;
+    if(!player||player.paused||cancelFade.current)return;
+    const start=performance.now(),volume=player.volume;
+    let frame:number;
+    const reset=()=>{
+      cancelAnimationFrame(frame);
+      player.volume=volume;
+      cancelFade.current=null;
+    };
+    const fade=(now:number)=>{
+      const remaining=Math.max(0,Math.min(1,1-(now-start)/180));
+      if(player.paused||!remaining){player.pause();reset();onFinished();return;}
+      player.volume=volume*remaining;
+      frame=requestAnimationFrame(fade);
+    };
+    cancelFade.current=reset;
+    frame=requestAnimationFrame(fade);
+  }
+  return {events,status,active,play,seek,finishPrompt,pause:()=>audio.current?.pause()};
 }
 
 export function ReadExample({sentence,accent}:{sentence:string;accent:Accent}){

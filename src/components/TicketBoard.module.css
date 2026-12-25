@@ -54,10 +54,12 @@
   .board [data-line]::after {transition:transform .3s ease-in-out}
   .board [data-line=true]::after {transition-duration:.44s}
   .board .second[data-line=true]::after {transition-delay:.44s}
+  .board .slot[data-line=true]::after {transition-delay:.68s}
   .board [data-ink]::before {transition:clip-path .32s ease-in-out}
   .board [data-ink=true]::before {transition-duration:.65s}
   .board [data-ink],.modifier,.example {transition:opacity .34s,color .3s}
   .example[data-visible=true],.example [data-visible=true] {transition:none}
+  .example [data-ink=true]::before {transition-delay:1.05s;transition-duration:.5s}
   .note span {animation:reveal .32s ease-out both}
 }
 @keyframes reveal {from{opacity:0}}

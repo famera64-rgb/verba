@@ -4,23 +4,28 @@ import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "rea
 import { useReducedMotion } from "framer-motion";
 import { ArrowRight, Pause, Play, RotateCcw, SkipBack, SkipForward, Volume2, VolumeX } from "lucide-react";
 import { useRecording } from "./ClauseAudio";
+import type {CheckpointId} from "@/lib/grammar/relative";
 import s from "./ClauseOpening.module.css";
 
-type Stop={step:number;at:number;resume:number;label:string;review:number};
+type Stop={step:CheckpointId;at:number;openAt:number;resume:number;label:string;review:number};
 type Track={file:string;seconds:number;beats:number[];checkpoints:Stop[]};
 export type LessonControls={
   muted:boolean;mute:(value:boolean)=>void;busy:boolean;next:()=>void;
-  answered:number[];remember:(step:number)=>void;
+  answered:CheckpointId[];remember:(step:CheckpointId)=>void;
 };
 type Props=LessonControls & {
-  track:Track;initial?:number;cover?:boolean;autoNext?:boolean;nextLabel:string;
+  track:Track;initial?:number;cover?:boolean;overview?:string;goal?:string;autoNext?:boolean;nextLabel:string;
   board:(time:number)=>ReactNode;
-  question:(step:number,done:(resumeAt?:number)=>void,replay:()=>void)=>ReactNode;
+  question:(step:CheckpointId,done:(resumeAt?:number)=>void,replay:()=>void,finishPrompt:()=>void)=>ReactNode;
 };
-function QuestionSlot({render,step,done,replay}:{render:Props["question"];step:number;done:(at?:number)=>void;replay:()=>void}){
-  return <>{render(step,done,replay)}</>;
+function QuestionSlot({render,step,done,replay,finishPrompt}:{render:Props["question"];step:CheckpointId;done:(at?:number)=>void;replay:()=>void;finishPrompt:()=>void}){
+  return <>{render(step,done,replay,finishPrompt)}</>;
 }
 const clock=(n:number)=>Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2,"0");
+// A range thumb travels between its two inset centres, not edge to edge.
+function trackPosition(fraction:number){
+  return `calc(${fraction*100}% + ${1-2*fraction} * var(--thumb-radius))`;
+}
 
 function useQuietControls(started:boolean,playing:boolean,toggle:()=>void){
   const panel=useRef<HTMLDivElement>(null);
@@ -73,7 +78,7 @@ function useQuietControls(started:boolean,playing:boolean,toggle:()=>void){
 
 // Each chapter has one recording. Seeking only moves the playhead.
 // Only natural playback and explicit checkpoint buttons open an interaction.
-export default function ClauseGuided({track,initial=0,cover=false,autoNext=false,nextLabel,board,question,
+export default function ClauseGuided({track,initial=0,cover=false,overview,goal,autoNext=false,nextLabel,board,question,
   muted,mute,busy,next,answered,remember}:Props){
   const {file,seconds,beats,checkpoints}=track;
   const player=useRecording(file);
@@ -104,22 +109,38 @@ export default function ClauseGuided({track,initial=0,cover=false,autoNext=false
     if(play&&target<seconds)player.play(target);
     else player.seek(target);
   }
-  function check(item:Stop,resume:boolean){
-    autoResume.current=resume;
+  function hold(item:Stop){
     player.pause();
     player.seek(item.at);
     move(item.at);
+  }
+  function check(item:Stop,resume:boolean){
+    autoResume.current=resume;
+    hold(item);
     finish(false);
     setReview(null);
     ask(item);
   }
   function onTime(audio:HTMLAudioElement){
-    if(stop||ended||audio.error||audio.seeking||audio.ended)return;
+    if(ended||audio.error||audio.seeking||audio.ended)return;
     // Browsers round media seeks. Match the millisecond precision of the cue sheet.
     const at=Math.round(audio.currentTime*1000)/1000;
-    const hit=checkpoints.find(c=>position.current<c.at&&at>=c.at&&
-      (!answered.includes(c.step)||review===c));
-    if(hit&&!audio.paused){check(hit,true);return;}
+    // The same question stays mounted while its instructions play and after the pause.
+    if(!audio.paused){
+      const hit=stop??checkpoints.find(c=>at>=c.openAt&&(position.current<c.at||at<c.at)&&
+        (!answered.includes(c.step)||review===c));
+      if(hit){
+        if(!stop){
+          autoResume.current=true;
+          setReview(null);
+          ask(hit);
+        }
+        if(at>=hit.at){
+          hold(hit);
+          return;
+        }
+      }
+    }else if(stop)return;
     move(at);
   }
   function done(at?:number){
@@ -144,7 +165,7 @@ export default function ClauseGuided({track,initial=0,cover=false,autoNext=false
   const label=ended?"重播":failed?"重试音频":player.active?"暂停":"继续播放";
   function step(forward:boolean){
     const at=forward?beats.find(t=>t>time+.05)??seconds:beats.filter(t=>t<time-.35).at(-1)??0;
-    const hit=checkpoints.find(c=>time<c.at&&at>=c.at&&!answered.includes(c.step));
+    const hit=checkpoints.find(c=>time<c.at&&at>=c.openAt&&!answered.includes(c.step));
     if(forward&&hit)check(hit,player.active);
     else go(at);
   }
@@ -155,11 +176,13 @@ export default function ClauseGuided({track,initial=0,cover=false,autoNext=false
         move(seconds);finish(true);
         if(autoNext&&!busy)next();
       }}/>
-    {stop?<QuestionSlot key={stop.step} render={question} step={stop.step} done={done} replay={replay}/>:board(time)}
+    {stop?<QuestionSlot key={stop.step} render={question} step={stop.step} done={done} replay={replay}
+      finishPrompt={()=>player.finishPrompt(()=>hold(stop))}/>:board(time)}
     {!started?<div className={s.start}>
+      <p className={s.goal}>{goal??"学会找出从句修饰的名词，读懂长句的主干。"}</p>
       <button className="btn btn-accent" onClick={()=>{start(true);go(0,true);}}><Play size={17} fill="currentColor"/>开始上课</button>
       {reduced&&<button className="btn btn-ghost" onClick={()=>start(true)}>逐句阅读</button>}
-      <div className={s.meta}>{sound}{muted?"静音字幕":"双语讲解"} · {clock(seconds)}</div>
+      <div className={s.meta}>{sound}{muted?"静音 · ":""}{overview}</div>
     </div>:<div className={s.transport} ref={panel} data-quiet={quiet} data-question={!!stop}>
       {failed&&!ended&&<p role="status">音频加载失败，可重试或用前后按钮阅读讲解。</p>}
       <div className={s.scrub}>
@@ -170,11 +193,11 @@ export default function ClauseGuided({track,initial=0,cover=false,autoNext=false
             onKeyDown={e=>{
               if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;
               e.preventDefault();go(time+(e.key==="ArrowLeft"?-5:5));
-            }} style={{backgroundSize:100*time/seconds+"% 3px,100% 3px"}}/>
+            }} style={{backgroundSize:trackPosition(time/seconds)+" 3px,100% 3px"}}/>
           {checkpoints.map(item=><button key={item.step} className={s.node}
-            style={{left:(item.at/seconds*100)+"%"}} aria-label={"互动 · "+item.label}
+            style={{left:trackPosition(item.at/seconds)}} aria-label={"互动 · "+item.label}
             data-done={answered.includes(item.step)} aria-current={stop===item?"step":undefined}
-            onClick={()=>check(item,true)}><span>{item.label}</span></button>)}
+            onClick={()=>check(item,true)}><span>{clock(item.at)} · {item.label}</span></button>)}
         </div>
         <span>{clock(seconds)}</span>
       </div>

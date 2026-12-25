@@ -1,0 +1,61 @@
+.scene {min-width:0;position:relative;padding:12px 0}
+.scene .lead {font-size:clamp(22px,2.2vw,30px);font-weight:550;line-height:1.55}
+.title.title h1 {font-size:clamp(28px,3.1vw,44px);text-wrap:balance}
+.eyebrow,.question>span {display:inline-flex;align-items:center;gap:12px;color:var(--green);font-size:15px;font-weight:550;letter-spacing:.08em}
+.eyebrow::before,.eyebrow::after {content:"";height:1px;width:24px;background:#9fc3ae}
+.lines {display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,2.7vh,24px);min-height:clamp(174px,25vh,245px);padding:12px 0}
+.example {font:clamp(24px,2.65vw,36px)/1.42 var(--font-reading);letter-spacing:-.025em}
+.example[data-muted=true] {color:var(--muted);opacity:.65}
+.example b {font-weight:inherit;position:relative}
+.example b[data-lit=true] {color:var(--green)}
+.example small {display:block;letter-spacing:0;color:var(--muted);font:400 clamp(14px,1.2vw,17px)/1.6 var(--font-ui);margin-top:6px}
+.example>div {min-height:1.42em}
+.example:not(:has(small)) {padding-bottom:calc(clamp(14px,1.2vw,17px) * 1.6 + 6px)}
+.example i {font:italic 1.18em var(--font-reading);color:var(--green)}
+.question p {max-width:540px;text-wrap:balance;margin:20px auto 0;font-size:clamp(22px,2vw,30px);font-weight:550;line-height:1.65}
+.caption {max-width:630px;margin:auto;text-wrap:balance}
+.timeline {position:relative;max-width:550px;margin:0 auto;padding:52px 48px 47px;--accent:#158456;--now:74%}
+.timeline[data-end=true] {--now:100%}
+.axis {height:2px;position:relative;isolation:isolate;background:#ccd9d2}
+.axis::before {content:"";position:absolute;inset:-3px 0;background:repeating-linear-gradient(90deg,#c5d4cc 0 1px,transparent 1px 5%);mask-image:linear-gradient(90deg,black,transparent 100%)}
+.axis span {position:absolute;white-space:nowrap;font-size:14px;line-height:1.5;color:var(--muted);transform:translateX(-50%);top:15px}
+.axis .start {left:0}
+.axis .depart {left:74%}
+.start::before,.depart::before,.today::before,.dot::before {content:"";position:absolute;left:50%;top:-14px;width:10px;height:10px;background:var(--accent);border-radius:50%;transform:translate(-50%,-50%)}
+.axis .today {left:var(--now);font-weight:600;color:var(--green);z-index:2}
+.today::before {width:13px;height:13px;box-shadow:0 0 0 5px #16845420,0 0 0 2px white inset;border:1px solid var(--accent)}
+.duration {position:absolute;top:-1px;left:0;height:4px;border-radius:2px;width:74%;background:var(--accent)}
+.duration[data-show=false] {width:0}
+.duration[data-full=true] {width:100%}
+.duration[data-show=false] span,.bracket[data-show=false] {opacity:0;visibility:hidden}
+.axis .duration span,.axis .bracket span {top:-33px;left:50%;font-weight:550;color:var(--green)}
+.timeline[data-focus=true] .duration {box-shadow:0 0 0 5px #1783530d}
+.events .dot::before {height:12px;width:12px;box-shadow:0 0 0 3px #deefe5}
+.events[data-first=true] .dot:last-child {opacity:.42}
+.events[data-first=true] .dot:first-of-type {font-weight:600;color:var(--green)}
+.bracket {position:absolute;inset:-15px 0 auto;height:9px;border:1.5px solid var(--accent);border-bottom:0;border-radius:5px 5px 0 0}
+.axis .bracket span {top:-27px}
+@media(prefers-reduced-motion:no-preference){
+  .scene,.lead,.caption,.question,.example,.example small,.eyebrow {animation:appear .44s var(--ease-out-expo) both}
+  .example.follow {animation-duration:.56s;animation-delay:.19s}
+  .example,.example b,.bracket,.dot {transition:color .38s,opacity .45s}
+  .today {transition:left 1.25s cubic-bezier(.33,.01,.2,1)}
+  .duration {transition:width 1.35s var(--ease-out-expo),box-shadow .45s}
+  .duration span {transition:opacity .4s .45s}
+  .depart {animation:appear .38s .75s both}
+  .dot {animation:arrive .45s .3s backwards}
+  .dot:last-child {animation-delay:1.12s}
+  @keyframes appear {from{opacity:0;translate:0 6px}}
+  @keyframes arrive {from{opacity:0;translate:0 -6px}}
+}
+@media(max-height:760px){
+  .scene {padding:0}
+  .lines {min-height:156px;gap:10px}
+  .example {font-size:clamp(22px,2.3vw,30px)}
+  .timeline {padding-block:46px 40px}
+}
+@media(max-width:560px){
+  .axis span {font-size:12px}
+  .timeline {padding-inline:25px}
+  .lines {min-height:205px}
+}

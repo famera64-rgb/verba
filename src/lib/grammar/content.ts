@@ -1,4 +1,5 @@
 import { legacyId, introSteps, selections, unitId, type Interaction } from "./relative";
+import { tenseId, tenseTitle, tenseStarts } from "./tense";
 // Teaching drafts. Revision freezes examples, exercise order and answer keys together.
 export type Example = [sentence: string, translation: string, explanation: string, contrast?:string];
 export type Question = [prompt: string, sentence: string, choices: string[], answer: number, hint: string, explanation: string, kind?:Interaction, pieces?:string[]];
@@ -21,11 +22,26 @@ export const lessons: Lesson[] = [
       task("choice","选出能填入空格的一项","The girl ___ sits next to me is my best friend.","who","谁坐在我旁边？想想 sits 前面需要什么。","坐在我旁边的那个女孩是我最好的朋友。who 作 sits 的主语，不能省，也不用再加 she。这里也可以用 that。",["who","who she","she","不填"]),
       task("order","依次点选词组，把时间放在 met 后面","我昨天见到的那位老师教物理。","The teacher I met yesterday teaches physics.","先找老师，再补充是哪一位，最后说这位老师教什么。","I met the teacher yesterday. 说明是哪位老师。主句是 The teacher teaches physics. 这里省去了作 met 宾语的关系词。",["teaches physics.","yesterday","The teacher","I met"]),
       task("choice","能只删掉 which 吗？","The camera which fell broke.","不能","什么掉了下来？fell 在从句里还需要谁作主语？","掉下来的那台相机坏了。which 是 fell 的主语。只删 which，从句就缺了主语。",["能","不能"]),
-      task("word","保留 that，点掉重复的宾语","The song that we heard it was lovely.","it","that 已经表示听到的那首歌。","The song that we heard was lovely. 不再需要 it 重复指代 song。"),
-      task("span","选出省略了关系词的定语从句","The keys you found belong to Maya.","you found","试着补成 you found the keys。","你找到的钥匙是玛雅的。belong 是主句动词。"),
+      task("word","保留 that，选出重复的宾语后提交","The song that we heard it was lovely.","it","that 已经表示听到的那首歌。","The song that we heard was lovely. 不再需要 it 重复指代 song。"),
+      task("span","选出省略了关系词的定语从句","The keys you found belong to Maya.","you found","试着补成 you found the keys。","补上 that，就能看出 that you found 修饰 keys。移开这段，剩下 The keys belong to Maya. 其中 belong 是主句的动词，要留在主句里。"),
       task("choice","从句里的 which 作什么成分？","The report which our team published won an award.","宾语","把这件事还原一下。谁发布了什么？","Our team published the report. 团队发布了报告。which 指报告，作 published 的宾语。报告在主句中获奖。",["主语","宾语"]),
       task("word","点出主句谓语中的实义动词，只选一个词","The number of students who cycle to school has risen.","risen","哪个动词表示人数的变化？","骑车上学的学生人数增加了。has risen 是主句谓语动词组，cycle 在从句里。"),
       task("span","独立拆句，选出完整的定语从句","The findings that researchers presented last week have changed clinical practice.","that researchers presented last week","先找主干，哪些信息说明了研究结果的来源和时间？","The findings have changed clinical practice. 研究人员上周展示的研究结果改变了临床实践。"),
+    ]
+  },
+  {
+    id:tenseId,version:1,unit:"互动课堂",title:tenseTitle,goal:"同样是住了三年，为什么有两种说法？",
+    rule:"",examples:[],intro:tenseStarts.at(-1),practice:5,questions:[
+      task("choice","你已经换了工作，正在回忆以前当店员的日子。","I ___ there for five years.","worked",
+        "那五年属于现在的工作，还是上一份工作？","我以前在那儿工作了五年。这段工作已经结束，for five years 只表示时长。",["worked","have worked"]),
+      task("choice","你和萨姆从小学认识，至今仍是好朋友。想说认识到现在有十年了。","I ___ Sam for ten years.","have known",
+        "这十年算到哪一天？","我认识萨姆已经十年了。认识他的这段时间一直算到现在，所以用 have known。",["knew","have known"]),
+      task("choice","旅行已经结束。朋友问那趟旅行中你最喜欢什么。","I ___ the boat ride.","loved",
+        "朋友问的是哪一次经历？","我很喜欢那次坐船的体验。问话已经把时间限定在过去那次旅行，回答不用再写出具体日期。",["have loved","loved"]),
+      task("choice","听到这句话，你能确定什么？","I’ve seen this film three times.","截至现在看过三次",
+        "三次说的是次数，还是正在进行的动作？","我看过这部电影三次了。说话人把次数统计到现在，没说第三次还在进行。",["截至现在看过三次","第三次一定还没看完"]),
+      task("order","先说累计经历，再讲具体一次","按顺序选两句。点上方已选句子可撤回。","I’ve entered two races so far. I won last Saturday.",
+        "哪一句统计了到目前为止的参赛次数？","到目前为止，我报名参加过两场比赛。上周六那场我赢了。第一句说累计次数，第二句讲过去的一次结果。",["I won last Saturday.","I’ve entered two races so far."]),
     ]
   },
   {

@@ -14,7 +14,8 @@
 .tag{color:var(--ink);font-size:13px;font-weight:600}
 .lead h2,.long strong{margin:10px 0 5px;display:block;font-size:24px;line-height:1.45;letter-spacing:-.03em;font-weight:650;color:var(--ink-primary)}
 .lead p,.long{font-size:14px;color:var(--quiet)}
-.lead button{margin-top:22px}
+.entries{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:22px}
+.entries button+button{color:var(--ink);font-size:14px;padding-inline:10px}
 .long{width:31%;min-width:243px;text-align:left;border-left:var(--rule);background:linear-gradient(110deg,#fafcfb,#f1f8f3)}
 .long span:last-child,.preview button{color:var(--ink);font-weight:600;gap:7px;font-size:14px}
 .long span:last-child{margin-top:28px}

@@ -1,0 +1,242 @@
+[
+  {
+    "file": "/grammar/tense/chapter-1.mp3",
+    "seconds": 38.4,
+    "cues": [
+      {
+        "id": "invite",
+        "part": 0,
+        "text": "小林就要离开成都了。搬家前一天，她给朋友发了条语音。",
+        "at": 1.65
+      },
+      {
+        "id": "invite",
+        "part": 1,
+        "text": "咱们听听，她说的这三年，算到哪一天？",
+        "at": 7.17
+      },
+      {
+        "id": "en-home",
+        "part": 0,
+        "text": "I've lived in Chengdu for three years.",
+        "at": 11.764
+      },
+      {
+        "id": "home",
+        "part": 0,
+        "text": "我在成都已经住了三年了。",
+        "at": 15.16
+      },
+      {
+        "id": "living",
+        "part": 0,
+        "text": "她明天才搬走。发语音的时候，她还住在成都。",
+        "at": 18.028
+      },
+      {
+        "id": "living",
+        "part": 1,
+        "text": "你看，这三年，一直算到了她说话的这一天。",
+        "at": 22.528
+      },
+      {
+        "id": "perfect",
+        "part": 0,
+        "text": "开头用的是缩写。展开来看，里面有个助动词。",
+        "at": 27.264
+      },
+      {
+        "id": "perfect",
+        "part": 1,
+        "text": "她把这段生活说到了现在，用的是现在完成时。",
+        "at": 32.524
+      }
+    ]
+  },
+  {
+    "file": "/grammar/tense/chapter-2.mp3",
+    "seconds": 51.383,
+    "cues": [
+      {
+        "id": "leave",
+        "part": 0,
+        "text": "第二天，小林搬走了。",
+        "at": 1.15
+      },
+      {
+        "id": "leave",
+        "part": 1,
+        "text": "一年后，新同事问起她以前在哪儿住过。",
+        "at": 3.61
+      },
+      {
+        "id": "leave",
+        "part": 2,
+        "text": "还是那三年，听听她这回怎么说。",
+        "at": 7
+      },
+      {
+        "id": "en-past",
+        "part": 0,
+        "text": "I lived in Chengdu for three years.",
+        "at": 10.616
+      },
+      {
+        "id": "past",
+        "part": 0,
+        "text": "我以前在成都住过三年。",
+        "at": 13.63
+      },
+      {
+        "id": "compare",
+        "part": 0,
+        "text": "两次说的都是三年。",
+        "at": 16.654
+      },
+      {
+        "id": "compare",
+        "part": 1,
+        "text": "可她第二次说话的时候，那段生活已经结束了。",
+        "at": 18.654
+      },
+      {
+        "id": "compare",
+        "part": 2,
+        "text": "这回，她用的是一般过去时。",
+        "at": 22.414
+      },
+      {
+        "id": "rule",
+        "part": 0,
+        "text": "所以，再看到三年这样的说法，先别急着选。想一想，这三年算到哪儿？",
+        "at": 25.549
+      },
+      {
+        "id": "team",
+        "part": 0,
+        "text": "换你来介绍自己。你两年前加入校队，现在还在队里。",
+        "at": 33.446
+      },
+      {
+        "id": "team",
+        "part": 1,
+        "text": "想说自己入队到现在有两年了，选哪一句？",
+        "at": 38.346
+      },
+      {
+        "id": "teamAnswer",
+        "part": 0,
+        "text": "你现在还是队员。这两年，一直算到今天。",
+        "at": 43.349
+      },
+      {
+        "id": "teamAnswer",
+        "part": 1,
+        "text": "这里用的是现在完成时。",
+        "at": 47.289
+      }
+    ]
+  },
+  {
+    "file": "/grammar/tense/chapter-3.mp3",
+    "seconds": 74.832,
+    "cues": [
+      {
+        "id": "visits",
+        "part": 0,
+        "text": "小林搬走以后，又回成都玩了两次。",
+        "at": 1.15
+      },
+      {
+        "id": "visits",
+        "part": 1,
+        "text": "两趟都结束了，她现在也已经回家了。听听她怎么说。",
+        "at": 4.43
+      },
+      {
+        "id": "en-twice",
+        "part": 0,
+        "text": "I've been back twice since then.",
+        "at": 9.968
+      },
+      {
+        "id": "twice",
+        "part": 0,
+        "text": "从那以后，我又回去过两次。",
+        "at": 12.933
+      },
+      {
+        "id": "wonder",
+        "part": 0,
+        "text": "两趟旅行都结束了，怎么也用了现在完成时呢？",
+        "at": 16.337
+      },
+      {
+        "id": "count",
+        "part": 0,
+        "text": "因为她在数，从搬走那天到现在，一共回去过几次。",
+        "at": 21.335
+      },
+      {
+        "id": "count",
+        "part": 1,
+        "text": "每一趟都结束了，可她数到了今天。",
+        "at": 26.665
+      },
+      {
+        "id": "when",
+        "part": 0,
+        "text": "同事接着问，第一趟是什么时候？",
+        "at": 30.929
+      },
+      {
+        "id": "en-may",
+        "part": 0,
+        "text": "I went back last May for a wedding.",
+        "at": 34.465
+      },
+      {
+        "id": "may",
+        "part": 0,
+        "text": "去年五月，我回去参加了一场婚礼。",
+        "at": 37.236
+      },
+      {
+        "id": "one",
+        "part": 0,
+        "text": "这次她只讲去年五月那一趟。",
+        "at": 41.4
+      },
+      {
+        "id": "one",
+        "part": 1,
+        "text": "说的是过去那次具体的行程，所以换成了一般过去时。",
+        "at": 44.45
+      },
+      {
+        "id": "books",
+        "part": 0,
+        "text": "你半年前加入了一个读书会，前前后后读完了三本书。",
+        "at": 50.506
+      },
+      {
+        "id": "books",
+        "part": 1,
+        "text": "朋友想知道，从加入到现在，你一共读了几本。选一句，回给他吧。",
+        "at": 55.456
+      },
+      {
+        "id": "booksAnswer",
+        "part": 0,
+        "text": "每本书都读完了，统计的范围却一直到今天。",
+        "at": 63.05
+      },
+      {
+        "id": "wrap",
+        "part": 0,
+        "text": "记住，先看说话人把时间算到哪儿，再看动词怎么说。",
+        "at": 68.088
+      }
+    ]
+  }
+]

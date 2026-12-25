@@ -5,6 +5,9 @@
   letter-spacing:-.015em;
 }
 .line,.lower {text-wrap:balance}
+.bought {display:inline-block}
+.bookLead[aria-hidden=true],.bookTail[aria-hidden=true] {display:none}
+.question {font:550 clamp(22px,2.25vw,32px)/1.5 var(--font-ui);letter-spacing:0}
 .sheet p {
   color:var(--muted);
   font:450 clamp(15px,1.25vw,18px)/1.55 var(--font-ui);
@@ -16,9 +19,18 @@
 .compare {width:fit-content;margin:auto;display:grid;text-align:left;gap:clamp(24px,5vh,56px)}
 .sheet [data-muted=true] {opacity:.5}
 .sheet [data-away=true] {opacity:0}
-.swap {display:inline-grid;vertical-align:baseline}
-.swap>span {grid-area:1/1;white-space:nowrap;min-width:0}
-.swap>span[data-away=true] {width:0;justify-self:center;overflow:hidden}
+.sheet[data-group=writer] {container-type:inline-size}
+@container (max-width:16em) {
+  .writer {display:block}
+}
+/* The same I waits under the verb, then takes its place between who and called. */
+.caller {display:inline-grid;grid-template-columns:0fr;vertical-align:baseline;opacity:0}
+.caller>span {min-width:0;text-align:left}
+.caller>span>span {display:inline-block;margin-left:.24em}
+.caller[data-stage=true],.caller[data-inserted=true] {opacity:1}
+.caller[data-stage=true]>span {transform:translateY(1.55em)}
+.caller[data-stage=true]>span>span {transform:translateX(1.15em)}
+.caller[data-inserted=true] {grid-template-columns:1fr}
 .word {
   position:relative;display:inline-grid;grid-template-columns:1fr;
   white-space:nowrap;vertical-align:baseline;
@@ -27,13 +39,16 @@
 .word[data-hidden=true] {grid-template-columns:0fr;opacity:0}
 .word[data-hidden=true]>span {margin-left:0}
 .word[data-gap=true]>span {opacity:0}
-.word::after,.word>span::after {
-  content:"";position:absolute;left:.24em;right:0;
-  height:2px;border-radius:2px;bottom:14%;background:var(--amber);
+.missing {
+  position:absolute;left:.24em;right:0;top:50%;transform:translateY(-50%);
+  font:550 .47em/1.4 var(--font-ui);letter-spacing:0;color:var(--amber);text-align:center;
+}
+.word>span::after {
+  content:"";position:absolute;top:53%;left:0;right:0;
+  height:2px;border-radius:2px;background:var(--amber);
   transform:scaleX(0);transform-origin:left;
 }
-.word>span::after {top:53%;left:0}
-.word[data-gap=true]::after,.word>span[data-cut=true]::after {transform:scaleX(1)}
+.word>span[data-cut=true]::after {transform:scaleX(1)}
 .sheet [data-ink] {position:relative;isolation:isolate}
 .sheet [data-ink]::before {
   content:"";position:absolute;inset:6% -.12em 0;z-index:-1;
@@ -46,6 +61,8 @@
   .sheet {font-size:clamp(18px,5.4vw,23px)}
 }
 @media(prefers-reduced-motion:no-preference){
+  .bookLead,.bookTail {animation:enter .56s .36s both}
+  .sheet[data-group=book]:has(.bookLead[aria-hidden=false])>p {animation-delay:.56s}
   .sheet,.sheet p {animation:enter .35s ease-out both}
   .sheet [data-ink]::before {transition:clip-path .32s ease}
   .sheet [data-ink=true]::before {transition-duration:.62s}
@@ -53,8 +70,13 @@
   .sheet .word>span {transition:margin-left .66s ease-in-out,opacity .32s,color .28s}
   .word[data-hidden=true] {transition:grid-template-columns .6s .22s ease-in-out,opacity .31s}
   .word[data-hidden=true]>span {transition-delay:.22s,0s,0s}
-  .word::after,.word>span::after {transition:transform .35s ease-in-out}
+  .missing {animation:enter .3s .18s ease-out both}
+  .word>span::after {transition:transform .35s ease-in-out}
   .sheet [data-away],.sheet [data-muted] {transition:opacity .4s}
+  .caller[data-stage=true] {transition:opacity .32s .22s}
+  .caller[data-inserted=true] {transition:grid-template-columns .57s ease-in-out}
+  .caller[data-inserted=true]>span {transition:transform .64s .14s cubic-bezier(.48,0,.22,1)}
+  .caller[data-inserted=true]>span>span {transition:transform .58s ease-in-out,color .35s}
   .lower {animation:unfold .62s ease-out}
 }
 @keyframes enter {from{opacity:0}}

@@ -6,7 +6,8 @@ import {DatabaseSync} from "node:sqlite";
 import {randomUUID} from "node:crypto";
 import WebSocket from "ws";
 import {newExplanations} from "../src/lib/grammar/explanations.ts";
-import {takes as classroom,model} from "./grammar-class-takes.mjs";
+import {takes as relativeTakes,model} from "./grammar-class-takes.mjs";
+import {tenseTakes} from "./tense-takes.mjs";
 import {bridges} from "../src/lib/grammar/relative-bridges.ts";
 import {atomicAudio,readMP3,speechKey,validMP3} from "../src/lib/speech-library.ts";
 
@@ -21,7 +22,9 @@ for(const [text,file] of Object.entries(tracks["en-GB"].examples)){
 for(const [i,text] of ["I bought a book.","The book is interesting.","I bought it."].entries()){
   original.push({text,file:"en-US-"+(13+i)+".mp3",voice:"Jennifer"});
 }
-const continuous=process.argv.includes("--continuous");
+const tense=process.argv.includes("--tense");
+const classroom=tense?tenseTakes:relativeTakes;
+const continuous=tense||process.argv.includes("--continuous");
 const only=process.argv.find(arg=>arg.startsWith("--only="))?.slice(7).split(",");
 if(only&&(!continuous||only.some(id=>!classroom.some(t=>t.id===id))))throw Error("Unknown classroom take");
 const takes=continuous
@@ -41,7 +44,7 @@ for(const {text,voice} of takes){
 }
 console.log("Uncached takes",missing,"Estimated billable characters",estimate);
 if(!process.argv.includes("--record")||!missing)process.exit(0);
-const maxUnits=Number(process.argv.find(arg=>arg.startsWith("--max-units="))?.split("=")[1]??Infinity);
+const maxUnits=Number(process.argv.find(arg=>arg.startsWith("--max-units="))?.split("=")[1]??(tense?0:Infinity));
 if(!(estimate<=maxUnits))throw Error("Recording exceeds approved character budget");
 if(existsSync(".env.local"))process.loadEnvFile(".env.local");
 let space=process.env.DASHSCOPE_WORKSPACE_ID,secret=process.env.DASHSCOPE_API_KEY;

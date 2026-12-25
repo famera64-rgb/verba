@@ -9,6 +9,7 @@ import GrammarDirectory,{initialDirectory} from "./GrammarDirectory";
 import type { Point } from "@/lib/grammar/outline";
 import ClauseClass from "./ClauseClass";
 import { unitId } from "@/lib/grammar/relative";
+import { tenseId } from "@/lib/grammar/tense";
 
 const url="/api/grammar/course";
 
@@ -108,7 +109,7 @@ export default function GrammarStudio({accent}:{accent:"en-US"|"en-GB"}){
 
   if(!lesson||!row)return <GrammarDirectory title={title} rows={rows} points={points} load={load} retry={retry} busy={busy} state={directory} change={setDirectory}/>;
 
-  if(lesson.id===unitId)return <ClauseClass accent={accent} lesson={lesson} send={send} exit={()=>load()} retry={retry} busy={busy}/>;
+  if(lesson.id===unitId||lesson.id===tenseId)return <ClauseClass key={lesson.id} accent={accent} lesson={lesson} send={send} exit={()=>load()} retry={retry} busy={busy}/>;
   const done=lesson.step>=lesson.total;
   return <section className={s.page} aria-busy={busy}>
     <div className={s.bar}>

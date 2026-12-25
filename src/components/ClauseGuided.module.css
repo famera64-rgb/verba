@@ -1,3 +1,11 @@
+.option {
+  display:inline;vertical-align:baseline;font:inherit;letter-spacing:inherit;color:inherit;
+  padding:0;border-radius:.12em;text-decoration:underline dotted var(--muted);
+  text-underline-offset:.18em;text-decoration-thickness:1.5px;
+}
+.option:enabled[aria-pressed=false]:is(:hover,:focus-visible) {color:var(--green);background:var(--accent-soft)}
+.option:enabled[aria-pressed=true] {color:var(--amber);text-decoration-color:currentColor}
+.option:disabled {text-decoration:none;opacity:1}
 .sheet,.pick,.insert {
   position:relative;
   min-width:0;
@@ -5,8 +13,12 @@
   letter-spacing:-.015em;
 }
 .sheet {display:grid;gap:clamp(45px,8vh,78px)}
-.sheet[data-long=true] {font-size:clamp(22px,2.15vw,31px)}
-.row span[data-tone=strike] {color:var(--amber);text-decoration:line-through;text-decoration-thickness:2px}
+.line {position:relative}
+.row span[data-tone=strike]::after {
+  content:"";position:absolute;inset:53% 0 auto;height:2px;background:var(--amber);
+  border-radius:2px;transform-origin:left;
+}
+.addWord {color:var(--green)}
 .insert {display:grid;gap:1.35em}
 .insert button {
   display:inline-grid;place-items:center;vertical-align:middle;
@@ -20,6 +32,9 @@
 .sheet .translation {position:absolute;top:100%;left:0;right:0}
 .sheet .row>span {max-width:100%;white-space:normal;text-wrap:balance}
 @media(prefers-reduced-motion:no-preference){
+  .option {transition:color .2s,background-color .2s}
+  .addWord {animation:addWord .68s .3s cubic-bezier(.3,0,.22,1) both}
+  .row span[data-tone=strike]::after {animation:crossOut .38s ease-out both}
   .sheet .row>span::before {animation-duration:.78s}
   .sheet p {animation:show .36s ease-out both}
 }
@@ -29,7 +44,50 @@
 }
 .row {display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap}
 .row>span {position:relative;display:inline-block;margin:0 .125em;}
-.row span[data-line=true] {text-decoration:underline;text-decoration-color:#40b27a;text-decoration-thickness:2px;text-underline-offset:.16em}
+.policy span[data-line=true] {text-decoration:underline;text-decoration-color:#40b27a;text-decoration-thickness:2px;text-underline-offset:.16em}
+.policy {
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.24em;
+  font-size:clamp(22px,2.15vw,31px);text-wrap:balance;
+}
+.policy>span {max-width:100%}
+.policy>span:first-child {position:relative;z-index:2}
+.detail {position:relative;z-index:1}
+.detail>span {background-color:var(--bg-canvas);padding-block:.15em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.policy [data-muted=true] {opacity:.43}
+/* Break the row without stretching the moving phrase to the board width. */
+.policy[data-split=true]::after {content:"";flex-basis:100%}
+.policy[data-split=true] .detail {order:1;margin-top:clamp(45px,8vh,78px)}
+.linkWord,.objectSlot {display:inline-grid;vertical-align:baseline;white-space:nowrap}
+.linkWord {grid-template-columns:1fr}
+.linkWord>span {min-width:0;margin-right:.24em;overflow:hidden}
+.linkWord[aria-hidden=true]>span {margin-right:0}
+.linkWord[aria-hidden=true],.objectSlot {grid-template-columns:0fr;opacity:0;visibility:hidden}
+.objectSlot>span {position:relative;min-width:0}
+.objectSlot[data-open=true] {grid-template-columns:1fr;opacity:1;visibility:visible}
+.copy {display:inline-block;margin-left:.24em;color:var(--green)}
+.copy[data-plain=true] {color:inherit}
+.copy[aria-hidden=true] {visibility:hidden}
+.pending {position:absolute;inset:0;text-align:center;color:var(--muted)}
+.pending[data-input=true] {inset:auto .22em .21em .46em;border-bottom:2px solid var(--green)}
+.objectSlot[data-returning=true] .copy {visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+  /* Let the predicate pass behind the returning clause before the translation appears. */
+  .policy[data-joining=true]>span:last-child {animation:behindClause .86s both}
+  .policy[data-joining=true]+.translation {animation-delay:.74s}
+  .objectSlot[data-returning=true] .copy {visibility:visible}
+  .objectSlot[data-returning=true] .pending {animation:show .25s .35s both}
+  .policy [data-muted] {transition:opacity .45s}
+  .linkWord>span {transition:margin-right .68s ease-in-out}
+  .linkWord,.objectSlot {transition:grid-template-columns .68s ease-in-out,opacity .4s .28s,visibility 0s}
+  .linkWord[aria-hidden=false] {transition-delay:0s,.5s,0s}
+  .linkWord[aria-hidden=true],.objectSlot[data-open=false] {
+    transition:grid-template-columns .68s .2s ease-in-out,opacity .24s,visibility 0s .24s
+  }
+}
+@keyframes behindClause {0%{opacity:.43} 24%,52%{opacity:0} 100%{opacity:1}}
+@media(max-width:540px){
+  .policy {font-size:clamp(20px,5vw,24px)}
+}
 .row em,.pick small,.sheet small {
   position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;
   font:550 14px/1.6 var(--font-ui);letter-spacing:0;
@@ -37,9 +95,37 @@
 .row em {top:calc(100% + 18px);color:var(--green)}
 .pick small,.sheet small {bottom:calc(100% + 16px);color:var(--amber)}
 .pick>div:first-of-type {min-height:0}
-.pick>div:nth-of-type(2) {position:absolute;top:calc(100% + 12px);width:100%}
-.pick button[data-remove=true] {overflow:hidden;white-space:nowrap}
-.pick button[data-remove=true]::after {
+.aids {position:absolute;top:calc(100% + 8px);width:100%;letter-spacing:normal}
+.longTask {min-width:0;align-self:stretch;display:grid}
+.longTask .pick {display:grid;grid-template-rows:1fr auto 1fr}
+.longTask .pick>div:first-child {grid-row:2}
+.longTask .aids {position:static;grid-row:3;align-self:start;min-width:0}
+.aids summary {width:fit-content;margin:auto;padding:4px 12px}
+.longTask .pick [lang=en] {font-size:clamp(22px,2.15vw,31px)}
+.chunk {display:block;max-width:100%;min-width:0;text-wrap:balance}
+.chunk button {display:inline-block;vertical-align:baseline}
+.phraseInk {
+  color:var(--green);background:url("/brand/word-brush.svg") center/100% 100% no-repeat;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;
+}
+.subject {position:relative;isolation:isolate;transition:color .3s}
+.subject span {position:relative;transition:color .3s}
+.subject i {position:absolute;inset:-.1em -.12em;z-index:-1;background:url("/brand/word-brush.svg") center/100% 100% no-repeat}
+.bookName,.bought {display:inline-block}
+.subject[data-focus=whole],.subject[data-focus=head] .bookName>span,
+.subject[data-focus=clause]>span:last-of-type,.subject[data-focus=word]>span:last-of-type>span:first-child {color:var(--green)}
+@keyframes addWord {from{opacity:0;transform:translateY(.7em)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:540px){
+  .longTask .pick [lang=en] {font-size:clamp(20px,5vw,24px)}
+  .longTask .aids details {margin:0;line-height:1.55}
+  .longTask .aids summary {padding-block:5px}
+  .longTask .aids button {padding-block:3px}
+}
+@media(prefers-reduced-motion:reduce){
+  button.deleting {display:none}
+}
+button.deleting {overflow:hidden;white-space:nowrap}
+button.deleting::after {
   content:"";position:absolute;inset:53% .05em auto;height:2px;background:var(--amber);
   border-radius:2px;transform-origin:left;
 }
@@ -52,8 +138,8 @@
 .prompt p[data-hint=true] {color:var(--amber)}
 @media(prefers-reduced-motion:no-preference){
   .row em,.pick small,.sheet small,.tools {animation:show .25s ease-out both}
-  .pick button[data-remove=true]::after {animation:crossOut .38s ease-out both}
-  .pick button[data-remove=true] {animation:closeGap .78s .48s ease-in-out both}
+  button.deleting::after {animation:crossOut .38s ease-out both}
+  button.deleting {animation:closeGap .78s .48s ease-in-out both}
   .tools button,.insert button {transition:color .18s,background-color .18s,transform .18s}
   .insert button:active {transform:scale(.94)}
 }

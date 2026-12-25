@@ -91,7 +91,7 @@
   },
   "roles": {
     "file": "cherry/class-roles.mp3",
-    "seconds": 206.907,
+    "seconds": 209.611,
     "starts": {
       "tryTicket": 2.7,
       "ticketShort": 9.628,
@@ -107,16 +107,16 @@
       "en-9": 95.307,
       "shelf": 98.837,
       "fell": 108.835,
-      "en-15": 118.939,
-      "repeat": 120.367,
-      "once": 135.115,
-      "en-3": 147.003,
-      "nurse": 150.241,
-      "gap": 162.589,
-      "order": 174.125,
-      "en-10": 187.131,
-      "ordered": 189.815,
-      "leadVerb": 197.889
+      "en-15": 121.639,
+      "repeat": 123.067,
+      "once": 137.815,
+      "en-3": 152.303,
+      "nurse": 155.541,
+      "gap": 167.889,
+      "order": 179.425,
+      "en-10": 189.835,
+      "ordered": 192.519,
+      "leadVerb": 200.593
     },
     "lengths": {
       "tryTicket": 5.328,
@@ -139,7 +139,7 @@
       "en-3": 2.688,
       "nurse": 10.848,
       "gap": 9.336,
-      "order": 11.206,
+      "order": 7.31,
       "en-10": 2.064,
       "ordered": 6.624,
       "leadVerb": 7.968
@@ -147,7 +147,7 @@
   },
   "challenge": {
     "file": "cherry/class-challenge.mp3",
-    "seconds": 97.022,
+    "seconds": 105.308,
     "starts": {
       "en-11": 2.7,
       "verb": 6.14,
@@ -156,7 +156,8 @@
       "policy": 36.49,
       "reduced": 52.344,
       "restore": 67.74,
-      "finish": 82.686
+      "measures": 79.134,
+      "finish": 96.18
     },
     "lengths": {
       "en-11": 2.88,
@@ -165,8 +166,9 @@
       "en-4": 5.184,
       "policy": 14.304,
       "reduced": 13.896,
-      "restore": 12.696,
-      "finish": 12.936
+      "restore": 9.744,
+      "measures": 15.596,
+      "finish": 7.728
     }
   },
   "recap": {
