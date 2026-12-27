@@ -1,0 +1,51 @@
+#两块话
+Birds sing.|听一句很短的话。
+=|@Birds sing.
+*Birds* sing.|鸟儿唱歌。说的是谁？鸟儿。这一块叫主语。
+Birds *sing*.|鸟儿做什么？唱歌。在这样的简单句里，说明主语做什么、怎么样，或者是什么的这一整块，叫完整谓语。
+Birds sing./The birds sing.|多加一点信息。
+=|@The birds sing.
+The birds sing.|这些鸟儿唱歌。看老师圈主语。说的是哪些鸟儿？这两个词要一起圈。
+~The~ birds sing./起点|先点这组词的第一个词。|1
+*The birds* sing./已圈出主语|再点这组词的最后一个词。这样就圈出了完整的主语。|2
+The birds sing.|只圈一个词怎么办？看这里表示唱歌的词。
+The birds ~sing~./第一次点 · 起点|点一下，定好起点。|1
+The birds *sing*./第二次点 · 完成|再点一次同一个词，就圈好了。这里一个词就是整个谓语。|2
+The dogs run.|@The dogs run.
+?The dogs run./这些小狗跑。|这些小狗跑。请圈出主语。先点主语的第一个词，再点主语的最后一个词。||把表示这些的词也算进去，到动作前停。|The dogs|span|圈主语
+*The dogs* run.|The dogs 是主语。剩下的是一个词。
+?The dogs run.|请在表示跑的那个词上点两次，圈出谓语。||一个词也能单独成一块。|run|span|圈谓语
+The dogs *run*.|表示跑的这个词，就是这里的谓语。一块话可以有一个词，也可以有好几个词。|3
+#动词和整个谓语
+Mia reads books.|如果我说，米娅读书呢？
+=|@Mia reads books.
+*Mia* reads books.|说的是米娅，主语是 Mia。
+Mia *reads* books.|reads 是动词，告诉我们读这个动作。读什么呢？书。
+Mia *reads books*.|所以要圈整个谓语，就把 reads books 一起圈起来。找动词和找整个谓语，是两个不同的任务。|4
+Leo plays tennis.|@Leo plays tennis.
+?Leo plays tennis./利奥打网球。|利奥打网球。请先在主语上点两次。||想想这句话说的是谁。|Leo|span|谁打球
+*Leo* plays tennis.|Leo 是主语。
+?Leo plays tennis.|现在请圈出整个谓语。||打什么也要和动作一起圈进去。|plays tennis|span|整个谓语
+Leo *plays tennis*.|plays tennis 合在一起，才是整个谓语。|3
+#没有动作呢
+The room is quiet.|换一幅静静的画面。
+=|@The room is quiet.
+*The room* is quiet.|房间很安静。房间没做动作，仍然是这句在说的对象。The room 是主语。
+The room *is quiet*.|is 是动词，quiet 表示安静。is quiet 合起来说房间怎么样，是整个谓语。|3
+!Mia is a teacher.|@Mia is a teacher.
+Mia *is a teacher*.|米娅是老师。介绍她的身份，整个谓语是 is a teacher。|3
+The cat is small.|@The cat is small.
+?The cat is small./这只猫很小。|这只猫很小。请圈出整个谓语。||别漏掉 is，也要说出猫怎么样。|is small|span|说状态
+The cat *is small*.|is small 说它怎么样。再看一句。
+Ben is a student.|@Ben is a student.
+?Ben is a student./本是一名学生。|本是一名学生。也请圈出整个谓语。||从 is 开始，圈到身份说完整为止。|is a student|span|说身份
+Ben *is a student*.|is a student 合在一起，说他是谁。|2
+We swim.|@We swim.
+?We swim./我们游泳。|我们游泳。请圈出主语。||谁游泳？一个词就在上面点两次。|We|span|短主语
+*We* swim.|We 就是主语，剩下的 swim 是谓语。|2
+#一起回想
+Leo plays tennis.|在心里把这句分成两块。
+=|@Leo plays tennis.|5
+Leo  ·  *plays tennis*.|利奥打网球。Leo，接着是 plays tennis。那房间很安静呢？
+Leo  ·  plays tennis./The room is quiet.|@The room is quiet.|5
+Leo  ·  *plays tennis*./The room  ·  *is quiet*.|The room，接着是 is quiet。先想这句话在说谁或什么，再找全说明它做什么、怎么样或是什么的那一块。|5

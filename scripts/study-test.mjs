@@ -1,5 +1,7 @@
 // Run after npm run build. Starts a private local server with a new database.
 import assert from "node:assert/strict";
+import { chapters as questionChapters } from "./questions-takes.mjs";
+import { chapters as subjectChapters } from "./subject-takes.mjs";
 import { DatabaseSync } from "node:sqlite";
 import { spawn } from "node:child_process";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
@@ -88,11 +90,51 @@ assert.equal(tenseMix.length,3);
 for(const [i,t] of tenseMix.entries()){
   assert.ok(validMP3(readFileSync(resolve("public",t.file.slice(1)))));
   assert.ok(t.cues.every((c,n)=>c.text&&c.at>(t.cues[n-1]?.at??0)&&c.at<t.seconds));
-  if(i){
-    const task=i===1?"team":"books";
-    assert.ok(t.cues.find(c=>c.id===task+"Answer").at-t.cues.find(c=>c.id===task&&c.part===1).at>2);
+  for(const task of [[],["team"],["books","movie"]][i]){
+    const start=t.cues.findIndex(c=>c.id===task&&c.part===(task==="team"?1:0));
+    assert.ok(start>=0);
+    assert.equal(t.cues[start+1].id,task+"Answer");
+    assert.ok(t.cues[start+1].at-t.cues[start].at>2);
   }
 }
+const questionMix=JSON.parse(readFileSync("src/lib/grammar/questions-guided.json","utf8"));
+assert.equal(questionMix.length,5);
+const recap=questionMix[4].cues;
+for(const suffix of ["Be","Do","Short","Not"]){
+  const i=recap.findIndex(c=>c.id==="recall"+suffix);
+  assert.ok(i>=0 && recap[i].lines.every(line=>!/[→*]/.test(line)));
+  assert.equal(recap[i+1].id,"verify"+suffix);
+}
+assert.equal(recap.at(-1).lines.length,5);
+assert.ok(recap.at(-1).lines.every(line=>line.split(" → ").length===2));
+assert.match(recap.at(-1).lines.at(-1),/No, .*doesn’t/);
+for(const [i,track] of questionMix.entries()){
+  assert.deepEqual(track.cues.map(({id,lines,caption})=>({id,lines,caption})),
+    questionChapters[i].map(({id,lines,text,voice})=>({id,lines,caption:voice==="Jennifer"?"":text})));
+  assert.ok(validMP3(readFileSync(resolve("public",track.file.slice(1)))));
+  assert.ok(validMP3(readFileSync(resolve("public/grammar/questions/explain-"+(i+1)+".mp3"))));
+  assert.ok(track.cues.every((c,n)=>c.lines.length&&c.at>(track.cues[n-1]?.at??0)&&c.at<track.seconds));
+  if(i){
+    const cue=track.cues.findIndex(c=>c.id===[null,"pickBe","pickReply","pickVerb","pickType"][i]);
+    assert.ok(cue>=0);
+    assert.equal(track.cues[cue+1].id,[null,"moved","reply","made","is"][i]);
+    assert.ok(track.cues[cue+1].at-track.cues[cue].at>2);
+  }
+}
+const subjectMix=JSON.parse(readFileSync("src/lib/grammar/subject-guided.json","utf8"));
+assert.equal(subjectMix.length,6);
+for(const [i,track] of subjectMix.entries()){
+  assert.ok(validMP3(readFileSync(resolve("public",track.file.slice(1)))));
+  assert.deepEqual(track.cues.map(({id,caption,lines})=>({id,caption,lines})),
+    subjectChapters[i].map(({id,text,translation,lines})=>({id,caption:translation??text,lines})));
+  for(const [n,c] of track.cues.entries()){
+    assert.ok(c.at>(track.cues[n-1]?.at??0)&&c.at<track.seconds&&c.lines.length>0);
+    if(c.id.startsWith("pick"))assert.ok(track.cues[n+1].at-c.at>2);
+  }
+}
+assert.deepEqual(subjectMix.flatMap(t=>t.cues.filter(c=>c.id.startsWith("pick")).map(c=>c.id)),
+  ["pickDog","pickHead","pickBag","pickWalls","pickColor"]);
+for(let i=1;i<=5;i++)assert.ok(validMP3(readFileSync("public/grammar/subject/explain-"+i+".mp3")));
 if(process.argv.includes("--grammar-audio-only")){
   console.log("PASS grammar audio, captions and interactions");
   process.exit(0);
@@ -140,7 +182,7 @@ async function request(path = "study", data, status = 200, method) {
   assert.equal(response.status, status, JSON.stringify(value).slice(0, 200));
   return value;
 }
-try {
+async function runStudyTests(){
   await new Promise((ok, fail) => {
     const t = setTimeout(() => fail(Error("Server timeout")), 15000);
     proc.stdout.on("data", (b) => {
@@ -259,7 +301,106 @@ try {
     assert.equal(v.review.length,10);
     await request("backup",await request("backup"));
     assert.equal((await unit()).review.length,10);
+    const b01=()=>request(endpoint+"?id=B01");
+    const originalB01=await request("backup");
+    let subject=await act(await b01(),"skip");
+    for(const [i,answer] of ["The girl by the window","dog","The cat","price","boys"].entries()){
+      assert.equal(subject.step,6+i);
+      assert.equal(subject.question.kind,["span","word","span","word","word"][i]);
+      if(i===4)subject=await act(subject,"hint");
+      if(i===1){
+        subject=await act(subject,"answer",subject.question.options.indexOf("small"));
+        await request("backup",await request("backup"));
+        subject=await b01();
+        assert.equal(subject.question.options[subject.question.first],"small");
+      }
+      subject=await act(subject,"answer",subject.question.options.indexOf(answer));
+      assert.equal(subject.question.feedback.independent,i!==1&&i!==4);
+      subject=await act(subject,"next");
+    }
+    await request("backup",await request("backup"));
+    assert.deepEqual((await b01()).helpedSteps,[1,4]);
+    assert.equal((await b01()).review.length,5);
+    // The two editions share a numeric answer index, but the fifth sentence changed.
+    const legacyB01=await request("backup");
+    for(const row of [...legacyB01.grammar.progress,...legacyB01.grammar.attempts]){
+      if(row.point==="B01")row.version=1;
+    }
+    await request("backup",legacyB01);
+    const newB01=await b01();
+    assert.equal(newB01.version,2);
+    assert.equal(newB01.updatedEdition,true);
+    assert.equal(newB01.step,10);
+    assert.equal(newB01.question.first,null);
+    assert.equal(newB01.question.hint,null);
+    assert.deepEqual(newB01.items.map(a=>a.done),[true,true,true,true,false]);
+    assert.equal((await request("backup")).grammar.progress.find(r=>r.point==="B01").version,1);
+    await act({...newB01,version:1},"answer",1,409);
+    const updatedB01=await act(newB01,"answer",newB01.question.options.indexOf("boys"));
+    assert.equal(updatedB01.complete,true);
+    assert.deepEqual(updatedB01.helpedSteps,[1]);
+    const combinedB01=await request("backup");
+    assert.equal(combinedB01.grammar.attempts.filter(a=>a.point==="B01-v1").length,5);
+    await request("backup",combinedB01);
+    assert.equal((await b01()).complete,true);
+    await request("backup",originalB01);
+    const q06=()=>request(endpoint+"?id=Q06");
+    const beforeQuestions=await request("backup");
+    const withLegacy=structuredClone(beforeQuestions);
+    withLegacy.grammar.progress.push({point:"Q06",version:1,step:0,stage:0,due:null,updated:Date.now()});
+    withLegacy.grammar.attempts.push({point:"Q06",version:1,step:0,hint:0,first_choice:0,final_choice:0,answered:Date.now()});
+    await request("backup",withLegacy);
+    let questions=await q06();
+    assert.equal(questions.id,"Q06-v2");
+    assert.equal(questions.active,false);
+    questions=await act(questions,"skip");
+    for(const [n,answer] of [1,0,2,1,3].entries()){
+      assert.equal(questions.step,5+n);
+      if(n===3){
+        questions=await act(questions,"hint");
+        questions=await act(questions,"answer",0);
+        assert.equal(questions.question.feedback,null);
+        await request("backup",await request("backup"));
+        questions=await q06();
+        assert.equal(questions.question.first,0);
+      }
+      questions=await act(questions,"answer",answer);
+      assert.equal(questions.question.feedback.independent,n!==3);
+      questions=await act(questions,"next");
+    }
+    assert.equal(questions.review.length,5);
+    const bothQuestions=await request("backup");
+    assert.equal(bothQuestions.grammar.attempts.filter(a=>a.point==="Q06").length,1);
+    await request("backup",bothQuestions);
+    assert.deepEqual((await q06()).helpedSteps,[3]);
+    await request("backup",beforeQuestions);
     const tense=()=>request(endpoint+"?id=T07");
+    const preTense=await request("backup");
+    for(const version of [1,2]){
+      const oldTense=structuredClone(preTense);
+      oldTense.grammar.progress.push({point:"T07",version,step:8,stage:0,due:null,updated:time});
+      [0,1,1,0,version===1?1:0].forEach((choice,i)=>oldTense.grammar.attempts.push({
+        point:"T07",version,step:i+3,hint:0,first_choice:choice,final_choice:choice,answered:time,
+      }));
+      await request("backup",oldTense);
+      const update=await tense();
+      assert.equal(update.version,3);
+      assert.equal(update.step,5);
+      assert.deepEqual(update.items.map(a=>a.done),[true,true,false,true,false]);
+      assert.deepEqual(update.question.options,["have stayed","stayed"]);
+      await act({...update,version},"answer",1,409);
+      const hotel=await act(update,"answer",1);
+      const race=await act(hotel,"next");
+      assert.deepEqual(race.question.options,["have run / won","ran / won","have run / have won"]);
+      const retried=await act(race,"answer",version);
+      assert.ok(retried.question.hint&&!retried.question.feedback);
+      const snapshot=await request("backup");
+      assert.equal(snapshot.grammar.attempts.filter(a=>a.point==="T07-v"+version).length,5);
+      await request("backup",snapshot);
+      const corrected=await act(await tense(),"answer",0);
+      assert.equal(corrected.question.feedback.independent,false);
+      await request("backup",preTense);
+    }
     let t=await tense();
     assert.equal(t.total,8);
     t=await act(t,"jump",2);
@@ -267,13 +408,13 @@ try {
     t=await tense();
     assert.equal(t.step,2);
     t=await act(t,"jump",7);
-    t=await act(t,"answer",t.question.options.indexOf("I’ve entered two races so far. I won last Saturday."));
+    t=await act(t,"answer",t.question.options.indexOf("have run / won"));
     await act(t,"summary",undefined,409);
     t=await act(t,"next");
     assert.equal(t.step,3);
     t=await act(t,"answer",1);
     assert.ok(t.question.hint&&!t.question.feedback);
-    for(const choice of ["worked","have known","loved","截至现在看过三次"]){
+    for(const choice of ["worked","have known","stayed","我已经看过这部电影三次了。"]){
       t=await act(t,"answer",t.question.options.indexOf(choice));
       assert.equal(t.question.feedback.answer,t.question.selected);
       t=await act(t,"next");
@@ -283,8 +424,82 @@ try {
     assert.equal((await tense()).review.length,5);
     assert.equal((await unit()).review.length,10);
     await request("backup",before);
+    // Fresh first-chapter units must coexist with saved Q04/Q05 text exercises.
+    const history=structuredClone(before);
+    for(const point of ["Q04","Q05"]){
+      history.grammar.progress.push({point,version:1,step:0,stage:0,due:null,updated:Date.now()});
+      history.grammar.attempts.push({point,version:1,step:0,hint:1,first_choice:null,final_choice:null,answered:null});
+    }
+    await request("backup",history);
+    const keys={
+      A01:["Cats","read","名词","like","动词"],
+      Q01:["am","are","is","are","are"],
+      Q02:["Girls","sing songs","The book","is happy","is a student"],
+      Q03:["opens","Anna","the car","没有宾语","没有宾语"],
+      Q04:["read","play / plays","watches","flies","has"],
+      Q05:["I am not hungry.","are not","do not","does not / study","do not / have"]
+    };
+    for(const [id,answers] of Object.entries(keys)){
+      const load=()=>request(endpoint+"?id="+id);
+      let current=await load();
+      assert.equal(current.id,["Q04","Q05"].includes(id)?id+"-v2":id);
+      assert.equal(current.practiceCount,5);
+      assert.equal(current.step,0);
+      await act(current,"jump",1);
+      current=await load();
+      assert.equal(current.step,1);
+      current=await act(current,"skip");
+      assert.equal(current.question.feedback,null);
+      await act(current,"summary",undefined,409);
+      for(const [i,key] of answers.entries()){
+        const n=current.question.options.indexOf(key);
+        assert(n>=0,id+key);
+        if(i===1){
+          await act(current,"answer",(n+1)%current.question.options.length);
+          current=await load();
+          assert(current.question.hint);
+        }
+        current=await act(current,"answer",n);
+        assert.equal(current.question.feedback.answer,n);
+        assert.equal(current.question.feedback.independent,i!==1);
+        current=await act(current,"next");
+      }
+      assert.equal(current.review.length,5);
+      assert.deepEqual(current.helpedSteps,[1]);
+    }
+    await request("backup",await request("backup"));
+    const recovered=(await request("backup")).grammar;
+    for(const id of ["Q04","Q05"]){
+      assert.equal(recovered.attempts.filter(a=>a.point===id).length,1);
+      assert.equal(recovered.attempts.filter(a=>a.point===id+"-v2").length,5);
+    }
+    const oldChapter=await request("backup");
+    for(const [point,version,step] of [["Q02",1,4],["Q05-v2",2,9]]){
+      oldChapter.grammar.progress.find(p=>p.point===point).version=version;
+      for(const a of oldChapter.grammar.attempts.filter(a=>a.point===point)){
+        a.version=version;
+        if(point==="Q02"&&a.step===step)a.first_choice=a.final_choice=1;
+      }
+    }
+    await request("backup",oldChapter);
+    for(const [point,id,version,index,key] of [["Q02","Q02",1,0,"Girls"],["Q05-v2","Q05",2,3,"does not / study"]]){
+      const v=await request(endpoint+"?id="+id);
+      assert.equal(v.version,version+1);
+      assert.deepEqual(v.items.map(i=>i.done),[0,1,2,3,4].map(i=>i!==index));
+      assert.equal(v.question.selected,null);
+      await act({...v,version},"answer",0,409);
+      const answered=await act(v,"answer",v.question.options.indexOf(key));
+      assert(answered.complete);
+      const saved=await request("backup");
+      assert.equal(saved.grammar.attempts.filter(a=>a.point===point+"-v"+version).length,5);
+      await request("backup",saved);
+      assert((await request(endpoint+"?id="+id)).complete);
+    }
+    await request("backup",before);
+    console.log("PASS · 第一章六课 30 题、旧文字课历史兼容");
     console.log("PASS · 语法首答、提示、续学、过期写入、跳题、统一结算和备份兼容");
   }
+  if(process.argv.includes("--grammar-only"))return;
   async function alignedGloss(word, zh, en, pos) {
     const {entry} = await request("vocab/lookup", {word});
     const {entries} = await request("dict/search?q="+word);
@@ -638,6 +853,9 @@ try {
   console.log("PASS · 词书数量及共享进度", catalogCounts);
   db.close();
   console.log("PASS · 拼写提示、计划锁定、复习上限、幂等、冲突、强化、推荐、加练、跨日拒绝、备份与回滚");
+}
+try {
+  await runStudyTests();
 } finally {
   proc.kill();
 }

@@ -2,7 +2,8 @@ import type { DatabaseSync } from "node:sqlite";
 import { randomUUID } from "node:crypto";
 import { nextOpen, respond } from "./practice";
 import { unitId } from "./relative";
-import { legacyClass, lessons, type Lesson } from "./content";
+import { priorFirst } from "./first-lessons";
+import { legacyBasics, legacyClass, legacyQuestions, legacySubject, legacyTense, priorTense, lessons, type Lesson } from "./content";
 
 type Progress = {point:string; version:number; step:number; stage:number; due:number|null; revision:string; updated:number};
 type Attempt = {id:string; point:string; version:number; step:number; hint:number; first_choice:number|null; final_choice:number|null; answered:number|null};
@@ -46,14 +47,29 @@ function carryOver(lesson:Lesson,old:Progress|undefined,rows:Attempt[]){
   return {items,progress:{...old,point:lesson.id,version:lesson.version,step,stage:0,due:null}};
 }
 
+// Preserve old answer keys. Carry over only the exercises unchanged in each lesson.
+const oldEditions=[legacyTense,priorTense,legacySubject,...priorFirst.map(entry=>entry.lesson)];
+const previousEdition=(id:string,version?:number)=>oldEditions.find(t=>t.id===id&&t.version===version);
+const archiveId=(id:string,version:number)=>id+"-v"+version;
+function upgradeEdition(lesson:Lesson,old:Progress|undefined,rows:Attempt[]){
+  if(!old||!previousEdition(lesson.id,old.version))return;
+  const replaced=priorFirst.find(entry=>entry.lesson.id===lesson.id)?.changed;
+  const changed=replaced!==undefined?[replaced]:lesson.id===legacySubject.id?[4]:[2,4];
+  const intro=lesson.intro!;
+  const items=rows.filter(a=>a.point===old.point&&a.version===old.version&&a.step>=intro&&a.step<intro+lesson.practice!&&!changed.includes(a.step-intro))
+    .map(a=>({...a,version:lesson.version}));
+  const step=old.step>=intro+lesson.practice!?intro+changed[0]:old.step;
+  return {progress:{...old,version:lesson.version,step},items};
+}
+
 export function course(db:DatabaseSync) {
   const records=db.prepare("SELECT * FROM grammar_progress ORDER BY updated DESC").all() as Progress[];
   const items=db.prepare("SELECT * FROM grammar_attempts WHERE answered IS NOT NULL").all() as Attempt[];
   return lessons.map(lesson=>{
     const {id,unit,title,goal,version,intro=0,practice=practiceCount}=lesson;
     const current=records.find(r=>r.point===id);
-    const prior=!current?carryOver(lesson,records.find(r=>r.point===legacyClass.id),items):undefined;
-    const p=current??prior?.progress;
+    const prior=current?upgradeEdition(lesson,current,items):carryOver(lesson,records.find(r=>r.point===legacyClass.id),items);
+    const p=prior?.progress??current;
     const done=(prior?.items??items).filter(a=>a.point===id&&a.version===version&&a.step<intro+practice);
     const status=!p?"未开始":p.version!==version?"课程已更新":done.length<practice?"学习中":
       done.some(a=>a.hint)?"需要巩固":"已完成";
@@ -64,8 +80,11 @@ export function course(db:DatabaseSync) {
 export function view(db: DatabaseSync, lesson:Lesson) {
   const {id,version,rule,examples,questions,intro=0,practice=practiceCount}=lesson;
   const current=progress(db,id);
-  const prior=!current&&id===unitId?carryOver(lesson,progress(db,legacyClass.id),attempts(db,legacyClass)):undefined;
-  const p=current??prior?.progress;
+  const previous=previousEdition(id,current?.version);
+  const prior=previous
+    ?upgradeEdition(lesson,current,attempts(db,previous))
+    :!current&&id===unitId?carryOver(lesson,progress(db,legacyClass.id),attempts(db,legacyClass)):undefined;
+  const p=prior?.progress??current;
   if(p && p.version!==version) throw new Conflict("课程已更新，请重新加载");
   // Archived spaced reviews stay in storage, outside the current practice range.
   const total=intro+practice;
@@ -105,7 +124,16 @@ export function changeGrammar(db:DatabaseSync, lesson:Lesson, input:Record<strin
     const intro=lesson.intro??0;
     if(step===total)throw new Conflict("本次练习已结束");
     let next=step;
-    if(!progress(db,id)){
+    if(v.updatedEdition&&oldEditions.some(t=>t.id===id)){
+      const old=progress(db,id)!;
+      const previous=previousEdition(id,old.version)!;
+      const prior=upgradeEdition(lesson,old,attempts(db,previous))!;
+      db.prepare("INSERT INTO grammar_progress VALUES(?,?,?,?,?,?,?)").run(archiveId(id,old.version),old.version,old.step,old.stage,old.due,old.revision,old.updated);
+      db.prepare("UPDATE grammar_attempts SET point=? WHERE point=? AND version=?").run(archiveId(id,old.version),id,old.version);
+      db.prepare("UPDATE grammar_progress SET version=?,step=? WHERE point=?").run(version,step,id);
+      const insert=db.prepare("INSERT INTO grammar_attempts VALUES(?,?,?,?,?,?,?,?)");
+      for(const a of prior.items)insert.run(randomUUID(),id,version,a.step,a.hint,a.first_choice,a.final_choice,a.answered);
+    }else if(!progress(db,id)){
       db.prepare("INSERT INTO grammar_progress VALUES(?,?,?,0,NULL,?,?)").run(id,version,step,randomUUID(),now);
       if(v.updatedEdition){
         const prior=carryOver(lesson,progress(db,legacyClass.id),attempts(db,legacyClass))!;
@@ -147,7 +175,7 @@ export function exportGrammar(db:DatabaseSync){
 
 // Restore by validating and replaying recorded choices. Never trust imported mastery or old revisions.
 export function restoreGrammar(db:DatabaseSync, data:unknown){
-  const editions=[...lessons,legacyClass];
+  const editions=[...lessons,...legacyBasics,legacyClass,legacyQuestions,...oldEditions,...oldEditions.map(t=>({...t,id:archiveId(t.id,t.version)}))];
   const backup=data as {version:number;progress:Progress[];attempts:Attempt[]};
   const invalid=()=>{throw new Error("Invalid grammar backup")};
   if((backup?.version!==1 && backup?.version!==2) || !Array.isArray(backup.progress)||!Array.isArray(backup.attempts)
@@ -160,6 +188,7 @@ export function restoreGrammar(db:DatabaseSync, data:unknown){
     if(!lesson)throw new Error("Unsupported grammar revision");
     const {intro=0,practice=practiceCount}=lesson;
     if(seen.has(p.point)||!Number.isSafeInteger(p.step)||p.step<0||p.step>intro+lesson.questions.length)invalid();
+    if(previousEdition(p.point,p.version)&&backup.progress.some(r=>r.point===archiveId(p.point,p.version)))invalid();
     seen.add(p.point);
     const items=backup.attempts.filter(a=>a.point===p.point).sort((a,b)=>a.step-b.step);
     // v2 practice is sparse. Historical spaced reviews still use the strict v1 replay below.

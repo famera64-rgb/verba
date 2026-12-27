@@ -1,7 +1,9 @@
+import { classroomId } from "@/lib/grammar/first";
 import { withUserDb } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { unitId,legacyId } from "@/lib/grammar/relative";
 import { lessons } from "@/lib/grammar/content";
+import { questionsId } from "@/lib/grammar/questions";
 import { grammarOutline } from "@/lib/grammar/outline";
 import { changeGrammar, Conflict, course, view } from "@/lib/grammar/engine";
 
@@ -19,7 +21,7 @@ export async function GET(req:Request){
     const id=params.get("id");
     if(params.has("directory"))return reply({rows:course(getDb()),points:grammarOutline()});
     if(!id)return reply(course(getDb()));
-    const lesson=lessons.find(l=>l.id===(id===legacyId?unitId:id));
+    const lesson=lessons.find(l=>l.id===(id===legacyId?unitId:id==="Q06"?questionsId:classroomId(id)));
     if(!lesson)return reply({error:"找不到课程"},404);
     try{return reply(view(getDb(),lesson));}
     catch(e){if(e instanceof Conflict)return reply({error:e.message},409);throw e;}

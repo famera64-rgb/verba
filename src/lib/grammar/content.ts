@@ -1,5 +1,8 @@
+import { firstLessons } from "./first-lessons";
 import { legacyId, introSteps, selections, unitId, type Interaction } from "./relative";
 import { tenseId, tenseTitle, tenseStarts } from "./tense";
+import { questionsId, questionsTitle, questionsStarts } from "./questions";
+import { subjectId, subjectTitle, subjectStarts } from "./subject";
 // Teaching drafts. Revision freezes examples, exercise order and answer keys together.
 export type Example = [sentence: string, translation: string, explanation: string, contrast?:string];
 export type Question = [prompt: string, sentence: string, choices: string[], answer: number, hint: string, explanation: string, kind?:Interaction, pieces?:string[]];
@@ -30,69 +33,47 @@ export const lessons: Lesson[] = [
     ]
   },
   {
-    id:tenseId,version:1,unit:"互动课堂",title:tenseTitle,goal:"同样是住了三年，为什么有两种说法？",
+    id:tenseId,version:3,unit:"互动课堂",title:tenseTitle,goal:"同样是住了三年，为什么有两种说法？",
     rule:"",examples:[],intro:tenseStarts.at(-1),practice:5,questions:[
-      task("choice","你已经换了工作，正在回忆以前当店员的日子。","I ___ there for five years.","worked",
-        "那五年属于现在的工作，还是上一份工作？","我以前在那儿工作了五年。这段工作已经结束，for five years 只表示时长。",["worked","have worked"]),
-      task("choice","你和萨姆从小学认识，至今仍是好朋友。想说认识到现在有十年了。","I ___ Sam for ten years.","have known",
-        "这十年算到哪一天？","我认识萨姆已经十年了。认识他的这段时间一直算到现在，所以用 have known。",["knew","have known"]),
-      task("choice","旅行已经结束。朋友问那趟旅行中你最喜欢什么。","I ___ the boat ride.","loved",
-        "朋友问的是哪一次经历？","我很喜欢那次坐船的体验。问话已经把时间限定在过去那次旅行，回答不用再写出具体日期。",["have loved","loved"]),
-      task("choice","听到这句话，你能确定什么？","I’ve seen this film three times.","截至现在看过三次",
-        "三次说的是次数，还是正在进行的动作？","我看过这部电影三次了。说话人把次数统计到现在，没说第三次还在进行。",["截至现在看过三次","第三次一定还没看完"]),
-      task("order","先说累计经历，再讲具体一次","按顺序选两句。点上方已选句子可撤回。","I’ve entered two races so far. I won last Saturday.",
-        "哪一句统计了到目前为止的参赛次数？","到目前为止，我报名参加过两场比赛。上周六那场我赢了。第一句说累计次数，第二句讲过去的一次结果。",["I won last Saturday.","I’ve entered two races so far."]),
+      task("choice","你去年离开了那家店。朋友问你以前在那里工作了多久。","I ___ there for five years.","worked",
+        "这五年的工作经历一直持续到今天了吗？","我以前在那里工作了五年。那段工作已经结束，所以用 worked。for five years 只表示时长，两种时态都可以用。",["worked","have worked"]),
+      task("choice","你和萨姆从小学起就认识了，至今仍是好朋友。你想说你们已经认识十年了。","I ___ Sam for ten years.","have known",
+        "认识萨姆的这十年，算到哪一天？","我认识萨姆已经十年了。认识他的这段时间一直持续到现在。know 的过去分词是 known，和 have 组成 have known。",["knew","have known"]),
+      task("choice","上周的旅行已经结束。朋友问你们那次住在哪里，你想说住在一家小旅馆。","Where did you stay?\nWe ___ in a small hotel.","stayed",
+        "朋友问的是哪一次住宿经历？","我们当时住在一家小旅馆。朋友问的是上周旅行期间的住宿，所以用 stayed。回答中不用再说 last week。",["have stayed","stayed"]),
+      task("choice","朋友说的这句话是什么意思？","I’ve seen this film three times.","我已经看过这部电影三次了。",
+        "小林说自己回过两次成都时，那两趟旅行都结束了吗？","说话人统计的是到目前为止看过这部电影的次数。用现在完成时，并不表示第三次还在进行。",["我已经看过这部电影三次了。","我已经看完两次，现在正在看第三次。"]),
+      task("choice","今年到现在你跑了两场比赛，上周六赢了第二场。按英式书面语习惯，哪组最适合依次填入两空？","I ___ two races so far this year.\nI ___ the second one last Saturday.","have run / won",
+        "先判断第一句统计到哪一天，再找第二句的具体时间。","第一句统计今年截至现在的参赛次数，用 have run。第二句说的是已经过去的上周六那场比赛，用 won。",["have run / won","ran / won","have run / have won"]),
+    ]
+  },
+  ...firstLessons,
+  {
+    id:subjectId,version:2,unit:"互动课堂",title:subjectTitle,goal:"句子变长了，怎么找到主语？",
+    rule:"",examples:[],intro:subjectStarts.at(-1),practice:5,questions:[
+      task("span","圈出完整主语。","The girl by the window is reading.","The girl by the window","哪一个女孩在看书？","靠窗的那个女孩正在看书。by the window 说明是哪一个女孩，完整主语到 window 结束。"),
+      task("word","点击主语中的中心词。","The small dog under the table is sleeping.","dog","哪一种动物正在睡觉？","桌子下面的那只小狗正在睡觉。small 说明大小，under the table 说明位置，中心词是 dog。"),
+      task("span","圈出完整主语。","The cat is by the window.","The cat","想想句子从哪里开始介绍它的位置。","那只猫在窗边。is by the window 在说猫在哪里，完整主语是 The cat。"),
+      task("word","点击主语中的中心词。","The price of the apples is high.","price","这里说的是苹果的什么很高？","苹果的价格很高。of the apples 说明是什么东西的价格，中心词是 price。"),
+      task("word","先圈出完整主语，再点出中心词。","The boys by the door like music.","boys","想想，谁喜欢音乐？","门边的那些男孩喜欢音乐。by the door 说明是哪些男孩，like music 说明他们喜欢什么。完整主语到 door 结束，中心词是 boys。")
     ]
   },
   {
-    id:"Q04",version:1,unit:"一般现在时",title:"说说平时的习惯",goal:"根据主语选择动词形式",
-    rule:"说习惯或经常发生的事时，可以用一般现在时。先看是谁做这件事。主语是 he、she、it 或单个第三人称对象时，实义动词通常加 -s 或 -es。I、you 和复数主语通常用原形。",
-    examples:[
-      ["I [walk] to school.","我步行上学。","主语是 I，尽管只指一个人，仍用 walk。","Mia walks to school."],
-      ["Mia [walks] to school.","米娅步行上学。","把 I 换成 Mia，动词变成 walks。","I walk to school."],
-      ["Leo [studies] at night.","利奥晚上学习。","study 以辅音字母加 y 结尾，变 y 为 i 再加 -es。play 则直接加 -s。","They study at night."],
-      ["My sister [has] a piano lesson every Friday.","我妹妹每周五上钢琴课。","have 的第三人称单数形式是 has，需要单独记。","My sisters have a piano lesson every Friday."]
-    ],
-    questions:[
-      ["选出合适的动词","My father ___ the bus to work.",["take","takes"],1,"把 my father 换成一个人称代词。","my father 可以换成 he，因此用 takes。"],
-      ["主语变了，动词怎么选？","My friends ___ here on Sundays.",["play","plays"],0,"看 friends 的结尾。","朋友不止一位，复数主语用 play。"],
-      ["补全这条日常习惯","Nina ___ English after dinner.",["studys","study","studies"],2,"先看主语，再看 y 前面的字母。","Nina 是第三人称单数。study 需要变 y 为 i 再加 -es。"],
-      ["补全句子","Our teacher ___ two cats.",["has","have"],0,"注意主语是 teacher。","our teacher 指一位老师，have 要变成 has。"],
-      ["选出正确形式","You ___ tennis every weekend.",["plays","play"],1,"第二人称和第三人称的形式一样吗？","无论 you 指一个人还是多人，这里都用 play。"]
+    id:questionsId,version:2,unit:"互动课堂",title:questionsTitle,goal:"想问一句“她喜欢音乐吗？”，英语怎么说？",
+    rule:"",examples:[],intro:questionsStarts.at(-1),practice:5,questions:[
+      task("choice","你想知道 Anna 在不在家。把这句话变成一般疑问句。","Anna is at home.","Is Anna at home?",
+        "先找一找，原句里有没有 am、is 或 are。","原句有 is，把它放到 Anna 前面，就能问她在不在家。",["Does Anna at home?","Is Anna at home?","Does Anna is at home?"]),
+      task("choice","朋友问你饿不饿。你确实饿了，怎么简短回答？","Are you hungry?","Yes, I am.",
+        "朋友问的是你。轮到你回答，用哪个词表示自己？","朋友问你饿不饿。说自己的情况，用 I，和它搭配的是 am。",["Yes, I am.","Yes, I are.","Yes, I do.","Yes, you are."]),
+      task("choice","Ben 和 Lily 都喜欢苹果。选一组词完成对话。","Ben and Lily like apples.\n— ___ Ben and Lily like apples?\n— Yes, they ___.","Do / do",
+        "Ben 和 Lily 是几个人？可以用哪个代词来代替他们？","Ben 和 Lily 是两个人，可以用 they 代替。这里提问和简答都用 do。",["Does / does","Are / are","Do / do","Do / are"]),
+      task("choice","Emma 每天步行上学。把这句话变成一般疑问句。","Emma walks to school every day.","Does / walk",
+        "Emma 可以用哪个人称代词来代替？","Emma 是第三人称单数，用 does 提问，后面的动词要用原形 walk。",["Does / walks","Does / walk"]),
+      task("choice","Tom 不喜欢咖啡。朋友这样问，你怎么简短回答？","Does Tom like coffee?","No, he doesn’t.",
+        "先看 Tom 喜不喜欢咖啡，再看问句用哪个词开头。","Tom 不喜欢咖啡。用 he 代替 Tom，否定简答用 doesn’t。",["No, he don’t.","Yes, he does.","No, he isn’t.","No, he doesn’t."])
     ]
   },
-  {
-    id:"Q05",version:1,unit:"一般现在时",title:"怎样表达否定",goal:"分清 be 和实义动词的否定",
-    rule:"先找句子里负责陈述的动词。说身份或状态时，直接在 am、is、are 后面加 not。普通实义动词要请 do 或 does 帮忙，后面的动词用原形。",
-    examples:[
-      ["Sam [isn’t] tired.","萨姆不累。","is 本身就能接 not，isn’t 是 is not 的缩写。","Sam is tired."],
-      ["Sam [doesn’t drive] to work.","萨姆不开车上班。","肯定句用 drives。否定句里 does 已经体现人称和数，后面用 drive。","Sam drives to work."],
-      ["We [don’t drive] to work.","我们不开车上班。","换成 we，选择 do not，缩写为 don’t。","We drive to work."]
-    ],
-    questions:[
-      ["否定一种状态","The windows ___ open.",["don’t","aren’t"],1,"open 在这里描述窗户的状态。","窗户是复数，are open 的否定是 aren’t open。"],
-      ["否定一种习惯","Mia ___ coffee.",["doesn’t drinks","isn’t drink","doesn’t drink"],2,"哪个词已经表示第三人称单数？","doesn’t 后接原形 drink。"],
-      ["补全否定句","My parents ___ near the station.",["don’t live","doesn’t live","aren’t live"],0,"先判断 live 是动作动词还是 be。","live 是实义动词，父母是复数，所以用 don’t live。"],
-      ["表示她今天没空","She ___ free today.",["doesn’t","isn’t"],1,"free 在这里表示有空。","free 是形容词，用 isn’t 表达否定。"],
-      ["选出符合语法的表达","The shop ___ cash.",["doesn’t accept","don’t accept","doesn’t accepts"],0,"找出主语和实义动词。","shop 是单数，doesn’t 后面使用 accept。"]
-    ]
-  },
-  {
-    id:"Q06",version:1,unit:"一般现在时",title:"把陈述变成提问",goal:"用 be 或 do、does 提问和简答",
-    rule:"原句有 be 表示身份或状态时，把它放到主语前。原句用普通实义动词时，把 Do 或 Does 放在开头，主语后用动词原形。简答要呼应问句中的动词。",
-    examples:[
-      ["[Is] Leo ready?","利奥准备好了吗？","Leo is ready. 把 is 放在 Leo 前面。肯定简答为 Yes, he is.","Leo is ready."],
-      ["[Does] Leo play chess?","利奥下国际象棋吗？","Leo plays chess. 提问后变成 Does Leo play…，否定简答为 No, he doesn’t.","Leo plays chess."],
-      ["[Do] they play chess?","他们下国际象棋吗？","主语换成 they，用 Do。肯定简答为 Yes, they do.","They play chess."]
-    ],
-    questions:[
-      ["补全问句","___ the children hungry?",["Are","Do"],0,"hungry 描述一种状态。","原句为 The children are hungry. 把 are 提到句首。"],
-      ["给问句选择动词","Does Eva ___ here?",["works","work"],1,"句首已经有 Does。","第三人称单数由 Does 表示，后面用 work。"],
-      ["选出肯定简答","Does your brother cook?",["Yes, he is.","Yes, he do.","Yes, he does."],2,"用开头的助动词回答。","your brother 换成 he，简答保留 does。"],
-      ["询问他们是否住在附近","___ they live nearby?",["Do","Are","Does"],0,"看主语和 live。","they 搭配实义动词 live，借助 Do 提问。"],
-      ["选出否定简答","Is the library open?",["No, it doesn’t.","No, it isn’t."],1,"问句用哪个词表示状态？","用 it 代替图书馆，回答保留 be 的否定形式。"]
-    ]
-  },
+
 {
     id:"F01",version:1,unit:"定语从句",title:"这段话在描述谁",goal:"定位关系从句修饰的对象",
     rule:"名词后面可以跟一小句，帮助我们确认说的是哪个人或哪件事。先读句子的主要陈述，再问这段补充信息回答了“哪一个”还是“什么样的”。这里先看修饰名词的限定性从句。",
@@ -159,7 +140,66 @@ export const lessons: Lesson[] = [
   },
 ];
 
+// Preserve old text-only records for personal backup and restore.
+export const legacyBasics:Lesson[]=[
+  {
+    id:"Q04",version:1,unit:"一般现在时",title:"说说平时的习惯",goal:"根据主语选择动词形式",
+    rule:"说习惯或经常发生的事时，可以用一般现在时。先看是谁做这件事。主语是 he、she、it 或单个第三人称对象时，实义动词通常加 -s 或 -es。I、you 和复数主语通常用原形。",
+    examples:[
+      ["I [walk] to school.","我步行上学。","主语是 I，尽管只指一个人，仍用 walk。","Mia walks to school."],
+      ["Mia [walks] to school.","米娅步行上学。","把 I 换成 Mia，动词变成 walks。","I walk to school."],
+      ["Leo [studies] at night.","利奥晚上学习。","study 以辅音字母加 y 结尾，变 y 为 i 再加 -es。play 则直接加 -s。","They study at night."],
+      ["My sister [has] a piano lesson every Friday.","我妹妹每周五上钢琴课。","have 的第三人称单数形式是 has，需要单独记。","My sisters have a piano lesson every Friday."]
+    ],
+    questions:[
+      ["选出合适的动词","My father ___ the bus to work.",["take","takes"],1,"把 my father 换成一个人称代词。","my father 可以换成 he，因此用 takes。"],
+      ["主语变了，动词怎么选？","My friends ___ here on Sundays.",["play","plays"],0,"看 friends 的结尾。","朋友不止一位，复数主语用 play。"],
+      ["补全这条日常习惯","Nina ___ English after dinner.",["studys","study","studies"],2,"先看主语，再看 y 前面的字母。","Nina 是第三人称单数。study 需要变 y 为 i 再加 -es。"],
+      ["补全句子","Our teacher ___ two cats.",["has","have"],0,"注意主语是 teacher。","our teacher 指一位老师，have 要变成 has。"],
+      ["选出正确形式","You ___ tennis every weekend.",["plays","play"],1,"第二人称和第三人称的形式一样吗？","无论 you 指一个人还是多人，这里都用 play。"]
+    ]
+  },
+  {
+    id:"Q05",version:1,unit:"一般现在时",title:"怎样表达否定",goal:"分清 be 和实义动词的否定",
+    rule:"先找句子里负责陈述的动词。说身份或状态时，直接在 am、is、are 后面加 not。普通实义动词要请 do 或 does 帮忙，后面的动词用原形。",
+    examples:[
+      ["Sam [isn’t] tired.","萨姆不累。","is 本身就能接 not，isn’t 是 is not 的缩写。","Sam is tired."],
+      ["Sam [doesn’t drive] to work.","萨姆不开车上班。","肯定句用 drives。否定句里 does 已经体现人称和数，后面用 drive。","Sam drives to work."],
+      ["We [don’t drive] to work.","我们不开车上班。","换成 we，选择 do not，缩写为 don’t。","We drive to work."]
+    ],
+    questions:[
+      ["否定一种状态","The windows ___ open.",["don’t","aren’t"],1,"open 在这里描述窗户的状态。","窗户是复数，are open 的否定是 aren’t open。"],
+      ["否定一种习惯","Mia ___ coffee.",["doesn’t drinks","isn’t drink","doesn’t drink"],2,"哪个词已经表示第三人称单数？","doesn’t 后接原形 drink。"],
+      ["补全否定句","My parents ___ near the station.",["don’t live","doesn’t live","aren’t live"],0,"先判断 live 是动作动词还是 be。","live 是实义动词，父母是复数，所以用 don’t live。"],
+      ["表示她今天没空","She ___ free today.",["doesn’t","isn’t"],1,"free 在这里表示有空。","free 是形容词，用 isn’t 表达否定。"],
+      ["选出符合语法的表达","The shop ___ cash.",["doesn’t accept","don’t accept","doesn’t accepts"],0,"找出主语和实义动词。","shop 是单数，doesn’t 后面使用 accept。"]
+    ]
+  },
+];
+
+// Keep the original Q06 records available to backup/restore, never regrade them.
+export const legacyQuestions:Lesson={
+    id:"Q06",version:1,unit:"一般现在时",title:"把陈述变成提问",goal:"用 be 或 do、does 提问和简答",
+    rule:"原句有 be 表示身份或状态时，把它放到主语前。原句用普通实义动词时，把 Do 或 Does 放在开头，主语后用动词原形。简答要呼应问句中的动词。",
+    examples:[
+      ["[Is] Leo ready?","利奥准备好了吗？","Leo is ready. 把 is 放在 Leo 前面。肯定简答为 Yes, he is.","Leo is ready."],
+      ["[Does] Leo play chess?","利奥下国际象棋吗？","Leo plays chess. 提问后变成 Does Leo play…，否定简答为 No, he doesn’t.","Leo plays chess."],
+      ["[Do] they play chess?","他们下国际象棋吗？","主语换成 they，用 Do。肯定简答为 Yes, they do.","They play chess."]
+    ],
+    questions:[
+      ["补全问句","___ the children hungry?",["Are","Do"],0,"hungry 描述一种状态。","原句为 The children are hungry. 把 are 提到句首。"],
+      ["给问句选择动词","Does Eva ___ here?",["works","work"],1,"句首已经有 Does。","第三人称单数由 Does 表示，后面用 work。"],
+      ["选出肯定简答","Does your brother cook?",["Yes, he is.","Yes, he do.","Yes, he does."],2,"用开头的助动词回答。","your brother 换成 he，简答保留 does。"],
+      ["询问他们是否住在附近","___ they live nearby?",["Do","Are","Does"],0,"看主语和 live。","they 搭配实义动词 live，借助 Do 提问。"],
+      ["选出否定简答","Is the library open?",["No, it doesn’t.","No, it isn’t."],1,"问句用哪个词表示状态？","用 it 代替图书馆，回答保留 be 的否定形式。"]
+    ]
+};
 // Only used to validate older backups. No new work is assigned from this edition.
+const currentSubject=lessons.find(l=>l.id===subjectId)!;
+export const legacySubject:Lesson={...currentSubject,version:1,questions:[
+  ...currentSubject.questions.slice(0,4),
+  task("word","先圈出完整主语，再点出中心词。","The books on the chair are new.","books","想想，哪些东西是新的？","椅子上的那些书是新的。on the chair 说明是哪些书，完整主语到 chair 结束，中心词是 books。")
+]};
 const original=lessons.find(l=>l.id===unitId)!;
 export const legacyClass:Lesson={...original,id:legacyId,version:1,intro:8,questions:[
   ...original.questions.slice(0,2),
@@ -172,4 +212,27 @@ export const legacyClass:Lesson={...original,id:legacyId,version:1,intro:8,quest
       task("word","点出从句修饰的名词","The shoes of the boy who won were muddy.","boy","谁赢了？","赢的是男孩，沾着泥的是他的鞋。"),
       task("span","独立选出定语从句","The books my father gave me still smell of coffee.","my father gave me","主句说的是书的气味。","My father gave me the books. 从句里省略了指代书的关系代词。"),
       task("choice","这里可以直接省去 who 吗？","My brother, who works abroad, is coming home.","不能","注意逗号和从句的主语。","这是补充说明，且 who 作主语，不能直接删除。",["可以","不能"])
+]};
+
+// Historical answer indices are part of the v1 backup format.
+export const legacyTense:Lesson={...lessons.find(l=>l.id===tenseId)!,version:1,questions:[
+      task("choice","你已经换了工作，正在回忆以前当店员的日子。","I ___ there for five years.","worked",
+        "那五年属于现在的工作，还是上一份工作？","我以前在那儿工作了五年。这段工作已经结束，for five years 只表示时长。",["worked","have worked"]),
+      task("choice","你和萨姆从小学认识，至今仍是好朋友。想说认识到现在有十年了。","I ___ Sam for ten years.","have known",
+        "这十年算到哪一天？","我认识萨姆已经十年了。认识他的这段时间一直算到现在，所以用 have known。",["knew","have known"]),
+      task("choice","旅行已经结束。朋友问那趟旅行中你最喜欢什么。","I ___ the boat ride.","loved",
+        "朋友问的是哪一次经历？","我很喜欢那次坐船的体验。问话已经把时间限定在过去那次旅行，回答不用再写出具体日期。",["have loved","loved"]),
+      task("choice","听到这句话，你能确定什么？","I’ve seen this film three times.","截至现在看过三次",
+        "三次说的是次数，还是正在进行的动作？","我看过这部电影三次了。说话人把次数统计到现在，没说第三次还在进行。",["截至现在看过三次","第三次一定还没看完"]),
+      task("order","先说累计经历，再讲具体一次","按顺序选两句。点上方已选句子可撤回。","I’ve entered two races so far. I won last Saturday.",
+        "哪一句统计了到目前为止的参赛次数？","到目前为止，我报名参加过两场比赛。上周六那场我赢了。第一句说累计次数，第二句讲过去的一次结果。",["I won last Saturday.","I’ve entered two races so far."]),
+]};
+
+export const priorTense:Lesson={...legacyTense,version:2,questions:[
+  ...lessons.find(l=>l.id===tenseId)!.questions.slice(0,2),
+      task("choice","上周的旅行已经结束。朋友问你那趟旅行中最喜欢什么。","What did you enjoy most about the trip?\nI ___ the boat ride.","loved",
+        "朋友问的是哪一次旅行中的事情？","我很喜欢那次坐船的体验。问话已经把时间限定在上周那趟旅行，所以用 loved。回答中不用重复时间词。",["have loved","loved"]),
+  lessons.find(l=>l.id===tenseId)!.questions[3],
+      task("choice","今年到目前为止，你参加了两场跑步比赛。上周六的第二场，你赢了。","先介绍累计参赛次数，再说第二场的结果。哪一组表达正确？","I’ve run two races so far this year.\nI won the second one last Saturday.",
+        "哪一句统计到现在？哪一句说的是上周六？","第一句统计今年到现在的参赛次数，用 have run。第二句回忆上周六那场具体的比赛，用 won。",["I’ve run two races so far this year.\nI won the second one last Saturday.","I’ve run two races so far this year.\nI’ve won the second one last Saturday."]),
 ]};

@@ -97,6 +97,8 @@
 .words,.branch {gap:0}
 .words button,.branch button {position:relative;font:inherit;letter-spacing:inherit;padding:0 .125em;color:inherit;user-select:none;opacity:1;touch-action:manipulation}
 .words button[aria-pressed=true],.branch button {color:var(--green)}
+.words button[data-scope=true] {box-shadow:inset 0 -2px #83b599}
+.words button[data-scope=false] {color:var(--muted)}
 .words button:enabled[aria-pressed=false]:hover::after {content:"";position:absolute;inset:auto .13em 15%;height:2px;background:#49ac7c;border-radius:2px}
 .diagram[data-mistake=true] .strokes {filter:hue-rotate(-100deg)}
 .diagram[data-mistake=true] button[aria-pressed=true] {color:var(--amber)}
@@ -182,6 +184,7 @@
 }
 @media(prefers-reduced-motion:no-preference){
   .body,.stage {animation:rise .32s var(--ease-out-expo)}
+  .stage[data-stationary=true] {animation:none}
   .board,.bank button,.builder button {transition:border-color .2s,box-shadow .22s,background-color .2s,color .2s}
   .strokes {transition:filter .2s}
   .reveal {transition:height .36s var(--ease-out-expo)}
@@ -220,3 +223,6 @@
   .before+.line {animation:rise .36s .62s both}
   .contrast {animation:rise .3s both}
 }
+
+.stage[data-tense-question="5"] .bank button {font:clamp(18px,1.7vw,22px)/1.55 var(--font-reading)}
+.stage[data-tense-question="5"]>.line {font-size:clamp(21px,2.1vw,29px)}

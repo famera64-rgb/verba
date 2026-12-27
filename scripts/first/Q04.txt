@@ -1,0 +1,79 @@
+#每天走路回家
+I walk home every day.|每天放学后，米娅都走路回家。听她自己说。
+=|@I walk home every day.
+I walk home every day./Mia walks home every day.|我每天走路回家。再听朋友说她。
+=|@Mia walks home every day.
+I *walk* home every day./Mia *walks* home every day.|米娅每天走路回家。事情没变，为什么多了一个 s？说平时常做的事，可以用一般现在时。先看主语是谁。|3
+I *walk* home.|walk 表示走路。像这样本身有具体意思的动词，这里叫实义动词。walk 是原形，也就是查这个词时看到的基本样子。
+I walk home./You walk home.|说我，I walk。直接对你说，you walk。即使只有一个人在听，you 也配 walk。|3
+We walk home.|@We walk home.
+We walk home./They walk home.|@They walk home.
+We *walk* home./They *walk* home.|我们走路回家。他们走路回家。we 和 they 也配原形。|3
+#先看是谁
+I → you → she|米娅说自己，是 I。面对米娅说你，是 you。跟别人说到她，才是 she。
+Mia → she/She walks home.|@She walks home.
+She *walks* home./he  ·  she  ·  it|她走路回家。说到一个人、一只动物或一样东西，能用 he、she 或 it 来指的时候，就用到了第三人称单数，简称三单。
+Mia *walks* home./She *walks* home.|在今天这样的肯定句里，主语是第三人称单数，动词就要用三单形式。这里是 walks。|3
+The children walk home.|@The children walk home.
+The children → they/The children *walk* home.|孩子们走路回家。说到几个孩子，能换成 they，又用原形了。|3
+I play tennis.|换个动作。
+=|@I play tennis.
+?You ___ tennis./你打网球。|我打网球。换成你打网球，请选动词。||直接对你说，you 后面用原形。|play|play,plays|当面说你
+You *play* tennis.|@You play tennis.
+?Leo ___ tennis./利奥打网球。|改成说利奥呢？请选。||利奥可以换成 he。|plays|play,plays|说到利奥
+Leo *plays* tennis.|@Leo plays tennis.
+?Leo and Mia ___ tennis./利奥和米娅打网球。|再加上米娅，两个人一起打网球。请再选一次。||两个人一起可以换成 they。|play|play,plays|两个人
+Leo plays tennis./Leo and Mia *play* tennis.|@Leo and Mia play tennis.
+=|只说利奥，用 plays。两个人一起说，用 play。|3
+#词尾怎么变
+play → plays/watch → watches|先确定要不要用三单形式，再看怎么拼。大多数动词直接加 s。还有一些，比如 watch，看。
+They watch TV.|@They watch TV.
+They watch TV./She watches TV.|@She watches TV.
+They *watch* TV./She *watches* TV.|他们看电视。她看电视。watch 这个词以字母 c、h 结尾，变成 watches，末尾加 e、s。|3
+wash → washes/He washes the car.|@He washes the car.
+=|他洗车。wash 是洗，末尾是 s、h，这个词也加 e、s。
+?Mia ___ her hands./米娅洗手。|米娅洗手。请选正确的形式。||Mia 可以换成 she。再看 wash 的末尾。|washes|wash,washs,washes|洗手
+Mia *washes* her hands.|@Mia washes her hands.|2
+!I study English.|有些词以 y 结尾，先别急着改。
+=|@I study English.
+stu*d*y/a   e   i   o   u|我学英语。看最后的 Y。它左边是 D。下面是五个常见的元音字母，D 不在里面，它是辅音字母。|2
+stu*d*y → stud*ies*/a   e   i   o   u|现在换成她学英语。变三单时，把最后的 Y 换成 I，再加 E、S。|2
+She *studies* English.|@She studies English.
+study → studies/pl*a*y/a   e   i   o   u|她学英语。再看表示打球的这个词。Y 左边是 A。你能在下面找到它。|2
+study → studies/pl*a*y → play*s*/a   e   i   o   u|A 是元音字母，所以保留 Y，直接加 S。|3
+She studies English./She *plays* tennis.|@She plays tennis.
+=|她打网球。别忘了，这两种变化，都是先确定需要三单形式才做。|3
+?Leo ___ a new sport./利奥尝试一项新运动。|try 是尝试。利奥尝试一项新运动。请选正确的形式。||Leo 是一个人。y 前的 r 和 d 一样，是辅音字母。|tries|try,tries,trys|尝试
+Leo *tries* a new sport.|@Leo tries a new sport.
+t*r*y → tr*ies*/stu*d*y → stud*ies*|利奥可以换成 he，要用三单形式。看上面，Y 左边的 R 和下面的 D 一样，都是辅音字母。所以也要把 Y 换成 I，再加 E、S。|3
+?They ___ a new sport./他们尝试一项新运动。|换成他们，请再选一次。||先看主语，需不需要变成三单形式？|try|try,tries|换主语
+They *try* a new sport.|@They try a new sport.
+=|他们尝试一项新运动。they 用原形，不需要改 y。|3
+#特别的 have
+I have a bike.|还有一个常用词要单独记。have 表示有。
+=|@I have a bike.
+I have a bike./She has a bike.|我有一辆自行车。说她有，换成 has。
+=|@She has a bike.
+I *have* a bike./She *has* a bike.|她有一辆自行车。说现在拥有的东西，也能用一般现在时。|3
+?My brother ___ a bike./我哥哥有一辆自行车。|请替我哥哥选一选。||my brother 可以换成 he。|has|have,has|哥哥有车
+My brother *has* a bike.|@My brother has a bike.
+We play games.|再来两句。先听我们怎么说。
+=|@We play games.
+?Anna ___ games./安娜玩游戏。|我们玩游戏。如果只说安娜玩游戏呢？请选。||先看 Anna，再看 y 前的 a。|plays|plays,plaies,play|安娜玩游戏
+Anna *plays* games.|@Anna plays games.
+?The girls ___ a ball./女孩们有一个球。|再看几个女孩有一个球，请给她们选一个词。||女孩们可以换成 they。|have|has,have|女孩们有球
+The girls *have* a ball.|@The girls have a ball.
+=|先看主语，再看形式。|2
+#一起回想
+You ___ home./She ___ home.|在心里试一次。跟你说，和说到她，走路怎么变？|4
+You *walk* home.|@You walk home.
+You walk home./She *walks* home.|@She walks home.
+=|她看电视呢？|3
+You *walk* home./She *walks* home./She *watches* TV.|@She watches TV.
+=|you 用原形，she 用三单形式。watch 在这里加 e、s。|4
+study  ·  play|都以 y 结尾，变法一样吗？|5
+She *studies* English.|@She studies English.
+She studies English./She *plays* tennis.|@She plays tennis.
+stu*d*y → stud*ies*/pl*a*y → play*s*|这两个词都以 Y 结尾，关键看它左边的字母。最后，她有一辆自行车，用哪个词？|4
+She *studies* English./She *plays* tennis./She *has* a bike.|@She has a bike.
+You *walk*.  ·  She *walks*./watch → watch*es*/study → stud*ies*  ·  play → play*s*/have → *has*|表示拥有的 have，要单独记住它的三单形式，has。做题时先看主语，再决定怎么变。|9

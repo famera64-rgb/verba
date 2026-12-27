@@ -3,9 +3,13 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { LayoutGroup, MotionConfig, motion } from "framer-motion";
 import { ArrowRight, Check, Lightbulb, RotateCcw, Volume2, VolumeX, X } from "lucide-react";
-import { phases as relativePhases, phaseStarts as relativeStarts, interactions, policy, policyParts, ticketSentence, unitId, type Interaction, type Scene } from "@/lib/grammar/relative";
-import { tenseId, tenseStarts, tenseTitle, tensePhases } from "@/lib/grammar/tense";
-import TenseBoard,{tenseTracks,tenseChecks,tenseOverview} from "./TenseBoard";
+import { interactions, policy, policyParts, ticketSentence, type Interaction, type Scene } from "@/lib/grammar/relative";
+import { pairedTasks,firstHint } from "@/lib/grammar/first";
+import { validateClassroom, type Classroom, type Card } from "./grammarClassrooms";
+import {tenseChecks,ReadingTimeline} from "./TenseBoard";
+import {questionGloss,questionErrors} from "@/lib/grammar/questions";
+import {QuestionAudio,questionChecks,verbCheck} from "./QuestionsBoard";
+import {subjectGloss,subjectHint,boysSubject,rangeHint} from "@/lib/grammar/subject";
 import type { LessonView } from "@/lib/grammar/engine";
 import { chapters,resumeAt } from "@/lib/grammar/relative-guided";
 import ClauseGuided from "./ClauseGuided";
@@ -23,7 +27,7 @@ import { ExplanationAudio,ReadExample, type Accent } from "./ClauseAudio";
 import { useGrammarFeedback, type GrammarCue } from "./useGrammarFeedback";
 import s from "./ClauseClass.module.css";
 
-type Props={accent:Accent;lesson:LessonView;busy:boolean;send:(op:string,choice?:number)=>Promise<LessonView|undefined>;exit:()=>void;retry:ReactNode};
+type Props={course:Classroom;accent:Accent;lesson:LessonView;busy:boolean;send:(op:string,choice?:number)=>Promise<LessonView|undefined>;exit:()=>void;retry:ReactNode};
 type Sound={play:(cue:GrammarCue)=>void;stop:()=>void};
 const glide={duration:.36,ease:[.2,.75,.2,1] as const};
 const nextIcon=<ArrowRight size={16}/>;
@@ -87,7 +91,7 @@ function Relation(){
 }
 
 type InputProps={
-  guided?:boolean;remove?:boolean;gloss?:string;
+  stationary?:boolean;scope?:string;guided?:boolean;remove?:boolean;gloss?:string;
   kind:Interaction;sentence:string;pieces:string[];locked:boolean;value:string;
   onPick:(v:string)=>void;mistake?:boolean;correct?:boolean;
 };
@@ -126,7 +130,7 @@ const policyGroups=policyParts.map((part,i)=>({
   part,offset:policyParts.slice(0,i).reduce((n,p)=>n+p.split(" ").length,0)
 }));
 
-function WordSelection({guided,remove,gloss,kind,sentence,locked,value,onPick,mistake,correct}:InputProps){
+function WordSelection({stationary,scope,guided,remove,gloss,kind,sentence,locked,value,onPick,mistake,correct}:InputProps){
   const [anchor,begin]=useState<number|null>(null);
   const [hover,preview]=useState<number|null>(null);
   const drag=useRef<number|null>(null);
@@ -148,8 +152,9 @@ function WordSelection({guided,remove,gloss,kind,sentence,locked,value,onPick,mi
   function token(word:string,i:number){
     const on=i>=start&&i<=end;
     const deleting=remove&&locked&&on;
-    return <motion.button key={i} layout="position" layoutId={"w"+i} className={deleting?g.deleting:undefined} aria-hidden={deleting}
-      disabled={locked} aria-pressed={on}
+    const inside=scope?i<scope.split(" ").length:undefined;
+    return <motion.button key={i} layout={stationary?false:"position"} layoutId={stationary?undefined:"w"+i} className={deleting?g.deleting:undefined} aria-hidden={deleting}
+      disabled={locked||inside===false} data-scope={inside} aria-pressed={on}
       onPointerDown={e=>{
         dragged.current=false;
         if(!range||e.pointerType!=="mouse"||e.button!==0)return;
@@ -182,7 +187,7 @@ function WordSelection({guided,remove,gloss,kind,sentence,locked,value,onPick,mi
     </div>
     <div className={guided?g.aids:undefined}>
     {(!guided||range)&&<Reveal>{(!locked||correct===undefined)&&<div className={s.instruction}>
-        {range?(anchor!==null?"再点另一个端点，选中整段":value?"已选中一段":"点选首尾两个词，或按住鼠标划选"):"点选一个单词"}
+        {range?(anchor!==null?"再点末词，单词成段就再点一次原词":value?"已选中一段":"点选首尾两个词，或按住鼠标划选"):"点选一个单词"}
         {(anchor!==null||value)&&<button disabled={locked} onClick={()=>{begin(null);preview(null);onPick("");}}>清除选择</button>}
       </div>}</Reveal>}
     {gloss&&<details className={s.gloss}><summary>查看词义</summary>{gloss}</details>}
@@ -212,6 +217,7 @@ function correction(scene:Scene,picked:string){
   if(scene.wordHints?.[picked])return scene.wordHints[picked];
   if(scene.kind!=="span")return scene.hint;
   const {answer,sentence}=scene;
+  if("basic" in scene)return scene.hint;
   const selected=sentence.indexOf(picked),start=sentence.indexOf(answer);
   if(selected===start){
     if(picked.length<answer.length)return scene.shortHint??"开头找对了。描述还没结束，试着再往后读一点。";
@@ -233,7 +239,9 @@ function Insertion({value,locked,pick}:{value:string;locked:boolean;pick:(v:stri
   </div>;
 }
 
-function GuidedQuestion({scene,accent,done,replay,finishPrompt}:{scene:Scene;accent:Accent;done:()=>void;replay:()=>void;finishPrompt:()=>void}){
+function GuidedQuestion({scene:initialScene,accent,done,replay,finishPrompt}:{scene:Scene & {scope?:string};accent:Accent;done:()=>void;replay:()=>void;finishPrompt:()=>void}){
+  const [second,setSecond]=useState(false);
+  const scene=second?verbCheck:initialScene;
   const [picked,pick]=useState("");
   const [help,helped]=useState(false);
   const [demo,show]=useState(false);
@@ -248,7 +256,11 @@ function GuidedQuestion({scene,accent,done,replay,finishPrompt}:{scene:Scene;acc
   },[locked,demo]);
   const value=demo?scene.answer:picked;
   const remove=!!scene.remove;
-  const choose=(v:string)=>{if(v)finishPrompt();pick(v);helped(false);};
+  const choose=(v:string)=>{
+    if(v)finishPrompt();
+    if(scene===questionChecks[3]&&v===scene.answer){setSecond(true);pick("");helped(false);return;}
+    pick(v);helped(false);
+  };
   const prompt=wrong?correction(scene,picked):help?scene.hint:scene.prompt;
   return <>
     <div className={opening.board}>
@@ -256,8 +268,10 @@ function GuidedQuestion({scene,accent,done,replay,finishPrompt}:{scene:Scene;acc
         {scene===interactions.measures?<PolicySentence frame="objectGap" selection={{value,choose,locked}}/>:
           scene.sentence===ticketSentence?<TicketBoard frame="question" selection={{value,choose,locked}}/>:
           scene.kind==="insert"?<Insertion value={value} pick={choose} locked={locked}/>:
-          <SentenceInput key={demo?"demo":"student"} guided gloss={scene.gloss} remove={remove} kind={scene.kind} sentence={scene.sentence}
-            pieces={scene.pieces??[]} value={value} onPick={choose} locked={locked} correct={locked} mistake={wrong}/>}
+          <>{scene===tenseChecks[2]&&<ReadingTimeline/>}
+          <SentenceInput key={demo?"demo":second?"verb":"student"} guided scope={initialScene.scope} gloss={scene.gloss} remove={remove} kind={scene.kind} sentence={scene.sentence}
+            pieces={scene.pieces??[]} value={value} onPick={choose} locked={locked} correct={locked} mistake={wrong}/></>}
+        {scene===verbCheck&&locked&&<p className={s.small}>Does Leo play football?</p>}
       </div>
     </div>
     <div className={opening.subtitle+" "+g.prompt} aria-live="polite">
@@ -288,19 +302,59 @@ function practiceHint(index:number,picked:string,fallback:string){
   }
 }
 
+const tenseCorrections=[
+  "你去年就离开了那家店。for five years 只告诉我们工作了多久，再想想那段工作什么时候结束。",
+  "你们现在仍然是朋友。认识他的这段时间从过去一直延续到了今天。",
+  "朋友问你们上周那次旅行住在哪里。回答里虽然没写 last week，住宿的时间仍然是那次旅行期间。",
+  "现在完成时也可以统计已经完成的经历。这里的 three times 说的是截至现在的次数。",
+
+];
+
+function tenseCorrection(index:number,chosen:string){
+  if(index!==4)return tenseCorrections[index];
+  return chosen==="ran / won"
+    ?"第二空 won 选对了。第一句的 so far this year 统计到现在，哪种形式更适合表达累计次数？"
+    :"第一空 have run 选对了。第二句的 last Saturday 指向已经过去的那一天，该用哪种形式？";
+}
+
 function CompletedSentence({sentence,answer}:{sentence:string;answer:string}){
   const [before,after]=sentence.split("___");
   return <p className={s.line} lang="en">{before}<span className={s.ink}>{answer}</span>{after}</p>;
 }
 
-function Practice({lesson,busy,send,sound,muted}:Props & {sound:Sound;muted:boolean}){
+function PairSentence({line,first,second}:{line:string;first?:string;second?:string}){
+  const [before,middle,after]=line.split("___");
+  return <p className={s.line} lang="en" aria-live="polite"><span style={{whiteSpace:"pre-line"}}>
+    {before}<span className={s.ink}>{first??"___"}</span>{middle}<span className={s.ink}>{second??"___"}</span>{after}
+  </span></p>;
+}
+
+function Practice({course,lesson,busy,send,sound,muted}:Props & {sound:Sound;muted:boolean}){
   const q=lesson.question!;
   const [value,pick]=useState(q.selected!==null?q.options[q.selected]:q.first!==null?q.options[q.first]:"");
   const result=q.feedback;
   const [openedWithResult]=useState(!!result);
   const intro=lesson.total-lesson.practiceCount;
   const idx=lesson.step-intro;
-  const relative=lesson.id===unitId;
+  const unit=course.basic;
+  const pair=unit&&pairedTasks[unit]?.[idx];
+  const [part,setPart]=useState(pair&&q.first!==null?pair.correct:"");
+  const ready=pair&&part===pair.correct;
+  const style=course.practice?.style;
+  const special=course.practice?.special?.[idx];
+  const relative=style==="relative",questions=style==="questions",subject=style==="subject",tense=style==="tense";
+  const transform=special==="transform",paired=special==="rangeHead";
+  const [range,setRange]=useState("");
+  const selecting=paired&&range!==boysSubject&&q.first===null;
+  const rangeError=selecting&&range&&q.hint;
+  const subjectHelp=!subject?null:rangeError?rangeHint(range,"哪些词说明是门边的那些男孩？","like music 已经开始说他们喜欢什么了。"):
+    q.first===null?q.hint:subjectHint(idx,q.options[q.first],q.hint??"");
+  const [auxiliary,setAuxiliary]=useState(q.first!==null?"Does":"");
+  const verb=auxiliary==="Does";
+  const wrongAux=!!auxiliary&&!verb;
+  const help=wrongAux?(auxiliary==="Is"?"原句用 walks 表示步行。里面有可以直接移到句首的 be 动词吗？":"Emma 可以换成 she。和 she 搭配的是 do 还是 does？"):
+    q.first!==null?questionErrors[idx]?.[q.first]:transform&&verb?"句首已经有 Does，后面的动词用什么形式？":q.hint;
+  const basicHint=unit?pair&&!ready?pair.hint:firstHint(unit,idx,q.first===null?"":q.options[q.first],q.hint):null;
   const explanation=relative?exerciseNotes[idx+1]:undefined;
   const chosen=q.options.indexOf(value);
   const correctAnswer=result?q.options[result.answer]:"";
@@ -316,27 +370,78 @@ function Practice({lesson,busy,send,sound,muted}:Props & {sound:Sound;muted:bool
   return <>
     <h1>{q.prompt}</h1>
     {idx===0&&!result&&<p className={s.prompt}>共 {lesson.practiceCount} 题，可跳过再回来。需要时可以看提示。</p>}
-    {relative&&idx===5&&<p className={s.prompt}>{result?"我们听过的那首歌很好听。":"待修改 · 想表达“我们听过的那首歌很好听”。"}</p>}
-    {relative&&idx===9&&<details className={s.gloss}><summary>查看词义</summary>findings 研究结果 · presented 展示 · clinical practice 临床实践</details>}
-    {result&&q.sentence.includes("___")?<CompletedSentence sentence={q.sentence} answer={correctAnswer}/>:
+    {subject&&!result&&<details className={s.gloss}><summary>查看词义</summary>{subjectGloss[idx]}</details>}
+    {paired&&!result&&<p className={s.small}>{selecting?"第一步 · 圈出完整主语":"第二步 · 点击圈内的中心词"}</p>}
+    {questions&&!result&&<details className={s.gloss}><summary>查看词义</summary>{questionGloss[idx]}</details>}
+    {special==="remove"&&<p className={s.prompt}>{result?"我们听过的那首歌很好听。":"待修改 · 想表达“我们听过的那首歌很好听”。"}</p>}
+    {special==="gloss"&&<details className={s.gloss}><summary>查看词义</summary>findings 研究结果 · presented 展示 · clinical practice 临床实践</details>}
+    {special==="double"&&!result&&<details className={s.gloss}>
+      <summary>查看词义与动词形式</summary>
+      <p>按原形、过去式、过去分词排列</p>
+      <p>跑步参赛　run / ran / run</p><p>赢得比赛　win / won / won</p>
+    </details>}
+    {tense&&special==="dialogue"&&result&&<p className={s.line} lang="en">{q.sentence.split("\n")[0]}</p>}
+    {pair?<div className={s.duo}>
+      <PairSentence line={q.sentence} first={result?correctAnswer.split(" / ")[0]:ready?part:undefined}
+        second={result?correctAnswer.split(" / ")[1]:undefined}/>
+      {!result&&<>
+        <p className={s.small}>{ready?"第二步 · "+(unit==="Q04"?"再给妹妹选词":"选后面的动词形式"):"第一步 · "+pair.label}</p>
+        <div className={s.bank} data-mistake={ready?chosen===q.first:!!part}>
+          {ready?q.options.filter(v=>v.startsWith(part+" / ")).map(v=>
+            <button key={v} disabled={busy} aria-pressed={value===v} onClick={()=>pick(v)}>{v.split(" / ")[1]}</button>):
+            pair.choices.map(v=><button key={v} disabled={busy} aria-pressed={part===v} onClick={async()=>{
+              if(v===pair.correct||q.hint||(await send("hint"))?.question?.hint)setPart(v);
+            }}>{v}</button>)}
+        </div>
+      </>}
+    </div>:selecting?<SentenceInput stationary key="range" kind="span" sentence={q.sentence} pieces={[]} locked={busy} value={value} onPick={pick}
+      mistake={!!rangeError&&value===range}/>:questions&&result?<div className={s.duo} lang="en">
+      {special==="dialogue"?q.sentence.split("\n").slice(1).map((line,i)=>{
+        const [before,after]=line.split("___");
+        return <p key={line} className={s.line}><span>{before}<span className={s.ink}>{correctAnswer.split(" / ")[i]}</span>{after}</span></p>;
+      }):
+        <><p className={s.line}>{q.sentence}</p>
+          <p className={s.line}>{transform?<span><span className={s.ink}>Does</span> Emma <span className={s.ink}>walk</span> to school every day?</span>:<span className={s.ink}>{correctAnswer}</span>}</p></>}
+    </div>:transform?<div className={s.duo}>
+      <p className={s.line}>{q.sentence}</p>
+      <p className={s.line} aria-live="polite">{verb?"Does":"___"} Emma ___ to school every day?</p>
+      <p className={s.small}>{verb?"第二步 · 选后面的动词形式":"第一步 · 选问句开头的词"}</p>
+      <div className={s.bank} data-mistake={wrongAux||chosen===q.first}>
+        {verb?q.options.map(item=><button key={item} disabled={busy} aria-pressed={value===item}
+          onClick={()=>pick(item)}>{item.split(" / ")[1]}</button>):
+          ["Do","Does","Is"].map(item=><button key={item} disabled={busy} aria-pressed={auxiliary===item}
+            onClick={()=>{
+              if(item!=="Does"&&!q.hint){
+                void send("hint").then(saved=>{if(saved?.question?.hint)setAuxiliary(item);});
+              }else setAuxiliary(item);
+            }}>{item}</button>)}
+      </div>
+    </div>:result&&special==="double"?q.sentence.split("\n").map((line,i)=>
+      <CompletedSentence key={line} sentence={line} answer={correctAnswer.split(" / ")[i]}/>):
+    result&&q.sentence.includes("___")?<CompletedSentence sentence={tense?q.sentence.split("\n").at(-1)!:q.sentence} answer={correctAnswer}/>:
     result&&q.kind==="order"?<p className={s.line} lang="en">{correctAnswer}</p>:
-    relative&&idx===5&&result&&openedWithResult?<p className={s.line} lang="en">{q.sentence.replace(" "+correctAnswer+" "," ")}</p>:
-    <SentenceInput kind={q.kind} sentence={q.sentence} pieces={q.kind==="choice"?q.options:q.pieces} remove={relative&&idx===5&&!!result}
+    special==="remove"&&result&&openedWithResult?<p className={s.line} lang="en">{q.sentence.replace(" "+correctAnswer+" "," ")}</p>:
+    <SentenceInput stationary={subject} scope={paired?boysSubject:undefined} kind={q.kind} sentence={q.sentence} pieces={q.kind==="choice"?q.options:q.pieces} remove={special==="remove"&&!!result}
       locked={busy||!!result} correct={result?true:undefined}
       mistake={!result&&chosen===q.first} value={result?correctAnswer:value}
       onPick={next=>{if(chosen===q.first)sound.stop();pick(next);}}/>}
     <Reveal>
       {result?<Feedback tone={missed?"hint":"right"} split={missed}
-        title={result.independent?"回答正确":missed?(relative&&idx===5?"重复的宾语是 ":"正确答案是 ")+correctAnswer:"在提示下答对了"}>
+        title={result.independent?"回答正确":missed?(special==="remove"?"重复的宾语是 ":"正确答案是 ")+correctAnswer:"在提示下答对了"}>
         {missed&&<span className={s.previous}>你的答案 · {submitted}</span>}
-        {result.explanation}</Feedback>:q.hint&&<Feedback tone="hint" title={q.first!==null?"再试一次":"给你一个线索"}>{relative?practiceHint(idx,q.first===null?"":q.options[q.first],q.hint):q.hint}</Feedback>}
+        {result.explanation}</Feedback>:(q.hint||wrongAux)&&<Feedback tone="hint" title={q.first!==null||wrongAux||rangeError||(pair&&part&&!ready)?"再试一次":"给你一个线索"}>{unit?basicHint:subject?subjectHelp:questions?help:relative?practiceHint(idx,q.first===null?"":q.options[q.first],q.hint??""):tense&&q.first!==null?tenseCorrection(idx,q.options[q.first]):q.hint}</Feedback>}
+      {result&&unit&&<QuestionAudio index={idx} muted={muted} unit={`first/${unit}`}/>}
+      {result&&(questions||subject)&&<QuestionAudio index={idx} muted={muted} unit={subject?"subject":"questions"}/>}
       {result&&explanation&&<ExplanationAudio name={explanation} muted={muted}/>}
     </Reveal>
     <div className={s.controls} key={result?"done":"answer"} data-result={result?"done":undefined}>
       {result?<button className="btn btn-accent" disabled={busy} onClick={()=>send("next")}>
         {lesson.complete?"课堂回顾":"下一题"}{nextIcon}</button>:<>
         {!q.hint&&<button className="btn btn-ghost" disabled={busy} onClick={()=>send("hint")}><Lightbulb size={16}/>给我提示</button>}
-        <button className="btn btn-accent" disabled={busy||chosen<0||chosen===q.first} onClick={submit}>提交答案 <Check size={16}/></button></>}
+        {selecting?<button className="btn btn-accent" disabled={busy||!value||range===value} onClick={async()=>{
+          if(value===boysSubject){setRange(value);pick("");return;}
+          if(q.hint||(await send("hint"))?.question?.hint)setRange(value);
+        }}>确认范围 <Check size={16}/></button>:(!pair||ready)&&(!transform||verb)&&<button className="btn btn-accent" disabled={busy||chosen<0||chosen===q.first} onClick={submit}>提交答案 <Check size={16}/></button>}</>}
     </div>
     {!result&&lesson.items.filter(a=>!a.done).length>1&&<button className={s.back} disabled={busy} onClick={()=>send("next")}>跳过这题 {nextIcon}</button>}
   </>;
@@ -344,7 +449,7 @@ function Practice({lesson,busy,send,sound,muted}:Props & {sound:Sound;muted:bool
 
 type Rehearsal={cursor:number;answers:Answer[]};
 
-function rehearsalView(saved:LessonView,run:Rehearsal):LessonView{
+export function rehearsalView(saved:LessonView,run:Rehearsal):LessonView{
   const intro=saved.total-saved.practiceCount;
   const items=run.answers.map((a,i)=>({done:a.selected!==null,visited:a.first!==null||a.hint,helped:a.hint,
     wrong:a.selected!==null&&a.first!==saved.review[i].feedback!.answer}));
@@ -374,28 +479,28 @@ function PracticeNav({lesson,busy,jump}:{lesson:LessonView;busy:boolean;jump:(i:
   </aside>;
 }
 
-// The steps point to the explanation before each task, not the answer checkpoint.
-const reviewSkills=[
-  {title:"找到修饰对象",topics:[[0,"先找关系词指的是谁",0]]},
-  {title:"拆出从句和主干",topics:[
-    [1,"找准从句的起点和终点",5],[3,"把时间放回对应的动作旁",19],
-    [6,"补回省略的关系词",17],[8,"区分助动词和实义动词",21],[9,"判断时间属于哪个动作",22]
-  ]},
-  {title:"判断关系词的用法",topics:[
-    [2,"给从句保留一个主语",10],[4,"判断关系词能否省略",15],
-    [5,"去掉重复的宾语",16],[7,"还原谁对谁做了什么",11]
-  ]}
-] as const;
+function CardBoard({card,accent,next,label}:{card:Card;accent:Accent;next:()=>void;label:string}){
+  const [mode,setMode]=useState<"read"|"try"|"done">("read");
+  if(mode==="try"&&card.check)return <GuidedQuestion scene={card.check} accent={accent}
+    replay={()=>setMode("read")} finishPrompt={()=>{}} done={()=>setMode("done")}/>;
+  return <>
+    <h1>{card.title}</h1>
+    {card.examples.map(([en,zh])=><div key={en}>
+      <p className={s.line} lang="en">{en}</p><p className={s.small}>{zh}</p>
+    </div>)}
+    <div className={s.summary}><p>{card.note}</p>
+      {mode==="done"&&<p role="status">{card.after}</p>}
+    </div>
+    <div className={s.controls}>
+      {card.check&&mode==="read"?<button className="btn btn-accent" onClick={()=>setMode("try")}>试一试 {nextIcon}</button>:
+        <button className="btn btn-accent" onClick={next}>{label} {nextIcon}</button>}
+    </div>
+  </>;
+}
 
-const timeSkills=[
-  {title:"判断这段时间是否已经结束",topics:[[0,"回顾过去的工作",1],[1,"从相识一直算到现在",0]]},
-  {title:"区分累计经历和具体一次",topics:[[2,"从对话里读出时间",2],[3,"已经做完也可以统计次数",2],[4,"从累计次数说到其中一次",2]]}
-] as const;
-
-function SkillReview({lesson,run,jump,replay}:{
-  lesson:LessonView;run:Rehearsal|null;jump:(i:number)=>void;replay:(step:number)=>void;
+function SkillReview({skills,lesson,run,jump,replay}:{
+  skills:Classroom["skills"];lesson:LessonView;run:Rehearsal|null;jump:(i:number)=>void;replay:(step:number,index:number)=>void;
 }){
-  const skills=lesson.id===tenseId?timeSkills:reviewSkills;
   return <div className={s.skills}>{skills.map(({title,topics})=>{
     const needs=topics.filter(([i])=>lesson.items[i].helped);
     return <section key={title}>
@@ -407,7 +512,7 @@ function SkillReview({lesson,run,jump,replay}:{
         return <div className={s.focusRow} key={i}>
           <div><small data-review={missed}>{missed?"两次未答对":"提示后答对"}</small>{topic}</div>
           <div>
-            <button onClick={()=>replay(step)} aria-label={`回看第 ${i+1} 题的讲解`}>回看讲解</button>
+            <button onClick={()=>replay(step,i)} aria-label={`回看第 ${i+1} 题的讲解`}>回看讲解</button>
             <button onClick={()=>jump(i)}>第 {i+1} 题 <ArrowRight size={13}/></button>
           </div>
         </div>;
@@ -417,14 +522,26 @@ function SkillReview({lesson,run,jump,replay}:{
 }
 
 export default function ClauseClass(props:Props){
+  const {course,lesson}=props;
+  if(course.id!==lesson.id)throw Error("课堂与教材不匹配");
+  validateClassroom(course,lesson.practiceCount,lesson.total-lesson.practiceCount);
+  return <ClassroomPlayer {...props}/>;
+}
+
+function ClassroomPlayer(props:Props){
   const {lesson:saved,busy,send,exit,retry}=props;
-  const tense=saved.id===tenseId;
+  const {course}=props;
+  const {phases,starts:phaseStarts,title,presentation,skills}=course;
+  const subject=course.practice?.style==="subject",tense=course.practice?.style==="tense";
+  const guided=presentation.kind!=="relative";
   const intro=saved.total-saved.practiceCount;
-  const phases=tense?tensePhases:relativePhases;
-  const phaseStarts=tense?tenseStarts:relativeStarts;
   const practice=phases.length-2,summaryPhase=practice+1;
-  const title=tense?tenseTitle:"定语从句";
-  const [replay,seek]=useState<number|null>(null);
+  const [replay,setReplay]=useState<number|null>(null);
+  const [reviewAt,setReviewAt]=useState(0);
+  function seek(step:number|null,initial=0){
+    setReviewAt(initial);
+    setReplay(step);
+  }
   const [browse,browseAt]=useState<number|null>(null);
   const [run,setRun]=useState<Rehearsal|null>(null);
   const [muted,mute]=useState(false);
@@ -438,14 +555,14 @@ export default function ClauseClass(props:Props){
   const phase=inLesson?phaseStarts.findLastIndex(start=>start<=index):l.question?practice:summaryPhase;
   const chapter=chapters[phase-1];
   const surface=inLesson?"lesson-"+phase:index;
-  const [answered,setAnswered]=useState<CheckpointId[]>(()=>tense||saved.step>=intro?[]:
+  const [answered,setAnswered]=useState<CheckpointId[]>(()=>guided||saved.step>=intro?[]:
     chapters.flatMap(t=>t.checkpoints).filter(c=>typeof c.step==="number"&&c.step<saved.step).map(c=>c.step));
   // Start a fresh guided pass without touching saved practice answers.
-  const fromStart=()=>{if(tense)setAnswered([]);seek(0);};
+  const fromStart=()=>{if(guided)setAnswered([]);seek(0);};
   const controls={muted,mute,busy,answered,remember:(step:CheckpointId)=>{
     setAnswered(old=>old.includes(step)?old:[...old,step]);
     // Persist only normal forward checkpoints. Revisiting another point must not overwrite a later position.
-    if(!tense&&typeof step==="number"&&replay===null&&step>0&&step+1<phaseStarts[phase+1]&&step>=saved.step&&!busy)void send("jump",step+1);
+    if(!guided&&typeof step==="number"&&replay===null&&step>0&&step+1<phaseStarts[phase+1]&&step>=saved.step&&!busy)void send("jump",step+1);
   }};
   const heading=useRef<HTMLDivElement>(null);
   useEffect(()=>{
@@ -479,7 +596,7 @@ export default function ClauseClass(props:Props){
       return;
     }
     const target=phaseStarts[i];
-    if(tense&&target===0){fromStart();return;}
+    if(guided&&target===0){fromStart();return;}
     if(l.step>=intro||target<l.step)seek(target);
     else{
       seek(null);
@@ -529,19 +646,21 @@ export default function ClauseClass(props:Props){
         </button>;
       })}</nav>
       {retry}
-      {l.updatedEdition&&phase===practice&&<p className={s.disclaimer}>课程已更新，已保留可沿用的进度。第 3 题已换题，请重新作答。</p>}
+      {course.changed&&l.updatedEdition&&phase===practice&&<p className={s.disclaimer}>课程已更新，已保留可沿用的进度。第 {course.changed} 题已换题，请重新作答。</p>}
       {busy&&<span className={s.saving} role="status">正在同步…</span>}
       <div className={s.main} data-practice={phase===practice}>
       <div className={s.body} tabIndex={-1} ref={heading}>
         {index>0&&!inLesson&&<div className={s.kicker}>0{phase+1} <span/> {phase===practice&&run?"自主重练":phases[phase]}
           {phase===practice&&" · "+(index-intro+1)+" / "+l.practiceCount}</div>}
         <LayoutGroup id={"lesson-"+surface}>
-          <div className={s.stage} key={surface}>
-            {tense&&inLesson?<ClauseGuided {...controls} track={tenseTracks[phase]} cover={phase===0} next={next}
-              goal="听小林讲同一段经历，看看她把时间算到了哪一天。" overview={tenseOverview+" · "+l.practiceCount+" 道练习"}
+          <div className={s.stage} key={surface} data-stationary={subject&&phase===practice} data-tense-question={tense&&phase===practice?index-intro+1:undefined}>
+            {presentation.kind==="cards"&&inLesson?<CardBoard card={presentation.cards[phase]} accent={props.accent}
+              next={next} label={phase===practice-1?"开始练习":phases[phase+1]}/>:
+            presentation.kind==="guided"&&inLesson?<ClauseGuided {...controls} track={presentation.tracks[phase]} initial={reviewAt} cover={phase===0&&(!course.basic||reviewAt===0)} next={next}
+              goal={presentation.goal} overview={presentation.overview}
               autoNext={phase<practice-1} nextLabel={phase===practice-1?"开始练习":phases[phase+1]}
-              board={time=><TenseBoard phase={phase} time={time}/>}
-              question={(step,done,replay,finishPrompt)=><GuidedQuestion scene={tenseChecks[Number(step)]} accent={props.accent} done={done} replay={replay} finishPrompt={finishPrompt}/>}/>:
+              board={time=><presentation.Board phase={phase} time={time}/>}
+              question={(step,done,replay,finishPrompt)=><GuidedQuestion scene={presentation.checks[Number(step)]} accent={props.accent} done={done} replay={replay} finishPrompt={finishPrompt}/>}/>:
             index===0?<ClauseOpening {...controls} next={next} title={phases[0]} relation={<Relation/>} practiceCount={l.practiceCount}/>:
             inLesson?<ClauseGuided {...controls} track={chapter} initial={resumeAt[index]}
               next={next} autoNext={phase<4} nextLabel={phase===4?"开始练习":phases[phase+1]}
@@ -551,12 +670,13 @@ export default function ClauseClass(props:Props){
               <h1>{run?"重练完成":title+" · 课堂回顾"}</h1>
               <p className={s.prompt}>共 {l.practiceCount} 题，独立答对 {completed} 题{completed<l.practiceCount?`，还需巩固 ${l.helpedSteps.length} 题`:""}。</p>
               <div className={s.summary}>
-                {tense?<><p>同样是三年，可以是过去的一段，也可以一直算到今天。for 只告诉你有多久。</p>
-                  <p>每趟旅行都能结束。统计到现在去了几次，用现在完成时。回忆去年五月那一趟，用一般过去时。</p></>:<>
-                <p>读句子时，先找被描述的名词，暂时遮住整段定语从句。读通主句后，再放回细节。</p>
-                <p>只省关系词时，先还原短句。本课这类限定性从句里，作主语不能直接省，作动词宾语可以省。</p>
-                <ExplanationAudio name="recap" auto={recap&&!run} muted={muted}/></>}
-                <SkillReview lesson={l} run={run} jump={jump} replay={step=>{readRecap(false);seek(step);}}/>
+                {course.summary.map(line=><p key={line}>{line}</p>)}
+                {presentation.kind==="relative"&&<ExplanationAudio name="recap" auto={recap&&!run} muted={muted}/>}
+                <SkillReview skills={skills} lesson={l} run={run} jump={jump} replay={(step,i)=>{
+                    readRecap(false);
+                    const cue=presentation.kind==="guided"?presentation.tracks[step].cues.find(c=>c.id===presentation.review[i]):undefined;
+                    seek(step,cue?.at??0);
+                  }}/>
               </div>
               <div className={s.controls}>
                 <button className="btn btn-ghost" onClick={()=>jump(0)}>查看答案</button>

@@ -1,0 +1,4380 @@
+{
+  "A01": {
+    "phases": [
+      "谁在跑",
+      "喜欢也是动词吗",
+      "同一个词",
+      "一起回想"
+    ],
+    "checks": {
+      "1": {
+        "sentence": "Birds fly.",
+        "gloss": "鸟儿飞翔。",
+        "kind": "word",
+        "prompt": "鸟儿飞翔。请点出表示动物名称的名词。",
+        "answer": "Birds",
+        "hint": "fly 表示飞，谁在飞？"
+      },
+      "2": {
+        "sentence": "We open boxes.",
+        "gloss": "我们打开盒子。",
+        "kind": "word",
+        "prompt": "我们打开盒子。请点出表示动作的动词。",
+        "answer": "open",
+        "hint": "我们对盒子做什么？"
+      },
+      "3": {
+        "sentence": "We love cats.",
+        "gloss": "我们喜爱猫。",
+        "kind": "word",
+        "prompt": "我们喜爱猫。请点出表示感受的动词。",
+        "answer": "love",
+        "hint": "cats 是猫。哪个词说的是我们的感受？"
+      },
+      "4": {
+        "sentence": "We walk home.\n我们步行回家。",
+        "kind": "choice",
+        "pieces": [
+          "名词",
+          "动词"
+        ],
+        "prompt": "我们步行回家。请选一选，walk 在这里是哪类词？",
+        "answer": "动词",
+        "hint": "是在给东西起名，还是在说怎么回家？"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/first/A01/chapter-1.mp3",
+        "seconds": 69.514,
+        "cues": [
+          {
+            "id": "c0",
+            "at": 1.35,
+            "caption": "想象一下，几只小狗跑过来。听一听，哪部分说的是小狗，哪部分说它们在做什么？",
+            "lines": [
+              "Dogs run."
+            ]
+          },
+          {
+            "id": "c1",
+            "at": 9.516,
+            "caption": "",
+            "lines": [
+              "Dogs run."
+            ]
+          },
+          {
+            "id": "c2",
+            "at": 11.813,
+            "caption": "小狗们跑。Dogs 是狗的名称。这样的词，我们叫名词。人和东西的名称也可以是名词。",
+            "lines": [
+              "*Dogs* run."
+            ]
+          },
+          {
+            "id": "c3",
+            "at": 21.107,
+            "caption": "run 说的是它们做什么。表示跑这个动作的词，是动词。",
+            "lines": [
+              "Dogs *run*."
+            ]
+          },
+          {
+            "id": "c4",
+            "at": 27.715,
+            "caption": "",
+            "lines": [
+              "Birds fly."
+            ]
+          },
+          {
+            "id": "c5",
+            "at": 29.82,
+            "caption": "鸟儿飞翔。请点出表示动物名称的名词。",
+            "lines": [
+              "Birds fly."
+            ]
+          },
+          {
+            "id": "c6",
+            "at": 35.616,
+            "caption": "Birds 是鸟。fly 说鸟在做什么。",
+            "lines": [
+              "*Birds* fly."
+            ]
+          },
+          {
+            "id": "c7",
+            "at": 41.192,
+            "caption": "",
+            "lines": [
+              "We read maps."
+            ]
+          },
+          {
+            "id": "c8",
+            "at": 43.665,
+            "caption": "我们看地图。看绿色的词，它表示读，是这句话里的动词。",
+            "lines": [
+              "We *read* maps."
+            ]
+          },
+          {
+            "id": "c9",
+            "at": 50.223,
+            "caption": "maps 是地图的名称，虽然在后面，也是名词。",
+            "lines": [
+              "We read *maps*."
+            ]
+          },
+          {
+            "id": "c10",
+            "at": 54.861,
+            "caption": "",
+            "lines": [
+              "We open boxes."
+            ]
+          },
+          {
+            "id": "c11",
+            "at": 57.422,
+            "caption": "我们打开盒子。请点出表示动作的动词。",
+            "lines": [
+              "We open boxes."
+            ]
+          },
+          {
+            "id": "c12",
+            "at": 62.57,
+            "caption": "open 就是打开。判断词的作用，不能只数它排第几个。",
+            "lines": [
+              "We *open* boxes."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "找名称",
+            "review": 1.35,
+            "openAt": 29.82,
+            "at": 34.366,
+            "resume": 35.466
+          },
+          {
+            "step": 2,
+            "label": "找动作",
+            "review": 41.192,
+            "openAt": 57.422,
+            "at": 61.32,
+            "resume": 62.42
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.516,
+          11.813,
+          21.107,
+          27.715,
+          29.82,
+          35.616,
+          41.192,
+          43.665,
+          50.223,
+          54.861,
+          57.422,
+          62.57
+        ]
+      },
+      {
+        "file": "/grammar/first/A01/chapter-2.mp3",
+        "seconds": 33.948,
+        "cues": [
+          {
+            "id": "c0",
+            "at": 0.75,
+            "caption": "如果我坐着不动，也能用动词吗？先听一句。",
+            "lines": [
+              "I like tea."
+            ]
+          },
+          {
+            "id": "c1",
+            "at": 5.868,
+            "caption": "",
+            "lines": [
+              "I like tea."
+            ]
+          },
+          {
+            "id": "c2",
+            "at": 7.896,
+            "caption": "我喜欢茶。tea 是茶的名称。",
+            "lines": [
+              "I like *tea*."
+            ]
+          },
+          {
+            "id": "c3",
+            "at": 11.43,
+            "caption": "like 说的是我对茶的感受，也是动词。动词还可以表示一种状态。",
+            "lines": [
+              "I *like* tea."
+            ]
+          },
+          {
+            "id": "c4",
+            "at": 19.886,
+            "caption": "",
+            "lines": [
+              "We love cats."
+            ]
+          },
+          {
+            "id": "c5",
+            "at": 22.096,
+            "caption": "我们喜爱猫。请点出表示感受的动词。",
+            "lines": [
+              "We love cats."
+            ]
+          },
+          {
+            "id": "c6",
+            "at": 27.1,
+            "caption": "love 表示喜爱。没有看得见的动作，句子里也能有动词。",
+            "lines": [
+              "We *love* cats."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "找感受",
+            "review": 0.75,
+            "openAt": 22.096,
+            "at": 25.85,
+            "resume": 26.950000000000003
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.868,
+          7.896,
+          11.43,
+          19.886,
+          22.096,
+          27.1
+        ]
+      },
+      {
+        "file": "/grammar/first/A01/chapter-3.mp3",
+        "seconds": 88.687,
+        "cues": [
+          {
+            "id": "c0",
+            "at": 0.75,
+            "caption": "看看手腕上的表。",
+            "lines": [
+              "I have a watch."
+            ]
+          },
+          {
+            "id": "c1",
+            "at": 3.156,
+            "caption": "",
+            "lines": [
+              "I have a watch."
+            ]
+          },
+          {
+            "id": "c2",
+            "at": 5.263,
+            "caption": "我有一块手表。a watch 是一件东西，这里的 watch 是名词。换一句听听。",
+            "lines": [
+              "I have *a watch*."
+            ]
+          },
+          {
+            "id": "c3",
+            "at": 12.637,
+            "caption": "",
+            "lines": [
+              "I have a watch.",
+              "I watch birds."
+            ]
+          },
+          {
+            "id": "c4",
+            "at": 15.109,
+            "caption": "我观察鸟儿。这里的 watch 跟在 I 后面，说我做什么，是动词。",
+            "lines": [
+              "I have a watch.",
+              "I *watch* birds."
+            ]
+          },
+          {
+            "id": "c5",
+            "at": 23.605,
+            "caption": "形式也能帮忙。听这个词组。",
+            "lines": [
+              "a watch → two watches"
+            ]
+          },
+          {
+            "id": "c6",
+            "at": 27.523,
+            "caption": "",
+            "lines": [
+              "a watch → two watches"
+            ]
+          },
+          {
+            "id": "c7",
+            "at": 29.817,
+            "caption": "两块手表。前面有 two，词尾也变了。这里仍然说的是物品。先读懂意思，再看前后的词和形式。",
+            "lines": [
+              "a watch → two *watches*"
+            ]
+          },
+          {
+            "id": "c8",
+            "at": 41.601,
+            "caption": "",
+            "lines": [
+              "We walk home."
+            ]
+          },
+          {
+            "id": "c9",
+            "at": 43.632,
+            "caption": "我们步行回家。请选一选，walk 在这里是哪类词？",
+            "lines": [
+              "We walk home."
+            ]
+          },
+          {
+            "id": "c10",
+            "at": 49.26,
+            "caption": "这里是步行这个动作。再听一个词组。",
+            "lines": [
+              "We *walk* home."
+            ]
+          },
+          {
+            "id": "c11",
+            "at": 53.658,
+            "caption": "",
+            "lines": [
+              "We walk home.",
+              "a walk"
+            ]
+          },
+          {
+            "id": "c12",
+            "at": 55.34,
+            "caption": "一次散步。这里给一次活动起了名字，walk 就是名词。",
+            "lines": [
+              "We walk home.",
+              "*a walk*"
+            ]
+          },
+          {
+            "id": "c13",
+            "at": 60.866,
+            "caption": "",
+            "lines": [
+              "We take a walk."
+            ]
+          },
+          {
+            "id": "c14",
+            "at": 62.896,
+            "caption": "",
+            "lines": [
+              "We take a walk.",
+              "We walk home."
+            ]
+          },
+          {
+            "id": "c15",
+            "at": 64.927,
+            "caption": "我们去散步。我们步行回家。在心里找一找，哪一句的 walk 指一次散步？",
+            "lines": [
+              "We take a walk.",
+              "We walk home."
+            ]
+          },
+          {
+            "id": "c16",
+            "at": 76.623,
+            "caption": "第一句。a walk 是一次散步。第二句，walk 说明怎么回家。同一个词，用法可以变。",
+            "lines": [
+              "We take *a walk*.",
+              "We *walk* home."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 4,
+            "label": "判断用法",
+            "review": 0.75,
+            "openAt": 43.632,
+            "at": 48.01,
+            "resume": 49.11
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          3.156,
+          5.263,
+          12.637,
+          15.109,
+          23.605,
+          27.523,
+          29.817,
+          41.601,
+          43.632,
+          49.26,
+          53.658,
+          55.34,
+          60.866,
+          62.896,
+          64.927,
+          76.623
+        ]
+      },
+      {
+        "file": "/grammar/first/A01/chapter-4.mp3",
+        "seconds": 42.135,
+        "cues": [
+          {
+            "id": "c0",
+            "at": 0.75,
+            "caption": "回想一下，看不见动作，喜欢还能用动词表示吗？",
+            "lines": [
+              "喜欢，看不到动作。"
+            ]
+          },
+          {
+            "id": "c1",
+            "at": 8.618,
+            "caption": "",
+            "lines": [
+              "I like tea."
+            ]
+          },
+          {
+            "id": "c2",
+            "at": 10.646,
+            "caption": "可以。like 就是表示感受的动词。再想想，下面两句里的 watch 有什么不同？",
+            "lines": [
+              "I *like* tea."
+            ]
+          },
+          {
+            "id": "c3",
+            "at": 18.02,
+            "caption": "",
+            "lines": [
+              "I have a watch."
+            ]
+          },
+          {
+            "id": "c4",
+            "at": 20.127,
+            "caption": "",
+            "lines": [
+              "I have a watch.",
+              "I watch birds."
+            ]
+          },
+          {
+            "id": "c5",
+            "at": 26.599,
+            "caption": "在 a watch 里，它指手表。在 watch birds 里，它表示观察。做新题，先读懂句子，再看这个词在这里的作用。",
+            "lines": [
+              "I *like* tea.",
+              "I have a *watch*.",
+              "I *watch* birds."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          8.618,
+          10.646,
+          18.02,
+          20.127,
+          26.599
+        ]
+      }
+    ]
+  },
+  "Q01": {
+    "phases": [
+      "米娅介绍自己",
+      "我、你和她",
+      "换成名字",
+      "一起回想"
+    ],
+    "checks": {
+      "1": {
+        "sentence": "I ___ ready.\n我准备好了。",
+        "kind": "choice",
+        "pieces": [
+          "is",
+          "am",
+          "are"
+        ],
+        "prompt": "请给 I 选一个搭档。",
+        "answer": "am",
+        "hint": "用 I 说自己，回想 I am tired."
+      },
+      "2": {
+        "sentence": "You ___ ready.\n你准备好了。",
+        "kind": "choice",
+        "pieces": [
+          "am",
+          "are",
+          "is"
+        ],
+        "prompt": "请选合适的词。",
+        "answer": "are",
+        "hint": "是直接跟她说话，还是向别人说她？"
+      },
+      "3": {
+        "sentence": "She ___ a teacher.\n她是位老师。",
+        "kind": "choice",
+        "pieces": [
+          "are",
+          "is",
+          "am"
+        ],
+        "prompt": "a teacher 是一位老师。请给这句“她是位老师”选一个词。",
+        "answer": "is",
+        "hint": "说她，想想 She is tired."
+      },
+      "4": {
+        "sentence": "They ___ teachers.\n他们是老师。",
+        "kind": "choice",
+        "pieces": [
+          "is",
+          "am",
+          "are"
+        ],
+        "prompt": "请选一个词，补全“他们是老师”。",
+        "answer": "are",
+        "hint": "把 ready 换成 teachers，前面要变吗？"
+      },
+      "5": {
+        "sentence": "The boy ___ happy.",
+        "kind": "choice",
+        "pieces": [
+          "am",
+          "is",
+          "are"
+        ],
+        "prompt": "请给男孩选一个合适的词。",
+        "answer": "is",
+        "hint": "一个男孩可以换成 he。"
+      },
+      "6": {
+        "sentence": "The boys ___ happy.",
+        "kind": "choice",
+        "pieces": [
+          "am",
+          "is",
+          "are"
+        ],
+        "prompt": "换成几个男孩，请再选一次。",
+        "answer": "are",
+        "hint": "几个男孩可以换成 they。"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/first/Q01/chapter-1.mp3",
+        "seconds": 53.99,
+        "cues": [
+          {
+            "id": "c0",
+            "at": 1.35,
+            "caption": "今天来认识米娅。先听她介绍自己。",
+            "lines": [
+              "I am Mia."
+            ]
+          },
+          {
+            "id": "c1",
+            "at": 5.196,
+            "caption": "",
+            "lines": [
+              "I am Mia."
+            ]
+          },
+          {
+            "id": "c2",
+            "at": 9.052,
+            "caption": "我是米娅。再听她说现在的感受。",
+            "lines": [
+              "I *am* Mia."
+            ]
+          },
+          {
+            "id": "c3",
+            "at": 13.378,
+            "caption": "",
+            "lines": [
+              "I am Mia.",
+              "I am tired."
+            ]
+          },
+          {
+            "id": "c4",
+            "at": 15.935,
+            "caption": "我累了。中文里没说“是”，这句英语里仍然要有 am。跟着我读一遍。",
+            "lines": [
+              "I *am* Mia.",
+              "I *am* tired."
+            ]
+          },
+          {
+            "id": "c5",
+            "at": 22.829,
+            "caption": "",
+            "lines": [
+              "I am tired."
+            ]
+          },
+          {
+            "id": "c6",
+            "at": 27.386,
+            "caption": "现在我对米娅说，你累了。",
+            "lines": [
+              "You are tired."
+            ]
+          },
+          {
+            "id": "c7",
+            "at": 30.512,
+            "caption": "",
+            "lines": [
+              "You are tired."
+            ]
+          },
+          {
+            "id": "c8",
+            "at": 33.816,
+            "caption": "直接跟她说话，you 用 are。如果我转头告诉别人，她累了呢？",
+            "lines": [
+              "You *are* tired."
+            ]
+          },
+          {
+            "id": "c9",
+            "at": 40.302,
+            "caption": "",
+            "lines": [
+              "You are tired.",
+              "She is tired."
+            ]
+          },
+          {
+            "id": "c10",
+            "at": 43.366,
+            "caption": "说到她，she 用 is。am、is、are 都是 be 这个动词在一般现在时里的形式。",
+            "lines": [
+              "I *am* tired.",
+              "You *are* tired.",
+              "She *is* tired."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          5.196,
+          9.052,
+          13.378,
+          15.935,
+          22.829,
+          27.386,
+          30.512,
+          33.816,
+          40.302,
+          43.366
+        ]
+      },
+      {
+        "file": "/grammar/first/Q01/chapter-2.mp3",
+        "seconds": 73.001,
+        "cues": [
+          {
+            "id": "c0",
+            "at": 0.75,
+            "caption": "先想米娅介绍自己时，I 后面说的是什么。换成准备好了，英文是 ready。",
+            "lines": [
+              "I am tired."
+            ]
+          },
+          {
+            "id": "c1",
+            "at": 8.988,
+            "caption": "请给 I 选一个搭档。",
+            "lines": [
+              "I ___ ready."
+            ]
+          },
+          {
+            "id": "c2",
+            "at": 12.312,
+            "caption": "",
+            "lines": [
+              "I *am* ready."
+            ]
+          },
+          {
+            "id": "c3",
+            "at": 14.523,
+            "caption": "说自己，用 am。",
+            "lines": [
+              "I *am* ready."
+            ]
+          },
+          {
+            "id": "c4",
+            "at": 17.337,
+            "caption": "现在，对面只有米娅一个人。你想对她说，你准备好了。",
+            "lines": [
+              "I am ready.",
+              "You ___ ready."
+            ]
+          },
+          {
+            "id": "c5",
+            "at": 22.863,
+            "caption": "请选合适的词。",
+            "lines": [
+              "You ___ ready."
+            ]
+          },
+          {
+            "id": "c6",
+            "at": 25.851,
+            "caption": "",
+            "lines": [
+              "You *are* ready."
+            ]
+          },
+          {
+            "id": "c7",
+            "at": 29.875,
+            "caption": "即使只对一个人说，you 也用 are。对几个人说 you，一样用 are。",
+            "lines": [
+              "You *are* ready."
+            ]
+          },
+          {
+            "id": "c8",
+            "at": 37.371,
+            "caption": "",
+            "lines": [
+              "He is ready."
+            ]
+          },
+          {
+            "id": "c9",
+            "at": 40.339,
+            "caption": "他准备好了。说到一只小狗，也可以用 it。",
+            "lines": [
+              "He *is* ready."
+            ]
+          },
+          {
+            "id": "c10",
+            "at": 45.073,
+            "caption": "",
+            "lines": [
+              "He is ready.",
+              "It is ready."
+            ]
+          },
+          {
+            "id": "c11",
+            "at": 47.969,
+            "caption": "它准备好了。说到他、她、它，都和 is 搭配。说身份的时候呢？",
+            "lines": [
+              "He *is* ready.",
+              "She *is* ready.",
+              "It *is* ready."
+            ]
+          },
+          {
+            "id": "c12",
+            "at": 59.033,
+            "caption": "a teacher 是一位老师。请给这句“她是位老师”选一个词。",
+            "lines": [
+              "She ___ a teacher."
+            ]
+          },
+          {
+            "id": "c13",
+            "at": 65.309,
+            "caption": "",
+            "lines": [
+              "She *is* a teacher."
+            ]
+          },
+          {
+            "id": "c14",
+            "at": 68.937,
+            "caption": "说身份也一样。",
+            "lines": [
+              "She *is* a teacher."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "说自己",
+            "review": 0.75,
+            "openAt": 8.988,
+            "at": 11.062,
+            "resume": 12.161999999999999
+          },
+          {
+            "step": 2,
+            "label": "当面说你",
+            "review": 17.337,
+            "openAt": 22.863,
+            "at": 24.601,
+            "resume": 25.701
+          },
+          {
+            "step": 3,
+            "label": "说身份",
+            "review": 17.337,
+            "openAt": 59.033,
+            "at": 64.059,
+            "resume": 65.15899999999999
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.988,
+          12.312,
+          14.523,
+          17.337,
+          22.863,
+          25.851,
+          29.875,
+          37.371,
+          40.339,
+          45.073,
+          47.969,
+          59.033,
+          65.309,
+          68.937
+        ]
+      },
+      {
+        "file": "/grammar/first/Q01/chapter-3.mp3",
+        "seconds": 76.203,
+        "cues": [
+          {
+            "id": "c0",
+            "at": 0.75,
+            "caption": "把自己和米娅放在一起，说我们。",
+            "lines": [
+              "We are ready."
+            ]
+          },
+          {
+            "id": "c1",
+            "at": 4.764,
+            "caption": "",
+            "lines": [
+              "We are ready."
+            ]
+          },
+          {
+            "id": "c2",
+            "at": 7.66,
+            "caption": "我们准备好了。换成他们呢？",
+            "lines": [
+              "We are ready."
+            ]
+          },
+          {
+            "id": "c3",
+            "at": 10.786,
+            "caption": "",
+            "lines": [
+              "We are ready.",
+              "They are ready."
+            ]
+          },
+          {
+            "id": "c4",
+            "at": 12.737,
+            "caption": "他们准备好了。we 和 they 都用 are。",
+            "lines": [
+              "We *are* ready.",
+              "They *are* ready."
+            ]
+          },
+          {
+            "id": "c5",
+            "at": 16.751,
+            "caption": "请选一个词，补全“他们是老师”。",
+            "lines": [
+              "They ___ teachers."
+            ]
+          },
+          {
+            "id": "c6",
+            "at": 21.419,
+            "caption": "",
+            "lines": [
+              "They *are* teachers."
+            ]
+          },
+          {
+            "id": "c7",
+            "at": 24.483,
+            "caption": "没有 she 或 they，也有办法。",
+            "lines": [
+              "Mia is ready."
+            ]
+          },
+          {
+            "id": "c8",
+            "at": 27.921,
+            "caption": "",
+            "lines": [
+              "Mia is ready."
+            ]
+          },
+          {
+            "id": "c9",
+            "at": 29.95,
+            "caption": "米娅准备好了。Mia 可以换成 she，所以用 is。",
+            "lines": [
+              "*Mia* is ready.",
+              "She is ready."
+            ]
+          },
+          {
+            "id": "c10",
+            "at": 34.828,
+            "caption": "",
+            "lines": [
+              "Mia is ready.",
+              "Mia and Leo are ready."
+            ]
+          },
+          {
+            "id": "c11",
+            "at": 37.919,
+            "caption": "米娅和利奥都准备好了。两个人可以换成 they，所以用 are。",
+            "lines": [
+              "*Mia* is ready.",
+              "*Mia and Leo* are ready."
+            ]
+          },
+          {
+            "id": "c12",
+            "at": 48.007,
+            "caption": "先看一个男孩。他很开心。happy 是开心。",
+            "lines": [
+              "The *boy* ___ happy."
+            ]
+          },
+          {
+            "id": "c13",
+            "at": 53.533,
+            "caption": "请给男孩选一个合适的词。",
+            "lines": [
+              "The boy ___ happy."
+            ]
+          },
+          {
+            "id": "c14",
+            "at": 57.337,
+            "caption": "",
+            "lines": [
+              "The boy *is* happy."
+            ]
+          },
+          {
+            "id": "c15",
+            "at": 59.818,
+            "caption": "现在换成几个男孩。他们都很开心。",
+            "lines": [
+              "The boy is happy.",
+              "The *boys* ___ happy."
+            ]
+          },
+          {
+            "id": "c16",
+            "at": 63.664,
+            "caption": "换成几个男孩，请再选一次。",
+            "lines": [
+              "The boys ___ happy."
+            ]
+          },
+          {
+            "id": "c17",
+            "at": 67.78,
+            "caption": "",
+            "lines": [
+              "The boy *is* happy.",
+              "The boys *are* happy."
+            ]
+          },
+          {
+            "id": "c18",
+            "at": 70.347,
+            "caption": "先想在说谁，再选词。",
+            "lines": [
+              "The boy *is* happy.",
+              "The boys *are* happy."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 4,
+            "label": "说他们",
+            "review": 0.75,
+            "openAt": 16.751,
+            "at": 20.169,
+            "resume": 21.269000000000002
+          },
+          {
+            "step": 5,
+            "label": "一个男孩",
+            "review": 24.483,
+            "openAt": 53.533,
+            "at": 56.087,
+            "resume": 57.187000000000005
+          },
+          {
+            "step": 6,
+            "label": "几个男孩",
+            "review": 24.483,
+            "openAt": 63.664,
+            "at": 66.53,
+            "resume": 67.63
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          4.764,
+          7.66,
+          10.786,
+          12.737,
+          16.751,
+          21.419,
+          24.483,
+          27.921,
+          29.95,
+          34.828,
+          37.919,
+          48.007,
+          53.533,
+          57.337,
+          59.818,
+          63.664,
+          67.78,
+          70.347
+        ]
+      },
+      {
+        "file": "/grammar/first/Q01/chapter-4.mp3",
+        "seconds": 51.533,
+        "cues": [
+          {
+            "id": "c0",
+            "at": 0.75,
+            "caption": "在心里说一遍。说我，用哪一个？",
+            "lines": [
+              "I ___ ready."
+            ]
+          },
+          {
+            "id": "c1",
+            "at": 7.086,
+            "caption": "",
+            "lines": [
+              "I *am* ready."
+            ]
+          },
+          {
+            "id": "c2",
+            "at": 9.297,
+            "caption": "当面说你呢？",
+            "lines": [
+              "I am ready.",
+              "You ___ ready."
+            ]
+          },
+          {
+            "id": "c3",
+            "at": 13.473,
+            "caption": "",
+            "lines": [
+              "I am ready.",
+              "You *are* ready."
+            ]
+          },
+          {
+            "id": "c4",
+            "at": 17.497,
+            "caption": "说她呢？",
+            "lines": [
+              "I am ready.",
+              "You are ready.",
+              "She ___ ready."
+            ]
+          },
+          {
+            "id": "c5",
+            "at": 21.433,
+            "caption": "",
+            "lines": [
+              "I am ready.",
+              "You are ready.",
+              "She *is* ready."
+            ]
+          },
+          {
+            "id": "c6",
+            "at": 24.977,
+            "caption": "再想想，如果说的是米娅和利奥呢？",
+            "lines": [
+              "I am ready.",
+              "You are ready.",
+              "She *is* ready."
+            ]
+          },
+          {
+            "id": "c7",
+            "at": 32.313,
+            "caption": "",
+            "lines": [
+              "I *am* ready.",
+              "You *are* ready.",
+              "She *is* ready.",
+              "Mia and Leo *are* ready."
+            ]
+          },
+          {
+            "id": "c8",
+            "at": 35.405,
+            "caption": "I 用 am。he、she、it 用 is。you、we、they 用 are。遇到名字，试着换成人称词，再选。",
+            "lines": [
+              "I *am* ready.",
+              "You *are* ready.",
+              "She *is* ready.",
+              "Mia and Leo *are* ready."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          7.086,
+          9.297,
+          13.473,
+          17.497,
+          21.433,
+          24.977,
+          32.313,
+          35.405
+        ]
+      }
+    ]
+  },
+  "Q02": {
+    "phases": [
+      "两块话",
+      "动词和整个谓语",
+      "没有动作呢",
+      "一起回想"
+    ],
+    "checks": {
+      "1": {
+        "sentence": "The dogs run.",
+        "gloss": "这些小狗跑。",
+        "kind": "span",
+        "prompt": "这些小狗跑。请圈出主语。先点主语的第一个词，再点主语的最后一个词。",
+        "answer": "The dogs",
+        "hint": "把表示这些的词也算进去，到动作前停。"
+      },
+      "2": {
+        "sentence": "The dogs run.",
+        "kind": "span",
+        "prompt": "请在表示跑的那个词上点两次，圈出谓语。",
+        "answer": "run",
+        "hint": "一个词也能单独成一块。"
+      },
+      "3": {
+        "sentence": "Leo plays tennis.",
+        "gloss": "利奥打网球。",
+        "kind": "span",
+        "prompt": "利奥打网球。请先在主语上点两次。",
+        "answer": "Leo",
+        "hint": "想想这句话说的是谁。"
+      },
+      "4": {
+        "sentence": "Leo plays tennis.",
+        "kind": "span",
+        "prompt": "现在请圈出整个谓语。",
+        "answer": "plays tennis",
+        "hint": "打什么也要和动作一起圈进去。"
+      },
+      "5": {
+        "sentence": "The cat is small.",
+        "gloss": "这只猫很小。",
+        "kind": "span",
+        "prompt": "这只猫很小。请圈出整个谓语。",
+        "answer": "is small",
+        "hint": "别漏掉 is，也要说出猫怎么样。"
+      },
+      "6": {
+        "sentence": "Ben is a student.",
+        "gloss": "本是一名学生。",
+        "kind": "span",
+        "prompt": "本是一名学生。也请圈出整个谓语。",
+        "answer": "is a student",
+        "hint": "从 is 开始，圈到身份说完整为止。"
+      },
+      "7": {
+        "sentence": "We swim.",
+        "gloss": "我们游泳。",
+        "kind": "span",
+        "prompt": "我们游泳。请圈出主语。",
+        "answer": "We",
+        "hint": "谁游泳？一个词就在上面点两次。"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/first/Q02/chapter-1.mp3",
+        "seconds": 89.192,
+        "cues": [
+          {
+            "id": "c0",
+            "at": 1.35,
+            "caption": "听一句很短的话。",
+            "lines": [
+              "Birds sing."
+            ]
+          },
+          {
+            "id": "c1",
+            "at": 3.756,
+            "caption": "",
+            "lines": [
+              "Birds sing."
+            ]
+          },
+          {
+            "id": "c2",
+            "at": 5.701,
+            "caption": "鸟儿唱歌。说的是谁？鸟儿。这一块叫主语。",
+            "lines": [
+              "*Birds* sing."
+            ]
+          },
+          {
+            "id": "c3",
+            "at": 11.779,
+            "caption": "鸟儿做什么？唱歌。在这样的简单句里，说明主语做什么、怎么样，或者是什么的这一整块，叫完整谓语。",
+            "lines": [
+              "Birds *sing*."
+            ]
+          },
+          {
+            "id": "c4",
+            "at": 21.865,
+            "caption": "多加一点信息。",
+            "lines": [
+              "Birds sing.",
+              "The birds sing."
+            ]
+          },
+          {
+            "id": "c5",
+            "at": 23.959,
+            "caption": "",
+            "lines": [
+              "Birds sing.",
+              "The birds sing."
+            ]
+          },
+          {
+            "id": "c6",
+            "at": 26.171,
+            "caption": "这些鸟儿唱歌。看老师圈主语。说的是哪些鸟儿？这两个词要一起圈。",
+            "lines": [
+              "The birds sing."
+            ]
+          },
+          {
+            "id": "c7",
+            "at": 34.097,
+            "caption": "先点这组词的第一个词。",
+            "lines": [
+              "~The~ birds sing.",
+              "起点"
+            ]
+          },
+          {
+            "id": "c8",
+            "at": 37.401,
+            "caption": "再点这组词的最后一个词。这样就圈出了完整的主语。",
+            "lines": [
+              "*The birds* sing.",
+              "已圈出主语"
+            ]
+          },
+          {
+            "id": "c9",
+            "at": 43.769,
+            "caption": "只圈一个词怎么办？看这里表示唱歌的词。",
+            "lines": [
+              "The birds sing."
+            ]
+          },
+          {
+            "id": "c10",
+            "at": 48.503,
+            "caption": "点一下，定好起点。",
+            "lines": [
+              "The birds ~sing~.",
+              "第一次点 · 起点"
+            ]
+          },
+          {
+            "id": "c11",
+            "at": 51.399,
+            "caption": "再点一次同一个词，就圈好了。这里一个词就是整个谓语。",
+            "lines": [
+              "The birds *sing*.",
+              "第二次点 · 完成"
+            ]
+          },
+          {
+            "id": "c12",
+            "at": 58.727,
+            "caption": "",
+            "lines": [
+              "The dogs run."
+            ]
+          },
+          {
+            "id": "c13",
+            "at": 61.106,
+            "caption": "这些小狗跑。请圈出主语。先点主语的第一个词，再点主语的最后一个词。",
+            "lines": [
+              "The dogs run."
+            ]
+          },
+          {
+            "id": "c14",
+            "at": 70.094,
+            "caption": "The dogs 是主语。剩下的是一个词。",
+            "lines": [
+              "*The dogs* run."
+            ]
+          },
+          {
+            "id": "c15",
+            "at": 73.94,
+            "caption": "请在表示跑的那个词上点两次，圈出谓语。",
+            "lines": [
+              "The dogs run."
+            ]
+          },
+          {
+            "id": "c16",
+            "at": 79.424,
+            "caption": "表示跑的这个词，就是这里的谓语。一块话可以有一个词，也可以有好几个词。",
+            "lines": [
+              "The dogs *run*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "圈主语",
+            "review": 1.35,
+            "openAt": 61.106,
+            "at": 68.844,
+            "resume": 69.94399999999999
+          },
+          {
+            "step": 2,
+            "label": "圈谓语",
+            "review": 1.35,
+            "openAt": 73.94,
+            "at": 78.174,
+            "resume": 79.274
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          3.756,
+          5.701,
+          11.779,
+          21.865,
+          23.959,
+          26.171,
+          34.097,
+          37.401,
+          43.769,
+          48.503,
+          51.399,
+          58.727,
+          61.106,
+          70.094,
+          73.94,
+          79.424
+        ]
+      },
+      {
+        "file": "/grammar/first/Q02/chapter-2.mp3",
+        "seconds": 46.683,
+        "cues": [
+          {
+            "id": "c0",
+            "at": 0.75,
+            "caption": "如果我说，米娅读书呢？",
+            "lines": [
+              "Mia reads books."
+            ]
+          },
+          {
+            "id": "c1",
+            "at": 3.708,
+            "caption": "",
+            "lines": [
+              "Mia reads books."
+            ]
+          },
+          {
+            "id": "c2",
+            "at": 6.077,
+            "caption": "说的是米娅，主语是 Mia。",
+            "lines": [
+              "*Mia* reads books."
+            ]
+          },
+          {
+            "id": "c3",
+            "at": 9.683,
+            "caption": "reads 是动词，告诉我们读这个动作。读什么呢？书。",
+            "lines": [
+              "Mia *reads* books."
+            ]
+          },
+          {
+            "id": "c4",
+            "at": 14.657,
+            "caption": "所以要圈整个谓语，就把 reads books 一起圈起来。找动词和找整个谓语，是两个不同的任务。",
+            "lines": [
+              "Mia *reads books*."
+            ]
+          },
+          {
+            "id": "c5",
+            "at": 26.793,
+            "caption": "",
+            "lines": [
+              "Leo plays tennis."
+            ]
+          },
+          {
+            "id": "c6",
+            "at": 29.085,
+            "caption": "利奥打网球。请先在主语上点两次。",
+            "lines": [
+              "Leo plays tennis."
+            ]
+          },
+          {
+            "id": "c7",
+            "at": 34.161,
+            "caption": "Leo 是主语。",
+            "lines": [
+              "*Leo* plays tennis."
+            ]
+          },
+          {
+            "id": "c8",
+            "at": 36.159,
+            "caption": "现在请圈出整个谓语。",
+            "lines": [
+              "Leo plays tennis."
+            ]
+          },
+          {
+            "id": "c9",
+            "at": 40.107,
+            "caption": "plays tennis 合在一起，才是整个谓语。",
+            "lines": [
+              "Leo *plays tennis*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "谁打球",
+            "review": 0.75,
+            "openAt": 29.085,
+            "at": 32.911,
+            "resume": 34.011
+          },
+          {
+            "step": 4,
+            "label": "整个谓语",
+            "review": 0.75,
+            "openAt": 36.159,
+            "at": 38.857,
+            "resume": 39.957
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          3.708,
+          6.077,
+          9.683,
+          14.657,
+          26.793,
+          29.085,
+          34.161,
+          36.159,
+          40.107
+        ]
+      },
+      {
+        "file": "/grammar/first/Q02/chapter-3.mp3",
+        "seconds": 71.973,
+        "cues": [
+          {
+            "id": "c0",
+            "at": 0.75,
+            "caption": "换一幅静静的画面。",
+            "lines": [
+              "The room is quiet."
+            ]
+          },
+          {
+            "id": "c1",
+            "at": 3.396,
+            "caption": "",
+            "lines": [
+              "The room is quiet."
+            ]
+          },
+          {
+            "id": "c2",
+            "at": 5.768,
+            "caption": "房间很安静。房间没做动作，仍然是这句在说的对象。The room 是主语。",
+            "lines": [
+              "*The room* is quiet."
+            ]
+          },
+          {
+            "id": "c3",
+            "at": 13.142,
+            "caption": "is 是动词，quiet 表示安静。is quiet 合起来说房间怎么样，是整个谓语。",
+            "lines": [
+              "The room *is quiet*."
+            ]
+          },
+          {
+            "id": "c4",
+            "at": 23.558,
+            "caption": "",
+            "lines": [
+              "Mia is a teacher."
+            ]
+          },
+          {
+            "id": "c5",
+            "at": 26.391,
+            "caption": "米娅是老师。介绍她的身份，整个谓语是 is a teacher。",
+            "lines": [
+              "Mia *is a teacher*."
+            ]
+          },
+          {
+            "id": "c6",
+            "at": 35.367,
+            "caption": "",
+            "lines": [
+              "The cat is small."
+            ]
+          },
+          {
+            "id": "c7",
+            "at": 37.745,
+            "caption": "这只猫很小。请圈出整个谓语。",
+            "lines": [
+              "The cat is small."
+            ]
+          },
+          {
+            "id": "c8",
+            "at": 42.821,
+            "caption": "is small 说它怎么样。再看一句。",
+            "lines": [
+              "The cat *is small*."
+            ]
+          },
+          {
+            "id": "c9",
+            "at": 46.739,
+            "caption": "",
+            "lines": [
+              "Ben is a student."
+            ]
+          },
+          {
+            "id": "c10",
+            "at": 49.039,
+            "caption": "本是一名学生。也请圈出整个谓语。",
+            "lines": [
+              "Ben is a student."
+            ]
+          },
+          {
+            "id": "c11",
+            "at": 54.043,
+            "caption": "is a student 合在一起，说他是谁。",
+            "lines": [
+              "Ben *is a student*."
+            ]
+          },
+          {
+            "id": "c12",
+            "at": 58.971,
+            "caption": "",
+            "lines": [
+              "We swim."
+            ]
+          },
+          {
+            "id": "c13",
+            "at": 61.801,
+            "caption": "我们游泳。请圈出主语。",
+            "lines": [
+              "We swim."
+            ]
+          },
+          {
+            "id": "c14",
+            "at": 66.157,
+            "caption": "We 就是主语，剩下的 swim 是谓语。",
+            "lines": [
+              "*We* swim."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 5,
+            "label": "说状态",
+            "review": 23.558,
+            "openAt": 37.745,
+            "at": 41.571,
+            "resume": 42.671
+          },
+          {
+            "step": 6,
+            "label": "说身份",
+            "review": 23.558,
+            "openAt": 49.039,
+            "at": 52.793,
+            "resume": 53.893
+          },
+          {
+            "step": 7,
+            "label": "短主语",
+            "review": 23.558,
+            "openAt": 61.801,
+            "at": 64.907,
+            "resume": 66.00699999999999
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          3.396,
+          5.768,
+          13.142,
+          23.558,
+          26.391,
+          35.367,
+          37.745,
+          42.821,
+          46.739,
+          49.039,
+          54.043,
+          58.971,
+          61.801,
+          66.157
+        ]
+      },
+      {
+        "file": "/grammar/first/Q02/chapter-4.mp3",
+        "seconds": 37.746,
+        "cues": [
+          {
+            "id": "c0",
+            "at": 0.75,
+            "caption": "在心里把这句分成两块。",
+            "lines": [
+              "Leo plays tennis."
+            ]
+          },
+          {
+            "id": "c1",
+            "at": 3.636,
+            "caption": "",
+            "lines": [
+              "Leo plays tennis."
+            ]
+          },
+          {
+            "id": "c2",
+            "at": 9.928,
+            "caption": "利奥打网球。Leo，接着是 plays tennis。那房间很安静呢？",
+            "lines": [
+              "Leo  ·  *plays tennis*."
+            ]
+          },
+          {
+            "id": "c3",
+            "at": 16.726,
+            "caption": "",
+            "lines": [
+              "Leo  ·  plays tennis.",
+              "The room is quiet."
+            ]
+          },
+          {
+            "id": "c4",
+            "at": 23.098,
+            "caption": "The room，接着是 is quiet。先想这句话在说谁或什么，再找全说明它做什么、怎么样或是什么的那一块。",
+            "lines": [
+              "Leo  ·  *plays tennis*.",
+              "The room  ·  *is quiet*."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          3.636,
+          9.928,
+          16.726,
+          23.098
+        ]
+      }
+    ]
+  },
+  "Q03": {
+    "phases": [
+      "打开谓语",
+      "谁帮助谁",
+      "有没有宾语",
+      "一起回想"
+    ],
+    "checks": {
+      "1": {
+        "sentence": "The boy kicks the ball.",
+        "gloss": "男孩踢球。",
+        "kind": "word",
+        "prompt": "男孩踢球。请点出表示踢的动词。",
+        "answer": "kicks",
+        "hint": "男孩和球都有名称。哪个词表示踢？"
+      },
+      "2": {
+        "sentence": "The boy kicks the ball.",
+        "kind": "span",
+        "prompt": "他踢什么？请圈出完整的宾语。",
+        "answer": "the ball",
+        "hint": "把和 ball 一起的 the 也圈进去。"
+      },
+      "3": {
+        "sentence": "Leo helps Mia.",
+        "kind": "word",
+        "prompt": "这次请点出得到帮助的人。",
+        "answer": "Mia",
+        "hint": "先看谁在帮忙，再想帮的是谁。"
+      },
+      "4": {
+        "sentence": "We read stories.\n我们读故事。",
+        "kind": "choice",
+        "pieces": [
+          "We",
+          "stories",
+          "没有宾语"
+        ],
+        "prompt": "我们读故事。请选出宾语。",
+        "answer": "stories",
+        "hint": "读的是什么？"
+      },
+      "5": {
+        "sentence": "We read every day.\n我们每天阅读。",
+        "kind": "choice",
+        "pieces": [
+          "read",
+          "every day",
+          "没有宾语"
+        ],
+        "prompt": "我们每天阅读。请选择这句话里的宾语，没有就选没有宾语。",
+        "answer": "没有宾语",
+        "hint": "every day 说的是内容还是时间？"
+      },
+      "6": {
+        "sentence": "We open the door.",
+        "gloss": "我们开门。",
+        "kind": "word",
+        "prompt": "我们开门。谁在开门？请点一下。",
+        "answer": "We",
+        "hint": "先找做动作的人。"
+      },
+      "7": {
+        "sentence": "We open the door.",
+        "kind": "span",
+        "prompt": "再圈出打开的东西。",
+        "answer": "the door",
+        "hint": "别圈进 open，也别漏掉 the。"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/first/Q03/chapter-1.mp3",
+        "seconds": 65.365,
+        "cues": [
+          {
+            "id": "c0",
+            "at": 1.35,
+            "caption": "上节课，我们把这句话分成两块。",
+            "lines": [
+              "Mia reads books."
+            ]
+          },
+          {
+            "id": "c1",
+            "at": 5.196,
+            "caption": "",
+            "lines": [
+              "Mia reads books."
+            ]
+          },
+          {
+            "id": "c2",
+            "at": 7.565,
+            "caption": "米娅读书。前面是 Mia，后面是 reads books。今天我们把后面这块打开看看。",
+            "lines": [
+              "Mia  ·  *reads books*."
+            ]
+          },
+          {
+            "id": "c3",
+            "at": 15.563,
+            "caption": "谁读？米娅。",
+            "lines": [
+              "*Mia* reads books."
+            ]
+          },
+          {
+            "id": "c4",
+            "at": 17.561,
+            "caption": "做什么？读。",
+            "lines": [
+              "Mia *reads* books."
+            ]
+          },
+          {
+            "id": "c5",
+            "at": 19.895,
+            "caption": "读什么？书。读这个动作涉及的东西，是书。这里的 books 叫宾语。",
+            "lines": [
+              "Mia reads *books*."
+            ]
+          },
+          {
+            "id": "c6",
+            "at": 29.111,
+            "caption": "看上面，整个谓语是 reads books。再看下面，只找宾语就选 books。宾语在谓语里面。",
+            "lines": [
+              "Mia *reads books*.",
+              "Mia reads *books*."
+            ]
+          },
+          {
+            "id": "c7",
+            "at": 41.727,
+            "caption": "",
+            "lines": [
+              "The boy kicks the ball."
+            ]
+          },
+          {
+            "id": "c8",
+            "at": 44.287,
+            "caption": "男孩踢球。请点出表示踢的动词。",
+            "lines": [
+              "The boy kicks the ball."
+            ]
+          },
+          {
+            "id": "c9",
+            "at": 49.531,
+            "caption": "动作是 kicks。",
+            "lines": [
+              "The boy *kicks* the ball."
+            ]
+          },
+          {
+            "id": "c10",
+            "at": 51.385,
+            "caption": "他踢什么？请圈出完整的宾语。",
+            "lines": [
+              "The boy kicks the ball."
+            ]
+          },
+          {
+            "id": "c11",
+            "at": 55.981,
+            "caption": "球前面的那个小词也要一起圈。这两个词合起来，才是完整的宾语。",
+            "lines": [
+              "The boy kicks *the ball*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "找动作",
+            "review": 1.35,
+            "openAt": 44.287,
+            "at": 48.281,
+            "resume": 49.381
+          },
+          {
+            "step": 2,
+            "label": "踢什么",
+            "review": 1.35,
+            "openAt": 51.385,
+            "at": 54.731,
+            "resume": 55.831
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          5.196,
+          7.565,
+          15.563,
+          17.561,
+          19.895,
+          29.111,
+          41.727,
+          44.287,
+          49.531,
+          51.385,
+          55.981
+        ]
+      },
+      {
+        "file": "/grammar/first/Q03/chapter-2.mp3",
+        "seconds": 30.733,
+        "cues": [
+          {
+            "id": "c0",
+            "at": 0.75,
+            "caption": "如果动作涉及的是人呢？",
+            "lines": [
+              "Mia helps Leo."
+            ]
+          },
+          {
+            "id": "c1",
+            "at": 3.228,
+            "caption": "",
+            "lines": [
+              "Mia helps Leo."
+            ]
+          },
+          {
+            "id": "c2",
+            "at": 5.52,
+            "caption": "米娅帮助利奥。谁帮忙？米娅。",
+            "lines": [
+              "*Mia* helps Leo."
+            ]
+          },
+          {
+            "id": "c3",
+            "at": 9.534,
+            "caption": "帮助谁？利奥。所以宾语是 Leo。再听一遍，留意谁换了位置。",
+            "lines": [
+              "Mia helps *Leo*."
+            ]
+          },
+          {
+            "id": "c4",
+            "at": 16.26,
+            "caption": "",
+            "lines": [
+              "Mia helps Leo.",
+              "Leo helps Mia."
+            ]
+          },
+          {
+            "id": "c5",
+            "at": 18.561,
+            "caption": "这次请点出得到帮助的人。",
+            "lines": [
+              "Leo helps Mia."
+            ]
+          },
+          {
+            "id": "c6",
+            "at": 22.677,
+            "caption": "这一次，利奥帮助米娅。Mia 才是宾语。",
+            "lines": [
+              "Mia helps *Leo*.",
+              "Leo helps *Mia*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "帮助谁",
+            "review": 0.75,
+            "openAt": 18.561,
+            "at": 21.427,
+            "resume": 22.527
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          3.228,
+          5.52,
+          9.534,
+          16.26,
+          18.561,
+          22.677
+        ]
+      },
+      {
+        "file": "/grammar/first/Q03/chapter-3.mp3",
+        "seconds": 99.426,
+        "cues": [
+          {
+            "id": "c0",
+            "at": 0.75,
+            "caption": "我们还可以只说做什么。",
+            "lines": [
+              "The children swim."
+            ]
+          },
+          {
+            "id": "c1",
+            "at": 3.564,
+            "caption": "",
+            "lines": [
+              "The children swim."
+            ]
+          },
+          {
+            "id": "c2",
+            "at": 6.394,
+            "caption": "孩子们游泳。句子说到游泳就结束了，没有再说动作涉及谁或什么。这句没有宾语，也很完整。",
+            "lines": [
+              "The children *swim*."
+            ]
+          },
+          {
+            "id": "c3",
+            "at": 18.49,
+            "caption": "再加一点时间信息。",
+            "lines": [
+              "The children swim every day."
+            ]
+          },
+          {
+            "id": "c4",
+            "at": 21.136,
+            "caption": "",
+            "lines": [
+              "The children swim every day."
+            ]
+          },
+          {
+            "id": "c5",
+            "at": 24.311,
+            "caption": "孩子们每天游泳。every day 说的是多久游一次，没说游什么。虽然动词后面还有词，这句仍然没有宾语。",
+            "lines": [
+              "The children swim *every day*."
+            ]
+          },
+          {
+            "id": "c6",
+            "at": 39.015,
+            "caption": "看同一个动作。",
+            "lines": [
+              "We read."
+            ]
+          },
+          {
+            "id": "c7",
+            "at": 41.013,
+            "caption": "",
+            "lines": [
+              "We read."
+            ]
+          },
+          {
+            "id": "c8",
+            "at": 42.958,
+            "caption": "我们阅读。英语这句没有写出读的内容。再听。",
+            "lines": [
+              "We read."
+            ]
+          },
+          {
+            "id": "c9",
+            "at": 48.316,
+            "caption": "",
+            "lines": [
+              "We read.",
+              "We read stories."
+            ]
+          },
+          {
+            "id": "c10",
+            "at": 50.878,
+            "caption": "我们读故事。请选出宾语。",
+            "lines": [
+              "We read stories."
+            ]
+          },
+          {
+            "id": "c11",
+            "at": 55.402,
+            "caption": "stories 是我们读的内容。换一个结尾呢？",
+            "lines": [
+              "We read *stories*."
+            ]
+          },
+          {
+            "id": "c12",
+            "at": 59.896,
+            "caption": "",
+            "lines": [
+              "We read every day."
+            ]
+          },
+          {
+            "id": "c13",
+            "at": 62.377,
+            "caption": "我们每天阅读。请选择这句话里的宾语，没有就选没有宾语。",
+            "lines": [
+              "We read every day."
+            ]
+          },
+          {
+            "id": "c14",
+            "at": 68.965,
+            "caption": "stories 是故事。every day 只说多久读一次。下面这句没写宾语。",
+            "lines": [
+              "We read *stories*.",
+              "We read *every day*."
+            ]
+          },
+          {
+            "id": "c15",
+            "at": 78.773,
+            "caption": "",
+            "lines": [
+              "We open the door."
+            ]
+          },
+          {
+            "id": "c16",
+            "at": 80.886,
+            "caption": "我们开门。谁在开门？请点一下。",
+            "lines": [
+              "We open the door."
+            ]
+          },
+          {
+            "id": "c17",
+            "at": 85.17,
+            "caption": "We 是主语。",
+            "lines": [
+              "*We* open the door."
+            ]
+          },
+          {
+            "id": "c18",
+            "at": 87.264,
+            "caption": "再圈出打开的东西。",
+            "lines": [
+              "We open the door."
+            ]
+          },
+          {
+            "id": "c19",
+            "at": 90.828,
+            "caption": "open 是动词，the door 是宾语。",
+            "lines": [
+              "We open *the door*."
+            ]
+          },
+          {
+            "id": "c20",
+            "at": 94.362,
+            "caption": "整个谓语是 open the door。",
+            "lines": [
+              "We *open the door*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 4,
+            "label": "读的内容",
+            "review": 0.75,
+            "openAt": 50.878,
+            "at": 54.152,
+            "resume": 55.252
+          },
+          {
+            "step": 5,
+            "label": "时间还是内容",
+            "review": 0.75,
+            "openAt": 62.377,
+            "at": 67.715,
+            "resume": 68.815
+          },
+          {
+            "step": 6,
+            "label": "谁开门",
+            "review": 78.773,
+            "openAt": 80.886,
+            "at": 83.92,
+            "resume": 85.02
+          },
+          {
+            "step": 7,
+            "label": "打开什么",
+            "review": 78.773,
+            "openAt": 87.264,
+            "at": 89.578,
+            "resume": 90.678
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          3.564,
+          6.394,
+          18.49,
+          21.136,
+          24.311,
+          39.015,
+          41.013,
+          42.958,
+          48.316,
+          50.878,
+          55.402,
+          59.896,
+          62.377,
+          68.965,
+          78.773,
+          80.886,
+          85.17,
+          87.264,
+          90.828,
+          94.362
+        ]
+      },
+      {
+        "file": "/grammar/first/Q03/chapter-4.mp3",
+        "seconds": 36.446,
+        "cues": [
+          {
+            "id": "c0",
+            "at": 0.75,
+            "caption": "在心里想一想，帮助谁？",
+            "lines": [
+              "Mia helps Leo."
+            ]
+          },
+          {
+            "id": "c1",
+            "at": 3.948,
+            "caption": "",
+            "lines": [
+              "Mia helps Leo."
+            ]
+          },
+          {
+            "id": "c2",
+            "at": 9.24,
+            "caption": "帮助利奥，宾语是 Leo。再听这一句，英文里写出了读什么吗？",
+            "lines": [
+              "Mia helps *Leo*."
+            ]
+          },
+          {
+            "id": "c3",
+            "at": 16.038,
+            "caption": "",
+            "lines": [
+              "Mia helps Leo.",
+              "We read every day."
+            ]
+          },
+          {
+            "id": "c4",
+            "at": 22.518,
+            "caption": "第二句只说每天，没有宾语。找动作，问涉及谁或什么，再看英文有没有真的写出来。",
+            "lines": [
+              "Mia helps *Leo*.",
+              "We read every day.",
+              "每天 · 表示时间，没有宾语"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          3.948,
+          9.24,
+          16.038,
+          22.518
+        ]
+      }
+    ]
+  },
+  "Q04": {
+    "phases": [
+      "每天走路回家",
+      "先看是谁",
+      "词尾怎么变",
+      "特别的 have",
+      "一起回想"
+    ],
+    "checks": {
+      "1": {
+        "sentence": "You ___ tennis.\n你打网球。",
+        "kind": "choice",
+        "pieces": [
+          "play",
+          "plays"
+        ],
+        "prompt": "我打网球。换成你打网球，请选动词。",
+        "answer": "play",
+        "hint": "直接对你说，you 后面用原形。"
+      },
+      "2": {
+        "sentence": "Leo ___ tennis.\n利奥打网球。",
+        "kind": "choice",
+        "pieces": [
+          "play",
+          "plays"
+        ],
+        "prompt": "改成说利奥呢？请选。",
+        "answer": "plays",
+        "hint": "利奥可以换成 he。"
+      },
+      "3": {
+        "sentence": "Leo and Mia ___ tennis.\n利奥和米娅打网球。",
+        "kind": "choice",
+        "pieces": [
+          "play",
+          "plays"
+        ],
+        "prompt": "再加上米娅，两个人一起打网球。请再选一次。",
+        "answer": "play",
+        "hint": "两个人一起可以换成 they。"
+      },
+      "4": {
+        "sentence": "Mia ___ her hands.\n米娅洗手。",
+        "kind": "choice",
+        "pieces": [
+          "wash",
+          "washs",
+          "washes"
+        ],
+        "prompt": "米娅洗手。请选正确的形式。",
+        "answer": "washes",
+        "hint": "Mia 可以换成 she。再看 wash 的末尾。"
+      },
+      "5": {
+        "sentence": "Leo ___ a new sport.\n利奥尝试一项新运动。",
+        "kind": "choice",
+        "pieces": [
+          "try",
+          "tries",
+          "trys"
+        ],
+        "prompt": "try 是尝试。利奥尝试一项新运动。请选正确的形式。",
+        "answer": "tries",
+        "hint": "Leo 是一个人。y 前的 r 和 d 一样，是辅音字母。"
+      },
+      "6": {
+        "sentence": "They ___ a new sport.\n他们尝试一项新运动。",
+        "kind": "choice",
+        "pieces": [
+          "try",
+          "tries"
+        ],
+        "prompt": "换成他们，请再选一次。",
+        "answer": "try",
+        "hint": "先看主语，需不需要变成三单形式？"
+      },
+      "7": {
+        "sentence": "My brother ___ a bike.\n我哥哥有一辆自行车。",
+        "kind": "choice",
+        "pieces": [
+          "have",
+          "has"
+        ],
+        "prompt": "请替我哥哥选一选。",
+        "answer": "has",
+        "hint": "my brother 可以换成 he。"
+      },
+      "8": {
+        "sentence": "Anna ___ games.\n安娜玩游戏。",
+        "kind": "choice",
+        "pieces": [
+          "plays",
+          "plaies",
+          "play"
+        ],
+        "prompt": "我们玩游戏。如果只说安娜玩游戏呢？请选。",
+        "answer": "plays",
+        "hint": "先看 Anna，再看 y 前的 a。"
+      },
+      "9": {
+        "sentence": "The girls ___ a ball.\n女孩们有一个球。",
+        "kind": "choice",
+        "pieces": [
+          "has",
+          "have"
+        ],
+        "prompt": "再看几个女孩有一个球，请给她们选一个词。",
+        "answer": "have",
+        "hint": "女孩们可以换成 they。"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/first/Q04/chapter-1.mp3",
+        "seconds": 64.164,
+        "cues": [
+          {
+            "id": "c0",
+            "at": 1.35,
+            "caption": "每天放学后，米娅都走路回家。听她自己说。",
+            "lines": [
+              "I walk home every day."
+            ]
+          },
+          {
+            "id": "c1",
+            "at": 6.876,
+            "caption": "",
+            "lines": [
+              "I walk home every day."
+            ]
+          },
+          {
+            "id": "c2",
+            "at": 9.621,
+            "caption": "我每天走路回家。再听朋友说她。",
+            "lines": [
+              "I walk home every day.",
+              "Mia walks home every day."
+            ]
+          },
+          {
+            "id": "c3",
+            "at": 14.115,
+            "caption": "",
+            "lines": [
+              "I walk home every day.",
+              "Mia walks home every day."
+            ]
+          },
+          {
+            "id": "c4",
+            "at": 16.593,
+            "caption": "米娅每天走路回家。事情没变，为什么多了一个 s？说平时常做的事，可以用一般现在时。先看主语是谁。",
+            "lines": [
+              "I *walk* home every day.",
+              "Mia *walks* home every day."
+            ]
+          },
+          {
+            "id": "c5",
+            "at": 29.817,
+            "caption": "walk 表示走路。像这样本身有具体意思的动词，这里叫实义动词。walk 是原形，也就是查这个词时看到的基本样子。",
+            "lines": [
+              "I *walk* home."
+            ]
+          },
+          {
+            "id": "c6",
+            "at": 41.823,
+            "caption": "说我，I walk。直接对你说，you walk。即使只有一个人在听，you 也配 walk。",
+            "lines": [
+              "I walk home.",
+              "You walk home."
+            ]
+          },
+          {
+            "id": "c7",
+            "at": 52.071,
+            "caption": "",
+            "lines": [
+              "We walk home."
+            ]
+          },
+          {
+            "id": "c8",
+            "at": 54.102,
+            "caption": "",
+            "lines": [
+              "We walk home.",
+              "They walk home."
+            ]
+          },
+          {
+            "id": "c9",
+            "at": 56.316,
+            "caption": "我们走路回家。他们走路回家。we 和 they 也配原形。",
+            "lines": [
+              "We *walk* home.",
+              "They *walk* home."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          6.876,
+          9.621,
+          14.115,
+          16.593,
+          29.817,
+          41.823,
+          52.071,
+          54.102,
+          56.316
+        ]
+      },
+      {
+        "file": "/grammar/first/Q04/chapter-2.mp3",
+        "seconds": 80.425,
+        "cues": [
+          {
+            "id": "c0",
+            "at": 0.75,
+            "caption": "米娅说自己，是 I。面对米娅说你，是 you。跟别人说到她，才是 she。",
+            "lines": [
+              "I → you → she"
+            ]
+          },
+          {
+            "id": "c1",
+            "at": 9.948,
+            "caption": "",
+            "lines": [
+              "Mia → she",
+              "She walks home."
+            ]
+          },
+          {
+            "id": "c2",
+            "at": 12.327,
+            "caption": "她走路回家。说到一个人、一只动物或一样东西，能用 he、she 或 it 来指的时候，就用到了第三人称单数，简称三单。",
+            "lines": [
+              "She *walks* home.",
+              "he  ·  she  ·  it"
+            ]
+          },
+          {
+            "id": "c3",
+            "at": 24.021,
+            "caption": "在今天这样的肯定句里，主语是第三人称单数，动词就要用三单形式。这里是 walks。",
+            "lines": [
+              "Mia *walks* home.",
+              "She *walks* home."
+            ]
+          },
+          {
+            "id": "c4",
+            "at": 34.845,
+            "caption": "",
+            "lines": [
+              "The children walk home."
+            ]
+          },
+          {
+            "id": "c5",
+            "at": 37.324,
+            "caption": "孩子们走路回家。说到几个孩子，能换成 they，又用原形了。",
+            "lines": [
+              "The children → they",
+              "The children *walk* home."
+            ]
+          },
+          {
+            "id": "c6",
+            "at": 45.652,
+            "caption": "换个动作。",
+            "lines": [
+              "I play tennis."
+            ]
+          },
+          {
+            "id": "c7",
+            "at": 47.41,
+            "caption": "",
+            "lines": [
+              "I play tennis."
+            ]
+          },
+          {
+            "id": "c8",
+            "at": 49.517,
+            "caption": "我打网球。换成你打网球，请选动词。",
+            "lines": [
+              "You ___ tennis."
+            ]
+          },
+          {
+            "id": "c9",
+            "at": 55.001,
+            "caption": "",
+            "lines": [
+              "You *play* tennis."
+            ]
+          },
+          {
+            "id": "c10",
+            "at": 57.295,
+            "caption": "改成说利奥呢？请选。",
+            "lines": [
+              "Leo ___ tennis."
+            ]
+          },
+          {
+            "id": "c11",
+            "at": 61.171,
+            "caption": "",
+            "lines": [
+              "Leo *plays* tennis."
+            ]
+          },
+          {
+            "id": "c12",
+            "at": 63.463,
+            "caption": "再加上米娅，两个人一起打网球。请再选一次。",
+            "lines": [
+              "Leo and Mia ___ tennis."
+            ]
+          },
+          {
+            "id": "c13",
+            "at": 69.499,
+            "caption": "",
+            "lines": [
+              "Leo plays tennis.",
+              "Leo and Mia *play* tennis."
+            ]
+          },
+          {
+            "id": "c14",
+            "at": 72.241,
+            "caption": "只说利奥，用 plays。两个人一起说，用 play。",
+            "lines": [
+              "Leo plays tennis.",
+              "Leo and Mia *play* tennis."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "当面说你",
+            "review": 0.75,
+            "openAt": 49.517,
+            "at": 53.751,
+            "resume": 54.851
+          },
+          {
+            "step": 2,
+            "label": "说到利奥",
+            "review": 0.75,
+            "openAt": 57.295,
+            "at": 59.921,
+            "resume": 61.021
+          },
+          {
+            "step": 3,
+            "label": "两个人",
+            "review": 0.75,
+            "openAt": 63.463,
+            "at": 68.249,
+            "resume": 69.34899999999999
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          9.948,
+          12.327,
+          24.021,
+          34.845,
+          37.324,
+          45.652,
+          47.41,
+          49.517,
+          55.001,
+          57.295,
+          61.171,
+          63.463,
+          69.499,
+          72.241
+        ]
+      },
+      {
+        "file": "/grammar/first/Q04/chapter-3.mp3",
+        "seconds": 138.124,
+        "cues": [
+          {
+            "id": "c0",
+            "at": 0.75,
+            "caption": "先确定要不要用三单形式，再看怎么拼。大多数动词直接加 s。还有一些，比如 watch，看。",
+            "lines": [
+              "play → plays",
+              "watch → watches"
+            ]
+          },
+          {
+            "id": "c1",
+            "at": 10.356,
+            "caption": "",
+            "lines": [
+              "They watch TV."
+            ]
+          },
+          {
+            "id": "c2",
+            "at": 12.653,
+            "caption": "",
+            "lines": [
+              "They watch TV.",
+              "She watches TV."
+            ]
+          },
+          {
+            "id": "c3",
+            "at": 15.032,
+            "caption": "他们看电视。她看电视。watch 这个词以字母 c、h 结尾，变成 watches，末尾加 e、s。",
+            "lines": [
+              "They *watch* TV.",
+              "She *watches* TV."
+            ]
+          },
+          {
+            "id": "c4",
+            "at": 27.128,
+            "caption": "",
+            "lines": [
+              "wash → washes",
+              "He washes the car."
+            ]
+          },
+          {
+            "id": "c5",
+            "at": 29.766,
+            "caption": "他洗车。wash 是洗，末尾是 s、h，这个词也加 e、s。",
+            "lines": [
+              "wash → washes",
+              "He washes the car."
+            ]
+          },
+          {
+            "id": "c6",
+            "at": 36.324,
+            "caption": "米娅洗手。请选正确的形式。",
+            "lines": [
+              "Mia ___ her hands."
+            ]
+          },
+          {
+            "id": "c7",
+            "at": 40.92,
+            "caption": "",
+            "lines": [
+              "Mia *washes* her hands."
+            ]
+          },
+          {
+            "id": "c8",
+            "at": 44.4,
+            "caption": "有些词以 y 结尾，先别急着改。",
+            "lines": [
+              "I study English."
+            ]
+          },
+          {
+            "id": "c9",
+            "at": 48.798,
+            "caption": "",
+            "lines": [
+              "I study English."
+            ]
+          },
+          {
+            "id": "c10",
+            "at": 51.012,
+            "caption": "我学英语。看最后的 Y。它左边是 D。下面是五个常见的元音字母，D 不在里面，它是辅音字母。",
+            "lines": [
+              "stu*d*y",
+              "a   e   i   o   u"
+            ]
+          },
+          {
+            "id": "c11",
+            "at": 62.108,
+            "caption": "现在换成她学英语。变三单时，把最后的 Y 换成 I，再加 E、S。",
+            "lines": [
+              "stu*d*y → stud*ies*",
+              "a   e   i   o   u"
+            ]
+          },
+          {
+            "id": "c12",
+            "at": 70.732,
+            "caption": "",
+            "lines": [
+              "She *studies* English."
+            ]
+          },
+          {
+            "id": "c13",
+            "at": 73.032,
+            "caption": "她学英语。再看表示打球的这个词。Y 左边是 A。你能在下面找到它。",
+            "lines": [
+              "study → studies",
+              "pl*a*y",
+              "a   e   i   o   u"
+            ]
+          },
+          {
+            "id": "c14",
+            "at": 82.688,
+            "caption": "A 是元音字母，所以保留 Y，直接加 S。",
+            "lines": [
+              "study → studies",
+              "pl*a*y → play*s*",
+              "a   e   i   o   u"
+            ]
+          },
+          {
+            "id": "c15",
+            "at": 90.152,
+            "caption": "",
+            "lines": [
+              "She studies English.",
+              "She *plays* tennis."
+            ]
+          },
+          {
+            "id": "c16",
+            "at": 92.446,
+            "caption": "她打网球。别忘了，这两种变化，都是先确定需要三单形式才做。",
+            "lines": [
+              "She studies English.",
+              "She *plays* tennis."
+            ]
+          },
+          {
+            "id": "c17",
+            "at": 101.494,
+            "caption": "try 是尝试。利奥尝试一项新运动。请选正确的形式。",
+            "lines": [
+              "Leo ___ a new sport."
+            ]
+          },
+          {
+            "id": "c18",
+            "at": 108.25,
+            "caption": "",
+            "lines": [
+              "Leo *tries* a new sport."
+            ]
+          },
+          {
+            "id": "c19",
+            "at": 110.628,
+            "caption": "利奥可以换成 he，要用三单形式。看上面，Y 左边的 R 和下面的 D 一样，都是辅音字母。所以也要把 Y 换成 I，再加 E、S。",
+            "lines": [
+              "t*r*y → tr*ies*",
+              "stu*d*y → stud*ies*"
+            ]
+          },
+          {
+            "id": "c20",
+            "at": 124.092,
+            "caption": "换成他们，请再选一次。",
+            "lines": [
+              "They ___ a new sport."
+            ]
+          },
+          {
+            "id": "c21",
+            "at": 128.04,
+            "caption": "",
+            "lines": [
+              "They *try* a new sport."
+            ]
+          },
+          {
+            "id": "c22",
+            "at": 130.42,
+            "caption": "他们尝试一项新运动。they 用原形，不需要改 y。",
+            "lines": [
+              "They *try* a new sport."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 4,
+            "label": "洗手",
+            "review": 0.75,
+            "openAt": 36.324,
+            "at": 39.67,
+            "resume": 40.77
+          },
+          {
+            "step": 5,
+            "label": "尝试",
+            "review": 44.4,
+            "openAt": 101.494,
+            "at": 107,
+            "resume": 108.1
+          },
+          {
+            "step": 6,
+            "label": "换主语",
+            "review": 44.4,
+            "openAt": 124.092,
+            "at": 126.79,
+            "resume": 127.89000000000001
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          10.356,
+          12.653,
+          15.032,
+          27.128,
+          29.766,
+          36.324,
+          40.92,
+          44.4,
+          48.798,
+          51.012,
+          62.108,
+          70.732,
+          73.032,
+          82.688,
+          90.152,
+          92.446,
+          101.494,
+          108.25,
+          110.628,
+          124.092,
+          128.04,
+          130.42
+        ]
+      },
+      {
+        "file": "/grammar/first/Q04/chapter-4.mp3",
+        "seconds": 53.111,
+        "cues": [
+          {
+            "id": "c0",
+            "at": 0.75,
+            "caption": "还有一个常用词要单独记。have 表示有。",
+            "lines": [
+              "I have a bike."
+            ]
+          },
+          {
+            "id": "c1",
+            "at": 5.148,
+            "caption": "",
+            "lines": [
+              "I have a bike."
+            ]
+          },
+          {
+            "id": "c2",
+            "at": 7.446,
+            "caption": "我有一辆自行车。说她有，换成 has。",
+            "lines": [
+              "I have a bike.",
+              "She has a bike."
+            ]
+          },
+          {
+            "id": "c3",
+            "at": 11.364,
+            "caption": "",
+            "lines": [
+              "I have a bike.",
+              "She has a bike."
+            ]
+          },
+          {
+            "id": "c4",
+            "at": 13.466,
+            "caption": "她有一辆自行车。说现在拥有的东西，也能用一般现在时。",
+            "lines": [
+              "I *have* a bike.",
+              "She *has* a bike."
+            ]
+          },
+          {
+            "id": "c5",
+            "at": 21.651,
+            "caption": "请替我哥哥选一选。",
+            "lines": [
+              "My brother ___ a bike."
+            ]
+          },
+          {
+            "id": "c6",
+            "at": 25.358,
+            "caption": "",
+            "lines": [
+              "My brother *has* a bike."
+            ]
+          },
+          {
+            "id": "c7",
+            "at": 27.649,
+            "caption": "再来两句。先听我们怎么说。",
+            "lines": [
+              "We play games."
+            ]
+          },
+          {
+            "id": "c8",
+            "at": 31.423,
+            "caption": "",
+            "lines": [
+              "We play games."
+            ]
+          },
+          {
+            "id": "c9",
+            "at": 33.634,
+            "caption": "我们玩游戏。如果只说安娜玩游戏呢？请选。",
+            "lines": [
+              "Anna ___ games."
+            ]
+          },
+          {
+            "id": "c10",
+            "at": 38.95,
+            "caption": "",
+            "lines": [
+              "Anna *plays* games."
+            ]
+          },
+          {
+            "id": "c11",
+            "at": 41.589,
+            "caption": "再看几个女孩有一个球，请给她们选一个词。",
+            "lines": [
+              "The girls ___ a ball."
+            ]
+          },
+          {
+            "id": "c12",
+            "at": 46.737,
+            "caption": "",
+            "lines": [
+              "The girls *have* a ball."
+            ]
+          },
+          {
+            "id": "c13",
+            "at": 49.215,
+            "caption": "先看主语，再看形式。",
+            "lines": [
+              "The girls *have* a ball."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 7,
+            "label": "哥哥有车",
+            "review": 0.75,
+            "openAt": 21.651,
+            "at": 24.108,
+            "resume": 25.208000000000002
+          },
+          {
+            "step": 8,
+            "label": "安娜玩游戏",
+            "review": 0.75,
+            "openAt": 33.634,
+            "at": 37.7,
+            "resume": 38.800000000000004
+          },
+          {
+            "step": 9,
+            "label": "女孩们有球",
+            "review": 0.75,
+            "openAt": 41.589,
+            "at": 45.487,
+            "resume": 46.587
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.148,
+          7.446,
+          11.364,
+          13.466,
+          21.651,
+          25.358,
+          27.649,
+          31.423,
+          33.634,
+          38.95,
+          41.589,
+          46.737,
+          49.215
+        ]
+      },
+      {
+        "file": "/grammar/first/Q04/chapter-5.mp3",
+        "seconds": 73.566,
+        "cues": [
+          {
+            "id": "c0",
+            "at": 0.75,
+            "caption": "在心里试一次。跟你说，和说到她，走路怎么变？",
+            "lines": [
+              "You ___ home.",
+              "She ___ home."
+            ]
+          },
+          {
+            "id": "c1",
+            "at": 9.454,
+            "caption": "",
+            "lines": [
+              "You *walk* home."
+            ]
+          },
+          {
+            "id": "c2",
+            "at": 11.48,
+            "caption": "",
+            "lines": [
+              "You walk home.",
+              "She *walks* home."
+            ]
+          },
+          {
+            "id": "c3",
+            "at": 13.859,
+            "caption": "她看电视呢？",
+            "lines": [
+              "You walk home.",
+              "She *walks* home."
+            ]
+          },
+          {
+            "id": "c4",
+            "at": 18.275,
+            "caption": "",
+            "lines": [
+              "You *walk* home.",
+              "She *walks* home.",
+              "She *watches* TV."
+            ]
+          },
+          {
+            "id": "c5",
+            "at": 20.654,
+            "caption": "you 用原形，she 用三单形式。watch 在这里加 e、s。",
+            "lines": [
+              "You *walk* home.",
+              "She *walks* home.",
+              "She *watches* TV."
+            ]
+          },
+          {
+            "id": "c6",
+            "at": 30.462,
+            "caption": "都以 y 结尾，变法一样吗？",
+            "lines": [
+              "study  ·  play"
+            ]
+          },
+          {
+            "id": "c7",
+            "at": 38.078,
+            "caption": "",
+            "lines": [
+              "She *studies* English."
+            ]
+          },
+          {
+            "id": "c8",
+            "at": 40.377,
+            "caption": "",
+            "lines": [
+              "She studies English.",
+              "She *plays* tennis."
+            ]
+          },
+          {
+            "id": "c9",
+            "at": 42.672,
+            "caption": "这两个词都以 Y 结尾，关键看它左边的字母。最后，她有一辆自行车，用哪个词？",
+            "lines": [
+              "stu*d*y → stud*ies*",
+              "pl*a*y → play*s*"
+            ]
+          },
+          {
+            "id": "c10",
+            "at": 54.016,
+            "caption": "",
+            "lines": [
+              "She *studies* English.",
+              "She *plays* tennis.",
+              "She *has* a bike."
+            ]
+          },
+          {
+            "id": "c11",
+            "at": 56.118,
+            "caption": "表示拥有的 have，要单独记住它的三单形式，has。做题时先看主语，再决定怎么变。",
+            "lines": [
+              "You *walk*.  ·  She *walks*.",
+              "watch → watch*es*",
+              "study → stud*ies*  ·  play → play*s*",
+              "have → *has*"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          9.454,
+          11.48,
+          13.859,
+          18.275,
+          20.654,
+          30.462,
+          38.078,
+          40.377,
+          42.672,
+          54.016,
+          56.118
+        ]
+      }
+    ]
+  },
+  "Q05": {
+    "phases": [
+      "原句有 be",
+      "请 do 帮忙",
+      "后面恢复原形",
+      "找回原形",
+      "同一群人",
+      "一起回想"
+    ],
+    "checks": {
+      "1": {
+        "sentence": "Leo is at home.\n利奥在家。",
+        "kind": "choice",
+        "pieces": [
+          "Leo not is at home.",
+          "Leo is not at home.",
+          "Leo does not at home."
+        ],
+        "prompt": "现在你来。at home 是在家。要说利奥不在家，请选改好的句子。",
+        "answer": "Leo is not at home.",
+        "hint": "保留 is，想想 not 放在哪一边。"
+      },
+      "2": {
+        "sentence": "You ___ drink coffee.\n你不喝咖啡。",
+        "kind": "choice",
+        "pieces": [
+          "do not",
+          "are not",
+          "does not"
+        ],
+        "prompt": "drink coffee 是喝咖啡。要说你不喝咖啡，请选合适的词。",
+        "answer": "do not",
+        "hint": "原句的动作是 drink。直接对你说，主语是 you。"
+      },
+      "3": {
+        "sentence": "Leo ___ ___ to school.\n利奥不走路上学。",
+        "kind": "choice",
+        "pieces": [
+          "do not",
+          "does not"
+        ],
+        "prompt": "利奥走路上学。改成不走路上学，先选帮忙的词。",
+        "answer": "does not",
+        "hint": "Leo 可以换成 he。"
+      },
+      "4": {
+        "sentence": "Leo does not ___ to school.",
+        "kind": "choice",
+        "pieces": [
+          "walks",
+          "walk"
+        ],
+        "prompt": "再选走路的形式。",
+        "answer": "walk",
+        "hint": "三单变化已经在 does 上。"
+      },
+      "5": {
+        "sentence": "Mia studies French.\n改成米娅不学法语。",
+        "kind": "choice",
+        "pieces": [
+          "do not",
+          "does not"
+        ],
+        "prompt": "要说米娅不学法语，请先选帮忙的词。",
+        "answer": "does not",
+        "hint": "Mia 可以换成 she。"
+      },
+      "6": {
+        "sentence": "Mia studies French.\nMia does not ___ French.",
+        "kind": "choice",
+        "pieces": [
+          "studies",
+          "study"
+        ],
+        "prompt": "请选后面的动词。",
+        "answer": "study",
+        "hint": "想想查词时的基本形式。"
+      },
+      "7": {
+        "sentence": "Mia has a ball.\n改成米娅没有球。",
+        "kind": "choice",
+        "pieces": [
+          "does not",
+          "do not"
+        ],
+        "prompt": "再试一句，米娅没有球。请先选帮手。",
+        "answer": "does not",
+        "hint": "说的还是米娅。"
+      },
+      "8": {
+        "sentence": "Mia has a ball.\nMia does not ___ a ball.",
+        "kind": "choice",
+        "pieces": [
+          "have",
+          "has"
+        ],
+        "prompt": "再找出 has 的原形。",
+        "answer": "have",
+        "hint": "表示有的动词，原形是什么？"
+      },
+      "9": {
+        "sentence": "The boys ___ tired.\n男孩们不累。",
+        "kind": "choice",
+        "pieces": [
+          "are not",
+          "do not"
+        ],
+        "prompt": "男孩们累了。要说他们不累，请选词补全句子。",
+        "answer": "are not",
+        "hint": "原句中有 are。"
+      },
+      "10": {
+        "sentence": "The boys ___ play tennis.\n男孩们不打网球。",
+        "kind": "choice",
+        "pieces": [
+          "are not",
+          "do not"
+        ],
+        "prompt": "男孩们打网球。要说他们不打网球，请再选一次。",
+        "answer": "do not",
+        "hint": "原来的动词是 play，主语能换成 they。"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/first/Q05/chapter-1.mp3",
+        "seconds": 69.226,
+        "cues": [
+          {
+            "id": "c0",
+            "at": 1.35,
+            "caption": "朋友说米娅很累，可她一点儿也不累。怎么把话改过来？",
+            "lines": [
+              "Mia is tired."
+            ]
+          },
+          {
+            "id": "c1",
+            "at": 6.468,
+            "caption": "",
+            "lines": [
+              "Mia is tired."
+            ]
+          },
+          {
+            "id": "c2",
+            "at": 9.562,
+            "caption": "米娅累了。再听。",
+            "lines": [
+              "Mia is tired.",
+              "Mia is *not* tired."
+            ]
+          },
+          {
+            "id": "c3",
+            "at": 12.136,
+            "caption": "",
+            "lines": [
+              "Mia is tired.",
+              "Mia is *not* tired."
+            ]
+          },
+          {
+            "id": "c4",
+            "at": 14.969,
+            "caption": "米娅不累。看，is 留在原处，后面多了 not。先找原句的动词。这里有 is，就把 not 放在它后面。",
+            "lines": [
+              "Mia is tired.",
+              "Mia is *not* tired."
+            ]
+          },
+          {
+            "id": "c5",
+            "at": 27.377,
+            "caption": "am 和 are 也一样。",
+            "lines": [
+              "I am ready."
+            ]
+          },
+          {
+            "id": "c6",
+            "at": 29.711,
+            "caption": "",
+            "lines": [
+              "I am ready."
+            ]
+          },
+          {
+            "id": "c7",
+            "at": 31.922,
+            "caption": "",
+            "lines": [
+              "I am ready.",
+              "I am *not* ready."
+            ]
+          },
+          {
+            "id": "c8",
+            "at": 34.134,
+            "caption": "我准备好了。我还没准备好。",
+            "lines": [
+              "I am ready.",
+              "I am *not* ready."
+            ]
+          },
+          {
+            "id": "c9",
+            "at": 38.51,
+            "caption": "",
+            "lines": [
+              "They are busy."
+            ]
+          },
+          {
+            "id": "c10",
+            "at": 41.094,
+            "caption": "",
+            "lines": [
+              "They are busy.",
+              "They are *not* busy."
+            ]
+          },
+          {
+            "id": "c11",
+            "at": 43.918,
+            "caption": "他们很忙。他们不忙。原来的 am、is、are 没有换掉。",
+            "lines": [
+              "They are busy.",
+              "They are *not* busy."
+            ]
+          },
+          {
+            "id": "c12",
+            "at": 52.246,
+            "caption": "现在你来。at home 是在家。要说利奥不在家，请选改好的句子。",
+            "lines": [
+              "Leo is at home."
+            ]
+          },
+          {
+            "id": "c13",
+            "at": 60.034,
+            "caption": "",
+            "lines": [
+              "Leo is *not* at home."
+            ]
+          },
+          {
+            "id": "c14",
+            "at": 63.41,
+            "caption": "利奥不在家。保留 is，再放 not。",
+            "lines": [
+              "Leo is *not* at home."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "利奥不在家",
+            "review": 1.35,
+            "openAt": 52.246,
+            "at": 58.784,
+            "resume": 59.884
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          6.468,
+          9.562,
+          12.136,
+          14.969,
+          27.377,
+          29.711,
+          31.922,
+          34.134,
+          38.51,
+          41.094,
+          43.918,
+          52.246,
+          60.034,
+          63.41
+        ]
+      },
+      {
+        "file": "/grammar/first/Q05/chapter-2.mp3",
+        "seconds": 50.914,
+        "cues": [
+          {
+            "id": "c0",
+            "at": 0.75,
+            "caption": "换一句，我们喜欢茶。",
+            "lines": [
+              "We like tea."
+            ]
+          },
+          {
+            "id": "c1",
+            "at": 3.564,
+            "caption": "",
+            "lines": [
+              "We like tea."
+            ]
+          },
+          {
+            "id": "c2",
+            "at": 5.857,
+            "caption": "这里表示喜欢的是 like，没有 am、is、are。这类句子要说不喜欢，请 do 来帮忙。",
+            "lines": [
+              "We *like* tea."
+            ]
+          },
+          {
+            "id": "c3",
+            "at": 13.855,
+            "caption": "把 do not 一起放到 like 前面。",
+            "lines": [
+              "We like tea.",
+              "We *do not* like tea."
+            ]
+          },
+          {
+            "id": "c4",
+            "at": 16.982,
+            "caption": "",
+            "lines": [
+              "We like tea.",
+              "We *do not* like tea."
+            ]
+          },
+          {
+            "id": "c5",
+            "at": 19.729,
+            "caption": "我们不喜欢茶。like 还是原形。",
+            "lines": [
+              "We like tea.",
+              "We *do not* like tea."
+            ]
+          },
+          {
+            "id": "c6",
+            "at": 25.993,
+            "caption": "主语是 I、you、we、they，或者能换成 they 的复数主语，这里都用 do not。",
+            "lines": [
+              "I  ·  you  ·  we  ·  they",
+              "do not + 原形"
+            ]
+          },
+          {
+            "id": "c7",
+            "at": 35.119,
+            "caption": "drink coffee 是喝咖啡。要说你不喝咖啡，请选合适的词。",
+            "lines": [
+              "You ___ drink coffee."
+            ]
+          },
+          {
+            "id": "c8",
+            "at": 41.467,
+            "caption": "",
+            "lines": [
+              "You *do not* drink coffee."
+            ]
+          },
+          {
+            "id": "c9",
+            "at": 44.746,
+            "caption": "你不喝咖啡。you 和 do not 搭配。",
+            "lines": [
+              "You *do not* drink coffee."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "你不喝咖啡",
+            "review": 0.75,
+            "openAt": 35.119,
+            "at": 40.217,
+            "resume": 41.317
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          3.564,
+          5.857,
+          13.855,
+          16.982,
+          19.729,
+          25.993,
+          35.119,
+          41.467,
+          44.746
+        ]
+      },
+      {
+        "file": "/grammar/first/Q05/chapter-3.mp3",
+        "seconds": 61.659,
+        "cues": [
+          {
+            "id": "c0",
+            "at": 0.75,
+            "caption": "现在换成米娅。",
+            "lines": [
+              "Mia likes tea."
+            ]
+          },
+          {
+            "id": "c1",
+            "at": 2.916,
+            "caption": "",
+            "lines": [
+              "Mia likes tea."
+            ]
+          },
+          {
+            "id": "c2",
+            "at": 5.208,
+            "caption": "米娅喜欢茶。原句用的是 likes。Mia 可以换成 she，这次请 does 来帮忙。",
+            "lines": [
+              "Mia *likes* tea."
+            ]
+          },
+          {
+            "id": "c3",
+            "at": 12.894,
+            "caption": "表示三单的变化已经在 does 上。后面的 likes 就要变回原形 like。",
+            "lines": [
+              "Mia likes tea.",
+              "Mia *does not like* tea."
+            ]
+          },
+          {
+            "id": "c4",
+            "at": 19.14,
+            "caption": "",
+            "lines": [
+              "Mia likes tea.",
+              "Mia *does not like* tea."
+            ]
+          },
+          {
+            "id": "c5",
+            "at": 22.154,
+            "caption": "米娅不喜欢茶。he、she、it，还有能换成它们的主语，都这样处理。先选 does not，再看后面是不是原形。",
+            "lines": [
+              "Mia likes tea.",
+              "Mia *does not like* tea."
+            ]
+          },
+          {
+            "id": "c6",
+            "at": 37.002,
+            "caption": "换成利奥，听听他怎么去上学。",
+            "lines": [
+              "Leo walks to school."
+            ]
+          },
+          {
+            "id": "c7",
+            "at": 40.536,
+            "caption": "",
+            "lines": [
+              "Leo walks to school."
+            ]
+          },
+          {
+            "id": "c8",
+            "at": 43.093,
+            "caption": "利奥走路上学。改成不走路上学，先选帮忙的词。",
+            "lines": [
+              "Leo ___ ___ to school."
+            ]
+          },
+          {
+            "id": "c9",
+            "at": 49.441,
+            "caption": "利奥用 does not。",
+            "lines": [
+              "Leo *does not* ___ to school."
+            ]
+          },
+          {
+            "id": "c10",
+            "at": 51.679,
+            "caption": "再选走路的形式。",
+            "lines": [
+              "Leo does not ___ to school."
+            ]
+          },
+          {
+            "id": "c11",
+            "at": 54.907,
+            "caption": "",
+            "lines": [
+              "Leo does not *walk* to school."
+            ]
+          },
+          {
+            "id": "c12",
+            "at": 58.075,
+            "caption": "利奥不走路上学。",
+            "lines": [
+              "Leo does not *walk* to school."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "选帮手",
+            "review": 0.75,
+            "openAt": 43.093,
+            "at": 48.191,
+            "resume": 49.291000000000004
+          },
+          {
+            "step": 4,
+            "label": "选原形",
+            "review": 0.75,
+            "openAt": 51.679,
+            "at": 53.657,
+            "resume": 54.757
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          2.916,
+          5.208,
+          12.894,
+          19.14,
+          22.154,
+          37.002,
+          40.536,
+          43.093,
+          49.441,
+          51.679,
+          54.907,
+          58.075
+        ]
+      },
+      {
+        "file": "/grammar/first/Q05/chapter-4.mp3",
+        "seconds": 79.558,
+        "cues": [
+          {
+            "id": "c0",
+            "at": 0.75,
+            "caption": "有的动词要恢复的不只是一个 s。",
+            "lines": [
+              "She studies English."
+            ]
+          },
+          {
+            "id": "c1",
+            "at": 4.284,
+            "caption": "",
+            "lines": [
+              "She studies English."
+            ]
+          },
+          {
+            "id": "c2",
+            "at": 6.584,
+            "caption": "她学英语。再听否定句。",
+            "lines": [
+              "She studies English.",
+              "She does not *study* English."
+            ]
+          },
+          {
+            "id": "c3",
+            "at": 9.71,
+            "caption": "",
+            "lines": [
+              "She studies English.",
+              "She does not *study* English."
+            ]
+          },
+          {
+            "id": "c4",
+            "at": 12.875,
+            "caption": "她不学英语。studies 的原形是 study。",
+            "lines": [
+              "She studies English.",
+              "She does not *study* English."
+            ]
+          },
+          {
+            "id": "c5",
+            "at": 19.379,
+            "caption": "再看表示拥有的 have。",
+            "lines": [
+              "He has a bike."
+            ]
+          },
+          {
+            "id": "c6",
+            "at": 21.857,
+            "caption": "",
+            "lines": [
+              "He has a bike."
+            ]
+          },
+          {
+            "id": "c7",
+            "at": 24.769,
+            "caption": "他有一辆自行车。",
+            "lines": [
+              "He has a bike.",
+              "He does not *have* a bike."
+            ]
+          },
+          {
+            "id": "c8",
+            "at": 27.103,
+            "caption": "",
+            "lines": [
+              "He has a bike.",
+              "He does not *have* a bike."
+            ]
+          },
+          {
+            "id": "c9",
+            "at": 29.478,
+            "caption": "他没有自行车。has 要回到 have。所以要找原形，不能只把最后一个字母擦掉。",
+            "lines": [
+              "He has a bike.",
+              "He does not *have* a bike."
+            ]
+          },
+          {
+            "id": "c10",
+            "at": 40.246,
+            "caption": "要说米娅不学法语，请先选帮忙的词。",
+            "lines": [
+              "Mia studies French."
+            ]
+          },
+          {
+            "id": "c11",
+            "at": 45.322,
+            "caption": "已经有了 does not。",
+            "lines": [
+              "Mia studies French.",
+              "Mia does not ___ French."
+            ]
+          },
+          {
+            "id": "c12",
+            "at": 47.728,
+            "caption": "请选后面的动词。",
+            "lines": [
+              "Mia studies French."
+            ]
+          },
+          {
+            "id": "c13",
+            "at": 50.812,
+            "caption": "",
+            "lines": [
+              "Mia studies French.",
+              "Mia does not *study* French."
+            ]
+          },
+          {
+            "id": "c14",
+            "at": 54.43,
+            "caption": "再试一句，米娅没有球。请先选帮手。",
+            "lines": [
+              "Mia has a ball."
+            ]
+          },
+          {
+            "id": "c15",
+            "at": 59.578,
+            "caption": "这次也用 does not。",
+            "lines": [
+              "Mia has a ball.",
+              "Mia does not ___ a ball."
+            ]
+          },
+          {
+            "id": "c16",
+            "at": 62.464,
+            "caption": "再找出 has 的原形。",
+            "lines": [
+              "Mia has a ball."
+            ]
+          },
+          {
+            "id": "c17",
+            "at": 66.1,
+            "caption": "",
+            "lines": [
+              "Mia has a ball.",
+              "Mia does not *have* a ball."
+            ]
+          },
+          {
+            "id": "c18",
+            "at": 68.582,
+            "caption": "如果是他们没有球呢？主语换成 they，用 do not，后面还是 have。",
+            "lines": [
+              "They have a ball.",
+              "They *do not have* a ball."
+            ]
+          },
+          {
+            "id": "c19",
+            "at": 74.996,
+            "caption": "",
+            "lines": [
+              "They have a ball.",
+              "They *do not have* a ball."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 5,
+            "label": "米娅不学法语",
+            "review": 0.75,
+            "openAt": 40.246,
+            "at": 44.072,
+            "resume": 45.172000000000004
+          },
+          {
+            "step": 6,
+            "label": "学法语 · 选原形",
+            "review": 0.75,
+            "openAt": 47.728,
+            "at": 49.562,
+            "resume": 50.662
+          },
+          {
+            "step": 7,
+            "label": "米娅没有球",
+            "review": 0.75,
+            "openAt": 54.43,
+            "at": 58.328,
+            "resume": 59.428000000000004
+          },
+          {
+            "step": 8,
+            "label": "有球 · 选原形",
+            "review": 0.75,
+            "openAt": 62.464,
+            "at": 64.85,
+            "resume": 65.94999999999999
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          4.284,
+          6.584,
+          9.71,
+          12.875,
+          19.379,
+          21.857,
+          24.769,
+          27.103,
+          29.478,
+          40.246,
+          45.322,
+          47.728,
+          50.812,
+          54.43,
+          59.578,
+          62.464,
+          66.1,
+          68.582,
+          74.996
+        ]
+      },
+      {
+        "file": "/grammar/first/Q05/chapter-5.mp3",
+        "seconds": 69.127,
+        "cues": [
+          {
+            "id": "c0",
+            "at": 0.75,
+            "caption": "最后对照一下。两句都说同一群人。",
+            "lines": [
+              "The boys are tired."
+            ]
+          },
+          {
+            "id": "c1",
+            "at": 4.596,
+            "caption": "",
+            "lines": [
+              "The boys are tired."
+            ]
+          },
+          {
+            "id": "c2",
+            "at": 6.978,
+            "caption": "男孩们累了。要说他们不累，请选词补全句子。",
+            "lines": [
+              "The boys ___ tired."
+            ]
+          },
+          {
+            "id": "c3",
+            "at": 13.014,
+            "caption": "",
+            "lines": [
+              "The boys *are not* tired."
+            ]
+          },
+          {
+            "id": "c4",
+            "at": 15.921,
+            "caption": "",
+            "lines": [
+              "The boys play tennis."
+            ]
+          },
+          {
+            "id": "c5",
+            "at": 18.476,
+            "caption": "男孩们打网球。要说他们不打网球，请再选一次。",
+            "lines": [
+              "The boys ___ play tennis."
+            ]
+          },
+          {
+            "id": "c6",
+            "at": 24.992,
+            "caption": "",
+            "lines": [
+              "The boys are not tired.",
+              "The boys *do not* play tennis."
+            ]
+          },
+          {
+            "id": "c7",
+            "at": 28.158,
+            "caption": "男孩们不累。男孩们不打网球。主语相同，原来的动词不同，改法也不同。",
+            "lines": [
+              "The boys are not tired.",
+              "The boys *do not* play tennis."
+            ]
+          },
+          {
+            "id": "c8",
+            "at": 38.854,
+            "caption": "平常说话时，还会听到短一点的形式。",
+            "lines": [
+              "They aren’t busy."
+            ]
+          },
+          {
+            "id": "c9",
+            "at": 43.348,
+            "caption": "",
+            "lines": [
+              "They aren’t busy."
+            ]
+          },
+          {
+            "id": "c10",
+            "at": 45.457,
+            "caption": "aren’t 就是 are not。",
+            "lines": [
+              "aren’t → are not",
+              "Mia isn’t tired."
+            ]
+          },
+          {
+            "id": "c11",
+            "at": 48.343,
+            "caption": "",
+            "lines": [
+              "aren’t → are not",
+              "Mia isn’t tired."
+            ]
+          },
+          {
+            "id": "c12",
+            "at": 51.357,
+            "caption": "isn’t 就是 is not。",
+            "lines": [
+              "aren’t → are not",
+              "isn’t → is not"
+            ]
+          },
+          {
+            "id": "c13",
+            "at": 56.493,
+            "caption": "",
+            "lines": [
+              "We don’t like tea."
+            ]
+          },
+          {
+            "id": "c14",
+            "at": 58.705,
+            "caption": "",
+            "lines": [
+              "We don’t like tea.",
+              "Mia doesn’t like tea."
+            ]
+          },
+          {
+            "id": "c15",
+            "at": 61.719,
+            "caption": "今天做题用完整形式，好看清每一步。",
+            "lines": [
+              "don’t → do not",
+              "doesn’t → does not"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 9,
+            "label": "说状态",
+            "review": 0.75,
+            "openAt": 6.978,
+            "at": 11.764,
+            "resume": 12.863999999999999
+          },
+          {
+            "step": 10,
+            "label": "说动作",
+            "review": 0.75,
+            "openAt": 18.476,
+            "at": 23.742,
+            "resume": 24.842000000000002
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          4.596,
+          6.978,
+          13.014,
+          15.921,
+          18.476,
+          24.992,
+          28.158,
+          38.854,
+          43.348,
+          45.457,
+          48.343,
+          51.357,
+          56.493,
+          58.705,
+          61.719
+        ]
+      },
+      {
+        "file": "/grammar/first/Q05/chapter-6.mp3",
+        "seconds": 48.627,
+        "cues": [
+          {
+            "id": "c0",
+            "at": 0.75,
+            "caption": "在心里改两句。米娅累了，怎么改成不累？",
+            "lines": [
+              "Mia is tired."
+            ]
+          },
+          {
+            "id": "c1",
+            "at": 5.724,
+            "caption": "",
+            "lines": [
+              "Mia is tired."
+            ]
+          },
+          {
+            "id": "c2",
+            "at": 12.818,
+            "caption": "",
+            "lines": [
+              "Mia is *not* tired."
+            ]
+          },
+          {
+            "id": "c3",
+            "at": 15.651,
+            "caption": "米娅喜欢茶，怎么改成不喜欢？",
+            "lines": [
+              "Mia is not tired.",
+              "Mia likes tea."
+            ]
+          },
+          {
+            "id": "c4",
+            "at": 19.017,
+            "caption": "",
+            "lines": [
+              "Mia is not tired.",
+              "Mia likes tea."
+            ]
+          },
+          {
+            "id": "c5",
+            "at": 25.309,
+            "caption": "",
+            "lines": [
+              "Mia is *not* tired.",
+              "Mia *does not like* tea."
+            ]
+          },
+          {
+            "id": "c6",
+            "at": 28.323,
+            "caption": "先看原句的动词。am、is、are 后面加 not。遇到今天学的实义动词，就看主语选 do not 或 does not，后面用原形。下一课要问问题，还会用到这些帮手。",
+            "lines": [
+              "Mia is *not* tired.",
+              "Mia *does not like* tea.",
+              "We *do not like* tea."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          5.724,
+          12.818,
+          15.651,
+          19.017,
+          25.309,
+          28.323
+        ]
+      }
+    ]
+  }
+}

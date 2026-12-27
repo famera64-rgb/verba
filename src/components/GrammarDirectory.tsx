@@ -7,6 +7,10 @@ import type { CourseRow } from "@/lib/grammar/engine";
 import type { Point } from "@/lib/grammar/outline";
 import { unitId } from "@/lib/grammar/relative";
 import { tenseId } from "@/lib/grammar/tense";
+import { questionsId } from "@/lib/grammar/questions";
+import { subjectId } from "@/lib/grammar/subject";
+import { firstUnits } from "@/lib/grammar/first";
+import { classrooms } from "./grammarClassrooms";
 import s from "./GrammarDirectory.module.css";
 
 const common=["说出一句话","把意思说清楚","看清句子关系","读出隐含条件","连起来读"];
@@ -42,8 +46,15 @@ export default function GrammarDirectory({rows,points,load,busy,retry,title,stat
   const stages=exam?exams:common;
   const courses=new Map(rows.map(r=>[r.id,r]));
   const classroom=courses.get(unitId);
+  const questions=courses.get(questionsId);
+  const subject=courses.get(subjectId);
+  for(const row of rows){
+    const point=classrooms.get(row.id)?.point;
+    if(point)courses.set(point,row);
+  }
+  const nextBasic=[...firstUnits,"Q06"].map(id=>courses.get(id)).find(row=>row?.status==="未开始");
   const lead=rows.filter(r=>r.status==="学习中"&&(!exam||r.id===unitId||points.some(p=>p.id===r.id&&p.priority)))
-    .sort((a,b)=>b.updated-a.updated)[0]??classroom;
+    .sort((a,b)=>b.updated-a.updated)[0]??(!exam?nextBasic:undefined)??classroom;
   const other=!exam&&lead?.id===unitId?courses.get(tenseId):classroom;
   const search=query.trim().toLowerCase();
   const list=(exam?points.filter(p=>p.priority).sort((a,b)=>a.priority-b.priority):points)
@@ -69,7 +80,11 @@ export default function GrammarDirectory({rows,points,load,busy,retry,title,stat
           <div className={s.entries}><button disabled={busy} className="btn btn-accent" onClick={()=>load(lead.id)}>
             {lead.status==="未开始"?"进入课堂":lead.status==="学习中"?"继续学习":"查看回顾"}<ArrowRight size={16}/></button>
           {other&&other.id!==lead.id&&<button className="btn btn-ghost" disabled={busy} onClick={()=>load(other.id)}>
-            {other.title}<ChevronRight size={15}/></button>}</div>
+            {other.title}<ChevronRight size={15}/></button>}
+          {!exam&&questions&&lead.id!==questionsId&&<button className="btn btn-ghost" disabled={busy} onClick={()=>load(questions.id)}>
+            {questions.title}<ChevronRight size={15}/></button>}
+          {subject&&lead.id!==subject.id&&<button className="btn btn-ghost" disabled={busy} onClick={()=>load(subject.id)}>
+            {subject.title}<ChevronRight size={15}/></button>}</div>
           </div>
           {lead.id===unitId&&<div className={s.paper} aria-hidden="true" lang="en">
             The <span>woman</span> is a doctor.

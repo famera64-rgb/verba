@@ -44,7 +44,11 @@
   .duration span {transition:opacity .4s .45s}
   .depart {animation:appear .38s .75s both}
   .dot {animation:arrive .45s .3s backwards}
+  .events[data-books=true] .dot:nth-of-type(2) {animation-delay:.6s}
   .dot:last-child {animation-delay:1.12s}
+  .dialogue p {transition:opacity .35s}
+  .bracket {animation:appear .42s var(--ease-out-expo) both}
+  .recap section,.recap p {transition:opacity .32s ease,color .32s ease}
   @keyframes appear {from{opacity:0;translate:0 6px}}
   @keyframes arrive {from{opacity:0;translate:0 -6px}}
 }
@@ -58,4 +62,35 @@
   .axis span {font-size:12px}
   .timeline {padding-inline:25px}
   .lines {min-height:205px}
+}
+
+.structure {display:flex;flex-wrap:wrap;justify-content:center;gap:12px 32px;font:26px/1.4 var(--font-reading)}
+.structure small,.structure strong,.dialogue small,.recap small {display:block;font:15px/1.6 var(--font-ui);color:var(--muted)}
+.structure strong {flex-basis:100%;color:var(--green)}
+.forms {border-collapse:collapse;margin:20px auto;width:min(100%,460px)}
+.forms th {font:15px var(--font-ui);color:var(--muted)}
+.forms td {font:25px var(--font-reading);padding:8px 4px}
+.forms tr:last-child,.dialogue b[data-lit=true],.recap section[data-lit=true] strong {color:var(--green)}
+.dialogue,.recap {margin:20px auto;display:grid;gap:16px}
+.dialogue p {font:clamp(21px,2.3vw,30px)/1.45 var(--font-reading)}
+.dialogue b {font-weight:inherit}
+.recap {gap:clamp(10px,2vh,18px);margin:14px auto 0}
+.recap [aria-hidden=true] {visibility:hidden;opacity:0}
+.recap[data-complete=false] section[data-lit=false] {color:var(--muted)}
+.recap section[data-lit=true] b,.recap[data-complete=true] b {color:var(--green)}
+.dialogue[data-isolate=true] p:not(:last-child) {opacity:.3}
+.events[data-books=true] .dot:first-of-type {top:15px}
+.events[data-books=true] .dot:first-of-type::before {top:-14px}
+
+.recap p {font:clamp(18px,1.7vw,23px)/1.4 var(--font-reading);text-wrap:balance}
+.recap strong {display:block;font:550 clamp(15px,1.3vw,18px)/1.6 var(--font-ui)}
+@media(max-width:560px) {
+  .timeline[data-end=true] .axis .dot {font-size:11px}
+  .axis .start {transform:translateX(-35%)}
+  .start::before {left:35%}
+  .events .dot:first-of-type {top:-36px}
+  .events .dot:first-of-type::before {top:37px}
+  .axis .bracket span {top:-40px}
+  .timeline {padding-top:62px}
+  .recap {gap:14px}
 }

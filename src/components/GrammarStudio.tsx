@@ -8,8 +8,7 @@ import s from "./GrammarStudio.module.css";
 import GrammarDirectory,{initialDirectory} from "./GrammarDirectory";
 import type { Point } from "@/lib/grammar/outline";
 import ClauseClass from "./ClauseClass";
-import { unitId } from "@/lib/grammar/relative";
-import { tenseId } from "@/lib/grammar/tense";
+import { classrooms } from "./grammarClassrooms";
 
 const url="/api/grammar/course";
 
@@ -55,7 +54,7 @@ export default function GrammarStudio({accent}:{accent:"en-US"|"en-GB"}){
         const recent=body.rows.filter((r:CourseRow)=>r.status==="学习中")
           .sort((a:CourseRow,b:CourseRow)=>b.updated-a.updated)[0];
         if(signal&&recent){
-          const chapter=recent.id===unitId?14:body.points.find((p:Point)=>p.id===recent.id)?.chapter;
+          const chapter=classrooms.get(recent.id)?.chapter??body.points.find((p:Point)=>p.id===recent.id)?.chapter;
           if(chapter)setDirectory({...initialDirectory,chapter,stage:[4,10,19,22,24].findIndex(n=>chapter<=n)});
         }
         setLesson(null);
@@ -109,7 +108,12 @@ export default function GrammarStudio({accent}:{accent:"en-US"|"en-GB"}){
 
   if(!lesson||!row)return <GrammarDirectory title={title} rows={rows} points={points} load={load} retry={retry} busy={busy} state={directory} change={setDirectory}/>;
 
-  if(lesson.id===unitId||lesson.id===tenseId)return <ClauseClass key={lesson.id} accent={accent} lesson={lesson} send={send} exit={()=>load()} retry={retry} busy={busy}/>;
+  const course=classrooms.get(lesson.id);
+  if(!course&&row.unit==="互动课堂")return <div role="alert" className={s.notice}>
+    这节课的互动配置暂时不可用。
+    <button className="btn btn-secondary" onClick={()=>load()}>返回目录</button>
+  </div>;
+  if(course)return <ClauseClass course={course} key={lesson.id} accent={accent} lesson={lesson} send={send} exit={()=>load()} retry={retry} busy={busy}/>;
   const done=lesson.step>=lesson.total;
   return <section className={s.page} aria-busy={busy}>
     <div className={s.bar}>

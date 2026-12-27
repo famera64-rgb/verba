@@ -1,0 +1,739 @@
+[
+  {
+    "file": "/grammar/subject/chapter-1.mp3",
+    "seconds": 40.872,
+    "cues": [
+      {
+        "id": "start",
+        "at": 1.4,
+        "caption": "今天，我们从一个男孩说起。听听他在做什么。",
+        "lines": [
+          "boy · 男孩"
+        ]
+      },
+      {
+        "id": "boy",
+        "at": 5.988,
+        "caption": "那个男孩正在看书。",
+        "lines": [
+          "The boy is reading."
+        ]
+      },
+      {
+        "id": "who",
+        "at": 9.147,
+        "caption": "谁在看书？是那个男孩。",
+        "lines": [
+          "The boy is reading."
+        ]
+      },
+      {
+        "id": "subject",
+        "at": 12.549,
+        "caption": "这句话说的是这个男孩。这里的这两个词，合起来就是句子的主语。",
+        "lines": [
+          "[The boy] is reading.",
+          "The boy · 主语"
+        ]
+      },
+      {
+        "id": "add",
+        "at": 20.762,
+        "caption": "现在，多说一点。看看句子里多了什么。",
+        "lines": [
+          "The boy is reading."
+        ]
+      },
+      {
+        "id": "window",
+        "at": 24.902,
+        "caption": "靠窗的那个男孩正在看书。",
+        "lines": [
+          "The boy is reading.",
+          "The boy by the window is reading."
+        ]
+      },
+      {
+        "id": "place",
+        "at": 28.414,
+        "caption": "多出来的这几个词，意思是在窗边。",
+        "lines": [
+          "The boy is reading.",
+          "The boy ~by the window~ is reading.",
+          "by the window · 在窗边"
+        ]
+      },
+      {
+        "id": "wonder",
+        "at": 33.619,
+        "caption": "男孩还是那个男孩。句子变长了，主语也跟着变长了吗？我们一起来看看。",
+        "lines": [
+          "The boy is reading.",
+          "The boy by the window is reading."
+        ]
+      }
+    ]
+  },
+  {
+    "file": "/grammar/subject/chapter-2.mp3",
+    "seconds": 110.654,
+    "cues": [
+      {
+        "id": "room",
+        "at": 0.8,
+        "caption": "想象一下，教室里有几个男孩。一个在门口，一个在窗边。",
+        "lines": [
+          "男孩　·　门口",
+          "男孩　·　窗边"
+        ]
+      },
+      {
+        "id": "which",
+        "at": 6.349,
+        "caption": "我只说那个男孩，你可能不知道我指的是哪一个。",
+        "lines": [
+          "The boy",
+          "那个男孩"
+        ]
+      },
+      {
+        "id": "detail",
+        "at": 10.655,
+        "caption": "加上这一部分，就知道我指的是靠窗的那个男孩。",
+        "lines": [
+          "The boy ~by the window~",
+          "靠窗的那个男孩"
+        ]
+      },
+      {
+        "id": "whole",
+        "at": 15.877,
+        "caption": "所以在这句话里，从开头一直到 window，这一整组词一起作主语。我们把它叫作完整主语。",
+        "lines": [
+          "[The boy by the window] is reading.",
+          "完整主语 · 靠窗的那个男孩"
+        ]
+      },
+      {
+        "id": "article",
+        "at": 25.563,
+        "caption": "注意看开头的第一个词。这里，the boy 两个词合起来，表示那个男孩。圈完整主语的时候，开头这个词也要一起圈进去。",
+        "lines": [
+          "[~The~ boy by the window] is reading.",
+          "The boy · 那个男孩"
+        ]
+      },
+      {
+        "id": "nouns",
+        "at": 37.522,
+        "caption": "再看这组词。表示人或事物名称的词，叫名词。这里就有两个名词。",
+        "lines": [
+          "[The ~boy~ by the ~window~] is reading."
+        ]
+      },
+      {
+        "id": "names",
+        "at": 44.241,
+        "caption": "boy 是男孩，window 是窗户。",
+        "lines": [
+          "[The ~boy~ by the ~window~] is reading.",
+          "boy · 男孩　　 window · 窗户"
+        ]
+      },
+      {
+        "id": "head",
+        "at": 47.801,
+        "caption": "正在看书的当然是男孩。窗户只是在帮我们认出，是哪一个男孩。",
+        "lines": [
+          "[The *boy* by the window] is reading."
+        ]
+      },
+      {
+        "id": "headName",
+        "at": 54.091,
+        "caption": "这一整组词指的是男孩，所以核心的名词是 boy。我们叫它中心词。",
+        "lines": [
+          "[The *boy* by the window] is reading.",
+          "中心词 · boy"
+        ]
+      },
+      {
+        "id": "fold",
+        "at": 61.286,
+        "caption": "我们暂时把说明位置的部分收起来，看看还剩下什么。",
+        "lines": [
+          "The boy ~by the window~ is reading."
+        ]
+      },
+      {
+        "id": "short",
+        "at": 66.012,
+        "caption": "仍然是男孩在看书。可是，光看这句，就不知道他在窗边了。",
+        "lines": [
+          "The boy {by the window} is reading."
+        ]
+      },
+      {
+        "id": "restore",
+        "at": 73.118,
+        "caption": "把它放回去。刚才收起来的词，在原句里仍然属于主语。",
+        "lines": [
+          "[The boy by the window] is reading."
+        ]
+      },
+      {
+        "id": "both",
+        "at": 79.073,
+        "caption": "找完整主语，找的是这一整组词。找中心词，只找里面最核心的名词。",
+        "lines": [
+          "[The *boy* by the window] is reading.",
+          "完整主语 · The boy by the window",
+          "中心词 · boy"
+        ]
+      },
+      {
+        "id": "small",
+        "at": 88.051,
+        "caption": "靠窗的那个小男孩正在看书。",
+        "lines": [
+          "The small boy by the window is reading."
+        ]
+      },
+      {
+        "id": "smallHead",
+        "at": 92.365,
+        "caption": "small 表示小。加了这个词，想一想，中心词会跟着变吗？",
+        "lines": [
+          "The small boy by the window is reading.",
+          "small · 小的"
+        ]
+      },
+      {
+        "id": "still",
+        "at": 100.405,
+        "caption": "还是 boy。前面的 small 说明男孩的个头，后面的几个词说明他的位置。它们都在完整主语里。",
+        "lines": [
+          "[The small *boy* by the window] is reading."
+        ]
+      }
+    ]
+  },
+  {
+    "file": "/grammar/subject/chapter-3.mp3",
+    "seconds": 116.762,
+    "cues": [
+      {
+        "id": "cat",
+        "at": 0.8,
+        "caption": "椅子下面的那只猫正在睡觉。",
+        "lines": [
+          "The cat under the chair is sleeping."
+        ]
+      },
+      {
+        "id": "model",
+        "at": 4.764,
+        "caption": "椅子下面的那只猫正在睡觉。来，跟着老师一步一步找。",
+        "lines": [
+          "The cat under the chair is sleeping.",
+          "under the chair · 在椅子下面"
+        ]
+      },
+      {
+        "id": "catWho",
+        "at": 10.098,
+        "caption": "我先想，什么正在睡觉？是一只猫。",
+        "lines": [
+          "The *cat* under the chair is sleeping."
+        ]
+      },
+      {
+        "id": "catWhich",
+        "at": 14.31,
+        "caption": "是哪一只呢？是椅子下面的那只。这里还在说明是哪只猫。",
+        "lines": [
+          "The cat ~under the chair~ is sleeping."
+        ]
+      },
+      {
+        "id": "catAction",
+        "at": 20.7,
+        "caption": "接着往后读。这两个词合起来，表示正在睡觉。到这里，才开始讲它正在做什么。",
+        "lines": [
+          "The cat under the chair ~is sleeping~.",
+          "is sleeping · 正在睡觉"
+        ]
+      },
+      {
+        "id": "catEnd",
+        "at": 28.883,
+        "caption": "所以，完整主语从第一个词开始，到 chair 结束。",
+        "lines": [
+          "[The cat under the chair] is sleeping."
+        ]
+      },
+      {
+        "id": "catHead",
+        "at": 34.668,
+        "caption": "再从里面找中心词。说的是猫，中心词就是 cat。",
+        "lines": [
+          "[The *cat* under the chair] is sleeping."
+        ]
+      },
+      {
+        "id": "noBe",
+        "at": 41.283,
+        "caption": "如果句子里没有 is 呢？再听一句，还是刚才靠窗的男孩。",
+        "lines": [
+          "The boy by the window is reading."
+        ]
+      },
+      {
+        "id": "music",
+        "at": 47.336,
+        "caption": "靠窗的那个男孩喜欢音乐。",
+        "lines": [
+          "The boy by the window likes music."
+        ]
+      },
+      {
+        "id": "likes",
+        "at": 50.944,
+        "caption": "谁喜欢音乐？是男孩。哪一个男孩？是靠窗的那个男孩。",
+        "lines": [
+          "The boy ~by the window~ likes music."
+        ]
+      },
+      {
+        "id": "musicEnd",
+        "at": 56.789,
+        "caption": "读到 likes music，才开始说他喜欢什么。所以，主语到 window 结束。",
+        "lines": [
+          "[The boy by the window] ~likes music~.",
+          "likes music · 喜欢音乐"
+        ]
+      },
+      {
+        "id": "sameHead",
+        "at": 63.985,
+        "caption": "你看，没有 is 也能找到完整主语。说的是男孩，中心词还是 boy。",
+        "lines": [
+          "[The *boy* by the window] likes music."
+        ]
+      },
+      {
+        "id": "operate",
+        "at": 71.471,
+        "caption": "再看小猫这句。看老师怎么圈出完整主语。我先点主语的第一个词。",
+        "lines": [
+          "~The~ cat under the chair is sleeping."
+        ]
+      },
+      {
+        "id": "endpoint",
+        "at": 78.105,
+        "caption": "再点这组词的末尾，chair。",
+        "lines": [
+          "~The~ cat under the ~chair~ is sleeping."
+        ]
+      },
+      {
+        "id": "select",
+        "at": 81.434,
+        "caption": "两个词之间的部分，也会一起选中。",
+        "lines": [
+          "[The cat under the chair] is sleeping."
+        ]
+      },
+      {
+        "id": "dog",
+        "at": 85.771,
+        "caption": "门边的那只狗正在睡觉。",
+        "lines": [
+          "The dog by the door is sleeping."
+        ]
+      },
+      {
+        "id": "door",
+        "at": 89.542,
+        "caption": "门边的那只狗正在睡觉。",
+        "lines": [
+          "The dog by the door is sleeping.",
+          "by the door · 在门边"
+        ]
+      },
+      {
+        "id": "pickDog",
+        "at": 92.153,
+        "caption": "请圈出完整主语。先点第一个词，再点最后一个词。",
+        "lines": [
+          "The dog by the door is sleeping."
+        ]
+      },
+      {
+        "id": "dogRange",
+        "at": 98.865,
+        "caption": "从开头到 door，这一整组词都在说门边的那只狗。",
+        "lines": [
+          "[The dog by the door] is sleeping."
+        ]
+      },
+      {
+        "id": "pickHead",
+        "at": 104.92,
+        "caption": "现在，请在刚才圈出的范围里，点一下中心词。",
+        "lines": [
+          "[The dog by the door] is sleeping."
+        ]
+      },
+      {
+        "id": "dogHead",
+        "at": 110.545,
+        "caption": "中心词是 dog。门是用来说明位置的，睡觉的是狗。",
+        "lines": [
+          "[The *dog* by the door] is sleeping."
+        ]
+      }
+    ]
+  },
+  {
+    "file": "/grammar/subject/chapter-4.mp3",
+    "seconds": 68.485,
+    "cues": [
+      {
+        "id": "blue",
+        "at": 0.8,
+        "caption": "书桌上的那本书是蓝色的。",
+        "lines": [
+          "The book on the desk is blue."
+        ]
+      },
+      {
+        "id": "desk",
+        "at": 4.226,
+        "caption": "书桌上的那本书是蓝色的。这里的这几个词，告诉我们是哪本书。",
+        "lines": [
+          "[The book ~on the desk~] is blue.",
+          "on the desk · 在书桌上"
+        ]
+      },
+      {
+        "id": "blueEnd",
+        "at": 11.151,
+        "caption": "所以，一直到 desk 都属于主语。后面才开始说它是什么颜色。",
+        "lines": [
+          "[The book on the desk] ~is blue~."
+        ]
+      },
+      {
+        "id": "location",
+        "at": 17.916,
+        "caption": "那本书在书桌上。",
+        "lines": [
+          "The book on the desk is blue.",
+          "The book is on the desk."
+        ]
+      },
+      {
+        "id": "compare",
+        "at": 20.889,
+        "caption": "这两句话里，都有表示在书桌上的这几个词。想一想，第二句里，它们还属于主语吗？",
+        "lines": [
+          "The book on the desk is blue.",
+          "The book is on the desk."
+        ]
+      },
+      {
+        "id": "first",
+        "at": 32.627,
+        "caption": "第一句，书桌上的那本书。这部分帮我们认出是哪本书。",
+        "lines": [
+          "[The book ~on the desk~] is blue.",
+          "The book is on the desk."
+        ]
+      },
+      {
+        "id": "second",
+        "at": 38.86,
+        "caption": "第二句，那本书在书桌上。说完那本书，就开始介绍它在哪里了。",
+        "lines": [
+          "[The book ~on the desk~] is blue.",
+          "[The book] is ~on the desk~."
+        ]
+      },
+      {
+        "id": "difference",
+        "at": 46.342,
+        "caption": "所以，第二句的完整主语只有开头两个词。",
+        "lines": [
+          "[The book on the desk] is blue.",
+          "[The book] is on the desk."
+        ]
+      },
+      {
+        "id": "bag",
+        "at": 52.339,
+        "caption": "那个包在椅子下面。",
+        "lines": [
+          "The bag is under the chair."
+        ]
+      },
+      {
+        "id": "where",
+        "at": 55.683,
+        "caption": "那个包在椅子下面。",
+        "lines": [
+          "The bag is under the chair."
+        ]
+      },
+      {
+        "id": "pickBag",
+        "at": 58.381,
+        "caption": "请在句子里圈出完整主语。",
+        "lines": [
+          "The bag is under the chair."
+        ]
+      },
+      {
+        "id": "bagRange",
+        "at": 62.605,
+        "caption": "主语到 bag 结束。后面是在说这个包在哪里。",
+        "lines": [
+          "[The bag] is under the chair."
+        ]
+      }
+    ]
+  },
+  {
+    "file": "/grammar/subject/chapter-5.mp3",
+    "seconds": 92.955,
+    "cues": [
+      {
+        "id": "key",
+        "at": 0.8,
+        "caption": "这些房间的钥匙不见了。",
+        "lines": [
+          "The key to these rooms is missing."
+        ]
+      },
+      {
+        "id": "lost",
+        "at": 5.295,
+        "caption": "这些房间的钥匙不见了。这里的 key 是钥匙，rooms 是房间。",
+        "lines": [
+          "The key to these rooms is missing.",
+          "key · 钥匙　 rooms · 房间",
+          "is missing · 不见了"
+        ]
+      },
+      {
+        "id": "state",
+        "at": 12.207,
+        "caption": "这次说的是一种情况。即使没有人做动作，我们也能找到主语。想一想，什么不见了？",
+        "lines": [
+          "The key to these rooms is missing."
+        ]
+      },
+      {
+        "id": "keyHead",
+        "at": 22.569,
+        "caption": "不见的是钥匙。后面这几个词，告诉我们它能开哪些房间。",
+        "lines": [
+          "The key ~to these rooms~ is missing."
+        ]
+      },
+      {
+        "id": "nearest",
+        "at": 28.872,
+        "caption": "所以，主语到 rooms 结束。虽然 rooms 离后面的 is 更近，中心词却是 key。",
+        "lines": [
+          "[The *key* to these rooms] is missing."
+        ]
+      },
+      {
+        "id": "walls",
+        "at": 37.742,
+        "caption": "墙壁的颜色是白色的。",
+        "lines": [
+          "The color of the walls is white."
+        ]
+      },
+      {
+        "id": "words",
+        "at": 41.249,
+        "caption": "墙壁的颜色是白色的。color 是颜色，of the walls 表示墙壁的。合起来，就是墙壁的颜色。",
+        "lines": [
+          "The color of the walls is white.",
+          "color · 颜色　 walls · 墙壁",
+          "of the walls · 墙壁的"
+        ]
+      },
+      {
+        "id": "pickWalls",
+        "at": 51.084,
+        "caption": "这次分两步。请先圈出完整主语。",
+        "lines": [
+          "The color of the walls is white."
+        ]
+      },
+      {
+        "id": "wallRange",
+        "at": 56.211,
+        "caption": "墙壁的颜色，这一整组词一起作主语。",
+        "lines": [
+          "[The color of the walls] is white."
+        ]
+      },
+      {
+        "id": "pickColor",
+        "at": 60.789,
+        "caption": "请在圈出的主语里，点一下中心词。",
+        "lines": [
+          "[The color of the walls] is white."
+        ]
+      },
+      {
+        "id": "color",
+        "at": 66.021,
+        "caption": "这里说的是墙壁的颜色，所以中心词是 color。",
+        "lines": [
+          "[The *color* of the walls] is white."
+        ]
+      },
+      {
+        "id": "ofDetail",
+        "at": 71.175,
+        "caption": "如果还拿不准，试着把表示墙壁的这几个词，暂时收起来。",
+        "lines": [
+          "The color ~of the walls~ is white."
+        ]
+      },
+      {
+        "id": "ofFold",
+        "at": 76.846,
+        "caption": "看，留下的是颜色。光看这句，就不知道是什么东西的颜色了。",
+        "lines": [
+          "The color {of the walls} is white."
+        ]
+      },
+      {
+        "id": "ofRestore",
+        "at": 83.815,
+        "caption": "把它放回去。墙壁的颜色，整个主语到 walls 结束，里面的中心词是 color。",
+        "lines": [
+          "[The *color* of the walls] is white."
+        ]
+      }
+    ]
+  },
+  {
+    "file": "/grammar/subject/chapter-6.mp3",
+    "seconds": 89.338,
+    "cues": [
+      {
+        "id": "recall",
+        "at": 0.8,
+        "caption": "最后，一起回想一下。这里不用点击，在心里想一想就好。",
+        "lines": [
+          "The cat under the chair is sleeping."
+        ]
+      },
+      {
+        "id": "end",
+        "at": 6.71,
+        "caption": "这句话的完整主语，到哪个词结束？",
+        "lines": [
+          "The cat under the chair is sleeping."
+        ]
+      },
+      {
+        "id": "chair",
+        "at": 13.407,
+        "caption": "到 chair 结束。椅子下面的那只猫，这一整组词都是主语。",
+        "lines": [
+          "[The cat under the chair] is sleeping."
+        ]
+      },
+      {
+        "id": "think",
+        "at": 19.94,
+        "caption": "那里面的中心词是哪一个呢？",
+        "lines": [
+          "[The cat under the chair] is sleeping."
+        ]
+      },
+      {
+        "id": "check",
+        "at": 25.108,
+        "caption": "是 cat。睡觉的是猫，椅子下面只是说明是哪一只猫。",
+        "lines": [
+          "[The *cat* under the chair] is sleeping."
+        ]
+      },
+      {
+        "id": "two",
+        "at": 31.422,
+        "caption": "再看看这两句。表示在书桌上的这几个词，在哪一句里属于主语呢？",
+        "lines": [
+          "The book on the desk is blue.",
+          "The book is on the desk."
+        ]
+      },
+      {
+        "id": "whichBook",
+        "at": 42.344,
+        "caption": "第一句。这里说明的是哪一本书。",
+        "lines": [
+          "[The book ~on the desk~] is blue.",
+          "The book is on the desk."
+        ]
+      },
+      {
+        "id": "whereBook",
+        "at": 47.777,
+        "caption": "第二句里，这几个词在告诉我们书在哪里。",
+        "lines": [
+          "[The book ~on the desk~] is blue.",
+          "[The book] is ~on the desk~."
+        ]
+      },
+      {
+        "id": "method",
+        "at": 54.432,
+        "caption": "读这样的句子，先想，说的是谁，或者是什么。比如，正在睡觉的是椅子下面的那只猫。",
+        "lines": [
+          "[The *cat* under the chair] is sleeping."
+        ]
+      },
+      {
+        "id": "summaryKey",
+        "at": 63.896,
+        "caption": "再看，哪些词也属于完整主语。这里说的是这些房间的钥匙。里面有两个名词，中心词是 key。",
+        "lines": [
+          "[The *cat* under the chair] is sleeping.",
+          "[The *key* to these rooms] is missing."
+        ]
+      },
+      {
+        "id": "last",
+        "at": 74.095,
+        "caption": "还要看，从哪里开始介绍它的动作或情况。这一句说完那本书，就开始讲它在哪里了。",
+        "lines": [
+          "[The *cat* under the chair] is sleeping.",
+          "[The *key* to these rooms] is missing.",
+          "[The *book*] is on the desk."
+        ]
+      },
+      {
+        "id": "practice",
+        "at": 84.113,
+        "caption": "接下来，换几个新的句子，试试你能不能自己找出来。",
+        "lines": [
+          "[The *cat* under the chair] is sleeping.",
+          "[The *key* to these rooms] is missing.",
+          "[The *book*] is on the desk."
+        ]
+      }
+    ]
+  }
+]

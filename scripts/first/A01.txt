@@ -1,0 +1,47 @@
+#谁在跑
+Dogs run.|想象一下，几只小狗跑过来。听一听，哪部分说的是小狗，哪部分说它们在做什么？
+=|@Dogs run.
+*Dogs* run.|小狗们跑。Dogs 是狗的名称。这样的词，我们叫名词。人和东西的名称也可以是名词。
+Dogs *run*.|run 说的是它们做什么。表示跑这个动作的词，是动词。|2
+Birds fly.|@Birds fly.
+?Birds fly./鸟儿飞翔。|鸟儿飞翔。请点出表示动物名称的名词。||fly 表示飞，谁在飞？|Birds|word|找名称
+*Birds* fly.|Birds 是鸟。fly 说鸟在做什么。|2
+!We read maps.|@We read maps.
+We *read* maps.|我们看地图。看绿色的词，它表示读，是这句话里的动词。
+We read *maps*.|maps 是地图的名称，虽然在后面，也是名词。
+We open boxes.|@We open boxes.
+?We open boxes./我们打开盒子。|我们打开盒子。请点出表示动作的动词。||我们对盒子做什么？|open|word|找动作
+We *open* boxes.|open 就是打开。判断词的作用，不能只数它排第几个。|2
+#喜欢也是动词吗
+I like tea.|如果我坐着不动，也能用动词吗？先听一句。
+=|@I like tea.
+I like *tea*.|我喜欢茶。tea 是茶的名称。
+I *like* tea.|like 说的是我对茶的感受，也是动词。动词还可以表示一种状态。|2
+We love cats.|@We love cats.
+?We love cats./我们喜爱猫。|我们喜爱猫。请点出表示感受的动词。||cats 是猫。哪个词说的是我们的感受？|love|word|找感受
+We *love* cats.|love 表示喜爱。没有看得见的动作，句子里也能有动词。|2
+#同一个词
+I have a watch.|看看手腕上的表。
+=|@I have a watch.
+I have *a watch*.|我有一块手表。a watch 是一件东西，这里的 watch 是名词。换一句听听。
+I have a watch./I watch birds.|@I watch birds.
+I have a watch./I *watch* birds.|我观察鸟儿。这里的 watch 跟在 I 后面，说我做什么，是动词。|3
+a watch → two watches|形式也能帮忙。听这个词组。
+=|@Two watches.
+a watch → two *watches*|两块手表。前面有 two，词尾也变了。这里仍然说的是物品。先读懂意思，再看前后的词和形式。|3
+We walk home.|@We walk home.
+?We walk home./我们步行回家。|我们步行回家。请选一选，walk 在这里是哪类词？||是在给东西起名，还是在说怎么回家？|动词|名词,动词|判断用法
+We *walk* home.|这里是步行这个动作。再听一个词组。
+We walk home./a walk|@A walk.
+We walk home./*a walk*|一次散步。这里给一次活动起了名字，walk 就是名词。
+We take a walk.|@We take a walk.
+We take a walk./We walk home.|@We walk home.
+=|我们去散步。我们步行回家。在心里找一找，哪一句的 walk 指一次散步？|5
+We take *a walk*./We *walk* home.|第一句。a walk 是一次散步。第二句，walk 说明怎么回家。同一个词，用法可以变。|4
+#一起回想
+喜欢，看不到动作。|回想一下，看不见动作，喜欢还能用动词表示吗？|3.5
+I like tea.|@I like tea.
+I *like* tea.|可以。like 就是表示感受的动词。再想想，下面两句里的 watch 有什么不同？
+I have a watch.|@I have a watch.
+I have a watch./I watch birds.|@I watch birds.|5
+I *like* tea./I have a *watch*./I *watch* birds.|在 a watch 里，它指手表。在 watch birds 里，它表示观察。做新题，先读懂句子，再看这个词在这里的作用。|5

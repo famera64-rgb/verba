@@ -1,0 +1,58 @@
+#米娅介绍自己
+I am Mia.|今天来认识米娅。先听她介绍自己。
+=|@I am Mia.
+I *am* Mia.|我是米娅。再听她说现在的感受。
+I am Mia./I am tired.|@I am tired.
+I *am* Mia./I *am* tired.|我累了。中文里没说“是”，这句英语里仍然要有 am。跟着我读一遍。
+I am tired.|@I am tired.|3
+You are tired.|现在我对米娅说，你累了。
+=|@You are tired.
+You *are* tired.|直接跟她说话，you 用 are。如果我转头告诉别人，她累了呢？
+You are tired./She is tired.|@She is tired.
+I *am* tired./You *are* tired./She *is* tired.|说到她，she 用 is。am、is、are 都是 be 这个动词在一般现在时里的形式。|4
+#我、你和她
+I am tired.|先想米娅介绍自己时，I 后面说的是什么。换成准备好了，英文是 ready。
+?I ___ ready./我准备好了。|请给 I 选一个搭档。||用 I 说自己，回想 I am tired.|am|is,am,are|说自己
+I *am* ready.|@I am ready.
+=|说自己，用 am。
+!I am ready./You ___ ready.|现在，对面只有米娅一个人。你想对她说，你准备好了。
+?You ___ ready./你准备好了。|请选合适的词。||是直接跟她说话，还是向别人说她？|are|am,are,is|当面说你
+You *are* ready.|@You are ready.
+=|即使只对一个人说，you 也用 are。对几个人说 you，一样用 are。|2
+He is ready.|@He is ready.
+He *is* ready.|他准备好了。说到一只小狗，也可以用 it。
+He is ready./It is ready.|@It is ready.
+He *is* ready./She *is* ready./It *is* ready.|它准备好了。说到他、她、它，都和 is 搭配。说身份的时候呢？|3
+?She ___ a teacher./她是位老师。|a teacher 是一位老师。请给这句“她是位老师”选一个词。||说她，想想 She is tired.|is|are,is,am|说身份
+She *is* a teacher.|@She is a teacher.
+=|说身份也一样。|2
+#换成名字
+We are ready.|把自己和米娅放在一起，说我们。
+=|@We are ready.
+=|我们准备好了。换成他们呢？
+We are ready./They are ready.|@They are ready.
+We *are* ready./They *are* ready.|他们准备好了。we 和 they 都用 are。
+?They ___ teachers./他们是老师。|请选一个词，补全“他们是老师”。||把 ready 换成 teachers，前面要变吗？|are|is,am,are|说他们
+They *are* teachers.|@They are teachers.
+!Mia is ready.|没有 she 或 they，也有办法。
+=|@Mia is ready.
+*Mia* is ready./She is ready.|米娅准备好了。Mia 可以换成 she，所以用 is。
+Mia is ready./Mia and Leo are ready.|@Mia and Leo are ready.
+*Mia* is ready./*Mia and Leo* are ready.|米娅和利奥都准备好了。两个人可以换成 they，所以用 are。|5
+The *boy* ___ happy.|先看一个男孩。他很开心。happy 是开心。
+?The boy ___ happy.|请给男孩选一个合适的词。||一个男孩可以换成 he。|is|am,is,are|一个男孩
+The boy *is* happy.|@The boy is happy.
+The boy is happy./The *boys* ___ happy.|现在换成几个男孩。他们都很开心。
+?The boys ___ happy.|换成几个男孩，请再选一次。||几个男孩可以换成 they。|are|am,is,are|几个男孩
+The boy *is* happy./The boys *are* happy.|@The boys are happy.
+=|先想在说谁，再选词。|3
+#一起回想
+I ___ ready.|在心里说一遍。说我，用哪一个？|3
+I *am* ready.|@I am ready.
+I am ready./You ___ ready.|当面说你呢？|3
+I am ready./You *are* ready.|@You are ready.
+I am ready./You are ready./She ___ ready.|说她呢？|3
+I am ready./You are ready./She *is* ready.|@She is ready.
+=|再想想，如果说的是米娅和利奥呢？|4
+I *am* ready./You *are* ready./She *is* ready./Mia and Leo *are* ready.|@Mia and Leo are ready.
+=|I 用 am。he、she、it 用 is。you、we、they 用 are。遇到名字，试着换成人称词，再选。|6

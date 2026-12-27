@@ -1,0 +1,18 @@
+.sheet {min-width:0;text-align:center;display:grid;gap:clamp(14px,2.5vh,26px);padding:16px 0}
+.tag,.legend {display:flex;align-items:center;justify-content:center;gap:14px;font:550 15px/1.6 var(--font-ui);color:var(--green)}
+.tag::before,.tag::after {content:"";height:1px;width:24px;background:#9fc3ae}
+.sheet p {font:clamp(23px,2.55vw,36px)/1.65 var(--font-reading);text-wrap:balance}
+.sheet p[lang=zh] {font:500 clamp(17px,1.7vw,23px)/1.6 var(--font-ui)}
+.sheet b {font-weight:650;color:var(--green)}
+.range {background:var(--accent-soft);box-shadow:0 2px 0 #83b599;border-radius:.14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.focus {text-decoration:underline solid #b77e37 .075em;text-underline-offset:.14em;text-decoration-skip-ink:none}
+.fold {display:none}
+.sheet[data-final=true] p {font-size:clamp(20px,2.1vw,30px)}
+.legend {color:var(--muted);gap:22px;font-size:14px}
+.legend span {padding:1px 7px}
+@media(prefers-reduced-motion:no-preference){
+  .sheet p {animation:appear .3s ease-out both}
+  .fold {display:inline-block;vertical-align:bottom;overflow:hidden;white-space:pre;animation:fold 1.4s ease-in-out both}
+  @keyframes appear {from{opacity:0}}
+  @keyframes fold {from{max-width:7em;opacity:.65} 40%{opacity:0} to{max-width:0;opacity:0}}
+}
