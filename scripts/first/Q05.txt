@@ -18,7 +18,8 @@ Leo is *not* at home.|@Leo is not at home.
 We like tea.|换一句，我们喜欢茶。
 =|@We like tea.
 We *like* tea.|这里表示喜欢的是 like，没有 am、is、are。这类句子要说不喜欢，请 do 来帮忙。
-We like tea./We *do not* like tea.|把 do not 一起放到 like 前面。
+We like tea./We *do not* like tea.|@Do not.|0.6
+=|把这两个词一起放在表示喜欢的动词前面。
 =|@We do not like tea.
 =|我们不喜欢茶。like 还是原形。|3
 I  ·  you  ·  we  ·  they/do not + 原形|主语是 I、you、we、they，或者能换成 they 的复数主语，这里都用 do not。
@@ -29,13 +30,14 @@ You *do not* drink coffee.|@You do not drink coffee.
 Mia likes tea.|现在换成米娅。
 =|@Mia likes tea.
 Mia *likes* tea.|米娅喜欢茶。原句用的是 likes。Mia 可以换成 she，这次请 does 来帮忙。
-Mia likes tea./Mia *does not like* tea.|表示三单的变化已经在 does 上。后面的 likes 就要变回原形 like。
+Mia likes tea./Mia *does not* ___ tea.|@Does not.|0.6
+Mia *likes* tea./Mia does not *like* tea.|前面的帮手已经表示了三单，后面的动词就要变回原形。
 =|@Mia does not like tea.
 =|米娅不喜欢茶。he、she、it，还有能换成它们的主语，都这样处理。先选 does not，再看后面是不是原形。|4
 Leo walks to school.|换成利奥，听听他怎么去上学。
 =|@Leo walks to school.
 ?Leo ___ ___ to school./利奥不走路上学。|利奥走路上学。改成不走路上学，先选帮忙的词。||Leo 可以换成 he。|does not|do not,does not|选帮手
-Leo *does not* ___ to school.|利奥用 does not。
+Leo *does not* ___ to school.|@Does not.
 ?Leo does not ___ to school.|再选走路的形式。||三单变化已经在 does 上。|walk|walks,walk|选原形
 Leo does not *walk* to school.|@Leo does not walk to school.
 =|利奥不走路上学。|2
@@ -47,18 +49,20 @@ She studies English./She does not *study* English.|她学英语。再听否定�
 =|她不学英语。studies 的原形是 study。|3
 He has a bike.|再看表示拥有的 have。
 =|@He has a bike.
-He has a bike./He does not *have* a bike.|他有一辆自行车。
-=|@He does not have a bike.
+He *has* a bike.|他有一辆自行车。再听否定句。
+He *has* a bike./He does not *have* a bike.|@He does not have a bike.
 =|他没有自行车。has 要回到 have。所以要找原形，不能只把最后一个字母擦掉。|4
 ?Mia studies French./改成米娅不学法语。|要说米娅不学法语，请先选帮忙的词。||Mia 可以换成 she。|does not|do not,does not|米娅不学法语
-Mia studies French./Mia does not ___ French.|已经有了 does not。
+Mia studies French./Mia does not ___ French.|帮手已经选好了。
 ?Mia studies French./Mia does not ___ French.|请选后面的动词。||想想查词时的基本形式。|study|studies,study|学法语 · 选原形
 Mia studies French./Mia does not *study* French.|@Mia does not study French.
 ?Mia has a ball./改成米娅没有球。|再试一句，米娅没有球。请先选帮手。||说的还是米娅。|does not|does not,do not|米娅没有球
-Mia has a ball./Mia does not ___ a ball.|这次也用 does not。
+Mia has a ball./Mia does not ___ a ball.|@Does not.
 ?Mia has a ball./Mia does not ___ a ball.|再找出 has 的原形。||表示有的动词，原形是什么？|have|have,has|有球 · 选原形
 Mia has a ball./Mia does not *have* a ball.|@Mia does not have a ball.
-They have a ball./They *do not have* a ball.|如果是他们没有球呢？主语换成 they，用 do not，后面还是 have。
+Mia does not have a ball./They ___ ___ a ball.|换成他们没有球。心里试着说一遍，前面用哪个帮手？后面的动词用什么形式？|4
+Mia *does not* have a ball./They *do not* ___ a ball.|主语换成 they，用 do not。|1.6
+Mia does not *have* a ball./They do not *have* a ball.|这两句里，帮手不同，后面表示有的动词，都用原形。|2
 =|@They do not have a ball.|3
 #同一群人
 The boys are tired.|最后对照一下。两句都说同一群人。
@@ -76,7 +80,9 @@ aren’t → are not/Mia isn’t tired.|aren’t 就是 are not。
 aren’t → are not/isn’t → is not|isn’t 就是 is not。|3
 We don’t like tea.|@We don’t like tea.
 We don’t like tea./Mia doesn’t like tea.|@Mia doesn’t like tea.
-don’t → do not/doesn’t → does not|今天做题用完整形式，好看清每一步。|4
+don’t → do not|don’t 是 do not 的缩写。|1.5
+don’t → do not/doesn’t → does not|doesn’t 是 does not 的缩写。|2
+=|今天做题用完整形式，好看清每一步。|4
 #一起回想
 Mia is tired.|在心里改两句。米娅累了，怎么改成不累？
 =|@Mia is tired.|5
@@ -84,4 +90,4 @@ Mia is *not* tired.|@Mia is not tired.
 Mia is not tired./Mia likes tea.|米娅喜欢茶，怎么改成不喜欢？
 =|@Mia likes tea.|5
 Mia is *not* tired./Mia *does not like* tea.|@Mia does not like tea.
-Mia is *not* tired./Mia *does not like* tea./We *do not like* tea.|先看原句的动词。am、is、are 后面加 not。遇到今天学的实义动词，就看主语选 do not 或 does not，后面用原形。下一课要问问题，还会用到这些帮手。|6
+Mia is *not* tired.::am、is、are 后加 not/Mia *does not like* tea.::实义动词 · 三单主语用 does not + 原形/We *do not like* tea.::实义动词 · 其他主语用 do not + 原形|先看原句的动词。am、is、are 后面加 not。遇到今天学的实义动词，就看主语选 do not 或 does not，后面用原形。下一课要问问题，还会用到这些帮手。|6

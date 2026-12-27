@@ -22,20 +22,23 @@ You *are* ready.|@You are ready.
 He is ready.|@He is ready.
 He *is* ready.|他准备好了。说到一只小狗，也可以用 it。
 He is ready./It is ready.|@It is ready.
-He *is* ready./She *is* ready./It *is* ready.|它准备好了。说到他、她、它，都和 is 搭配。说身份的时候呢？|3
+He *is* ready./She *is* ready./It *is* ready.|它准备好了。看这三句，听听它们的主语。|0.6
+=|@He, she, it.|0.6
+=|这三个主语后面都用 is。说身份的时候呢？|2
 ?She ___ a teacher./她是位老师。|a teacher 是一位老师。请给这句“她是位老师”选一个词。||说她，想想 She is tired.|is|are,is,am|说身份
 She *is* a teacher.|@She is a teacher.
 =|说身份也一样。|2
 #换成名字
 We are ready.|把自己和米娅放在一起，说我们。
 =|@We are ready.
-=|我们准备好了。换成他们呢？
+=|我们准备好了。再听听，换成他们，后面还是用 are。|1.2
 We are ready./They are ready.|@They are ready.
 We *are* ready./They *are* ready.|他们准备好了。we 和 they 都用 are。
 ?They ___ teachers./他们是老师。|请选一个词，补全“他们是老师”。||把 ready 换成 teachers，前面要变吗？|are|is,am,are|说他们
 They *are* teachers.|@They are teachers.
 !Mia is ready.|没有 she 或 they，也有办法。
-=|@Mia is ready.
+*Mia* is ready.|@Mia.|0.26
+Mia *is* ready.|@Is ready.|1.2
 *Mia* is ready./She is ready.|米娅准备好了。Mia 可以换成 she，所以用 is。
 Mia is ready./Mia and Leo are ready.|@Mia and Leo are ready.
 *Mia* is ready./*Mia and Leo* are ready.|米娅和利奥都准备好了。两个人可以换成 they，所以用 are。|5
@@ -55,4 +58,9 @@ I am ready./You are ready./She ___ ready.|说她呢？|3
 I am ready./You are ready./She *is* ready.|@She is ready.
 =|再想想，如果说的是米娅和利奥呢？|4
 I *am* ready./You *are* ready./She *is* ready./Mia and Leo *are* ready.|@Mia and Leo are ready.
-=|I 用 am。he、she、it 用 is。you、we、they 用 are。遇到名字，试着换成人称词，再选。|6
+I → *am*|第一组，说自己，I 用 am。|1.4
+I → am/he · she · it → *is*|@He, she, it.|0.5
+=|第二组，后面都用 is。|2
+I → am/he · she · it → is/you · we · they → *are*|@You, we, they.|0.5
+=|第三组，后面都用 are。|2
+I → am/he · she · it → is/you · we · they → are/Mia and Leo → they → *are*::先把名字换成代词，再选 be 的形式|遇到名字，可以先想能换成哪个代词。比如米娅和利奥，可以换成 they，所以用 are。|6

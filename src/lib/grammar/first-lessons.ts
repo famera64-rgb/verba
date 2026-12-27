@@ -25,7 +25,7 @@ const tasks:Record<FirstUnit,[string,string,string,string,string,string][]>={
     ["这个男孩是一名学生。圈出整个谓语。","The boy is a student.","span","is a student","说完这个男孩，剩下怎样介绍他的身份？","这个男孩是一名学生。The boy 是主语，整个谓语是 is a student。"],
   ],
   Q03:[
-    ["女孩打开盒子。点出表示动作的动词。","The girl opens the box.","word","opens","什么词表示打开？","女孩打开盒子。opens 是动词，the box 是打开的东西。"],
+    ["女孩打开盒子。点出表示动作的动词。","The girl opens the box.","word","opens","什么词表示打开？","女孩打开盒子。表示打开的词是动词，盒子是打开的对象。"],
     ["本给安娜打电话。选出宾语。","Ben calls Anna.","Ben,Anna,没有宾语","Anna","给谁打电话？","本给安娜打电话。打电话找的是安娜，Anna 是宾语。"],
     ["男孩们洗车。圈出完整宾语。","The boys wash the car.","span","the car","他们洗什么？把表示这辆的词也算上。","男孩们洗车。wash 是洗，the car 是整个宾语。"],
     ["鸟儿飞翔。宾语是哪一项？","The birds fly.","The birds,没有宾语,fly","没有宾语","英文有没有说飞这个动作涉及什么对象？","鸟儿飞翔。句子说完飞这个动作就结束了，没有宾语。"],
@@ -35,7 +35,7 @@ const tasks:Record<FirstUnit,[string,string,string,string,string,string][]>={
     ["你每天读书。","You ___ books every day.","reads,read","read","当面说你，用的是什么人称？","你每天读书。主语是 you，选原形 read。"],
     ["我的朋友们每天玩游戏。我妹妹每天玩游戏。","My friends ___ games every day.\nMy sister ___ games every day.","plays,play,plaies","play / plays","friends 和 sister 各能换成谁？再看 y 前的字母。","朋友们用原形。说到妹妹，可以用她来代替，所以这里用三单形式。看 play 最后两个字母，A 和 Y。A 是元音字母，所以保留 Y，加 S。"],
     ["本每天看电视。","Ben ___ TV every day.","watchs,watches,watch","watches","Ben 换成 he 后，再看 watch 的末尾。","本每天看电视。Ben 是第三人称单数。watch 变成 watches。"],
-    ["这只鸟每天飞翔。fly 表示飞。","The bird ___ every day.","fly,flys,flies","flies","The bird 是一只鸟。y 前面是 l。","这只鸟每天飞翔。fly 的 y 前面是辅音字母 l。变三单时去掉 y，换成 i 再加 e、s。"],
+    ["这只鸟每天飞翔。fly 表示飞。","The bird ___ every day.","fly,flys,flies","flies","The bird 是一只鸟。y 前面是 l。","这只鸟每天飞翔。主语是一只鸟，动词要用三单形式。看表示飞的这个词，最后的 Y 前面是辅音字母，所以把 Y 换成 I，再加 E、S。"],
     ["我们的老师有一只猫。","Our teacher ___ a cat.","has,have","has","our 是我们的。这里说有猫的是几位老师？","我们的老师有一只猫。说的是一位老师，have 要变成 has。"],
   ],
   Q05:[

@@ -21,11 +21,15 @@ function FirstBoard({phase,time,unit}:{phase:number;time:number;unit:FirstUnit})
   const final=phase===phases.length-1;
   const slots=final?Math.max(...cues.map(c=>c.lines.length)):lines.length;
   return <>
-    <div className={o.board}><div className={s.sheet} data-final={final}>
+    <div className={o.board} data-review={final}><div className={s.sheet} data-final={final}>
       <div className={s.tag}>{phases[phase]}</div>
-      {lines.map((line,i)=><p key={i+line.replace(/[*~]/g,"")} lang={/[一-龥]/.test(line)?"zh":"en"}>
-        {line.split(/([*~][^*~]+[*~])/).map((part,j)=>part.startsWith("~")?<span key={j} className={s.range}>{part.slice(1,-1)}</span>:part.startsWith("*")?<b key={j}>{part.slice(1,-1)}</b>:part)}
-      </p>)}
+      {lines.map((row,i)=>{
+        const [line,note]=row.split("::");
+        return <p key={i+line.replace(/[*~]/g,"")} lang={/[一-龥]/.test(line)?"zh":"en"}>
+          {line.split(/([*~][^*~]+[*~])/).map((part,j)=>part.startsWith("~")?<span key={j} className={s.range}>{part.slice(1,-1)}</span>:part.startsWith("*")?<b key={j}>{part.slice(1,-1)}</b>:part)}
+          {note&&<small className={s.reviewNote} lang="zh">{note}</small>}
+        </p>;
+      })}
       {Array.from({length:slots-lines.length},(_,i)=><p key={i} aria-hidden="true" style={{visibility:"hidden"}}>Aa</p>)}
     </div></div>
     <div className={o.subtitle}><p key={id}>{caption}</p></div>
@@ -34,8 +38,8 @@ function FirstBoard({phase,time,unit}:{phase:number;time:number;unit:FirstUnit})
 
 // Start before the relevant demonstration, not during an answer or its prompt.
 const reviewStarts:Record<FirstUnit,number[]>={
-  A01:[0,7,0,0,0],Q01:[0,4,7,12,7],Q02:[0,0,0,0,4],
-  Q03:[0,0,7,0,3],Q04:[0,8,0,8,0],Q05:[5,0,0,0,5]
+  A01:[0,7,0,0,0],Q01:[0,4,7,13,7],Q02:[0,0,0,0,4],
+  Q03:[0,0,8,0,3],Q04:[0,9,0,9,0],Q05:[5,0,0,0,5]
 };
 
 export const firstClassrooms:Classroom[]=firstUnits.map(unit=>{

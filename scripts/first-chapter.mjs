@@ -4,6 +4,12 @@ import assert from "node:assert/strict";
 // Only the synthesis input changes. Keep the written example and transcript intact.
 export function recordingText({voice,text}){
   if(voice!=="Jennifer")return text;
+  if(text==="You play tennis.")return "You PLAY tennis.";
+  if(text==="They watch TV.")return "They watch, TV.";
+  if(text==="He has a bike.")return "He HAS a bike.";
+  if(text==="He does not have a bike.")return "He does not HAVE a bike.";
+  if(text==="My brother has a bike.")return "My brother has a BIKE.";
+  if(text==="Leo does not walk to school.")return "Leo does not WALK to school.";
   if(text==="Our teacher has a cat.")return "Our teacher HAS a cat.";
   if(text==="I am not hungry.")return "I ... am not hungry.";
   if(text==="The boys are not tired.")return "The boys ARE NOT tired.";

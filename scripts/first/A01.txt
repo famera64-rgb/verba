@@ -7,7 +7,7 @@ Birds fly.|@Birds fly.
 ?Birds fly./鸟儿飞翔。|鸟儿飞翔。请点出表示动物名称的名词。||fly 表示飞，谁在飞？|Birds|word|找名称
 *Birds* fly.|Birds 是鸟。fly 说鸟在做什么。|2
 !We read maps.|@We read maps.
-We *read* maps.|我们看地图。看绿色的词，它表示读，是这句话里的动词。
+We *read* maps.|我们看地图。中间这个词表示读，是这句话里的动词。
 We read *maps*.|maps 是地图的名称，虽然在后面，也是名词。
 We open boxes.|@We open boxes.
 ?We open boxes./我们打开盒子。|我们打开盒子。请点出表示动作的动词。||我们对盒子做什么？|open|word|找动作
@@ -41,7 +41,7 @@ We take *a walk*./We *walk* home.|第一句。a walk 是一次散步。第二句
 #一起回想
 喜欢，看不到动作。|回想一下，看不见动作，喜欢还能用动词表示吗？|3.5
 I like tea.|@I like tea.
-I *like* tea.|可以。like 就是表示感受的动词。再想想，下面两句里的 watch 有什么不同？
+I *like* tea.|可以。这里表示喜欢的词就是动词。接下来，听两个都含有 watch 的句子。想一想，这个词的意思一样吗？
 I have a watch.|@I have a watch.
 I have a watch./I watch birds.|@I watch birds.|5
-I *like* tea./I have a *watch*./I *watch* birds.|在 a watch 里，它指手表。在 watch birds 里，它表示观察。做新题，先读懂句子，再看这个词在这里的作用。|5
+I *like* tea.::动词 · 表示喜欢/I have a *watch*.::名词 · 手表/I *watch* birds.::动词 · 观察|在 a watch 里，它指手表。在 watch birds 里，它表示观察。做新题，先读懂句子，再看这个词在这里的作用。|5

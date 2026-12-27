@@ -1,18 +1,19 @@
 #两块话
 Birds sing.|听一句很短的话。
 =|@Birds sing.
-*Birds* sing.|鸟儿唱歌。说的是谁？鸟儿。这一块叫主语。
-Birds *sing*.|鸟儿做什么？唱歌。在这样的简单句里，说明主语做什么、怎么样，或者是什么的这一整块，叫完整谓语。
+*Birds* sing.|鸟儿唱歌。Birds 指鸟儿。这句话说的就是鸟儿，所以 Birds 是主语。|1.5
+Birds *sing*.|sing 表示唱歌，说明鸟儿做了什么。这里，单单这一个词就是完整谓语。|1.5
+Birds  ·  *sing*.|在这样的简单句里，说明主语做什么、怎么样，或者是什么的这一整块，叫完整谓语。|2
 Birds sing./The birds sing.|多加一点信息。
 =|@The birds sing.
-The birds sing.|这些鸟儿唱歌。看老师圈主语。说的是哪些鸟儿？这两个词要一起圈。
+The birds sing.|这些鸟儿唱歌。这里说的是特定的那些鸟儿，所以前面的 the 也要算进主语。看老师圈一遍。
 ~The~ birds sing./起点|先点这组词的第一个词。|1
 *The birds* sing./已圈出主语|再点这组词的最后一个词。这样就圈出了完整的主语。|2
 The birds sing.|只圈一个词怎么办？看这里表示唱歌的词。
 The birds ~sing~./第一次点 · 起点|点一下，定好起点。|1
 The birds *sing*./第二次点 · 完成|再点一次同一个词，就圈好了。这里一个词就是整个谓语。|2
 The dogs run.|@The dogs run.
-?The dogs run./这些小狗跑。|这些小狗跑。请圈出主语。先点主语的第一个词，再点主语的最后一个词。||把表示这些的词也算进去，到动作前停。|The dogs|span|圈主语
+?The dogs run./这些小狗跑。|这些小狗跑。请圈出主语。先点主语的第一个词，再点主语的最后一个词。||看看 dogs 前面的小词。把它和 dogs 一起圈起来，才是完整的主语。|The dogs|span|圈主语
 *The dogs* run.|The dogs 是主语。剩下的是一个词。
 ?The dogs run.|请在表示跑的那个词上点两次，圈出谓语。||一个词也能单独成一块。|run|span|圈谓语
 The dogs *run*.|表示跑的这个词，就是这里的谓语。一块话可以有一个词，也可以有好几个词。|3
@@ -20,7 +21,9 @@ The dogs *run*.|表示跑的这个词，就是这里的谓语。一块话可以�
 Mia reads books.|如果我说，米娅读书呢？
 =|@Mia reads books.
 *Mia* reads books.|说的是米娅，主语是 Mia。
-Mia *reads* books.|reads 是动词，告诉我们读这个动作。读什么呢？书。
+Mia *reads* books.|看中间这个词。它表示读，是动词。|1.2
+Mia reads books.|米娅读的是什么呢？在心里找一找。|3
+Mia reads *books*.|读的是书。这里的 books 就是书。|1.6
 Mia *reads books*.|所以要圈整个谓语，就把 reads books 一起圈起来。找动词和找整个谓语，是两个不同的任务。|4
 Leo plays tennis.|@Leo plays tennis.
 ?Leo plays tennis./利奥打网球。|利奥打网球。请先在主语上点两次。||想想这句话说的是谁。|Leo|span|谁打球
@@ -48,4 +51,4 @@ Leo plays tennis.|在心里把这句分成两块。
 =|@Leo plays tennis.|5
 Leo  ·  *plays tennis*.|利奥打网球。Leo，接着是 plays tennis。那房间很安静呢？
 Leo  ·  plays tennis./The room is quiet.|@The room is quiet.|5
-Leo  ·  *plays tennis*./The room  ·  *is quiet*.|The room，接着是 is quiet。先想这句话在说谁或什么，再找全说明它做什么、怎么样或是什么的那一块。|5
+主语  ·  *完整谓语*/Leo  ·  *plays tennis*./The room  ·  *is quiet*.|The room，接着是 is quiet。先想这句话在说谁或什么，再找全说明它做什么、怎么样或是什么的那一块。|5

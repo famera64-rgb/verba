@@ -8,6 +8,7 @@
 .focus {text-decoration:underline solid #b77e37 .075em;text-underline-offset:.14em;text-decoration-skip-ink:none}
 .fold {display:none}
 .sheet[data-final=true] p {font-size:clamp(20px,2.1vw,30px)}
+.reviewNote {display:block;font:500 clamp(14px,1.1vw,17px)/1.5 var(--font-ui);color:var(--muted);text-wrap:balance}
 .legend {color:var(--muted);gap:22px;font-size:14px}
 .legend span {padding:1px 7px}
 @media(prefers-reduced-motion:no-preference){

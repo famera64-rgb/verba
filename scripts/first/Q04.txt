@@ -3,7 +3,9 @@ I walk home every day.|每天放学后，米娅都走路回家。听她自己说
 =|@I walk home every day.
 I walk home every day./Mia walks home every day.|我每天走路回家。再听朋友说她。
 =|@Mia walks home every day.
-I *walk* home every day./Mia *walks* home every day.|米娅每天走路回家。事情没变，为什么多了一个 s？说平时常做的事，可以用一般现在时。先看主语是谁。|3
+I *walk* home every day./Mia *walks* home every day.|米娅每天走路回家。说平时常做的事，可以用一般现在时。|1.5
+*I* walk home every day./*Mia* walks home every day.|走路的还是米娅。她自己说，用 I。朋友说到她，主语换成了 Mia，动词也跟着变了。|2
+I *walk* home every day./Mia *walks* home every day.|看，下面的动词多了一个 s。先看主语，再看动词。|3
 I *walk* home.|walk 表示走路。像这样本身有具体意思的动词，这里叫实义动词。walk 是原形，也就是查这个词时看到的基本样子。
 I walk home./You walk home.|说我，I walk。直接对你说，you walk。即使只有一个人在听，you 也配 walk。|3
 We walk home.|@We walk home.
@@ -26,7 +28,8 @@ Leo *plays* tennis.|@Leo plays tennis.
 Leo plays tennis./Leo and Mia *play* tennis.|@Leo and Mia play tennis.
 =|只说利奥，用 plays。两个人一起说，用 play。|3
 #词尾怎么变
-play → plays/watch → watches|先确定要不要用三单形式，再看怎么拼。大多数动词直接加 s。还有一些，比如 watch，看。
+You *play* tennis./She *plays* tennis.|先看主语。对你说，用原形。说到她，才需要考虑这里的三单形式。|2.5
+play → play*s*/watch → watch*es*|确定要用三单形式以后，再看怎么拼。大多数动词直接加 s。再看一个不一样的例子。|2
 They watch TV.|@They watch TV.
 They watch TV./She watches TV.|@She watches TV.
 They *watch* TV./She *watches* TV.|他们看电视。她看电视。watch 这个词以字母 c、h 结尾，变成 watches，末尾加 e、s。|3
@@ -36,7 +39,8 @@ wash → washes/He washes the car.|@He washes the car.
 Mia *washes* her hands.|@Mia washes her hands.|2
 !I study English.|有些词以 y 结尾，先别急着改。
 =|@I study English.
-stu*d*y/a   e   i   o   u|我学英语。看最后的 Y。它左边是 D。下面是五个常见的元音字母，D 不在里面，它是辅音字母。|2
+stu*d*y/a   e   i   o   u|我学英语。这个词以字母 Y 结尾。看它前面的那个字母。|1.5
+stu*d*y/a   e   i   o   u|下面是五个常见的元音字母。上面标出的这个字母不在其中，它是辅音字母。|3
 stu*d*y → stud*ies*/a   e   i   o   u|现在换成她学英语。变三单时，把最后的 Y 换成 I，再加 E、S。|2
 She *studies* English.|@She studies English.
 study → studies/pl*a*y/a   e   i   o   u|她学英语。再看表示打球的这个词。Y 左边是 A。你能在下面找到它。|2
@@ -45,10 +49,11 @@ She studies English./She *plays* tennis.|@She plays tennis.
 =|她打网球。别忘了，这两种变化，都是先确定需要三单形式才做。|3
 ?Leo ___ a new sport./利奥尝试一项新运动。|try 是尝试。利奥尝试一项新运动。请选正确的形式。||Leo 是一个人。y 前的 r 和 d 一样，是辅音字母。|tries|try,tries,trys|尝试
 Leo *tries* a new sport.|@Leo tries a new sport.
-t*r*y → tr*ies*/stu*d*y → stud*ies*|利奥可以换成 he，要用三单形式。看上面，Y 左边的 R 和下面的 D 一样，都是辅音字母。所以也要把 Y 换成 I，再加 E、S。|3
+t*r*y → tr*ies*/stu*d*y → stud*ies*|利奥可以换成 he，要用三单形式。看这两个词，紧挨着 Y 的前一个字母都是辅音字母。所以它们都把 Y 换成 I，再加 E、S。|3
 ?They ___ a new sport./他们尝试一项新运动。|换成他们，请再选一次。||先看主语，需不需要变成三单形式？|try|try,tries|换主语
 They *try* a new sport.|@They try a new sport.
-=|他们尝试一项新运动。they 用原形，不需要改 y。|3
+=|他们尝试一项新运动。they 用原形，不需要改 y。|2
+walk → walk*s*  ·  watch → watch*es*/stu*d*y → stud*ies*/pl*a*y → play*s*|先看主语，确定要用三单形式，再看词尾。下面两个词都以 Y 结尾，变法不同，关键看 Y 前面的字母。|6
 #特别的 have
 I have a bike.|还有一个常用词要单独记。have 表示有。
 =|@I have a bike.
@@ -68,12 +73,13 @@ The girls *have* a ball.|@The girls have a ball.
 You ___ home./She ___ home.|在心里试一次。跟你说，和说到她，走路怎么变？|4
 You *walk* home.|@You walk home.
 You walk home./She *walks* home.|@She walks home.
-=|她看电视呢？|3
+You walk home./She walks home./She ___ TV.|她看电视呢？|3
 You *walk* home./She *walks* home./She *watches* TV.|@She watches TV.
 =|you 用原形，she 用三单形式。watch 在这里加 e、s。|4
 study  ·  play|都以 y 结尾，变法一样吗？|5
-She *studies* English.|@She studies English.
-She studies English./She *plays* tennis.|@She plays tennis.
-stu*d*y → stud*ies*/pl*a*y → play*s*|这两个词都以 Y 结尾，关键看它左边的字母。最后，她有一辆自行车，用哪个词？|4
-She *studies* English./She *plays* tennis./She *has* a bike.|@She has a bike.
-You *walk*.  ·  She *walks*./watch → watch*es*/study → stud*ies*  ·  play → play*s*/have → *has*|表示拥有的 have，要单独记住它的三单形式，has。做题时先看主语，再决定怎么变。|9
+She *studies* English.|@She studies English.|2.3
+She studies English./She *plays* tennis.|@She plays tennis.|3
+stu*d*y → stud*ies*/pl*a*y → play*s*|这两个词都以 Y 结尾，关键看 Y 左边的字母。|2
+She ___ a bike./她有一辆自行车。|表示有的动词，放在 she 后面，应该用什么形式？|4
+She *has* a bike./她有一辆自行车。|@She has a bike.|2
+You *walk*.  ·  She *walks*./watch → watch*es*/study → stud*ies*  ·  play → play*s*/have → *has*::先看主语，再决定用原形还是三单形式|表示拥有的 have，要单独记住它的三单形式，has。做题时先看主语，再决定怎么变。|9

@@ -2,9 +2,10 @@
 Mia reads books.|上节课，我们把这句话分成两块。
 =|@Mia reads books.
 Mia  ·  *reads books*.|米娅读书。前面是 Mia，后面是 reads books。今天我们把后面这块打开看看。
-*Mia* reads books.|谁读？米娅。
-Mia *reads* books.|做什么？读。
-Mia reads *books*.|读什么？书。读这个动作涉及的东西，是书。这里的 books 叫宾语。|3
+*Mia* reads books.|这句话里，读书的人是米娅。
+Mia *reads* books.|中间这个词表示读，是动词。
+Mia  ·  reads books.|看右边的整个谓语。一个词表示读，另一个词告诉了我们什么呢？|3
+Mia reads *books*.|另一个词告诉我们，读的是书。它表示读的内容，在这里作宾语。|3
 Mia *reads books*./Mia reads *books*.|看上面，整个谓语是 reads books。再看下面，只找宾语就选 books。宾语在谓语里面。|4
 The boy kicks the ball.|@The boy kicks the ball.
 ?The boy kicks the ball./男孩踢球。|男孩踢球。请点出表示踢的动词。||男孩和球都有名称。哪个词表示踢？|kicks|word|找动作
@@ -14,8 +15,9 @@ The boy kicks *the ball*.|球前面的那个小词也要一起圈。这两个词
 #谁帮助谁
 Mia helps Leo.|如果动作涉及的是人呢？
 =|@Mia helps Leo.
-*Mia* helps Leo.|米娅帮助利奥。谁帮忙？米娅。
-Mia helps *Leo*.|帮助谁？利奥。所以宾语是 Leo。再听一遍，留意谁换了位置。
+*Mia* helps Leo.|米娅帮助利奥。伸出援手的人是米娅。
+Mia helps Leo.|那么，得到帮助的是谁呢？|2.6
+Mia helps *Leo*.|得到帮助的是利奥，所以他的名字在这里作宾语。再听一句，留意两个人的位置。
 Mia helps Leo./Leo helps Mia.|@Leo helps Mia.
 ?Leo helps Mia.|这次请点出得到帮助的人。||先看谁在帮忙，再想帮的是谁。|Mia|word|帮助谁
 Mia helps *Leo*./Leo helps *Mia*.|这一次，利奥帮助米娅。Mia 才是宾语。|4
@@ -34,7 +36,8 @@ We read./We read stories.|@We read stories.
 We read *stories*.|stories 是我们读的内容。换一个结尾呢？
 We read every day.|@We read every day.
 ?We read every day./我们每天阅读。|我们每天阅读。请选择这句话里的宾语，没有就选没有宾语。||every day 说的是内容还是时间？|没有宾语|read,every day,没有宾语|时间还是内容
-We read *stories*./We read *every day*.|stories 是故事。every day 只说多久读一次。下面这句没写宾语。|4
+We read *stories*./读什么？故事 · 宾语/We read every day.|stories 是读的内容，是宾语。|1.5
+We read *stories*./读什么？故事 · 宾语/We read every day./多久读一次？每天 · 无宾语|every day 表示每天，说明多久读一次。下面这句没有写出读的内容，没有宾语。|5
 !We open the door.|@We open the door.
 ?We open the door./我们开门。|我们开门。谁在开门？请点一下。||先找做动作的人。|We|word|谁开门
 *We* open the door.|We 是主语。
@@ -46,4 +49,4 @@ Mia helps Leo.|在心里想一想，帮助谁？
 =|@Mia helps Leo.|4
 Mia helps *Leo*.|帮助利奥，宾语是 Leo。再听这一句，英文里写出了读什么吗？
 Mia helps Leo./We read every day.|@We read every day.|5
-Mia helps *Leo*./We read every day./每天 · 表示时间，没有宾语|第二句只说每天，没有宾语。找动作，问涉及谁或什么，再看英文有没有真的写出来。|5
+Mia helps *Leo*.::帮助谁？Leo 是宾语/We read every day.::every day 表示频率，句中没有宾语|第二句只说每天，没有宾语。找动作，问涉及谁或什么，再看英文有没有真的写出来。|5
