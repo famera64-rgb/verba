@@ -9,7 +9,8 @@
 .summary {display:grid;gap:10px}
 .summary > div {display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;text-align:left}
 .summary p:first-child {text-align:right}
-.summary span {color:var(--green)}
+.summary > div > span {color:var(--green)}
+.summary > div[data-later=true] {visibility:hidden;opacity:0}
 .summary > div:nth-child(4) {margin-top:4px;padding-top:14px;border-top:var(--rule)}
 @media(max-width:600px){
   .summary > div {grid-template-columns:auto 1fr;gap:0 8px}
@@ -17,7 +18,22 @@
   .summary {justify-content:center}
 }
 .move {display:flex;justify-content:center;gap:.24em;flex-wrap:wrap}
+.move[aria-hidden=true] {opacity:0}
+.blank {display:inline-block;min-width:1.7em;color:var(--muted)}
+.ending {position:relative}
+.ending[data-cross=true] {color:var(--muted)}
+.ending[data-cross=true]::after {
+  content:"";position:absolute;inset:54% -.08em auto;height:.06em;
+  background:var(--green);border-radius:1em;transform-origin:left;
+}
+.helper {display:inline-block}
+.helper[data-visible=false] {transform:translateY(.48em);opacity:0}
 @media(prefers-reduced-motion:no-preference){
+  .move[aria-hidden=false] {transition:opacity .2s ease-out}
+  .summary > div {transition:opacity .42s ease-out}
+  .helper {transition:transform .52s var(--ease-out-expo),opacity .36s ease-out}
+  .ending[data-cross=true]::after {animation:cross .38s ease-out both}
+  @keyframes cross {from{transform:scaleX(0)}to{transform:scaleX(1)}}
   .board p:not(.move) {animation:reveal .32s ease-out both}
   @keyframes reveal {from{opacity:0}}
 }

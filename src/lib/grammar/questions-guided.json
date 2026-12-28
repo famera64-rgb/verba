@@ -1,45 +1,81 @@
 [
   {
     "file": "/grammar/questions/chapter-1.mp3",
-    "seconds": 43.125,
+    "seconds": 45.817,
     "cues": [
       {
         "id": "meet",
         "at": 1.4,
-        "caption": "今天来认识一个新朋友，她叫米娅。",
+        "caption": "还记得米娅吗？上节课，我们说过她喜欢茶。",
         "lines": [
           "Mia"
         ]
       },
       {
-        "id": "student",
-        "at": 4.741,
+        "id": "tea",
+        "at": 5.4,
         "caption": "",
+        "lines": [
+          "Mia likes tea."
+        ]
+      },
+      {
+        "id": "instead",
+        "at": 7.692,
+        "caption": "换成不喜欢，听听这句话。",
+        "lines": [
+          "Mia likes tea."
+        ]
+      },
+      {
+        "id": "noTea",
+        "at": 10.59,
+        "caption": "",
+        "lines": [
+          "Mia likes tea.",
+          "Mia does not like tea."
+        ]
+      },
+      {
+        "id": "wonder",
+        "at": 13.604,
+        "caption": "要是还不知道她喜不喜欢，想问问她的朋友呢？",
+        "lines": [
+          "Mia likes tea.",
+          "Mia does not like tea."
+        ]
+      },
+      {
+        "id": "askTea",
+        "at": 19.027,
+        "caption": "",
+        "lines": [
+          "Mia likes tea.",
+          "Mia does not like tea.",
+          "Does Mia like tea?"
+        ]
+      },
+      {
+        "id": "notice",
+        "at": 21.771,
+        "caption": "听出来了吗？说不喜欢，用到了 does。现在提问，它跑到句首来了。",
+        "lines": [
+          "Mia likes tea.",
+          "Mia *does* not like tea.",
+          "*Does* Mia like tea?"
+        ]
+      },
+      {
+        "id": "identity",
+        "at": 28.192,
+        "caption": "那，想问米娅是不是学生，也用它吗？",
         "lines": [
           "Mia is a student."
         ]
       },
       {
-        "id": "music",
-        "at": 7.3,
-        "caption": "",
-        "lines": [
-          "Mia is a student.",
-          "Mia likes music."
-        ]
-      },
-      {
-        "id": "wonder",
-        "at": 9.853,
-        "caption": "如果你想向朋友打听，米娅是学生吗？她喜欢音乐吗？用英语怎么问呢？",
-        "lines": [
-          "Mia is a student.",
-          "Mia likes music."
-        ]
-      },
-      {
         "id": "askMia",
-        "at": 18.439,
+        "at": 33.239,
         "caption": "",
         "lines": [
           "Mia is a student.",
@@ -47,74 +83,39 @@
         ]
       },
       {
-        "id": "askMusic",
-        "at": 21.584,
-        "caption": "",
-        "lines": [
-          "Mia likes music.",
-          "Does Mia like music?"
-        ]
-      },
-      {
-        "id": "notice",
-        "at": 24.828,
-        "caption": "同样是提问，第一句用 is 开头，第二句却用 does。",
+        "id": "term",
+        "at": 36.384,
+        "caption": "这两个问题都可以用 yes 或 no 回答，叫一般疑问句。一个用 is 开头，另一个用 does。怎么选呢？",
         "lines": [
           "*Is* Mia a student?",
-          "*Does* Mia like music?"
-        ]
-      },
-      {
-        "id": "noticeVerb",
-        "at": 29.847,
-        "caption": "再看，刚才的 likes 也变成了 like。",
-        "lines": [
-          "Mia like*s* music.",
-          "Does Mia *like* music?"
-        ]
-      },
-      {
-        "id": "term",
-        "at": 34.405,
-        "caption": "这类能用 yes 或 no 回答的问题，叫一般疑问句。今天先学一般现在时里两种常见的问法。",
-        "lines": [
-          "Is Mia a student?",
-          "Does Mia like music?"
+          "*Does* Mia like tea?"
         ]
       }
     ]
   },
   {
     "file": "/grammar/questions/chapter-2.mp3",
-    "seconds": 149.204,
+    "seconds": 100.346,
     "cues": [
       {
         "id": "subject",
         "at": 0.8,
-        "caption": "米娅是一名学生。这句话说的是谁？",
+        "caption": "先看这句。米娅是学生。还记得这句话里的动词吗？",
         "lines": [
           "Mia is a student."
         ]
       },
       {
-        "id": "who",
-        "at": 5.285,
-        "caption": "说的是米娅。这里的米娅，就是这句话的主语。",
-        "lines": [
-          "*Mia* is a student."
-        ]
-      },
-      {
         "id": "find",
-        "at": 9.59,
-        "caption": "想向朋友确认米娅是不是学生，先找到中间的 is。",
+        "at": 6.448,
+        "caption": "这里已经有 is。提问时，就用它。",
         "lines": [
           "Mia *is* a student."
         ]
       },
       {
         "id": "move",
-        "at": 15.417,
+        "at": 10.681,
         "caption": "把它放到米娅前面，句首大写，句末换成问号。",
         "lines": [
           "Mia *is* a student.",
@@ -123,7 +124,7 @@
       },
       {
         "id": "hear",
-        "at": 20.51,
+        "at": 15.774,
         "caption": "",
         "lines": [
           "Mia is a student.",
@@ -132,7 +133,7 @@
       },
       {
         "id": "yes",
-        "at": 24.155,
+        "at": 19.419,
         "caption": "她是学生吗？我们知道她是，就可以这样答。",
         "lines": [
           "Is Mia a student?"
@@ -140,7 +141,7 @@
       },
       {
         "id": "she",
-        "at": 28.679,
+        "at": 23.943,
         "caption": "",
         "lines": [
           "Is Mia a student?",
@@ -149,7 +150,7 @@
       },
       {
         "id": "pronoun",
-        "at": 31.773,
+        "at": 26.359,
         "caption": "用 she 来指米娅。双方都知道在说学生，简短回答时就不用重复后面的内容。",
         "lines": [
           "Is *Mia* a student?",
@@ -158,7 +159,7 @@
       },
       {
         "id": "negative",
-        "at": 39.135,
+        "at": 33.721,
         "caption": "如果她不是学生呢？",
         "lines": [
           "Is Mia a student?"
@@ -166,7 +167,7 @@
       },
       {
         "id": "not",
-        "at": 42.195,
+        "at": 36.781,
         "caption": "否定时加上 not。这里的 is not 可以缩写成 isn't。",
         "lines": [
           "No, she *is not*.",
@@ -175,7 +176,7 @@
       },
       {
         "id": "isnt",
-        "at": 47.073,
+        "at": 41.659,
         "caption": "",
         "lines": [
           "Is Mia a student?",
@@ -185,7 +186,7 @@
       },
       {
         "id": "friends",
-        "at": 50.1,
+        "at": 44.686,
         "caption": "",
         "lines": [
           "They are friends."
@@ -193,7 +194,7 @@
       },
       {
         "id": "predict",
-        "at": 52.472,
+        "at": 47.058,
         "caption": "他们是朋友。现在想问，他们是朋友吗？",
         "lines": [
           "They are friends."
@@ -201,7 +202,7 @@
       },
       {
         "id": "pickBe",
-        "at": 56.56,
+        "at": 51.146,
         "caption": "点一下原句里要移到句首的词。",
         "lines": [
           "They are friends."
@@ -209,8 +210,8 @@
       },
       {
         "id": "moved",
-        "at": 60.676,
-        "caption": "对，把 are 放到他们前面。",
+        "at": 55.262,
+        "caption": "把 are 移到他们前面。",
         "lines": [
           "They *are* friends.",
           "*Are* they friends?"
@@ -218,7 +219,7 @@
       },
       {
         "id": "friendsAsk",
-        "at": 63.79,
+        "at": 57.848,
         "caption": "",
         "lines": [
           "Are they friends?"
@@ -226,7 +227,7 @@
       },
       {
         "id": "friendsYes",
-        "at": 66.436,
+        "at": 60.494,
         "caption": "",
         "lines": [
           "Are they friends?",
@@ -234,37 +235,8 @@
         ]
       },
       {
-        "id": "friendsThink",
-        "at": 69.345,
-        "caption": "假如他们不是朋友，试着用英语说一句否定回答。",
-        "lines": [
-          "Are they friends?"
-        ]
-      },
-      {
-        "id": "friendsNo",
-        "at": 75.266,
-        "caption": "",
-        "lines": [
-          "Are they friends?",
-          "Yes, they are.",
-          "No, they aren’t."
-        ]
-      },
-      {
-        "id": "arent",
-        "at": 78.351,
-        "caption": "这里的 aren't，就是 are not 的缩写。",
-        "lines": [
-          "Are they friends?",
-          "Yes, they *are*.",
-          "No, they *aren’t*.",
-          "are not → aren’t"
-        ]
-      },
-      {
         "id": "ready",
-        "at": 83.568,
+        "at": 62.43,
         "caption": "",
         "lines": [
           "You are ready."
@@ -272,7 +244,7 @@
       },
       {
         "id": "moveYou",
-        "at": 86.05,
+        "at": 64.534,
         "caption": "你准备好了。把 are 放到前面，就能问，你准备好了吗？",
         "lines": [
           "You *are* ready.",
@@ -281,7 +253,7 @@
       },
       {
         "id": "askReady",
-        "at": 91.085,
+        "at": 69.569,
         "caption": "",
         "lines": [
           "Are you ready?"
@@ -289,15 +261,15 @@
       },
       {
         "id": "you",
-        "at": 93.027,
-        "caption": "老师问的是你。如果准备好了，你怎么回答？",
+        "at": 71.511,
+        "caption": "老师问的是你。假如你准备好了，选一句简短的回答。",
         "lines": [
           "Are you ready?"
         ]
       },
       {
         "id": "iam",
-        "at": 98.907,
+        "at": 78.141,
         "caption": "",
         "lines": [
           "Are you ready?",
@@ -306,7 +278,7 @@
       },
       {
         "id": "switch",
-        "at": 101.279,
+        "at": 80.514,
         "caption": "问的是你，回答时说的是我。所以，you 换成 I。",
         "lines": [
           "Are *you* ready?",
@@ -315,7 +287,7 @@
       },
       {
         "id": "am",
-        "at": 106.517,
+        "at": 85.752,
         "caption": "和 I 搭配的是 am。还没准备好，就这样说。",
         "lines": [
           "Are you ready?",
@@ -324,7 +296,7 @@
       },
       {
         "id": "notReady",
-        "at": 110.378,
+        "at": 89.614,
         "caption": "",
         "lines": [
           "Are you ready?",
@@ -333,68 +305,8 @@
         ]
       },
       {
-        "id": "studentAsk",
-        "at": 112.982,
-        "caption": "",
-        "lines": [
-          "Are you a student?"
-        ]
-      },
-      {
-        "id": "studentThink",
-        "at": 115.535,
-        "caption": "假如你是一名学生，试着回答。说自己，该用哪个词？",
-        "lines": [
-          "Are you a student?"
-        ]
-      },
-      {
-        "id": "studentAnswer",
-        "at": 122.734,
-        "caption": "",
-        "lines": [
-          "Are you a student?",
-          "Yes, I am."
-        ]
-      },
-      {
-        "id": "late",
-        "at": 125.607,
-        "caption": "如果想问，我迟到了吗？同样把 am 放到前面。",
-        "lines": [
-          "I *am* late.",
-          "*Am* I late?"
-        ]
-      },
-      {
-        "id": "askLate",
-        "at": 130.043,
-        "caption": "",
-        "lines": [
-          "Am I late?"
-        ]
-      },
-      {
-        "id": "lateNo",
-        "at": 131.989,
-        "caption": "",
-        "lines": [
-          "Am I late?",
-          "No, you aren’t."
-        ]
-      },
-      {
-        "id": "other",
-        "at": 134.819,
-        "caption": "对方说，你没迟到。轮到对方回答，说的就是你了。",
-        "lines": [
-          "Am *I* late?",
-          "No, *you* aren’t."
-        ]
-      },
-      {
         "id": "be",
-        "at": 141.076,
+        "at": 92.218,
         "caption": "这三个词都是 be 动词的形式。像刚才这样，把它们放到主语前面，就能提问。",
         "lines": [
           "am   ·   is   ·   are",
@@ -407,7 +319,7 @@
   },
   {
     "file": "/grammar/questions/chapter-3.mp3",
-    "seconds": 107.127,
+    "seconds": 95.826,
     "cues": [
       {
         "id": "contrastVerbs",
@@ -437,24 +349,24 @@
       {
         "id": "meaning",
         "at": 16.797,
-        "caption": "没有。这里的 like 表示喜欢。像这样，本身有具体意思的动词，叫实义动词。",
+        "caption": "没有。这里的动词是 like。想想上节课，说不喜欢时，我们请了谁来帮忙？",
         "lines": [
           "They *like* music.",
-          "like · 喜欢"
+          "They *do* not like music."
         ]
       },
       {
         "id": "helper",
-        "at": 24.232,
-        "caption": "想知道他们喜不喜欢音乐，请一个小帮手放到句首。",
+        "at": 26.488,
+        "caption": "这次来提问。选一个词，放在句首。",
         "lines": [
           "They like music.",
-          "*Do* they like music?"
+          "___ they like music?"
         ]
       },
       {
         "id": "doThey",
-        "at": 28.818,
+        "at": 30.968,
         "caption": "",
         "lines": [
           "Do they like music?"
@@ -462,7 +374,7 @@
       },
       {
         "id": "do",
-        "at": 31.194,
+        "at": 33.344,
         "caption": "这里的 do 帮忙提问，叫助动词。不用把它翻译成做。",
         "lines": [
           "*Do* they like music?",
@@ -471,18 +383,17 @@
       },
       {
         "id": "subjects",
-        "at": 35.858,
-        "caption": "在这样的句子里，主语是我、你、我们或他们，提问都用 do。",
+        "at": 38.008,
+        "caption": "换成我、你、我们，提问也用 do。",
         "lines": [
           "Do *I* like music?",
           "Do *you* like music?",
-          "Do *we* like music?",
-          "Do *they* like music?"
+          "Do *we* like music?"
         ]
       },
       {
         "id": "two",
-        "at": 44.563,
+        "at": 42.623,
         "caption": "",
         "lines": [
           "Do they like music?",
@@ -491,7 +402,7 @@
       },
       {
         "id": "plural",
-        "at": 47.994,
+        "at": 46.054,
         "caption": "米娅和利奥是两个人，可以用 they 来代替，所以也用 do。",
         "lines": [
           "Do *they* like music?",
@@ -500,7 +411,7 @@
       },
       {
         "id": "askYou",
-        "at": 54.377,
+        "at": 52.437,
         "caption": "",
         "lines": [
           "Do you like music?"
@@ -508,7 +419,7 @@
       },
       {
         "id": "likeYou",
-        "at": 56.858,
+        "at": 54.918,
         "caption": "如果你喜欢音乐，可以完整地回答。",
         "lines": [
           "Do you like music?"
@@ -516,7 +427,7 @@
       },
       {
         "id": "fullYes",
-        "at": 60.055,
+        "at": 58.115,
         "caption": "",
         "lines": [
           "Do you like music?",
@@ -525,7 +436,7 @@
       },
       {
         "id": "shorter",
-        "at": 62.962,
+        "at": 61.022,
         "caption": "双方都知道在聊音乐，也可以说得简短些。",
         "lines": [
           "Do you like music?",
@@ -534,7 +445,7 @@
       },
       {
         "id": "likeYes",
-        "at": 66.679,
+        "at": 64.739,
         "caption": "",
         "lines": [
           "Do you like music?",
@@ -544,7 +455,7 @@
       },
       {
         "id": "likeNo",
-        "at": 70.062,
+        "at": 68.122,
         "caption": "不喜欢，就在 do 后面加 not。两个词也可以缩写成 don't。",
         "lines": [
           "No, I *do not*.",
@@ -553,7 +464,7 @@
       },
       {
         "id": "dont",
-        "at": 75.701,
+        "at": 73.761,
         "caption": "",
         "lines": [
           "Do you like music?",
@@ -562,18 +473,8 @@
         ]
       },
       {
-        "id": "short",
-        "at": 78.715,
-        "caption": "这里也是问你，答我。用 do 或者 don't，后面喜欢音乐的部分就不用重复了。",
-        "lines": [
-          "Do *you* like music?",
-          "Yes, *I do*.",
-          "No, *I don’t*."
-        ]
-      },
-      {
         "id": "read",
-        "at": 86.926,
+        "at": 75.625,
         "caption": "米娅和利奥都喜欢阅读。朋友问你。",
         "lines": [
           "Mia and Leo",
@@ -582,7 +483,7 @@
       },
       {
         "id": "reading",
-        "at": 90.479,
+        "at": 79.178,
         "caption": "",
         "lines": [
           "Do they like reading?"
@@ -590,7 +491,7 @@
       },
       {
         "id": "pickReply",
-        "at": 92.776,
+        "at": 81.475,
         "caption": "选一句符合实际情况的简短回答。",
         "lines": [
           "Do they like reading?"
@@ -598,7 +499,7 @@
       },
       {
         "id": "reply",
-        "at": 97.037,
+        "at": 85.736,
         "caption": "",
         "lines": [
           "Do they like reading?",
@@ -607,7 +508,7 @@
       },
       {
         "id": "explain",
-        "at": 99.142,
+        "at": 87.841,
         "caption": "他们确实喜欢。问题用 do 开头，回答说的还是他们，所以用这一句。",
         "lines": [
           "*Do* they like reading?",
@@ -618,7 +519,7 @@
   },
   {
     "file": "/grammar/questions/chapter-4.mp3",
-    "seconds": 168.201,
+    "seconds": 129.045,
     "cues": [
       {
         "id": "person",
@@ -663,27 +564,17 @@
         ]
       },
       {
-        "id": "thirdPerson",
-        "at": 24.773,
-        "caption": "说自己是第一人称，称呼对方是第二人称，谈到另外的人或事物，就是第三人称。",
-        "lines": [
-          "I　我",
-          "you　你",
-          "she　她"
-        ]
-      },
-      {
         "id": "third",
-        "at": 32.597,
-        "caption": "第三人称里，只说一个人或一个事物，叫第三人称单数。比如米娅，可以用 she 来代替。",
+        "at": 24.773,
+        "caption": "米娅可以换成 she。还记得吗？在这个肯定句里，动词要用三单形式。",
         "lines": [
-          "he · she · it",
-          "Mia → *she*"
+          "Mia → *she*",
+          "Mia like*s* music."
         ]
       },
       {
         "id": "does",
-        "at": 40.863,
+        "at": 31.149,
         "caption": "再看原句。这里的 likes 表示喜欢。主语米娅是第三人称单数，用 does 提问。",
         "lines": [
           "Mia like*s* music.",
@@ -692,27 +583,25 @@
       },
       {
         "id": "guess",
-        "at": 48.027,
-        "caption": "想一想，后面继续用 likes，还是换回 like 呢？",
+        "at": 38.313,
+        "caption": "句首已经有了帮手，后面的动词该选哪一个？",
         "lines": [
           "Mia like*s* music.",
-          "*Does* Mia ___ music?",
-          "likes　 /　 like"
+          "*Does* Mia ___ music?"
         ]
       },
       {
         "id": "why",
-        "at": 53.084,
-        "caption": "前面的 does 已经体现了第三人称单数，后面的动词就用原形。",
+        "at": 44.271,
+        "caption": "和上节课一样，前面有了 does，后面的动词就用原形。",
         "lines": [
-          "Mia like*s* music.",
-          "*Does* Mia ___ music?",
-          "likes → *like*"
+          "Mia does not like tea.",
+          "*Does* Mia *like* music?"
         ]
       },
       {
         "id": "answer",
-        "at": 60.429,
+        "at": 49.648,
         "caption": "",
         "lines": [
           "Mia likes music.",
@@ -720,35 +609,8 @@
         ]
       },
       {
-        "id": "forms",
-        "at": 64.173,
-        "caption": "原形就是动词最基本的形式。比如 likes 的原形是 like。",
-        "lines": [
-          "likes → *like*"
-        ]
-      },
-      {
-        "id": "playsBase",
-        "at": 70.284,
-        "caption": "再看，plays 换回 play。",
-        "lines": [
-          "likes → *like*",
-          "plays → *play*"
-        ]
-      },
-      {
-        "id": "goesBase",
-        "at": 73.835,
-        "caption": "而 goes 的原形是 go。要找动词原来的形式，不能每次都只去掉最后一个字母。",
-        "lines": [
-          "likes → *like*",
-          "plays → *play*",
-          "goes → *go*"
-        ]
-      },
-      {
         "id": "both",
-        "at": 83.297,
+        "at": 53.392,
         "caption": "主语是 they，用 do。主语是米娅，用 does。后面的动词有什么共同点？",
         "lines": [
           "*Do* they like music?",
@@ -757,7 +619,7 @@
       },
       {
         "id": "same",
-        "at": 91.818,
+        "at": 61.913,
         "caption": "都是 like。用 do 或 does 来帮忙提问，后面的实义动词都用原形。",
         "lines": [
           "Do they *like* music?",
@@ -766,7 +628,7 @@
       },
       {
         "id": "likes",
-        "at": 100.136,
+        "at": 70.231,
         "caption": "米娅确实喜欢音乐。简短回答时，可以说。",
         "lines": [
           "Does Mia like music?"
@@ -774,7 +636,7 @@
       },
       {
         "id": "doesYes",
-        "at": 104.667,
+        "at": 74.762,
         "caption": "",
         "lines": [
           "Does Mia like music?",
@@ -783,7 +645,7 @@
       },
       {
         "id": "ifNo",
-        "at": 107.3,
+        "at": 77.395,
         "caption": "用 she 代替米娅，用 does 来回答。如果她不喜欢呢？",
         "lines": [
           "Does *Mia* like music?",
@@ -792,7 +654,7 @@
       },
       {
         "id": "doesnt",
-        "at": 113.703,
+        "at": 83.798,
         "caption": "否定时用 does not，也可以缩写成 doesn't。",
         "lines": [
           "No, she *does not*.",
@@ -801,7 +663,7 @@
       },
       {
         "id": "doesNo",
-        "at": 117.913,
+        "at": 88.008,
         "caption": "",
         "lines": [
           "Does Mia like music?",
@@ -811,7 +673,7 @@
       },
       {
         "id": "football",
-        "at": 121.743,
+        "at": 91.838,
         "caption": "",
         "lines": [
           "Leo plays football."
@@ -819,7 +681,7 @@
       },
       {
         "id": "leo",
-        "at": 124.222,
+        "at": 94.317,
         "caption": "利奥平时踢足球。现在换你来提问。",
         "lines": [
           "Leo plays football."
@@ -827,7 +689,7 @@
       },
       {
         "id": "pickVerb",
-        "at": 127.715,
+        "at": 97.81,
         "caption": "先选句首的词，再选后面动词的形式。",
         "lines": [
           "Leo plays football.",
@@ -836,8 +698,8 @@
       },
       {
         "id": "made",
-        "at": 132.866,
-        "caption": "对，前面用 does，后面的动词就换回原形。",
+        "at": 102.961,
+        "caption": "句首用 does，后面就用原形。",
         "lines": [
           "Leo play*s* football.",
           "*Does* Leo *play* football?"
@@ -845,34 +707,16 @@
       },
       {
         "id": "footballAsk",
-        "at": 137.661,
+        "at": 106.645,
         "caption": "",
         "lines": [
           "Leo plays football.",
           "Does Leo play football?"
-        ]
-      },
-      {
-        "id": "he",
-        "at": 140.571,
-        "caption": "从原句知道，利奥踢足球。用 he 代替利奥，可以这样回答。",
-        "lines": [
-          "Leo plays football.",
-          "Does Leo play football?"
-        ]
-      },
-      {
-        "id": "heDoes",
-        "at": 146.203,
-        "caption": "",
-        "lines": [
-          "Does Leo play football?",
-          "Yes, he does."
         ]
       },
       {
         "id": "tennis",
-        "at": 148.711,
+        "at": 109.555,
         "caption": "换个情况，利奥不喜欢网球。听朋友怎么问。",
         "lines": [
           "tennis · 网球"
@@ -880,7 +724,7 @@
       },
       {
         "id": "tennisAsk",
-        "at": 152.868,
+        "at": 113.712,
         "caption": "",
         "lines": [
           "Does Leo like tennis?"
@@ -888,7 +732,7 @@
       },
       {
         "id": "yourTurn",
-        "at": 155.69,
+        "at": 116.534,
         "caption": "试着自己说一句否定回答。",
         "lines": [
           "Does Leo like tennis?"
@@ -896,7 +740,7 @@
       },
       {
         "id": "heNo",
-        "at": 160.216,
+        "at": 121.06,
         "caption": "",
         "lines": [
           "Does Leo like tennis?",
@@ -905,7 +749,7 @@
       },
       {
         "id": "whyNo",
-        "at": 162.693,
+        "at": 123.537,
         "caption": "用 he 指利奥。他不喜欢，所以用 doesn't。",
         "lines": [
           "Does *Leo* like tennis?",
@@ -916,7 +760,7 @@
   },
   {
     "file": "/grammar/questions/chapter-5.mp3",
-    "seconds": 123.4,
+    "seconds": 108.27,
     "cues": [
       {
         "id": "tired",
@@ -963,60 +807,32 @@
       {
         "id": "contrast",
         "at": 17.501,
-        "caption": "同样说的是利奥。刚才有 is，直接提前。再看踢足球这句，先找动词。",
-        "lines": [
-          "Leo *is* tired.",
-          "*Is* Leo tired?",
-          "Leo plays football."
-        ]
-      },
-      {
-        "id": "findPlay",
-        "at": 26.3,
-        "caption": "是 plays，表示踢球。这里要请 do 或 does 帮忙。",
-        "lines": [
-          "Leo *plays* football.",
-          "___ Leo ___ football?"
-        ]
-      },
-      {
-        "id": "chooseDoes",
-        "at": 31.512,
-        "caption": "再看主语。利奥可以用 he 代替，所以选 does。",
-        "lines": [
-          "*Leo* plays football.",
-          "*Does* Leo ___ football?"
-        ]
-      },
-      {
-        "id": "finishPlay",
-        "at": 36.518,
-        "caption": "最后，把动词换回原形。",
+        "caption": "再看踢足球这句。主语还是利奥，动词却变了。这次要请 does 帮忙，后面的动词换回原形。",
         "lines": [
           "Leo play*s* football.",
-          "Does Leo *play* football?"
+          "*Does* Leo *play* football?"
         ]
       },
       {
         "id": "recallBe",
-        "at": 40.538,
-        "caption": "我们一起回想一下。接下来不用点击，在心里想一想就好。要把这句话变成问题，先找哪个词呢？",
+        "at": 28.665,
+        "caption": "换一句试试。在心里想一想，怎么问这个房间安不安静？",
         "lines": [
-          "Leo is tired."
+          "The room is quiet."
         ]
       },
       {
         "id": "verifyBe",
-        "at": 51.815,
+        "at": 36.685,
         "caption": "先看动词。这里有 is，把它放到主语前面。",
         "lines": [
-          "Leo *is* tired.",
-          "*Is* Leo tired?"
+          "The room *is* quiet.",
+          "*Is* the room quiet?"
         ]
       },
       {
         "id": "recallDo",
-        "at": 57.984,
+        "at": 42.854,
         "caption": "再看看这两句。在心里想一想，哪一句用 do 提问，哪一句用 does 呢？",
         "lines": [
           "They like music.",
@@ -1025,7 +841,7 @@
       },
       {
         "id": "verifyDo",
-        "at": 69.036,
+        "at": 53.906,
         "caption": "第一句的主语是 they，用 do。",
         "lines": [
           "They like music.",
@@ -1035,7 +851,7 @@
       },
       {
         "id": "verifyDoes",
-        "at": 73.644,
+        "at": 58.514,
         "caption": "第二句的主语是米娅，用 does。别忘了，后面的动词要用原形。",
         "lines": [
           "They like music.",
@@ -1046,7 +862,7 @@
       },
       {
         "id": "recallShort",
-        "at": 82.273,
+        "at": 67.143,
         "caption": "假如你已经准备好了，试着在心里简短地回答一下。",
         "lines": [
           "Are you ready?"
@@ -1054,7 +870,7 @@
       },
       {
         "id": "verifyShort",
-        "at": 91.098,
+        "at": 75.968,
         "caption": "朋友问你，回答时说的是我。",
         "lines": [
           "Are you ready?",
@@ -1063,7 +879,7 @@
       },
       {
         "id": "recallNot",
-        "at": 95.56,
+        "at": 80.43,
         "caption": "利奥不喜欢网球。想一想，这次该怎么回答呢？",
         "lines": [
           "Does Leo like tennis?"
@@ -1071,7 +887,7 @@
       },
       {
         "id": "verifyNot",
-        "at": 103.709,
+        "at": 88.579,
         "caption": "用 he 代替利奥。否定简答，用 doesn't。",
         "lines": [
           "Does Leo like tennis?",
@@ -1080,7 +896,7 @@
       },
       {
         "id": "method",
-        "at": 109.584,
+        "at": 94.454,
         "caption": "提问时，先看原句的动词，再看主语。回答时，想想实际情况，还有现在说的是谁。",
         "lines": [
           "Leo *is* tired. → *Is* Leo tired?",
@@ -1092,7 +908,7 @@
       },
       {
         "id": "practice",
-        "at": 118.753,
+        "at": 103.623,
         "caption": "好，换几个新场景，试试自己问，自己答。",
         "lines": [
           "Leo *is* tired. → *Is* Leo tired?",

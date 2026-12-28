@@ -135,6 +135,14 @@ for(const [i,track] of subjectMix.entries()){
 assert.deepEqual(subjectMix.flatMap(t=>t.cues.filter(c=>c.id.startsWith("pick")).map(c=>c.id)),
   ["pickDog","pickHead","pickBag","pickWalls","pickColor"]);
 for(let i=1;i<=5;i++)assert.ok(validMP3(readFileSync("public/grammar/subject/explain-"+i+".mp3")));
+const chapterReview=JSON.parse(readFileSync("src/lib/grammar/first-review.json","utf8"));
+assert.deepEqual(chapterReview.map(t=>t.cues.map(c=>c.id)),[
+  ["intro","draft","ask"],["you","ben","check"],["negative","sport"],["ready","result","subject","verb","object","end"]
+]);
+for(const {file,cues,seconds} of chapterReview){
+  assert.ok(validMP3(readFileSync("public"+file)),file);
+  assert.ok(cues.every((c,i)=>c.text&&c.at>(cues[i-1]?.at??0)&&c.at<seconds),file);
+}
 if(process.argv.includes("--grammar-audio-only")){
   console.log("PASS grammar audio, captions and interactions");
   process.exit(0);
@@ -436,8 +444,9 @@ async function runStudyTests(){
       Q01:["am","are","is","are","are"],
       Q02:["Girls","sing songs","The book","is happy","is a student"],
       Q03:["opens","Anna","the car","没有宾语","没有宾语"],
-      Q04:["read","play / plays","watches","flies","has"],
-      Q05:["I am not hungry.","are not","do not","does not / study","do not / have"]
+      Q04:["walks","play / plays","watches","flies","has"],
+      Q05:["I am not hungry.","are not","do not","does not / study","do not / have"],
+      A02:["clear / clearly","nice","packed","slowly","形容词"]
     };
     for(const [id,answers] of Object.entries(keys)){
       const load=()=>request(endpoint+"?id="+id);
@@ -462,6 +471,10 @@ async function runStudyTests(){
         current=await act(current,"answer",n);
         assert.equal(current.question.feedback.answer,n);
         assert.equal(current.question.feedback.independent,i!==1);
+        const peek=await request(endpoint+"?id="+id+"&review=1");
+        assert.equal(peek.review.length,i===answers.length-1?5:0);
+        assert.equal(peek.revision,current.revision);
+        assert.equal((await load()).step,current.step);
         current=await act(current,"next");
       }
       assert.equal(current.review.length,5);
@@ -474,15 +487,16 @@ async function runStudyTests(){
       assert.equal(recovered.attempts.filter(a=>a.point===id+"-v2").length,5);
     }
     const oldChapter=await request("backup");
-    for(const [point,version,step] of [["Q02",1,4],["Q05-v2",2,9]]){
+    for(const [point,version,step] of [["Q02",1,4],["Q04-v2",2,5],["Q05-v2",2,9],["A02",1,4]]){
       oldChapter.grammar.progress.find(p=>p.point===point).version=version;
       for(const a of oldChapter.grammar.attempts.filter(a=>a.point===point)){
         a.version=version;
-        if(point==="Q02"&&a.step===step)a.first_choice=a.final_choice=1;
+        if((point==="Q02"||point==="Q04-v2")&&a.step===step)a.first_choice=a.final_choice=1;
+        if(point==="A02"&&a.step===step)a.first_choice=a.final_choice=0;
       }
     }
     await request("backup",oldChapter);
-    for(const [point,id,version,index,key] of [["Q02","Q02",1,0,"Girls"],["Q05-v2","Q05",2,3,"does not / study"]]){
+    for(const [point,id,version,index,key] of [["Q02","Q02",1,0,"Girls"],["Q04-v2","Q04",2,0,"walks"],["Q05-v2","Q05",2,3,"does not / study"],["A02","A02",1,0,"clear / clearly"]]){
       const v=await request(endpoint+"?id="+id);
       assert.equal(v.version,version+1);
       assert.deepEqual(v.items.map(i=>i.done),[0,1,2,3,4].map(i=>i!==index));
@@ -496,7 +510,7 @@ async function runStudyTests(){
       assert((await request(endpoint+"?id="+id)).complete);
     }
     await request("backup",before);
-    console.log("PASS · 第一章六课 30 题、旧文字课历史兼容");
+    console.log("PASS · 第一章六课、A02 双空换题与历史兼容");
     console.log("PASS · 语法首答、提示、续学、过期写入、跳题、统一结算和备份兼容");
   }
   if(process.argv.includes("--grammar-only"))return;

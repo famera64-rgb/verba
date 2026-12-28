@@ -1,0 +1,47 @@
+.sentence {display:inline-block;white-space:nowrap;padding-bottom:1.25em}
+.part {position:relative;isolation:isolate}
+.sentence>.part:first-child {margin-right:.18em}
+.sentence>.part .part+.part {margin-left:.12em}
+.label {
+  position:absolute;top:calc(100% + .55em);left:50%;transform:translateX(-50%);
+  color:var(--muted);font:500 clamp(13px,1.12vw,16px)/1.45 var(--font-ui);
+  letter-spacing:0;white-space:nowrap;
+}
+.part:has(>.label)::after {
+  content:"";position:absolute;top:calc(100% + .1em);left:0;right:0;
+  height:.12em;border:1px solid #b7cfc1;border-top:0;border-radius:0 0 4px 4px;
+}
+.part[data-whole=true],.token[data-new=true],.token[data-anchor=true] {color:var(--green)}
+.part[data-whole=true]::before {
+  content:"";position:absolute;inset:68% -.04em 0;z-index:-1;
+  background:url("/brand/word-brush.svg") center/100% 100% no-repeat;
+}
+.token {position:relative}
+.token[data-anchor=true]::after {
+  content:"";position:absolute;inset:auto 0 -.1em;height:2px;border-radius:1em;background:currentColor;
+}
+.ending {display:inline-grid;grid-template-columns:0fr;vertical-align:bottom;opacity:0}
+.ending>span {overflow:hidden;white-space:pre}
+.ending[data-visible=true] {grid-template-columns:1fr;opacity:1}
+.swap {display:inline-flex;align-items:baseline;white-space:nowrap}
+.swap>span {width:1.8em}
+.swap>span:nth-child(2) {width:2.6em}
+@media(max-width:520px){
+  .sentence {padding-bottom:1.7em}
+  .sentence>.part:first-child {margin-right:.32em}
+  .sentence>.part .part+.part {margin-left:.22em}
+}
+@media(prefers-reduced-motion:no-preference){
+  .part,.token {transition:color .28s}
+  .label {animation:label .36s ease-out both}
+  .part[data-whole=true]::before,.part:has(>.label)::after,.token[data-anchor=true]::after {
+    animation:extend .55s var(--ease-out-expo) both;
+  }
+  .ending {transition:grid-template-columns .56s var(--ease-out-expo),opacity .4s ease-out}
+  .swap[data-exchange=true]>span:first-child {animation:left .88s ease-in-out both}
+  .swap[data-exchange=true]>span:last-child {animation:right .88s ease-in-out both}
+  @keyframes left {from{transform:translateX(4.4em)}50%{transform:translate(2.2em,-.85em)}to{transform:none}}
+  @keyframes right {from{transform:translateX(-4.4em)}50%{transform:translate(-2.2em,.85em)}to{transform:none}}
+  @keyframes extend {from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+  @keyframes label {from{opacity:0;transform:translate(-50%,3px)}to{opacity:1;transform:translate(-50%,0)}}
+}

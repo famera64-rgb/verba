@@ -1,0 +1,64 @@
+.example {margin:0;letter-spacing:-.012em}
+.reading {display:block;color:var(--muted);font-size:.72em;line-height:1.45}
+.reveal {display:inline-grid;vertical-align:baseline}
+.reveal>span {grid-area:1/1}
+.pending {color:var(--muted)}
+.example [data-ending] {white-space:nowrap}
+.example small,.reference {
+  display:block;color:var(--muted);font:500 clamp(15px,1.3vw,18px)/1.6 var(--font-ui);
+  letter-spacing:0;text-wrap:balance;
+}
+.example>small:only-child {font-size:clamp(19px,1.7vw,23px);line-height:2.35}
+.equation {display:inline-grid;grid-template-columns:3.6em 1.8em 3.6em;align-items:baseline}
+.equation>span:first-child {justify-self:end}
+.equation[data-single=true]>span:first-child {transform:translateX(calc(50% + .9em))}
+.equation>span:last-child {text-align:left}
+.arrow {color:var(--muted);font:400 .7em/1.4 var(--font-ui)}
+.reference {display:grid;justify-items:center;align-items:center;min-height:64px}
+.reference small {min-height:1.55em;font-size:14px}
+.vowels {display:flex;gap:1em;font:clamp(22px,2vw,29px)/1.35 var(--font-reading)}
+.formula {font:clamp(22px,2vw,29px)/1.35 var(--font-reading)}
+.example[data-hidden=true],.example [data-hidden=true] {visibility:hidden;opacity:0}
+.example [data-letter=true],.vowels [data-letter=true],.example [data-ending=true] {color:var(--green)}
+.example [data-letter=true],.vowels [data-letter=true] {
+  text-decoration:underline .06em;text-underline-offset:.16em;text-decoration-skip-ink:none;
+}
+.example [data-ending]{position:relative;isolation:isolate}
+.example [data-ending=true]::before {
+  content:"";position:absolute;inset:68% -.04em 0;z-index:-1;
+  background:url("/brand/word-brush.svg") center/100% 100% no-repeat;
+}
+@media(prefers-reduced-motion:no-preference){
+  .equation>span:first-child {transition:transform .42s var(--ease-out-expo)}
+  .example[data-hidden],.example [data-hidden] {transition:opacity .36s ease-out}
+  .example [data-ending],.example [data-letter],.vowels span {transition:color .28s}
+  .example [data-ending=true]::before {animation:stroke .42s var(--ease-out-expo) both}
+  @keyframes stroke {from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+}
+
+/* Q04: assemble the ending below its own place in the sentence. */
+.slot,.suffix {display:inline-grid;vertical-align:baseline}
+.slot>span,.suffix>span {grid-area:1/1;justify-self:center}
+.suffix>span {justify-self:start}
+.slot [aria-hidden=true] {visibility:hidden;opacity:0}
+.movingWord {white-space:nowrap;transform:translateY(1.75em)}
+.slot[data-inserted=true] .movingWord,.slot[data-preview=true] .movingWord {transform:none}
+.suffix>span[aria-hidden=true] {transform:translateY(-.24em)}
+.suffix>span:last-child[aria-hidden=true] {transform:translateY(.24em)}
+.meaning {font:500 .55em/1.5 var(--font-ui);color:var(--muted)}
+.habit[data-ending=true] {color:var(--green)}
+.removed {display:inline-block}
+.removed[data-out=true] {opacity:.35;text-decoration:line-through;transform:translateX(.22em)}
+.spelling {display:grid;--row-gap:clamp(14px,2.5vh,26px);gap:var(--row-gap)}
+.spelling[data-play=true] .example {transform:translateY(calc(-100% - var(--row-gap)))}
+.clause,.when {display:inline-block;white-space:nowrap}
+@media(max-width:760px){
+  .clause {display:block}
+  .clause[data-open=true] {padding-bottom:1.85em}
+}
+@media(prefers-reduced-motion:no-preference){
+  .slot [aria-hidden] {transition:transform .6s var(--ease-out-expo),opacity .32s,visibility .32s}
+  .slot .movingWord {transition-duration:.78s,.32s,.32s}
+  .removed,.spelling .example[data-hidden] {transition:transform .62s var(--ease-out-expo),opacity .4s}
+  .clause {transition:padding-bottom .7s var(--ease-out-expo)}
+}

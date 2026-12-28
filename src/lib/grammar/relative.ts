@@ -23,7 +23,10 @@ export const policy=policyParts.join(" ");
 export const policyGloss="measures 措施 · introduced 推出 · significantly 显著地 · reduced 减少 · pollution 污染";
 export const ticketSentence="The price of the tickets that we bought went up.";
 export type Scene={
+  speakers?:string[];
+  selection?:import("./selection").WordTask;
   kind:Interaction|"insert";prompt:string;sentence:string;answer:string;hint:string;
+  rangeFeedback?:"bounds";
   pieces?:string[];shortHint?:string;longHint?:string;wordHints?:Record<string,string>;remove?:boolean;gloss?:string;
 };
 // Named checks belong to the lesson, not the historical numbered progress slots.

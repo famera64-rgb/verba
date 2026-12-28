@@ -27,9 +27,11 @@ for(const [i,text] of ["I bought a book.","The book is interesting.","I bought i
 const tense=process.argv.includes("--tense");
 const questions=process.argv.includes("--questions");
 const subject=process.argv.includes("--subject");
-const chapter=process.argv.find(a=>a.startsWith("--first="))?.slice(8);
-if(process.argv.some(a=>a.startsWith("--first"))&&!/^(A01|Q0[1-5])$/.test(chapter??""))throw Error("Unknown lesson");
-const classroom=chapter?(await import("./first-chapter.mjs")).script(chapter).takes:subject?subjectTakes:questions?questionTakes:tense?tenseTakes:relativeTakes;
+const chapterArgs=process.argv.filter(a=>/^--(first|second)/.test(a));
+const chapter=chapterArgs[0]?.split("=")[1];
+const authoring=chapterArgs[0]?.startsWith("--second")?await import("./second-chapter.mjs"):await import("./first-chapter.mjs");
+if(chapterArgs.length&&(chapterArgs.length!==1||!/^--(first|second)=\w+$/.test(chapterArgs[0])||!authoring.units.includes(chapter)))throw Error("Unknown lesson");
+const classroom=chapter?authoring.script(chapter).takes:subject?subjectTakes:questions?questionTakes:tense?tenseTakes:relativeTakes;
 const continuous=!!chapter||subject||questions||tense||process.argv.includes("--continuous");
 const only=process.argv.find(arg=>arg.startsWith("--only="))?.slice(7).split(",");
 if(only&&(!continuous||only.some(id=>!classroom.some(t=>t.id===id))))throw Error("Unknown classroom take");

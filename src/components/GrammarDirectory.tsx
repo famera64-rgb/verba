@@ -9,8 +9,7 @@ import { unitId } from "@/lib/grammar/relative";
 import { tenseId } from "@/lib/grammar/tense";
 import { questionsId } from "@/lib/grammar/questions";
 import { subjectId } from "@/lib/grammar/subject";
-import { firstUnits } from "@/lib/grammar/first";
-import { classrooms } from "./grammarClassrooms";
+import { grammarPath } from "./grammarChapters";
 import s from "./GrammarDirectory.module.css";
 
 const common=["说出一句话","把意思说清楚","看清句子关系","读出隐含条件","连起来读"];
@@ -18,6 +17,7 @@ const exams=["读出句子核心","主从、并列和被动","看清名词后的
 const routes=[{value:"all",label:"全部语法"},{value:"exam",label:"考研英语"}];
 const num=(n:number)=>String(n).padStart(2,"0");
 const group=(n:number,exam:boolean)=>(exam?[12,24,35,47,60]:[4,10,19,22,24]).findIndex(max=>n<=max);
+export const directoryAt=(chapter:number)=>({...initialDirectory,chapter,stage:group(chapter,false)});
 export type DirectoryState={exam:boolean;stage:number;chapter:number;query:string};
 export const initialDirectory={exam:false,stage:0,chapter:1,query:""};
 
@@ -38,23 +38,17 @@ function PointRow({point,course,busy,load,order}:{point:Point;course?:CourseRow;
 }
 
 type Props={rows:CourseRow[];points:Point[];load:(id:string)=>void;busy:boolean;retry:ReactNode;title:RefObject<HTMLHeadingElement|null>;
-  state:DirectoryState;change:(s:DirectoryState)=>void};
-export default function GrammarDirectory({rows,points,load,busy,retry,title,state,change}:Props){
+  state:DirectoryState;change:(s:DirectoryState)=>void;openReview:(chapter:number)=>void};
+export default function GrammarDirectory({rows,points,load,busy,retry,title,state,change,openReview}:Props){
   const {stage,exam,query,chapter}=state;
   const [preview,setPreview]=useState(false);
   const directory=useRef<HTMLElement>(null);
   const stages=exam?exams:common;
-  const courses=new Map(rows.map(r=>[r.id,r]));
+  const {byPoint:courses,examLead,recommended,reviewFor}=grammarPath(rows,points);
   const classroom=courses.get(unitId);
   const questions=courses.get(questionsId);
   const subject=courses.get(subjectId);
-  for(const row of rows){
-    const point=classrooms.get(row.id)?.point;
-    if(point)courses.set(point,row);
-  }
-  const nextBasic=[...firstUnits,"Q06"].map(id=>courses.get(id)).find(row=>row?.status==="未开始");
-  const lead=rows.filter(r=>r.status==="学习中"&&(!exam||r.id===unitId||points.some(p=>p.id===r.id&&p.priority)))
-    .sort((a,b)=>b.updated-a.updated)[0]??(!exam?nextBasic:undefined)??classroom;
+  const lead=exam?examLead:recommended;
   const other=!exam&&lead?.id===unitId?courses.get(tenseId):classroom;
   const search=query.trim().toLowerCase();
   const list=(exam?points.filter(p=>p.priority).sort((a,b)=>a.priority-b.priority):points)
@@ -75,7 +69,7 @@ export default function GrammarDirectory({rows,points,load,busy,retry,title,stat
     {!lead?busy&&<div role="status" aria-label="加载语法目录" className="shimmer" style={{height:200}}/>:<>
       <div className={s.intro}>
         <div className={s.lead}>
-          <div><div className={s.tag}>{lead.status==="未开始"?"推荐学习":lead.status==="学习中"?"继续学习":"学习回顾"} · {lead.id===unitId?"互动课堂":lead.unit}</div>
+          <div><div className={s.tag}>{lead.status==="未开始"?"推荐学习":lead.status==="学习中"?"继续学习":lead.status==="需要巩固"?"建议巩固":"学习回顾"} · {lead.id===unitId?"互动课堂":lead.unit}</div>
           <h2>{lead.title}</h2><p>{lead.goal}</p>
           <div className={s.entries}><button disabled={busy} className="btn btn-accent" onClick={()=>load(lead.id)}>
             {lead.status==="未开始"?"进入课堂":lead.status==="学习中"?"继续学习":"查看回顾"}<ArrowRight size={16}/></button>
@@ -120,12 +114,18 @@ export default function GrammarDirectory({rows,points,load,busy,retry,title,stat
             chapters.map(ch=>{
               const subset=list.filter(p=>p.chapter===ch);
               const open=ch===chapter;
+              const review=reviewFor(ch);
               return <div key={ch} className={s.chapter}>
                 <button aria-expanded={open} onClick={()=>change({...state,chapter:open?0:ch})}>
                   <span>{num(ch)}</span>{subset[0].unit}<small>{subset.length} 项</small><ChevronDown size={16}/>
                 </button>
                 <div className={s.expand} inert={!open} aria-hidden={!open}><div>
                   {subset.map((p,i)=><PointRow key={p.id} point={p} course={courses.get(p.id)} busy={busy} order={i+1} load={load}/>)}
+                  {review&&<div className={s.entry}>
+                    <button className={s.point} data-available="true" disabled={busy} onClick={()=>openReview(ch)}>
+                      <Check size={16}/>{review.title}<small>{review.description}</small><ArrowRight size={16}/>
+                    </button>
+                  </div>}
                 </div></div>
               </div>;
             })}

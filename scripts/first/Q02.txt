@@ -35,8 +35,8 @@ The room is quiet.|换一幅静静的画面。
 =|@The room is quiet.
 *The room* is quiet.|房间很安静。房间没做动作，仍然是这句在说的对象。The room 是主语。
 The room *is quiet*.|is 是动词，quiet 表示安静。is quiet 合起来说房间怎么样，是整个谓语。|3
-!Mia is a teacher.|@Mia is a teacher.
-Mia *is a teacher*.|米娅是老师。介绍她的身份，整个谓语是 is a teacher。|3
+!Anna is a teacher.|@Anna is a teacher.
+Anna *is a teacher*.|安娜是老师。介绍她的身份，整个谓语是 is a teacher。|3
 The cat is small.|@The cat is small.
 ?The cat is small./这只猫很小。|这只猫很小。请圈出整个谓语。||别漏掉 is，也要说出猫怎么样。|is small|span|说状态
 The cat *is small*.|is small 说它怎么样。再看一句。

@@ -1,0 +1,1476 @@
+{
+  "A02": {
+    "phases": [
+      "形容词 · 描述人和事物",
+      "副词 · 说明动作怎么做",
+      "选词、词尾与程度",
+      "词尾的例外与用词方法"
+    ],
+    "checks": {
+      "1": {
+        "kind": "word",
+        "prompt": "第二句里，安静的是什么？请点出那个词。",
+        "sentence": "A quiet room. The room is quiet.",
+        "answer": "@4",
+        "selection": {
+          "scope": [
+            3,
+            6
+          ],
+          "linkFrom": 6,
+          "breakBefore": 3
+        },
+        "hint": "试着说，什么很安静？",
+        "wordHints": {
+          "@5": "is 把两边连起来。安静的是哪样东西？"
+        }
+      },
+      "2": {
+        "kind": "word",
+        "prompt": "轻轻地做什么？请点出那个动作。",
+        "sentence": "Please close the door quietly.",
+        "answer": "@1",
+        "selection": {
+          "linkFrom": 4
+        },
+        "hint": "想想怎么做才不会吵醒宝宝。",
+        "wordHints": {
+          "@3": "门本身安静，还是关门时别出声？"
+        }
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "想想看，这里说的是宝宝的特点，还是怎么睡？选一个词填进去。",
+        "sentence": "The baby sleeps ___.",
+        "pieces": [
+          "quiet",
+          "quietly"
+        ],
+        "answer": "quietly",
+        "hint": "找找表示睡觉的动作。说睡得怎样，需要哪一个词？"
+      },
+      "4": {
+        "kind": "choice",
+        "prompt": "第二句该用哪个词？请选一选。",
+        "sentence": "The train moves slowly.\nIt’s a ___ train.",
+        "pieces": [
+          "slowly",
+          "slow"
+        ],
+        "answer": "slow",
+        "hint": "第二句说的是怎样的火车。空格后面是名词还是动作？"
+      },
+      "5": {
+        "kind": "word",
+        "prompt": "这句话里，very 说的是哪个词的程度？请点一下。",
+        "sentence": "She speaks very quietly.",
+        "answer": "@3",
+        "selection": {
+          "linkFrom": 2
+        },
+        "hint": "把“非常”后面的意思补全。",
+        "wordHints": {
+          "@1": "是非常轻，还是非常说？"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/second/A02/chapter-1.mp3",
+        "seconds": 85.896,
+        "cues": [
+          {
+            "id": "invite",
+            "at": 1.35,
+            "caption": "朋友第一次开车送你回家。想夸她开车小心，听听这两种说法。",
+            "lines": [
+              "夸夸开车的朋友"
+            ]
+          },
+          {
+            "id": "driver",
+            "at": 7.574,
+            "caption": "",
+            "lines": [
+              "She’s a careful driver."
+            ]
+          },
+          {
+            "id": "driverZh",
+            "at": 9.982,
+            "caption": "她是个细心的司机。",
+            "lines": [
+              "She’s a careful driver."
+            ]
+          },
+          {
+            "id": "drive",
+            "at": 12.366,
+            "caption": "",
+            "lines": [
+              "She’s a careful driver.",
+              "She drives carefully."
+            ]
+          },
+          {
+            "id": "driveZh",
+            "at": 14.534,
+            "caption": "她开车很小心。",
+            "lines": [
+              "She’s a careful driver.",
+              "She drives carefully."
+            ]
+          },
+          {
+            "id": "person",
+            "at": 16.678,
+            "caption": "第一句，什么样的司机？细心的。这里用形容词，说明司机的特点。",
+            "lines": [
+              "She’s a [careful] {driver}.::形容词 · 什么样的司机",
+              "She drives carefully."
+            ]
+          },
+          {
+            "id": "action",
+            "at": 24.882,
+            "caption": "第二句，车开得怎么样？开得很小心。这里用副词，说明动作是怎么做的。",
+            "lines": [
+              "She’s a careful driver.",
+              "She {drives} [carefully].::副词 · 怎么开车"
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 32.996,
+            "caption": "你看，中文都能说小心。换成英语，先问自己，我要描述的是人，还是她开车的方式？",
+            "lines": [
+              "a *careful* driver::形容词 · 什么样的司机",
+              "drive *carefully*::副词 · 怎么开车"
+            ]
+          },
+          {
+            "id": "adjective",
+            "at": 42.932,
+            "caption": "我们先看形容词。它能描述人或事物的特点和状态。比如，想说什么样的司机，就把形容词放在司机这个名词前面。",
+            "lines": [
+              "a *careful* driver::形容词 + 名词"
+            ]
+          },
+          {
+            "id": "room",
+            "at": 55.076,
+            "caption": "",
+            "lines": [
+              "A quiet room."
+            ]
+          },
+          {
+            "id": "roomZh",
+            "at": 57.244,
+            "caption": "一间安静的房间。刚才是个短语。现在把它说成一句完整的话，听听安静这个词放在哪儿。",
+            "lines": [
+              "A *quiet* room.::形容词 + 名词"
+            ]
+          },
+          {
+            "id": "room2",
+            "at": 65.94,
+            "caption": "",
+            "lines": [
+              "A quiet room.",
+              "The room is quiet."
+            ]
+          },
+          {
+            "id": "room2Zh",
+            "at": 68.232,
+            "caption": "房间很安静。",
+            "lines": [
+              "A quiet room.",
+              "The room is quiet."
+            ]
+          },
+          {
+            "id": "roomPick",
+            "at": 70.376,
+            "caption": "第二句里，安静的是什么？请点出那个词。",
+            "lines": [
+              "A quiet room. The room is quiet."
+            ]
+          },
+          {
+            "id": "roomCheck",
+            "at": 75.842,
+            "caption": "还是房间。形容词可以放在名词前面，也可以像第二句这样，跟在 is 后面说明房间的状态。",
+            "lines": [
+              "A *quiet* room.::形容词 + 名词",
+              "The room is *quiet*.::主语 + be + 形容词"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "谁很安静",
+            "review": 55.076,
+            "openAt": 70.376,
+            "at": 74.442,
+            "resume": 75.692
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          7.574,
+          9.982,
+          12.366,
+          14.534,
+          16.678,
+          24.882,
+          32.996,
+          42.932,
+          55.076,
+          57.244,
+          65.94,
+          68.232,
+          70.376,
+          75.842
+        ]
+      },
+      {
+        "file": "/grammar/second/A02/chapter-2.mp3",
+        "seconds": 79.91,
+        "cues": [
+          {
+            "id": "adverb",
+            "at": 0.75,
+            "caption": "再来看副词。想说明一个动作是怎么做的，就可以用方式副词。比如，开得很小心。这里的副词就放在动词后面。",
+            "lines": [
+              "She {drives} [carefully].::怎么开车？小心地开"
+            ]
+          },
+          {
+            "id": "scene",
+            "at": 12.826,
+            "caption": "想象一下，你刚进门，屋里的人小声提醒你。",
+            "lines": [
+              "到了家门口"
+            ]
+          },
+          {
+            "id": "asleep",
+            "at": 17.994,
+            "caption": "",
+            "lines": [
+              "The baby is asleep."
+            ]
+          },
+          {
+            "id": "asleepZh",
+            "at": 20.33,
+            "caption": "宝宝睡着了。",
+            "lines": [
+              "The baby is asleep."
+            ]
+          },
+          {
+            "id": "close",
+            "at": 22.234,
+            "caption": "",
+            "lines": [
+              "Please close the door quietly."
+            ]
+          },
+          {
+            "id": "closeZh",
+            "at": 25.122,
+            "caption": "请轻轻关门。",
+            "lines": [
+              "Please close the door quietly."
+            ]
+          },
+          {
+            "id": "closePick",
+            "at": 27.098,
+            "caption": "轻轻地做什么？请点出那个动作。",
+            "lines": [
+              "Please close the door quietly."
+            ]
+          },
+          {
+            "id": "closeCheck",
+            "at": 31.772,
+            "caption": "轻轻地关门。门就在这个副词旁边，可它说明的是前面关门的动作。",
+            "lines": [
+              "Please {close} the door [quietly].::轻轻地关"
+            ]
+          },
+          {
+            "id": "position",
+            "at": 39.016,
+            "caption": "关什么？关门。有了宾语，通常先把关门说完整，再补上怎么关。别只看离得最近的那个词。",
+            "lines": [
+              "Please *close the door* quietly.::动词 + 宾语 + 方式副词"
+            ]
+          },
+          {
+            "id": "sleep",
+            "at": 49.49,
+            "caption": "轮到你来说说宝宝了。这句话想说，宝宝睡得很安静。",
+            "lines": [
+              "The baby sleeps ___."
+            ]
+          },
+          {
+            "id": "fill",
+            "at": 55.474,
+            "caption": "想想看，这里说的是宝宝的特点，还是怎么睡？选一个词填进去。",
+            "lines": [
+              "The baby sleeps ___."
+            ]
+          },
+          {
+            "id": "sleeps",
+            "at": 62.548,
+            "caption": "",
+            "lines": [
+              "The baby sleeps quietly."
+            ]
+          },
+          {
+            "id": "sleepsZh",
+            "at": 64.956,
+            "caption": "宝宝睡得很安静。说怎么睡，用副词。再听另一句。",
+            "lines": [
+              "The baby {sleeps} [quietly]."
+            ]
+          },
+          {
+            "id": "baby",
+            "at": 71.972,
+            "caption": "",
+            "lines": [
+              "The baby sleeps quietly.",
+              "The baby is quiet."
+            ]
+          },
+          {
+            "id": "babyZh",
+            "at": 74.236,
+            "caption": "宝宝很安静。这次说的是宝宝的状态，用形容词。",
+            "lines": [
+              "The baby sleeps quietly.",
+              "The {baby} is [quiet]."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "轻轻地做什么",
+            "review": 17.994,
+            "openAt": 27.098,
+            "at": 30.372,
+            "resume": 31.622
+          },
+          {
+            "step": 3,
+            "label": "选词补句",
+            "review": 49.49,
+            "openAt": 55.474,
+            "at": 61.148,
+            "resume": 62.398
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          12.826,
+          17.994,
+          20.33,
+          22.234,
+          25.122,
+          27.098,
+          31.772,
+          39.016,
+          49.49,
+          55.474,
+          62.548,
+          64.956,
+          71.972,
+          74.236
+        ]
+      },
+      {
+        "file": "/grammar/second/A02/chapter-3.mp3",
+        "seconds": 77.406,
+        "cues": [
+          {
+            "id": "form",
+            "at": 0.75,
+            "caption": "从左往右看，你发现哪里变了吗？很多表示方式的副词，都是在形容词后面加上这两个字母变来的。",
+            "lines": [
+              "careful → careful*ly*",
+              "quiet → quiet*ly*"
+            ]
+          },
+          {
+            "id": "train",
+            "at": 11.456,
+            "caption": "",
+            "lines": [
+              "The train moves slowly."
+            ]
+          },
+          {
+            "id": "trainZh",
+            "at": 14.2,
+            "caption": "火车开得慢。现在换个说法，说这是一趟慢车。",
+            "lines": [
+              "The train moves *slowly*.::怎么行驶",
+              "It’s a ___ train."
+            ]
+          },
+          {
+            "id": "chooseForm",
+            "at": 19.056,
+            "caption": "第二句该用哪个词？请选一选。",
+            "lines": [
+              "The train moves slowly.",
+              "It’s a ___ train."
+            ]
+          },
+          {
+            "id": "slowTrain",
+            "at": 24.21,
+            "caption": "",
+            "lines": [
+              "The train moves slowly.",
+              "It’s a slow train."
+            ]
+          },
+          {
+            "id": "trainCheck",
+            "at": 26.234,
+            "caption": "一趟慢车。描述火车本身，用形容词。说火车开得慢，才用上面那个副词。",
+            "lines": [
+              "The train moves *slowly*.::副词 · 怎么行驶",
+              "It’s a *slow* train.::形容词 · 什么样的车"
+            ]
+          },
+          {
+            "id": "degree",
+            "at": 35.68,
+            "caption": "还记得刚才的房间吗？要说非常安静，听听多了哪个词。",
+            "lines": [
+              "The room is quiet."
+            ]
+          },
+          {
+            "id": "very",
+            "at": 41.808,
+            "caption": "",
+            "lines": [
+              "The room is very quiet."
+            ]
+          },
+          {
+            "id": "veryZh",
+            "at": 44.456,
+            "caption": "房间非常安静。多了一个 very，告诉我们房间有多安静。",
+            "lines": [
+              "The room is [very] {quiet}."
+            ]
+          },
+          {
+            "id": "speaks",
+            "at": 50.812,
+            "caption": "",
+            "lines": [
+              "She speaks very quietly."
+            ]
+          },
+          {
+            "id": "speaksZh",
+            "at": 53.22,
+            "caption": "她说话的声音很轻。",
+            "lines": [
+              "She speaks very quietly."
+            ]
+          },
+          {
+            "id": "veryPick",
+            "at": 55.748,
+            "caption": "这句话里，very 说的是哪个词的程度？请点一下。",
+            "lines": [
+              "She speaks very quietly."
+            ]
+          },
+          {
+            "id": "veryCheck",
+            "at": 62.006,
+            "caption": "她说得很轻。这里是说有多轻。",
+            "lines": [
+              "She speaks [very] {quietly}."
+            ]
+          },
+          {
+            "id": "both",
+            "at": 66.27,
+            "caption": "表示程度的词也是副词。上面这个非常，修饰的是形容词。下面这个非常，修饰的是另一个副词。",
+            "lines": [
+              "*very* quiet::程度副词 + 形容词",
+              "*very* quietly::程度副词 + 方式副词"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 4,
+            "label": "换句选词",
+            "review": 11.456,
+            "openAt": 19.056,
+            "at": 22.81,
+            "resume": 24.06
+          },
+          {
+            "step": 5,
+            "label": "程度落在哪个词",
+            "review": 41.808,
+            "openAt": 55.748,
+            "at": 60.606,
+            "resume": 61.856
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          11.456,
+          14.2,
+          19.056,
+          24.21,
+          26.234,
+          35.68,
+          41.808,
+          44.456,
+          50.812,
+          53.22,
+          55.748,
+          62.006,
+          66.27
+        ]
+      },
+      {
+        "file": "/grammar/second/A02/chapter-4.mp3",
+        "seconds": 84.778,
+        "cues": [
+          {
+            "id": "ending",
+            "at": 0.75,
+            "caption": "有些副词的词尾很像。只看最后几个字母，真的可靠吗？",
+            "lines": [
+              "carefully",
+              "quietly"
+            ]
+          },
+          {
+            "id": "friendly",
+            "at": 6.254,
+            "caption": "",
+            "lines": [
+              "He’s friendly."
+            ]
+          },
+          {
+            "id": "friendlyZh",
+            "at": 8.11,
+            "caption": "他很友好。这个词说的是人的特点，是形容词。",
+            "lines": [
+              "He’s *friendly*.::形容词 · 友好的"
+            ]
+          },
+          {
+            "id": "fast",
+            "at": 13.686,
+            "caption": "",
+            "lines": [
+              "He’s friendly.",
+              "He runs fast."
+            ]
+          },
+          {
+            "id": "fastZh",
+            "at": 15.782,
+            "caption": "他跑得快。这里说怎么跑，用的是副词。看来，光看词尾不够。",
+            "lines": [
+              "He’s friendly.",
+              "He runs *fast*.::副词 · 跑得快"
+            ]
+          },
+          {
+            "id": "runner",
+            "at": 22.528,
+            "caption": "",
+            "lines": [
+              "He’s a fast runner.",
+              "He runs fast."
+            ]
+          },
+          {
+            "id": "runnerZh",
+            "at": 24.456,
+            "caption": "他是个跑得快的人。看，同一个词，描述跑步的人时是形容词，说怎么跑的时候是副词。词形没变，用法变了。",
+            "lines": [
+              "He’s a *fast* runner.::形容词 · 什么样的人",
+              "He runs *fast*.::副词 · 怎么跑"
+            ]
+          },
+          {
+            "id": "recall",
+            "at": 36.524,
+            "caption": "回到送你回家的朋友。说她是个怎样的司机，用哪个词？说她怎么开车呢？在心里试一试。",
+            "lines": [
+              "She’s a … driver.",
+              "She drives …"
+            ]
+          },
+          {
+            "id": "recall1",
+            "at": 48.852,
+            "caption": "",
+            "lines": [
+              "She’s a careful driver.",
+              "She drives …"
+            ]
+          },
+          {
+            "id": "recall2",
+            "at": 51.26,
+            "caption": "",
+            "lines": [
+              "She’s a careful driver.",
+              "She drives carefully."
+            ]
+          },
+          {
+            "id": "recallAdj",
+            "at": 53.428,
+            "caption": "描述人或事物的特点，用形容词。它可以放在名词前面，也可以像下面这样，放在 is 后面说明房间的状态。",
+            "lines": [
+              "a *careful* driver::形容词 + 名词",
+              "The room is *quiet*.::主语 + be + 形容词"
+            ]
+          },
+          {
+            "id": "recallAdv",
+            "at": 64.096,
+            "caption": "说动作怎么做，用方式副词。要说程度有多深，也可以用副词。比如第二句里的非常，说的就是有多安静。",
+            "lines": [
+              "She drives *carefully*.::方式 · 怎么开车",
+              "The room is *very* quiet.::程度 · 有多安静"
+            ]
+          },
+          {
+            "id": "end",
+            "at": 75.824,
+            "caption": "自己写句子时，先想清楚要说明什么，再选词。换几句话，试试看。",
+            "lines": [
+              "什么样的人或事物？ → 形容词",
+              "怎么做？到了什么程度？ → 副词"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          6.254,
+          8.11,
+          13.686,
+          15.782,
+          22.528,
+          24.456,
+          36.524,
+          48.852,
+          51.26,
+          53.428,
+          64.096,
+          75.824
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/second/A02/explain-1.mp3",
+        "seconds": 12.838,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.974
+          }
+        ]
+      },
+      {
+        "file": "/grammar/second/A02/explain-2.mp3",
+        "seconds": 9.55,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      },
+      {
+        "file": "/grammar/second/A02/explain-3.mp3",
+        "seconds": 9.31,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/second/A02/explain-4.mp3",
+        "seconds": 9.142,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      },
+      {
+        "file": "/grammar/second/A02/explain-5.mp3",
+        "seconds": 8.806,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      }
+    ]
+  },
+  "A03": {
+    "phases": [
+      "钥匙在谁手里",
+      "跟着事情走",
+      "线索够不够",
+      "再听一次留言"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "本在请谁帮忙？点一下名字。",
+        "sentence": "I have your key.\nCan you bring it to me?",
+        "speakers": [
+          "Anna → Ben",
+          "Ben → Anna"
+        ],
+        "pieces": [
+          "Anna",
+          "Ben"
+        ],
+        "answer": "Anna",
+        "hint": "看看第二条消息是发给谁的。"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "最后这句话里的我，指谁呢？点一下名字。",
+        "sentence": "I have your key.\nThanks! I have it now.",
+        "speakers": [
+          "Anna → Ben",
+          "Ben → Anna"
+        ],
+        "pieces": [
+          "Anna",
+          "Ben"
+        ],
+        "answer": "Ben",
+        "hint": "现在是谁在道谢？"
+      },
+      "3": {
+        "kind": "word",
+        "prompt": "那她骑的是什么？请在第一句里，点出 it 指的那个名词。",
+        "sentence": "Mia has a bike. She rides it to school.",
+        "selection": {
+          "scope": [
+            0,
+            3
+          ],
+          "linkFrom": 6,
+          "breakBefore": 4
+        },
+        "answer": "@3",
+        "hint": "想想米娅有什么。",
+        "wordHints": {
+          "@0": "米娅在骑车。她骑的又是什么？"
+        }
+      },
+      "4": {
+        "kind": "choice",
+        "prompt": "是谁打开了盒子？请在下面选一组词。",
+        "sentence": "Two boys find a box.\nThey open it.",
+        "pieces": [
+          "Two boys",
+          "a box"
+        ],
+        "answer": "Two boys",
+        "hint": "谁能动手打开盒子？"
+      },
+      "5": {
+        "kind": "choice",
+        "prompt": "安娜给爸爸打了电话。这回，心情不好的是谁？请选一个人。",
+        "sentence": "Anna called her dad.\nShe was upset.",
+        "pieces": [
+          "Anna",
+          "Dad"
+        ],
+        "answer": "Anna",
+        "hint": "别急着选离得最近的人。第二句的她和谁对应？"
+      },
+      "6": {
+        "kind": "choice",
+        "prompt": "莉莉遇到了梅。有人笑了。能看出是谁吗？请选一个人，或者选还不能确定。",
+        "sentence": "Lily met May.\nShe smiled.",
+        "pieces": [
+          "Lily",
+          "May",
+          "还不能确定"
+        ],
+        "answer": "还不能确定",
+        "hint": "换另一个人来笑，这两句也说得通吗？"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/second/A03/chapter-1.mp3",
+        "seconds": 68.913,
+        "cues": [
+          {
+            "id": "lost",
+            "at": 1.35,
+            "caption": "本出门时把钥匙落下了。来看安娜给他发的消息。",
+            "lines": [
+              "安娜捡到了钥匙"
+            ]
+          },
+          {
+            "id": "anna",
+            "at": 6.374,
+            "caption": "先听安娜怎么说。",
+            "lines": [
+              "Anna → Ben|…"
+            ]
+          },
+          {
+            "id": "key",
+            "at": 8.458,
+            "caption": "",
+            "lines": [
+              "Anna → Ben|I have your key."
+            ]
+          },
+          {
+            "id": "keyZh",
+            "at": 10.722,
+            "caption": "你的钥匙在我这儿。说话的是安娜，所以这里的我，指安娜自己。",
+            "lines": [
+              "Anna → Ben|*I* have your key."
+            ]
+          },
+          {
+            "id": "ben",
+            "at": 17.87,
+            "caption": "本回了一句。",
+            "lines": [
+              "Anna → Ben|I have your key.",
+              "Ben → Anna|…"
+            ]
+          },
+          {
+            "id": "bring",
+            "at": 19.764,
+            "caption": "",
+            "lines": [
+              "Anna → Ben|I have your key.",
+              "Ben → Anna|Can you bring it to me?"
+            ]
+          },
+          {
+            "id": "bringZh",
+            "at": 21.967,
+            "caption": "你能把它给我带过来吗？",
+            "lines": [
+              "Anna → Ben|I have your key.",
+              "Ben → Anna|Can you bring it to me?"
+            ]
+          },
+          {
+            "id": "youPick",
+            "at": 24.591,
+            "caption": "本在请谁帮忙？点一下名字。",
+            "lines": [
+              "I have your key.",
+              "Can you bring it to me?"
+            ]
+          },
+          {
+            "id": "you",
+            "at": 29.169,
+            "caption": "本在跟安娜说话。所以他说的你，就是安娜。",
+            "lines": [
+              "Anna → Ben|I have your key.",
+              "Ben → Anna|Can *you* bring it to me?"
+            ]
+          },
+          {
+            "id": "keyLink",
+            "at": 34.817,
+            "caption": "那要带过来的是什么？就是安娜刚才说的那把钥匙。",
+            "lines": [
+              "Anna → Ben|I have your {key}.",
+              "Ben → Anna|Can you bring [it] to me?"
+            ]
+          },
+          {
+            "id": "handover",
+            "at": 40.145,
+            "caption": "过了一会儿，安娜把钥匙送到了门口。再听本的回答。",
+            "lines": [
+              "Anna → Ben|I have your key.",
+              "Ben → Anna|…"
+            ]
+          },
+          {
+            "id": "thanks",
+            "at": 45.313,
+            "caption": "",
+            "lines": [
+              "Anna → Ben|I have your key.",
+              "Ben → Anna|Thanks! I have it now."
+            ]
+          },
+          {
+            "id": "thanksZh",
+            "at": 47.721,
+            "caption": "谢谢，现在钥匙在我这儿了。",
+            "lines": [
+              "Anna → Ben|I have your key.",
+              "Ben → Anna|Thanks! I have it now."
+            ]
+          },
+          {
+            "id": "iPick",
+            "at": 51.065,
+            "caption": "最后这句话里的我，指谁呢？点一下名字。",
+            "lines": [
+              "I have your key.",
+              "Thanks! I have it now."
+            ]
+          },
+          {
+            "id": "iCheck",
+            "at": 56.219,
+            "caption": "这次是本。两个人都说我，指的却是各自说话的人。",
+            "lines": [
+              "Anna → Ben|I have your key.",
+              "Ben → Anna|Thanks! *I* have it now."
+            ]
+          },
+          {
+            "id": "terms",
+            "at": 62.145,
+            "caption": "像我、你、它这样，能代替人或事物的词，叫代词。",
+            "lines": [
+              "I · you · it::我　你　它"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "本在请谁帮忙",
+            "review": 8.458,
+            "openAt": 24.591,
+            "at": 27.769,
+            "resume": 29.019
+          },
+          {
+            "step": 2,
+            "label": "换了说话人",
+            "review": 40.145,
+            "openAt": 51.065,
+            "at": 54.819,
+            "resume": 56.069
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          6.374,
+          8.458,
+          10.722,
+          17.87,
+          19.764,
+          21.967,
+          24.591,
+          29.169,
+          34.817,
+          40.145,
+          45.313,
+          47.721,
+          51.065,
+          56.219,
+          62.145
+        ]
+      },
+      {
+        "file": "/grammar/second/A03/chapter-2.mp3",
+        "seconds": 57.078,
+        "cues": [
+          {
+            "id": "bikeIntro",
+            "at": 0.75,
+            "caption": "读故事的时候，没有了发消息的人名，怎么知道代词指谁呢？",
+            "lines": [
+              "米娅怎么去上学？"
+            ]
+          },
+          {
+            "id": "bike",
+            "at": 6.878,
+            "caption": "",
+            "lines": [
+              "Mia has a bike."
+            ]
+          },
+          {
+            "id": "bikeZh",
+            "at": 9.286,
+            "caption": "米娅有一辆自行车。",
+            "lines": [
+              "Mia has a bike."
+            ]
+          },
+          {
+            "id": "ride",
+            "at": 11.742,
+            "caption": "",
+            "lines": [
+              "Mia has a bike.",
+              "She rides it to school."
+            ]
+          },
+          {
+            "id": "rideZh",
+            "at": 14.078,
+            "caption": "她骑车上学。第二句开头的她，指的就是刚才的米娅。",
+            "lines": [
+              "{Mia} has a bike.",
+              "[She] rides it to school."
+            ]
+          },
+          {
+            "id": "itPick",
+            "at": 20.122,
+            "caption": "那她骑的是什么？请在第一句里，点出 it 指的那个名词。",
+            "lines": [
+              "Mia has a bike. She rides it to school."
+            ]
+          },
+          {
+            "id": "bikeCheck",
+            "at": 27.508,
+            "caption": "她骑的是自行车。这里的它，指的就是第一句里的那辆车。",
+            "lines": [
+              "Mia has a {bike}.",
+              "She rides [it] to school."
+            ]
+          },
+          {
+            "id": "boys",
+            "at": 33.072,
+            "caption": "",
+            "lines": [
+              "Two boys find a box."
+            ]
+          },
+          {
+            "id": "boysZh",
+            "at": 35.48,
+            "caption": "两个男孩发现一个盒子。听听接下来发生了什么。",
+            "lines": [
+              "Two boys find a box."
+            ]
+          },
+          {
+            "id": "open",
+            "at": 40.024,
+            "caption": "",
+            "lines": [
+              "Two boys find a box.",
+              "They open it."
+            ]
+          },
+          {
+            "id": "theyPick",
+            "at": 41.952,
+            "caption": "是谁打开了盒子？请在下面选一组词。",
+            "lines": [
+              "Two boys find a box.",
+              "They open it."
+            ]
+          },
+          {
+            "id": "theyCheck",
+            "at": 47.346,
+            "caption": "两个男孩打开了它。第二句里，他们指的是两个男孩。",
+            "lines": [
+              "{Two boys} find a box.",
+              "[They] open it."
+            ]
+          },
+          {
+            "id": "box",
+            "at": 53.234,
+            "caption": "被打开的，才是盒子。",
+            "lines": [
+              "Two boys find a {box}.",
+              "They open [it]."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "她骑的是什么",
+            "review": 6.878,
+            "openAt": 20.122,
+            "at": 26.108,
+            "resume": 27.358
+          },
+          {
+            "step": 4,
+            "label": "谁打开了盒子",
+            "review": 33.072,
+            "openAt": 41.952,
+            "at": 45.946,
+            "resume": 47.196
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.878,
+          9.286,
+          11.742,
+          14.078,
+          20.122,
+          27.508,
+          33.072,
+          35.48,
+          40.024,
+          41.952,
+          47.346,
+          53.234
+        ]
+      },
+      {
+        "file": "/grammar/second/A03/chapter-3.mp3",
+        "seconds": 65.412,
+        "cues": [
+          {
+            "id": "phone",
+            "at": 0.75,
+            "caption": "安娜打了一通电话。听完，想一想谁心情不好。",
+            "lines": [
+              "谁心情不好？"
+            ]
+          },
+          {
+            "id": "mia",
+            "at": 5.918,
+            "caption": "",
+            "lines": [
+              "Anna called Mia."
+            ]
+          },
+          {
+            "id": "upset",
+            "at": 8.182,
+            "caption": "",
+            "lines": [
+              "Anna called Mia.",
+              "She was upset."
+            ]
+          },
+          {
+            "id": "unclear",
+            "at": 10.368,
+            "caption": "安娜给米娅打了电话。有个人心情不好。是安娜，还是米娅呢？",
+            "lines": [
+              "Anna called Mia.",
+              "She was upset."
+            ]
+          },
+          {
+            "id": "maybe",
+            "at": 17.802,
+            "caption": "两个人都有可能。只凭这两句，还不能确定。现在换一个接电话的人。",
+            "lines": [
+              "Anna called Mia.",
+              "She was upset.::两种理解都说得通"
+            ]
+          },
+          {
+            "id": "dad",
+            "at": 25.706,
+            "caption": "",
+            "lines": [
+              "Anna called her dad."
+            ]
+          },
+          {
+            "id": "dad2",
+            "at": 28.042,
+            "caption": "",
+            "lines": [
+              "Anna called her dad.",
+              "She was upset."
+            ]
+          },
+          {
+            "id": "dadPick",
+            "at": 29.898,
+            "caption": "安娜给爸爸打了电话。这回，心情不好的是谁？请选一个人。",
+            "lines": [
+              "Anna called her dad.",
+              "She was upset."
+            ]
+          },
+          {
+            "id": "dadCheck",
+            "at": 37.764,
+            "caption": "这回说的是安娜。第二句用的是 she，在安娜和爸爸之间，只有安娜符合。",
+            "lines": [
+              "{Anna} called her dad.",
+              "[She] was upset."
+            ]
+          },
+          {
+            "id": "met",
+            "at": 45.972,
+            "caption": "",
+            "lines": [
+              "Lily met May."
+            ]
+          },
+          {
+            "id": "smile",
+            "at": 48.358,
+            "caption": "",
+            "lines": [
+              "Lily met May.",
+              "She smiled."
+            ]
+          },
+          {
+            "id": "smilePick",
+            "at": 50.454,
+            "caption": "莉莉遇到了梅。有人笑了。能看出是谁吗？请选一个人，或者选还不能确定。",
+            "lines": [
+              "Lily met May.",
+              "She smiled."
+            ]
+          },
+          {
+            "id": "two",
+            "at": 58.968,
+            "caption": "可以是莉莉笑了，也可以是梅笑了。没有更多线索，先别猜。",
+            "lines": [
+              "Lily met May.",
+              "She smiled.::两个人都有可能"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 5,
+            "label": "谁心情不好",
+            "review": 5.918,
+            "openAt": 29.898,
+            "at": 36.364,
+            "resume": 37.614
+          },
+          {
+            "step": 6,
+            "label": "能确定是谁吗",
+            "review": 45.972,
+            "openAt": 50.454,
+            "at": 57.568,
+            "resume": 58.818
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.918,
+          8.182,
+          10.368,
+          17.802,
+          25.706,
+          28.042,
+          29.898,
+          37.764,
+          45.972,
+          48.358,
+          50.454,
+          58.968
+        ]
+      },
+      {
+        "file": "/grammar/second/A03/chapter-4.mp3",
+        "seconds": 30.732,
+        "cues": [
+          {
+            "id": "return",
+            "at": 0.75,
+            "caption": "还记得那把钥匙吗？再听两条消息，在心里说说，最后谁拿到了什么。",
+            "lines": [
+              "Anna → Ben|…"
+            ]
+          },
+          {
+            "id": "first",
+            "at": 8.006,
+            "caption": "",
+            "lines": [
+              "Anna → Ben|I have your key."
+            ]
+          },
+          {
+            "id": "last",
+            "at": 10.27,
+            "caption": "",
+            "lines": [
+              "Anna → Ben|I have your key.",
+              "Ben → Anna|Thanks! I have it now."
+            ]
+          },
+          {
+            "id": "who",
+            "at": 15.058,
+            "caption": "说谢谢的是本。",
+            "lines": [
+              "Anna → Ben|I have your key.",
+              "Ben → Anna|Thanks! *I* have it now."
+            ]
+          },
+          {
+            "id": "what",
+            "at": 17.922,
+            "caption": "他拿到了安娜送来的钥匙。",
+            "lines": [
+              "Anna → Ben|I have your {key}.",
+              "Ben → Anna|Thanks! I have [it] now."
+            ]
+          },
+          {
+            "id": "end",
+            "at": 20.968,
+            "caption": "对话里，先看谁在跟谁说话。读故事，跟着事情的经过找线索。线索不够，就先留个问号。",
+            "lines": [
+              "谁在对谁说？",
+              "前面发生了什么？",
+              "线索够了吗？"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          8.006,
+          10.27,
+          15.058,
+          17.922,
+          20.968
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/second/A03/explain-1.mp3",
+        "seconds": 8.086,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.198
+          }
+        ]
+      },
+      {
+        "file": "/grammar/second/A03/explain-2.mp3",
+        "seconds": 7.126,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.198
+          }
+        ]
+      },
+      {
+        "file": "/grammar/second/A03/explain-3.mp3",
+        "seconds": 11.542,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.598
+          }
+        ]
+      },
+      {
+        "file": "/grammar/second/A03/explain-4.mp3",
+        "seconds": 10.582,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      },
+      {
+        "file": "/grammar/second/A03/explain-5.mp3",
+        "seconds": 11.854,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.878
+          }
+        ]
+      }
+    ]
+  }
+}

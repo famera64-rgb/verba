@@ -1,0 +1,96 @@
+[
+  {
+    "file": "/grammar/first/review/intro.mp3",
+    "seconds": 14.69,
+    "cues": [
+      {
+        "id": "intro",
+        "at": 0.55,
+        "text": "班刊的运动专栏要交稿了。帮我核对一下这份介绍吧。"
+      },
+      {
+        "id": "draft",
+        "at": 5.904,
+        "text": "Ben is a student. Ben plays tennis."
+      },
+      {
+        "id": "ask",
+        "at": 9.202,
+        "text": "正好，他本人就在你面前。想问他打不打网球，你会怎么说？"
+      }
+    ]
+  },
+  {
+    "file": "/grammar/first/review/you.mp3",
+    "seconds": 11.308,
+    "cues": [
+      {
+        "id": "you",
+        "at": 0.55,
+        "text": "Do you play tennis?"
+      },
+      {
+        "id": "ben",
+        "at": 2.326,
+        "text": "No, I don't. I play basketball."
+      },
+      {
+        "id": "check",
+        "at": 5.412,
+        "text": "原来他打的是篮球。那咱们先把稿子里这句，改成他不打网球。"
+      }
+    ]
+  },
+  {
+    "file": "/grammar/first/review/negative.mp3",
+    "seconds": 7.574,
+    "cues": [
+      {
+        "id": "negative",
+        "at": 0.55,
+        "text": "Ben does not play tennis."
+      },
+      {
+        "id": "sport",
+        "at": 2.638,
+        "text": "再补上一句，告诉读者他打篮球。这里该选哪个词呢？"
+      }
+    ]
+  },
+  {
+    "file": "/grammar/first/review/ready.mp3",
+    "seconds": 23.09,
+    "cues": [
+      {
+        "id": "ready",
+        "at": 0.55,
+        "text": "稿子改好了。连起来读一遍吧。"
+      },
+      {
+        "id": "result",
+        "at": 4.224,
+        "text": "Ben is a student. Ben does not play tennis. He plays basketball."
+      },
+      {
+        "id": "subject",
+        "at": 9.442,
+        "text": "看最后这句话。说的是谁？"
+      },
+      {
+        "id": "verb",
+        "at": 12.708,
+        "text": "他做什么？"
+      },
+      {
+        "id": "object",
+        "at": 14.366,
+        "text": "打的是什么球？"
+      },
+      {
+        "id": "end",
+        "at": 16.944,
+        "text": "刚才，你先当面提问，听懂了回答，还把他的回答写进了班刊。"
+      }
+    ]
+  }
+]

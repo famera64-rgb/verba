@@ -5,12 +5,14 @@ import { ArrowLeft, ArrowRight, Check, ChevronRight, Lightbulb, RotateCcw } from
 import { apiFetch } from "@/lib/api";
 import type { CourseRow, LessonView } from "@/lib/grammar/engine";
 import s from "./GrammarStudio.module.css";
-import GrammarDirectory,{initialDirectory} from "./GrammarDirectory";
+import GrammarDirectory,{initialDirectory,directoryAt} from "./GrammarDirectory";
 import type { Point } from "@/lib/grammar/outline";
 import ClauseClass from "./ClauseClass";
 import { classrooms } from "./grammarClassrooms";
+import { grammarPath } from "./grammarChapters";
 
 const url="/api/grammar/course";
+type ChapterScreen={chapter:number;resultsOnly?:boolean};
 
 function Demonstration({item}: {item:LessonView["examples"][number]}) {
   const [open,setOpen]=useState(false);
@@ -32,6 +34,8 @@ export default function GrammarStudio({accent}:{accent:"en-US"|"en-GB"}){
   const [directory,setDirectory]=useState(initialDirectory);
   const [rows,setRows]=useState<CourseRow[]>([]);
   const [lesson,setLesson]=useState<LessonView|null>(null);
+  const [reviewing,setReviewing]=useState<ChapterScreen>();
+  const [initialQuestion,setInitialQuestion]=useState<number>();
   const [mode,setMode]=useState<"read"|"practice">("read");
   const [busy,setBusy]=useState(true);
   const [error,setError]=useState("");
@@ -39,34 +43,44 @@ export default function GrammarStudio({accent}:{accent:"en-US"|"en-GB"}){
   const pending=useRef(false);
   const title=useRef<HTMLHeadingElement>(null);
 
-  const fetchCourse=useCallback((id?:string,signal?:AbortSignal)=>{
-    return apiFetch(id?url+"?id="+encodeURIComponent(id):url+"?directory=1",{signal}).then(async res=>{
+  // A learner can finish several lessons in a row without revisiting the directory.
+  const showLesson=useCallback((value:LessonView)=>{
+    setLesson(value);
+    if(value.complete)setRows(old=>old.map(r=>r.id!==value.id?r:{...r,completed:value.practiceCount,
+      helpedSteps:value.helpedSteps,status:value.helpedSteps.length?"需要巩固":"已完成"}));
+  },[]);
+  const fetchCourse=useCallback((id?:string,signal?:AbortSignal,review?:ChapterScreen,question?:number)=>{
+    const query=id?"?id="+encodeURIComponent(id)+(question!==undefined?"&review=1":""):"?directory=1";
+    return apiFetch(url+query,{signal}).then(async res=>{
       const body=await res.json();
       if(signal?.aborted)return;
       if(!res.ok)throw Error(body.error);
+      setReviewing(review);
+      setInitialQuestion(question!==undefined&&body.review?.[question]?question:undefined);
       if(id){
-        setLesson(body);
+        showLesson(body);
         setExample(0);
         setMode(body.active?"practice":"read");
       }else{
         setRows(body.rows);
         setPoints(body.points);
-        const recent=body.rows.filter((r:CourseRow)=>r.status==="学习中")
-          .sort((a:CourseRow,b:CourseRow)=>b.updated-a.updated)[0];
-        if(signal&&recent){
-          const chapter=classrooms.get(recent.id)?.chapter??body.points.find((p:Point)=>p.id===recent.id)?.chapter;
-          if(chapter)setDirectory({...initialDirectory,chapter,stage:[4,10,19,22,24].findIndex(n=>chapter<=n)});
+        if(signal){
+          const {recommended}=grammarPath(body.rows,body.points);
+          if(recommended){
+            const chapter=classrooms.get(recommended.id)?.chapter??body.points.find((p:Point)=>p.id===recommended.id)?.chapter;
+            if(chapter)setDirectory(directoryAt(chapter));
+          }
         }
         setLesson(null);
       }
     }).catch(()=>{
       if(!signal?.aborted)setError("课程加载失败，请稍后重试。");
     }).finally(()=>{if(!signal?.aborted)setBusy(false);});
-  },[]);
-  function load(id?:string){
+  },[showLesson]);
+  function load(id?:string,review?:ChapterScreen,question?:number){
     setBusy(true);
     setError("");
-    return fetchCourse(id);
+    return fetchCourse(id,undefined,review,question);
   }
   useEffect(()=>{
     const controller=new AbortController();
@@ -94,7 +108,7 @@ export default function GrammarStudio({accent}:{accent:"en-US"|"en-GB"}){
       }
       if(!res.ok)throw Error();
       const confirmed:LessonView=await res.json();
-      setLesson(confirmed);
+      showLesson(confirmed);
       return confirmed;
     }catch{setError("未能确认保存，请重新同步后继续。");}
     finally{pending.current=false;setBusy(false);}
@@ -106,14 +120,28 @@ export default function GrammarStudio({accent}:{accent:"en-US"|"en-GB"}){
   const retry=error&&<div className={s.notice} role="alert">{error}
     <button className="btn btn-secondary btn-sm" disabled={busy} onClick={()=>load(lesson?.id)}>重新同步</button></div>;
 
-  if(!lesson||!row)return <GrammarDirectory title={title} rows={rows} points={points} load={load} retry={retry} busy={busy} state={directory} change={setDirectory}/>;
+  const openReview=(chapter:number)=>load(undefined,{chapter});
+  if(reviewing){
+    const review=grammarPath(rows,points).reviewFor(reviewing.chapter);
+    if(review)return <review.Screen rows={review.rows} busy={busy} exit={()=>load()} retry={retry}
+      resultsOnly={reviewing.resultsOnly} revisit={(id,i)=>load(id,undefined,i)}/>;
+  }
+  if(!lesson||!row)return <GrammarDirectory title={title} rows={rows} points={points} load={load} retry={retry} busy={busy} state={directory} change={setDirectory} openReview={openReview}/>;
 
   const course=classrooms.get(lesson.id);
   if(!course&&row.unit==="互动课堂")return <div role="alert" className={s.notice}>
     这节课的互动配置暂时不可用。
     <button className="btn btn-secondary" onClick={()=>load()}>返回目录</button>
   </div>;
-  if(course)return <ClauseClass course={course} key={lesson.id} accent={accent} lesson={lesson} send={send} exit={()=>load()} retry={retry} busy={busy}/>;
+  if(course){
+    const path=!directory.exam&&lesson.complete?grammarPath(rows,points):undefined;
+    const next=path?.nextAfter(lesson.id);
+    const review=path?.reviewFor(course.chapter);
+    return <ClauseClass course={course} key={lesson.id} accent={accent} lesson={lesson} send={send}
+      chapterReview={review?{title:review.title,open:()=>openReview(review.chapter)}:undefined} initialQuestion={initialQuestion}
+      nextCourse={next?{title:next.title,resume:next.status==="学习中",open:()=>load(next.id)}:undefined}
+      exit={()=>initialQuestion!==undefined?load(undefined,{chapter:course.chapter,resultsOnly:true}):load()} retry={retry} busy={busy}/>;
+  }
   const done=lesson.step>=lesson.total;
   return <section className={s.page} aria-busy={busy}>
     <div className={s.bar}>

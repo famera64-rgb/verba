@@ -1,7 +1,7 @@
 #米娅介绍自己
-I am Mia.|今天来认识米娅。先听她介绍自己。
-=|@I am Mia.
-I *am* Mia.|我是米娅。再听她说现在的感受。
+I *like* tea.|我喜欢茶。这里的“喜欢”是动词。那介绍自己，也要用动词吗？听听米娅怎么说。
+I am Mia.|@I am Mia.
+I *am* Mia.|我是米娅。这里的 am 就是动词。再听她说现在的感受。
 I am Mia./I am tired.|@I am tired.
 I *am* Mia./I *am* tired.|我累了。中文里没说“是”，这句英语里仍然要有 am。跟着我读一遍。
 I am tired.|@I am tired.|3
@@ -22,9 +22,9 @@ You *are* ready.|@You are ready.
 He is ready.|@He is ready.
 He *is* ready.|他准备好了。说到一只小狗，也可以用 it。
 He is ready./It is ready.|@It is ready.
-He *is* ready./She *is* ready./It *is* ready.|它准备好了。看这三句，听听它们的主语。|0.6
+He *is* ready./She *is* ready./It *is* ready.|它准备好了。看这三句，听听开头的三个词。|0.6
 =|@He, she, it.|0.6
-=|这三个主语后面都用 is。说身份的时候呢？|2
+=|这三个词后面都用 is。那介绍身份的时候呢？|2
 ?She ___ a teacher./她是位老师。|a teacher 是一位老师。请给这句“她是位老师”选一个词。||说她，想想 She is tired.|is|are,is,am|说身份
 She *is* a teacher.|@She is a teacher.
 =|说身份也一样。|2
@@ -63,4 +63,4 @@ I → am/he · she · it → *is*|@He, she, it.|0.5
 =|第二组，后面都用 is。|2
 I → am/he · she · it → is/you · we · they → *are*|@You, we, they.|0.5
 =|第三组，后面都用 are。|2
-I → am/he · she · it → is/you · we · they → are/Mia and Leo → they → *are*::先把名字换成代词，再选 be 的形式|遇到名字，可以先想能换成哪个代词。比如米娅和利奥，可以换成 they，所以用 are。|6
+I → am/he · she · it → is/you · we · they → are/Mia and Leo → they → *are*::先想想说的是谁，再选 be 的形式|遇到名字，先想想说的是谁。比如米娅和利奥，可以换成 they，所以用 are。|6

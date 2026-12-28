@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 // Only the synthesis input changes. Keep the written example and transcript intact.
 export function recordingText({voice,text}){
   if(voice!=="Jennifer")return text;
+  if(text==="Can you bring it to me?")return "Can YOU bring it to me?";
   if(text==="You play tennis.")return "You PLAY tennis.";
   if(text==="They watch TV.")return "They watch, TV.";
   if(text==="He has a bike.")return "He HAS a bike.";
@@ -11,13 +12,13 @@ export function recordingText({voice,text}){
   if(text==="My brother has a bike.")return "My brother has a BIKE.";
   if(text==="Leo does not walk to school.")return "Leo does not WALK to school.";
   if(text==="Our teacher has a cat.")return "Our teacher HAS a cat.";
-  if(text==="I am not hungry.")return "I ... am not hungry.";
+  if(text==="They are not busy.")return "They ARE NOT busy.";
   if(text==="The boys are not tired.")return "The boys ARE NOT tired.";
   if(text==="The room is quiet.")return "The room IS quiet.";
   if(text==="You do not drink coffee.")return "You do NOT drink coffee.";
-  if(text==="She is a teacher.")return "She ... is a teacher.";
-  if(/^(I am (ready|tired)|They are ready|I am not ready)\.$/.test(text))return text.replace(/ (am|are|is) /,v=>v.toUpperCase());
-  return text.replace(/^(I|You|She|He|It|We|They|Leo) (am|are|is) /,"$1, $2 ").replace(/\bread\b/g,"reed");
+  // Stress the full form in be demonstrations without breaking the phrase.
+  return text.replace(/^(I|You|She|He|It|We|They|Leo) (am|are|is) /,
+    (_,subject,be)=>subject+" "+be.toUpperCase()+" ").replace(/\bread\b/g,"reed");
 }
 export const units=["A01","Q01","Q02","Q03","Q04","Q05"];
 export function script(unit){

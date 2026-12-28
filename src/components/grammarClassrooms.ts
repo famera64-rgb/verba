@@ -1,5 +1,8 @@
 import {firstClassrooms} from "./FirstBoard";
+import {secondClassrooms} from "./SecondBoard";
 import type {FirstUnit} from "@/lib/grammar/first";
+import type {PairStep} from "@/lib/grammar/practice";
+import {wordTask,type WordTask} from "@/lib/grammar/selection";
 import type { ComponentProps, ComponentType } from "react";
 import type ClauseGuided from "./ClauseGuided";
 import { phases as relativePhases, phaseStarts as relativeStarts, unitId, type Scene } from "@/lib/grammar/relative";
@@ -15,7 +18,7 @@ type Guided={
   kind:"guided";
   Board:ComponentType<{phase:number;time:number}>;
   tracks:Track[];
-  checks:Record<number,Scene & {scope?:string}>;
+  checks:Record<number,Scene & {scope?:string;followUp?:Scene}>;
   goal:string;
   overview:string;
   review:string[];
@@ -29,10 +32,18 @@ export type Classroom={
   title:string;
   phases:string[];
   starts:number[];
-  summary:string[];
+  summary:(string|{heading:string;term?:string;rule:string;examples?:readonly (readonly [string,string])[]})[];
   skills:readonly {title:string;topics:readonly (readonly [number,string,number])[]}[];
   changed?:string;
-  practice?:{style:"subject"|"questions"|"tense"|"relative";special?:Record<number,"rangeHead"|"transform"|"dialogue"|"double"|"remove"|"gloss">};
+  practice?:{
+    recording?:`second/${import("@/lib/grammar/second-tasks").SecondUnit}`;
+    style?:"subject"|"questions"|"tense"|"relative";
+    special?:Record<number,"rangeHead"|"transform"|"dialogue"|"double"|"remove"|"gloss">;
+    pairs?:Record<number,PairStep>;
+    markRange?:boolean;
+    selection?:Record<number,WordTask>;
+    hint?:(index:number,choice:string,fallback:string|null)=>string|null;
+  };
   presentation:Guided | {kind:"relative"} | {kind:"cards";cards:Card[]};
 };
 
@@ -62,12 +73,27 @@ export function validateClassroom(course:Classroom, count:number, intro:number){
   if(phases.length!==starts.length+1||starts[0]!==0||starts.at(-1)!==intro||
     starts.some((v,i)=>!Number.isInteger(v)||(i>0&&v<=starts[i-1])))fail("课堂阶段与练习起点不匹配");
   const topics=skills.flatMap(group=>group.topics);
+  for(const index of Object.keys(course.practice?.selection??{})){
+    if(!Number.isInteger(+index)||+index<0||+index>=count)fail("点词练习编号不正确 "+index);
+  }
+  for(const [index,pair] of Object.entries(course.practice?.pairs??{})){
+    if(!Number.isInteger(+index)||+index<0||+index>=count||!pair.choices.includes(pair.correct)
+      ||!pair.label||!pair.nextLabel)fail("分步练习配置不完整 "+index);
+  }
   if(topics.length!==count||new Set(topics.map(([i])=>i)).size!==count||
     topics.some(([i,,step])=>!Number.isInteger(i)||i<0||i>=count||!Number.isInteger(step)||step<0||step>=intro))
     fail("逐题回顾配置不完整");
   if(p.kind==="relative")return;
   if(starts.some((v,i)=>v!==i)||(p.kind==="guided"?p.tracks:p.cards).length!==intro)fail("缺少教学段落");
   if(p.kind==="guided"){
+    for(const scene of Object.values(p.checks))for(const check of [scene,scene.followUp]){
+      if(!check?.selection)continue;
+      const target=wordTask(check.sentence,check.selection).locate(check.answer);
+      const kept=check.selection.extend;
+      if(!target||!["word","span"].includes(check.kind)||(check.kind==="word"&&target[0]!==target[1])||
+        (kept&&(check.kind!=="word"||![kept[0]-1,kept[1]+1].includes(target[0]))))
+        fail("无法选择指定答案 "+check.prompt);
+    }
     for(const track of p.tracks)for(const stop of track.checkpoints)
       if(!p.checks[Number(stop.step)])fail("缺少随堂互动 "+stop.step);
     for(const [i,,step] of topics)
@@ -77,6 +103,7 @@ export function validateClassroom(course:Classroom, count:number, intro:number){
 
 const courses:Classroom[]=[
   ...firstClassrooms,
+  ...secondClassrooms,
   {id:unitId,chapter:14,title:"定语从句",phases:relativePhases,starts:relativeStarts,
     presentation:{kind:"relative"},skills:reviewSkills,changed:"3",
     practice:{style:"relative",special:{5:"remove",9:"gloss"}},
@@ -90,7 +117,14 @@ const courses:Classroom[]=[
     presentation:{kind:"guided",Board:QuestionsBoard,tracks:questionTracks,checks:questionChecks,
       goal:"跟着米娅和她的朋友，学会用英语提问和简短回答。",overview:questionsOverview,review:questionsReview},
     skills:questionSkills,practice:{style:"questions",special:{2:"dialogue",3:"transform"}},
-    summary:["先看原句。Leo is tired. 把 is 放到 Leo 前面，就能问 Is Leo tired?","直接问米娅，Do you like music? 向朋友打听米娅，Does Mia like music? 用 do 或 does 帮忙提问，后面的实义动词用原形。","简答时想想说的是谁。Are you ready? — Yes, I am.　Does Leo like tennis? — No, he doesn’t."]},
+    summary:[
+      {heading:"原句有 be，提到主语前",rule:"可以用 yes 或 no 回答的问题叫一般疑问句。原句用 am、is、are 时，把它移到主语前，句首大写，句末加问号。",
+        examples:[["Mia *is* a student.","米娅是学生。"],["*Is* Mia a student?","米娅是学生吗？"]]},
+      {heading:"用实义动词时，句首加 Do 或 Does",rule:"第三人称单数主语用 Does，I、you、we、they 和复数主语用 Do。后面的实义动词用原形。直接问米娅用 you，向朋友打听米娅时，Mia 可以换成 she。",
+        examples:[["*Do* you like music?","你喜欢音乐吗？"],["*Does* Mia *like* music?","米娅喜欢音乐吗？likes 变回 like。"]]},
+      {heading:"简答时，换到回答者的角度",rule:"先想清楚回答里用哪个代词，再配相应的 be 或 do、does。肯定用 Yes，否定用 No 并加上 not，也可以用缩写。",
+        examples:[["Are *you* ready?","Yes, I am."],["*Do* they like reading?","Yes, they do."],["*Does* Leo like tennis?","No, he doesn’t."]]}
+    ]},
   {id:subjectId,point:subjectId,chapter:3,title:subjectTitle,phases:subjectPhases,starts:subjectStarts,
     presentation:{kind:"guided",Board:SubjectBoard,tracks:subjectTracks,checks:subjectChecks,
       goal:"从一句简单的话开始，学会圈出完整主语，找到中心词。",overview:subjectOverview,review:subjectReview},

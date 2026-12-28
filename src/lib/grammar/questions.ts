@@ -1,6 +1,6 @@
 export const questionsId="Q06-v2";
 export const questionsTitle="一般现在时的提问与简答";
-export const questionsPhases=["两个问题","把 be 放到前面","用 do 提问","用 does 提问","自己判断与总结","课后练习","课堂回顾"];
+export const questionsPhases=["从否定到提问","把 be 放到前面","用 do 提问","用 does 提问","自己判断与总结","课后练习","课堂回顾"];
 export const questionsStarts=[0,1,2,3,4,5];
 export const questionSkills=[
   {title:"把 be 放到主语前，换位思考谁在回答",topics:[[0,"把陈述句变成问句",1],[1,"问你，答我",1]]},

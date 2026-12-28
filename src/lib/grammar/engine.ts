@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { nextOpen, respond } from "./practice";
 import { unitId } from "./relative";
 import { priorFirst } from "./first-lessons";
+import { priorSecond } from "./second-lessons";
 import { legacyBasics, legacyClass, legacyQuestions, legacySubject, legacyTense, priorTense, lessons, type Lesson } from "./content";
 
 type Progress = {point:string; version:number; step:number; stage:number; due:number|null; revision:string; updated:number};
@@ -48,12 +49,13 @@ function carryOver(lesson:Lesson,old:Progress|undefined,rows:Attempt[]){
 }
 
 // Preserve old answer keys. Carry over only the exercises unchanged in each lesson.
-const oldEditions=[legacyTense,priorTense,legacySubject,...priorFirst.map(entry=>entry.lesson)];
+const singleReplacements=[...priorFirst,...priorSecond];
+const oldEditions=[legacyTense,priorTense,legacySubject,...singleReplacements.map(entry=>entry.lesson)];
 const previousEdition=(id:string,version?:number)=>oldEditions.find(t=>t.id===id&&t.version===version);
 const archiveId=(id:string,version:number)=>id+"-v"+version;
 function upgradeEdition(lesson:Lesson,old:Progress|undefined,rows:Attempt[]){
   if(!old||!previousEdition(lesson.id,old.version))return;
-  const replaced=priorFirst.find(entry=>entry.lesson.id===lesson.id)?.changed;
+  const replaced=singleReplacements.find(entry=>entry.lesson.id===lesson.id&&entry.lesson.version===old.version)?.changed;
   const changed=replaced!==undefined?[replaced]:lesson.id===legacySubject.id?[4]:[2,4];
   const intro=lesson.intro!;
   const items=rows.filter(a=>a.point===old.point&&a.version===old.version&&a.step>=intro&&a.step<intro+lesson.practice!&&!changed.includes(a.step-intro))
@@ -70,14 +72,15 @@ export function course(db:DatabaseSync) {
     const current=records.find(r=>r.point===id);
     const prior=current?upgradeEdition(lesson,current,items):carryOver(lesson,records.find(r=>r.point===legacyClass.id),items);
     const p=prior?.progress??current;
-    const done=(prior?.items??items).filter(a=>a.point===id&&a.version===version&&a.step<intro+practice);
+    const done=(prior?.items??items).filter(a=>a.point===id&&a.version===version&&a.step>=intro&&a.step<intro+practice);
+    const helpedSteps=done.filter(a=>a.hint).map(a=>a.step-intro).sort((a,b)=>a-b);
     const status=!p?"未开始":p.version!==version?"课程已更新":done.length<practice?"学习中":
-      done.some(a=>a.hint)?"需要巩固":"已完成";
-    return {id,title,goal,unit,status,updated:p?.updated??0,completed:done.length,practice};
+      helpedSteps.length?"需要巩固":"已完成";
+    return {id,title,goal,unit,status,updated:p?.updated??0,completed:done.length,practice,helpedSteps};
   });
 }
 
-export function view(db: DatabaseSync, lesson:Lesson) {
+export function view(db: DatabaseSync, lesson:Lesson, asReview=false) {
   const {id,version,rule,examples,questions,intro=0,practice=practiceCount}=lesson;
   const current=progress(db,id);
   const previous=previousEdition(id,current?.version);
@@ -102,11 +105,14 @@ export function view(db: DatabaseSync, lesson:Lesson) {
       hint:a?.hint?q[4]:null,first:a?.first_choice??null,selected:a?.final_choice??null,
       feedback:a?.answered!=null?{answer:q[3],explanation:q[5],independent:!a.hint&&a.first_choice===q[3]}:null};
   }
-  const question=step>=intro&&step<total?questionAt(step-intro):null;
   const complete=items.every(a=>a.done);
+  // The learner may have left after the last answer but before opening the summary.
+  // Read this as an archived lesson without moving their saved cursor.
+  const displayStep=asReview&&complete?total:step;
+  const question=displayStep>=intro&&displayStep<total?questionAt(displayStep-intro):null;
   // Only expose the complete set of solutions once all answers have been graded.
-  const review=complete&&step===total?items.map((_,i)=>({...questionAt(i),hint:questions[i][4]})):[];
-  return {id,version,rule,examples,step,updatedEdition:!!prior,question,practiceCount:practice,items,complete,review,
+  const review=complete&&displayStep===total?items.map((_,i)=>({...questionAt(i),hint:questions[i][4]})):[];
+  return {id,version,rule,examples,step:displayStep,updatedEdition:!!prior,question,practiceCount:practice,items,complete,review,
     helpedSteps:items.flatMap((a,i)=>a.done&&a.helped?[i]:[]),
     revision:p?.revision??"new",generation:generation(db),active:!!p,total};
 }

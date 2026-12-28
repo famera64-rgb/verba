@@ -1,4 +1,5 @@
 import { firstLessons } from "./first-lessons";
+import { secondLessons } from "./second-lessons";
 import { legacyId, introSteps, selections, unitId, type Interaction } from "./relative";
 import { tenseId, tenseTitle, tenseStarts } from "./tense";
 import { questionsId, questionsTitle, questionsStarts } from "./questions";
@@ -48,6 +49,7 @@ export const lessons: Lesson[] = [
     ]
   },
   ...firstLessons,
+  ...secondLessons,
   {
     id:subjectId,version:2,unit:"互动课堂",title:subjectTitle,goal:"句子变长了，怎么找到主语？",
     rule:"",examples:[],intro:subjectStarts.at(-1),practice:5,questions:[
@@ -59,7 +61,7 @@ export const lessons: Lesson[] = [
     ]
   },
   {
-    id:questionsId,version:2,unit:"互动课堂",title:questionsTitle,goal:"想问一句“她喜欢音乐吗？”，英语怎么说？",
+    id:questionsId,version:2,unit:"互动课堂",title:questionsTitle,goal:"想问一句“她喜欢茶吗？”，英语怎么说？",
     rule:"",examples:[],intro:questionsStarts.at(-1),practice:5,questions:[
       task("choice","你想知道 Anna 在不在家。把这句话变成一般疑问句。","Anna is at home.","Is Anna at home?",
         "先找一找，原句里有没有 am、is 或 are。","原句有 is，把它放到 Anna 前面，就能问她在不在家。",["Does Anna at home?","Is Anna at home?","Does Anna is at home?"]),

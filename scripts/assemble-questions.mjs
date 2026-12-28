@@ -12,7 +12,8 @@ const unit=subject?"subject":"questions";
 const base="/grammar/"+unit;
 mkdirSync("public"+base,{recursive:true});
 const tracks=[];
-for(const [index,rows] of [...chapters,...solutions].entries()){
+const sets=process.argv.includes("--teaching-only")?chapters:[...chapters,...solutions];
+for(const [index,rows] of sets.entries()){
   const teaching=index<chapters.length;
   const parts=[],cues=[];
   let bytes=0;
@@ -23,10 +24,10 @@ for(const [index,rows] of [...chapters,...solutions].entries()){
     const path="build/grammar-recordings/"+speechKey(model+":"+voice,takes.find(t=>t.id===id).text);
     const reader=voice==="Jennifer";
     const mastered=existsSync(path+".pcm");
-    const raw=mastered?readFileSync(path+".pcm"):run(["-i",path+".mp3","-af",reader?"atempo=0.90":normalize,...pcm]);
-    const clip=reader?(mastered?raw:english(raw)):run([...pcm,"-i","pipe:0","-af","atempo=1.09",...pcm],raw);
+    const raw=mastered?readFileSync(path+".pcm"):run(["-i",path+".mp3",...(reader?[]:["-af",normalize]),...pcm]);
+    const clip=mastered?raw:reader?english(raw):run([...pcm,"-i","pipe:0","-af","atempo=1.09",...pcm],raw);
     // An isolated click follows "ready" after 300 ms of silence. Keep cue timing intact.
-    if(id==="ready")clip.fill(0,Math.round(1.22*24000)*2);
+    if(id==="ready"&&!mastered)clip.fill(0,Math.round(1.22*24000)*2);
     if(!clip.length||cues.some(c=>c.id===id))throw Error(id);
     cues.push({id,at:seconds(bytes),caption:reader?(translation??""):text,lines});
     add(clip);

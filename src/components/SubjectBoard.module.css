@@ -4,6 +4,8 @@
 .sheet p {font:clamp(23px,2.55vw,36px)/1.65 var(--font-reading);text-wrap:balance}
 .sheet p[lang=zh] {font:500 clamp(17px,1.7vw,23px)/1.6 var(--font-ui)}
 .sheet b {font-weight:650;color:var(--green)}
+.speaker {display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);font:500 clamp(14px,1.3vw,17px)/1.55 var(--font-ui)}
+.speaker strong {font-weight:650;color:var(--green)}
 .range {background:var(--accent-soft);box-shadow:0 2px 0 #83b599;border-radius:.14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .focus {text-decoration:underline solid #b77e37 .075em;text-underline-offset:.14em;text-decoration-skip-ink:none}
 .fold {display:none}

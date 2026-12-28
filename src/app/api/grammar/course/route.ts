@@ -23,7 +23,7 @@ export async function GET(req:Request){
     if(!id)return reply(course(getDb()));
     const lesson=lessons.find(l=>l.id===(id===legacyId?unitId:id==="Q06"?questionsId:classroomId(id)));
     if(!lesson)return reply({error:"找不到课程"},404);
-    try{return reply(view(getDb(),lesson));}
+    try{return reply(view(getDb(),lesson,params.get("review")==="1"));}
     catch(e){if(e instanceof Conflict)return reply({error:e.message},409);throw e;}
   });
 }

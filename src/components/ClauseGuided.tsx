@@ -7,7 +7,7 @@ import { useRecording } from "./ClauseAudio";
 import type {CheckpointId} from "@/lib/grammar/relative";
 import s from "./ClauseOpening.module.css";
 
-type Stop={step:CheckpointId;at:number;openAt:number;resume:number;label:string;review:number};
+type Stop={step:CheckpointId;at:number;openAt:number;resume:number;label:string;review:number;continues?:boolean};
 type Track={file:string;seconds:number;beats:number[];checkpoints:Stop[]};
 export type LessonControls={
   muted:boolean;mute:(value:boolean)=>void;busy:boolean;next:()=>void;
@@ -27,7 +27,7 @@ function trackPosition(fraction:number){
   return `calc(${fraction*100}% + ${1-2*fraction} * var(--thumb-radius))`;
 }
 
-function useQuietControls(started:boolean,playing:boolean,toggle:()=>void){
+export function useQuietControls(started:boolean,playing:boolean,toggle:()=>void){
   const panel=useRef<HTMLDivElement>(null);
   const [idle,setIdle]=useState(false);
   const onSpace=useEffectEvent(toggle);
@@ -115,6 +115,7 @@ export default function ClauseGuided({track,initial=0,cover=false,overview,goal,
     move(item.at);
   }
   function check(item:Stop,resume:boolean){
+    if(stop===item)return;
     autoResume.current=resume;
     hold(item);
     finish(false);
@@ -146,7 +147,18 @@ export default function ClauseGuided({track,initial=0,cover=false,overview,goal,
   function done(at?:number){
     if(!stop)return;
     if(!answered.includes(stop.step))remember(stop.step);
-    go(at??stop.resume,autoResume.current&&!document.hidden&&!failed);
+    const play=autoResume.current&&!document.hidden&&!failed;
+    // Keep the next blank live through the spoken bridge. Both markers still
+    // work independently, including when reopening a previously solved pair.
+    const follow=stop.continues&&checkpoints[checkpoints.indexOf(stop)+1];
+    if(follow){
+      ask(follow);
+      setReview(null);
+      if(play){move(stop.resume);player.play(stop.resume);}
+      else hold(follow);
+      return;
+    }
+    go(at??stop.resume,play);
   }
   function replay(){
     if(!stop)return;
@@ -197,7 +209,7 @@ export default function ClauseGuided({track,initial=0,cover=false,overview,goal,
           {checkpoints.map(item=><button key={item.step} className={s.node}
             style={{left:trackPosition(item.at/seconds)}} aria-label={"互动 · "+item.label}
             data-done={answered.includes(item.step)} aria-current={stop===item?"step":undefined}
-            onClick={()=>check(item,true)}><span>{clock(item.at)} · {item.label}</span></button>)}
+            onClick={()=>check(item,stop?autoResume.current:player.active)}><span>{clock(item.at)} · {item.label}</span></button>)}
         </div>
         <span>{clock(seconds)}</span>
       </div>

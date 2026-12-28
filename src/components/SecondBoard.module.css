@@ -1,0 +1,36 @@
+.examples {
+  display:grid;
+  position:relative;
+  gap:clamp(22px,4vh,46px);
+  min-height:clamp(152px,25vh,236px);
+  align-content:center;
+}
+.example {min-width:0}
+.examples[data-dialogue=true] {
+  width:min(100%,580px);
+  margin-inline:auto;
+  container-type:inline-size;
+}
+.examples[data-dialogue=true] .example {display:grid;grid-template-columns:116px minmax(0,1fr);align-items:center}
+@container(max-width:470px) {
+  .examples[data-dialogue=true] .example {display:block}
+  .examples[data-dialogue=true] > svg {display:none}
+  .examples[data-dialogue=true] [data-to=true] {color:var(--green)}
+}
+.example p {letter-spacing:-.015em}
+.example [data-from],.emphasis {display:inline-block;position:relative}
+.emphasis {isolation:isolate;color:var(--green)}
+.emphasis::before {
+  content:"";
+  position:absolute;
+  inset:9% -.14em 2%;
+  z-index:-1;
+  background:url("/brand/word-brush.svg") center/100% 100% no-repeat;
+}
+.note {display:block;color:var(--muted);font:500 clamp(14px,1.2vw,17px)/1.65 var(--font-ui)}
+@media(prefers-reduced-motion:no-preference) {
+  .note {animation:rise .38s var(--ease-out-expo) both}
+  .emphasis::before {animation:paint .44s var(--ease-out-expo) both}
+  @keyframes paint {from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+  @keyframes rise {from{opacity:0;transform:translateY(4px)}}
+}

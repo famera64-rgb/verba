@@ -14,7 +14,7 @@ const tasks:Record<FirstUnit,[string,string,string,string,string,string][]>={
     ["我是一名学生。","I ___ a student.","are,am,is","am","正在介绍自己。","我是一名学生。说自己，I 配 am。"],
     ["你只对一位朋友说“你很友善”。","You ___ kind.","is,are,am","are","直接跟对方说话，开头用的是哪个词？","你很友善。单独对一个人说 you，也用 are。"],
     ["利奥很忙。","Leo ___ busy.","are,am,is","is","Leo 可以换成 he。","利奥很忙。说的是他，所以用 is。"],
-    ["这些女孩是学生。","The girls ___ students.","are,is,am","are","The girls 可以换成哪个人称词？","这些女孩是学生。The girls 可以换成 they，用 are。"],
+    ["这些女孩是学生。","The girls ___ students.","are,is,am","are","说这几个女孩，可以把 The girls 换成哪个词？","这些女孩是学生。The girls 可以换成 they，用 are。"],
     ["安和本都累了。","Ann and Ben ___ tired.","am,is,are","are","把两个名字一起换成一个词。","安和本都累了。说的是他们，用 are。"],
   ],
   Q02:[
@@ -32,7 +32,7 @@ const tasks:Record<FirstUnit,[string,string,string,string,string,string][]>={
     ["我们每天跳舞。宾语是哪一项？","We dance every day.","every day,dance,没有宾语","没有宾语","every day 回答的是什么问题？","我们每天跳舞。every day 说明多久跳一次，没有说动作涉及什么对象。这句没有宾语。"],
   ],
   Q04:[
-    ["你每天读书。","You ___ books every day.","reads,read","read","当面说你，用的是什么人称？","你每天读书。主语是 you，选原形 read。"],
+    ["米娅每天走路回家。","Mia ___ home every day.","is walks,walk,walks","walks","哪个词已经表示走路？再想想 Mia 可以换成谁。","米娅每天走路回家。这里的动词已经表示走路了，不用再加 is。米娅可以换成她，所以用 walks。"],
     ["我的朋友们每天玩游戏。我妹妹每天玩游戏。","My friends ___ games every day.\nMy sister ___ games every day.","plays,play,plaies","play / plays","friends 和 sister 各能换成谁？再看 y 前的字母。","朋友们用原形。说到妹妹，可以用她来代替，所以这里用三单形式。看 play 最后两个字母，A 和 Y。A 是元音字母，所以保留 Y，加 S。"],
     ["本每天看电视。","Ben ___ TV every day.","watchs,watches,watch","watches","Ben 换成 he 后，再看 watch 的末尾。","本每天看电视。Ben 是第三人称单数。watch 变成 watches。"],
     ["这只鸟每天飞翔。fly 表示飞。","The bird ___ every day.","fly,flys,flies","flies","The bird 是一只鸟。y 前面是 l。","这只鸟每天飞翔。主语是一只鸟，动词要用三单形式。看表示飞的这个词，最后的 Y 前面是辅音字母，所以把 Y 换成 I，再加 E、S。"],
@@ -51,6 +51,7 @@ const starts={A01:4,Q01:4,Q02:4,Q03:4,Q04:5,Q05:6};
 function lessonFor(unit:FirstUnit,previous=false):Lesson{
   const {title,goal}=first[unit];
   const rows=tasks[unit].slice();
+  if(previous&&unit==="Q04")rows[0]=["你每天读书。","You ___ books every day.","reads,read","read","当面说你，用的是什么人称？","你每天读书。主语是 you，选原形 read。"];
   if(previous&&unit==="Q02")rows[0]=["这些女孩跳舞。圈出主语。","The girls dance.","span","The girls","说的是哪些人？","这些女孩跳舞。说的是这些女孩，The girls 是完整主语。"];
   if(previous&&unit==="Q05")rows[3]=["Ben studies French. 改成本不学法语。","Ben ___ ___ French.","studies,study","does not / study","Ben 可以换成 he。选好帮手后再找原形。","本不学法语。Ben 用 does not，后面的 studies 还原为 study。"];
   const questions=rows.map(([prompt,line,mode,key,hint,why],i):Question=>{

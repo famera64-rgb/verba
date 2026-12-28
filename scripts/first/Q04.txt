@@ -1,23 +1,35 @@
 #每天走路回家
 I walk home every day.|每天放学后，米娅都走路回家。听她自己说。
 =|@I walk home every day.
-I walk home every day./Mia walks home every day.|我每天走路回家。再听朋友说她。
+I walk home every day./Mia walks home every day.|我每天走路回家。换成朋友来说，听听主语和动词有什么变化。
 =|@Mia walks home every day.
-I *walk* home every day./Mia *walks* home every day.|米娅每天走路回家。说平时常做的事，可以用一般现在时。|1.5
+I walk home every day./Mia walks home *every day*.|米娅每天走路回家。说平时常做的事，可以用一般现在时。|1.5
 *I* walk home every day./*Mia* walks home every day.|走路的还是米娅。她自己说，用 I。朋友说到她，主语换成了 Mia，动词也跟着变了。|2
 I *walk* home every day./Mia *walks* home every day.|看，下面的动词多了一个 s。先看主语，再看动词。|3
-I *walk* home.|walk 表示走路。像这样本身有具体意思的动词，这里叫实义动词。walk 是原形，也就是查这个词时看到的基本样子。
-I walk home./You walk home.|说我，I walk。直接对你说，you walk。即使只有一个人在听，you 也配 walk。|3
+Mia is tired.|还记得怎么说米娅很累吗？听听这句话。
+=|@Mia is tired.
+Mia *is* tired.::be 动词|这里的 is 把米娅和她的状态连起来。那要说她走路回家呢？|1.5
+Mia is tired.::be 动词/Mia walks home.|@Mia walks home.
+Mia is tired.::be 动词/Mia *walks* home.::实义动词|米娅走路回家。这里的 walks，直接说出了米娅做什么。像这样，本身就有具体意思的动词，叫实义动词。|2
+Mia is tired./Mia *walks* home.|所以，第二句有了 walks，前面就不用再加 is 了。|1.6
+Mia walks home./walk::原形|把刚才多出来的那个字母去掉，就得到原形，walk。查词的时候，我们通常找的就是这个形式。|2
+#先看是谁
+I walk home.::米娅说自己|还是这件事。米娅自己说，是‘我走路回家’。
+=|@I walk home.
+I walk home.::米娅说自己/You walk home.::当面对她说|现在米娅就站在你面前。你对她说，你走路回家。留意一下，这次动词有没有变。|1
+=|@You walk home.
+I walk home./You *walk* home.|没变。就算只有米娅一个人在听，当面说你，也用原形。|1.5
+I walk home./You walk home./She walks home.::向别人说起她|转过身，跟朋友说起她呢？
+=|@She walks home.
+I walk home./You walk home./*She* walk*s* home.|说的还是米娅。这次主语换成了她，动词末尾就多了一个 s。|2
+She *walks* home./he  ·  she  ·  it|她走路回家。看下面这三个词，分别表示他、她和它。|1
+She walks home./he  ·  she  ·  it::第三人称单数|说起一个人、一只动物或一样东西，能用其中一个词来指，主语就是第三人称单数，简称三单。|2.5
+Mia *walks* home./She *walks* home.|在今天这样的肯定句里，主语是第三人称单数，动词就要用三单形式。这里是 walks。|3
 We walk home.|@We walk home.
 We walk home./They walk home.|@They walk home.
-We *walk* home./They *walk* home.|我们走路回家。他们走路回家。we 和 they 也配原形。|3
-#先看是谁
-I → you → she|米娅说自己，是 I。面对米娅说你，是 you。跟别人说到她，才是 she。
-Mia → she/She walks home.|@She walks home.
-She *walks* home./he  ·  she  ·  it|她走路回家。说到一个人、一只动物或一样东西，能用 he、she 或 it 来指的时候，就用到了第三人称单数，简称三单。
-Mia *walks* home./She *walks* home.|在今天这样的肯定句里，主语是第三人称单数，动词就要用三单形式。这里是 walks。|3
+We *walk* home./They *walk* home.|我们走路回家。他们走路回家。we 和 they 也配原形。|2
 The children walk home.|@The children walk home.
-The children → they/The children *walk* home.|孩子们走路回家。说到几个孩子，能换成 they，又用原形了。|3
+The children → they/The children *walk* home.|孩子们走路回家。说到几个孩子，能换成 they，又用原形了。|2
 I play tennis.|换个动作。
 =|@I play tennis.
 ?You ___ tennis./你打网球。|我打网球。换成你打网球，请选动词。||直接对你说，you 后面用原形。|play|play,plays|当面说你
@@ -47,7 +59,7 @@ study → studies/pl*a*y/a   e   i   o   u|她学英语。再看表示打球的�
 study → studies/pl*a*y → play*s*/a   e   i   o   u|A 是元音字母，所以保留 Y，直接加 S。|3
 She studies English./She *plays* tennis.|@She plays tennis.
 =|她打网球。别忘了，这两种变化，都是先确定需要三单形式才做。|3
-?Leo ___ a new sport./利奥尝试一项新运动。|try 是尝试。利奥尝试一项新运动。请选正确的形式。||Leo 是一个人。y 前的 r 和 d 一样，是辅音字母。|tries|try,tries,trys|尝试
+?Leo ___ a new sport./利奥尝试一项新运动。|try 是尝试。利奥尝试一项新运动。请选正确的形式。||Leo 可以换成 he。y 前的 r 和 d 一样，是辅音字母。|tries|try,tries,trys|尝试
 Leo *tries* a new sport.|@Leo tries a new sport.
 t*r*y → tr*ies*/stu*d*y → stud*ies*|利奥可以换成 he，要用三单形式。看这两个词，紧挨着 Y 的前一个字母都是辅音字母。所以它们都把 Y 换成 I，再加 E、S。|3
 ?They ___ a new sport./他们尝试一项新运动。|换成他们，请再选一次。||先看主语，需不需要变成三单形式？|try|try,tries|换主语
@@ -59,27 +71,22 @@ I have a bike.|还有一个常用词要单独记。have 表示有。
 =|@I have a bike.
 I have a bike./She has a bike.|我有一辆自行车。说她有，换成 has。
 =|@She has a bike.
-I *have* a bike./She *has* a bike.|她有一辆自行车。说现在拥有的东西，也能用一般现在时。|3
+I have a bike./She *has* a bike.|她有一辆自行车。说现在拥有的东西，也能用一般现在时。|1.5
+Mia walks home every day./She has a bike.|还记得米娅吗？她有辆自行车，不过她平时走路回家。|1
+Mia *walks* home every day.::平时的习惯/She has a bike.|走路，是她平时做的事。再看第二句，拥有一辆车，是她现在的情况。|1.5
+Mia walks home every day.::平时的习惯/She *has* a bike.::现在的情况|所以，实义动词也能表示拥有、喜欢这样的状态。这两句话，都可以用一般现在时。|2
 ?My brother ___ a bike./我哥哥有一辆自行车。|请替我哥哥选一选。||my brother 可以换成 he。|has|have,has|哥哥有车
 My brother *has* a bike.|@My brother has a bike.
-We play games.|再来两句。先听我们怎么说。
-=|@We play games.
-?Anna ___ games./安娜玩游戏。|我们玩游戏。如果只说安娜玩游戏呢？请选。||先看 Anna，再看 y 前的 a。|plays|plays,plaies,play|安娜玩游戏
-Anna *plays* games.|@Anna plays games.
 ?The girls ___ a ball./女孩们有一个球。|再看几个女孩有一个球，请给她们选一个词。||女孩们可以换成 they。|have|has,have|女孩们有球
 The girls *have* a ball.|@The girls have a ball.
-=|先看主语，再看形式。|2
+My brother *has* a bike./The girls *have* a ball.|说哥哥有，用 has。说几个女孩有，就用回原形 have。|3
 #一起回想
-You ___ home./She ___ home.|在心里试一次。跟你说，和说到她，走路怎么变？|4
-You *walk* home.|@You walk home.
-You walk home./She *walks* home.|@She walks home.
-You walk home./She walks home./She ___ TV.|她看电视呢？|3
-You *walk* home./She *walks* home./She *watches* TV.|@She watches TV.
-=|you 用原形，she 用三单形式。watch 在这里加 e、s。|4
-study  ·  play|都以 y 结尾，变法一样吗？|5
-She *studies* English.|@She studies English.|2.3
-She studies English./She *plays* tennis.|@She plays tennis.|3
-stu*d*y → stud*ies*/pl*a*y → play*s*|这两个词都以 Y 结尾，关键看 Y 左边的字母。|2
-She ___ a bike./她有一辆自行车。|表示有的动词，放在 she 后面，应该用什么形式？|4
-She *has* a bike./她有一辆自行车。|@She has a bike.|2
-You *walk*.  ·  She *walks*./watch → watch*es*/study → stud*ies*  ·  play → play*s*/have → *has*::先看主语，再决定用原形还是三单形式|表示拥有的 have，要单独记住它的三单形式，has。做题时先看主语，再决定怎么变。|9
+莉莉每天放学后都学英语。|这次，换你来介绍一位同学。莉莉每天放学后都学英语。先在心里试着说一遍。|5
+莉莉每天放学后都学英语。/after school::放学后/every day::每天|放学后，可以说 after school。每天，就是 every day。|2
+莉莉每天放学后都学英语。/每天 → 平时的习惯|每天都做，这是莉莉的习惯。我们可以用一般现在时。|1
+Lily … English after school every day.|说到莉莉，可以用哪个代词来指她？|3
+Lily … English after school every day./Lily → she|莉莉可以换成 she。主语是第三人称单数，学英语的这个‘学’，该怎么变呢？|3
+Lily … English after school every day./stu*d*y → stud*ies*|先看 study 末尾的 Y。它前面是辅音字母 D。把 Y 换成 I，再加 E、S。|2
+Lily *studies* English after school every day.|@Lily studies English after school every day.
+Lily studies English after school every day.|莉莉每天放学后都学英语。现在，试着自己把整句话说一遍。|6
+Lily studies English after school every day./平时的习惯或现在的情况/看主语，再看动词|说平时的习惯，或者说现在拥有什么，都可以用一般现在时。写这样的肯定句，先看主语，确定动词要不要变，再考虑怎么拼。|5
