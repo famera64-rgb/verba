@@ -1,0 +1,5709 @@
+{
+  "A09": {
+    "phases": [
+      "连词连接相同位置的成分",
+      "动作和完整分句",
+      "并列、选择和转折"
+    ],
+    "checks": {
+      "1": {
+        "kind": "span",
+        "prompt": "值班表上有哪两位？圈出连词右边那一位的完整称呼。",
+        "sentence": "The guide and her young assistant open the hall.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@3-5",
+        "hint": "谁来开门？从表示是谁的那个词开始，读到这个人的身份。",
+        "gloss": "guide 向导 · assistant 助手 · hall 大厅"
+      },
+      "2": {
+        "kind": "span",
+        "prompt": "换成夜班记录。圈出连词左边能独立交代一件事的全部文字。",
+        "sentence": "Two guards arrive and the guide leaves.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@0-2",
+        "hint": "把谁来了和做了什么一起读。不必带上连接两件事的那个词。",
+        "gloss": "guard 保安 · arrive 到达 · leave 离开"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/thirteenth/A09/chapter-1.mp3",
+        "seconds": 73.952,
+        "cues": [
+          {
+            "id": "opening",
+            "at": 1.35,
+            "caption": "上次看展览公告，我们先找谁要做什么。今天来排班，看看同一个小词，能把什么连起来。",
+            "lines": [
+              "展厅开放日 · 早班"
+            ]
+          },
+          {
+            "id": "people",
+            "at": 10.218,
+            "caption": "",
+            "lines": [
+              "Mia and Leo greet visitors."
+            ]
+          },
+          {
+            "id": "talk",
+            "at": 13.756,
+            "caption": "米娅和利奥接待访客。谁来接待？两个人的名字合起来当主语，中间那个表示并列的小词，叫作连词。",
+            "lines": [
+              "Mia *and* Leo greet visitors."
+            ]
+          },
+          {
+            "id": "link",
+            "at": 24.78,
+            "caption": "找它连接的范围，可以先试试左右两边能不能回答同一个问题。这里，两边都回答谁来接待。",
+            "lines": [
+              "Mia and Leo greet visitors."
+            ]
+          },
+          {
+            "id": "objects",
+            "at": 33.988,
+            "caption": "",
+            "lines": [
+              "They hand out maps and name tags."
+            ]
+          },
+          {
+            "id": "items",
+            "at": 36.974,
+            "caption": "他们发地图和姓名牌。发什么？第二样东西用了两个词，得把它当成一组。",
+            "lines": [
+              "They hand out maps and *name tags*."
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 46.098,
+            "caption": "连词两边的成分要在句子里做同样的工作，长度可以不一样。",
+            "lines": [
+              "They hand out maps and name tags."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 52.976,
+            "caption": "值班表上有哪两位？圈出连词右边那一位的完整称呼。",
+            "lines": [
+              "The guide and her young assistant open the hall."
+            ]
+          },
+          {
+            "id": "answer",
+            "at": 59.402,
+            "caption": "",
+            "lines": [
+              "The guide and her young assistant open the hall."
+            ]
+          },
+          {
+            "id": "assistant",
+            "at": 63.756,
+            "caption": "向导和她的年轻助手一起打开大厅的门。一个是向导，一个是她的年轻助手，开门是他们共同做的事。",
+            "lines": [
+              "The guide and *her young assistant* open the hall."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "核对早班",
+            "review": 24.78,
+            "openAt": 52.976,
+            "at": 58.002,
+            "resume": 59.252
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          10.218,
+          13.756,
+          24.78,
+          33.988,
+          36.974,
+          46.098,
+          52.976,
+          59.402,
+          63.756
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/A09/chapter-2.mp3",
+        "seconds": 49.896,
+        "cues": [
+          {
+            "id": "action",
+            "at": 0.75,
+            "caption": "",
+            "lines": [
+              "Mia opens the door and checks the lights."
+            ]
+          },
+          {
+            "id": "act",
+            "at": 4.216,
+            "caption": "米娅开门，又检查灯光。名字只有一个，左右两组都在回答她做什么。",
+            "lines": [
+              "Mia opens the door and checks the lights."
+            ]
+          },
+          {
+            "id": "change",
+            "at": 12.032,
+            "caption": "",
+            "lines": [
+              "Mia opens the door and Leo checks the lights."
+            ]
+          },
+          {
+            "id": "inside",
+            "at": 15.186,
+            "caption": "现在，米娅开门，利奥检查灯光。后面多了一个名字，第二件事有了自己的主语。",
+            "lines": [
+              "Mia opens the door and *Leo* checks the lights."
+            ]
+          },
+          {
+            "id": "clause",
+            "at": 23.4,
+            "caption": "像这样，各自有谁、做什么，两边就是两个分句。找范围时，别把第二个人落在外面。",
+            "lines": [
+              "Mia opens the door and Leo checks the lights."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 32.928,
+            "caption": "换成夜班记录。圈出连词左边能独立交代一件事的全部文字。",
+            "lines": [
+              "Two guards arrive and the guide leaves."
+            ]
+          },
+          {
+            "id": "arrival",
+            "at": 40.002,
+            "caption": "",
+            "lines": [
+              "Two guards arrive and the guide leaves."
+            ]
+          },
+          {
+            "id": "arr",
+            "at": 42.988,
+            "caption": "两名保安到了，向导离开。人数和身份都属于第一件事。",
+            "lines": [
+              "*Two guards arrive* and the guide leaves."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "换班记录",
+            "review": 23.4,
+            "openAt": 32.928,
+            "at": 38.602,
+            "resume": 39.852
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          4.216,
+          12.032,
+          15.186,
+          23.4,
+          32.928,
+          40.002,
+          42.988
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/A09/chapter-3.mp3",
+        "seconds": 34.988,
+        "cues": [
+          {
+            "id": "relation",
+            "at": 0.75,
+            "caption": "确定两端以后，再读读两边是什么关系。接待台上有这样一句。",
+            "lines": [
+              "接待台 · 两条参观路线"
+            ]
+          },
+          {
+            "id": "routes",
+            "at": 8.106,
+            "caption": "",
+            "lines": [
+              "Choose the garden or the tower."
+            ]
+          },
+          {
+            "id": "pick",
+            "at": 11.02,
+            "caption": "选花园或者塔。这里告诉你有两条路线可选。",
+            "lines": [
+              "Choose the garden *or* the tower."
+            ]
+          },
+          {
+            "id": "close",
+            "at": 16.308,
+            "caption": "",
+            "lines": [
+              "The garden is open, but the tower is closed."
+            ]
+          },
+          {
+            "id": "contrast",
+            "at": 19.606,
+            "caption": "花园开着，塔却关闭了。这个连词带出转折，两边依然各讲一件事。",
+            "lines": [
+              "The garden is open, *but* the tower is closed."
+            ]
+          },
+          {
+            "id": "final",
+            "at": 27.97,
+            "caption": "以后遇到连词，先问两边在回答什么，再看有没有各自的主语和动作。",
+            "lines": [
+              "对应的内容 ",
+              " 两边的关系"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          8.106,
+          11.02,
+          16.308,
+          19.606,
+          27.97
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/thirteenth/A09/explain-1.mp3",
+        "seconds": 9.862,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/A09/explain-2.mp3",
+        "seconds": 8.662,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/A09/explain-3.mp3",
+        "seconds": 9.454,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.566
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/A09/explain-4.mp3",
+        "seconds": 8.902,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.326
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/A09/explain-5.mp3",
+        "seconds": 9.718,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:opening": [
+        3.7
+      ],
+      "0:talk": [
+        3.75
+      ],
+      "0:link": [
+        5.41
+      ],
+      "0:assistant": [
+        3.41
+      ],
+      "1:inside": [
+        3.45
+      ],
+      "1:clause": [
+        4.87
+      ]
+    },
+    "captions": {
+      "0:opening": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:talk": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:link": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:assistant": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:inside": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:clause": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "A10": {
+    "phases": [
+      "时间词后接名词短语",
+      "时间词引导有主谓的从句",
+      "时间成分放在句首"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "取包通知有两种写法。哪一句用一组主谓来交代时间？",
+        "sentence": "A  Pick up your bag after the show.\nB  Pick up your bag after the show ends.",
+        "pieces": [
+          "A",
+          "B"
+        ],
+        "answer": "B",
+        "hint": "两句都有演出。哪一句还告诉你演出怎么了？",
+        "gloss": "pick up 取走 · show 演出 · end 结束"
+      },
+      "2": {
+        "kind": "span",
+        "prompt": "核对新日程。请圈出完整的时间从句，带上开头的连接词。",
+        "sentence": "Before the last bus arrives, the shop closes.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@0-4",
+        "hint": "从时间关系开始，读完是哪辆车、它做了什么。",
+        "gloss": "last 最后一班 · bus 公交车 · arrive 到达 · close 关门"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/thirteenth/A10/chapter-1.mp3",
+        "seconds": 44.974,
+        "cues": [
+          {
+            "id": "plan",
+            "at": 1.35,
+            "caption": "值班表写着，午饭前交回钥匙。先听一遍，再看看这个时间是怎样说出来的。",
+            "lines": [
+              "钥匙交接 · 看时间"
+            ]
+          },
+          {
+            "id": "lunch",
+            "at": 9.906,
+            "caption": "",
+            "lines": [
+              "Return the keys before lunch."
+            ]
+          },
+          {
+            "id": "noun",
+            "at": 12.412,
+            "caption": "午饭前交回钥匙。表示在什么之前的词，后面跟着一个名词，午饭。在这里，它作介词。",
+            "lines": [
+              "Return the keys *before lunch*.::介词短语"
+            ]
+          },
+          {
+            "id": "trip",
+            "at": 22.408,
+            "caption": "",
+            "lines": [
+              "Return the keys before the morning tour."
+            ]
+          },
+          {
+            "id": "long",
+            "at": 25.874,
+            "caption": "上午的参观活动开始前交回钥匙。这次后面有三个词，中心仍然是参观活动这个名词。",
+            "lines": [
+              "Return the keys before *the morning tour*."
+            ]
+          },
+          {
+            "id": "how",
+            "at": 35.09,
+            "caption": "所以，不能按长短来判断。要看看后面这一组，是给一件事起了名字，还是把发生的事说了出来。",
+            "lines": [
+              "before lunch",
+              "before *the morning tour*"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          9.906,
+          12.412,
+          22.408,
+          25.874,
+          35.09
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/A10/chapter-2.mp3",
+        "seconds": 53.378,
+        "cues": [
+          {
+            "id": "leave",
+            "at": 0.75,
+            "caption": "",
+            "lines": [
+              "Return the keys before you leave."
+            ]
+          },
+          {
+            "id": "who",
+            "at": 3.424,
+            "caption": "离开前交回钥匙。现在后面有了你，还有你做的动作，离开。两者构成一组主谓。",
+            "lines": [
+              "Return the keys before *you leave*."
+            ]
+          },
+          {
+            "id": "when",
+            "at": 12.088,
+            "caption": "加上前面表示时间的连接词，这一组就成了时间从句。它要依附交回钥匙这件事，告诉你什么时候交。",
+            "lines": [
+              "Return the keys *before you leave*.::从属连词引出时间从句"
+            ]
+          },
+          {
+            "id": "side",
+            "at": 22.256,
+            "caption": "对照一下。上面用名词说时间，下面用一件事说时间。开头是同一个词，在这里的用法却不一样。",
+            "lines": [
+              "before *lunch*",
+              "before *you leave*"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 33.872,
+            "caption": "取包通知有两种写法。哪一句用一组主谓来交代时间？",
+            "lines": [
+              "A  Pick up your bag after the show.",
+              "B  Pick up your bag after the show ends."
+            ]
+          },
+          {
+            "id": "bag",
+            "at": 41.09,
+            "caption": "",
+            "lines": [
+              "Pick up your bag after the show ends."
+            ]
+          },
+          {
+            "id": "bags",
+            "at": 43.764,
+            "caption": "演出结束之后取包。演出是主语，结束是它的谓语。另一句只写演出这个名词。",
+            "lines": [
+              "after the show",
+              "after *the show ends*"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "看后面的结构",
+            "review": 22.256,
+            "openAt": 33.872,
+            "at": 39.69,
+            "resume": 40.94
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          3.424,
+          12.088,
+          22.256,
+          33.872,
+          41.09,
+          43.764
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/A10/chapter-3.mp3",
+        "seconds": 50.62,
+        "cues": [
+          {
+            "id": "place",
+            "at": 0.75,
+            "caption": "时间也可以先说。我们跟着这两条日程往下读。",
+            "lines": [
+              "傍晚 · 闭馆安排"
+            ]
+          },
+          {
+            "id": "dinner",
+            "at": 5.466,
+            "caption": "",
+            "lines": [
+              "After dinner, we lock the gate."
+            ]
+          },
+          {
+            "id": "short",
+            "at": 8.044,
+            "caption": "晚饭后，我们锁大门。晚饭是一个名词，后面的我们锁门是另外一组，别借过来一起算。",
+            "lines": [
+              "*After dinner*, we lock the gate."
+            ]
+          },
+          {
+            "id": "finish",
+            "at": 16.33,
+            "caption": "",
+            "lines": [
+              "After the visitors leave, we lock the gate."
+            ]
+          },
+          {
+            "id": "before",
+            "at": 19.556,
+            "caption": "访客走后，我们锁大门。离开有自己的主语，锁门也有。先把时间从句读完，再去找主要的事。",
+            "lines": [
+              "*After the visitors leave*, we lock the gate."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 30.3,
+            "caption": "核对新日程。请圈出完整的时间从句，带上开头的连接词。",
+            "lines": [
+              "Before the last bus arrives, the shop closes."
+            ]
+          },
+          {
+            "id": "bus",
+            "at": 38.094,
+            "caption": "",
+            "lines": [
+              "Before the last bus arrives, the shop closes."
+            ]
+          },
+          {
+            "id": "busZh",
+            "at": 42.352,
+            "caption": "末班车到达前，商店就关门了。车到达是一件事，店关门又是另一件事。",
+            "lines": [
+              "*Before the last bus arrives*, the shop closes."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "读到哪儿",
+            "review": 16.33,
+            "openAt": 30.3,
+            "at": 36.694,
+            "resume": 37.944
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.466,
+          8.044,
+          16.33,
+          19.556,
+          30.3,
+          38.094,
+          42.352
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/thirteenth/A10/explain-1.mp3",
+        "seconds": 9.862,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/A10/explain-2.mp3",
+        "seconds": 11.614,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/A10/explain-3.mp3",
+        "seconds": 12.022,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.046
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/A10/explain-4.mp3",
+        "seconds": 10.414,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.326
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/A10/explain-5.mp3",
+        "seconds": 9.694,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:noun": [
+        6.88
+      ],
+      "0:long": [
+        3.57
+      ],
+      "0:how": [
+        2.74
+      ],
+      "1:who": [
+        5.63
+      ],
+      "1:when": [
+        4.91
+      ],
+      "1:side": [
+        6.3
+      ],
+      "1:bags": [
+        5.69
+      ],
+      "2:short": [
+        1.89
+      ],
+      "2:before": [
+        6.11
+      ]
+    },
+    "captions": {
+      "0:noun": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:long": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:how": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:who": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:when": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:side": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:bags": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:short": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:before": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "E01": {
+    "phases": [
+      "主句和时间从句",
+      "从句换到主句后面",
+      "原因从句和主句"
+    ],
+    "checks": {
+      "1": {
+        "kind": "span",
+        "prompt": "操场上又有一条消息。请圈出主句，保留完整的动作和地点。",
+        "sentence": "When the rain stopped, the team ran outside.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@4-7",
+        "hint": "下雨结束给出时间。接下来，是谁去了哪里？",
+        "gloss": "rain 雨 · stop 停止 · team 队伍 · run outside 跑到外面"
+      },
+      "2": {
+        "kind": "span",
+        "prompt": "校车消息没有逗号。请圈出完整的主句。",
+        "sentence": "The bus was waiting when we arrived.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@0-3",
+        "hint": "先找表示时间的连接词。它前面哪一整段能单独说清车的情况？",
+        "gloss": "wait 等待 · arrive 到达"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/thirteenth/E01/chapter-1.mp3",
+        "seconds": 66.79,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "一句话里可以讲两件事。听完校门口这条消息，想想说话人最想告诉你什么。",
+            "lines": [
+              "校门口 · 放学了"
+            ]
+          },
+          {
+            "id": "bell",
+            "at": 8.946,
+            "caption": "",
+            "lines": [
+              "When the bell rang, we left."
+            ]
+          },
+          {
+            "id": "watch",
+            "at": 11.524,
+            "caption": "铃响时，我们离开了。先看前半段，铃响了。它有主语，也有谓语。",
+            "lines": [
+              "When *the bell rang*, we left."
+            ]
+          },
+          {
+            "id": "when",
+            "at": 19.81,
+            "caption": "可它前面还有个表示时间的连接词。只说当铃响的时候，你会等着问，接着呢？",
+            "lines": [
+              "*When the bell rang*, we left.::时间从句"
+            ]
+          },
+          {
+            "id": "main",
+            "at": 27.914,
+            "caption": "我们离开了。这一段自己就能交代清楚发生了什么，是主句。主句和从句各有一组主谓。",
+            "lines": [
+              "When the bell rang, *we left*.::主句"
+            ]
+          },
+          {
+            "id": "omit",
+            "at": 37.738,
+            "caption": "阅读时可以先把时间那一组轻轻放到一边。读完主要的事，再带回来，你就知道我们什么时候走了。",
+            "lines": [
+              "~When the bell rang,~ we left."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 48.484,
+            "caption": "操场上又有一条消息。请圈出主句，保留完整的动作和地点。",
+            "lines": [
+              "When the rain stopped, the team ran outside."
+            ]
+          },
+          {
+            "id": "team",
+            "at": 55.558,
+            "caption": "",
+            "lines": [
+              "When the rain stopped, the team ran outside."
+            ]
+          },
+          {
+            "id": "tried",
+            "at": 58.712,
+            "caption": "雨停后，队员们跑到了外面。主句从队伍开始，跑去的地方也要留下。",
+            "lines": [
+              "~When the rain stopped,~ *the team ran outside*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "找主要陈述",
+            "review": 27.914,
+            "openAt": 48.484,
+            "at": 54.158,
+            "resume": 55.408
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.946,
+          11.524,
+          19.81,
+          27.914,
+          37.738,
+          48.484,
+          55.558,
+          58.712
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E01/chapter-2.mp3",
+        "seconds": 45.278,
+        "cues": [
+          {
+            "id": "here",
+            "at": 0.75,
+            "caption": "回到刚才的铃声。把表示时间的一整组移到后面，主要的事会变吗？",
+            "lines": [
+              "When the bell rang, we left."
+            ]
+          },
+          {
+            "id": "transfer",
+            "at": 8.528,
+            "caption": "看，时间这一组连着开头的连接词一起走。原来隔在中间的逗号也可以收起来了。",
+            "lines": [
+              "When the bell rang, we left."
+            ]
+          },
+          {
+            "id": "back",
+            "at": 17.254,
+            "caption": "",
+            "lines": [
+              "We left when the bell rang."
+            ]
+          },
+          {
+            "id": "same",
+            "at": 19.688,
+            "caption": "我们在铃响的时候离开。换了顺序，我们离开仍是主句。别光看哪一段排在前面。",
+            "lines": [
+              "*We left* when the bell rang."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 29.156,
+            "caption": "校车消息没有逗号。请圈出完整的主句。",
+            "lines": [
+              "The bus was waiting when we arrived."
+            ]
+          },
+          {
+            "id": "coach",
+            "at": 34.622,
+            "caption": "",
+            "lines": [
+              "The bus was waiting when we arrived."
+            ]
+          },
+          {
+            "id": "driver",
+            "at": 37.44,
+            "caption": "我们到的时候，车正在等。正在等用了两个词，却一起说车当时在做什么。",
+            "lines": [
+              "The bus *was waiting* when we arrived."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "换个起点",
+            "review": 19.688,
+            "openAt": 29.156,
+            "at": 33.222,
+            "resume": 34.472
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.528,
+          17.254,
+          19.688,
+          29.156,
+          34.622,
+          37.44
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E01/chapter-3.mp3",
+        "seconds": 30.855,
+        "cues": [
+          {
+            "id": "why",
+            "at": 0.75,
+            "caption": "分句还有别的关系。比如，刚坐上车，同学就问，今天为什么这么早走？",
+            "lines": [
+              "车上 · 解释原因"
+            ]
+          },
+          {
+            "id": "reason",
+            "at": 7.794,
+            "caption": "",
+            "lines": [
+              "We left early because the roads were icy."
+            ]
+          },
+          {
+            "id": "ice",
+            "at": 11.613,
+            "caption": "我们提早走了，因为路上结冰了。这个连接词带出的是理由。路面结冰，有自己的主语和谓语。",
+            "lines": [
+              "We left early *because the roads were icy*.::原因从句"
+            ]
+          },
+          {
+            "id": "end",
+            "at": 21.607,
+            "caption": "先找连接词，再找它带的主语和谓语。剩下的主要陈述，自己读一遍，看说得通吗？",
+            "lines": [
+              "*We left early* ~because the roads were icy~."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          7.794,
+          11.613,
+          21.607
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/thirteenth/E01/explain-1.mp3",
+        "seconds": 10.414,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E01/explain-2.mp3",
+        "seconds": 12.982,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.326
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E01/explain-3.mp3",
+        "seconds": 10.342,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.214
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E01/explain-4.mp3",
+        "seconds": 9.934,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E01/explain-5.mp3",
+        "seconds": 9.046,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:when": [
+        3.22
+      ],
+      "0:main": [
+        5.81
+      ],
+      "0:omit": [
+        4.48
+      ],
+      "1:transfer": [
+        4.17
+      ],
+      "1:same": [
+        2.24
+      ],
+      "2:ice": [
+        3.12
+      ],
+      "2:end": [
+        4.29
+      ]
+    },
+    "captions": {
+      "0:when": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:main": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:omit": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:transfer": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:same": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:ice": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:end": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "E02": {
+    "phases": [
+      "两组主谓平行相接",
+      "平级和主从的区别",
+      "并列分句的转折"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "看另一张分工表。谁来发节目单？",
+        "sentence": "Our team prepares the stage, and two students hand out programs.",
+        "pieces": [
+          "我们全队",
+          "两名学生",
+          "没有说明"
+        ],
+        "answer": "两名学生",
+        "hint": "顺着发放这个动作向前找。连接词后面有没有新的主语？",
+        "gloss": "prepare 准备 · stage 舞台 · hand out 分发 · program 节目单"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "看这条换场记录。两件事在句子里是什么关系？",
+        "sentence": "The band waited because the hall was full.",
+        "pieces": [
+          "两件事平级",
+          "等待说明原因",
+          "人满了说明原因"
+        ],
+        "answer": "人满了说明原因",
+        "hint": "先看哪一段回答为什么。两部分都有主语，这还不够判断。",
+        "gloss": "band 乐队 · hall 大厅 · full 满的"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/thirteenth/E02/chapter-1.mp3",
+        "seconds": 59.118,
+        "cues": [
+          {
+            "id": "open",
+            "at": 1.35,
+            "caption": "刚才，铃声告诉我们离开的时间。现在，老师发来两条分工消息，两条都要记进值班表。",
+            "lines": [
+              "活动室 · 今晚的分工"
+            ]
+          },
+          {
+            "id": "one",
+            "at": 10.218,
+            "caption": "",
+            "lines": [
+              "Leo sets up the chairs."
+            ]
+          },
+          {
+            "id": "leo",
+            "at": 13.444,
+            "caption": "利奥摆椅子。这是第一条，谁做什么已经说全了。",
+            "lines": [
+              "Leo sets up the chairs."
+            ]
+          },
+          {
+            "id": "two",
+            "at": 19.5,
+            "caption": "",
+            "lines": [
+              "Leo sets up the chairs.",
+              "Mia tests the screen."
+            ]
+          },
+          {
+            "id": "mia",
+            "at": 21.766,
+            "caption": "米娅测试屏幕。第二条也有自己的主语和动作。",
+            "lines": [
+              "Leo sets up the chairs.",
+              "*Mia tests the screen*."
+            ]
+          },
+          {
+            "id": "both",
+            "at": 26.734,
+            "caption": "",
+            "lines": [
+              "Leo sets up the chairs, and Mia tests the screen."
+            ]
+          },
+          {
+            "id": "together",
+            "at": 30.752,
+            "caption": "利奥摆椅子，米娅测试屏幕。连起来，仍然是两条能分别成立的消息。这叫并列分句。",
+            "lines": [
+              "Leo sets up the chairs, *and* Mia tests the screen."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 39.968,
+            "caption": "看另一张分工表。谁来发节目单？",
+            "lines": [
+              "Our team prepares the stage, and two students hand out programs."
+            ]
+          },
+          {
+            "id": "stage",
+            "at": 44.786,
+            "caption": "",
+            "lines": [
+              "Our team prepares the stage, and two students hand out programs."
+            ]
+          },
+          {
+            "id": "new",
+            "at": 49.692,
+            "caption": "我们队准备舞台，两名学生发节目单。中间的连词把两件事接起来，第二件事自带主语。",
+            "lines": [
+              "Our team prepares the stage, and *two students* hand out programs."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "第二份任务",
+            "review": 30.752,
+            "openAt": 39.968,
+            "at": 43.386,
+            "resume": 44.636
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          10.218,
+          13.444,
+          19.5,
+          21.766,
+          26.734,
+          30.752,
+          39.968,
+          44.786,
+          49.692
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E02/chapter-2.mp3",
+        "seconds": 62.006,
+        "cues": [
+          {
+            "id": "compare",
+            "at": 0.75,
+            "caption": "两边都有主语和谓语，就一定是并列吗？听听这两句。",
+            "lines": [
+              "演出前 · 灯光和音乐"
+            ]
+          },
+          {
+            "id": "light",
+            "at": 6.906,
+            "caption": "",
+            "lines": [
+              "The lights went out, and the music started."
+            ]
+          },
+          {
+            "id": "parallel",
+            "at": 10.372,
+            "caption": "灯灭了，音乐响了。这里平行报告两件事，哪一件都没被放进另一个分句里。",
+            "lines": [
+              "The lights went out, *and* the music started."
+            ]
+          },
+          {
+            "id": "clock",
+            "at": 19.28,
+            "caption": "",
+            "lines": [
+              "When the lights went out, the music started."
+            ]
+          },
+          {
+            "id": "time",
+            "at": 22.266,
+            "caption": "灯灭的时候，音乐响了。这次，灯灭被用来回答什么时候。前面成了时间从句，后面才是主句。",
+            "lines": [
+              "*When the lights went out*, the music started."
+            ]
+          },
+          {
+            "id": "hold",
+            "at": 33.602,
+            "caption": "两句描写的画面很接近。差别在于，一句把两件事并排说，另一句拿一件事给另一件事标时间。",
+            "lines": [
+              "The lights went out, *and* the music started.",
+              "*When* the lights went out, the music started."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 44.806,
+            "caption": "看这条换场记录。两件事在句子里是什么关系？",
+            "lines": [
+              "The band waited because the hall was full."
+            ]
+          },
+          {
+            "id": "band",
+            "at": 51.304,
+            "caption": "",
+            "lines": [
+              "The band waited because the hall was full."
+            ]
+          },
+          {
+            "id": "cause",
+            "at": 54.458,
+            "caption": "乐队等了一会儿，因为大厅里坐满了人。人满是等待的理由，属于从句。",
+            "lines": [
+              "The band waited *because the hall was full*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "读出层次",
+            "review": 33.602,
+            "openAt": 44.806,
+            "at": 49.904,
+            "resume": 51.154
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.906,
+          10.372,
+          19.28,
+          22.266,
+          33.602,
+          44.806,
+          51.304,
+          54.458
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E02/chapter-3.mp3",
+        "seconds": 25.364,
+        "cues": [
+          {
+            "id": "last",
+            "at": 0.75,
+            "caption": "并排说两件事，也能带出反差。",
+            "lines": [
+              "演出结束 · 最后一班车"
+            ]
+          },
+          {
+            "id": "late",
+            "at": 4.818,
+            "caption": "",
+            "lines": [
+              "The show ended late, but we caught the bus."
+            ]
+          },
+          {
+            "id": "got",
+            "at": 8.044,
+            "caption": "演出结束得很晚，可我们赶上了车。后面转了个方向，两个分句仍各自完整。",
+            "lines": [
+              "The show ended late, *but* we caught the bus."
+            ]
+          },
+          {
+            "id": "next",
+            "at": 17.01,
+            "caption": "有时连词后面会直接出现动作。下一步，我们看看少了第二个主语时，该把动作交给谁。",
+            "lines": [
+              "一个动作属于谁？"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          4.818,
+          8.044,
+          17.01
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/thirteenth/E02/explain-1.mp3",
+        "seconds": 11.47,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.934
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E02/explain-2.mp3",
+        "seconds": 8.998,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.494
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E02/explain-3.mp3",
+        "seconds": 10.102,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.566
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E02/explain-4.mp3",
+        "seconds": 9.622,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E02/explain-5.mp3",
+        "seconds": 12.094,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.118
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:open": [
+        2.74
+      ],
+      "0:together": [
+        2.9
+      ],
+      "0:new": [
+        3.73
+      ],
+      "1:time": [
+        6.5
+      ],
+      "1:hold": [
+        2.51
+      ],
+      "2:next": [
+        2.98
+      ]
+    },
+    "captions": {
+      "0:open": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:together": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:new": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:time": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:hold": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:next": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "E03": {
+    "phases": [
+      "两个动作共用主语",
+      "第二个动作另有主语",
+      "连词和动作之间的修饰语"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "活动结束了。谁去整理桌子？",
+        "sentence": "Nina thanked Leo and cleared the tables.",
+        "pieces": [
+          "Nina",
+          "Leo",
+          "两个人一起"
+        ],
+        "answer": "Nina",
+        "hint": "紧挨着连词的名字，是感谢别人的人，还是被感谢的人？",
+        "gloss": "thank 感谢 · clear 收拾 · table 桌子"
+      },
+      "2": {
+        "kind": "word",
+        "prompt": "接机记录里，谁提了行李？点一下这个人的名字。",
+        "sentence": "Sam met Ella, and Ben carried the bags.",
+        "selection": {},
+        "answer": "@4",
+        "hint": "见面涉及两个人，提行李却另有主语。",
+        "gloss": "meet 见面 · carry 提 · bags 行李"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/thirteenth/E03/chapter-1.mp3",
+        "seconds": 52.868,
+        "cues": [
+          {
+            "id": "door",
+            "at": 1.35,
+            "caption": "值班员拿到一把钥匙。听听交接记录，看看开门和开灯是不是同一个人。",
+            "lines": [
+              "早上七点 · 值班记录"
+            ]
+          },
+          {
+            "id": "one",
+            "at": 9.018,
+            "caption": "",
+            "lines": [
+              "Leo unlocked the door and turned on the lights."
+            ]
+          },
+          {
+            "id": "translation",
+            "at": 12.244,
+            "caption": "利奥开了门锁，又打开灯。先找第一个动作，谁开了锁？利奥。",
+            "lines": [
+              "Leo *unlocked the door* and turned on the lights."
+            ]
+          },
+          {
+            "id": "find",
+            "at": 19.688,
+            "caption": "再到连词后面看，直接就是打开灯这个动作。没有另一个主语，顺着它往前找，还是利奥。",
+            "lines": [
+              "Leo unlocked the door and *turned on the lights*."
+            ]
+          },
+          {
+            "id": "share",
+            "at": 28.772,
+            "caption": "这就叫共用主语的并列谓语。只出现一次的人名，管着两个动作。",
+            "lines": [
+              "Leo unlocked the door and turned on the lights."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 36.66,
+            "caption": "活动结束了。谁去整理桌子？",
+            "lines": [
+              "Nina thanked Leo and cleared the tables."
+            ]
+          },
+          {
+            "id": "nina",
+            "at": 41.094,
+            "caption": "",
+            "lines": [
+              "Nina thanked Leo and cleared the tables."
+            ]
+          },
+          {
+            "id": "trick",
+            "at": 44.32,
+            "caption": "妮娜谢过利奥，收拾了桌子。利奥是被感谢的人。两个动作都要连回句首的妮娜。",
+            "lines": [
+              "*Nina* thanked ~Leo~ and cleared the tables."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "跟着人走",
+            "review": 19.688,
+            "openAt": 36.66,
+            "at": 39.694,
+            "resume": 40.944
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.018,
+          12.244,
+          19.688,
+          28.772,
+          36.66,
+          41.094,
+          44.32
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E03/chapter-2.mp3",
+        "seconds": 46.976,
+        "cues": [
+          {
+            "id": "swap",
+            "at": 0.75,
+            "caption": "只改一小处，再看一次开门的记录。",
+            "lines": [
+              "Leo unlocked the door and turned on the lights."
+            ]
+          },
+          {
+            "id": "two",
+            "at": 4.746,
+            "caption": "",
+            "lines": [
+              "Leo unlocked the door, and Mia turned on the lights."
+            ]
+          },
+          {
+            "id": "different",
+            "at": 8.524,
+            "caption": "这回利奥开门，米娅开灯。连词后面多了米娅这个主语，开灯的任务就交给了她。",
+            "lines": [
+              "Leo unlocked the door, and *Mia* turned on the lights."
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 17.032,
+            "caption": "这两个句子里都有两个动作。要判断是一个人还是两个人做，关键看第二个动作前有没有自己的主语。",
+            "lines": [
+              "Leo unlocked the door and *turned on* the lights.",
+              "Leo unlocked the door, and *Mia turned on* the lights."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 27.23,
+            "caption": "接机记录里，谁提了行李？点一下这个人的名字。",
+            "lines": [
+              "Sam met Ella, and Ben carried the bags."
+            ]
+          },
+          {
+            "id": "bags",
+            "at": 33.176,
+            "caption": "",
+            "lines": [
+              "Sam met Ella, and Ben carried the bags."
+            ]
+          },
+          {
+            "id": "names",
+            "at": 36.882,
+            "caption": "萨姆去接了艾拉，本提着行李。前面有两个人名，后面有新的主语，不能把提行李也算到萨姆身上。",
+            "lines": [
+              "Sam met Ella, and *Ben* carried the bags."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "读行程记录",
+            "review": 8.524,
+            "openAt": 27.23,
+            "at": 31.776,
+            "resume": 33.026
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          4.746,
+          8.524,
+          17.032,
+          27.23,
+          33.176,
+          36.882
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E03/chapter-3.mp3",
+        "seconds": 27.938,
+        "cues": [
+          {
+            "id": "between",
+            "at": 0.75,
+            "caption": "有时候，连词后面会先插进来一个小词。它不一定是个新主语。",
+            "lines": [
+              "夜班记录"
+            ]
+          },
+          {
+            "id": "quiet",
+            "at": 7.626,
+            "caption": "",
+            "lines": [
+              "The guard checked the door and quietly left."
+            ]
+          },
+          {
+            "id": "word",
+            "at": 10.78,
+            "caption": "保安检查了门，悄悄离开了。悄悄地，只说怎么走，没有换人。",
+            "lines": [
+              "The guard checked the door and *quietly* left."
+            ]
+          },
+          {
+            "id": "back",
+            "at": 18.804,
+            "caption": "看第二个动作前面，有没有能做这件事的主语。只有修饰动作的词，就把两个动作都连回去。",
+            "lines": [
+              "The guard checked the door and quietly left."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          7.626,
+          10.78,
+          18.804
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/thirteenth/E03/explain-1.mp3",
+        "seconds": 9.934,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.326
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E03/explain-2.mp3",
+        "seconds": 9.55,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E03/explain-3.mp3",
+        "seconds": 10.822,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.494
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E03/explain-4.mp3",
+        "seconds": 10.102,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.806
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E03/explain-5.mp3",
+        "seconds": 9.694,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:find": [
+        3.92
+      ],
+      "0:trick": [
+        4.73
+      ],
+      "1:different": [
+        2.68
+      ],
+      "1:compare": [
+        2.59
+      ],
+      "1:names": [
+        3.2
+      ],
+      "2:back": [
+        4.29
+      ]
+    },
+    "captions": {
+      "0:find": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:trick": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:different": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:compare": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:names": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:back": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "E04": {
+    "phases": [
+      "同一个动作带出两件物品",
+      "一个物品有两种特点",
+      "修饰语的范围"
+    ],
+    "checks": {
+      "1": {
+        "kind": "span",
+        "prompt": "换一张有颜色的订单。请圈出第二项完整的货物。",
+        "sentence": "We ordered four white cups and two blue plates.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@6-8",
+        "hint": "记录一件货物要写清数量、颜色和东西的名称。",
+        "gloss": "order 订购 · cup 杯子 · plate 盘子"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "家具师傅要备料。这里说的是哪一种情况？",
+        "sentence": "Please bring a long and narrow shelf.",
+        "pieces": [
+          "两块不同的搁板",
+          "一块搁板有两种特点",
+          "搁板或柜子任选"
+        ],
+        "answer": "一块搁板有两种特点",
+        "hint": "长和窄能不能同时形容同一块板？找找有几个物品名称。",
+        "gloss": "long 长的 · narrow 窄的 · shelf 搁板"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/thirteenth/E04/chapter-1.mp3",
+        "seconds": 45.83,
+        "cues": [
+          {
+            "id": "order",
+            "at": 1.35,
+            "caption": "同事要为开放日订货。刚才是一个人做两件事，这次，只有买这一个动作。",
+            "lines": [
+              "活动室 · 订货单"
+            ]
+          },
+          {
+            "id": "buy",
+            "at": 8.778,
+            "caption": "",
+            "lines": [
+              "We need two lamps and three chairs."
+            ]
+          },
+          {
+            "id": "how",
+            "at": 12.004,
+            "caption": "我们需要两盏灯和三把椅子。需要什么？第一项到灯就结束了。",
+            "lines": [
+              "We need *two lamps* and three chairs."
+            ]
+          },
+          {
+            "id": "two",
+            "at": 19.33,
+            "caption": "第二项从三开始，到椅子结束。它们共同回答需要什么，都是动词带出的宾语。",
+            "lines": [
+              "We need two lamps and *three chairs*."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 27.426,
+            "caption": "换一张有颜色的订单。请圈出第二项完整的货物。",
+            "lines": [
+              "We ordered four white cups and two blue plates."
+            ]
+          },
+          {
+            "id": "plate",
+            "at": 33.372,
+            "caption": "",
+            "lines": [
+              "We ordered four white cups and two blue plates."
+            ]
+          },
+          {
+            "id": "full",
+            "at": 36.766,
+            "caption": "我们订了四只白杯子和两只蓝盘子。两只、蓝色、盘子，三个信息一起交给仓库。",
+            "lines": [
+              "We ordered four white cups and *two blue plates*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "登记第二项",
+            "review": 19.33,
+            "openAt": 27.426,
+            "at": 31.972,
+            "resume": 33.222
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.778,
+          12.004,
+          19.33,
+          27.426,
+          33.372,
+          36.766
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E04/chapter-2.mp3",
+        "seconds": 40.25,
+        "cues": [
+          {
+            "id": "more",
+            "at": 0.75,
+            "caption": "下一项只订一张桌子。为什么这里也能用刚才的连词？",
+            "lines": [
+              "新增 · 一张桌子"
+            ]
+          },
+          {
+            "id": "table",
+            "at": 6.186,
+            "caption": "",
+            "lines": [
+              "We need a small and sturdy table."
+            ]
+          },
+          {
+            "id": "quality",
+            "at": 9.004,
+            "caption": "我们需要一张小而结实的桌子。小和结实都回答这张桌子怎么样，它们是并列的修饰语。",
+            "lines": [
+              "We need a *small and sturdy* table."
+            ]
+          },
+          {
+            "id": "only",
+            "at": 18.248,
+            "caption": "判断有几种物品，先找说的东西是什么。这里只说了一张桌子。",
+            "lines": [
+              "We need a small and sturdy *table*."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 24.854,
+            "caption": "家具师傅要备料。这里说的是哪一种情况？",
+            "lines": [
+              "Please bring a long and narrow shelf."
+            ]
+          },
+          {
+            "id": "shelf",
+            "at": 30.488,
+            "caption": "",
+            "lines": [
+              "Please bring a long and narrow shelf."
+            ]
+          },
+          {
+            "id": "both",
+            "at": 33.546,
+            "caption": "请拿一块又长又窄的搁板。两种特点都落在后面这一个名词上。",
+            "lines": [
+              "Please bring a *long and narrow* shelf."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "独立核对",
+            "review": 9.004,
+            "openAt": 24.854,
+            "at": 29.088,
+            "resume": 30.338
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.186,
+          9.004,
+          18.248,
+          24.854,
+          30.488,
+          33.546
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E04/chapter-3.mp3",
+        "seconds": 26.42,
+        "cues": [
+          {
+            "id": "which",
+            "at": 0.75,
+            "caption": "最后看看，属性是不是两件东西都有。",
+            "lines": [
+              "包装区 · 复核材质"
+            ]
+          },
+          {
+            "id": "finish",
+            "at": 4.914,
+            "caption": "",
+            "lines": [
+              "We packed a glass jar and a paper bag."
+            ]
+          },
+          {
+            "id": "materials",
+            "at": 8.38,
+            "caption": "我们装了一个玻璃罐和一个纸袋。第二项重新从一个开始，纸是袋子的材料。",
+            "lines": [
+              "We packed a glass jar and *a paper bag*."
+            ]
+          },
+          {
+            "id": "last",
+            "at": 16.816,
+            "caption": "如果后面没写袋子的材料，就不能为了填满表格而猜。确定的先记下来，缺的信息留着问。",
+            "lines": [
+              "a glass jar and a bag::袋子的材料没有写明"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          4.914,
+          8.38,
+          16.816
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/thirteenth/E04/explain-1.mp3",
+        "seconds": 10.486,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E04/explain-2.mp3",
+        "seconds": 9.622,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E04/explain-3.mp3",
+        "seconds": 10.582,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.046
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E04/explain-4.mp3",
+        "seconds": 9.55,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E04/explain-5.mp3",
+        "seconds": 9.862,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:two": [
+        3.19
+      ],
+      "0:full": [
+        3.05
+      ],
+      "1:quality": [
+        3.27
+      ],
+      "2:last": [
+        5
+      ]
+    },
+    "captions": {
+      "0:two": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:full": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:quality": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:last": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "E05": {
+    "phases": [
+      "两端都包括",
+      "给出两种选择",
+      "两端都排除"
+    ],
+    "checks": {
+      "1": {
+        "kind": "span",
+        "prompt": "同事还要做什么？圈出第二项完整工作，从动作开始。",
+        "sentence": "She both answers calls and helps new visitors.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@5-7",
+        "hint": "接电话是第一项。找到另一项的动作，带上帮助的对象。",
+        "gloss": "answer calls 接电话 · visitor 访客"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "新通知里，哪两种办法可以任选一种？",
+        "sentence": "Please either book online or pay at the door.",
+        "pieces": [
+          "上网预约和打电话",
+          "上网预约和到门口付款",
+          "必须先预约再到门口付款"
+        ],
+        "answer": "上网预约和到门口付款",
+        "hint": "先读到第一个动作的方式，再找第二个动作发生的地点。",
+        "gloss": "book 预约 · online 在网上 · pay 付款"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/thirteenth/E05/chapter-1.mp3",
+        "seconds": 62.032,
+        "cues": [
+          {
+            "id": "doors",
+            "at": 1.35,
+            "caption": "今天轮到我们给访客指路。两个入口，究竟能用几个？",
+            "lines": [
+              "开馆前 · 两个入口"
+            ]
+          },
+          {
+            "id": "both",
+            "at": 6.954,
+            "caption": "",
+            "lines": [
+              "Both the front door and the side door are open."
+            ]
+          },
+          {
+            "id": "open",
+            "at": 10.348,
+            "caption": "前门和侧门都开着。前面有个表示两者都的词，读到它，往后读，找找它的搭档。",
+            "lines": [
+              "*Both* the front door and the side door are open."
+            ]
+          },
+          {
+            "id": "second",
+            "at": 19.446,
+            "caption": "看这两个小词，一前一后，各自带出一个入口。两项合起来，都符合开着这个条件。",
+            "lines": [
+              "*Both* the front door *and* the side door are open."
+            ]
+          },
+          {
+            "id": "jobs",
+            "at": 28.942,
+            "caption": "",
+            "lines": [
+              "Mia both prints tickets and checks bags."
+            ]
+          },
+          {
+            "id": "work",
+            "at": 32.888,
+            "caption": "米娅既打印票，也检查包。成对的连接词还可以带出两个动作，这次要从打印一直读到票。",
+            "lines": [
+              "Mia both *prints tickets* and checks bags."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 42.504,
+            "caption": "同事还要做什么？圈出第二项完整工作，从动作开始。",
+            "lines": [
+              "She both answers calls and helps new visitors."
+            ]
+          },
+          {
+            "id": "help",
+            "at": 49.65,
+            "caption": "",
+            "lines": [
+              "She both answers calls and helps new visitors."
+            ]
+          },
+          {
+            "id": "helpline",
+            "at": 54.076,
+            "caption": "她既接电话也帮助新来的访客。两端都从动作开始，后面各自带着对象。",
+            "lines": [
+              "She both answers calls and *helps new visitors*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "两份职责",
+            "review": 32.888,
+            "openAt": 42.504,
+            "at": 48.25,
+            "resume": 49.5
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          6.954,
+          10.348,
+          19.446,
+          28.942,
+          32.888,
+          42.504,
+          49.65,
+          54.076
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E05/chapter-2.mp3",
+        "seconds": 49.696,
+        "cues": [
+          {
+            "id": "choice",
+            "at": 0.75,
+            "caption": "换到闭馆时间。听一听，工作人员是叫你跑两个地方吗？",
+            "lines": [
+              "闭馆 · 交回钥匙"
+            ]
+          },
+          {
+            "id": "either",
+            "at": 6.738,
+            "caption": "",
+            "lines": [
+              "Leave the key either at the desk or in the box."
+            ]
+          },
+          {
+            "id": "options",
+            "at": 10.756,
+            "caption": "把钥匙放在服务台，或者放到盒子里。现在换成一对表示选择的词，两种交还办法选一种。",
+            "lines": [
+              "Leave the key *either* at the desk *or* in the box."
+            ]
+          },
+          {
+            "id": "verb",
+            "at": 20.11,
+            "caption": "",
+            "lines": [
+              "You can either call us or send a message."
+            ]
+          },
+          {
+            "id": "phone",
+            "at": 23.168,
+            "caption": "你可以给我们打电话，或者发消息。这里共用前面的可以，两个选项分别从动作开始。",
+            "lines": [
+              "You can either *call us* or *send a message*."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 32.244,
+            "caption": "新通知里，哪两种办法可以任选一种？",
+            "lines": [
+              "Please either book online or pay at the door."
+            ]
+          },
+          {
+            "id": "sign",
+            "at": 37.71,
+            "caption": "",
+            "lines": [
+              "Please either book online or pay at the door."
+            ]
+          },
+          {
+            "id": "signzh",
+            "at": 41.248,
+            "caption": "请在线预约或到门口付款。两种途径摆在一起供选择，没要求你按顺序做两遍。",
+            "lines": [
+              "Please either book online or pay at the door."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "确认接待方式",
+            "review": 23.168,
+            "openAt": 32.244,
+            "at": 36.31,
+            "resume": 37.56
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.738,
+          10.756,
+          20.11,
+          23.168,
+          32.244,
+          37.71,
+          41.248
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E05/chapter-3.mp3",
+        "seconds": 20.4,
+        "cues": [
+          {
+            "id": "neither",
+            "at": 0.75,
+            "caption": "",
+            "lines": [
+              "Neither the shop nor the café is open."
+            ]
+          },
+          {
+            "id": "none",
+            "at": 3.496,
+            "caption": "商店和咖啡馆都没开。这两个词合起来，把两个地点都排除了。",
+            "lines": [
+              "*Neither* the shop *nor* the café is open."
+            ]
+          },
+          {
+            "id": "recall",
+            "at": 10.012,
+            "caption": "成对的词，先把搭档找齐，再看告诉你的是两项都有、给出选择，还是两项都没有。",
+            "lines": [
+              "both … and …::两者都",
+              "either … or …::两种选择",
+              "neither … nor …::两者都不"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          3.496,
+          10.012
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/thirteenth/E05/explain-1.mp3",
+        "seconds": 10.27,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E05/explain-2.mp3",
+        "seconds": 11.134,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.878
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E05/explain-3.mp3",
+        "seconds": 9.934,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.326
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E05/explain-4.mp3",
+        "seconds": 11.542,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.974
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E05/explain-5.mp3",
+        "seconds": 10.822,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.598
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:open": [
+        2.38
+      ],
+      "0:second": [
+        4.58
+      ],
+      "0:work": [
+        2.46
+      ],
+      "1:options": [
+        3.31
+      ],
+      "1:phone": [
+        3.1
+      ],
+      "1:signzh": [
+        2.78
+      ]
+    },
+    "captions": {
+      "0:open": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:second": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:work": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:options": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:phone": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:signzh": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "E06": {
+    "phases": [
+      "否定一项，再给出更正",
+      "突出选择的那一项"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "司机原来写了三楼。按新留言，送货单应该怎么改？",
+        "sentence": "The office is not on the third floor but on the first floor.",
+        "pieces": [
+          "保留三楼",
+          "两层都送",
+          "改成一楼"
+        ],
+        "answer": "改成一楼",
+        "hint": "哪一层紧跟在否定后面？再读读被保留的那一层。",
+        "gloss": "third 第三 · first 第一 · floor 楼层"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "客人写下这句话。你能确认什么？",
+        "sentence": "I ordered tea rather than coffee.",
+        "pieces": [
+          "客人点了茶",
+          "咖啡卖光了",
+          "店里禁止喝咖啡"
+        ],
+        "answer": "客人点了茶",
+        "hint": "先找点的东西。句子有没有说另一种饮料不能卖？",
+        "gloss": "order 点单 · tea 茶 · coffee 咖啡"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/thirteenth/E06/chapter-1.mp3",
+        "seconds": 45.838,
+        "cues": [
+          {
+            "id": "note",
+            "at": 1.35,
+            "caption": "你写下，包裹送到大门口。同事听见后，马上纠正了你。",
+            "lines": [
+              "送货地点 · 大门口"
+            ]
+          },
+          {
+            "id": "correction",
+            "at": 8.058,
+            "caption": "",
+            "lines": [
+              "The delivery point is not at the gate but at the desk."
+            ]
+          },
+          {
+            "id": "wrong",
+            "at": 12.316,
+            "caption": "交货点不在门口，在服务台。前面否定了门口这一项，后面给出应该记下的地点。",
+            "lines": [
+              "The delivery point is ~not at the gate~ *but at the desk*."
+            ]
+          },
+          {
+            "id": "new",
+            "at": 21.182,
+            "caption": "这里中间的词要和前面的否定一起读。两边回答的都是交货点在哪儿。",
+            "lines": [
+              "The delivery point is not at the gate but at the desk."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 28.118,
+            "caption": "司机原来写了三楼。按新留言，送货单应该怎么改？",
+            "lines": [
+              "The office is not on the third floor but on the first floor."
+            ]
+          },
+          {
+            "id": "floor",
+            "at": 34.616,
+            "caption": "",
+            "lines": [
+              "The office is not on the third floor but on the first floor."
+            ]
+          },
+          {
+            "id": "record",
+            "at": 38.25,
+            "caption": "办公室不在三楼，在一楼。原记录要划掉三楼，留下更正后的地点。",
+            "lines": [
+              "The office is ~not on the third floor~ *but on the first floor*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "更正送货单",
+            "review": 12.316,
+            "openAt": 28.118,
+            "at": 33.216,
+            "resume": 34.466
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.058,
+          12.316,
+          21.182,
+          28.118,
+          34.616,
+          38.25
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E06/chapter-2.mp3",
+        "seconds": 43.564,
+        "cues": [
+          {
+            "id": "prefer",
+            "at": 0.75,
+            "caption": "送完货，还有两条路线。听司机说自己怎么选。",
+            "lines": [
+              "回程 · 公交车或步行"
+            ]
+          },
+          {
+            "id": "walk",
+            "at": 6.354,
+            "caption": "",
+            "lines": [
+              "I chose to walk rather than take the bus."
+            ]
+          },
+          {
+            "id": "took",
+            "at": 9.172,
+            "caption": "我选择步行，没有坐公交。这里表示取舍，前面放选中的办法，后面放用来对照的另一项。",
+            "lines": [
+              "I chose to *walk* rather than ~take the bus~."
+            ]
+          },
+          {
+            "id": "notban",
+            "at": 19.12,
+            "caption": "这只说司机怎么选。公交能不能坐、有没有停运，这句话都没交代。",
+            "lines": [
+              "walk rather than take the bus::实际选择在前面"
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 26.548,
+            "caption": "客人写下这句话。你能确认什么？",
+            "lines": [
+              "I ordered tea rather than coffee."
+            ]
+          },
+          {
+            "id": "tea",
+            "at": 31.054,
+            "caption": "",
+            "lines": [
+              "I ordered tea rather than coffee."
+            ]
+          },
+          {
+            "id": "final",
+            "at": 33.968,
+            "caption": "我点的是茶，没点咖啡。两组结构里，保留项的位置刚好相反。看懂关系，再落笔。",
+            "lines": [
+              "not A but *B*::更正后保留 B",
+              "*A* rather than B::这里选择 A"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "区分选择和规定",
+            "review": 9.172,
+            "openAt": 26.548,
+            "at": 29.654,
+            "resume": 30.904
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.354,
+          9.172,
+          19.12,
+          26.548,
+          31.054,
+          33.968
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/thirteenth/E06/explain-1.mp3",
+        "seconds": 11.158,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.734
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E06/explain-2.mp3",
+        "seconds": 8.254,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E06/explain-3.mp3",
+        "seconds": 10.198,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.494
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E06/explain-4.mp3",
+        "seconds": 9.934,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.326
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:wrong": [
+        3.07
+      ],
+      "1:took": [
+        2.68
+      ],
+      "1:final": [
+        2.38
+      ]
+    },
+    "captions": {
+      "0:wrong": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:took": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:final": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "E07": {
+    "phases": [
+      "分号连接相关分句",
+      "分号分隔复杂列项",
+      "冒号引出列举或说明"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "读读联系人名单。按分号划分，一共要联系几个地方？",
+        "sentence": "Jo, Kim, Paris; Ana, Dan, Rome; Sam, Ben, Oslo; Lee, May, Lima.",
+        "pieces": [
+          "两组",
+          "四组",
+          "八组"
+        ],
+        "answer": "四组",
+        "hint": "每组人名和地点放在一起。别把组内的逗号也当作换组信号。",
+        "gloss": "Paris 巴黎 · Rome 罗马 · Oslo 奥斯陆 · Lima 利马"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/thirteenth/E07/chapter-1.mp3",
+        "seconds": 41.12,
+        "cues": [
+          {
+            "id": "news",
+            "at": 1.35,
+            "caption": "排班通知里，有两个地方用了分号。先读第一处。",
+            "lines": [
+              "活动通知 · 看分号"
+            ]
+          },
+          {
+            "id": "rain",
+            "at": 6.714,
+            "caption": "",
+            "lines": [
+              "The field is wet; the match is off."
+            ]
+          },
+          {
+            "id": "meaning",
+            "at": 10.252,
+            "caption": "场地湿了，比赛取消。分号左边能说清场地的状况，右边能单独说比赛的安排。",
+            "lines": [
+              "The field is wet*;* the match is off."
+            ]
+          },
+          {
+            "id": "check",
+            "at": 20.296,
+            "caption": "两边是有联系的完整分句。分号让我们把两件事放在一起读，具体什么关系，还得看意思。",
+            "lines": [
+              "The field is wet; the match is off."
+            ]
+          },
+          {
+            "id": "now",
+            "at": 30.15,
+            "caption": "",
+            "lines": [
+              "The doors are open; the lights are on."
+            ]
+          },
+          {
+            "id": "more",
+            "at": 33.136,
+            "caption": "门开着，灯也亮着。这里是两个同时观察到的情况，可不能见到分号就当成所以。",
+            "lines": [
+              "The doors are open*;* the lights are on."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          6.714,
+          10.252,
+          20.296,
+          30.15,
+          33.136
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E07/chapter-2.mp3",
+        "seconds": 50.682,
+        "cues": [
+          {
+            "id": "list",
+            "at": 0.75,
+            "caption": "再看通知里的名单。逗号已经用在姓名和地点之间，哪儿才算一组结束呢？",
+            "lines": [
+              "领队名单 · 姓名和出发地"
+            ]
+          },
+          {
+            "id": "places",
+            "at": 9.306,
+            "caption": "",
+            "lines": [
+              "Our guides are Ana, from Rome; Luis, from Lima; and Kim, from Seoul."
+            ]
+          },
+          {
+            "id": "first",
+            "at": 17.404,
+            "caption": "三位向导分别是来自罗马的安娜，来自利马的路易斯，还有来自首尔的金。先保留姓名和它后面的城市。",
+            "lines": [
+              "Our guides are *Ana, from Rome*;",
+              "Luis, from Lima; and Kim, from Seoul."
+            ]
+          },
+          {
+            "id": "group",
+            "at": 27.622,
+            "caption": "两处分号隔开三项，每一项里面都有逗号。这里的分号并没有连接三个完整的句子。",
+            "lines": [
+              "Ana, from Rome*;*",
+              "Luis, from Lima*;*",
+              "and Kim, from Seoul."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 36.928,
+            "caption": "读读联系人名单。按分号划分，一共要联系几个地方？",
+            "lines": [
+              "Jo, Kim, Paris; Ana, Dan, Rome; Sam, Ben, Oslo; Lee, May, Lima."
+            ]
+          },
+          {
+            "id": "groups",
+            "at": 43.426,
+            "caption": "一共四组。每组里逗号隔开人名和地点，组和组之间才用分号。",
+            "lines": [
+              "Jo, Kim, Paris;   Ana, Dan, Rome;",
+              "Sam, Ben, Oslo;   Lee, May, Lima."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "给领队分组",
+            "review": 27.622,
+            "openAt": 36.928,
+            "at": 42.026,
+            "resume": 43.276
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          9.306,
+          17.404,
+          27.622,
+          36.928,
+          43.426
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E07/chapter-3.mp3",
+        "seconds": 31.902,
+        "cues": [
+          {
+            "id": "colon",
+            "at": 0.75,
+            "caption": "换一个标点，看看冒号。它像是在提醒你，下面是具体内容。",
+            "lines": [
+              "物资通知 · 看冒号"
+            ]
+          },
+          {
+            "id": "things",
+            "at": 7.458,
+            "caption": "",
+            "lines": [
+              "Bring two things: a hat and a towel."
+            ]
+          },
+          {
+            "id": "two",
+            "at": 11.572,
+            "caption": "带两样东西，帽子和毛巾。前面已经说完带两样东西，冒号后面列出究竟是哪两样。",
+            "lines": [
+              "Bring two things: *a hat and a towel*."
+            ]
+          },
+          {
+            "id": "explain",
+            "at": 20.168,
+            "caption": "",
+            "lines": [
+              "There was one problem: the gate was locked."
+            ]
+          },
+          {
+            "id": "one",
+            "at": 23.394,
+            "caption": "还有个问题，大门锁着。这里冒号后面用完整的一句，具体说明问题是什么。",
+            "lines": [
+              "There was one problem: *the gate was locked*."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          7.458,
+          11.572,
+          20.168,
+          23.394
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/thirteenth/E07/explain-1.mp3",
+        "seconds": 10.27,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.566
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E07/explain-2.mp3",
+        "seconds": 13.15,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.286
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E07/explain-3.mp3",
+        "seconds": 9.454,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.878
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E07/explain-4.mp3",
+        "seconds": 11.134,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.358
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:meaning": [
+        3.21
+      ],
+      "0:check": [
+        3.04
+      ],
+      "0:more": [
+        1.98
+      ],
+      "1:first": [
+        6.3
+      ],
+      "1:group": [
+        4.41
+      ],
+      "2:two": [
+        2.37
+      ]
+    },
+    "captions": {
+      "0:meaning": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:check": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:more": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:first": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:group": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:two": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "E08": {
+    "phases": [
+      "前后对应的两个分句",
+      "补回谓语还能调整形式",
+      "区别并列宾语"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "社团统计大家喜欢的节目。后面省去的动作是什么？",
+        "sentence": "Some students like music, and others comedy.",
+        "pieces": [
+          "perform",
+          "like",
+          "watch"
+        ],
+        "answer": "like",
+        "hint": "对照两群人和两种节目，中间是哪一个共同的动作？",
+        "gloss": "some 一些人 · others 另一些人 · comedy 喜剧 · perform 表演"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "再看一组。把后半句单独说出来，怎样补全？",
+        "sentence": "We live in York, and Mia in Leeds.",
+        "pieces": [
+          "Mia live in Leeds.",
+          "Mia lives in York.",
+          "Mia lives in Leeds."
+        ],
+        "answer": "Mia lives in Leeds.",
+        "hint": "城市要跟原来的那个人配对。再看单独说米娅时，动词用什么形式。",
+        "gloss": "York 约克 · Leeds 利兹 · live 居住"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/thirteenth/E08/chapter-1.mp3",
+        "seconds": 60.98,
+        "cues": [
+          {
+            "id": "supplies",
+            "at": 1.35,
+            "caption": "野餐准备好了。两个人带不同的东西，先听一条把分工说全的消息。",
+            "lines": [
+              "野餐 · 物品清单"
+            ]
+          },
+          {
+            "id": "whole",
+            "at": 8.778,
+            "caption": "",
+            "lines": [
+              "Mia brought bread, and Ben brought fruit."
+            ]
+          },
+          {
+            "id": "paired",
+            "at": 12.004,
+            "caption": "米娅带了面包，本带了水果。左边有人和东西，右边也有。中间的动作正好一样。",
+            "lines": [
+              "Mia *brought* bread,",
+              "and Ben *brought* fruit."
+            ]
+          },
+          {
+            "id": "less",
+            "at": 20.76,
+            "caption": "",
+            "lines": [
+              "Mia brought bread, and Ben fruit."
+            ]
+          },
+          {
+            "id": "heard",
+            "at": 24.058,
+            "caption": "第二遍，意思没变，可本和水果之间，少了刚才那个动作。并列分句里，能推回来的重复部分有时会省去。",
+            "lines": [
+              "Mia brought bread, and Ben fruit."
+            ]
+          },
+          {
+            "id": "restore",
+            "at": 35.222,
+            "caption": "先把两个人对上，再把两样食物对上。给本补回带来，分工就清楚了。",
+            "lines": [
+              "Mia brought bread, and Ben fruit."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 42.726,
+            "caption": "社团统计大家喜欢的节目。后面省去的动作是什么？",
+            "lines": [
+              "Some students like music, and others comedy."
+            ]
+          },
+          {
+            "id": "fan",
+            "at": 48.912,
+            "caption": "",
+            "lines": [
+              "Some students like music, and others comedy."
+            ]
+          },
+          {
+            "id": "unpack",
+            "at": 52.786,
+            "caption": "有些学生喜欢音乐，另一些喜欢喜剧。不能因为是节目，就自己添上观看或表演。",
+            "lines": [
+              "Some students like music, and others comedy."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "还原节目偏好",
+            "review": 35.222,
+            "openAt": 42.726,
+            "at": 47.512,
+            "resume": 48.762
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.778,
+          12.004,
+          20.76,
+          24.058,
+          35.222,
+          42.726,
+          48.912,
+          52.786
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E08/chapter-2.mp3",
+        "seconds": 38.216,
+        "cues": [
+          {
+            "id": "timing",
+            "at": 0.75,
+            "caption": "如果两边的人数不一样，补回来的动词还得跟谁配合呢？",
+            "lines": [
+              "值班地点 · 每周安排"
+            ]
+          },
+          {
+            "id": "work",
+            "at": 6.498,
+            "caption": "",
+            "lines": [
+              "I work downstairs, and Jo upstairs."
+            ]
+          },
+          {
+            "id": "up",
+            "at": 10.516,
+            "caption": "我在楼下工作，乔在楼上。把工作补回去时，乔是一个人，说平时的事，词尾也要跟着变。",
+            "lines": [
+              "I work downstairs, and Jo upstairs."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 20.62,
+            "caption": "再看一组。把后半句单独说出来，怎样补全？",
+            "lines": [
+              "We live in York, and Mia in Leeds."
+            ]
+          },
+          {
+            "id": "town",
+            "at": 26.326,
+            "caption": "",
+            "lines": [
+              "Mia lives in Leeds."
+            ]
+          },
+          {
+            "id": "townzh",
+            "at": 28.832,
+            "caption": "米娅住在利兹。地点保留原来的，住这个动作来自前半句，形式要配合新的主语。",
+            "lines": [
+              "We live in York, and Mia in Leeds."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "补出完整说法",
+            "review": 10.516,
+            "openAt": 20.62,
+            "at": 24.926,
+            "resume": 26.176
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.498,
+          10.516,
+          20.62,
+          26.326,
+          28.832
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E08/chapter-3.mp3",
+        "seconds": 30.684,
+        "cues": [
+          {
+            "id": "return",
+            "at": 0.75,
+            "caption": "最后，看看同样是面包和水果，少写一个人会怎么样。",
+            "lines": [
+              "野餐 · 再核一遍"
+            ]
+          },
+          {
+            "id": "alone",
+            "at": 6.738,
+            "caption": "",
+            "lines": [
+              "Mia brought bread and fruit."
+            ]
+          },
+          {
+            "id": "difference",
+            "at": 10.132,
+            "caption": "这一次，是米娅带来面包和水果。后面只有第二样食物，整体就是一个动作带两个宾语。",
+            "lines": [
+              "Mia brought *bread and fruit*."
+            ]
+          },
+          {
+            "id": "end",
+            "at": 20.48,
+            "caption": "不要看见连词就补一遍动词。先找后面有没有另一组人和东西，再看是否需要借用前面的动作。",
+            "lines": [
+              "Mia brought bread and fruit.",
+              "Mia brought bread, and *Ben* fruit."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          6.738,
+          10.132,
+          20.48
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/thirteenth/E08/explain-1.mp3",
+        "seconds": 12.502,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.454
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E08/explain-2.mp3",
+        "seconds": 12.838,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.494
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E08/explain-3.mp3",
+        "seconds": 12.19,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.214
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E08/explain-4.mp3",
+        "seconds": 10.102,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E08/explain-5.mp3",
+        "seconds": 13.88,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.398
+          },
+          {
+            "at": 5.832
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:paired": [
+        2.7
+      ],
+      "0:heard": [
+        5.72
+      ],
+      "0:unpack": [
+        3.4
+      ],
+      "1:up": [
+        2.93
+      ],
+      "2:difference": [
+        3.4
+      ],
+      "2:end": [
+        3.09
+      ]
+    },
+    "captions": {
+      "0:paired": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:heard": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:unpack": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:up": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:difference": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:end": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "E09": {
+    "phases": [
+      "两种可能的修饰范围",
+      "上下文怎样缩小范围",
+      "把范围写清楚"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "宣传单只有这一行。能确定地图也是免费的吗？",
+        "sentence": "Free tours and maps.",
+        "pieces": [
+          "一定免费",
+          "一定收费",
+          "还不能确定"
+        ],
+        "answer": "还不能确定",
+        "hint": "把免费分别放在参观活动前、两样东西前，各读一遍。",
+        "gloss": "free 免费的 · tour 导览 · map 地图"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "再看咖啡摊的两行字。现在能确定什么？",
+        "sentence": "Hot drinks and snacks.\nAll snacks are served cold.",
+        "pieces": [
+          "只有饮料是热的",
+          "两样都是热的",
+          "仍然不能确定"
+        ],
+        "answer": "只有饮料是热的",
+        "hint": "第二行交代所有点心上桌时的温度。",
+        "gloss": "drink 饮料 · snack 点心 · serve 供应 · cold 冷的"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/thirteenth/E09/chapter-1.mp3",
+        "seconds": 64.012,
+        "cues": [
+          {
+            "id": "open",
+            "at": 1.35,
+            "caption": "你在整理档案，箱子上只有几个字。读完以后，先别急着把所有东西归入旧档案。",
+            "lines": [
+              "档案箱 · 只看标签"
+            ]
+          },
+          {
+            "id": "label",
+            "at": 9.666,
+            "caption": "",
+            "lines": [
+              "Old photos and letters."
+            ]
+          },
+          {
+            "id": "meaning",
+            "at": 11.932,
+            "caption": "旧照片和信件。照片是旧的，我们可以确定。那信呢？试着把表示旧的词，先和照片放在一起。",
+            "lines": [
+              "*Old photos* and letters."
+            ]
+          },
+          {
+            "id": "one",
+            "at": 22.436,
+            "caption": "第一种读法，只交代了照片的新旧。信是新是旧，没说。",
+            "lines": [
+              "Old photos and letters."
+            ]
+          },
+          {
+            "id": "two",
+            "at": 29.88,
+            "caption": "还有一种读法，旧这个特点由两样东西共用。这样一来，照片和信件都是旧的。",
+            "lines": [
+              "Old photos and letters."
+            ]
+          },
+          {
+            "id": "care",
+            "at": 38.668,
+            "caption": "两种范围都说得通，就叫有歧义。不能把自己先想到的那一种，直接当成事实。",
+            "lines": [
+              "old photos + letters",
+              "old photos + old letters::单凭标签不能排除其中一种"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 47.834,
+            "caption": "宣传单只有这一行。能确定地图也是免费的吗？",
+            "lines": [
+              "Free tours and maps."
+            ]
+          },
+          {
+            "id": "info",
+            "at": 53.948,
+            "caption": "单凭这一行，免费可能只说导览，也可能连地图一起说。还缺一条能确认地图价格的消息。",
+            "lines": [
+              "Free tours and maps.::地图价格待确认"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "证据够不够",
+            "review": 38.668,
+            "openAt": 47.834,
+            "at": 52.548,
+            "resume": 53.798
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.666,
+          11.932,
+          22.436,
+          29.88,
+          38.668,
+          47.834,
+          53.948
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E09/chapter-2.mp3",
+        "seconds": 37.74,
+        "cues": [
+          {
+            "id": "extra",
+            "at": 0.75,
+            "caption": "现在，工作人员递过来一张价目表。看完再决定要不要准备零钱。",
+            "lines": [
+              "Free tours and maps."
+            ]
+          },
+          {
+            "id": "fee",
+            "at": 7.626,
+            "caption": "",
+            "lines": [
+              "Free tours and maps.",
+              "Maps cost two dollars each."
+            ]
+          },
+          {
+            "id": "next",
+            "at": 10.612,
+            "caption": "每张地图两美元。有了这个价格，就可以排除两样都免费了。原来的标语没变，判断却有了依据。",
+            "lines": [
+              "Free tours and maps.",
+              "Maps cost *two dollars each*."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 21.978,
+            "caption": "再看咖啡摊的两行字。现在能确定什么？",
+            "lines": [
+              "Hot drinks and snacks.",
+              "All snacks are served cold."
+            ]
+          },
+          {
+            "id": "cold",
+            "at": 26.892,
+            "caption": "",
+            "lines": [
+              "All snacks are served cold."
+            ]
+          },
+          {
+            "id": "clear",
+            "at": 29.566,
+            "caption": "所有点心都是冷食。第二行把范围缩小了，热只能说饮料。",
+            "lines": [
+              "*Hot drinks* and snacks.",
+              "All snacks are served cold."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "新证据",
+            "review": 10.612,
+            "openAt": 21.978,
+            "at": 25.492,
+            "resume": 26.742
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.626,
+          10.612,
+          21.978,
+          26.892,
+          29.566
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E09/chapter-3.mp3",
+        "seconds": 30.192,
+        "cues": [
+          {
+            "id": "ready",
+            "at": 0.75,
+            "caption": "回到档案箱。现在我们已经逐封核实，信也全是旧的。怎样给下一位同事留个清楚的标签？",
+            "lines": [
+              "原标签 · Old photos and letters."
+            ]
+          },
+          {
+            "id": "clearer",
+            "at": 10.026,
+            "caption": "",
+            "lines": [
+              "Old photos and old letters."
+            ]
+          },
+          {
+            "id": "repeat",
+            "at": 12.292,
+            "caption": "旧照片和旧信。把关键的形容词再说一遍，两项的情况就都清楚了。",
+            "lines": [
+              "Old photos and *old letters*."
+            ]
+          },
+          {
+            "id": "not",
+            "at": 20.988,
+            "caption": "如果核对后发现信是新收到的，也把这个区别写出来。没核对过，就先问，别擅自改标签。",
+            "lines": [
+              "old photos and *new letters*::核实之后再改"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          10.026,
+          12.292,
+          20.988
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/thirteenth/E09/explain-1.mp3",
+        "seconds": 10.654,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E09/explain-2.mp3",
+        "seconds": 13.942,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.326
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E09/explain-3.mp3",
+        "seconds": 11.782,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E09/explain-4.mp3",
+        "seconds": 11.686,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.878
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E09/explain-5.mp3",
+        "seconds": 9.718,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:open": [
+        3.47
+      ],
+      "0:meaning": [
+        4.26
+      ],
+      "0:two": [
+        4.35
+      ],
+      "0:care": [
+        3.82
+      ],
+      "0:info": [
+        5.48
+      ],
+      "1:next": [
+        6.43
+      ],
+      "2:ready": [
+        5.3
+      ],
+      "2:not": [
+        4.75
+      ]
+    },
+    "captions": {
+      "0:open": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:meaning": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:two": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:care": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:info": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:next": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:ready": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:not": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "E10": {
+    "phases": [
+      "每一项接回共同的开头",
+      "按句子的需要选形式"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "新岗位的三项动作共用前面的能够。补齐最后一项。",
+        "sentence": "You can print forms, scan cards and ___ photos.",
+        "pieces": [
+          "taking",
+          "take",
+          "to take"
+        ],
+        "answer": "take",
+        "hint": "只保留前面的能够和最后一项，读读能不能接上。",
+        "gloss": "form 表格 · scan 扫描 · take photos 拍照"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/thirteenth/E10/chapter-1.mp3",
+        "seconds": 55.072,
+        "cues": [
+          {
+            "id": "intro",
+            "at": 1.35,
+            "caption": "志愿者手册要写清三项职责。先听一个修改好的版本。",
+            "lines": [
+              "志愿者手册 · 三项工作"
+            ]
+          },
+          {
+            "id": "good",
+            "at": 7.746,
+            "caption": "",
+            "lines": [
+              "You will greet guests, check names and give directions."
+            ]
+          },
+          {
+            "id": "meaning",
+            "at": 11.62,
+            "caption": "你要接待客人、核对姓名、给人指路。前面的你将要，能分别接上三个动作。",
+            "lines": [
+              "You *will* greet guests, check names and give directions."
+            ]
+          },
+          {
+            "id": "original",
+            "at": 19.784,
+            "caption": "原稿却把最后一个动作写成了这个样子。单独接回前面试试，问题就出现了。",
+            "lines": [
+              "You will greet guests, check names and ~giving~ directions.::待修订"
+            ]
+          },
+          {
+            "id": "why",
+            "at": 28.188,
+            "caption": "还记得情态动词后面要紧跟什么形式吗？最后一项也得用原形，才能和前两项平行。",
+            "lines": [
+              "You will ~giving~ directions.",
+              "You will *give* directions."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 37.536,
+            "caption": "新岗位的三项动作共用前面的能够。补齐最后一项。",
+            "lines": [
+              "You can print forms, scan cards and ___ photos."
+            ]
+          },
+          {
+            "id": "edited",
+            "at": 43.722,
+            "caption": "",
+            "lines": [
+              "You can print forms, scan cards and take photos."
+            ]
+          },
+          {
+            "id": "explain",
+            "at": 47.428,
+            "caption": "你能打印表格、扫描卡片，还能拍照。每一项都能单独接在能够后面。",
+            "lines": [
+              "You can print forms, scan cards and *take* photos."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "修订手册",
+            "review": 28.188,
+            "openAt": 37.536,
+            "at": 42.322,
+            "resume": 43.572
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          7.746,
+          11.62,
+          19.784,
+          28.188,
+          37.536,
+          43.722,
+          47.428
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E10/chapter-2.mp3",
+        "seconds": 32.46,
+        "cues": [
+          {
+            "id": "intro2",
+            "at": 0.75,
+            "caption": "平行不等于全用原形。看看另一个开头，这次说的是一份工作包含哪些内容。",
+            "lines": [
+              "岗位介绍 · 工作内容"
+            ]
+          },
+          {
+            "id": "part",
+            "at": 8.514,
+            "caption": "",
+            "lines": [
+              "The job involves packing boxes and loading vans."
+            ]
+          },
+          {
+            "id": "both",
+            "at": 12.292,
+            "caption": "这份工作包括打包箱子和装车。表示涉及哪些活动时，你看，这两个动作末尾都添了相同的三个字母。",
+            "lines": [
+              "The job involves pack*ing* boxes and load*ing* vans."
+            ]
+          },
+          {
+            "id": "long",
+            "at": 22.876,
+            "caption": "后一项加上地点也可以。看它们是否一样适合接回前面，不用为了字数一样剪掉信息。",
+            "lines": [
+              "The job involves packing boxes and loading vans *at the gate*."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          8.514,
+          12.292,
+          22.876
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/thirteenth/E10/explain-1.mp3",
+        "seconds": 10.75,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E10/explain-2.mp3",
+        "seconds": 14.326,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.638
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E10/explain-3.mp3",
+        "seconds": 13.222,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/E10/explain-4.mp3",
+        "seconds": 9.766,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:why": [
+        3.78
+      ],
+      "1:both": [
+        2.95
+      ],
+      "1:long": [
+        3.01
+      ]
+    },
+    "captions": {
+      "0:why": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:both": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:long": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "K03": {
+    "phases": [
+      "两个人做同一件事",
+      "同一个人的两种选择",
+      "有歧义时把动作说全"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "这是上周两位队员的训练对比。怎样补全才保留跑步的意思和时间？",
+        "sentence": "Jo ran farther than Sam ___.",
+        "pieces": [
+          "does",
+          "was",
+          "did"
+        ],
+        "answer": "did",
+        "hint": "第一位队员的动作是过去的跑步。用哪个词可以代回这个动作？",
+        "gloss": "ran 跑了 · farther 更远"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "把订单上的话说全。第二项数量属于谁买的什么？",
+        "sentence": "Leo bought more apples than pears.",
+        "pieces": [
+          "利奥买的梨",
+          "利奥卖的梨",
+          "另一个人买的苹果"
+        ],
+        "answer": "利奥买的梨",
+        "hint": "第二项是另一位买东西的人，还是另一种商品？",
+        "gloss": "apple 苹果 · pear 梨 · bought 买了"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/thirteenth/K03/chapter-1.mp3",
+        "seconds": 60.594,
+        "cues": [
+          {
+            "id": "open",
+            "at": 1.35,
+            "caption": "先看两位读者上个月的记录。米娅借了五本，本借了三本。",
+            "lines": [
+              "Mia · 5 books",
+              "Ben · 3 books"
+            ]
+          },
+          {
+            "id": "more",
+            "at": 7.506,
+            "caption": "",
+            "lines": [
+              "Mia borrowed more books than Ben did."
+            ]
+          },
+          {
+            "id": "what",
+            "at": 10.66,
+            "caption": "米娅比本借的书多。最后的小词替我们带回已经说过的借书这件事，还告诉我们说的是过去。",
+            "lines": [
+              "Mia borrowed more books than Ben *did*."
+            ]
+          },
+          {
+            "id": "back",
+            "at": 21.076,
+            "caption": "所以，我们实际比较的是米娅借了多少书，和本借了多少书。",
+            "lines": [
+              "Mia borrowed more books than Ben did."
+            ]
+          },
+          {
+            "id": "simple",
+            "at": 27.984,
+            "caption": "",
+            "lines": [
+              "Mia borrowed more books than Ben."
+            ]
+          },
+          {
+            "id": "meaning",
+            "at": 30.898,
+            "caption": "后面的动作还可以再收短。结合借书记录，只说到本就够了，比较的仍是两个人的借书量。",
+            "lines": [
+              "Mia borrowed more books *than Ben*."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 40.014,
+            "caption": "这是上周两位队员的训练对比。怎样补全才保留跑步的意思和时间？",
+            "lines": [
+              "Jo ran farther than Sam ___."
+            ]
+          },
+          {
+            "id": "ran",
+            "at": 48.528,
+            "caption": "",
+            "lines": [
+              "Jo ran farther than Sam did."
+            ]
+          },
+          {
+            "id": "result",
+            "at": 51.586,
+            "caption": "乔跑得比萨姆远。两边都在说上周跑了多远，后面借用的是同一个过去的动作。",
+            "lines": [
+              "Jo *ran* farther than Sam *did*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "找对应动作",
+            "review": 10.66,
+            "openAt": 40.014,
+            "at": 47.128,
+            "resume": 48.378
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          7.506,
+          10.66,
+          21.076,
+          27.984,
+          30.898,
+          40.014,
+          48.528,
+          51.586
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/K03/chapter-2.mp3",
+        "seconds": 45.16,
+        "cues": [
+          {
+            "id": "switch",
+            "at": 0.75,
+            "caption": "换一张记录。现在只有米娅一个人，借了五本书、两张光盘。",
+            "lines": [
+              "Mia · 5 books",
+              "Mia · 2 DVDs"
+            ]
+          },
+          {
+            "id": "dvd",
+            "at": 6.666,
+            "caption": "",
+            "lines": [
+              "Mia borrowed more books than DVDs."
+            ]
+          },
+          {
+            "id": "objects",
+            "at": 10.06,
+            "caption": "米娅借的书比光盘多。光盘自己不会借书。这里比较的双方，是她借的书和她借的光盘。",
+            "lines": [
+              "Mia borrowed more *books* than *DVDs*."
+            ]
+          },
+          {
+            "id": "supply",
+            "at": 18.614,
+            "caption": "脑子里可以分别问，她借了几本书？她又借了几张光盘？后面要借回的是谁做、做什么。",
+            "lines": [
+              "Mia borrowed five books."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 28.658,
+            "caption": "把订单上的话说全。第二项数量属于谁买的什么？",
+            "lines": [
+              "Leo bought more apples than pears."
+            ]
+          },
+          {
+            "id": "fruit",
+            "at": 34.364,
+            "caption": "",
+            "lines": [
+              "Leo bought more apples than pears."
+            ]
+          },
+          {
+            "id": "fruitzh",
+            "at": 37.422,
+            "caption": "利奥买的苹果比梨多。这里把同一个人买的两种水果放在了一起比较。",
+            "lines": [
+              "Leo bought more apples than pears."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "确认两边",
+            "review": 10.06,
+            "openAt": 28.658,
+            "at": 32.964,
+            "resume": 34.214
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.666,
+          10.06,
+          18.614,
+          28.658,
+          34.364,
+          37.422
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/K03/chapter-3.mp3",
+        "seconds": 19.23,
+        "cues": [
+          {
+            "id": "unclear",
+            "at": 0.75,
+            "caption": "要是比较的两边都能指人呢？看这句话。",
+            "lines": [
+              "访谈记录 · 比较谁"
+            ]
+          },
+          {
+            "id": "like",
+            "at": 5.466,
+            "caption": "",
+            "lines": [
+              "Mia likes Jo more than Sam."
+            ]
+          },
+          {
+            "id": "poss",
+            "at": 7.972,
+            "caption": "可能是米娅比萨姆更喜欢乔。也可能是米娅喜欢乔，胜过喜欢萨姆。缺少语境，就不要猜。",
+            "lines": [
+              "Mia likes Jo more than Sam *does*.",
+              "Mia likes Jo more than *she likes* Sam."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          5.466,
+          7.972
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/thirteenth/K03/explain-1.mp3",
+        "seconds": 10.03,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/K03/explain-2.mp3",
+        "seconds": 9.622,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/K03/explain-3.mp3",
+        "seconds": 10.486,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/K03/explain-4.mp3",
+        "seconds": 12.334,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.566
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:what": [
+        2.5
+      ],
+      "0:meaning": [
+        2.68
+      ],
+      "1:objects": [
+        3.79
+      ],
+      "1:supply": [
+        3.6
+      ],
+      "2:poss": [
+        3.3
+      ]
+    },
+    "captions": {
+      "0:what": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:meaning": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:objects": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:supply": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:poss": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "K05": {
+    "phases": [
+      "两个量一起变化",
+      "比较级后带着什么"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "换成练琴，先看两边的变化方向。哪种读法符合这句话？",
+        "sentence": "The more I practice, the better I play.",
+        "pieces": [
+          "练习增多，表现变差",
+          "练习增多，表现变好",
+          "练习减少，表现变好"
+        ],
+        "answer": "练习增多，表现变好",
+        "hint": "一边说练习多少，另一边说表现好坏。分别读完两个比较级。",
+        "gloss": "practice 练习 · better 更好"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/thirteenth/K05/chapter-1.mp3",
+        "seconds": 59.39,
+        "cues": [
+          {
+            "id": "opening",
+            "at": 1.35,
+            "caption": "电影开场时间固定，我们还在排队。看着表上的时间一点点过去，你会怎样提醒朋友？",
+            "lines": [
+              "离开场还有十分钟"
+            ]
+          },
+          {
+            "id": "wait",
+            "at": 9.498,
+            "caption": "",
+            "lines": [
+              "The longer we wait, the less time we have."
+            ]
+          },
+          {
+            "id": "lost",
+            "at": 12.556,
+            "caption": "我们等得越久，剩下的时间就越少。第一边，把等待的时间往长了看。",
+            "lines": [
+              "*The longer* we wait, the less time we have."
+            ]
+          },
+          {
+            "id": "left",
+            "at": 20.622,
+            "caption": "另一边，能用的时间却在变少。我们把这两个方向放在一起看。",
+            "lines": [
+              "The longer we wait, *the less time* we have."
+            ]
+          },
+          {
+            "id": "form",
+            "at": 28.206,
+            "caption": "这里两边各有一个比较级，前面都带着同一个小词。两个开头合起来读，就是越怎样，就越怎样。",
+            "lines": [
+              "*The longer* we wait, *the less time* we have."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 38.55,
+            "caption": "换成练琴，先看两边的变化方向。哪种读法符合这句话？",
+            "lines": [
+              "The more I practice, the better I play."
+            ]
+          },
+          {
+            "id": "piano",
+            "at": 46.008,
+            "caption": "",
+            "lines": [
+              "The more I practice, the better I play."
+            ]
+          },
+          {
+            "id": "good",
+            "at": 49.786,
+            "caption": "我练得越多，弹得越好。练习量在增加，表现也在变好。两边可以朝同一个方向变。",
+            "lines": [
+              "The more I practice, the better I play."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "判断变化",
+            "review": 20.622,
+            "openAt": 38.55,
+            "at": 44.608,
+            "resume": 45.858
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.498,
+          12.556,
+          20.622,
+          28.206,
+          38.55,
+          46.008,
+          49.786
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/K05/chapter-2.mp3",
+        "seconds": 42.852,
+        "cues": [
+          {
+            "id": "number",
+            "at": 0.75,
+            "caption": "有时候，比较级后面还要带上名词，才知道哪个量在变。",
+            "lines": [
+              "订票 · 核对费用"
+            ]
+          },
+          {
+            "id": "people",
+            "at": 7.074,
+            "caption": "",
+            "lines": [
+              "The more tickets we buy, the more money we spend."
+            ]
+          },
+          {
+            "id": "spent",
+            "at": 10.228,
+            "caption": "我们买的票越多，花的钱越多。两边都是更多，左边说的是票的张数，右边说的是钱。",
+            "lines": [
+              "The more *tickets* we buy, the more *money* we spend."
+            ]
+          },
+          {
+            "id": "new",
+            "at": 19.484,
+            "caption": "",
+            "lines": [
+              "The fewer bags we carry, the faster we walk."
+            ]
+          },
+          {
+            "id": "fast",
+            "at": 22.71,
+            "caption": "我们带的包越少，走得越快。包能一个个数，用表示个数更少的词。后面是走路的速度。",
+            "lines": [
+              "*The fewer bags* we carry, the faster we walk."
+            ]
+          },
+          {
+            "id": "end",
+            "at": 32.396,
+            "caption": "读这种句子，把两边各自变的是什么、往哪儿变，分别说清。两条线表示方向，不用拿它们算具体数值。",
+            "lines": [
+              "比较的量 ",
+              " 变化的方向"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          7.074,
+          10.228,
+          19.484,
+          22.71,
+          32.396
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/thirteenth/K05/explain-1.mp3",
+        "seconds": 10.822,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/K05/explain-2.mp3",
+        "seconds": 10.006,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.878
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/K05/explain-3.mp3",
+        "seconds": 10.822,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.806
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/K05/explain-4.mp3",
+        "seconds": 10.99,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:opening": [
+        3.44
+      ],
+      "0:form": [
+        4.85
+      ],
+      "0:good": [
+        5.89
+      ],
+      "1:spent": [
+        2.65
+      ],
+      "1:fast": [
+        2.87
+      ],
+      "1:end": [
+        5.67
+      ]
+    },
+    "captions": {
+      "0:opening": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:form": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:good": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:spent": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:fast": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:end": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "U05": {
+    "phases": [
+      "共同主语和陪同信息",
+      "选择关系中的一致"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "换一换出场顺序。现在动词该用哪一个形式？",
+        "sentence": "Two helpers, together with the guide, ___ ready.",
+        "pieces": [
+          "are",
+          "is",
+          "be"
+        ],
+        "answer": "are",
+        "hint": "先轻读两处逗号之间的陪同说明。剩下的主语有几位？",
+        "gloss": "guide 向导 · helper 助手 · ready 准备好的"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/thirteenth/U05/chapter-1.mp3",
+        "seconds": 59.854,
+        "cues": [
+          {
+            "id": "intro",
+            "at": 1.35,
+            "caption": "值班表上有两个人。同样是他们一起来，句子的重心却可以不同。",
+            "lines": [
+              "最后一班 · 接待台"
+            ]
+          },
+          {
+            "id": "pair",
+            "at": 8.466,
+            "caption": "",
+            "lines": [
+              "Mia and Ben are at the desk."
+            ]
+          },
+          {
+            "id": "plural",
+            "at": 11.044,
+            "caption": "米娅和本都在服务台。两个人用和连起来，一起作主语，后面的动词就用复数形式。",
+            "lines": [
+              "*Mia and Ben* are at the desk."
+            ]
+          },
+          {
+            "id": "with",
+            "at": 20.808,
+            "caption": "",
+            "lines": [
+              "Mia, together with Ben, is at the desk."
+            ]
+          },
+          {
+            "id": "single",
+            "at": 23.962,
+            "caption": "米娅和本一起在服务台。现在句子主要说米娅，中间插入一段，补充谁陪着她。",
+            "lines": [
+              "Mia, ~together with Ben~, is at the desk."
+            ]
+          },
+          {
+            "id": "remove",
+            "at": 32.766,
+            "caption": "试着把陪同的那部分先轻轻读过，只看米娅一个人，后面就用单数。",
+            "lines": [
+              "*Mia*, ~together with Ben~, *is* at the desk."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 40.154,
+            "caption": "换一换出场顺序。现在动词该用哪一个形式？",
+            "lines": [
+              "Two helpers, together with the guide, ___ ready."
+            ]
+          },
+          {
+            "id": "guide",
+            "at": 46.34,
+            "caption": "",
+            "lines": [
+              "Two helpers, together with the guide, are ready."
+            ]
+          },
+          {
+            "id": "g",
+            "at": 50.526,
+            "caption": "两位助手和向导一起准备好了。现在主语是两位助手。离动词近的向导只是陪同的人。",
+            "lines": [
+              "*Two helpers*, ~together with the guide~, *are* ready."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "抓住主语",
+            "review": 23.962,
+            "openAt": 40.154,
+            "at": 44.94,
+            "resume": 46.19
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.466,
+          11.044,
+          20.808,
+          23.962,
+          32.766,
+          40.154,
+          46.34,
+          50.526
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/U05/chapter-2.mp3",
+        "seconds": 60.562,
+        "cues": [
+          {
+            "id": "or",
+            "at": 0.75,
+            "caption": "如果值班只要其中一方来呢？这时可以用表示选择的连接词。",
+            "lines": [
+              "每次一方到岗"
+            ]
+          },
+          {
+            "id": "either",
+            "at": 7.218,
+            "caption": "",
+            "lines": [
+              "Either Mia or Ben is on duty."
+            ]
+          },
+          {
+            "id": "two",
+            "at": 10.132,
+            "caption": "要么米娅，要么本值班。两个选项各是一人，动词用单数。",
+            "lines": [
+              "Either Mia or Ben *is* on duty."
+            ]
+          },
+          {
+            "id": "mixed",
+            "at": 17.348,
+            "caption": "",
+            "lines": [
+              "Either the guide or the drivers are on duty."
+            ]
+          },
+          {
+            "id": "close",
+            "at": 21.126,
+            "caption": "要么向导值班，要么司机们值班。两边单复数不同时，常按离动词近的那一项来配。这里靠近的是司机们。",
+            "lines": [
+              "Either the guide or *the drivers are* on duty."
+            ]
+          },
+          {
+            "id": "reorder",
+            "at": 32.742,
+            "caption": "",
+            "lines": [
+              "Either the drivers or the guide is on duty."
+            ]
+          },
+          {
+            "id": "change",
+            "at": 36.688,
+            "caption": "交换顺序，向导靠近动词，常用单数。实际写作觉得别扭时，也可以换成更顺口的说法。",
+            "lines": [
+              "Either the drivers or *the guide is* on duty."
+            ]
+          },
+          {
+            "id": "simple",
+            "at": 47.114,
+            "caption": "",
+            "lines": [
+              "Either the drivers or the guide will be on duty."
+            ]
+          },
+          {
+            "id": "plain",
+            "at": 50.988,
+            "caption": "将由司机们或者向导值班。说未来的安排，这样写也避开了单复数的选择。",
+            "lines": [
+              "Either the drivers or the guide *will be* on duty."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          7.218,
+          10.132,
+          17.348,
+          21.126,
+          32.742,
+          36.688,
+          47.114,
+          50.988
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/thirteenth/U05/explain-1.mp3",
+        "seconds": 9.934,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/U05/explain-2.mp3",
+        "seconds": 9.934,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.326
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/U05/explain-3.mp3",
+        "seconds": 10.102,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/U05/explain-4.mp3",
+        "seconds": 11.206,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.638
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:plural": [
+        2.31
+      ],
+      "0:single": [
+        2.54
+      ],
+      "0:g": [
+        3.11
+      ],
+      "1:close": [
+        3.44
+      ],
+      "1:change": [
+        4.6
+      ]
+    },
+    "captions": {
+      "0:plural": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:single": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:g": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:close": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:change": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "U06": {
+    "phases": [
+      "从句需要主要陈述",
+      "两个独立分句的连接"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "正式通知想同时说清时间和安排。哪一条说完整了？",
+        "sentence": "A  When the shop opens.\nB  Because we open early.\nC  When the shop opens, we will call you.",
+        "pieces": [
+          "A",
+          "B",
+          "C"
+        ],
+        "answer": "C",
+        "hint": "从时间或原因读起，后面还交代了我们会做什么吗？",
+        "gloss": "shop 商店 · call 打电话 · early 早"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "这份电梯通知里，哪一种修改保留两条完整信息，也修好了句界？",
+        "sentence": "The lift is broken, please use the stairs.",
+        "pieces": [
+          "只去掉逗号",
+          "保留原句",
+          "把逗号改成分号"
+        ],
+        "answer": "把逗号改成分号",
+        "hint": "后半段虽然没写主语，却是完整的指令。两条消息都得保留。",
+        "gloss": "lift 电梯 · broken 坏了 · stairs 楼梯"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/thirteenth/U06/chapter-1.mp3",
+        "seconds": 62.974,
+        "cues": [
+          {
+            "id": "open",
+            "at": 1.35,
+            "caption": "前面几节，我们一直在拆句子。现在给校门口的通知做一次校对。先看第一行。",
+            "lines": [
+              "学校通知 · 待校对"
+            ]
+          },
+          {
+            "id": "fragment",
+            "at": 9.594,
+            "caption": "",
+            "lines": [
+              "Because the road is closed."
+            ]
+          },
+          {
+            "id": "why",
+            "at": 12.1,
+            "caption": "因为道路封闭。你知道原因了，可这条通知究竟要说什么？只写原因从句，正式通知里意思还悬着。",
+            "lines": [
+              "*Because* the road is closed.::缺少主要陈述"
+            ]
+          },
+          {
+            "id": "fix",
+            "at": 21.936,
+            "caption": "",
+            "lines": [
+              "Because the road is closed, the bus will stop here."
+            ]
+          },
+          {
+            "id": "full",
+            "at": 25.81,
+            "caption": "因为道路封闭，公交车会停在这里。补上主要的事，前面提供原因，通知才写完整。",
+            "lines": [
+              "Because the road is closed, *the bus will stop here*."
+            ]
+          },
+          {
+            "id": "alternative",
+            "at": 35.016,
+            "caption": "",
+            "lines": [
+              "The road is closed."
+            ]
+          },
+          {
+            "id": "alone",
+            "at": 37.522,
+            "caption": "如果只想报告路封了，也能直接去掉表示原因的连接词。这样就独立说完了一件事。",
+            "lines": [
+              "The road is closed."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 45.48,
+            "caption": "正式通知想同时说清时间和安排。哪一条说完整了？",
+            "lines": [
+              "A  When the shop opens.",
+              "B  Because we open early.",
+              "C  When the shop opens, we will call you."
+            ]
+          },
+          {
+            "id": "message",
+            "at": 52.074,
+            "caption": "",
+            "lines": [
+              "When the shop opens, we will call you."
+            ]
+          },
+          {
+            "id": "good",
+            "at": 55.06,
+            "caption": "店一开门，我们就给你打电话。开门是时间，打电话才是要告诉对方的安排。",
+            "lines": [
+              "When the shop opens, *we will call you*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "补全通知",
+            "review": 25.81,
+            "openAt": 45.48,
+            "at": 50.674,
+            "resume": 51.924
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.594,
+          12.1,
+          21.936,
+          25.81,
+          35.016,
+          37.522,
+          45.48,
+          52.074,
+          55.06
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/U06/chapter-2.mp3",
+        "seconds": 68.9,
+        "cues": [
+          {
+            "id": "join",
+            "at": 0.75,
+            "caption": "另一份原稿，问题正好相反。这里的两件事都能独立成句，却只用逗号接到一起。",
+            "lines": [
+              "The gate is locked, use the side door.::正式通知待修订"
+            ]
+          },
+          {
+            "id": "order",
+            "at": 9.138,
+            "caption": "",
+            "lines": [
+              "Use the side door."
+            ]
+          },
+          {
+            "id": "imp",
+            "at": 11.404,
+            "caption": "请走侧门。这是祈使句，即使没有写出来听话的人，也是一条完整指令。",
+            "lines": [
+              "The gate is locked, *use the side door*."
+            ]
+          },
+          {
+            "id": "period",
+            "at": 19.538,
+            "caption": "",
+            "lines": [
+              "The gate is locked. Use the side door."
+            ]
+          },
+          {
+            "id": "breaks",
+            "at": 23.076,
+            "caption": "大门锁着。请走侧门。最直接的办法是分成两句。两个紧密相关的独立句，也能用分号接起来。",
+            "lines": [
+              "The gate is locked*.* Use the side door.",
+              "The gate is locked*;* use the side door."
+            ]
+          },
+          {
+            "id": "so",
+            "at": 33.632,
+            "caption": "",
+            "lines": [
+              "The gate is locked, so use the side door."
+            ]
+          },
+          {
+            "id": "result",
+            "at": 37.65,
+            "caption": "大门锁着，所以请走侧门。想把结果点明，就保留逗号，再添一个合适的连接词。",
+            "lines": [
+              "The gate is locked*, so* use the side door."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 46.856,
+            "caption": "这份电梯通知里，哪一种修改保留两条完整信息，也修好了句界？",
+            "lines": [
+              "The lift is broken, please use the stairs."
+            ]
+          },
+          {
+            "id": "lift",
+            "at": 54.41,
+            "caption": "",
+            "lines": [
+              "The lift is broken; please use the stairs."
+            ]
+          },
+          {
+            "id": "end",
+            "at": 58.044,
+            "caption": "电梯坏了，请走楼梯。前面是情况，后面是相关指令。分号能把两个独立句连起来，也可以改成两句。",
+            "lines": [
+              "The lift is broken*;* please use the stairs."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "修好两句",
+            "review": 37.65,
+            "openAt": 46.856,
+            "at": 53.01,
+            "resume": 54.26
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          9.138,
+          11.404,
+          19.538,
+          23.076,
+          33.632,
+          37.65,
+          46.856,
+          54.41,
+          58.044
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/thirteenth/U06/explain-1.mp3",
+        "seconds": 12.022,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.118
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/U06/explain-2.mp3",
+        "seconds": 9.382,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.294
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/U06/explain-3.mp3",
+        "seconds": 9.862,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/thirteenth/U06/explain-4.mp3",
+        "seconds": 11.47,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:open": [
+        2.92
+      ],
+      "0:why": [
+        5.08
+      ],
+      "0:full": [
+        3.41
+      ],
+      "0:alone": [
+        4.47
+      ],
+      "1:join": [
+        2.64
+      ],
+      "1:breaks": [
+        5.2
+      ],
+      "1:result": [
+        3.08
+      ],
+      "1:end": [
+        5.6
+      ]
+    },
+    "captions": {
+      "0:open": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:why": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:full": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:alone": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:join": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:breaks": [
+        [
+          1,
+          3
+        ]
+      ],
+      "1:result": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:end": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  }
+}

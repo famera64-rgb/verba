@@ -1,0 +1,104 @@
+<svg id="fox" xmlns="http://www.w3.org/2000/svg" viewBox="-15 -35 480 550" role="img" aria-label="绿色长耳狐狸，正在做教学动作">
+<defs>
+ <linearGradient id="sleeve" x1=".5" y1="0" x2=".5" y2="1">
+  <stop stop-color="#38804b"/><stop offset="1" stop-color="#235d3b"/>
+ </linearGradient>
+ <linearGradient id="glove" x1="0" y1=".2" x2=".85" y2="1">
+  <stop stop-color="#245039"/><stop offset="1" stop-color="#0b291e"/>
+ </linearGradient>
+ <linearGradient id="innerArm" x1="0" y1="0" x2=".8" y2=".65">
+  <stop stop-color="#429459"/><stop offset="1" stop-color="#164d34"/>
+ </linearGradient>
+ <linearGradient id="green" x1="0" y1=".1" x2=".94" y2=".7">
+  <stop stop-color="#53a65d"/><stop offset=".58" stop-color="#35834d"/><stop offset="1" stop-color="#236041"/>
+ </linearGradient>
+ <linearGradient id="leg" x1=".35" y1="0" x2=".65" y2="1">
+  <stop stop-color="#3c8e50"/><stop offset=".72" stop-color="#205239"/><stop offset="1" stop-color="#102d22"/>
+ </linearGradient>
+ <linearGradient id="pine" x1="0" y1="0" x2=".9" y2=".8">
+  <stop stop-color="#0a2319"/><stop offset="1" stop-color="#204934"/>
+ </linearGradient>
+ <linearGradient id="cream" x1="0" y1=".8" x2="1" y2="0">
+  <stop stop-color="#f2e2b9"/><stop offset=".56" stop-color="#fff3d5"/><stop offset="1" stop-color="#fff9e6"/>
+ </linearGradient>
+ <linearGradient id="fur" x1=".2" y1="0" x2=".65" y2=".92">
+  <stop stop-color="#39854d"/><stop offset=".52" stop-color="#439858"/><stop offset="1" stop-color="#276443"/>
+ </linearGradient>
+ <linearGradient id="gold"><stop stop-color="#ffb710"/><stop offset="1" stop-color="#ffdc28"/></linearGradient>
+ <clipPath id="leftMask"><path id="leftEye"/></clipPath>
+ <clipPath id="rightMask"><path id="rightEye"/></clipPath>
+ <clipPath id="mouthMask"><path id="lip"/></clipPath>
+</defs>
+<ellipse id="floor" cx="239" cy="475" rx="164" ry="11" fill="#1b452d" opacity=".16"/>
+<g id="body">
+ <g id="tail">
+   <path id="plume" fill="url(#fur)"/>
+   <path id="tailShade" fill="#133e2d" opacity=".27"/>
+   <path id="tip" fill="url(#cream)"/>
+ </g>
+ <path id="backLeg" fill="url(#leg)"/>
+ <path id="frontLeg" fill="url(#leg)"/>
+ <g id="bootR"><path fill="url(#pine)" d="M299 422L323 453Q349 448 357 477L314 478 289 434Z"/><path fill="#061e14" d="M333 459Q345 462 347 477L344 477Q342 466 333 459M342 457Q352 462 354 477H351Q350 465 342 457"/></g>
+ <g id="bootL"><path fill="url(#pine)" d="M211 419L196 449Q169 445 157 481Q184 486 201 482L222 435Z"/><path fill="#061e14" d="M179 456Q170 466 167 482L173 482Q173 466 179 456M188 456Q179 467 178 483L182 483Q182 467 188 456"/></g>
+ <g id="torso">
+  <path d="M257 177Q276 200 273 223L307 224L300 169Z" fill="url(#cream)"/>
+  <path id="arm" fill="url(#green)"/>
+  <g id="farLower">
+   <path id="sleeveR" fill="url(#sleeve)"/>
+   <g id="hand">
+    <path id="fingers" fill="url(#glove)"/>
+    <path id="knuckles" fill="none" stroke="#061e15" stroke-width="1.6" stroke-linecap="round" d="M5 -20 Q12 -22 14 -16 M6 -13 Q13 -14 14 -9"/>
+    <path id="palmCrease" fill="none" stroke="#092b1e" stroke-width="1.6" stroke-linecap="round" d="M-12 -16 Q-4 -15 -3 -8"/>
+   </g>
+  </g>
+  <path fill="url(#green)" d="M253 209Q300 193 320 219C335 256 300 276 302 316Q298 340 258 362L236 323Q269 278 253 209Z"/>
+  <path fill="#164d32" opacity=".32" d="M254 215Q298 233 307 259Q285 236 266 235L266 279Z"/>
+  <path fill="url(#cream)" d="M254 214L275 193L310 189Q339 205 337 226L325 217L330 242L318 231Q316 276 284 319Q303 256 283 232L274 243L273 232L257 238Z"/>
+  <path fill="#d8bd8a" opacity=".52" d="M259 217L276 190L322 193L338 198Q292 200 275 223Z"/>
+  <use href="#farLower" id="support" opacity="0"/>
+  <g fill="url(#green)"><path id="leftArm"/></g>
+  <use href="#leftArm" fill="url(#innerArm)" opacity="0" id="armShade"/>
+  <path d="M252 211L268 201L285 215L278 238L269 231L258 236Q266 219 252 211Z" fill="url(#cream)"/>
+  <g id="head">
+   <g id="farEar">
+    <path fill="url(#pine)" d="M265 110Q291 45 352 1Q347 97 321 143Z"/>
+    <path fill="#25603b" d="M266 108Q276 86 293 63Q317 67 337 91L319 142Z"/>
+    <path fill="url(#cream)" d="M285 106Q305 63 340 30Q336 76 317 130Z"/>
+    <path fill="#d0b889" d="M300 103L315 90L312 101L326 89L314 129Z"/>
+   </g>
+   <g id="nearEar">
+    <path fill="url(#pine)" d="M95 9Q190 45 237 111L192 181Q125 162 95 9Z"/>
+    <path fill="url(#green)" d="M125 106Q144 72 189 67L236 106L196 174Q152 173 125 106Z"/>
+    <path fill="url(#cream)" d="M111 33Q178 73 215 137L184 163Q142 144 111 33Z"/>
+    <path fill="#d3bc8e" d="M111 33Q166 64 202 116L178 103L193 123L162 115L182 135L162 128Q142 115 111 33Z"/>
+   </g>
+   <path fill="url(#green)" d="M148 162Q178 161 210 123C239 91 262 87 291 105Q309 113 314 138Q331 147 353 140L337 151L346 154L322 166L233 182L180 185L190 175Z"/>
+   <path fill="#27643f" d="M148 162Q177 162 206 127Q197 150 240 168Q190 156 170 162Z"/>
+   <path fill="url(#cream)" d="M158 183Q192 165 209 163L193 162Q222 148 254 161Q276 163 297 146Q312 134 325 149L342 144L330 154L347 153Q324 164 319 171C310 195 276 199 252 202L266 191Q228 199 214 213L224 195L197 202L209 190Q189 184 158 183Z"/>
+   <path fill="#c8a467" opacity=".34" d="M295 151Q310 136 323 143L314 150L307 155Z"/>
+   <g id="eyes"><g id="whites">
+    <use href="#leftEye" fill="#fff6dd"/>
+    <g clip-path="url(#leftMask)"><g id="irisL"><ellipse cx="257" cy="142" rx="12.5" ry="15" fill="#172d1c"/><ellipse cx="259" cy="139" rx="8.8" ry="13" fill="#0c1b12"/><circle cx="263" cy="135" r="3" fill="white"/></g></g>
+    <use href="#rightEye" fill="#fff6dd"/>
+    <g clip-path="url(#rightMask)"><g id="irisR"><ellipse cx="307" cy="131" rx="7.8" ry="12" fill="#122419"/><circle cx="309" cy="126" r="2" fill="white"/></g></g>
+    </g><path id="lidL" fill="#0a2519"/><path id="lidR" fill="#0a2519"/>
+    <path id="browL" fill="#10271b" d="M224 126C224 102 246 100 253 116Q234 105 224 126Z"/>
+    <path id="browR" fill="#10271b" d="M281 113C280 96 295 97 299 108Q290 103 281 113Z"/>
+   </g>
+   <path fill="#102219" d="M299 147C302 143 317 141 317 145Q314 153 308 153Q299 152 299 147Z"/>
+   <use href="#lip" fill="#3b2016"/>
+   <g clip-path="url(#mouthMask)"><ellipse id="tongue" cx="292" cy="187" rx="13" ry="9" fill="#f08448"/></g>
+  </g>
+  <path id="forearm" fill="url(#sleeve)"/>
+  <g id="cradle" opacity="0">
+   <path fill="url(#glove)" d="M-4 1 C-15 -2 -22 -3 -28 -10 C-33 -16 -38 -11 -34 -4 Q-33 0 -31 2 C-31 9 -24 13 -15 12 L-4 7Z"/>
+   <path fill="none" stroke="#0c281d" stroke-width="1.4" stroke-linecap="round" d="M-31 2 Q-27 6 -22 6 M-28 7 Q-25 9 -21 9"/>
+  </g>
+  <g id="paw">
+   <path id="nearDigits" fill="url(#glove)"/>
+   <path id="pawDetail" fill="none" stroke="#0b281b" stroke-width="1.7" stroke-linecap="round"/>
+  </g>
+ </g>
+</g>
+<g id="spark" fill="url(#gold)"><path d="M360 108L367 83Q371 74 378 80L365 108Z"/><path d="M371 113L391 90Q398 84 402 95L374 116Z"/></g>
+</svg>

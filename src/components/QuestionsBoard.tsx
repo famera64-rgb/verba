@@ -1,12 +1,12 @@
 "use client";
 
+import LessonCover from "./LessonCover";
 import {useEffect} from "react";
-import {motion} from "framer-motion";
+import {motion,useReducedMotion} from "framer-motion";
 import {Focus,Line as Example,formTiming} from "./FormBoard";
 import {Pause,Volume2} from "lucide-react";
 import type {Scene} from "@/lib/grammar/relative";
 import recordings from "@/lib/grammar/questions-guided.json";
-import {questionsPhases} from "@/lib/grammar/questions";
 import {useRecording} from "./ClauseAudio";
 import o from "./ClauseOpening.module.css";
 import s from "./ClauseClass.module.css";
@@ -15,17 +15,16 @@ import q from "./QuestionsBoard.module.css";
 const stops=[
   [],
   [[1,"pickBe","subject","移动单词"],[2,"you","ready","问你，答我"]],
-  [[3,"helper","like","选问句开头"],[4,"pickReply","likeYou","阅读爱好"]],
+  [[3,"helper","contrastVerbs","选问句开头"],[4,"pickReply","likeYou","阅读爱好"]],
   [[5,"guess","person","选动词形式"],[6,"pickVerb","third","分步提问"]],
-  [[7,"pickType","tired","利奥累了吗"]]
+  [[7,"pickType","invite","莉莉放学后有空吗"]]
 ] as const;
 const timing=formTiming({
-  "0:notice":[3.5],"0:term":[5.1,6.4],
-  "1:move":[.6],"1:moved":[.5],"1:moveYou":[1.4],"1:not":[2.1],
-  "2:contrastVerbs":[3.1],"2:meaning":[6.5],"2:likeNo":[2.6],
-  "3:does":[4.2],"3:why":[1.8,3.15],"3:both":[2.3],"3:doesnt":[2.1],"3:made":[1.5],
-  "4:is":[.7],"4:contrast":[2.4,4.5,6.8],"4:verifyBe":[2],
-  "4:verifyDoes":[3.5],"4:method":[4.1],
+  "0:wonder":[2.3,3.6],"0:term":[2.4,3.95],
+  "1:move":[.6],"1:moved":[.5],"1:moveYou":[1.4],"1:not":[2.1],"1:switch":[3.4],"1:am":[.8,2],
+  "2:contrastVerbs":[2.8],"2:meaning":[4.4],"2:shorter":[2.5],"2:echo":[3.35],"2:likeNo":[2.6],
+  "3:does":[1.8],"3:why":[4.9],"3:both":[2.3],"3:doesnt":[2.1],"3:made":[1.5],"3:whyNo":[2.8],
+  "4:is":[.7],"4:verifyDo":[5.5,7.1],"4:match":[1.6,5.5],
 });
 export const questionTracks=recordings.map((track,phase)=>{
   const checkpoints=stops[phase].map(([step,id,review,label])=>{
@@ -48,9 +47,9 @@ export const questionChecks:Record<number,Scene & {followUp?:Scene}>={
     hint:"换成自己回答时，你会用什么词说自己？",wordHints:{
       "Yes, you are.":"老师说的 you 指你自己。换你回答，要把 you 换成什么？",
       "Yes, I do.":"用 I 说自己是对的。老师是用 be 动词还是 do 来问的？"}},
-  3:{kind:"choice",sentence:"They like music.\n___ they like music?",prompt:"这次来提问。选一个词，放在句首。",
+  3:{kind:"choice",sentence:"They like music.\n___ they like music?",prompt:"上节课，说他们不喜欢，用的是哪个帮手？试着把它放到句首。",
     pieces:["Are","Does","Do"],answer:"Do",hint:"先找原句的动词，再看主语是谁。",wordHints:{
-      Are:"原句已经有 like。想一想，说他们不喜欢时用的是什么帮手？",
+      Are:"原句用 like 表示喜欢，没有 are 可以前移。给 they 提问用 do 还是 does？",
       Does:"找对了动词类型。主语是 they，该请哪一个帮手？"}},
   4:{kind:"choice",sentence:"米娅和利奥都喜欢阅读。\nDo they like reading?",prompt:"选一句符合实际情况的简短回答。",
     pieces:["Yes, they are.","Yes, they do.","No, they don’t."],answer:"Yes, they do.",
@@ -59,19 +58,19 @@ export const questionChecks:Record<number,Scene & {followUp?:Scene}>={
       "No, they don’t.":"这句语法没问题。不过他们都喜欢阅读，该肯定还是否定？"}},
   5:{kind:"choice",sentence:"Mia likes music.\nDoes Mia ___ music?",pieces:["likes","like"],
     prompt:"句首已经有了帮手，后面的动词该选哪一个？",answer:"like",
-    hint:"想想上节课的否定句。前面已经有了 does，后面的动词还要加 s 吗？"},
+    hint:"句首的 Does 已经表示第三人称单数了。后面的动词还要加 s 吗？"},
   6:{kind:"choice",sentence:"Leo plays football.\n___ Leo ___ football?",pieces:["Do","Does","Is"],
     followUp:{kind:"choice",sentence:"Leo plays football.\nDoes Leo ___ football?",
       prompt:"句首选对了，再选后面的动词形式。",pieces:["play","plays"],answer:"play",
       hint:"已经用 does 提问了，后面的实义动词用什么形式？"},
     prompt:"利奥平时踢足球。先选问句开头的词。",answer:"Does",hint:"Leo 可以用哪个代词来代替？",wordHints:{
       Do:"Leo 可以换成 he。和 he 搭配的是 do 还是 does？",
-      Is:"原句有 plays，没有 is。向朋友打听米娅喜不喜欢音乐时，句首用了哪个词？"}},
-  7:{kind:"choice",sentence:"Leo is tired.",prompt:"利奥累了吗？选一句正确的问法。",
-    pieces:["Does Leo tired?","Is Leo tired?","Does Leo is tired?"],answer:"Is Leo tired?",
-    hint:"先找找原句里有没有 am、is、are。",wordHints:{
-      "Does Leo tired?":"tired 是累的意思。原句里的 is 应该放在哪里？",
-      "Does Leo is tired?":"找到了 is，还需要再请 does 来帮忙吗？"}}
+      Is:"这里的动词是 plays，没有 is 可以前移。再看看 Leo 对应的是 do 还是 does。"}},
+  7:{kind:"choice",sentence:"Lily is free after school.",prompt:"你想确认一下，她放学后有空吗？选一句合适的问法。",
+    pieces:["Does Lily free after school?","Is Lily free after school?","Does Lily is free after school?"],answer:"Is Lily free after school?",
+    hint:"这里的 free 表示有空。先看看它前面有什么动词。",wordHints:{
+      "Does Lily free after school?":"free 在这里是形容词，表示有空。原句里的 is 应该放在哪儿？",
+      "Does Lily is free after school?":"找到了 is，还需要再请 does 来帮忙吗？"}}
 };
 
 function Line({text,hidden=false,active=true}:{text:string;hidden?:boolean;active?:boolean}){
@@ -81,11 +80,12 @@ function Line({text,hidden=false,active=true}:{text:string;hidden?:boolean;activ
 
 // Reordering follows the audio clock even after a seek or a manual step.
 function Inversion({lines,beat}:{lines:string[];beat:number}){
+  const reduced=useReducedMotion();
   const words=lines[beat?1:0].split(" ");
   return <>
     <Line text={lines[0]} active={!beat}/>
     <motion.p lang="en" className={q.move} aria-hidden={!beat}>
-      {words.map(word=><motion.span layout="position" key={word.toLowerCase().replace(/[.?*]/g,"")}
+      {words.map(word=><motion.span layout={reduced?false:"position"} key={word.toLowerCase().replace(/[.?*]/g,"")}
         transition={{duration:.68,ease:[.2,.75,.2,1]}}>
         {word.startsWith("*")?<b>{word.replaceAll("*","")}</b>:word}
       </motion.span>)}
@@ -93,59 +93,108 @@ function Inversion({lines,beat}:{lines:string[];beat:number}){
   </>;
 }
 
-function Opening({id,beat}:{id:string;beat:number}){
-  const negative=!["meet","tea","instead"].includes(id);
-  const ask=id==="askTea"||id==="notice";
-  if(id==="term")return <>
-    <Example><Focus on={beat===1}>Is</Focus> Mia a student?</Example>
-    <Example><Focus on={beat===2}>Does</Focus> Mia like tea?</Example>
-  </>;
-  if(id==="identity"||id==="askMia")return <>
-    <Example>Mia is a student.</Example>
-    <Example hidden={id==="identity"}><Focus on={id==="askMia"}>Is</Focus> Mia a student?</Example>
-  </>;
+type Frame={id:string;beat:number};
+
+function Opening({id,beat}:Frame){
+  if(id==="meet"||id==="wonder"&&!beat)return <Example>Mia</Example>;
+  const first=id!=="wonder";
+  const second=first&&id!=="askMia";
   return <>
-    <Example>Mia likes tea.</Example>
-    <Example hidden={!negative}>Mia <Focus on={id==="notice"&&!beat}>does</Focus> not like tea.</Example>
-    <Example hidden={!ask}><Focus on={id==="notice"&&!!beat}>Does</Focus> Mia like tea?</Example>
+    <Example>Mia is a student.</Example>
+    <Example hidden={!first}><Focus on={id==="askMia"||id==="term"&&beat===1}>Is</Focus> Mia a student?</Example>
+    <Example hidden={!first&&beat<2}>Mia likes tea.</Example>
+    <Example hidden={!second}><Focus on={id==="askTea"||id==="term"&&beat===2}>Does</Focus> Mia like tea?</Example>
   </>;
 }
 
-function RestoreVerb({id,beat,reference}:{id:string;beat:number;reference:string}){
-  const mia=["does","guess","why","answer"].includes(id);
-  const name=mia?"Mia":"Leo",base=mia?"like":"play",object=mia?"music":"football";
-  const prompt=id==="does"||id==="guess";
-  const contrast=id==="contrast";
-  const show=contrast?beat>=2:id!=="does"||beat>0;
-  const filled=!prompt&&(!contrast||beat>=3);
-  const ending=id==="why"?beat>=1:id==="made"?beat>0:contrast&&beat===3;
-  const helper=show&&!ending&&id!=="answer"&&id!=="footballAsk";
+function Reply({id,beat}:Frame){
+  const person=id==="switch",verb=id==="am";
   return <>
-    <Example>{name} <Focus on={!show&&(!contrast||beat===1)}>{base}<span className={q.ending} data-cross={ending}>s</span></Focus> {object}.</Example>
-    <Example hidden={!show}>
-      <span className={q.helper} data-visible={show}><Focus on={helper}>Does</Focus></span> {name}{" "}
-      {filled?<Focus on={ending}>{base}</Focus>:<span className={q.blank}>…</span>} {object}?
-    </Example>
-    {mia&&<Example hidden={id!=="why"||beat<2} note="回看上节课的否定句 · does not + 动词原形">{id==="why"?reference:""}</Example>}
+    <Example><Focus on={verb&&!beat}>Are</Focus> <Focus on={person&&!beat}>you</Focus> ready?</Example>
+    <Example>Yes, <Focus on={person&&!!beat}>I</Focus> <Focus on={verb&&beat===1}>am</Focus>.</Example>
+    <Example hidden={id!=="notReady"}>No, I’m not.</Example>
   </>;
+}
+
+function Compare({id,beat}:Frame){
+  const start=id==="contrastVerbs",meaning=id==="meaning";
+  const showDo=id==="doThey"||id==="do";
+  return <>
+    <Example>They <Focus on={start&&!beat}>are</Focus> friends.</Example>
+    <Example hidden={start&&!beat}><Focus on={start&&!!beat}>Are</Focus> they friends?</Example>
+    <Example hidden={start}>They <Focus on={meaning&&!beat}>like</Focus> music.</Example>
+    <Example hidden={!showDo&&!(meaning&&beat)}>
+      {showDo?<Focus on>Do</Focus>:<span className={q.blank}>___</span>} they like music?
+    </Example>
+  </>;
+}
+
+function ShortAnswer({id,beat}:Frame){
+  const echo=id==="echo",short=id==="likeYes"||echo&&beat>0;
+  const repeated=id==="shorter"&&beat>0;
+  return <>
+    <Example><Focus on={echo&&!beat}>Do</Focus> you like music?</Example>
+    <Example hidden={id==="askYou"||id==="likeYou"}>Yes, I <span className={q.repeat} data-muted={echo||short}><Focus on={repeated}>like music</Focus>.</span></Example>
+    <Example hidden={!short}>Yes, I <Focus on={short}>do</Focus>.</Example>
+  </>;
+}
+
+// Keep the correct statement intact. Reveal only the word being supplied in the question.
+function RestoreVerb({id,beat}:Frame){
+  const leo=id==="made"||id==="footballAsk",lily=id==="verifyDo"||id==="askTennis";
+  const [name,base,object]=leo?["Leo","play","football"]:lily?["Lily","like","tennis"]:["Mia","like","music"];
+  const show=id!=="third"&&(!["does","verifyDo"].includes(id)||beat>0);
+  const explain=id==="why"||id==="made"||id==="verifyDo";
+  const restored=explain&&beat>=(lily?2:1);
+  // Preserve a choice just made by the student. Only Lily’s spoken prompt still needs a reveal.
+  const filled=show&&id!=="guess"&&id!=="does"&&(id!=="verifyDo"||restored);
+  return <>
+    <Example>{name} {base}<Focus on={!show}>s</Focus> {object}.</Example>
+    <Example hidden={!show}>
+      <Focus on={show&&!restored&&(explain||!filled)}>Does</Focus> {name}{" "}
+      <span className={q.slot}>
+        <span aria-hidden={filled}>___</span>
+        <span aria-hidden={!filled}><Focus on={restored}>{base}</Focus></span>
+      </span> {object}?
+    </Example>
+  </>;
+}
+
+function TennisReply({id,beat}:Frame){
+  const explain=id==="whyNo";
+  return <>
+    <Example>Does <Focus on={explain&&!beat}>Leo</Focus> like tennis?</Example>
+    <Example hidden={id!=="heNo"&&!explain}>No, <Focus on={explain&&!beat}>he</Focus> <Focus on={explain&&!!beat}>doesn’t</Focus>.</Example>
+  </>;
+}
+
+function Dialogue({id,beat}:Frame){
+  const explain=id==="match";
+  const first=explain&&beat===1,second=explain&&beat===2;
+  return <div className={q.dialogue}>
+    <Example><Focus on={first}>Is</Focus> Lily free after school?</Example>
+    <Example hidden={id==="recallShort"}>Yes, she <Focus on={first}>is</Focus>.</Example>
+    <Example><Focus on={second}>Does</Focus> Lily like tennis?</Example>
+    <Example hidden={!explain&&id!=="verifyNot"}>No, she <Focus on={second}>doesn’t</Focus>.</Example>
+  </div>;
 }
 
 const headings:Record<string,string>={
   person:"直接问米娅",direct:"你在和谁说话？",about:"你在和谁说话？",aboutMia:"你在和谁说话？",people:"问的是谁？说的是谁？",
-  recallBe:"回想一下",verifyBe:"先找动词",recallDo:"回想一下",verifyDo:"再看主语",verifyDoes:"再看主语",
-  recallShort:"简短回答",verifyShort:"简短回答",recallNot:"简短回答",verifyNot:"否定简答",
-  method:"先问，再答",practice:"先问，再答"
+  contrastVerbs:"同样是他们，怎么问？",like:"同样是他们，怎么问？",look:"同样是他们，怎么问？",meaning:"同样是他们，怎么问？",
+  tennisAsk:"利奥不喜欢网球",yourTurn:"利奥不喜欢网球",heNo:"利奥不喜欢网球",whyNo:"利奥不喜欢网球",
+  invite:"放学后",free:"第一问 · 她有空吗？",state:"第一问 · 她有空吗？",is:"第一问 · 她有空吗？",askFree:"第一问 · 她有空吗？",
+  contrast:"第二问 · 她喜欢网球吗？",tennisFact:"第二问 · 她喜欢网球吗？",recallDo:"第二问 · 她喜欢网球吗？",
+  verifyDo:"第二问 · 她喜欢网球吗？",askTennis:"第二问 · 她喜欢网球吗？",
+  recallShort:"莉莉有空，但不喜欢网球",verifyShort:"莉莉有空，但不喜欢网球",verifyNot:"莉莉有空，但不喜欢网球",match:"莉莉有空，但不喜欢网球",
 };
-const slots:Record<string,number>={
-  subject:2,find:2,yes:2,negative:2,friends:2,predict:2,ready:2,askYou:3,
-  likeYou:3,fullYes:3,shorter:3,like:2,look:2,recallBe:2,recallShort:2,recallNot:2
-};
-function Summary({lines,answering}:{lines:string[];answering:boolean}){
+const slots:Record<string,number>={subject:2,find:2,yes:2,negative:2,friends:2,predict:2,ready:2};
+
+function Summary({lines,count}:{lines:string[];count:number}){
   return <div className={q.summary}>{lines.map((line,i)=>{
-    const [source,target]=line.split(" → ");
-    return <div key={source} data-later={i>=3&&!answering} aria-hidden={i>=3&&!answering}>
-      <Line text={source} active={false}/><span aria-hidden="true">→</span>
-      <Line text={target} active={answering?i>=3:i<3}/>
+    const [topic,rule]=line.split(" → ");
+    return <div key={topic} data-active={i===count-1} aria-hidden={i>=count}>
+      <strong>{topic}</strong><span>{rule}</span>
     </div>;
   })}</div>;
 }
@@ -155,16 +204,24 @@ const translations:Record<string,string>={
   fullYes:"是的，我喜欢音乐。",likeYes:"是的，我喜欢。",hear:"米娅是学生吗？",
   friends:"他们是朋友。",friendsAsk:"他们是朋友吗？",askReady:"你准备好了吗？",
   doThey:"他们喜欢音乐吗？",two:"米娅和利奥喜欢音乐吗？",askYou:"你喜欢音乐吗？",
-  reading:"他们喜欢阅读吗？",footballAsk:"利奥平时踢足球吗？",tennisAsk:"利奥喜欢网球吗？",askTired:"利奥累了吗？",
+  reading:"他们喜欢阅读吗？",footballAsk:"利奥平时踢足球吗？",tennisAsk:"利奥喜欢网球吗？",free:"莉莉放学后有空。",askFree:"莉莉放学后有空吗？",
+  tennisFact:"莉莉喜欢网球。",askTennis:"莉莉喜欢网球吗？",verifyShort:"是的，她有空。",verifyNot:"不，她不喜欢。",
   iam:"是的，我准备好了。",notReady:"不，我还没准备好。",friendsYes:"是的，他们是朋友。",dont:"不，我不喜欢。",
   she:"是的，她是。",isnt:"不，她不是。",reply:"是的，他们喜欢。",doesYes:"是的，她喜欢。",doesNo:"不，她不喜欢。",heNo:"不，他不喜欢。"
 };
 
 function Demonstration({phase,id,lines,beat}:{phase:number;id:string;lines:string[];beat:number}){
   if(!phase)return <Opening id={id} beat={beat}/>;
-  if(id==="method"||id==="practice")return <Summary lines={lines} answering={id==="practice"||beat>0}/>;
-  if(["move","moved","moveYou","is","verifyBe"].includes(id))return <Inversion key={id} lines={lines} beat={beat}/>;
-  if(["does","guess","why","answer","made","footballAsk","contrast"].includes(id))return <RestoreVerb id={id} beat={beat} reference={lines[0]}/>;
+  if(["move","moved","moveYou","is"].includes(id))return <Inversion key={id} lines={lines} beat={beat}/>;
+  if(["iam","switch","am","notReady"].includes(id))return <Reply id={id} beat={beat}/>;
+  if(["contrastVerbs","like","look","meaning","doThey","do"].includes(id))return <Compare id={id} beat={beat}/>;
+  if(["askYou","likeYou","fullYes","shorter","echo","likeYes"].includes(id))return <ShortAnswer id={id} beat={beat}/>;
+  if(["third","does","guess","why","answer","made","footballAsk","verifyDo","askTennis"].includes(id))return <RestoreVerb id={id} beat={beat}/>;
+  if(["tennisAsk","yourTurn","heNo","whyNo"].includes(id))return <TennisReply id={id} beat={beat}/>;
+  if(["recallShort","verifyShort","verifyNot","match"].includes(id))return <Dialogue id={id} beat={beat}/>;
+  if(["free","state","askFree","contrast","tennisFact","recallDo"].includes(id))return <>
+    <Line text={lines[0]}/><Line text={lines[1]??" "} hidden={!lines[1]}/>
+  </>;
   if(["not","likeNo","doesnt"].includes(id)){
     const question=id==="not"?"Is Mia a student?":id==="likeNo"?"Do you like music?":"Does Mia like music?";
     return <>
@@ -173,23 +230,13 @@ function Demonstration({phase,id,lines,beat}:{phase:number;id:string;lines:strin
       <Line text={lines[1]} hidden={!beat}/>
     </>;
   }
-  if(["meaning","contrastVerbs","both"].includes(id))return <>
+  if(id==="both")return <>
     <Line text={lines[0]} active={!beat}/>
-    <Line text={lines[1]} hidden={id==="meaning"&&!beat} active={!!beat}/>
+    <Line text={lines[1]} active={!!beat}/>
   </>;
   if(["direct","about","aboutMia","people"].includes(id))return <>
     <Example note="当面问米娅">Do <Focus on={id==="people"}>you</Focus> like music?</Example>
     <Example note="向朋友打听米娅" hidden={!lines[1]}>Does <Focus on={id==="people"}>Mia</Focus> like music?</Example>
-  </>;
-  if(["recallDo","verifyDo","verifyDoes"].includes(id))return <>
-    <Line text={lines[0]}/>
-    <Line text={lines[2]??"Do they like music?"} hidden={!lines[2]} active={id==="verifyDo"}/>
-    <Line text={lines[1]}/>
-    <Example hidden={!lines[3]}><Focus on={!beat}>Does</Focus> Mia <Focus on={!!beat}>like</Focus> music?</Example>
-  </>;
-  if(id==="doThey"||id==="do")return <>
-    <Example>They like music.</Example>
-    <Example><Focus on>Do</Focus> they like music?</Example>
   </>;
   const rows=Array.from({length:slots[id]??lines.length},(_,i)=>lines[i]);
   return rows.map((text,i)=>text?<Line key={i+text.replaceAll("*","")} text={text}/>:<Example hidden key={i}>Aa</Example>);
@@ -199,24 +246,22 @@ export function QuestionsBoard({phase,time}:{phase:number;time:number}){
   const track=questionTracks[phase];
   const cue=track.cues.findLast(c=>c.at<=time+.01);
   if(!phase&&!cue)return <>
-    <div className={o.board}><div className={o.cover}>
-      <em>第一章 · 一般现在时的提问与简答</em>
-      <h1>想问一句“她喜欢茶吗？”<br/><span className={o.mark}>英语怎么说？</span></h1>
-    </div></div><div className={o.subtitle}/>
+    <div className={o.board}><LessonCover text={["Yes/no questions & short answers","“她喜欢茶吗？”","英语怎么说？"]}/></div><div className={o.subtitle}/>
   </>;
   const {id,at,lines,caption}=cue??track.cues[0];
   const beat=timing.beat(phase,id,time-at);
+  const summary=phase===4&&["method","ordinary","respond","practice"].includes(id);
   return <>
     <div className={o.board}>
-      <div className={q.board} data-final={id==="method"||id==="practice"}>
-        <div className={q.tag}>{headings[id]??questionsPhases[phase]}</div>
-        <Demonstration phase={phase} id={id} lines={lines} beat={beat}/>
+      <div className={q.board} data-final={summary}>
+        {!summary&&headings[id]&&<div className={o.context}>{headings[id]}</div>}
+        {summary?<Summary lines={track.cues.at(-1)!.lines} count={lines.length}/>:<Demonstration phase={phase} id={id} lines={lines} beat={beat}/>}
       </div>
     </div>
     <div className={o.subtitle}><p key={id}>{caption||translations[id]}</p></div>
   </>;
 }
-export function QuestionAudio({index,muted,unit="questions"}:{index:number;muted:boolean;unit?:"questions"|"subject"|`first/${import("@/lib/grammar/first").FirstUnit}`|`second/${import("@/lib/grammar/second-tasks").SecondUnit}`}){
+export function QuestionAudio({index,muted,unit="questions"}:{index:number;muted:boolean;unit?:"questions"|"subject"|`first/${import("@/lib/grammar/first").FirstUnit}`|import("./grammarClassrooms").PracticeAudio}){
   const player=useRecording("/grammar/"+unit+"/explain-"+(index+1)+".mp3");
   useEffect(()=>{if(muted)player.events.ref.current?.pause();},[muted,player.events.ref]);
   return <div className={s.explain}>

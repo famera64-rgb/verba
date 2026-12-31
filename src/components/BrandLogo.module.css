@@ -1,7 +1,8 @@
 .logo {
   display: inline-block;
   position: relative;
-  color: #102e24;
+  color: #527568;
+  --ink: #164c38;
 }
 
 .logo svg {
@@ -28,12 +29,14 @@
 .letters path:nth-child(4) { --step: 3 }
 
 :global(.brand-header):focus-visible .letters path {
+  color: var(--ink);
   fill-opacity: 1;
   stroke-width: 1;
 }
 
 @media (hover: hover) {
   .logo:hover .letters path, :global(.brand-header):hover .letters path {
+    color: var(--ink);
     fill-opacity: 1;
     stroke-width: 1;
   }
@@ -41,7 +44,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .letters path {
-    transition: fill-opacity 230ms ease-out, stroke-width 230ms ease-out;
+    transition: color 230ms ease-out, fill-opacity 230ms ease-out, stroke-width 230ms ease-out;
     transition-delay: calc((3 - var(--step)) * 35ms);
   }
 

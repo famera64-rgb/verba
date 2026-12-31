@@ -1,0 +1,5290 @@
+{
+  "B02": {
+    "phases": [
+      "从完整主语读到谓语部分",
+      "限定动词与谓语动词组",
+      "一个动词也能作谓语",
+      "主句和从句各有自己的动词",
+      "判断谓语动词组的范围"
+    ],
+    "checks": {
+      "1": {
+        "kind": "span",
+        "prompt": "请圈出完整的谓语动词组。先点开头，再点末尾。",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "sentence": "The girls are drawing a map.",
+        "answer": "@2-3",
+        "gloss": "draw 画 · map 地图",
+        "hint": "把「正在画」读完整。谁在画、画的是什么，都留在外面。",
+        "wordHints": {
+          "@2": "还没有说出她们在做什么。试着多带上右边一个词。",
+          "@3": "左边还有哪个词，和它一起说「正在画」？",
+          "@2-4": "后面的 a 和地图一起读，留在动词组外面。",
+          "@2-5": "地图是画的东西。只圈表示「正在画」的部分。"
+        }
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "这句里，哪一项是完整的谓语动词组？",
+        "sentence": "We play chess after school.",
+        "pieces": [
+          "play chess",
+          "play",
+          "play chess after school"
+        ],
+        "answer": "play",
+        "gloss": "chess 国际象棋",
+        "hint": "把动作和玩的内容分开想一想。",
+        "wordHints": {
+          "play chess": "棋是玩的内容。只要表示动作的词就够了。",
+          "play chess after school": "这里还说了玩什么、什么时候玩，动词组有这么长吗？"
+        }
+      },
+      "3": {
+        "kind": "span",
+        "prompt": "说明是哪位女孩的部分已经标好了。请圈出主句的谓语动词组。",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "sentence": "The girl who plays the piano is holding a bag.",
+        "answer": "@6-7",
+        "aside": "who plays the piano",
+        "gloss": "piano 钢琴 · hold 拿着",
+        "hint": "标出的部分在帮你认人。整句话还告诉你女孩正在做什么？",
+        "wordHints": {
+          "@3": "你找到了从句里的动作。主句还说女孩正在做什么？",
+          "@6": "还少了表示具体动作的词，往右看看。",
+          "@7": "左边还有哪个词跟它一起表示「正在拿着」？",
+          "@6-9": "包是拿着的东西，把它留在动词组外面。"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/third/B02/chapter-1.mp3",
+        "seconds": 45.303,
+        "cues": [
+          {
+            "id": "look",
+            "at": 1.35,
+            "caption": "还记得窗边的男孩吗？这次往后多听两个词。",
+            "lines": [
+              "窗边的男孩"
+            ]
+          },
+          {
+            "id": "boy",
+            "at": 6.296,
+            "caption": "",
+            "lines": [
+              "The boy by the window is reading a book."
+            ]
+          },
+          {
+            "id": "boyZh",
+            "at": 9.525,
+            "caption": "窗边的男孩正在读一本书。先在心里找一找，这句话说的是谁？",
+            "lines": [
+              "The boy by the window is reading a book."
+            ]
+          },
+          {
+            "id": "subject",
+            "at": 17.723,
+            "caption": "窗边的男孩。这几个词合在一起，就是完整的主语。",
+            "lines": [
+              "The boy by the window is reading a book."
+            ]
+          },
+          {
+            "id": "predicate",
+            "at": 24.269,
+            "caption": "后面这一整段，是怎么介绍他的呢？听听看。",
+            "lines": [
+              "The boy by the window is reading a book."
+            ]
+          },
+          {
+            "id": "whole",
+            "at": 28.735,
+            "caption": "",
+            "lines": [
+              "The boy by the window is reading a book."
+            ]
+          },
+          {
+            "id": "wholeZh",
+            "at": 30.831,
+            "caption": "正在读一本书。这一整段，叫谓语部分。它告诉我们男孩在做什么，读的是什么。",
+            "lines": [
+              "The boy by the window is reading a book."
+            ]
+          },
+          {
+            "id": "focus",
+            "at": 39.999,
+            "caption": "如果只想找出动词，圈到哪里就够了呢？",
+            "lines": [
+              "The boy by the window is reading a book."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          6.296,
+          9.525,
+          17.723,
+          24.269,
+          28.735,
+          30.831,
+          39.999
+        ]
+      },
+      {
+        "file": "/grammar/third/B02/chapter-2.mp3",
+        "seconds": 72.949,
+        "cues": [
+          {
+            "id": "finite",
+            "at": 0.75,
+            "caption": "先看这个词。把这件事放到过去，它就得换成过去式。这个承担时态的词，叫限定动词。",
+            "lines": [
+              "The boy by the window is reading a book."
+            ]
+          },
+          {
+            "id": "missing",
+            "at": 10.606,
+            "caption": "可只听到这一个词，你知道男孩在做什么吗？",
+            "lines": [
+              "The boy by the window is reading a book."
+            ]
+          },
+          {
+            "id": "invite",
+            "at": 16.262,
+            "caption": "把后面那个表示读的词，也带上。",
+            "lines": [
+              "The boy by the window is reading a book."
+            ]
+          },
+          {
+            "id": "extend",
+            "at": 19.4,
+            "caption": "",
+            "lines": [
+              "The boy by the window is reading a book."
+            ]
+          },
+          {
+            "id": "group",
+            "at": 21.184,
+            "caption": "正在读。这两个动词配合起来，才说全了这个动作。它们一起组成了谓语动词组。",
+            "lines": [
+              "The boy by the window is reading a book."
+            ]
+          },
+          {
+            "id": "book",
+            "at": 29.99,
+            "caption": "读的是什么？一本书。书是读的对象，叫宾语。找动词组的时候，宾语要留在外面。",
+            "lines": [
+              "The boy by the window is reading a book."
+            ]
+          },
+          {
+            "id": "model",
+            "at": 39.738,
+            "caption": "看我圈一次。先点开头，再点末尾。",
+            "lines": [
+              "The boy by the window is reading a book."
+            ]
+          },
+          {
+            "id": "listen",
+            "at": 44.492,
+            "caption": "连起来，再听一遍。",
+            "lines": [
+              "The boy by the window is reading a book."
+            ]
+          },
+          {
+            "id": "again",
+            "at": 46.67,
+            "caption": "",
+            "lines": [
+              "The boy by the window is reading a book."
+            ]
+          },
+          {
+            "id": "turn",
+            "at": 49.726,
+            "caption": "换你来。听听这几个女孩在做什么。",
+            "lines": [
+              "女孩们在做什么？"
+            ]
+          },
+          {
+            "id": "draw",
+            "at": 53.584,
+            "caption": "",
+            "lines": [
+              "The girls are drawing a map."
+            ]
+          },
+          {
+            "id": "pick",
+            "at": 56.289,
+            "caption": "请圈出完整的谓语动词组。先点开头，再点末尾。",
+            "lines": [
+              "The girls are drawing a map."
+            ]
+          },
+          {
+            "id": "drawWhy",
+            "at": 62.643,
+            "caption": "女孩们正在画地图。说正在画，这两个词缺一不可。地图是画的东西，到它前面就停。",
+            "lines": [
+              "The girls are drawing a map."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "圈出完整动词组",
+            "review": 53.584,
+            "openAt": 56.289,
+            "at": 61.243,
+            "resume": 62.493
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          10.606,
+          16.262,
+          19.4,
+          21.184,
+          29.99,
+          39.738,
+          44.492,
+          46.67,
+          49.726,
+          53.584,
+          56.289,
+          62.643
+        ]
+      },
+      {
+        "file": "/grammar/third/B02/chapter-3.mp3",
+        "seconds": 48.57,
+        "cues": [
+          {
+            "id": "compare",
+            "at": 0.75,
+            "caption": "每天都读，和现在正在读，听起来有什么不同？",
+            "lines": [
+              "每晚读 · 现在读"
+            ]
+          },
+          {
+            "id": "habit",
+            "at": 5.556,
+            "caption": "",
+            "lines": [
+              "Mia reads a story every night."
+            ]
+          },
+          {
+            "id": "habitZh",
+            "at": 8.527,
+            "caption": "米娅每晚读一个故事。",
+            "lines": [
+              "Mia reads a story every night."
+            ]
+          },
+          {
+            "id": "now",
+            "at": 11.295,
+            "caption": "",
+            "lines": [
+              "Mia reads a story every night.",
+              "Mia is reading a story now."
+            ]
+          },
+          {
+            "id": "nowZh",
+            "at": 14.34,
+            "caption": "米娅现在正在读一个故事。",
+            "lines": [
+              "Mia reads a story every night.",
+              "Mia is reading a story now."
+            ]
+          },
+          {
+            "id": "one",
+            "at": 17.704,
+            "caption": "看上面。一个动词就能说出读这个动作，也能承担时态。",
+            "lines": [
+              "Mia reads a story every night.",
+              "Mia is reading a story now."
+            ]
+          },
+          {
+            "id": "two",
+            "at": 23.77,
+            "caption": "再看下面。要说正在读，两个动词得一起上。所以，不能每次都圈两个词。",
+            "lines": [
+              "Mia reads a story every night.",
+              "Mia is reading a story now."
+            ]
+          },
+          {
+            "id": "chess",
+            "at": 32.364,
+            "caption": "",
+            "lines": [
+              "We play chess after school."
+            ]
+          },
+          {
+            "id": "choose",
+            "at": 35.108,
+            "caption": "这句里，哪一项是完整的谓语动词组？",
+            "lines": [
+              "We play chess after school."
+            ]
+          },
+          {
+            "id": "playWhy",
+            "at": 40.334,
+            "caption": "我们放学后下国际象棋。这里一个动词就够了。后面才说下什么棋，什么时候下。",
+            "lines": [
+              "We play chess after school."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "判断一个词够不够",
+            "review": 32.364,
+            "openAt": 35.108,
+            "at": 38.934,
+            "resume": 40.184
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.556,
+          8.527,
+          11.295,
+          14.34,
+          17.704,
+          23.77,
+          32.364,
+          35.108,
+          40.334
+        ]
+      },
+      {
+        "file": "/grammar/third/B02/chapter-4.mp3",
+        "seconds": 92.951,
+        "cues": [
+          {
+            "id": "field",
+            "at": 0.75,
+            "caption": "操场上有两个男孩。踢足球的那个正在搬箱子。听听，哪几个词帮你认人？",
+            "lines": [
+              "操场上的两个男孩"
+            ]
+          },
+          {
+            "id": "box",
+            "at": 8.246,
+            "caption": "",
+            "lines": [
+              "The boy who plays football is carrying a box."
+            ]
+          },
+          {
+            "id": "identify",
+            "at": 11.717,
+            "caption": "踢足球的。这一小句说明是哪个男孩，叫从句。",
+            "lines": [
+              "The boy who plays football is carrying a box."
+            ]
+          },
+          {
+            "id": "withBoy",
+            "at": 16.773,
+            "caption": "它跟前面的男孩放在一起，整组都是主句的主语。",
+            "lines": [
+              "The boy who plays football is carrying a box."
+            ]
+          },
+          {
+            "id": "soft",
+            "at": 22.287,
+            "caption": "咱们先把认人的部分放一放，听听主句在说什么。",
+            "lines": [
+              "The boy who plays football is carrying a box."
+            ]
+          },
+          {
+            "id": "short",
+            "at": 27.215,
+            "caption": "",
+            "lines": [
+              "The boy who plays football is carrying a box."
+            ]
+          },
+          {
+            "id": "carry",
+            "at": 29.791,
+            "caption": "男孩正在搬一个箱子。主句说的是正在搬，所以要找的是这两个词。",
+            "lines": [
+              "The boy who plays football is carrying a box."
+            ]
+          },
+          {
+            "id": "restore",
+            "at": 37.229,
+            "caption": "把认人的部分放回来，主句的动作没变。",
+            "lines": [
+              "The boy who plays football is carrying a box."
+            ]
+          },
+          {
+            "id": "boxAgain",
+            "at": 41.483,
+            "caption": "",
+            "lines": [
+              "The boy who plays football is carrying a box."
+            ]
+          },
+          {
+            "id": "next",
+            "at": 44.611,
+            "caption": "再看一位女孩。这回，你来找主句里的动作。",
+            "lines": [
+              "换你来找"
+            ]
+          },
+          {
+            "id": "bag",
+            "at": 49.457,
+            "caption": "",
+            "lines": [
+              "The girl who plays the piano is holding a bag."
+            ]
+          },
+          {
+            "id": "find",
+            "at": 53.161,
+            "caption": "说明是哪位女孩的部分已经标好了。请圈出主句的谓语动词组。",
+            "lines": [
+              "The girl who plays the piano is holding a bag."
+            ]
+          },
+          {
+            "id": "holdWhy",
+            "at": 60.787,
+            "caption": "弹钢琴的那位女孩正拿着一个包。主句里，说正在拿着的两个词要一起读。",
+            "lines": [
+              "The girl who plays the piano is holding a bag."
+            ]
+          },
+          {
+            "id": "change",
+            "at": 68.493,
+            "caption": "那，选最后一个动作就行了吗？咱们换一句试试。",
+            "lines": [
+              "动词在后面，就一定选它吗？"
+            ]
+          },
+          {
+            "id": "song",
+            "at": 74.047,
+            "caption": "",
+            "lines": [
+              "Mia likes the song that Ben sings."
+            ]
+          },
+          {
+            "id": "songZh",
+            "at": 77.343,
+            "caption": "米娅喜欢本唱的那首歌。这里的从句，说明是哪首歌。",
+            "lines": [
+              "Mia likes the song that Ben sings."
+            ]
+          },
+          {
+            "id": "likes",
+            "at": 83.047,
+            "caption": "整句话说的是米娅。她喜欢这首歌。主句的动词是喜欢。这次，它反而在前面。",
+            "lines": [
+              "Mia likes the song that Ben sings."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "分清是哪一层的动作",
+            "review": 49.457,
+            "openAt": 53.161,
+            "at": 59.387,
+            "resume": 60.637
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.246,
+          11.717,
+          16.773,
+          22.287,
+          27.215,
+          29.791,
+          37.229,
+          41.483,
+          44.611,
+          49.457,
+          53.161,
+          60.787,
+          68.493,
+          74.047,
+          77.343,
+          83.047
+        ]
+      },
+      {
+        "file": "/grammar/third/B02/chapter-5.mp3",
+        "seconds": 40.016,
+        "cues": [
+          {
+            "id": "recall",
+            "at": 0.75,
+            "caption": "想一想，找承担时态的词，和找完整的谓语动词组，答案一定一样吗？",
+            "lines": [
+              "Mia reads a story every night.",
+              "Mia is reading a story now."
+            ]
+          },
+          {
+            "id": "single",
+            "at": 9.834,
+            "caption": "第一句，答案一样。读这个动作和时态，一个词就能负责。",
+            "lines": [
+              "Mia reads a story every night.",
+              "Mia is reading a story now."
+            ]
+          },
+          {
+            "id": "pair",
+            "at": 16.43,
+            "caption": "第二句，承担时态的是前面这个词。要说全正在读，就得把两个动词一起圈上。",
+            "lines": [
+              "Mia reads a story every night.",
+              "Mia is reading a story now."
+            ]
+          },
+          {
+            "id": "object",
+            "at": 24.594,
+            "caption": "圈完再看一眼，读的东西有没有也被你圈进去？它得留在外面。",
+            "lines": [
+              "Mia reads a story every night.",
+              "Mia is reading a story now."
+            ]
+          },
+          {
+            "id": "level",
+            "at": 30.832,
+            "caption": "如果还有一小句在说明某个人或事物，先分清要找哪一句的动词，再把它找全。",
+            "lines": [
+              "Mia likes the song that Ben sings."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          9.834,
+          16.43,
+          24.594,
+          30.832
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/third/B02/explain-1.mp3",
+        "seconds": 12.598,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.294
+          }
+        ]
+      },
+      {
+        "file": "/grammar/third/B02/explain-2.mp3",
+        "seconds": 13.798,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/third/B02/explain-3.mp3",
+        "seconds": 14.182,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/third/B02/explain-4.mp3",
+        "seconds": 16.678,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.734
+          }
+        ]
+      },
+      {
+        "file": "/grammar/third/B02/explain-5.mp3",
+        "seconds": 15.958,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.734
+          }
+        ]
+      }
+    ]
+  },
+  "B03": {
+    "phases": [
+      "主语和动词说清一件事",
+      "主谓结构与直接宾语",
+      "时间、地点和方式",
+      "保留完整主语和动词组",
+      "判断主谓结构"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "哪一句用铃作主语？",
+        "sentence": "The bell rings.\nBen rings the bell.",
+        "pieces": [
+          "第一句",
+          "第二句"
+        ],
+        "answer": "第一句",
+        "gloss": "bell 铃 · ring 响、按响",
+        "hint": "分别想一想，每句话先说的是谁，或者什么？",
+        "wordHints": {
+          "第二句": "第二句里，按铃的是谁？被按响的又是什么？"
+        }
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "最后这个词，补充的是时间、地点，还是方式？",
+        "sentence": "The children laugh loudly.",
+        "pieces": [
+          "时间",
+          "地点",
+          "方式"
+        ],
+        "answer": "方式",
+        "gloss": "laugh 笑 · loudly 大声地",
+        "hint": "试着用「大声地」回答一个问题。什么时候笑，在哪里笑，还是怎么笑？"
+      },
+      "3": {
+        "kind": "span",
+        "prompt": "从句首开始，圈出完整主语和谓语动词组。",
+        "rangeFeedback": "bounds",
+        "sentence": "The boys in green are running in the park.",
+        "selection": {
+          "wrapBefore": 4
+        },
+        "answer": "@0-5",
+        "gloss": "in green 穿绿衣服的 · park 公园",
+        "hint": "先说清是哪几个男孩，再把「正在跑」说完整。",
+        "wordHints": {
+          "@0-1": "哪几个男孩？还要接着读出他们穿的颜色和正在做的事。",
+          "@0-3": "主语找全了。这几个男孩正在做什么？",
+          "@0-4": "还没说出他们正在做什么，再往右读一个词。",
+          "@0-8": "公园是跑步的地点。圈到说完动作就可以停了。",
+          "@4-5": "动词组找对了。还要带上前面说的是谁。"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/third/B03/chapter-1.mp3",
+        "seconds": 37.984,
+        "cues": [
+          {
+            "id": "lift",
+            "at": 1.35,
+            "caption": "电梯到了。看着这扇门，咱们来给画面配一句英文解说。",
+            "lines": [
+              "The door opens."
+            ]
+          },
+          {
+            "id": "opens",
+            "at": 6.948,
+            "caption": "",
+            "lines": [
+              "The door opens."
+            ]
+          },
+          {
+            "id": "meaning",
+            "at": 9.212,
+            "caption": "门开了。短短三个词，就把这件事说清楚了。",
+            "lines": [
+              "The door opens."
+            ]
+          },
+          {
+            "id": "subject",
+            "at": 14.436,
+            "caption": "咱们先看，说的是什么？是这扇门。前面这两个词，合起来是主语。",
+            "lines": [
+              "The door opens."
+            ]
+          },
+          {
+            "id": "event",
+            "at": 22.612,
+            "caption": "门怎么了？开了。最后这个动词，告诉我们发生了什么。",
+            "lines": [
+              "The door opens."
+            ]
+          },
+          {
+            "id": "complete",
+            "at": 29.136,
+            "caption": "再听一次。听到门开了，你还需要问，开了什么东西吗？",
+            "lines": [
+              "The door opens."
+            ]
+          },
+          {
+            "id": "repeat",
+            "at": 34.54,
+            "caption": "",
+            "lines": [
+              "The door opens."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          6.948,
+          9.212,
+          14.436,
+          22.612,
+          29.136,
+          34.54
+        ]
+      },
+      {
+        "file": "/grammar/third/B03/chapter-2.mp3",
+        "seconds": 67.81,
+        "cues": [
+          {
+            "id": "compare",
+            "at": 0.75,
+            "caption": "门开了，意思已经完整了。换一句，听听米娅手里提着什么。",
+            "lines": [
+              "The door opens."
+            ]
+          },
+          {
+            "id": "bag",
+            "at": 6.968,
+            "caption": "",
+            "lines": [
+              "The door opens.",
+              "Mia carries a bag."
+            ]
+          },
+          {
+            "id": "bagZh",
+            "at": 9.472,
+            "caption": "米娅提着一个包。提着什么？一个包。",
+            "lines": [
+              "The door opens.",
+              "Mia carries a bag."
+            ]
+          },
+          {
+            "id": "object",
+            "at": 13.518,
+            "caption": "表示提这个动作的动词，直接带出了它的对象。这里的一个包，就叫直接宾语。",
+            "lines": [
+              "The door opens.",
+              "Mia carries a bag."
+            ]
+          },
+          {
+            "id": "doorAgain",
+            "at": 21.894,
+            "caption": "再看上面。门是主语，开了是门发生的变化。这句话里，动词没有带直接宾语。",
+            "lines": [
+              "The door opens.",
+              "Mia carries a bag."
+            ]
+          },
+          {
+            "id": "name",
+            "at": 30.722,
+            "caption": "像这样，主语加上动词，就能把事情说完整，叫主谓结构。",
+            "lines": [
+              "The door opens."
+            ]
+          },
+          {
+            "id": "hear",
+            "at": 37.93,
+            "caption": "再听两句。两句都提到了铃，留意一下，铃在句子里起什么作用。",
+            "lines": [
+              "同一只铃"
+            ]
+          },
+          {
+            "id": "bell",
+            "at": 44.358,
+            "caption": "",
+            "lines": [
+              "The bell rings."
+            ]
+          },
+          {
+            "id": "ben",
+            "at": 46.382,
+            "caption": "",
+            "lines": [
+              "The bell rings.",
+              "Ben rings the bell."
+            ]
+          },
+          {
+            "id": "pick",
+            "at": 48.922,
+            "caption": "哪一句用铃作主语？",
+            "lines": [
+              "The bell rings.",
+              "Ben rings the bell."
+            ]
+          },
+          {
+            "id": "why",
+            "at": 52.468,
+            "caption": "第一句，铃响了。铃是主语，后面的动词说明它怎么了。",
+            "lines": [
+              "The bell rings.",
+              "Ben rings the bell."
+            ]
+          },
+          {
+            "id": "press",
+            "at": 59.156,
+            "caption": "第二句，本按响了铃。按铃的是本，铃成了动作的对象，作直接宾语。",
+            "lines": [
+              "The bell rings.",
+              "Ben rings the bell."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "辨认主语",
+            "review": 37.93,
+            "openAt": 48.922,
+            "at": 51.068,
+            "resume": 52.318
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.968,
+          9.472,
+          13.518,
+          21.894,
+          30.722,
+          37.93,
+          44.358,
+          46.382,
+          48.922,
+          52.468,
+          59.156
+        ]
+      },
+      {
+        "file": "/grammar/third/B03/chapter-3.mp3",
+        "seconds": 74.732,
+        "cues": [
+          {
+            "id": "more",
+            "at": 0.75,
+            "caption": "那主谓结构的句子，都这么短吗？咱们来听一个长一点的。",
+            "lines": [
+              "同一件事，能说多长？"
+            ]
+          },
+          {
+            "id": "short",
+            "at": 5.814,
+            "caption": "",
+            "lines": [
+              "The baby sleeps."
+            ]
+          },
+          {
+            "id": "sleep",
+            "at": 7.838,
+            "caption": "宝宝睡觉。睡得怎么样，在哪儿睡，什么时候睡？把这些细节也加进来。",
+            "lines": [
+              "The baby sleeps."
+            ]
+          },
+          {
+            "id": "long",
+            "at": 16.176,
+            "caption": "",
+            "lines": [
+              "The baby sleeps soundly at home every afternoon."
+            ]
+          },
+          {
+            "id": "translate",
+            "at": 20.672,
+            "caption": "宝宝每天下午都在家里睡得很香。",
+            "lines": [
+              "The baby sleeps soundly at home every afternoon."
+            ]
+          },
+          {
+            "id": "how",
+            "at": 24.578,
+            "caption": "顺着英文读。睡得怎么样？很香。这里补充的是方式。",
+            "lines": [
+              "The baby sleeps soundly at home every afternoon."
+            ]
+          },
+          {
+            "id": "where",
+            "at": 31.024,
+            "caption": "在哪儿睡？在家。这是地点。",
+            "lines": [
+              "The baby sleeps soundly at home every afternoon."
+            ]
+          },
+          {
+            "id": "when",
+            "at": 34.44,
+            "caption": "什么时候睡？每天下午。这是时间。",
+            "lines": [
+              "The baby sleeps soundly at home every afternoon."
+            ]
+          },
+          {
+            "id": "soft",
+            "at": 39.356,
+            "caption": "咱们先把这些细节读轻一点。看，主干还是宝宝睡觉。",
+            "lines": [
+              "The baby sleeps soundly at home every afternoon."
+            ]
+          },
+          {
+            "id": "back",
+            "at": 45.734,
+            "caption": "把细节放回来，句子长了，可动词后面仍然没有直接宾语。",
+            "lines": [
+              "The baby sleeps soundly at home every afternoon."
+            ]
+          },
+          {
+            "id": "reread",
+            "at": 51.902,
+            "caption": "",
+            "lines": [
+              "The baby sleeps soundly at home every afternoon."
+            ]
+          },
+          {
+            "id": "another",
+            "at": 56.398,
+            "caption": "听下一句，留意最后一个词。",
+            "lines": [
+              "留意最后一个词"
+            ]
+          },
+          {
+            "id": "laugh",
+            "at": 59.224,
+            "caption": "",
+            "lines": [
+              "The children laugh loudly."
+            ]
+          },
+          {
+            "id": "manner",
+            "at": 61.56,
+            "caption": "最后这个词，补充的是时间、地点，还是方式？",
+            "lines": [
+              "The children laugh loudly."
+            ]
+          },
+          {
+            "id": "laughWhy",
+            "at": 67.674,
+            "caption": "孩子们大声地笑。怎么笑？大声地笑。说的是笑的方式。",
+            "lines": [
+              "The children laugh loudly."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "辨认补充信息",
+            "review": 59.224,
+            "openAt": 61.56,
+            "at": 66.274,
+            "resume": 67.524
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.814,
+          7.838,
+          16.176,
+          20.672,
+          24.578,
+          31.024,
+          34.44,
+          39.356,
+          45.734,
+          51.902,
+          56.398,
+          59.224,
+          61.56,
+          67.674
+        ]
+      },
+      {
+        "file": "/grammar/third/B03/chapter-4.mp3",
+        "seconds": 66.051,
+        "cues": [
+          {
+            "id": "stage",
+            "at": 0.75,
+            "caption": "舞台上有好几个女孩。看看这句话说的是哪一位。",
+            "lines": [
+              "台上有好几个女孩"
+            ]
+          },
+          {
+            "id": "girl",
+            "at": 5.646,
+            "caption": "",
+            "lines": [
+              "The girl in blue is dancing on stage."
+            ]
+          },
+          {
+            "id": "dance",
+            "at": 8.954,
+            "caption": "穿蓝衣服的女孩正在台上跳舞。",
+            "lines": [
+              "The girl in blue is dancing on stage."
+            ]
+          },
+          {
+            "id": "blue",
+            "at": 12.402,
+            "caption": "哪位女孩？穿蓝衣服的那位。所以，读主语要一直读到表示蓝色的这个词。",
+            "lines": [
+              "The girl in blue is dancing on stage."
+            ]
+          },
+          {
+            "id": "dancing",
+            "at": 21.666,
+            "caption": "那她在做什么？正在跳舞。还记得吗？要说正在跳舞，这两个动词得一起留着。",
+            "lines": [
+              "The girl in blue is dancing on stage."
+            ]
+          },
+          {
+            "id": "place",
+            "at": 29.674,
+            "caption": "在台上，告诉我们在哪儿跳。先放轻这部分，读读剩下的主干。",
+            "lines": [
+              "The girl in blue is dancing on stage."
+            ]
+          },
+          {
+            "id": "skeleton",
+            "at": 35.05,
+            "caption": "",
+            "lines": [
+              "The girl in blue is dancing on stage."
+            ]
+          },
+          {
+            "id": "restore",
+            "at": 37.866,
+            "caption": "一个短语帮咱们认人，另一个说地点。得看它在句子里起什么作用。",
+            "lines": [
+              "The girl in blue is dancing on stage."
+            ]
+          },
+          {
+            "id": "yourTurn",
+            "at": 44.29,
+            "caption": "换个场景。这次请你把主干找出来。",
+            "lines": [
+              "换你来找主干"
+            ]
+          },
+          {
+            "id": "boys",
+            "at": 47.958,
+            "caption": "",
+            "lines": [
+              "The boys in green are running in the park."
+            ]
+          },
+          {
+            "id": "range",
+            "at": 51.289,
+            "caption": "从句首开始，圈出完整主语和谓语动词组。",
+            "lines": [
+              "The boys in green are running in the park."
+            ]
+          },
+          {
+            "id": "boysWhy",
+            "at": 57.235,
+            "caption": "穿绿衣服的男孩们正在公园里跑步。说清是哪几个男孩，再读到正在跑，主干就完整了。",
+            "lines": [
+              "The boys in green are running in the park."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "圈出句子的主干",
+            "review": 47.958,
+            "openAt": 51.289,
+            "at": 55.835,
+            "resume": 57.085
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.646,
+          8.954,
+          12.402,
+          21.666,
+          29.674,
+          35.05,
+          37.866,
+          44.29,
+          47.958,
+          51.289,
+          57.235
+        ]
+      },
+      {
+        "file": "/grammar/third/B03/chapter-5.mp3",
+        "seconds": 40.292,
+        "cues": [
+          {
+            "id": "recall",
+            "at": 0.75,
+            "caption": "回到电梯门这句。先在心里找一找，说的是什么，发生了什么？",
+            "lines": [
+              "The door opens."
+            ]
+          },
+          {
+            "id": "answer",
+            "at": 9.054,
+            "caption": "门开了。主语和动词就把事情说完了。",
+            "lines": [
+              "The door opens."
+            ]
+          },
+          {
+            "id": "try",
+            "at": 13.562,
+            "caption": "再看这位女孩。要认出是哪位女孩，又要说全她在做什么，你会留下哪些词？",
+            "lines": [
+              "The girl in blue is dancing on stage."
+            ]
+          },
+          {
+            "id": "check",
+            "at": 23.058,
+            "caption": "穿蓝衣服的女孩，正在跳舞。在台上，只是这句话补充的地点。",
+            "lines": [
+              "The girl in blue is dancing on stage."
+            ]
+          },
+          {
+            "id": "method",
+            "at": 30.596,
+            "caption": "遇到长一点的句子，先读出完整主语和动词组。再看动词有没有直接带对象，别光看句子有多长。",
+            "lines": [
+              "The girl in blue is dancing on stage."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          9.054,
+          13.562,
+          23.058,
+          30.596
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/third/B03/explain-1.mp3",
+        "seconds": 8.758,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.294
+          }
+        ]
+      },
+      {
+        "file": "/grammar/third/B03/explain-2.mp3",
+        "seconds": 9.622,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/third/B03/explain-3.mp3",
+        "seconds": 9.55,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.294
+          }
+        ]
+      },
+      {
+        "file": "/grammar/third/B03/explain-4.mp3",
+        "seconds": 16.582,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.454
+          }
+        ]
+      },
+      {
+        "file": "/grammar/third/B03/explain-5.mp3",
+        "seconds": 17.062,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.806
+          }
+        ]
+      }
+    ]
+  },
+  "B04": {
+    "phases": [
+      "主语、动词和直接宾语",
+      "同一个动词的两种用法",
+      "完整直接宾语的边界",
+      "直接宾语和介词的宾语",
+      "判断和圈出直接宾语"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "哪一句里，比赛是动词直接带出的对象？请选出整句。",
+        "sentence": "The game ends.\nA goal ends the game.",
+        "pieces": [
+          "The game ends.",
+          "A goal ends the game."
+        ],
+        "answer": "A goal ends the game.",
+        "gloss": "goal 进球 · end 结束",
+        "hint": "比赛本身结束了，还是有一件事让比赛结束了？",
+        "wordHints": {
+          "The game ends.": "这句一开始就在说比赛，比赛是主语。再找找什么事结束了比赛。"
+        }
+      },
+      "2": {
+        "kind": "span",
+        "prompt": "请圈出本买的东西，把说明它的词也带上。",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "sentence": "Ben buys a red apple every morning.",
+        "answer": "@2-4",
+        "gloss": "buy 买 · apple 苹果",
+        "hint": "买的是什么？从表示一个的小词开始，圈到东西说完为止。",
+        "wordHints": {
+          "@4": "是什么样的苹果？把前面说明它的词也带上。",
+          "@3-4": "红苹果找到了，再看看左边表示数量的小词。",
+          "@2-6": "买什么和什么时候买，分开来看。早晨是时间。",
+          "@2-5": "every 和后面的 morning 要放在一起读。",
+          "@1-4": "你把买这个动作也带上了。只留下买的东西。"
+        }
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "他们在等公交车。表示公交车的这组词，作什么成分？",
+        "sentence": "They wait for the bus.",
+        "answer": "介词的宾语",
+        "pieces": [
+          "动词的直接宾语",
+          "介词的宾语"
+        ],
+        "gloss": "wait 等待 · bus 公交车",
+        "hint": "看看等待这个动作和公交车之间，还有没有别的词。",
+        "wordHints": {
+          "动词的直接宾语": "中文说等公交车，英文里，wait 和 the bus 是紧挨着的吗？"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/third/B04/chapter-1.mp3",
+        "seconds": 55.81,
+        "cues": [
+          {
+            "id": "close",
+            "at": 1.35,
+            "caption": "这回，咱们看一扇能用手推开的门。先听一句熟悉的解说。",
+            "lines": [
+              "The door opens."
+            ]
+          },
+          {
+            "id": "opens",
+            "at": 7.378,
+            "caption": "",
+            "lines": [
+              "The door opens."
+            ]
+          },
+          {
+            "id": "pull",
+            "at": 9.642,
+            "caption": "门开了。把镜头拉远一点，原来，是米娅推开的。",
+            "lines": [
+              "The door opens."
+            ]
+          },
+          {
+            "id": "mia",
+            "at": 16.138,
+            "caption": "",
+            "lines": [
+              "The door opens.",
+              "Mia opens the door."
+            ]
+          },
+          {
+            "id": "translate",
+            "at": 18.524,
+            "caption": "米娅打开了门。这次，句子先说的是谁？",
+            "lines": [
+              "The door opens.",
+              "Mia opens the door."
+            ]
+          },
+          {
+            "id": "who",
+            "at": 24.008,
+            "caption": "米娅。她是这句话的主语。",
+            "lines": [
+              "The door opens.",
+              "Mia opens the door."
+            ]
+          },
+          {
+            "id": "action",
+            "at": 27.564,
+            "caption": "她做了什么？打开。",
+            "lines": [
+              "The door opens.",
+              "Mia opens the door."
+            ]
+          },
+          {
+            "id": "what",
+            "at": 30.16,
+            "caption": "打开什么？这扇门。动词直接带出了打开的对象，这一整组就是直接宾语。",
+            "lines": [
+              "The door opens.",
+              "Mia opens the door."
+            ]
+          },
+          {
+            "id": "switch",
+            "at": 38.558,
+            "caption": "同一扇门。上面说门开了，门是主语。下面说米娅开门，门就成了宾语。",
+            "lines": [
+              "The door opens.",
+              "Mia opens the door."
+            ]
+          },
+          {
+            "id": "name",
+            "at": 48.044,
+            "caption": "像下面这样，主语、动词，再加上直接宾语，就构成了主谓宾结构。",
+            "lines": [
+              "The door opens.",
+              "Mia opens the door."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          7.378,
+          9.642,
+          16.138,
+          18.524,
+          24.008,
+          27.564,
+          30.16,
+          38.558,
+          48.044
+        ]
+      },
+      {
+        "file": "/grammar/third/B04/chapter-2.mp3",
+        "seconds": 76.062,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "换个场景，听两句话。注意，这次开始的是什么？",
+            "lines": [
+              "上课了"
+            ]
+          },
+          {
+            "id": "lesson",
+            "at": 5.786,
+            "caption": "",
+            "lines": [
+              "The lesson starts."
+            ]
+          },
+          {
+            "id": "lessonZh",
+            "at": 8.05,
+            "caption": "课开始了。",
+            "lines": [
+              "The lesson starts."
+            ]
+          },
+          {
+            "id": "lee",
+            "at": 10.026,
+            "caption": "",
+            "lines": [
+              "The lesson starts.",
+              "Mr. Lee starts the lesson."
+            ]
+          },
+          {
+            "id": "leeZh",
+            "at": 12.842,
+            "caption": "李老师开始上课了。",
+            "lines": [
+              "The lesson starts.",
+              "Mr. Lee starts the lesson."
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 15.326,
+            "caption": "两句都说开始。第一句，课是主语。第二句，李老师开始了什么？这堂课。它成了直接宾语。",
+            "lines": [
+              "The lesson starts.",
+              "Mr. Lee starts the lesson."
+            ]
+          },
+          {
+            "id": "transitive",
+            "at": 25.422,
+            "caption": "同一个动词，可以有不同的用法。像第二句这样，直接带宾语，叫及物用法。",
+            "lines": [
+              "The lesson starts.",
+              "Mr. Lee starts the lesson."
+            ]
+          },
+          {
+            "id": "feel",
+            "at": 33.436,
+            "caption": "有的动词不表示看得见的动作，也能直接带宾语。比如这句。",
+            "lines": [
+              "说说自己的喜好"
+            ]
+          },
+          {
+            "id": "tea",
+            "at": 39.482,
+            "caption": "",
+            "lines": [
+              "I like tea."
+            ]
+          },
+          {
+            "id": "like",
+            "at": 41.338,
+            "caption": "我喜欢茶。喜欢什么？茶。这里表示喜欢的动词，直接带出了喜欢的对象。",
+            "lines": [
+              "I like tea."
+            ]
+          },
+          {
+            "id": "match",
+            "at": 50.044,
+            "caption": "再听两句。这场比赛一有进球就结束。",
+            "lines": [
+              "一球定胜负"
+            ]
+          },
+          {
+            "id": "end",
+            "at": 54.12,
+            "caption": "",
+            "lines": [
+              "The game ends."
+            ]
+          },
+          {
+            "id": "goal",
+            "at": 56.144,
+            "caption": "",
+            "lines": [
+              "The game ends.",
+              "A goal ends the game."
+            ]
+          },
+          {
+            "id": "pick",
+            "at": 58.48,
+            "caption": "哪一句里，比赛是动词直接带出的对象？请选出整句。",
+            "lines": [
+              "The game ends.",
+              "A goal ends the game."
+            ]
+          },
+          {
+            "id": "why",
+            "at": 65.146,
+            "caption": "第一句，比赛结束了。第二句，一个进球结束了比赛。结束了什么？这场比赛。所以第二句里的比赛才是直接宾语。",
+            "lines": [
+              "The game ends.",
+              "A goal ends the game."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "辨认直接宾语",
+            "review": 54.12,
+            "openAt": 58.48,
+            "at": 63.746,
+            "resume": 64.996
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.786,
+          8.05,
+          10.026,
+          12.842,
+          15.326,
+          25.422,
+          33.436,
+          39.482,
+          41.338,
+          50.044,
+          54.12,
+          56.144,
+          58.48,
+          65.146
+        ]
+      },
+      {
+        "file": "/grammar/third/B04/chapter-3.mp3",
+        "seconds": 65.786,
+        "cues": [
+          {
+            "id": "carry",
+            "at": 0.75,
+            "caption": "知道哪个东西是宾语了，动手圈的时候，从哪儿开始，圈到哪里呢？",
+            "lines": [
+              "从哪儿开始，圈到哪里？"
+            ]
+          },
+          {
+            "id": "box",
+            "at": 7.448,
+            "caption": "",
+            "lines": [
+              "Mia is carrying a small box."
+            ]
+          },
+          {
+            "id": "boxZh",
+            "at": 10.267,
+            "caption": "米娅正抱着一个小盒子。",
+            "lines": [
+              "Mia is carrying a small box."
+            ]
+          },
+          {
+            "id": "verb",
+            "at": 13.231,
+            "caption": "先找到动词组，正在抱。抱着什么？",
+            "lines": [
+              "Mia is carrying a small box."
+            ]
+          },
+          {
+            "id": "whole",
+            "at": 17.917,
+            "caption": "一个小盒子。盒子是中心词，可要把东西说完整，前面的词也得一起带上。",
+            "lines": [
+              "Mia is carrying a small box."
+            ]
+          },
+          {
+            "id": "add",
+            "at": 26.271,
+            "caption": "听听，句尾再加一个词，宾语会跟着变长吗？",
+            "lines": [
+              "Mia is carrying a small box."
+            ]
+          },
+          {
+            "id": "up",
+            "at": 31.045,
+            "caption": "",
+            "lines": [
+              "Mia is carrying a small box upstairs."
+            ]
+          },
+          {
+            "id": "upZh",
+            "at": 35.301,
+            "caption": "米娅正抱着一个小盒子上楼。上楼说的是她往哪儿去。",
+            "lines": [
+              "Mia is carrying a small box upstairs."
+            ]
+          },
+          {
+            "id": "stop",
+            "at": 40.665,
+            "caption": "她抱的还是一个小盒子。所以这条线，画到盒子这里就停。",
+            "lines": [
+              "Mia is carrying a small box upstairs."
+            ]
+          },
+          {
+            "id": "turn",
+            "at": 47.121,
+            "caption": "现在，听听本买了什么。",
+            "lines": [
+              "本买了什么？"
+            ]
+          },
+          {
+            "id": "apple",
+            "at": 50.405,
+            "caption": "",
+            "lines": [
+              "Ben buys a red apple every morning."
+            ]
+          },
+          {
+            "id": "range",
+            "at": 53.664,
+            "caption": "请圈出本买的东西，把说明它的词也带上。",
+            "lines": [
+              "Ben buys a red apple every morning."
+            ]
+          },
+          {
+            "id": "appleWhy",
+            "at": 58.65,
+            "caption": "本每天早上买一个红苹果。一个红苹果是买的东西，每天早上是时间。",
+            "lines": [
+              "Ben buys a red apple every morning."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "圈出完整直接宾语",
+            "review": 50.405,
+            "openAt": 53.664,
+            "at": 57.25,
+            "resume": 58.5
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.448,
+          10.267,
+          13.231,
+          17.917,
+          26.271,
+          31.045,
+          35.301,
+          40.665,
+          47.121,
+          50.405,
+          53.664,
+          58.65
+        ]
+      },
+      {
+        "file": "/grammar/third/B04/chapter-4.mp3",
+        "seconds": 75.761,
+        "cues": [
+          {
+            "id": "listen",
+            "at": 0.75,
+            "caption": "下面两句话都和音乐有关。听听看，说到音乐之前，你听到了哪个词？",
+            "lines": [
+              "留意音乐前面的词"
+            ]
+          },
+          {
+            "id": "hear",
+            "at": 7.158,
+            "caption": "",
+            "lines": [
+              "I hear music."
+            ]
+          },
+          {
+            "id": "hearZh",
+            "at": 9.182,
+            "caption": "我听见音乐了。",
+            "lines": [
+              "I hear music."
+            ]
+          },
+          {
+            "id": "listenTo",
+            "at": 11.326,
+            "caption": "",
+            "lines": [
+              "I hear music.",
+              "I listen to music."
+            ]
+          },
+          {
+            "id": "listenZh",
+            "at": 13.598,
+            "caption": "我听音乐。",
+            "lines": [
+              "I hear music.",
+              "I listen to music."
+            ]
+          },
+          {
+            "id": "direct",
+            "at": 15.656,
+            "caption": "第一句，表示听见的动词后面，直接就是音乐。音乐是动词的直接宾语。",
+            "lines": [
+              "I hear music.",
+              "I listen to music."
+            ]
+          },
+          {
+            "id": "through",
+            "at": 23.452,
+            "caption": "第二句，音乐前面多了一个很轻的词。再听一遍。",
+            "lines": [
+              "I hear music.",
+              "I listen to music."
+            ]
+          },
+          {
+            "id": "repeat",
+            "at": 28.316,
+            "caption": "",
+            "lines": [
+              "I hear music.",
+              "I listen to music."
+            ]
+          },
+          {
+            "id": "preposition",
+            "at": 30.735,
+            "caption": "看这里。这个小词是介词。音乐跟它放在一起，作介词的宾语。",
+            "lines": [
+              "I hear music.",
+              "I listen to music."
+            ]
+          },
+          {
+            "id": "difference",
+            "at": 38.893,
+            "caption": "所以，光看中文都提到了音乐，还不够。要看英文里，是动词直接带出这个词，还是中间有介词。",
+            "lines": [
+              "I hear music.",
+              "I listen to music."
+            ]
+          },
+          {
+            "id": "new",
+            "at": 49.881,
+            "caption": "再听一句。试试用刚才的方法，看看这个动作和它的对象是怎么连起来的。",
+            "lines": [
+              "等公交车"
+            ]
+          },
+          {
+            "id": "bus",
+            "at": 56.507,
+            "caption": "",
+            "lines": [
+              "They wait for the bus."
+            ]
+          },
+          {
+            "id": "link",
+            "at": 58.771,
+            "caption": "他们在等公交车。表示公交车的这组词，作什么成分？",
+            "lines": [
+              "They wait for the bus."
+            ]
+          },
+          {
+            "id": "busWhy",
+            "at": 65.197,
+            "caption": "看，表示等待的动词后面，先接了一个介词。表示公交车的这组词跟在介词后面，作介词的宾语。",
+            "lines": [
+              "They wait for the bus."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "动词的宾语还是介词的宾语",
+            "review": 7.158,
+            "openAt": 58.771,
+            "at": 63.797,
+            "resume": 65.047
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.158,
+          9.182,
+          11.326,
+          13.598,
+          15.656,
+          23.452,
+          28.316,
+          30.735,
+          38.893,
+          49.881,
+          56.507,
+          58.771,
+          65.197
+        ]
+      },
+      {
+        "file": "/grammar/third/B04/chapter-5.mp3",
+        "seconds": 41.534,
+        "cues": [
+          {
+            "id": "recall",
+            "at": 0.75,
+            "caption": "再看开门这句。谁在开门，开的又是什么？在心里答一答。",
+            "lines": [
+              "Mia opens the door."
+            ]
+          },
+          {
+            "id": "verify",
+            "at": 9.288,
+            "caption": "米娅开门。门是打开的对象。圈直接宾语的时候，别忘了把那扇门这一整组圈起来。",
+            "lines": [
+              "Mia opens the door."
+            ]
+          },
+          {
+            "id": "which",
+            "at": 17.396,
+            "caption": "最后看这两句。哪一句里的音乐，是动词直接带出来的？",
+            "lines": [
+              "I hear music.",
+              "I listen to music."
+            ]
+          },
+          {
+            "id": "check",
+            "at": 25.102,
+            "caption": "第一句。第二句里，带出音乐的是介词。",
+            "lines": [
+              "I hear music.",
+              "I listen to music."
+            ]
+          },
+          {
+            "id": "rule",
+            "at": 30.236,
+            "caption": "下次找直接宾语，先读懂动词，再看它怎样带出对象。确定是直接带出来的，别忘了把整个名词短语找全。",
+            "lines": [
+              "I hear music.",
+              "I listen to music."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          9.288,
+          17.396,
+          25.102,
+          30.236
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/third/B04/explain-1.mp3",
+        "seconds": 13.87,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/third/B04/explain-2.mp3",
+        "seconds": 11.782,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.198
+          }
+        ]
+      },
+      {
+        "file": "/grammar/third/B04/explain-3.mp3",
+        "seconds": 16.486,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.878
+          }
+        ]
+      },
+      {
+        "file": "/grammar/third/B04/explain-4.mp3",
+        "seconds": 10.822,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.126
+          }
+        ]
+      },
+      {
+        "file": "/grammar/third/B04/explain-5.mp3",
+        "seconds": 18.982,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.358
+          }
+        ]
+      }
+    ]
+  },
+  "B05": {
+    "phases": [
+      "动作与状态的区别",
+      "系动词与表语的分工",
+      "表语的形式与范围",
+      "smell 和 taste 的两种用法",
+      "表语与直接宾语的区别"
+    ],
+    "checks": {
+      "1": {
+        "kind": "word",
+        "prompt": "请点一下，哪个词说出了教室的状态？",
+        "sentence": "The classroom is quiet.",
+        "selection": {},
+        "answer": "@3",
+        "gloss": "classroom 教室 · quiet 安静的",
+        "hint": "教室里是什么样的？找出表示这个特点的词。",
+        "wordHints": {
+          "@2": "你找到了连接两边的词。哪个词告诉你里面声音大不大？",
+          "@1": "教室是说的地方。再看哪个词说出了它的特点。"
+        }
+      },
+      "2": {
+        "kind": "span",
+        "prompt": "请圈出说明他身份的完整表语。",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "sentence": "Ben is a bus driver.",
+        "answer": "@2-4",
+        "gloss": "bus 公交车 · driver 司机",
+        "hint": "他是什么人？从表示一位的小词开始，读到职业说完。",
+        "wordHints": {
+          "@4": "哪种司机？把说明开什么车的词和前面的小词都带上。",
+          "@3-4": "职业找对了。左边还有个表示一位的小词。",
+          "@1-4": "开头多圈了系动词。只留下说明身份的那一组。",
+          "@2-3": "说的是车，还是开车的人？还要读到职业说完。"
+        }
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "请选出有系动词的那一句。",
+        "sentence": "The soup tastes great.\nMia tastes the soup.",
+        "pieces": [
+          "The soup tastes great.",
+          "Mia tastes the soup."
+        ],
+        "answer": "The soup tastes great.",
+        "gloss": "soup 汤 · great 很棒的 · taste 尝、尝起来",
+        "hint": "哪句在说汤本身的味道怎么样？",
+        "wordHints": {
+          "Mia tastes the soup.": "这句说米娅在尝什么。再找找哪句在介绍汤的味道。"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/third/B05/chapter-1.mp3",
+        "seconds": 46.355,
+        "cues": [
+          {
+            "id": "close",
+            "at": 1.35,
+            "caption": "还记得米娅推开那扇门吗？咱们把这一幕拍了下来。看，门怎么了？",
+            "lines": [
+              "The door opens."
+            ]
+          },
+          {
+            "id": "opens",
+            "at": 7.864,
+            "caption": "",
+            "lines": [
+              "The door opens."
+            ]
+          },
+          {
+            "id": "pause",
+            "at": 10.128,
+            "caption": "门开了。好，画面就停在这儿。",
+            "lines": [
+              "The door opens."
+            ]
+          },
+          {
+            "id": "now",
+            "at": 14.882,
+            "caption": "朋友正往这边赶，发来一条消息，问你门还开着吗？你可以这样回。",
+            "lines": [
+              "The door opens."
+            ]
+          },
+          {
+            "id": "state",
+            "at": 21.196,
+            "caption": "",
+            "lines": [
+              "The door opens.",
+              "The door is open."
+            ]
+          },
+          {
+            "id": "stateZh",
+            "at": 23.661,
+            "caption": "门开着。",
+            "lines": [
+              "The door opens.",
+              "The door is open."
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 25.697,
+            "caption": "上面这句，门从关着到打开，说的是发生了什么。下面这句，光看停住的画面就能说。它告诉你，门现在是什么状态。",
+            "lines": [
+              "The door opens.",
+              "The door is open."
+            ]
+          },
+          {
+            "id": "open",
+            "at": 37.991,
+            "caption": "再看这两个词。上面这个是动词，表示打开。下面这个是形容词，意思是开着的。",
+            "lines": [
+              "The door opens.",
+              "The door is open."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          7.864,
+          10.128,
+          14.882,
+          21.196,
+          23.661,
+          25.697,
+          37.991
+        ]
+      },
+      {
+        "file": "/grammar/third/B05/chapter-2.mp3",
+        "seconds": 52.091,
+        "cues": [
+          {
+            "id": "look",
+            "at": 0.75,
+            "caption": "咱们把说状态的这句留下来。开着的，形容的是什么呢？",
+            "lines": [
+              "The door is open."
+            ]
+          },
+          {
+            "id": "back",
+            "at": 7.756,
+            "caption": "是这扇门。后面的词，回过头来说明前面的主语。",
+            "lines": [
+              "The door is open."
+            ]
+          },
+          {
+            "id": "link",
+            "at": 14.09,
+            "caption": "那中间这个词呢？它把门和门的状态连在一起，叫系动词。",
+            "lines": [
+              "The door is open."
+            ]
+          },
+          {
+            "id": "describe",
+            "at": 20.736,
+            "caption": "后面这个形容词，说出了门的状态。它在句子里作表语。",
+            "lines": [
+              "The door is open."
+            ]
+          },
+          {
+            "id": "pattern",
+            "at": 27.142,
+            "caption": "顺着读下来，主语，系动词，表语。这就是主系表结构。",
+            "lines": [
+              "The door is open."
+            ]
+          },
+          {
+            "id": "inside",
+            "at": 34.296,
+            "caption": "走进教室，听听里面怎么样。",
+            "lines": [
+              "走进教室"
+            ]
+          },
+          {
+            "id": "quiet",
+            "at": 37.222,
+            "caption": "",
+            "lines": [
+              "The classroom is quiet."
+            ]
+          },
+          {
+            "id": "pick",
+            "at": 39.421,
+            "caption": "请点一下，哪个词说出了教室的状态？",
+            "lines": [
+              "The classroom is quiet."
+            ]
+          },
+          {
+            "id": "quietWhy",
+            "at": 44.167,
+            "caption": "教室里很安静。安静，说的就是教室的状态，所以这个词作表语。",
+            "lines": [
+              "The classroom is quiet."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "找出说明状态的词",
+            "review": 37.222,
+            "openAt": 39.421,
+            "at": 42.767,
+            "resume": 44.017
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.756,
+          14.09,
+          20.736,
+          27.142,
+          34.296,
+          37.222,
+          39.421,
+          44.167
+        ]
+      },
+      {
+        "file": "/grammar/third/B05/chapter-3.mp3",
+        "seconds": 62.058,
+        "cues": [
+          {
+            "id": "degree",
+            "at": 0.75,
+            "caption": "教室里静得连翻书声都听得见。想强调有多安静，可以这样说。",
+            "lines": [
+              "The classroom is quiet."
+            ]
+          },
+          {
+            "id": "very",
+            "at": 6.628,
+            "caption": "",
+            "lines": [
+              "The classroom is very quiet."
+            ]
+          },
+          {
+            "id": "more",
+            "at": 9.372,
+            "caption": "教室里非常安静。刚才加进来的这个词，表示程度。",
+            "lines": [
+              "The classroom is very quiet."
+            ]
+          },
+          {
+            "id": "range",
+            "at": 15.506,
+            "caption": "只圈安静，就漏掉了有多安静。要找完整的表语，得把非常安静这一整组留下。",
+            "lines": [
+              "The classroom is very quiet."
+            ]
+          },
+          {
+            "id": "who",
+            "at": 23.792,
+            "caption": "表语还能告诉我们一个人是谁。比如，给新同学介绍一下米娅。",
+            "lines": [
+              "介绍米娅"
+            ]
+          },
+          {
+            "id": "music",
+            "at": 29.48,
+            "caption": "",
+            "lines": [
+              "Mia is a music teacher."
+            ]
+          },
+          {
+            "id": "musicZh",
+            "at": 32.128,
+            "caption": "米娅是一位音乐老师。这里提到的老师，就是米娅本人。",
+            "lines": [
+              "Mia is a music teacher."
+            ]
+          },
+          {
+            "id": "identity",
+            "at": 38.122,
+            "caption": "一位音乐老师，这一整组名词短语，说明主语的身份，也能作表语。",
+            "lines": [
+              "Mia is a music teacher."
+            ]
+          },
+          {
+            "id": "work",
+            "at": 45.488,
+            "caption": "换你来介绍一下本的职业。",
+            "lines": [
+              "本的职业"
+            ]
+          },
+          {
+            "id": "ben",
+            "at": 48.006,
+            "caption": "",
+            "lines": [
+              "Ben is a bus driver."
+            ]
+          },
+          {
+            "id": "job",
+            "at": 50.51,
+            "caption": "请圈出说明他身份的完整表语。",
+            "lines": [
+              "Ben is a bus driver."
+            ]
+          },
+          {
+            "id": "jobWhy",
+            "at": 54.944,
+            "caption": "本是一位公交车司机。这三个词一起说明本的身份，合起来作表语。",
+            "lines": [
+              "Ben is a bus driver."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "圈出完整表语",
+            "review": 48.006,
+            "openAt": 50.51,
+            "at": 53.544,
+            "resume": 54.794
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.628,
+          9.372,
+          15.506,
+          23.792,
+          29.48,
+          32.128,
+          38.122,
+          45.488,
+          48.006,
+          50.51,
+          54.944
+        ]
+      },
+      {
+        "file": "/grammar/third/B05/chapter-4.mp3",
+        "seconds": 74.624,
+        "cues": [
+          {
+            "id": "kitchen",
+            "at": 0.75,
+            "caption": "吃午饭了。米娅面前有一碗刚端上来的汤。听听她做了什么。",
+            "lines": [
+              "一碗刚端上来的汤"
+            ]
+          },
+          {
+            "id": "smell",
+            "at": 6.824,
+            "caption": "",
+            "lines": [
+              "Mia smells the soup."
+            ]
+          },
+          {
+            "id": "smellZh",
+            "at": 9.232,
+            "caption": "米娅闻了闻汤。闻的是什么？汤。这里的汤是动作的对象，作直接宾语。",
+            "lines": [
+              "Mia smells the soup."
+            ]
+          },
+          {
+            "id": "change",
+            "at": 17.82,
+            "caption": "换个角度，说说这碗汤闻起来怎么样。",
+            "lines": [
+              "Mia smells the soup."
+            ]
+          },
+          {
+            "id": "good",
+            "at": 21.538,
+            "caption": "",
+            "lines": [
+              "Mia smells the soup.",
+              "The soup smells good."
+            ]
+          },
+          {
+            "id": "goodZh",
+            "at": 23.802,
+            "caption": "汤闻起来很香。这里说的香，形容的是什么呢？",
+            "lines": [
+              "Mia smells the soup.",
+              "The soup smells good."
+            ]
+          },
+          {
+            "id": "soup",
+            "at": 29.748,
+            "caption": "是汤的特点。这里，表示闻起来的这个词，把汤和它的特点连起来，作系动词。",
+            "lines": [
+              "Mia smells the soup.",
+              "The soup smells good."
+            ]
+          },
+          {
+            "id": "use",
+            "at": 38.074,
+            "caption": "你看，同一个词，上面表示闻一闻，后面接闻的对象。下面表示闻起来，后面接的是表语。",
+            "lines": [
+              "Mia smells the soup.",
+              "The soup smells good."
+            ]
+          },
+          {
+            "id": "try",
+            "at": 47.202,
+            "caption": "再尝尝看。留意下面两句里相同的那个词。它可以表示尝一尝，也可以表示尝起来。",
+            "lines": [
+              "尝一尝，还是尝起来？"
+            ]
+          },
+          {
+            "id": "great",
+            "at": 55.028,
+            "caption": "",
+            "lines": [
+              "The soup tastes great."
+            ]
+          },
+          {
+            "id": "tastes",
+            "at": 57.292,
+            "caption": "",
+            "lines": [
+              "The soup tastes great.",
+              "Mia tastes the soup."
+            ]
+          },
+          {
+            "id": "choose",
+            "at": 59.594,
+            "caption": "请选出有系动词的那一句。",
+            "lines": [
+              "The soup tastes great.",
+              "Mia tastes the soup."
+            ]
+          },
+          {
+            "id": "why",
+            "at": 63.38,
+            "caption": "第一句，汤尝起来味道很棒。说的是汤怎么样，这里用的是系动词。第二句，米娅尝了尝汤。汤是她尝的对象。",
+            "lines": [
+              "The soup tastes great.",
+              "Mia tastes the soup."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "辨认系动词的用法",
+            "review": 55.028,
+            "openAt": 59.594,
+            "at": 61.98,
+            "resume": 63.23
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.824,
+          9.232,
+          17.82,
+          21.538,
+          23.802,
+          29.748,
+          38.074,
+          47.202,
+          55.028,
+          57.292,
+          59.594,
+          63.38
+        ]
+      },
+      {
+        "file": "/grammar/third/B05/chapter-5.mp3",
+        "seconds": 44.748,
+        "cues": [
+          {
+            "id": "recall",
+            "at": 0.75,
+            "caption": "最后再听两句。两句都提到了一位老师。",
+            "lines": [
+              "说的是同一个人吗？"
+            ]
+          },
+          {
+            "id": "is",
+            "at": 4.876,
+            "caption": "",
+            "lines": [
+              "Mia is a teacher."
+            ]
+          },
+          {
+            "id": "meets",
+            "at": 7.524,
+            "caption": "",
+            "lines": [
+              "Mia is a teacher.",
+              "Mia meets a teacher."
+            ]
+          },
+          {
+            "id": "which",
+            "at": 9.804,
+            "caption": "哪一句说米娅自己就是老师？先在心里选一选。",
+            "lines": [
+              "Mia is a teacher.",
+              "Mia meets a teacher."
+            ]
+          },
+          {
+            "id": "same",
+            "at": 16.27,
+            "caption": "第一句，米娅是一位老师。老师就是她本人。说明主语身份的这组词，是表语。",
+            "lines": [
+              "Mia is a teacher.",
+              "Mia meets a teacher."
+            ]
+          },
+          {
+            "id": "other",
+            "at": 25.026,
+            "caption": "第二句，米娅遇到了一位老师。这次，老师是她遇见的人，作直接宾语。",
+            "lines": [
+              "Mia is a teacher.",
+              "Mia meets a teacher."
+            ]
+          },
+          {
+            "id": "rule",
+            "at": 32.804,
+            "caption": "下次读到动词后面的词，先看它跟谁有关系。是回头说明主语怎么样、是什么，还是说出了动词直接带的对象？",
+            "lines": [
+              "Mia is a teacher.",
+              "Mia meets a teacher."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          4.876,
+          7.524,
+          9.804,
+          16.27,
+          25.026,
+          32.804
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/third/B05/explain-1.mp3",
+        "seconds": 13.15,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/third/B05/explain-2.mp3",
+        "seconds": 12.43,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      },
+      {
+        "file": "/grammar/third/B05/explain-3.mp3",
+        "seconds": 13.294,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/third/B05/explain-4.mp3",
+        "seconds": 13.942,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.734
+          }
+        ]
+      },
+      {
+        "file": "/grammar/third/B05/explain-5.mp3",
+        "seconds": 10.75,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      }
+    ]
+  },
+  "B06": {
+    "phases": [
+      "直接宾语与间接宾语",
+      "两个宾语的完整范围",
+      "间接宾语表示受益人",
+      "双宾语与介词短语",
+      "双宾语的判断方法"
+    ],
+    "checks": {
+      "1": {
+        "kind": "span",
+        "prompt": "先圈出表示给谁看的那一组词。点开头，再点末尾。",
+        "sentence": "Ben shows the visitors a photo of the school.",
+        "selection": {},
+        "answer": "@2-3",
+        "rangeFeedback": "bounds",
+        "gloss": "show 展示 · visitor 参观者 · photo 照片",
+        "hint": "本是展示照片的人。谁能看到这张照片？",
+        "wordHints": {
+          "@3": "找对人了。把前面限定这个名词的词也带上。",
+          "@0": "本在展示照片。再想想，他给谁看？",
+          "@4-8": "这是展示的内容。先找看照片的人。"
+        }
+      },
+      "2": {
+        "kind": "span",
+        "prompt": "看照片的人找到了。接着，圈出他给大家看的全部内容。",
+        "sentence": "Ben shows the visitors a photo of the school.",
+        "selection": {
+          "retain": [
+            2,
+            3
+          ]
+        },
+        "answer": "@4-8",
+        "rangeFeedback": "bounds",
+        "gloss": "show 展示 · visitor 参观者 · photo 照片",
+        "hint": "把展示的东西读完整，还要说清照片上拍的是什么。",
+        "wordHints": {
+          "@4-5": "哪儿的照片？把后面说明照片内容的词也带上。",
+          "@5": "照片前面有个词，后面还交代了拍的是什么。",
+          "@6-8": "你找到了照片的内容。往前看，是一张什么？",
+          "@8": "学校是照片里的内容。本展示的是什么东西？"
+        }
+      },
+      "3": {
+        "kind": "word",
+        "prompt": "请点出表示为谁做的那个词。",
+        "sentence": "Dad makes me a sandwich.",
+        "selection": {},
+        "answer": "@2",
+        "gloss": "make 做 · sandwich 三明治",
+        "hint": "三明治是做给谁吃的？",
+        "wordHints": {
+          "@0": "爸爸是动手做的人。三明治是为谁做的？",
+          "@4": "这是做出来的东西。找找谁会吃到它。"
+        }
+      },
+      "4": {
+        "kind": "choice",
+        "prompt": "请选出用了双宾语的那一句。",
+        "sentence": "I give a pen to Leo.\nI give Leo a pen.",
+        "pieces": [
+          "I give a pen to Leo.",
+          "I give Leo a pen."
+        ],
+        "answer": "I give Leo a pen.",
+        "hint": "看看哪一句在动词后面直接说了给谁、给什么。",
+        "wordHints": {
+          "I give a pen to Leo.": "这句话也说得通。看一下，利奥前面是不是还有介词？"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/third/B06/chapter-1.mp3",
+        "seconds": 61.617,
+        "cues": [
+          {
+            "id": "welcome",
+            "at": 1.35,
+            "caption": "学校开放日，米娅在门口发地图。听听看，这张地图到了谁手上？",
+            "lines": [
+              "一张地图，交给谁？"
+            ]
+          },
+          {
+            "id": "map",
+            "at": 7.934,
+            "caption": "",
+            "lines": [
+              "Mia gives Ben a map."
+            ]
+          },
+          {
+            "id": "translate",
+            "at": 10.154,
+            "caption": "米娅给了本一张地图。我们先看，她递出去的是什么？",
+            "lines": [
+              "Mia gives Ben a map."
+            ]
+          },
+          {
+            "id": "what",
+            "at": 16.14,
+            "caption": "一张地图。表示给什么的这两个词，作直接宾语。",
+            "lines": [
+              "Mia gives Ben a map."
+            ]
+          },
+          {
+            "id": "who",
+            "at": 22.066,
+            "caption": "再看，是谁接过了地图？是本。这个名字告诉我们给谁，作间接宾语。",
+            "lines": [
+              "Mia gives Ben a map."
+            ]
+          },
+          {
+            "id": "two",
+            "at": 31.044,
+            "caption": "原来，一个动词可以直接带两个宾语。先说给谁，再说给什么。这就是双宾语。",
+            "lines": [
+              "Mia gives Ben a map."
+            ]
+          },
+          {
+            "id": "longer",
+            "at": 39.788,
+            "caption": "把人和东西都说得再具体一点。",
+            "lines": [
+              "两个宾语，都可以有好几个词"
+            ]
+          },
+          {
+            "id": "boy",
+            "at": 42.672,
+            "caption": "",
+            "lines": [
+              "Mia gives the new boy a city map."
+            ]
+          },
+          {
+            "id": "boyZh",
+            "at": 45.611,
+            "caption": "米娅给新来的男孩一张城市地图。",
+            "lines": [
+              "Mia gives the new boy a city map."
+            ]
+          },
+          {
+            "id": "person",
+            "at": 49.606,
+            "caption": "给谁？新来的男孩。这三个词要一起读。",
+            "lines": [
+              "Mia gives the new boy a city map."
+            ]
+          },
+          {
+            "id": "thing",
+            "at": 54.281,
+            "caption": "给什么？一张城市地图。后面这三个词，也是一整组。",
+            "lines": [
+              "Mia gives the new boy a city map."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          7.934,
+          10.154,
+          16.14,
+          22.066,
+          31.044,
+          39.788,
+          42.672,
+          45.611,
+          49.606,
+          54.281
+        ]
+      },
+      {
+        "file": "/grammar/third/B06/chapter-2.mp3",
+        "seconds": 51.034,
+        "cues": [
+          {
+            "id": "gallery",
+            "at": 0.75,
+            "caption": "到了展厅，本拿出一张照片。",
+            "lines": [
+              "一张照片"
+            ]
+          },
+          {
+            "id": "photo",
+            "at": 4.114,
+            "caption": "",
+            "lines": [
+              "Ben shows Mia a photo."
+            ]
+          },
+          {
+            "id": "photoZh",
+            "at": 6.762,
+            "caption": "本给米娅看一张照片。米娅看到了照片，可照片也许还在本的手里。",
+            "lines": [
+              "Ben shows Mia a photo."
+            ]
+          },
+          {
+            "id": "show",
+            "at": 13.066,
+            "caption": "这里还是两个宾语。先说给谁看，再说看的是什么。",
+            "lines": [
+              "Ben shows Mia a photo."
+            ]
+          },
+          {
+            "id": "try",
+            "at": 19.29,
+            "caption": "这回，来了一群参观者。请你把两个宾语分别找出来。",
+            "lines": [
+              "来了一群参观者"
+            ]
+          },
+          {
+            "id": "visitors",
+            "at": 25.104,
+            "caption": "",
+            "lines": [
+              "Ben shows the visitors a photo of the school."
+            ]
+          },
+          {
+            "id": "people",
+            "at": 29.048,
+            "caption": "先圈出表示给谁看的那一组词。点开头，再点末尾。",
+            "lines": [
+              "Ben shows the visitors a photo of the school."
+            ]
+          },
+          {
+            "id": "picture",
+            "at": 35.714,
+            "caption": "看照片的人找到了。接着，圈出他给大家看的全部内容。",
+            "lines": [
+              "Ben shows the visitors a photo of the school."
+            ]
+          },
+          {
+            "id": "whole",
+            "at": 42.308,
+            "caption": "本给参观者看了一张学校的照片。照片后面这几个词，说明拍的是哪儿，也要算在直接宾语里。",
+            "lines": [
+              "Ben shows the visitors a photo of the school."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "圈出给谁看",
+            "continues": true,
+            "review": 25.104,
+            "openAt": 29.048,
+            "at": 34.314,
+            "resume": 35.714
+          },
+          {
+            "step": 2,
+            "label": "圈出展示的内容",
+            "review": 25.104,
+            "openAt": 35.714,
+            "at": 40.908,
+            "resume": 42.158
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          4.114,
+          6.762,
+          13.066,
+          19.29,
+          25.104,
+          29.048,
+          35.714,
+          42.308
+        ]
+      },
+      {
+        "file": "/grammar/third/B06/chapter-3.mp3",
+        "seconds": 42.078,
+        "cues": [
+          {
+            "id": "birthday",
+            "at": 0.75,
+            "caption": "米娅过生日，朋友们在厨房里忙了半天。",
+            "lines": [
+              "米娅的生日"
+            ]
+          },
+          {
+            "id": "cake",
+            "at": 4.518,
+            "caption": "",
+            "lines": [
+              "They make Mia a cake."
+            ]
+          },
+          {
+            "id": "cakeZh",
+            "at": 6.966,
+            "caption": "他们给米娅做了个蛋糕。做出来的是蛋糕，这是直接宾语。",
+            "lines": [
+              "They make Mia a cake."
+            ]
+          },
+          {
+            "id": "benefit",
+            "at": 12.594,
+            "caption": "蛋糕还在厨房里。就算米娅还没拿到，我们也知道，朋友们是为她做的。",
+            "lines": [
+              "They make Mia a cake."
+            ]
+          },
+          {
+            "id": "beneficiary",
+            "at": 19.17,
+            "caption": "这里，米娅是间接宾语，说的是谁从这件事里受益。",
+            "lines": [
+              "They make Mia a cake."
+            ]
+          },
+          {
+            "id": "dad",
+            "at": 25.126,
+            "caption": "换到我家，听听爸爸在做什么。",
+            "lines": [
+              "在我家"
+            ]
+          },
+          {
+            "id": "sandwich",
+            "at": 28.77,
+            "caption": "",
+            "lines": [
+              "Dad makes me a sandwich."
+            ]
+          },
+          {
+            "id": "pick",
+            "at": 31.346,
+            "caption": "请点出表示为谁做的那个词。",
+            "lines": [
+              "Dad makes me a sandwich."
+            ]
+          },
+          {
+            "id": "dadZh",
+            "at": 35.54,
+            "caption": "爸爸给我做了个三明治。先说为我做，再说做了个三明治。",
+            "lines": [
+              "Dad makes me a sandwich."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "找出受益人",
+            "review": 28.77,
+            "openAt": 31.346,
+            "at": 34.14,
+            "resume": 35.39
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          4.518,
+          6.966,
+          12.594,
+          19.17,
+          25.126,
+          28.77,
+          31.346,
+          35.54
+        ]
+      },
+      {
+        "file": "/grammar/third/B06/chapter-4.mp3",
+        "seconds": 74.211,
+        "cues": [
+          {
+            "id": "return",
+            "at": 0.75,
+            "caption": "还记得米娅给本的那张地图吗？换个顺序，也能说同一件事。",
+            "lines": [
+              "Mia gives Ben a map."
+            ]
+          },
+          {
+            "id": "move",
+            "at": 6.878,
+            "caption": "先说一张地图。再说给谁，这时，人名前面要多一个介词。",
+            "lines": [
+              "Mia gives Ben a map.",
+              "Mia gives a map to Ben."
+            ]
+          },
+          {
+            "id": "to",
+            "at": 13.614,
+            "caption": "",
+            "lines": [
+              "Mia gives Ben a map.",
+              "Mia gives a map to Ben."
+            ]
+          },
+          {
+            "id": "toZh",
+            "at": 16.118,
+            "caption": "米娅给本一张地图。下面这句里，地图还是直接宾语。本跟前面的介词连起来，组成介词短语，说明给谁。",
+            "lines": [
+              "Mia gives Ben a map.",
+              "Mia gives a map to Ben."
+            ]
+          },
+          {
+            "id": "bake",
+            "at": 27.332,
+            "caption": "再看做蛋糕。先说做了什么，后面怎么说为谁做呢？",
+            "lines": [
+              "They make Mia a cake."
+            ]
+          },
+          {
+            "id": "for",
+            "at": 33.09,
+            "caption": "",
+            "lines": [
+              "They make Mia a cake.",
+              "They make a cake for Mia."
+            ]
+          },
+          {
+            "id": "forZh",
+            "at": 35.498,
+            "caption": "他们给米娅做了个蛋糕。看，换到这个动词，表示为谁做，用的介词也换了。",
+            "lines": [
+              "They make Mia a cake.",
+              "They make a cake for Mia."
+            ]
+          },
+          {
+            "id": "limit",
+            "at": 43.342,
+            "caption": "这两种顺序，刚才的例子都能用。碰到新动词，要看它自己的搭配。",
+            "lines": [
+              "They make Mia a cake.",
+              "They make a cake for Mia."
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 50.618,
+            "caption": "听两种说法，意思一样。",
+            "lines": [
+              "我给利奥一支笔"
+            ]
+          },
+          {
+            "id": "penTo",
+            "at": 53.436,
+            "caption": "",
+            "lines": [
+              "I give a pen to Leo."
+            ]
+          },
+          {
+            "id": "pen",
+            "at": 55.923,
+            "caption": "",
+            "lines": [
+              "I give a pen to Leo.",
+              "I give Leo a pen."
+            ]
+          },
+          {
+            "id": "choose",
+            "at": 58.407,
+            "caption": "请选出用了双宾语的那一句。",
+            "lines": [
+              "I give a pen to Leo.",
+              "I give Leo a pen."
+            ]
+          },
+          {
+            "id": "explain",
+            "at": 62.673,
+            "caption": "第二句，先说给利奥，再说给一支笔。两个宾语都直接跟着动词。第一句也对，给谁用的是介词短语。",
+            "lines": [
+              "I give a pen to Leo.",
+              "I give Leo a pen."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 4,
+            "label": "辨认双宾语",
+            "review": 53.436,
+            "openAt": 58.407,
+            "at": 61.273,
+            "resume": 62.523
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.878,
+          13.614,
+          16.118,
+          27.332,
+          33.09,
+          35.498,
+          43.342,
+          50.618,
+          53.436,
+          55.923,
+          58.407,
+          62.673
+        ]
+      },
+      {
+        "file": "/grammar/third/B06/chapter-5.mp3",
+        "seconds": 36.208,
+        "cues": [
+          {
+            "id": "recall",
+            "at": 0.75,
+            "caption": "再看两句，先在心里想。动词后面的第一组，分别说的是谁？",
+            "lines": [
+              "Ben shows Mia a photo.",
+              "They make Mia a cake."
+            ]
+          },
+          {
+            "id": "people",
+            "at": 9.954,
+            "caption": "第一句，米娅是看照片的人。第二句，蛋糕是为米娅做的。两句话里的米娅，都作间接宾语。",
+            "lines": [
+              "Ben shows Mia a photo.",
+              "They make Mia a cake."
+            ]
+          },
+          {
+            "id": "things",
+            "at": 18.972,
+            "caption": "再往后，看的照片、做的蛋糕，是直接宾语。",
+            "lines": [
+              "Ben shows Mia a photo.",
+              "They make Mia a cake."
+            ]
+          },
+          {
+            "id": "rule",
+            "at": 24.23,
+            "caption": "以后读到这样的句子，试着问，给谁，或者为谁？给的、做的又是什么？如果人名前面有介词，就把它们放在一起读。",
+            "lines": [
+              "Ben shows Mia a photo.",
+              "They make Mia a cake."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          9.954,
+          18.972,
+          24.23
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/third/B06/explain-1.mp3",
+        "seconds": 11.279,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.583
+          }
+        ]
+      },
+      {
+        "file": "/grammar/third/B06/explain-2.mp3",
+        "seconds": 14.254,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.398
+          }
+        ]
+      },
+      {
+        "file": "/grammar/third/B06/explain-3.mp3",
+        "seconds": 10.246,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.398
+          }
+        ]
+      },
+      {
+        "file": "/grammar/third/B06/explain-4.mp3",
+        "seconds": 14.565,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.877
+          }
+        ]
+      },
+      {
+        "file": "/grammar/third/B06/explain-5.mp3",
+        "seconds": 14.554,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.498
+          }
+        ]
+      }
+    ]
+  },
+  "B07": {
+    "phases": [
+      "宾语与宾语补足语",
+      "表语与宾补描述的对象",
+      "名词和名词短语作宾补",
+      "宾补与第二个宾语的区别"
+    ],
+    "checks": {
+      "1": {
+        "kind": "word",
+        "prompt": "请点出感到开心的人。",
+        "sentence": "Sam makes Lily happy.",
+        "selection": {},
+        "answer": "@2",
+        "gloss": "make 使、让 · happy 开心的",
+        "hint": "把这句话读成，谁让谁开心？",
+        "wordHints": {
+          "@0": "山姆带来了好心情。谁有了这样的感受？",
+          "@3": "你找到了心情。再找有这种心情的人。"
+        }
+      },
+      "2": {
+        "kind": "word",
+        "prompt": "门要保持什么状态？请点出宾补。",
+        "sentence": "We keep the door open.",
+        "selection": {},
+        "answer": "@4",
+        "gloss": "keep 保持 · open 开着的",
+        "hint": "我们想让门一直怎么样？",
+        "wordHints": {
+          "@3": "这是被描述的东西。它要保持什么样？",
+          "@1": "这个词表示保持。还缺一个词说明保持什么状态。"
+        }
+      },
+      "3": {
+        "kind": "span",
+        "prompt": "请圈出给萨姆的称呼，选完整的宾补。",
+        "sentence": "We call Sam a real hero.",
+        "selection": {},
+        "answer": "@3-5",
+        "rangeFeedback": "bounds",
+        "gloss": "call 称呼 · real 真正的 · hero 英雄",
+        "hint": "萨姆是被称呼的人。我们称他为什么？",
+        "wordHints": {
+          "@5": "英雄前面还有两个词，也属于这个称呼。",
+          "@4-5": "把最前面的冠词也带上。",
+          "@2-5": "萨姆是被描述的人。从称呼开始圈。",
+          "@2": "你找到了宾语。再看看给他的称呼。"
+        }
+      },
+      "4": {
+        "kind": "choice",
+        "prompt": "哪一句最后的名词指的还是米娅本人？请选择。",
+        "sentence": "They make Mia a cake.\nThey make Mia captain.",
+        "pieces": [
+          "They make Mia a cake.",
+          "They make Mia captain."
+        ],
+        "answer": "They make Mia captain.",
+        "gloss": "cake 蛋糕 · captain 队长",
+        "hint": "哪一个名词能说出米娅的身份？",
+        "wordHints": {
+          "They make Mia a cake.": "蛋糕是给她做的东西。想想哪个词可以用来称呼她。"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/third/B07/chapter-1.mp3",
+        "seconds": 76.189,
+        "cues": [
+          {
+            "id": "gift",
+            "at": 1.35,
+            "caption": "还记得米娅的生日吗？朋友们给她准备了一个惊喜。",
+            "lines": [
+              "生日的惊喜"
+            ]
+          },
+          {
+            "id": "cake",
+            "at": 6.374,
+            "caption": "",
+            "lines": [
+              "They make Mia a cake."
+            ]
+          },
+          {
+            "id": "two",
+            "at": 8.822,
+            "caption": "他们给米娅做了个蛋糕。米娅这个名字告诉我们为谁做，后面说的是做了什么。这里有两个宾语。",
+            "lines": [
+              "They make Mia a cake."
+            ]
+          },
+          {
+            "id": "listen",
+            "at": 18.466,
+            "caption": "现在只换掉最后一部分，听听意思有什么变化。",
+            "lines": [
+              "They make Mia a cake."
+            ]
+          },
+          {
+            "id": "happy",
+            "at": 23.52,
+            "caption": "",
+            "lines": [
+              "They make Mia a cake.",
+              "They make Mia happy."
+            ]
+          },
+          {
+            "id": "happyZh",
+            "at": 26.024,
+            "caption": "他们让米娅很开心。开心的是谁呢？",
+            "lines": [
+              "They make Mia a cake.",
+              "They make Mia happy."
+            ]
+          },
+          {
+            "id": "back",
+            "at": 30.838,
+            "caption": "是米娅。最后这个词说的是米娅的心情。",
+            "lines": [
+              "They make Mia a cake.",
+              "They make Mia happy."
+            ]
+          },
+          {
+            "id": "object",
+            "at": 35.924,
+            "caption": "这时候，动词表示让谁怎么样。米娅是宾语。",
+            "lines": [
+              "They make Mia a cake.",
+              "They make Mia happy."
+            ]
+          },
+          {
+            "id": "name",
+            "at": 41.722,
+            "caption": "后面这个词补充说明宾语的状态，叫宾语补足语。我们也常把它叫作宾补。",
+            "lines": [
+              "They make Mia a cake.",
+              "They make Mia happy."
+            ]
+          },
+          {
+            "id": "contrast",
+            "at": 50.066,
+            "caption": "看，上面是给她做了一样东西。下面是让她有了这样的感受。",
+            "lines": [
+              "They make Mia a cake.",
+              "They make Mia happy."
+            ]
+          },
+          {
+            "id": "friends",
+            "at": 56.502,
+            "caption": "聚会上还有两位朋友，山姆和莉莉。听听这句话。",
+            "lines": [
+              "山姆和莉莉"
+            ]
+          },
+          {
+            "id": "friendsRead",
+            "at": 61.93,
+            "caption": "",
+            "lines": [
+              "Sam makes Lily happy."
+            ]
+          },
+          {
+            "id": "feel",
+            "at": 64.397,
+            "caption": "请点出感到开心的人。",
+            "lines": [
+              "Sam makes Lily happy."
+            ]
+          },
+          {
+            "id": "why",
+            "at": 68.183,
+            "caption": "山姆让莉莉很开心。莉莉是宾语，开心说明莉莉的感受，作宾补。",
+            "lines": [
+              "Sam makes Lily happy."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "找到被描述的人",
+            "review": 56.502,
+            "openAt": 64.397,
+            "at": 66.783,
+            "resume": 68.033
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          6.374,
+          8.822,
+          18.466,
+          23.52,
+          26.024,
+          30.838,
+          35.924,
+          41.722,
+          50.066,
+          56.502,
+          61.93,
+          64.397,
+          68.183
+        ]
+      },
+      {
+        "file": "/grammar/third/B07/chapter-2.mp3",
+        "seconds": 66.045,
+        "cues": [
+          {
+            "id": "park",
+            "at": 0.75,
+            "caption": "来看看公园里的这张长椅。",
+            "lines": [
+              "长椅的颜色"
+            ]
+          },
+          {
+            "id": "bench",
+            "at": 3.608,
+            "caption": "",
+            "lines": [
+              "The bench is blue."
+            ]
+          },
+          {
+            "id": "subject",
+            "at": 5.885,
+            "caption": "长椅是蓝色的。这里，长椅是主语。蓝色描述主语，作表语。",
+            "lines": [
+              "The bench is blue."
+            ]
+          },
+          {
+            "id": "earlier",
+            "at": 13.353,
+            "caption": "要是把时间往回拨，讲讲我们是怎么给它上色的呢？",
+            "lines": [
+              "The bench is blue."
+            ]
+          },
+          {
+            "id": "paint",
+            "at": 18.137,
+            "caption": "",
+            "lines": [
+              "The bench is blue.",
+              "We paint the bench blue."
+            ]
+          },
+          {
+            "id": "paintZh",
+            "at": 20.641,
+            "caption": "我们把长椅刷成了蓝色。蓝色说的，还是这张长椅。",
+            "lines": [
+              "The bench is blue.",
+              "We paint the bench blue."
+            ]
+          },
+          {
+            "id": "result",
+            "at": 26.425,
+            "caption": "可在下面这句里，动手的是我们。长椅是刷的对象，作宾语。蓝色说的是它刷完以后的样子，作宾补。",
+            "lines": [
+              "The bench is blue.",
+              "We paint the bench blue."
+            ]
+          },
+          {
+            "id": "test",
+            "at": 37.323,
+            "caption": "所以，先看这个词描述谁。再回到原句里，看被描述的这一组，是主语，还是宾语。",
+            "lines": [
+              "The bench is blue.",
+              "We paint the bench blue."
+            ]
+          },
+          {
+            "id": "keep",
+            "at": 46.919,
+            "caption": "有时候，我们想让一样东西保持原来的状态。",
+            "lines": [
+              "保持原来的状态"
+            ]
+          },
+          {
+            "id": "door",
+            "at": 50.983,
+            "caption": "",
+            "lines": [
+              "We keep the door open."
+            ]
+          },
+          {
+            "id": "state",
+            "at": 53.487,
+            "caption": "门要保持什么状态？请点出宾补。",
+            "lines": [
+              "We keep the door open."
+            ]
+          },
+          {
+            "id": "doorZh",
+            "at": 58.161,
+            "caption": "我们让门一直开着。开着，是门要保持的状态，也能用宾补来说明。",
+            "lines": [
+              "We keep the door open."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "找出表示状态的宾补",
+            "review": 50.983,
+            "openAt": 53.487,
+            "at": 56.761,
+            "resume": 58.011
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          3.608,
+          5.885,
+          13.353,
+          18.137,
+          20.641,
+          26.425,
+          37.323,
+          46.919,
+          50.983,
+          53.487,
+          58.161
+        ]
+      },
+      {
+        "file": "/grammar/third/B07/chapter-3.mp3",
+        "seconds": 67.396,
+        "cues": [
+          {
+            "id": "team",
+            "at": 0.75,
+            "caption": "球场上，队员们正在选队长。听听谁当上了队长。",
+            "lines": [
+              "选队长"
+            ]
+          },
+          {
+            "id": "captain",
+            "at": 6.606,
+            "caption": "",
+            "lines": [
+              "They make Mia captain."
+            ]
+          },
+          {
+            "id": "captainZh",
+            "at": 9.298,
+            "caption": "他们让米娅当队长。想一想，米娅和队长，说的是两个人吗？",
+            "lines": [
+              "They make Mia captain."
+            ]
+          },
+          {
+            "id": "same",
+            "at": 17.244,
+            "caption": "队长就是米娅。这个名词说出了她的新身份，也能作宾补。",
+            "lines": [
+              "They make Mia captain."
+            ]
+          },
+          {
+            "id": "game",
+            "at": 24.012,
+            "caption": "比赛最后一分钟，米娅进了关键的一球。听听大家怎么称呼她。",
+            "lines": [
+              "最后一分钟"
+            ]
+          },
+          {
+            "id": "hero",
+            "at": 30.668,
+            "caption": "",
+            "lines": [
+              "They call Mia a hero."
+            ]
+          },
+          {
+            "id": "heroZh",
+            "at": 33.076,
+            "caption": "他们称米娅为英雄。这里的动词是称呼的意思。英雄，指的还是米娅。",
+            "lines": [
+              "They call Mia a hero."
+            ]
+          },
+          {
+            "id": "group",
+            "at": 41.332,
+            "caption": "如果称呼有好几个词，就把它们看成一整组。",
+            "lines": [
+              "They call Mia a hero."
+            ]
+          },
+          {
+            "id": "turn",
+            "at": 46.388,
+            "caption": "再看看我们怎么称呼萨姆。",
+            "lines": [
+              "萨姆的称呼"
+            ]
+          },
+          {
+            "id": "sam",
+            "at": 49.366,
+            "caption": "",
+            "lines": [
+              "We call Sam a real hero."
+            ]
+          },
+          {
+            "id": "title",
+            "at": 52.422,
+            "caption": "请圈出给萨姆的称呼，选完整的宾补。",
+            "lines": [
+              "We call Sam a real hero."
+            ]
+          },
+          {
+            "id": "samZh",
+            "at": 57.72,
+            "caption": "我们称萨姆为真正的英雄。最后三个词合在一起，说明我们眼中的萨姆是什么样的人。",
+            "lines": [
+              "We call Sam a real hero."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "圈全表示称呼的宾补",
+            "review": 49.366,
+            "openAt": 52.422,
+            "at": 56.32,
+            "resume": 57.57
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.606,
+          9.298,
+          17.244,
+          24.012,
+          30.668,
+          33.076,
+          41.332,
+          46.388,
+          49.366,
+          52.422,
+          57.72
+        ]
+      },
+      {
+        "file": "/grammar/third/B07/chapter-4.mp3",
+        "seconds": 44.71,
+        "cues": [
+          {
+            "id": "both",
+            "at": 0.75,
+            "caption": "把刚才的两件事放在一起。这两句的开头完全一样，最后也都有名词。",
+            "lines": [
+              "同一个动词，两种关系"
+            ]
+          },
+          {
+            "id": "bake",
+            "at": 7.556,
+            "caption": "",
+            "lines": [
+              "They make Mia a cake."
+            ]
+          },
+          {
+            "id": "lead",
+            "at": 10.004,
+            "caption": "",
+            "lines": [
+              "They make Mia a cake.",
+              "They make Mia captain."
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 12.696,
+            "caption": "哪一句最后的名词指的还是米娅本人？请选择。",
+            "lines": [
+              "They make Mia a cake.",
+              "They make Mia captain."
+            ]
+          },
+          {
+            "id": "object",
+            "at": 18.402,
+            "caption": "第一句，蛋糕是为她做的另一件东西。米娅和蛋糕，分别作两个宾语。",
+            "lines": [
+              "They make Mia a cake.",
+              "They make Mia captain."
+            ]
+          },
+          {
+            "id": "role",
+            "at": 25.718,
+            "caption": "第二句，队长就是她担任的角色。这个名词补充说明米娅的身份，作宾补。",
+            "lines": [
+              "They make Mia a cake.",
+              "They make Mia captain."
+            ]
+          },
+          {
+            "id": "rule",
+            "at": 34.406,
+            "caption": "以后遇到新句，先找到宾语。再往后看，是另外一样东西，还是在说这个宾语怎么样、是什么身份？",
+            "lines": [
+              "They make Mia a cake.",
+              "They make Mia captain."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 4,
+            "label": "分清身份和事物",
+            "review": 7.556,
+            "openAt": 12.696,
+            "at": 17.002,
+            "resume": 18.252
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.556,
+          10.004,
+          12.696,
+          18.402,
+          25.718,
+          34.406
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/third/B07/explain-1.mp3",
+        "seconds": 12.838,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/third/B07/explain-2.mp3",
+        "seconds": 16.03,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.494
+          }
+        ]
+      },
+      {
+        "file": "/grammar/third/B07/explain-3.mp3",
+        "seconds": 11.548,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.612
+          }
+        ]
+      },
+      {
+        "file": "/grammar/third/B07/explain-4.mp3",
+        "seconds": 12.526,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.278
+          }
+        ]
+      },
+      {
+        "file": "/grammar/third/B07/explain-5.mp3",
+        "seconds": 17.542,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.214
+          }
+        ]
+      }
+    ]
+  },
+  "B08": {
+    "phases": [
+      "必需成分与附加语",
+      "放置动作的去处",
+      "句子完整与信息够用",
+      "从动词的用法判断"
+    ],
+    "checks": {
+      "1": {
+        "kind": "span",
+        "prompt": "哪一部分交代了箱子的去处？请圈出完整的一组词。",
+        "sentence": "In the classroom, Ben places a box by the window.",
+        "selection": {
+          "wrapBefore": 3
+        },
+        "answer": "@7-9",
+        "rangeFeedback": "bounds",
+        "gloss": "classroom 教室 · place 放置 · box 箱子 · window 窗户",
+        "hint": "跟着箱子找，它最后靠近什么？",
+        "wordHints": {
+          "@0-2": "这是事情发生的房间。箱子最后放在房间的哪里？",
+          "@9": "窗户找到了。还有哪个词表示箱子和窗户的位置关系？",
+          "@8-9": "就在这扇窗的什么位置？把表示位置关系的词也带上。",
+          "@5-6": "这是被放的东西。顺着往下找，放到哪儿了？"
+        }
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "对玩耍这个动作来说，句子里的地点起什么作用？",
+        "sentence": "The children play in the park.",
+        "pieces": [
+          "补充玩的地点",
+          "交代动作本身要求的去处"
+        ],
+        "answer": "补充玩的地点",
+        "gloss": "play 玩 · park 公园",
+        "hint": "想一想，玩这个动作需要把什么东西放到某处吗？",
+        "wordHints": {
+          "交代动作本身要求的去处": "你想知道地点，和「玩」这个动作本身需要地点，是两回事。只说孩子们在玩，动作说清了吗？"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/third/B08/chapter-1.mp3",
+        "seconds": 64.913,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "米娅每天都在门边等校车。她的书包也在那儿。听听这两句里，门边这个地方，分别跟什么动作有关。",
+            "lines": [
+              "同一扇门边"
+            ]
+          },
+          {
+            "id": "wait",
+            "at": 10.198,
+            "caption": "",
+            "lines": [
+              "Mia waits by the door."
+            ]
+          },
+          {
+            "id": "waitZh",
+            "at": 13.014,
+            "caption": "米娅在门边等。先看这个动作，等。",
+            "lines": [
+              "Mia waits by the door."
+            ]
+          },
+          {
+            "id": "alone",
+            "at": 16.938,
+            "caption": "只说米娅在等，我们就知道她在做什么了。",
+            "lines": [
+              "Mia waits by the door."
+            ]
+          },
+          {
+            "id": "extra",
+            "at": 21.396,
+            "caption": "加上门边，就知道她在哪儿等了。像这样补充说明地点的一组词，叫作附加语。",
+            "lines": [
+              "Mia waits by the door."
+            ]
+          },
+          {
+            "id": "bag",
+            "at": 29.634,
+            "caption": "再看看她的书包。",
+            "lines": [
+              "Mia waits by the door."
+            ]
+          },
+          {
+            "id": "put",
+            "at": 31.828,
+            "caption": "",
+            "lines": [
+              "Mia waits by the door.",
+              "Mia puts her bag by the door."
+            ]
+          },
+          {
+            "id": "putZh",
+            "at": 34.759,
+            "caption": "米娅把书包放在门边。",
+            "lines": [
+              "Mia waits by the door.",
+              "Mia puts her bag by the door."
+            ]
+          },
+          {
+            "id": "action",
+            "at": 37.603,
+            "caption": "这次，动作换成了放。米娅放下的是什么呢？她的书包。",
+            "lines": [
+              "Mia waits by the door.",
+              "Mia puts her bag by the door."
+            ]
+          },
+          {
+            "id": "where",
+            "at": 44.439,
+            "caption": "放到哪儿？门边。",
+            "lines": [
+              "Mia waits by the door.",
+              "Mia puts her bag by the door."
+            ]
+          },
+          {
+            "id": "need",
+            "at": 47.655,
+            "caption": "在这里，要把放这个动作说完整，通常得交代东西放到哪儿。表示去处的这组词，就是这个用法里的必需成分。",
+            "lines": [
+              "Mia waits by the door.",
+              "Mia puts her bag by the door."
+            ]
+          },
+          {
+            "id": "two",
+            "at": 58.409,
+            "caption": "地点一模一样。上面补充在哪儿等，下面交代书包放到了哪儿。",
+            "lines": [
+              "Mia waits by the door.",
+              "Mia puts her bag by the door."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          10.198,
+          13.014,
+          16.938,
+          21.396,
+          29.634,
+          31.828,
+          34.759,
+          37.603,
+          44.439,
+          47.655,
+          58.409
+        ]
+      },
+      {
+        "file": "/grammar/third/B08/chapter-2.mp3",
+        "seconds": 67.993,
+        "cues": [
+          {
+            "id": "kitchen",
+            "at": 0.75,
+            "caption": "换个场景。这一次，句子里有两处地点。",
+            "lines": [
+              "两处地点"
+            ]
+          },
+          {
+            "id": "cup",
+            "at": 5.278,
+            "caption": "",
+            "lines": [
+              "In the kitchen, Mia puts a cup on the shelf."
+            ]
+          },
+          {
+            "id": "cupZh",
+            "at": 8.814,
+            "caption": "在厨房里，米娅把杯子放到架子上。",
+            "lines": [
+              "In the kitchen, Mia puts a cup on the shelf."
+            ]
+          },
+          {
+            "id": "scene",
+            "at": 12.862,
+            "caption": "厨房告诉我们，这件事发生在哪儿。",
+            "lines": [
+              "In the kitchen, Mia puts a cup on the shelf."
+            ]
+          },
+          {
+            "id": "shelf",
+            "at": 16.93,
+            "caption": "那杯子最后放到哪儿了？架子上。说清杯子的去处，这个动作才讲完整了。",
+            "lines": [
+              "In the kitchen, Mia puts a cup on the shelf."
+            ]
+          },
+          {
+            "id": "another",
+            "at": 25.266,
+            "caption": "英语里，还有一个动词也能表示放置。",
+            "lines": [
+              "另一种说法"
+            ]
+          },
+          {
+            "id": "card",
+            "at": 28.43,
+            "caption": "",
+            "lines": [
+              "Mia places a card on the table."
+            ]
+          },
+          {
+            "id": "cardZh",
+            "at": 31.631,
+            "caption": "米娅把一张卡片放在桌子上。这个动词在这里也表示放。",
+            "lines": [
+              "Mia places a card on the table."
+            ]
+          },
+          {
+            "id": "follow",
+            "at": 37.697,
+            "caption": "先找到被放的东西，卡片。再跟着它找去处，桌子上。",
+            "lines": [
+              "Mia places a card on the table."
+            ]
+          },
+          {
+            "id": "turn",
+            "at": 43.941,
+            "caption": "试试下面这句。",
+            "lines": [
+              "换到教室里"
+            ]
+          },
+          {
+            "id": "box",
+            "at": 45.989,
+            "caption": "",
+            "lines": [
+              "In the classroom, Ben places a box by the window."
+            ]
+          },
+          {
+            "id": "pick",
+            "at": 50.005,
+            "caption": "哪一部分交代了箱子的去处？请圈出完整的一组词。",
+            "lines": [
+              "In the classroom, Ben places a box by the window."
+            ]
+          },
+          {
+            "id": "boxZh",
+            "at": 56.599,
+            "caption": "在教室里，本把一个箱子放在窗边。窗边交代了箱子的去处。",
+            "lines": [
+              "In the classroom, Ben places a box by the window."
+            ]
+          },
+          {
+            "id": "outside",
+            "at": 63.197,
+            "caption": "再回头看开头的教室，那是整个场景。",
+            "lines": [
+              "In the classroom, Ben places a box by the window."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "圈出箱子的去处",
+            "review": 37.697,
+            "openAt": 50.005,
+            "at": 55.199,
+            "resume": 56.449
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.278,
+          8.814,
+          12.862,
+          16.93,
+          25.266,
+          28.43,
+          31.631,
+          37.697,
+          43.941,
+          45.989,
+          50.005,
+          56.599,
+          63.197
+        ]
+      },
+      {
+        "file": "/grammar/third/B08/chapter-3.mp3",
+        "seconds": 56.84,
+        "cues": [
+          {
+            "id": "meet",
+            "at": 0.75,
+            "caption": "朋友来接你，问你在哪儿等。要是你只说，我在等，他能找到你吗？",
+            "lines": [
+              "你在哪儿等？"
+            ]
+          },
+          {
+            "id": "answer",
+            "at": 8.894,
+            "caption": "听听你可以怎么回答。",
+            "lines": [
+              "你在哪儿等？"
+            ]
+          },
+          {
+            "id": "gate",
+            "at": 11.528,
+            "caption": "",
+            "lines": [
+              "I'm waiting by the gate."
+            ]
+          },
+          {
+            "id": "gateZh",
+            "at": 13.936,
+            "caption": "我在大门边等。",
+            "lines": [
+              "I'm waiting by the gate."
+            ]
+          },
+          {
+            "id": "alone",
+            "at": 16.06,
+            "caption": "单说我在等，句子已经完整了。",
+            "lines": [
+              "I'm waiting by the gate."
+            ]
+          },
+          {
+            "id": "detail",
+            "at": 19.904,
+            "caption": "可朋友正想知道地点。你得告诉他，在大门边，他才知道去哪儿接你。",
+            "lines": [
+              "I'm waiting by the gate."
+            ]
+          },
+          {
+            "id": "enough",
+            "at": 26.82,
+            "caption": "所以，附加语在交流里，也可能是最重要的那条线索。",
+            "lines": [
+              "I'm waiting by the gate."
+            ]
+          },
+          {
+            "id": "kids",
+            "at": 33.096,
+            "caption": "现在，你想知道孩子们在哪儿玩。",
+            "lines": [
+              "孩子们在哪儿玩？"
+            ]
+          },
+          {
+            "id": "park",
+            "at": 37.072,
+            "caption": "",
+            "lines": [
+              "The children play in the park."
+            ]
+          },
+          {
+            "id": "decide",
+            "at": 39.602,
+            "caption": "对玩耍这个动作来说，句子里的地点起什么作用？",
+            "lines": [
+              "The children play in the park."
+            ]
+          },
+          {
+            "id": "parkZh",
+            "at": 45.236,
+            "caption": "孩子们在公园里玩。公园正是你想知道的地点。可玩这个动作，本身不要求交代去处。在公园里，还是附加语。",
+            "lines": [
+              "The children play in the park."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "判断地点的作用",
+            "review": 16.06,
+            "openAt": 39.602,
+            "at": 43.836,
+            "resume": 45.086
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.894,
+          11.528,
+          13.936,
+          16.06,
+          19.904,
+          26.82,
+          33.096,
+          37.072,
+          39.602,
+          45.236
+        ]
+      },
+      {
+        "file": "/grammar/third/B08/chapter-4.mp3",
+        "seconds": 37.048,
+        "cues": [
+          {
+            "id": "recall",
+            "at": 0.75,
+            "caption": "回到门边。等和放，哪一个动作需要说清东西的去处？先在心里想一想。",
+            "lines": [
+              "Mia waits by the door.",
+              "Mia puts her bag by the door."
+            ]
+          },
+          {
+            "id": "wait",
+            "at": 9.804,
+            "caption": "米娅在等。等这个动作已经说清了，门边补充的是地点。",
+            "lines": [
+              "Mia waits by the door.",
+              "Mia puts her bag by the door."
+            ]
+          },
+          {
+            "id": "put",
+            "at": 16.278,
+            "caption": "米娅放书包。书包放到哪儿了？这回，门边就是我们要找的去处。",
+            "lines": [
+              "Mia waits by the door.",
+              "Mia puts her bag by the door."
+            ]
+          },
+          {
+            "id": "rule",
+            "at": 23.914,
+            "caption": "碰到新句，先看动词在这里是什么意思。把两个问题分开想，动作本身需要交代什么？这次说话，对方又想知道什么？",
+            "lines": [
+              "Mia waits by the door.",
+              "Mia puts her bag by the door."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          9.804,
+          16.278,
+          23.914
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/third/B08/explain-1.mp3",
+        "seconds": 12.91,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      },
+      {
+        "file": "/grammar/third/B08/explain-2.mp3",
+        "seconds": 11.23,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/third/B08/explain-3.mp3",
+        "seconds": 14.566,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.878
+          }
+        ]
+      },
+      {
+        "file": "/grammar/third/B08/explain-4.mp3",
+        "seconds": 13.87,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.734
+          }
+        ]
+      },
+      {
+        "file": "/grammar/third/B08/explain-5.mp3",
+        "seconds": 13.374,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.591
+          }
+        ]
+      }
+    ]
+  },
+  "B10": {
+    "phases": [
+      "用 there be 引出人或物",
+      "介绍新事物与说明位置",
+      "存在句中 is 与 are 的选择",
+      "新介绍的人或物的完整范围",
+      "根据问题选择说法"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "朋友问那把伞在哪儿。哪一句回答得更直接？",
+        "sentence": "There is an umbrella by the door.\nThe umbrella is by the door.",
+        "pieces": [
+          "There is an umbrella by the door.",
+          "The umbrella is by the door."
+        ],
+        "answer": "The umbrella is by the door.",
+        "gloss": "umbrella 雨伞 · by 在……旁边",
+        "hint": "你们都知道说的是哪把伞了。该先提什么？",
+        "wordHints": {
+          "There is an umbrella by the door.": "这句介绍门边有一把伞。对方在找那把说好了要带的伞，怎样直接告诉他位置？"
+        }
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "椅子上有两个包。请给空格选一个合适的词。",
+        "sentence": "There ___ two bags on the chair.",
+        "pieces": [
+          "is",
+          "are"
+        ],
+        "answer": "are",
+        "gloss": "bag 包 · chair 椅子",
+        "hint": "一把椅子，两个包。你要介绍的是哪一个？",
+        "wordHints": {
+          "is": "椅子告诉我们地点。想一想，要介绍的东西有几个？"
+        }
+      },
+      "3": {
+        "kind": "span",
+        "prompt": "请圈出新介绍的动物，把数量和描述它们的词也带上。",
+        "sentence": "There are two small dogs in the garden.",
+        "selection": {},
+        "answer": "@2-4",
+        "rangeFeedback": "bounds",
+        "gloss": "small 小的 · garden 花园",
+        "hint": "圈到动物的名字为止。再看看前面说了几只、什么样。",
+        "wordHints": {
+          "@0": "开头帮你引出新东西。动物在哪组词里？",
+          "@4": "动物找对了。有几只？什么样的？",
+          "@3-4": "还少了一个表示数量的词。",
+          "@2-7": "花园说明在哪儿。把地点留在外面。",
+          "@0-4": "把引出动物的两个词留在外面，从数量开始。"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/third/B10/chapter-1.mp3",
+        "seconds": 47.831,
+        "cues": [
+          {
+            "id": "phone",
+            "at": 1.35,
+            "caption": "你正在帮朋友布置教室。电话里，他问你，桌上有什么？看看桌面，听听可以怎么说。",
+            "lines": [
+              "桌上有什么？"
+            ]
+          },
+          {
+            "id": "book",
+            "at": 9.614,
+            "caption": "",
+            "lines": [
+              "There is a book on the desk."
+            ]
+          },
+          {
+            "id": "bookZh",
+            "at": 12.521,
+            "caption": "桌上有一本书。先在心里念一念，一本书怎么说？",
+            "lines": [
+              "There is a book on the desk."
+            ]
+          },
+          {
+            "id": "item",
+            "at": 19.215,
+            "caption": "对照一下，是中间这两个词。",
+            "lines": [
+              "There is a book on the desk."
+            ]
+          },
+          {
+            "id": "start",
+            "at": 23.049,
+            "caption": "回到开头。前两个词先告诉我们，有这么一样东西。",
+            "lines": [
+              "There is a book on the desk."
+            ]
+          },
+          {
+            "id": "what",
+            "at": 28.445,
+            "caption": "有什么？一本书。",
+            "lines": [
+              "There is a book on the desk."
+            ]
+          },
+          {
+            "id": "where",
+            "at": 31.363,
+            "caption": "在哪儿？在桌子上。",
+            "lines": [
+              "There is a book on the desk."
+            ]
+          },
+          {
+            "id": "name",
+            "at": 34.077,
+            "caption": "像这样介绍某个地方有什么人、有什么东西，就可以用存在句。开头的第一个词，在这里不用单独翻成那里。",
+            "lines": [
+              "There is a book on the desk."
+            ]
+          },
+          {
+            "id": "again",
+            "at": 44.523,
+            "caption": "",
+            "lines": [
+              "There is a book on the desk."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          9.614,
+          12.521,
+          19.215,
+          23.049,
+          28.445,
+          31.363,
+          34.077,
+          44.523
+        ]
+      },
+      {
+        "file": "/grammar/third/B10/chapter-2.mp3",
+        "seconds": 64.075,
+        "cues": [
+          {
+            "id": "another",
+            "at": 0.75,
+            "caption": "还是这张桌子。另一位同学打来电话。他找了半天，问你，那本书在哪儿？",
+            "lines": [
+              "There is a book on the desk."
+            ]
+          },
+          {
+            "id": "known",
+            "at": 8.006,
+            "caption": "",
+            "lines": [
+              "There is a book on the desk.",
+              "The book is on the desk."
+            ]
+          },
+          {
+            "id": "knownZh",
+            "at": 10.339,
+            "caption": "那本书在桌上。同一幅画面，为什么说法变了？",
+            "lines": [
+              "There is a book on the desk.",
+              "The book is on the desk."
+            ]
+          },
+          {
+            "id": "new",
+            "at": 16.363,
+            "caption": "第一回，朋友想知道桌上有什么。你要介绍一样他还不知道的东西，一本书。",
+            "lines": [
+              "There is a book on the desk.",
+              "The book is on the desk."
+            ]
+          },
+          {
+            "id": "place",
+            "at": 23.949,
+            "caption": "第二回，你们都知道说的是哪本书了。先提那本书，再告诉他位置，在桌上。",
+            "lines": [
+              "There is a book on the desk.",
+              "The book is on the desk."
+            ]
+          },
+          {
+            "id": "rain",
+            "at": 32.117,
+            "caption": "出门前，你们说好了要带那把伞。朋友现在问，伞在哪儿？听两种回答。",
+            "lines": [
+              "那把伞在哪儿？"
+            ]
+          },
+          {
+            "id": "umbrella",
+            "at": 39.465,
+            "caption": "",
+            "lines": [
+              "There is an umbrella by the door."
+            ]
+          },
+          {
+            "id": "which",
+            "at": 42.521,
+            "caption": "",
+            "lines": [
+              "There is an umbrella by the door.",
+              "The umbrella is by the door."
+            ]
+          },
+          {
+            "id": "reply",
+            "at": 45.177,
+            "caption": "朋友问那把伞在哪儿。哪一句回答得更直接？",
+            "lines": [
+              "There is an umbrella by the door.",
+              "The umbrella is by the door."
+            ]
+          },
+          {
+            "id": "right",
+            "at": 50.883,
+            "caption": "第二句，那把伞在门边。直接告诉朋友，他要找的伞在哪儿。",
+            "lines": [
+              "There is an umbrella by the door.",
+              "The umbrella is by the door."
+            ]
+          },
+          {
+            "id": "other",
+            "at": 57.317,
+            "caption": "第一句，门边有一把伞。要介绍门边有什么，就可以这么说。",
+            "lines": [
+              "There is an umbrella by the door.",
+              "The umbrella is by the door."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "选更直接的回答",
+            "review": 32.117,
+            "openAt": 45.177,
+            "at": 49.483,
+            "resume": 50.733
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.006,
+          10.339,
+          16.363,
+          23.949,
+          32.117,
+          39.465,
+          42.521,
+          45.177,
+          50.883,
+          57.317
+        ]
+      },
+      {
+        "file": "/grammar/third/B10/chapter-3.mp3",
+        "seconds": 88.903,
+        "cues": [
+          {
+            "id": "back",
+            "at": 0.75,
+            "caption": "回到教室。刚才桌上有一本书。",
+            "lines": [
+              "桌上的书"
+            ]
+          },
+          {
+            "id": "one",
+            "at": 4.228,
+            "caption": "",
+            "lines": [
+              "There is a book on the desk."
+            ]
+          },
+          {
+            "id": "add",
+            "at": 7.135,
+            "caption": "再放上一本。听听除了书的数量，还有哪里变了。",
+            "lines": [
+              "There is a book on the desk."
+            ]
+          },
+          {
+            "id": "two",
+            "at": 12.643,
+            "caption": "",
+            "lines": [
+              "There is a book on the desk.",
+              "There are two books on the desk."
+            ]
+          },
+          {
+            "id": "twoZh",
+            "at": 15.291,
+            "caption": "桌上有两本书。对照着看，一本书，两本书。",
+            "lines": [
+              "There is a book on the desk.",
+              "There are two books on the desk."
+            ]
+          },
+          {
+            "id": "singular",
+            "at": 20.939,
+            "caption": "看上面。介绍一本书，开头这里用的是单数形式。",
+            "lines": [
+              "There is a book on the desk.",
+              "There are two books on the desk."
+            ]
+          },
+          {
+            "id": "thereIs",
+            "at": 26.845,
+            "caption": "",
+            "lines": [
+              "There is a book on the desk.",
+              "There are two books on the desk."
+            ]
+          },
+          {
+            "id": "plural",
+            "at": 28.529,
+            "caption": "下面介绍两本书，换成复数形式。",
+            "lines": [
+              "There is a book on the desk.",
+              "There are two books on the desk."
+            ]
+          },
+          {
+            "id": "thereAre",
+            "at": 33.053,
+            "caption": "",
+            "lines": [
+              "There is a book on the desk.",
+              "There are two books on the desk."
+            ]
+          },
+          {
+            "id": "key",
+            "at": 34.619,
+            "caption": "两句说的都是同一张桌子。要看的是新介绍的人或东西，有一个，还是有好几个。",
+            "lines": [
+              "There is a book on the desk.",
+              "There are two books on the desk."
+            ]
+          },
+          {
+            "id": "pens",
+            "at": 43.033,
+            "caption": "那一盒铅笔呢？",
+            "lines": [
+              "一盒铅笔"
+            ]
+          },
+          {
+            "id": "box",
+            "at": 45.131,
+            "caption": "",
+            "lines": [
+              "There is a box of pencils on the desk."
+            ]
+          },
+          {
+            "id": "boxZh",
+            "at": 48.979,
+            "caption": "桌上有一盒铅笔。铅笔明明有好几支，为什么开头用的是单数？",
+            "lines": [
+              "There is a box of pencils on the desk."
+            ]
+          },
+          {
+            "id": "group",
+            "at": 56.103,
+            "caption": "先把一盒铅笔，作为一整组来读。",
+            "lines": [
+              "There is a box of pencils on the desk."
+            ]
+          },
+          {
+            "id": "head",
+            "at": 59.921,
+            "caption": "找找中心词。是盒子。后面的铅笔只是说里面装了什么。",
+            "lines": [
+              "There is a box of pencils on the desk."
+            ]
+          },
+          {
+            "id": "single",
+            "at": 67.085,
+            "caption": "我们按盒来数，只有一盒，所以这里用单数。",
+            "lines": [
+              "There is a box of pencils on the desk."
+            ]
+          },
+          {
+            "id": "be",
+            "at": 72.593,
+            "caption": "椅子上有两个包。请给空格选一个合适的词。",
+            "lines": [
+              "There ___ two bags on the chair."
+            ]
+          },
+          {
+            "id": "bags",
+            "at": 78.371,
+            "caption": "",
+            "lines": [
+              "There are two bags on the chair."
+            ]
+          },
+          {
+            "id": "bagsZh",
+            "at": 81.155,
+            "caption": "椅子上有两个包。要介绍的是两个包，所以用复数。椅子只告诉我们地点。",
+            "lines": [
+              "There are two bags on the chair."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "按数量选词",
+            "review": 56.103,
+            "openAt": 72.593,
+            "at": 76.971,
+            "resume": 78.221
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          4.228,
+          7.135,
+          12.643,
+          15.291,
+          20.939,
+          26.845,
+          28.529,
+          33.053,
+          34.619,
+          43.033,
+          45.131,
+          48.979,
+          56.103,
+          59.921,
+          67.085,
+          72.593,
+          78.371,
+          81.155
+        ]
+      },
+      {
+        "file": "/grammar/third/B10/chapter-4.mp3",
+        "seconds": 50.236,
+        "cues": [
+          {
+            "id": "gate",
+            "at": 0.75,
+            "caption": "也可以用存在句介绍人。到大门口看看。",
+            "lines": [
+              "大门边有谁？"
+            ]
+          },
+          {
+            "id": "man",
+            "at": 4.914,
+            "caption": "",
+            "lines": [
+              "There is a young man by the gate."
+            ]
+          },
+          {
+            "id": "manZh",
+            "at": 7.802,
+            "caption": "大门边有一位年轻人。说的是谁呢？",
+            "lines": [
+              "There is a young man by the gate."
+            ]
+          },
+          {
+            "id": "whole",
+            "at": 12.468,
+            "caption": "一位，年轻的，男士。这三个词合在一起，才是完整的一组。",
+            "lines": [
+              "There is a young man by the gate."
+            ]
+          },
+          {
+            "id": "end",
+            "at": 20.532,
+            "caption": "再往后，大门边，说的是他在哪儿。找人的时候，就不用把地点圈进来了。",
+            "lines": [
+              "There is a young man by the gate."
+            ]
+          },
+          {
+            "id": "garden",
+            "at": 28.356,
+            "caption": "换你来。听听花园里有什么。",
+            "lines": [
+              "花园里有什么？"
+            ]
+          },
+          {
+            "id": "dogs",
+            "at": 31.194,
+            "caption": "",
+            "lines": [
+              "There are two small dogs in the garden."
+            ]
+          },
+          {
+            "id": "pick",
+            "at": 34.97,
+            "caption": "请圈出新介绍的动物，把数量和描述它们的词也带上。",
+            "lines": [
+              "There are two small dogs in the garden."
+            ]
+          },
+          {
+            "id": "dogsZh",
+            "at": 41.468,
+            "caption": "花园里有两只小狗。数量、大小和动物的名字，合起来就是我们要找的这一组。",
+            "lines": [
+              "There are two small dogs in the garden."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "圈全新介绍的动物",
+            "review": 31.194,
+            "openAt": 34.97,
+            "at": 40.068,
+            "resume": 41.318
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          4.914,
+          7.802,
+          12.468,
+          20.532,
+          28.356,
+          31.194,
+          34.97,
+          41.468
+        ]
+      },
+      {
+        "file": "/grammar/third/B10/chapter-5.mp3",
+        "seconds": 51.392,
+        "cues": [
+          {
+            "id": "recall",
+            "at": 0.75,
+            "caption": "最后，再接一次电话。这次你先试着用英语回答，再听一遍。",
+            "lines": [
+              "试着说给朋友听"
+            ]
+          },
+          {
+            "id": "new",
+            "at": 8.358,
+            "caption": "朋友问，桌上有什么？告诉他，桌上有一本书。",
+            "lines": [
+              "桌上有什么？"
+            ]
+          },
+          {
+            "id": "one",
+            "at": 16.404,
+            "caption": "",
+            "lines": [
+              "There is a book on the desk."
+            ]
+          },
+          {
+            "id": "find",
+            "at": 19.641,
+            "caption": "另一位同学在找那本书，问你，书在哪儿？",
+            "lines": [
+              "那本书在哪儿？"
+            ]
+          },
+          {
+            "id": "known",
+            "at": 26.867,
+            "caption": "",
+            "lines": [
+              "There is a book on the desk.",
+              "The book is on the desk."
+            ]
+          },
+          {
+            "id": "more",
+            "at": 29.53,
+            "caption": "如果要介绍桌上有两本书呢？",
+            "lines": [
+              "桌上有两本书，怎么说？"
+            ]
+          },
+          {
+            "id": "two",
+            "at": 35.516,
+            "caption": "",
+            "lines": [
+              "There is a book on the desk.",
+              "There are two books on the desk."
+            ]
+          },
+          {
+            "id": "rule",
+            "at": 38.444,
+            "caption": "先听清对方问什么。介绍有什么，可以用存在句，留心数量。要说明已知的东西在哪儿，就先提那样东西，再说位置。",
+            "lines": [
+              "There is a book on the desk.",
+              "The book is on the desk."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          8.358,
+          16.404,
+          19.641,
+          26.867,
+          29.53,
+          35.516,
+          38.444
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/third/B10/explain-1.mp3",
+        "seconds": 13.63,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      },
+      {
+        "file": "/grammar/third/B10/explain-2.mp3",
+        "seconds": 10.966,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/third/B10/explain-3.mp3",
+        "seconds": 12.245,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.997
+          }
+        ]
+      },
+      {
+        "file": "/grammar/third/B10/explain-4.mp3",
+        "seconds": 13.774,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.878
+          }
+        ]
+      },
+      {
+        "file": "/grammar/third/B10/explain-5.mp3",
+        "seconds": 15.973,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          },
+          {
+            "at": 4.949
+          }
+        ]
+      }
+    ]
+  }
+}

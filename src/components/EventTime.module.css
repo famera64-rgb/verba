@@ -1,0 +1,10 @@
+.calendar,.axis {display:block;margin:0 auto;max-width:92%;width:min(350px,44vh);color:var(--green);font:550 14px var(--font-ui);text-anchor:middle;overflow:visible;font-variant-numeric:tabular-nums}
+.axis {width:min(410px,53vh)}
+.axis text {fill:var(--muted);font-size:16px}
+.notice {font:550 var(--cue)/1.55 var(--font-ui);color:var(--muted)}
+.shortfall {color:var(--amber,#975315)}
+.shortfall text {fill:currentColor}
+@media(prefers-reduced-motion:no-preference){
+ .calendar,.axis {animation:arrive .46s var(--fade) both}
+ @keyframes arrive {from{opacity:0;transform:translateY(4px)}}
+}

@@ -1,8 +1,18 @@
-.opening {max-width:780px;margin:auto;position:relative}
-.board {display:grid;align-items:center;min-height:clamp(290px,45vh,485px);padding-inline:10px}
-.cover em {font:italic clamp(22px,2.2vw,30px)/1.5 var(--font-reading);color:var(--green)}
-.cover h1 {font-size:clamp(34px,4.6vw,62px);line-height:1.4;letter-spacing:-.04em;margin:9px 0 0}
-.mark {position:relative;isolation:isolate;white-space:nowrap}
+.opening {max-width:780px;margin:auto;position:relative;--board-height:clamp(290px,45vh,485px);--heading-space:38px}
+.board {display:grid;align-items:center;min-height:var(--board-height);padding-inline:10px}
+.cover em {display:block;font:italic clamp(20px,2.2vw,30px)/1.5 var(--font-reading);color:var(--green);text-wrap:balance}
+.opening .cover h1 {font:650 clamp(26px,3.1vw,44px)/1.45 var(--font-ui);letter-spacing:-.035em;margin:10px 0 0;text-wrap:balance}
+.cover h1>span {display:inline-block;max-width:100%}
+.sectionTitle {
+  min-height:var(--heading-space);margin:0;display:flex;justify-content:center;align-items:center;gap:12px;
+  color:var(--green);font:600 clamp(15px,1.25vw,18px)/1.5 var(--font-ui);letter-spacing:.025em;text-wrap:balance;
+}
+.sectionTitle span {display:flex;align-items:center;gap:12px;font:500 .92em/1 var(--font-ui);font-variant-numeric:tabular-nums}
+.sectionTitle span::after {content:"";width:24px;height:1px;background:#9fc3ae}
+.opening:has(.cover) .sectionTitle {display:none}
+.opening:not(:has(.cover))>.board {min-height:calc(var(--board-height) - var(--heading-space))}
+.context {font:500 clamp(14px,1.2vw,16px)/1.55 var(--font-ui);color:var(--muted);text-wrap:balance}
+.mark {position:relative;isolation:isolate}
 .mark::before {content:"";position:absolute;inset:63% -.13em 0;z-index:-1;background:url("/brand/word-brush.svg") center/100% 100% no-repeat}
 .invite {font-size:clamp(22px,2.2vw,30px);font-weight:550}
 .pair {position:relative;font:clamp(24px,3.05vw,44px)/1.5 var(--font-reading);letter-spacing:-.025em}
@@ -27,7 +37,6 @@
 .opening[data-started=false] .subtitle {display:none}
 .start {display:grid;gap:13px;justify-items:center;margin-top:clamp(-65px,-6vh,-30px)}
 .goal {color:var(--muted);font:400 clamp(15px,1.32vw,18px)/1.75 var(--font-ui);text-wrap:balance}
-.cover .goal {margin-top:16px}
 .start .goal {margin-bottom:12px}
 .opening[data-started=false] .board {min-height:clamp(220px,36vh,360px)}
 .opening[data-started=false] .start {margin-top:clamp(-72px,-7vh,-36px)}
@@ -50,10 +59,8 @@
 }
 .node[data-done=true]::before {background:currentColor}
 .node[aria-current=step]::before {box-shadow:0 0 0 4px var(--accent-soft),0 0 0 5px var(--green)}
-.node span {position:absolute;bottom:calc(100% + 3px);white-space:nowrap;padding:4px 10px;background:var(--ink-primary);
+.node span {position:absolute;bottom:calc(100% + 3px);left:50%;width:max-content;max-width:72vw;padding:4px 10px;background:var(--ink-primary);
   color:white;font-size:12px;border-radius:7px;opacity:0;visibility:hidden;pointer-events:none}
-.node:first-of-type span {left:0}
-.node:last-of-type:not(:first-of-type) span {right:0}
 .node:hover span,.node:focus-visible span {opacity:1;visibility:visible}
 .node:hover::before,.node:focus-visible::before {transform:rotate(45deg) scale(1.04)}
 @media(prefers-reduced-motion:no-preference){
@@ -73,19 +80,24 @@
 .actions button:disabled {opacity:.4}
 .skip {padding:0 8px}
 @media(max-width:540px){
-  .board {min-height:clamp(266px,40vh,380px)}
+  .opening {--board-height:clamp(266px,40vh,380px);--heading-space:32px}
+  .opening .cover h1 {font-size:clamp(22px,6.4vw,28px)}
+  .sectionTitle,.sectionTitle span {gap:8px}
+  .sectionTitle span::after {width:16px}
   .actions {grid-template-columns:1fr auto}
   .scrub {gap:8px}
   .actions>:last-child {grid-column:1/-1;margin-top:12px}
   .pair strong {font-size:14px}
 }
 @media(max-width:540px) and (max-height:780px){
-  .board[data-review=true] {min-height:clamp(195px,calc(100svh - 480px),270px)}
+  .board[data-review=true] {--board-height:clamp(225px,calc(100svh - 450px),302px)}
   .board[data-review=true] > div {gap:8px;padding:6px 0}
   .board[data-review=true] p {line-height:1.35}
   .board[data-review=true] + .subtitle {line-height:1.5;min-height:3em}
 }
 @media(prefers-reduced-motion:no-preference){
+  .sectionTitle {animation:appear .32s var(--ease-out-expo) both}
+  .sectionTitle span::after {transform-origin:left;animation:swipe .32s .06s ease-out both}
   .cover em,.cover h1,.start,.invite,.pair p,.pair strong {animation:appear .34s ease-out both}
   .subtitle p {animation:appear .2s ease-out both}
   .transport {transition:opacity .16s ease-out,transform .24s var(--ease-out-expo)}

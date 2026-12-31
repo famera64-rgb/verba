@@ -12,6 +12,25 @@ export function formTiming(offsets:Record<string,number[]>){
   };
 }
 
+// Reuse the board clock for caption changes, including manual steps and seeks.
+export function pagedTiming(
+  offsets:Record<string,number[]>,
+  // Each pair is [board beat, number of complete sentences already heard].
+  pages:Record<string,readonly [number,number][]>={}
+){
+  const motion=formTiming(offsets);
+  function caption(phase:number,id:string,elapsed:number,source:string){
+    const cuts=pages[phase+":"+id];
+    if(!cuts||!source)return source;
+    const beat=motion.beat(phase,id,elapsed);
+    const from=cuts.findLast(([at])=>at<=beat)?.[1]??0;
+    const to=cuts.find(([at])=>at>beat)?.[1];
+    const sentences=source.match(/[^。？！]+[。？！]?/gu);
+    return sentences?.slice(from,to).join("")||source;
+  }
+  return {...motion,caption};
+}
+
 export function Line({children,note,hidden=false}:{children:ReactNode;note?:ReactNode;hidden?:boolean}){
   return <p lang="en" className={s.example} data-hidden={hidden} aria-hidden={hidden}>
     {children}

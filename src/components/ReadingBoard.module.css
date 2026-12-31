@@ -1,0 +1,42 @@
+.text,.stage {
+  width:100%;min-width:0;text-align:left;
+  --tint:color-mix(in srgb,var(--green) 17%,transparent);
+}
+.text {
+  width:fit-content;max-width:min(100%,690px);margin:auto;
+  display:grid;gap:clamp(10px,2vh,20px);
+  font:clamp(21px,calc(var(--size)*.76),28px)/1.52 var(--font-reading);
+}
+.text[data-short=true] {text-align:center;text-wrap:balance;font-size:calc(var(--size)*.86)}
+.line {position:relative}
+.line[data-nested=true]::before {
+  content:"";position:absolute;left:-1.1em;top:.06em;width:.73em;height:.72em;
+  border-inline-start:1px solid var(--border-strong);border-bottom:1px solid var(--border-strong);
+  border-bottom-left-radius:.22em;pointer-events:none;
+}
+.line[aria-hidden=true] {visibility:hidden;opacity:0}
+.line small {display:block;min-height:1.5em;margin-top:5px;font:500 var(--cue)/1.5 var(--font-ui);color:var(--muted)}
+.text [data-mark],.stage [data-mark] {
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  background:linear-gradient(transparent 75%,var(--tint) 75%,var(--tint) 94%,transparent 94%) left center/0 100% no-repeat;
+}
+.text [data-mark=focus],.stage [data-mark=focus] {color:var(--green);background-size:100% 100%}
+.line [data-mark=reference] {color:var(--muted);text-decoration:underline;text-decoration-color:var(--border-strong);text-underline-offset:.18em}
+.stage {container-type:inline-size;display:grid;place-items:center}
+.lift {margin-top:1.6em;white-space:pre;font:var(--size)/1.6 var(--font-reading);display:grid;position:relative;width:100%}
+.base,.raised {grid-area:1/1;display:flex;align-items:baseline;justify-content:center;pointer-events:none}
+.raised {position:absolute;inset:0}
+.spacer {display:inline-grid;visibility:hidden}
+.spacer>span {min-width:0;overflow:clip}
+.piece {position:relative}
+.piece i {
+  color:var(--muted);font:500 var(--cue)/1.4 var(--font-ui);
+  width:100%;text-align:center;position:absolute;bottom:100%;left:0;
+}
+@media(prefers-reduced-motion:no-preference) {
+  .text [data-mark],.stage [data-mark] {transition:color .28s var(--fade,ease-out)}
+  .stage [data-mark=focus],.text [data-mark=focus] {transition:color .28s var(--fade,ease-out),background-size .5s var(--fade,ease-out)}
+  .line small:not(:empty) {animation:annotate .38s var(--fade,ease-out) both}
+  .line {transition:opacity .42s var(--fade,ease-out),transform .55s var(--fade,ease-out)}
+}
+@keyframes annotate {from{opacity:0;transform:translateY(3px)}}

@@ -1,0 +1,52 @@
+.board {
+  display:grid;justify-items:center;align-items:center;container-type:inline-size;
+  width:100%;min-width:0;text-align:left;
+  --wash:color-mix(in srgb,var(--green) 16%,transparent);
+}
+.board>div {font: min(var(--size),4.35cqi)/1.48 var(--font-reading)}
+.board [data-mark=true] {
+  color:var(--green);
+  background:linear-gradient(transparent 80%,var(--wash) 80%,var(--wash) 94%,transparent 94%);
+}
+.measure {visibility:hidden;pointer-events:none}
+.board .past {font-size:min(3.53cqi,calc(var(--size)*.86))}
+.past>div {
+  display:grid;align-items:baseline;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.26fr);gap:.22em 1em;
+  padding:.48em 0;
+}
+.past>div+div {border-top:var(--rule)}
+.past>div[data-faint=true] {color:var(--muted)}
+.past>div[data-mark=true] {background:none}
+.past small {font:520 var(--cue)/1.52 var(--font-ui);color:var(--muted);grid-column:1/-1}
+.past>div:not([data-faint=true]) small {color:var(--green)}
+.past span {white-space:nowrap}
+.front,.aside,.rewrite {position:relative;white-space:nowrap}
+.front,.aside {display:grid}
+.front {margin-block:1.9em}
+.front .measure,.aside .measure,.outer {grid-area:1/1}
+.time,.main,.patient {position:absolute;top:0;width:max-content}
+.auxiliary {position:absolute;right:calc(100% + .24em)}
+.auxiliary>span {display:inline-block}
+.auxiliary i {position:absolute;bottom:.12em;left:0;right:0;border-bottom:1px dashed var(--muted)}
+.ending,.adverb,.space {display:inline-grid;vertical-align:baseline}
+.ending>span,.adverb>span,.space>span {overflow:clip;min-width:0}
+.ending>span {position:relative}
+.ending [data-struck=true] {color:var(--muted)}
+.ending i {position:absolute;left:0;right:0;top:53%;height:.07em;background:var(--ink-primary);transform-origin:left}
+.rewrite {padding-bottom:2.98em}
+.action {position:absolute;left:0;top:2.98em}
+.predicate {display:inline-block}
+.aside {margin-top:1.65em}
+.board .aside {font-size:min(3.48cqi,calc(var(--size)*.87))}
+.outer {justify-self:center}
+.space {visibility:hidden;white-space:pre}
+.insert {position:absolute;top:0;width:max-content;white-space:pre}
+@media (prefers-reduced-motion:no-preference) {
+  .board [data-mark],.past>div,.past small {transition:color .28s var(--fade)}
+}
+@container (max-width:510px) {
+  .board .past {font-size:min(6cqi,calc(var(--size)*.78))}
+  .past>div {display:flex;flex-wrap:wrap;flex-direction:column}
+  .past span {white-space:normal}
+}

@@ -1,0 +1,7 @@
+.lake {display:block;width:min(330px,44vh,88%);height:auto;margin-bottom:.5em}
+@media(max-height:730px){.lake{width:min(270px,36vh);margin-bottom:.1em}}
+@media(prefers-reduced-motion:no-preference){
+  .lake {animation:arrive .38s var(--fade) both}
+  .lake circle,.lake use {transition:r .65s var(--fade),transform .68s var(--fade)}
+  @keyframes arrive {from{opacity:0;transform:translateY(3px)}}
+}

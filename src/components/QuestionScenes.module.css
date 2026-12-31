@@ -1,0 +1,11 @@
+.copy {font-size:var(--size);margin-top:-.8em}
+.exit>span {color:var(--muted)}
+.cover,.overlay,.run {display:inline-grid;position:relative;vertical-align:baseline;white-space:pre}
+.overlay>span {grid-area:1/1;justify-self:center}
+.cover>i {position:absolute;left:0;right:0;bottom:.07em;height:2px;background:var(--green);transform-origin:left}
+.blank {position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%)}
+.run {display:inline-block}
+.arrival {position:absolute;inset:0 auto auto 0;width:65%;pointer-events:none}
+.arrival>span {position:absolute;left:0}
+.spacer {visibility:hidden}
+.reply {font:var(--size)/1.45 var(--font-reading);color:var(--green)}

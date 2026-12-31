@@ -1,0 +1,29 @@
+.boxes,.bulbs,.people,.total,.band {display:flex;align-items:center;justify-content:center;gap:12px;color:var(--green)}
+.boxes svg {width:40px;height:40px;fill:var(--accent-soft)}
+.bulbs svg {fill:#ffde86;color:#94621a}
+.inspection {display:flex;align-items:center;justify-content:center;gap:20px;color:var(--green);margin-bottom:18px}
+.inspection>div {display:flex;align-items:center;justify-content:center;gap:2px;width:96px}
+.inspection svg {width:30px;height:30px}
+.inspection::before {content:"";order:1;width:36px;border-top:1px dashed var(--muted)}
+.inspection .bulbs {order:2}
+.blank {border-bottom:2px solid transparent}
+.four {display:flex;gap:.75em;justify-content:center;color:var(--green)}
+.four span {display:flex;gap:2px;font-size:17px;border:1px solid var(--rule);border-radius:10px;padding:.46em .54em;background:var(--accent-soft)}
+.four span:last-child {color:var(--muted);background:none}
+.four span:not(:last-child) svg {fill:color-mix(in srgb,currentColor 19%,transparent)}
+.four svg {width:min(2.6vw,32px);height:auto;stroke-width:1.5}
+.ratio {font:550 clamp(19px,2.1vw,24px)/1.4 var(--font-reading);font-variant-numeric:tabular-nums}
+.people {gap:8px;padding:8px;border-radius:40px;border:1px solid transparent}
+.people svg {width:34px;height:34px;stroke-width:1.6px;box-sizing:border-box;padding:4px;border-radius:50%;border:1px solid transparent}
+.total .people svg {width:26px;height:26px;padding:2px}
+.total span {font:550 1.65em/1.3 var(--font-reading)}
+.people[data-mode=all],.people[data-mode=each] svg {border-color:color-mix(in srgb,var(--green) 50%,transparent);background:var(--accent-soft)}
+.people[data-mode=each] svg[data-lit=true] {color:#fff;background:#206b4d}
+.band {position:relative;gap:14px;padding:9px 18px;margin-bottom:10px}
+.band>div:not(.ring) {position:relative;display:grid;place-items:center;padding:10px}
+.band span,.ring {position:absolute;inset:0;border:1.6px solid var(--green);border-radius:3em;z-index:0}
+.band svg {z-index:1}
+.band svg+svg {position:absolute;left:100%;bottom:81%;color:var(--muted)}
+@media(prefers-reduced-motion:no-preference) {
+  .four span,.people,.people svg {transition:color .32s,background-color .32s,border-color .32s,opacity .38s}
+}

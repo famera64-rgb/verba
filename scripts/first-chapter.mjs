@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 // Only the synthesis input changes. Keep the written example and transcript intact.
 export function recordingText({voice,text}){
   if(voice!=="Jennifer")return text;
+  if(text==="I walk with him.")return "I walk with HIM.";
   if(text==="Can you bring it to me?")return "Can YOU bring it to me?";
   if(text==="You play tennis.")return "You PLAY tennis.";
   if(text==="They watch TV.")return "They watch, TV.";
@@ -37,25 +38,31 @@ export function script(unit){
     }
     if(!line)continue;
     const rows=chapters.at(-1).rows;
-    const [board,speech,pause,hint,key,options,label]=line.split("|");
+    const [board,speech,pauseOrPrompt,hint,key,options,label]=line.split("|");
     if(board.startsWith("?")){
       const [sentence,gloss]=board.slice(1).split("/");
       const kind=["word","span"].includes(options)?options:"choice";
       const pieces=kind==="choice"?options.split(","):undefined;
       assert(key&&hint&&label&&(pieces?pieces.includes(key):sentence.includes(key)),line);
-      checks[++step]={sentence:pieces&&gloss?sentence+"\n"+gloss:sentence,gloss:pieces?undefined:gloss,kind,pieces,prompt:speech,answer:key,hint};
+      // For choices with a printed translation, field 3 can keep just the spoken instruction below.
+      const prompt=pauseOrPrompt||speech;
+      if(pauseOrPrompt)assert(pieces&&gloss&&speech.endsWith(prompt),line);
+      checks[++step]={sentence:pieces&&gloss?sentence+"\n"+gloss:sentence,gloss:pieces?undefined:gloss,kind,pieces,prompt,answer:key,hint};
       rows.push({...take(speech,false,1.5),lines:[sentence],stop:{step,label,review}});
     }else{
       if(board.startsWith("!"))review=rows.length;
       if(board!=="=")lines=board.replace(/^!/,"").split("/");
       const en=speech.startsWith("@");
-      rows.push({...take(en?speech.slice(1):speech,en,Number(pause??(en?1:.75))),lines});
+      const row=take(en?speech.slice(1):speech,en,Number(pauseOrPrompt??(en?1:.75)));
+      if(unit==="Q04"&&en&&["She goes home at four.","Mia fixes bikes."].includes(row.text))row.filter="atempo=0.86";
+      rows.push({...row,lines});
     }
   }
   for(const row of manuscript.split(/\r?\n/).filter(l=>/^\| P\d \|/.test(l)&&l.split("|").length===5)){
     const body=row.split("|")[3];
     const clips=Array.from(body.matchAll(/〈([^〉]+)〉|“([^”]+)”/g),m=>take(m[1]??m[2],!!m[1]));
     assert(clips.length>=2,body);
+    if(clips[0].text==="Mia and I walk home every day.")clips[0].filter="atempo=0.85";
     solutions.push(clips);
   }
   assert.equal(solutions.length,5);

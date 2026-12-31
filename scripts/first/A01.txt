@@ -1,4 +1,4 @@
-#谁在跑
+#名词与动作动词
 Dogs run.|想象一下，几只小狗跑过来。听一听，哪部分说的是小狗，哪部分说它们在做什么？
 =|@Dogs run.
 *Dogs* run.|小狗们跑。Dogs 是狗的名称。这样的词，我们叫名词。人和东西的名称也可以是名词。
@@ -12,7 +12,7 @@ We read *maps*.|maps 是地图的名称，虽然在后面，也是名词。
 We open boxes.|@We open boxes.
 ?We open boxes./我们打开盒子。|我们打开盒子。请点出表示动作的动词。||我们对盒子做什么？|open|word|找动作
 We *open* boxes.|open 就是打开。判断词的作用，不能只数它排第几个。|2
-#喜欢也是动词吗
+#表示感受的动词
 I like tea.|如果我坐着不动，也能用动词吗？先听一句。
 =|@I like tea.
 I like *tea*.|我喜欢茶。tea 是茶的名称。
@@ -20,7 +20,7 @@ I *like* tea.|like 说的是我对茶的感受，也是动词。动词还可以�
 We love cats.|@We love cats.
 ?We love cats./我们喜爱猫。|我们喜爱猫。请点出表示感受的动词。||cats 是猫。哪个词说的是我们的感受？|love|word|找感受
 We *love* cats.|love 表示喜爱。没有看得见的动作，句子里也能有动词。|2
-#同一个词
+#同一个词作名词和动词
 I have a watch.|看看手腕上的表。
 =|@I have a watch.
 I have *a watch*.|我有一块手表。a watch 是一件东西，这里的 watch 是名词。换一句听听。
@@ -38,7 +38,7 @@ We take a walk.|@We take a walk.
 We take a walk./We walk home.|@We walk home.
 =|我们去散步。我们步行回家。在心里找一找，哪一句的 walk 指一次散步？|5
 We take *a walk*./We *walk* home.|第一句。a walk 是一次散步。第二句，walk 说明怎么回家。同一个词，用法可以变。|4
-#一起回想
+#在句中判断词类
 喜欢，看不到动作。|回想一下，看不见动作，喜欢还能用动词表示吗？|3.5
 I like tea.|@I like tea.
 I *like* tea.|可以。这里表示喜欢的词就是动词。接下来，听两个都含有 watch 的句子。想一想，这个词的意思一样吗？

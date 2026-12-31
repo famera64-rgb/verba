@@ -2,26 +2,38 @@
 export type Bounds=readonly [number,number];
 export type WordTask={
   breakBefore?:number;
+  /** Prefer this phrase boundary only if the sentence needs a second line. */
+  wrapBefore?:number;
   scope?:Bounds;
+  /** Add one adjacent word to an existing group. */
   extend?:Bounds;
+  /** Keep an earlier group visible while finding a separate one. */
+  retain?:Bounds;
   linkFrom?:number;
 };
 
 export function wordTask(sentence:string,task?:WordTask,legacyPrefix?:string){
   const words=sentence.trim().replace(/[.?!]$/,"").split(/\s+/);
+  // Keep stored token offsets (and the ordering of graded options) intact.
+  // Standalone punctuation is visible, but it is not a word to count or tap.
+  let count=0;
+  const ordinals=words.map(word=>/^\p{P}+$/u.test(word)?0:++count);
   const [left,right]=task?.scope??[0,legacyPrefix?legacyPrefix.split(" ").length-1:words.length-1];
   const valid=(i:number)=>Number.isInteger(i)&&i>=0&&i<words.length;
   const inside=(i:number)=>i>=left&&i<=right;
-  const kept=task?.extend;
+  const kept=task?.extend??task?.retain;
   const retained=(i:number)=>!!kept&&i>=kept[0]&&i<=kept[1];
-  if(!valid(left)||!valid(right)||left>right||(task?.breakBefore!==undefined&&(!valid(task.breakBefore)||!task.breakBefore))||
+  if(!valid(left)||!valid(right)||left>right||
+    [task?.breakBefore,task?.wrapBefore].some(i=>i!==undefined&&(!valid(i)||!i))||
+    (task?.extend&&task.retain)||
     (kept&&(!valid(kept[0])||!valid(kept[1])||kept[0]>kept[1]||
-      ![kept[0]-1,kept[1]+1].some(inside)))||
+      task?.extend&&![kept[0]-1,kept[1]+1].some(inside)))||
     (task?.linkFrom!==undefined&&!valid(task.linkFrom)))throw Error("请检查选词范围 "+sentence);
 
   function key(a:number,b=a){
     const start=Math.min(a,b),end=Math.max(a,b);
     if(!inside(start)||!inside(end)||retained(start)||retained(end))return "";
+    if(task?.retain&&start<task.retain[0]&&end>task.retain[1])return "";
     if(!task)return words.slice(start,end+1).join(" ");
     return start===end?"@"+start:"@"+start+"-"+end;
   }
@@ -44,9 +56,9 @@ export function wordTask(sentence:string,task?:WordTask,legacyPrefix?:string){
     if(!bounds)return "";
     const [a,b]=bounds;
     const phrase=words.slice(a,b+1).join(" ").replace(/[.,?!;:]$/,"");
-    return phrase+"（第 "+(a+1)+(a===b?"":" 至 "+(b+1))+" 个词）";
+    return ordinals[a]&&ordinals[b]?phrase+"（第 "+ordinals[a]+(a===b?"":" 至 "+ordinals[b])+" 个词）":phrase;
   }
-  return {words,key,locate,label,inside,retained};
+  return {words,ordinals,key,locate,label,inside,retained};
 }
 
 // Build the same ordered options for scoring and rendering. Only the option index is persisted.

@@ -1,0 +1,20 @@
+.times {display:flex;justify-content:center;gap:1.75em;font:600 var(--size)/1.55 var(--font-ui);font-variant-numeric:tabular-nums}
+.record {display:grid;justify-items:center;gap:4px}
+.record>div[lang=en] {font-size:var(--size);padding:.12em 0}
+.record+.record {margin-top:8px}
+.days {display:grid;justify-items:center;color:var(--green)}
+.days svg {display:block;width:min(50vw,300px);overflow:visible}
+.carry {position:relative;display:block;font:500 var(--cue)/1.55 var(--font-ui);color:var(--green)}
+.carry::before,.carry::after {content:"";position:absolute;width:1px;left:50%;height:14px;background:currentColor;opacity:.6}
+.carry::before {bottom:110%}
+.carry::after {top:110%}
+@media(prefers-reduced-motion:no-preference) {
+  .carry {transition:transform .67s var(--fade)}
+  .carry[data-hold=true] {transform:translateY(-2em)}
+}
+@media(max-height:730px){
+  .record {gap:1px}
+  .days svg {width:min(55vw,235px)}
+  .record+.record {margin-top:1px}
+  .carry::before,.carry::after {height:7px}
+}

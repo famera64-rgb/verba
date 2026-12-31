@@ -1,0 +1,19 @@
+.map,.mini {color:var(--green);display:block;width:min(96%,378px,46vh);height:auto;overflow:visible;margin:0 auto}
+.caption {text-anchor:middle;fill:var(--muted);font:550 14px var(--font-ui)}
+.wall {stroke:#759689;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.path {fill:none;stroke:currentColor;stroke-width:3.1;stroke-linecap:round;stroke-linejoin:round}
+.mini {width:100%}
+.choose {display:grid;gap:1em;text-align:center;justify-items:center;width:100%;font-size:15px}
+.choose p {font:clamp(23px,2.28vw,32px)/1.5 var(--font-reading);margin:0}
+.choose small {color:var(--muted);font-size:13px}
+.trails {display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1vw,17px);width:min(570px,80vw,75vh)}
+.trails button {border:1px solid color-mix(in srgb,var(--muted) 20%,transparent);border-radius:14px;background-color:color-mix(in srgb,var(--green) 2%,transparent);padding:.45em .56em;font:550 .93em/1.45 var(--font-ui);color:var(--muted)}
+.trails button:enabled:hover,.trails button[aria-pressed=true] {color:var(--green);background:var(--accent-soft);border-color:currentColor}
+.trails button[aria-pressed=true]:enabled {border-color:#b87a27;background:color-mix(in srgb,#e7b778 13%,transparent)}
+.trace {width:min(276px,40vh)}
+@media(prefers-reduced-motion:no-preference) {
+  .map,.choose,.trace {animation:enter .43s ease-out both}
+  .trails button {transition:border-color .28s,background-color .28s,transform .25s,color .2s}
+  .trails button:enabled:active {transform:translateY(2px)}
+  @keyframes enter {from{opacity:0;transform:translateY(4px)}}
+}

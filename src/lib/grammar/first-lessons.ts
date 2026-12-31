@@ -32,7 +32,7 @@ const tasks:Record<FirstUnit,[string,string,string,string,string,string][]>={
     ["我们每天跳舞。宾语是哪一项？","We dance every day.","every day,dance,没有宾语","没有宾语","every day 回答的是什么问题？","我们每天跳舞。every day 说明多久跳一次，没有说动作涉及什么对象。这句没有宾语。"],
   ],
   Q04:[
-    ["米娅每天走路回家。","Mia ___ home every day.","is walks,walk,walks","walks","哪个词已经表示走路？再想想 Mia 可以换成谁。","米娅每天走路回家。这里的动词已经表示走路了，不用再加 is。米娅可以换成她，所以用 walks。"],
+    ["米娅和我每天走路回家。","Mia and I ___ home every day.","are walk,walk,walks","walk","把 Mia and I 换成一个代词。说的是一个人，还是两个人？","米娅和我每天走路回家。米娅和我，合起来就是我们。说我们平时做什么，动词用原形。"],
     ["我的朋友们每天玩游戏。我妹妹每天玩游戏。","My friends ___ games every day.\nMy sister ___ games every day.","plays,play,plaies","play / plays","friends 和 sister 各能换成谁？再看 y 前的字母。","朋友们用原形。说到妹妹，可以用她来代替，所以这里用三单形式。看 play 最后两个字母，A 和 Y。A 是元音字母，所以保留 Y，加 S。"],
     ["本每天看电视。","Ben ___ TV every day.","watchs,watches,watch","watches","Ben 换成 he 后，再看 watch 的末尾。","本每天看电视。Ben 是第三人称单数。watch 变成 watches。"],
     ["这只鸟每天飞翔。fly 表示飞。","The bird ___ every day.","fly,flys,flies","flies","The bird 是一只鸟。y 前面是 l。","这只鸟每天飞翔。主语是一只鸟，动词要用三单形式。看表示飞的这个词，最后的 Y 前面是辅音字母，所以把 Y 换成 I，再加 E、S。"],
@@ -63,7 +63,9 @@ function lessonFor(unit:FirstUnit,previous=false):Lesson{
     if(answer<0||new Set(options).size!==options.length||pair&&!key.startsWith(pair.correct+" / "))throw Error(unit+" · "+prompt);
     return [prompt,line,options,answer,hint,why,kind];
   });
-  return {id:classroomId(unit),unit:"互动课堂",title,goal,version:(unit===classroomId(unit)?1:2)+Number(!previous&&revisedPractice[unit]!==undefined),
+  const initial=unit===classroomId(unit)?1:2;
+  const version=previous||revisedPractice[unit]===undefined?initial:unit==="Q04"?4:initial+1;
+  return {id:classroomId(unit),unit:"互动课堂",title,goal,version,
     rule:"",examples:[],questions,intro:starts[unit],practice:questions.length};
 }
 export const firstLessons=firstUnits.map(unit=>lessonFor(unit));

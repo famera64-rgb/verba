@@ -1,18 +1,18 @@
-#打开谓语
+#动作涉及的对象
 Mia reads books.|上节课，我们把这句话分成两块。
 =|@Mia reads books.
 Mia  ·  *reads books*.|米娅读书。前面是 Mia，后面是 reads books。今天我们把后面这块打开看看。
 *Mia* reads books.|这句话里，读书的人是米娅。
-Mia *reads* books.|中间这个词表示读，是动词。
+!Mia *reads* books.|中间这个词表示读，是动词。
 Mia  ·  reads books.|看右边的整个谓语。一个词表示读，另一个词告诉了我们什么呢？|3
 Mia reads *books*.|另一个词告诉我们，读的是书。它表示读的内容，在这里作宾语。|3
 Mia *reads books*./Mia reads *books*.|看上面，整个谓语是 reads books。再看下面，只找宾语就选 books。宾语在谓语里面。|4
 The boy kicks the ball.|@The boy kicks the ball.
 ?The boy kicks the ball./男孩踢球。|男孩踢球。请点出表示踢的动词。||男孩和球都有名称。哪个词表示踢？|kicks|word|找动作
-The boy *kicks* the ball.|动作是 kicks。
+!The boy *kicks* the ball.|动作是 kicks。
 ?The boy kicks the ball.|他踢什么？请圈出完整的宾语。||把和 ball 一起的 the 也圈进去。|the ball|span|踢什么
 The boy kicks *the ball*.|球前面的那个小词也要一起圈。这两个词合起来，才是完整的宾语。|3
-#谁帮助谁
+#区分主语和宾语
 Mia helps Leo.|如果动作涉及的是人呢？
 =|@Mia helps Leo.
 *Mia* helps Leo.|米娅帮助利奥。伸出援手的人是米娅。
@@ -21,30 +21,30 @@ Mia helps *Leo*.|得到帮助的是利奥，所以他的名字在这里作宾语
 Mia helps Leo./Leo helps Mia.|@Leo helps Mia.
 ?Leo helps Mia.|这次请点出得到帮助的人。||先看谁在帮忙，再想帮的是谁。|Mia|word|帮助谁
 Mia helps *Leo*./Leo helps *Mia*.|这一次，利奥帮助米娅。Mia 才是宾语。|4
-#有没有宾语
+#宾语与时间信息
 The children swim.|我们还可以只说做什么。
 =|@The children swim.
 The children *swim*.|孩子们游泳。句子说到游泳就结束了，没有再说动作涉及谁或什么。这句没有宾语，也很完整。|3
 The children swim every day.|再加一点时间信息。
 =|@The children swim every day.
 The children swim *every day*.|孩子们每天游泳。every day 说的是多久游一次，没说游什么。虽然动词后面还有词，这句仍然没有宾语。|4
-We read.|看同一个动作。
+!We read.|看同一个动作。
 =|@We read.
 =|我们阅读。英语这句没有写出读的内容。再听。
 We read./We read stories.|@We read stories.
-?We read stories./我们读故事。|我们读故事。请选出宾语。||读的是什么？|stories|We,stories,没有宾语|读的内容
-We read *stories*.|stories 是我们读的内容。换一个结尾呢？
+?We read stories./我们读故事。|我们读故事。请选出宾语。|请选出宾语。|读的是什么？|stories|We,stories,没有宾语|读的内容
+!We read *stories*.|stories 是我们读的内容。换一个结尾呢？
 We read every day.|@We read every day.
-?We read every day./我们每天阅读。|我们每天阅读。请选择这句话里的宾语，没有就选没有宾语。||every day 说的是内容还是时间？|没有宾语|read,every day,没有宾语|时间还是内容
+?We read every day./我们每天阅读。|我们每天阅读。请选择这句话里的宾语，没有就选没有宾语。|请选择这句话里的宾语，没有就选没有宾语。|every day 说的是内容还是时间？|没有宾语|read,every day,没有宾语|时间还是内容
 We read *stories*./读什么？故事 · 宾语/We read every day.|stories 是读的内容，是宾语。|1.5
 We read *stories*./读什么？故事 · 宾语/We read every day./多久读一次？每天 · 无宾语|every day 表示每天，说明多久读一次。下面这句没有写出读的内容，没有宾语。|5
-!We open the door.|@We open the door.
-?We open the door./我们开门。|我们开门。谁在开门？请点一下。||先找做动作的人。|We|word|谁开门
-*We* open the door.|We 是主语。
-?We open the door.|再圈出打开的东西。||别圈进 open，也别漏掉 the。|the door|span|打开什么
+!We open the door.|@We open the door.|.65
+=|我们把门打开。|.48
+*We* open the door.|做这个动作的是我们，主语在这里。|.75
+?We open the door./我们把门打开。|那打开的是什么？请圈出完整的宾语。||打开的是什么？把指这个东西的词都圈进去。|the door|span|打开什么
 We open *the door*.|open 是动词，the door 是宾语。
 We *open the door*.|整个谓语是 open the door。|3
-#一起回想
+#判断句中有没有宾语
 Mia helps Leo.|在心里想一想，帮助谁？
 =|@Mia helps Leo.|4
 Mia helps *Leo*.|帮助利奥，宾语是 Leo。再听这一句，英文里写出了读什么吗？

@@ -1,5 +1,7 @@
 "use client";
 
+import {phases} from "@/lib/grammar/relative";
+import LessonCover from "./LessonCover";
 import {useEffect,useState,useEffectEvent,type ReactNode} from "react";
 import {motion} from "framer-motion";
 import ClauseSuccess,{successMs} from "./ClauseSuccess";
@@ -19,7 +21,7 @@ const rest={opacity:1,y:0};
 
 type Checkpoint={choose:(word:string)=>void;hint:string};
 const stopAt=t.notice-.84;
-function Blackboard({time,relation,title,checkpoint,solved}:{relation:ReactNode;title:string}&{time:number;checkpoint?:Checkpoint;solved?:boolean}){
+function Blackboard({time,relation,checkpoint,solved}:{relation:ReactNode}&{time:number;checkpoint?:Checkpoint;solved?:boolean}){
   const index=beats.findLastIndex(at=>at<=time);
   const ending=closing.findLast(c=>c.at<=time+.01);
   const {id,line}=intro[Math.max(0,Math.min(index,intro.length-1))];
@@ -37,10 +39,7 @@ function Blackboard({time,relation,title,checkpoint,solved}:{relation:ReactNode;
   const subtitle=ending?.text??(["invite","listen","first","firstZh","second","secondZh","joined","joinedZh","main","whole"].includes(id)?"":line);
   return <>
     <div className={s.board}>
-      {time<t.invite?<div className={s.cover}>
-        <em lang="en">Relative clauses</em>
-        <h1>{title.slice(0,2)}<span className={s.mark}>{title.slice(2)}</span></h1>
-      </div>:!showFirst?<p key={id} className={s.invite}>{line}</p>:
+      {time<t.invite?<LessonCover text={["Relative clauses","看懂","定语从句"]}/>:!showFirst?<p key={id} className={s.invite}>{line}</p>:
         <div className={s.pair}>
           <motion.div className={s.row} initial={describing?false:arrive} animate={rest} lang="en">
             {checkpoint?["I","met","a","girl"].map(word=><button key={word} className={solved&&word==="girl"?s.pick+" "+c.ink:s.pick} disabled={solved}
@@ -75,7 +74,7 @@ function Blackboard({time,relation,title,checkpoint,solved}:{relation:ReactNode;
 
 const track={seconds,file,beats,checkpoints:[{step:0,openAt:stopAt,at:stopAt,resume:t.girl,review:t.first,label:"She 指的是谁"}]};
 type Props=LessonControls & {relation:ReactNode;title:string;practiceCount:number};
-function FirstQuestion({relation,title,done,replay}:{relation:ReactNode;title:string;done:(time:number)=>void;replay:()=>void}){
+function FirstQuestion({relation,done,replay}:{relation:ReactNode;done:(time:number)=>void;replay:()=>void}){
   const [hint,tip]=useState("");
   const [solved,solve]=useState(false);
   const resume=useEffectEvent(()=>done(t.girl));
@@ -91,7 +90,7 @@ function FirstQuestion({relation,title,done,replay}:{relation:ReactNode;title:st
     solve(true);
   }
   return <>
-    <Blackboard title={title} relation={relation} time={stopAt} checkpoint={{choose,hint}} solved={solved}/>
+    <Blackboard relation={relation} time={stopAt} checkpoint={{choose,hint}} solved={solved}/>
     <div className={c.controls}>
       <button className="btn btn-ghost" disabled={solved} onClick={replay}>回看讲解</button>
       <button className="btn btn-secondary" disabled={solved} onClick={()=>done(t.notice)}>看老师演示</button>
@@ -100,8 +99,8 @@ function FirstQuestion({relation,title,done,replay}:{relation:ReactNode;title:st
 }
 
 export default function ClauseOpening({title,relation,practiceCount,...controls}:Props){
-  return <ClauseGuided {...controls} track={track} cover autoNext nextLabel="把从句放进句中"
+  return <ClauseGuided {...controls} track={track} section={{index:0,title}} cover autoNext nextLabel={phases[1]}
     overview={`约 ${lessonMinutes} 分钟讲解 · ${interactionCount} 次互动 · ${practiceCount} 道练习`}
-    board={time=><Blackboard time={time} title={title} relation={relation}/>}
-    question={(_,done,replay)=><FirstQuestion title={title} relation={relation} done={done} replay={replay}/>}/>;
+    board={time=><Blackboard time={time} relation={relation}/>}
+    question={(_,done,replay)=><FirstQuestion relation={relation} done={done} replay={replay}/>}/>;
 }

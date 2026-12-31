@@ -1,0 +1,3773 @@
+{
+  "S01": {
+    "phases": [
+      "名词前的特征与句中的状态",
+      "几个形容词在名词前的顺序",
+      "从描述回到评价"
+    ],
+    "checks": {
+      "1": {
+        "kind": "word",
+        "prompt": "这句话里，什么东西看起来很干净？请点出那个词。",
+        "sentence": "The windows look clean.",
+        "answer": "windows",
+        "hint": "找出能被擦干净的东西。",
+        "gloss": "windows 窗户 · clean 干净的"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "这里有几只杯子。你要那个大的白杯子，选一句平常的说法。",
+        "sentence": "I’d like the ___.",
+        "pieces": [
+          "white big cup",
+          "big white cup",
+          "cup big white"
+        ],
+        "answer": "big white cup",
+        "hint": "先留住杯子和颜色，再补上大小。",
+        "gloss": "cup 杯子 · white 白色的"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/seventh/S01/chapter-1.mp3",
+        "seconds": 52.396,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "柜台上放着几个包。朋友替你取东西，怎么让她拿对那一个？",
+            "lines": [
+              "哪一只包？"
+            ]
+          },
+          {
+            "id": "pick",
+            "at": 7.278,
+            "caption": "",
+            "lines": [
+              "I need the blue bag."
+            ]
+          },
+          {
+            "id": "point",
+            "at": 9.302,
+            "caption": "我需要那个蓝色的包。颜色放在名词前，帮朋友认出你要的那一只。",
+            "lines": [
+              "I need the *blue* bag.::挑出哪一只"
+            ]
+          },
+          {
+            "id": "state",
+            "at": 15.906,
+            "caption": "",
+            "lines": [
+              "I need the blue bag.",
+              "The bag is blue."
+            ]
+          },
+          {
+            "id": "stateZh",
+            "at": 17.93,
+            "caption": "包是蓝色的。还是同一种颜色，这次说的是包有什么特点。",
+            "lines": [
+              "I need the blue bag.",
+              "The bag is *blue*.::说明特点"
+            ]
+          },
+          {
+            "id": "link",
+            "at": 24.358,
+            "caption": "形容词跟在系动词后面，也能回过头来说明主语。换一个系动词听听。",
+            "lines": [
+              "The *bag* is blue."
+            ]
+          },
+          {
+            "id": "looks",
+            "at": 31.644,
+            "caption": "",
+            "lines": [
+              "The bag looks heavy."
+            ]
+          },
+          {
+            "id": "heavy",
+            "at": 33.98,
+            "caption": "这个包看起来很重。重的依然是包。",
+            "lines": [
+              "The bag looks *heavy*.::看起来很重"
+            ]
+          },
+          {
+            "id": "who",
+            "at": 38.706,
+            "caption": "这句话里，什么东西看起来很干净？请点出那个词。",
+            "lines": [
+              "The windows look clean."
+            ]
+          },
+          {
+            "id": "why",
+            "at": 45.3,
+            "caption": "干净的是窗户。形容词离名词远了一点，描述的对象没变。",
+            "lines": [
+              "The *windows* look clean."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "找出描述对象",
+            "review": 31.644,
+            "openAt": 38.706,
+            "at": 43.9,
+            "resume": 45.15
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          7.278,
+          9.302,
+          15.906,
+          17.93,
+          24.358,
+          31.644,
+          33.98,
+          38.706,
+          45.3
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S01/chapter-2.mp3",
+        "seconds": 60.488,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "蓝包有两个，得再说具体一点。先把蓝色留在包旁边。",
+            "lines": [
+              "a blue bag"
+            ]
+          },
+          {
+            "id": "size",
+            "at": 6.638,
+            "caption": "",
+            "lines": [
+              "It’s a small blue bag."
+            ]
+          },
+          {
+            "id": "sizeZh",
+            "at": 8.974,
+            "caption": "是个蓝色的小包。这里先说大小，再说颜色。",
+            "lines": [
+              "a *small* blue bag::大小"
+            ]
+          },
+          {
+            "id": "more",
+            "at": 14.778,
+            "caption": "再加上自己的评价，说这是个可爱的蓝色小包，听听顺序。",
+            "lines": [
+              "a small blue bag"
+            ]
+          },
+          {
+            "id": "nice",
+            "at": 20.634,
+            "caption": "",
+            "lines": [
+              "It’s a lovely small blue bag."
+            ]
+          },
+          {
+            "id": "order",
+            "at": 23.93,
+            "caption": "先说觉得它可爱，再说大小，最后说颜色。英语里这样描述很自然。",
+            "lines": [
+              "a *lovely* small blue bag::评价"
+            ]
+          },
+          {
+            "id": "limit",
+            "at": 31.514,
+            "caption": "不用给每样东西堆一串形容词。只留下对方需要听的特点就好。",
+            "lines": [
+              "评价　大小　颜色",
+              "a lovely small blue bag"
+            ]
+          },
+          {
+            "id": "choose",
+            "at": 37.842,
+            "caption": "这里有几只杯子。你要那个大的白杯子，选一句平常的说法。",
+            "lines": [
+              "I’d like the ___."
+            ]
+          },
+          {
+            "id": "cup",
+            "at": 44.58,
+            "caption": "",
+            "lines": [
+              "I’d like the big white cup."
+            ]
+          },
+          {
+            "id": "cupZh",
+            "at": 46.748,
+            "caption": "我想要那个大的白杯子。先大小，后颜色。这说的是平常的顺序。",
+            "lines": [
+              "I’d like the *big white* cup."
+            ]
+          },
+          {
+            "id": "contrast",
+            "at": 53.824,
+            "caption": "刻意对比时，说话人也会调整顺序，别把这个习惯当成铁律。",
+            "lines": [
+              "big　·　white　·　cup"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "给同学指一只杯子",
+            "review": 6.638,
+            "openAt": 37.842,
+            "at": 43.18,
+            "resume": 44.43
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.638,
+          8.974,
+          14.778,
+          20.634,
+          23.93,
+          31.514,
+          37.842,
+          44.58,
+          46.748,
+          53.824
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S01/chapter-3.mp3",
+        "seconds": 24.924,
+        "cues": [
+          {
+            "id": "hold",
+            "at": 0.75,
+            "caption": "想想看，先指出小红车，再说这辆车看起来很新。两个特点分别放在哪儿？",
+            "lines": [
+              "a ___ ___ car",
+              "The car looks ___."
+            ]
+          },
+          {
+            "id": "one",
+            "at": 11.516,
+            "caption": "",
+            "lines": [
+              "A small red car.",
+              "The car looks ___."
+            ]
+          },
+          {
+            "id": "two",
+            "at": 13.852,
+            "caption": "",
+            "lines": [
+              "A small red car.",
+              "The car looks new."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 16.328,
+            "caption": "描述哪辆车，大小和颜色放在名词前。说它看起来怎样，特点就跟在系动词后面。",
+            "lines": [
+              "A *small red* car.",
+              "The car looks new."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          11.516,
+          13.852,
+          16.328
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/seventh/S01/explain-1.mp3",
+        "seconds": 8.422,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 1.958
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S01/explain-2.mp3",
+        "seconds": 7.222,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S01/explain-3.mp3",
+        "seconds": 8.494,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.126
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S01/explain-4.mp3",
+        "seconds": 8.59,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S01/explain-5.mp3",
+        "seconds": 9.07,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      }
+    ]
+  },
+  "S02": {
+    "phases": [
+      "感受者与引起感受的一方",
+      "同一个人，两种评价",
+      "常见词尾的变化与用法",
+      "从情境选择词尾"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "听讲座听得快睡着了。描述你自己的感受，选哪一个？",
+        "sentence": "I’m ___.",
+        "pieces": [
+          "boring",
+          "bored"
+        ],
+        "answer": "bored",
+        "hint": "你在说自己听得没兴趣，还是自己的讲话让人没兴趣？"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "球队进球了。我们激动得跳了起来。请补完整。",
+        "sentence": "We’re ___.",
+        "pieces": [
+          "excited",
+          "exciting"
+        ],
+        "answer": "excited",
+        "hint": "比赛让人兴奋。现在谁感受到了这份兴奋？",
+        "gloss": "excite 使兴奋"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "给出的词是使人感兴趣。请写出我对音乐感兴趣，注意拼写。",
+        "sentence": "I’m ___ in music.",
+        "pieces": [
+          "interested"
+        ],
+        "answer": "interested",
+        "hint": "说我有这种感受。这个原词以字母 t 结尾，后面直接接表示感受的词尾。",
+        "wordHints": {
+          "interesting": "这样在说“我很有趣”。这里要说的是我对音乐有兴趣，换一个词尾。",
+          "interest": "原词表示使人感兴趣。现在接在 I’m 后面，写出自己的感受。"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/seventh/S02/chapter-1.mp3",
+        "seconds": 46.718,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "电影才放了十分钟，米娅就打了三个哈欠。她会怎么评价这部电影呢？",
+            "lines": [
+              "在电影院"
+            ]
+          },
+          {
+            "id": "movie",
+            "at": 8.514,
+            "caption": "",
+            "lines": [
+              "The movie is boring."
+            ]
+          },
+          {
+            "id": "movieZh",
+            "at": 10.778,
+            "caption": "电影很无聊。这个词形容电影让人觉得没意思。",
+            "lines": [
+              "The movie is *boring*.::令人无聊"
+            ]
+          },
+          {
+            "id": "mia",
+            "at": 16.354,
+            "caption": "",
+            "lines": [
+              "The movie is boring.",
+              "Mia is bored."
+            ]
+          },
+          {
+            "id": "miaZh",
+            "at": 18.618,
+            "caption": "米娅觉得无聊。换个词尾，镜头就从电影转到了看电影的人。",
+            "lines": [
+              "The movie is boring.",
+              "Mia is *bored*.::感到无聊"
+            ]
+          },
+          {
+            "id": "rule",
+            "at": 25.342,
+            "caption": "这两个词在这里都是形容词。一个说感受是怎么来的，一个说谁有了感受。",
+            "lines": [
+              "boring　→　bored"
+            ]
+          },
+          {
+            "id": "film",
+            "at": 32.878,
+            "caption": "听讲座听得快睡着了。描述你自己的感受，选哪一个？",
+            "lines": [
+              "I’m ___."
+            ]
+          },
+          {
+            "id": "feel",
+            "at": 39.136,
+            "caption": "",
+            "lines": [
+              "I’m bored."
+            ]
+          },
+          {
+            "id": "feelZh",
+            "at": 41.4,
+            "caption": "我觉得无聊。换成另一个词，就是说我这个人很没趣。",
+            "lines": [
+              "I’m *bored*.::我觉得无聊"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "判断观众的感受",
+            "review": 8.514,
+            "openAt": 32.878,
+            "at": 37.736,
+            "resume": 38.986
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.514,
+          10.778,
+          16.354,
+          18.618,
+          25.342,
+          32.878,
+          39.136,
+          41.4
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S02/chapter-2.mp3",
+        "seconds": 49.831,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "现在换米娅上台。她把同一个笑话讲了五遍，台下的人都困了。",
+            "lines": [
+              "米娅讲笑话"
+            ]
+          },
+          {
+            "id": "speaker",
+            "at": 8.138,
+            "caption": "",
+            "lines": [
+              "Mia is boring."
+            ]
+          },
+          {
+            "id": "why",
+            "at": 10.881,
+            "caption": "这回是米娅让大家觉得无聊。人的后面也能用这个词尾。",
+            "lines": [
+              "Mia is *boring*.::让别人觉得无聊"
+            ]
+          },
+          {
+            "id": "switch",
+            "at": 17.527,
+            "caption": "再看刚才看电影的米娅。主语都一样，词尾跟着她在情境中的角色走。",
+            "lines": [
+              "Mia is boring.",
+              "Mia is bored."
+            ]
+          },
+          {
+            "id": "game",
+            "at": 25.885,
+            "caption": "",
+            "lines": [
+              "The game is exciting."
+            ]
+          },
+          {
+            "id": "gameZh",
+            "at": 28.221,
+            "caption": "比赛真刺激。它让人兴奋。如果轮到你说自己很激动呢？",
+            "lines": [
+              "The game is *exciting*.::令人兴奋"
+            ]
+          },
+          {
+            "id": "crowd",
+            "at": 34.505,
+            "caption": "球队进球了。我们激动得跳了起来。请补完整。",
+            "lines": [
+              "We’re ___."
+            ]
+          },
+          {
+            "id": "crowdEn",
+            "at": 40.619,
+            "caption": "",
+            "lines": [
+              "We’re excited."
+            ]
+          },
+          {
+            "id": "crowdZh",
+            "at": 42.715,
+            "caption": "我们很激动。把这两句放在一起，你就能顺着感受找到它的来源。",
+            "lines": [
+              "The game is exciting.",
+              "We’re *excited*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "把焦点换到观众",
+            "review": 25.885,
+            "openAt": 34.505,
+            "at": 39.219,
+            "resume": 40.469
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.138,
+          10.881,
+          17.527,
+          25.885,
+          28.221,
+          34.505,
+          40.619,
+          42.715
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S02/chapter-3.mp3",
+        "seconds": 58.9,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "还有一对常用的词。先听朋友介绍一本书。",
+            "lines": [
+              "一本新书"
+            ]
+          },
+          {
+            "id": "book",
+            "at": 5.366,
+            "caption": "",
+            "lines": [
+              "This book is interesting."
+            ]
+          },
+          {
+            "id": "bookZh",
+            "at": 7.63,
+            "caption": "这本书很有意思。看绿色的词尾，接在原词后，表示能引起别人的兴趣。",
+            "lines": [
+              "interest → *interesting*"
+            ]
+          },
+          {
+            "id": "reader",
+            "at": 14.914,
+            "caption": "",
+            "lines": [
+              "I’m interested in this book."
+            ]
+          },
+          {
+            "id": "readerZh",
+            "at": 17.49,
+            "caption": "我对这本书感兴趣。换成表示感受的词尾，后面常跟一个介词，引出感兴趣的事物。",
+            "lines": [
+              "I’m *interested in* this book."
+            ]
+          },
+          {
+            "id": "spell",
+            "at": 25.558,
+            "caption": "这组直接加词尾。前面的两组原词末尾有不发音的字母，拼的时候要留意。",
+            "lines": [
+              "interest → interested",
+              "interest → interesting"
+            ]
+          },
+          {
+            "id": "e",
+            "at": 34.002,
+            "caption": "看这组。说自己无聊，末尾只加字母 D。说令人无聊，先去掉不发音的 E，再接新的词尾。",
+            "lines": [
+              "bore → bored",
+              "bore → boring"
+            ]
+          },
+          {
+            "id": "type",
+            "at": 44.69,
+            "caption": "给出的词是使人感兴趣。请写出我对音乐感兴趣，注意拼写。",
+            "lines": [
+              "I’m ___ in music."
+            ]
+          },
+          {
+            "id": "music",
+            "at": 52.388,
+            "caption": "",
+            "lines": [
+              "I’m interested in music."
+            ]
+          },
+          {
+            "id": "musicZh",
+            "at": 54.652,
+            "caption": "我对音乐感兴趣。这里说的是我的感受。",
+            "lines": [
+              "I’m *interested* in music."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "换词写出感受",
+            "review": 14.914,
+            "openAt": 44.69,
+            "at": 50.988,
+            "resume": 52.238
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.366,
+          7.63,
+          14.914,
+          17.49,
+          25.558,
+          34.002,
+          44.69,
+          52.388,
+          54.652
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S02/chapter-4.mp3",
+        "seconds": 25.166,
+        "cues": [
+          {
+            "id": "hold",
+            "at": 0.75,
+            "caption": "你觉得朋友的故事很有意思。分别想想，怎样夸故事，怎样表达自己的感受。",
+            "lines": [
+              "The story is ___.",
+              "I’m ___ in the story."
+            ]
+          },
+          {
+            "id": "a",
+            "at": 10.618,
+            "caption": "",
+            "lines": [
+              "The story is interesting.",
+              "I’m ___ in the story."
+            ]
+          },
+          {
+            "id": "b",
+            "at": 12.786,
+            "caption": "",
+            "lines": [
+              "The story is interesting.",
+              "I’m interested in the story."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 15.742,
+            "caption": "这类成对的形容词，先问谁有感受，再看什么引发感受。别只看主语是人还是物。",
+            "lines": [
+              "The story is interesting.",
+              "I’m *interested* in the story."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          10.618,
+          12.786,
+          15.742
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/seventh/S02/explain-1.mp3",
+        "seconds": 9.862,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S02/explain-2.mp3",
+        "seconds": 7.798,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S02/explain-3.mp3",
+        "seconds": 13.184,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          },
+          {
+            "at": 5.04
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S02/explain-4.mp3",
+        "seconds": 8.662,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S02/explain-5.mp3",
+        "seconds": 11.206,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.198
+          }
+        ]
+      }
+    ]
+  },
+  "S03": {
+    "phases": [
+      "频率与普通动词",
+      "be 和助动词旁的中位",
+      "同一种频率的不同说法"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "她经常在这儿读书。把经常放进去，哪种句中位置更常见？",
+        "sentence": "She reads here.",
+        "pieces": [
+          "She often reads here.",
+          "She reads often here."
+        ],
+        "answer": "She often reads here.",
+        "hint": "这句没有助动词。找到读书这个动作。",
+        "gloss": "read 阅读 · here 这里"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/seventh/S03/chapter-1.mp3",
+        "seconds": 52.758,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "翻开上周的日历。米娅骑了好几次车上学，但也有一天坐了公交车。",
+            "lines": [
+              "上周的上学记录"
+            ]
+          },
+          {
+            "id": "ride",
+            "at": 8.406,
+            "caption": "",
+            "lines": [
+              "Mia often rides her bike to school."
+            ]
+          },
+          {
+            "id": "rideZh",
+            "at": 12.014,
+            "caption": "米娅经常骑车上学。这里的经常，回答的是这件事多久发生一次。",
+            "lines": [
+              "Mia *often* rides her bike to school.::经常"
+            ]
+          },
+          {
+            "id": "rate",
+            "at": 19.212,
+            "caption": "一头是从不，另一头是总是。中间这些说法表示大致的频率，没有固定的百分比。",
+            "lines": [
+              "never　sometimes　often　usually　always"
+            ]
+          },
+          {
+            "id": "spot",
+            "at": 28.346,
+            "caption": "像骑车这样的一般现在时，常把频率副词放在表示动作的动词前面。",
+            "lines": [
+              "Mia *often* rides her bike to school.::动作之前"
+            ]
+          },
+          {
+            "id": "listen",
+            "at": 35.47,
+            "caption": "再听听本的习惯。注意这里的总是，放在了哪里。",
+            "lines": [
+              "Ben · 午饭"
+            ]
+          },
+          {
+            "id": "brings",
+            "at": 40.168,
+            "caption": "",
+            "lines": [
+              "He always brings lunch."
+            ]
+          },
+          {
+            "id": "end",
+            "at": 42.772,
+            "caption": "他总是带午饭。总是放在带来这个动作前面。表示第三人称单数的词尾，仍然留在动词上。",
+            "lines": [
+              "He always brings lunch."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          8.406,
+          12.014,
+          19.212,
+          28.346,
+          35.47,
+          40.168,
+          42.772
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S03/chapter-2.mp3",
+        "seconds": 50.602,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "还是说米娅。她通常很早到。现在句子里没有骑车这个动作了。",
+            "lines": [
+              "Mia is early."
+            ]
+          },
+          {
+            "id": "early",
+            "at": 7.286,
+            "caption": "",
+            "lines": [
+              "Mia is usually early."
+            ]
+          },
+          {
+            "id": "earlyZh",
+            "at": 9.862,
+            "caption": "米娅通常到得早。这里用的是系动词，频率副词常跟在它后面。",
+            "lines": [
+              "Mia is *usually* early.::在 be 后"
+            ]
+          },
+          {
+            "id": "can",
+            "at": 17.398,
+            "caption": "",
+            "lines": [
+              "Mia can usually come early."
+            ]
+          },
+          {
+            "id": "canZh",
+            "at": 20.286,
+            "caption": "米娅通常能早点来。动词前有表示能的词，就把通常放在它和主要动词中间。",
+            "lines": [
+              "Mia can *usually* come early.::在助动词后"
+            ]
+          },
+          {
+            "id": "mid",
+            "at": 28.07,
+            "caption": "找句中这个常用的位置，可以先找第一个助动词。要是只有普通的动作动词呢？",
+            "lines": [
+              "Mia can usually come early.",
+              "Mia comes early."
+            ]
+          },
+          {
+            "id": "put",
+            "at": 35.334,
+            "caption": "她经常在这儿读书。把经常放进去，哪种句中位置更常见？",
+            "lines": [
+              "She reads here."
+            ]
+          },
+          {
+            "id": "read",
+            "at": 41.76,
+            "caption": "",
+            "lines": [
+              "She often reads here."
+            ]
+          },
+          {
+            "id": "readZh",
+            "at": 43.784,
+            "caption": "她经常在这儿读书。只剩普通的动作动词，位置就回到了它前面。",
+            "lines": [
+              "She *often* reads here."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "给频率副词找位置",
+            "review": 17.398,
+            "openAt": 35.334,
+            "at": 40.36,
+            "resume": 41.61
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.286,
+          9.862,
+          17.398,
+          20.286,
+          28.07,
+          35.334,
+          41.76,
+          43.784
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S03/chapter-3.mp3",
+        "seconds": 39.654,
+        "cues": [
+          {
+            "id": "sometimes",
+            "at": 0.75,
+            "caption": "",
+            "lines": [
+              "Sometimes I walk home."
+            ]
+          },
+          {
+            "id": "first",
+            "at": 2.918,
+            "caption": "有时我走路回家。注意这个词在句首。再听一句。",
+            "lines": [
+              "*Sometimes* I walk home."
+            ]
+          },
+          {
+            "id": "inside",
+            "at": 8.566,
+            "caption": "",
+            "lines": [
+              "Sometimes I walk home.",
+              "I sometimes walk home."
+            ]
+          },
+          {
+            "id": "also",
+            "at": 10.83,
+            "caption": "这句也自然。像表示有时的这个词，放在句首、句中，甚至句尾都能听到。",
+            "lines": [
+              "Sometimes I walk home.",
+              "I *sometimes* walk home."
+            ]
+          },
+          {
+            "id": "hold",
+            "at": 19.516,
+            "caption": "现在试着说，我从不迟到。用上表示从不的词，想好它和系动词的顺序。",
+            "lines": [
+              "I　·　never　·　late　·　am"
+            ]
+          },
+          {
+            "id": "never",
+            "at": 29.212,
+            "caption": "",
+            "lines": [
+              "I’m never late."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 31.14,
+            "caption": "我从不迟到。跟在系动词后面，表示从不。这个词本身就有否定的意思。",
+            "lines": [
+              "I am *never* late.::从不"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          2.918,
+          8.566,
+          10.83,
+          19.516,
+          29.212,
+          31.14
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/seventh/S03/explain-1.mp3",
+        "seconds": 9.07,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.294
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S03/explain-2.mp3",
+        "seconds": 11.446,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.638
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S03/explain-3.mp3",
+        "seconds": 8.902,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S03/explain-4.mp3",
+        "seconds": 10.928,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.054
+          },
+          {
+            "at": 3.912
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S03/explain-5.mp3",
+        "seconds": 8.35,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.294
+          }
+        ]
+      }
+    ]
+  },
+  "S04": {
+    "phases": [
+      "从特点到动作方式",
+      "常见构词与例外",
+      "方式、地点和时间",
+      "看清副词的修饰范围"
+    ],
+    "checks": {
+      "1": {
+        "kind": "word",
+        "prompt": "朋友写的是小心地搬箱子。哪一个词插在动词和宾语之间，需要挪开？",
+        "sentence": "I carried carefully the box.",
+        "answer": "carefully",
+        "hint": "先找搬了什么。表示方式的词可以放到整个组合后面。",
+        "gloss": "carried 搬了 · box 箱子"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "孩子们开心地玩耍。照刚才的方法，把开心变成表示方式的词。",
+        "sentence": "The kids played ___.",
+        "pieces": [
+          "happily"
+        ],
+        "answer": "happily",
+        "hint": "先看最后一个字母前面是不是辅音字母。把 y 换成 i，再接 ly。"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/seventh/S04/chapter-1.mp3",
+        "seconds": 55.258,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "宝宝睡了。你轻轻关上门，怕把她吵醒。想想，轻轻说的是门，还是关门的动作？",
+            "lines": [
+              "别吵醒宝宝"
+            ]
+          },
+          {
+            "id": "close",
+            "at": 11.376,
+            "caption": "",
+            "lines": [
+              "I closed the door quietly."
+            ]
+          },
+          {
+            "id": "zh",
+            "at": 13.88,
+            "caption": "我轻轻地关上了门。表示方式的副词，告诉我们动作是怎么做的。",
+            "lines": [
+              "I closed the door *quietly*.::怎样关"
+            ]
+          },
+          {
+            "id": "unit",
+            "at": 21.128,
+            "caption": "先把关和门一起读出来，再补上方式。通常别把方式副词塞进动词和宾语中间。",
+            "lines": [
+              "I *closed the door* quietly.::动词和宾语"
+            ]
+          },
+          {
+            "id": "front",
+            "at": 30.184,
+            "caption": "",
+            "lines": [
+              "I closed the door quietly.",
+              "I quietly closed the door."
+            ]
+          },
+          {
+            "id": "two",
+            "at": 32.76,
+            "caption": "也可以把它放到动作前面。两种顺序都保留了关门这个整体。",
+            "lines": [
+              "I closed the door quietly.",
+              "I *quietly* closed the door."
+            ]
+          },
+          {
+            "id": "fix",
+            "at": 38.996,
+            "caption": "朋友写的是小心地搬箱子。哪一个词插在动词和宾语之间，需要挪开？",
+            "lines": [
+              "I carried carefully the box."
+            ]
+          },
+          {
+            "id": "fixed",
+            "at": 46.694,
+            "caption": "",
+            "lines": [
+              "I carried the box carefully."
+            ]
+          },
+          {
+            "id": "fixedZh",
+            "at": 49.342,
+            "caption": "我小心地搬了这个箱子。先说搬了箱子，再交代怎么搬。",
+            "lines": [
+              "I carried the box *carefully*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "改正词序",
+            "review": 21.128,
+            "openAt": 38.996,
+            "at": 45.294,
+            "resume": 46.544
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          11.376,
+          13.88,
+          21.128,
+          30.184,
+          32.76,
+          38.996,
+          46.694,
+          49.342
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S04/chapter-2.mp3",
+        "seconds": 50.884,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "还记得安静和安静地吗？这个形容词直接加上副词词尾。",
+            "lines": [
+              "quiet → quietly"
+            ]
+          },
+          {
+            "id": "change",
+            "at": 7.286,
+            "caption": "再看容易。这个双音节词以辅音字母加 Y 结尾。把 Y 换成 I，再加词尾。",
+            "lines": [
+              "easy → easily"
+            ]
+          },
+          {
+            "id": "type",
+            "at": 15.66,
+            "caption": "孩子们开心地玩耍。照刚才的方法，把开心变成表示方式的词。",
+            "lines": [
+              "The kids played ___."
+            ]
+          },
+          {
+            "id": "play",
+            "at": 23.766,
+            "caption": "",
+            "lines": [
+              "The kids played happily."
+            ]
+          },
+          {
+            "id": "playZh",
+            "at": 26.03,
+            "caption": "孩子们玩得很开心。可有些词要单独记。比如夸一个人唱得好。",
+            "lines": [
+              "The kids played *happily*."
+            ]
+          },
+          {
+            "id": "well",
+            "at": 32.566,
+            "caption": "",
+            "lines": [
+              "She sings well."
+            ]
+          },
+          {
+            "id": "odd",
+            "at": 34.734,
+            "caption": "她唱得好。形容嗓音好，用左边这个词。修饰唱的动作，这里要换成右边这个。",
+            "lines": [
+              "a good voice → sings well"
+            ]
+          },
+          {
+            "id": "fast",
+            "at": 43.138,
+            "caption": "还有的词形式不变。比如，说一辆快车，或者开得快，用的就是同一个词。",
+            "lines": [
+              "a fast car",
+              "drive fast"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "试着写方式副词",
+            "review": 7.286,
+            "openAt": 15.66,
+            "at": 22.366,
+            "resume": 23.616
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.286,
+          15.66,
+          23.766,
+          26.03,
+          32.566,
+          34.734,
+          43.138
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S04/chapter-3.mp3",
+        "seconds": 50.757,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "",
+            "lines": [
+              "The kids played outside yesterday."
+            ]
+          },
+          {
+            "id": "where",
+            "at": 3.398,
+            "caption": "孩子们昨天在外面玩。动作后面接了两条信息，一条说在哪儿，一条说什么时候。",
+            "lines": [
+              "The kids played outside yesterday."
+            ]
+          },
+          {
+            "id": "how",
+            "at": 11.216,
+            "caption": "",
+            "lines": [
+              "The kids played happily outside yesterday."
+            ]
+          },
+          {
+            "id": "ex",
+            "at": 14.824,
+            "caption": "孩子们昨天在外面玩得很开心。方式、地点、时间都放在后面时，这个顺序很常见。",
+            "lines": [
+              "The kids played happily outside yesterday."
+            ]
+          },
+          {
+            "id": "time",
+            "at": 24.388,
+            "caption": "再听一句。说到训练，留意说话人把昨天放在了哪儿。",
+            "lines": [
+              "训练场"
+            ]
+          },
+          {
+            "id": "practice",
+            "at": 30.026,
+            "caption": "",
+            "lines": [
+              "They practiced indoors yesterday."
+            ]
+          },
+          {
+            "id": "shift",
+            "at": 33.25,
+            "caption": "他们昨天在室内练习。要是先交代时间，也可以把昨天挪到句首。",
+            "lines": [
+              "They practiced indoors yesterday."
+            ]
+          },
+          {
+            "id": "y",
+            "at": 40.186,
+            "caption": "",
+            "lines": [
+              "Yesterday, they practiced indoors."
+            ]
+          },
+          {
+            "id": "yZh",
+            "at": 43.721,
+            "caption": "昨天，他们在室内练习。时间提前了，说明的事情没有变。",
+            "lines": [
+              "*Yesterday*, they practiced indoors."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          3.398,
+          11.216,
+          14.824,
+          24.388,
+          30.026,
+          33.25,
+          40.186,
+          43.721
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S04/chapter-4.mp3",
+        "seconds": 27.236,
+        "cues": [
+          {
+            "id": "hold",
+            "at": 0.75,
+            "caption": "最后读这一句。非常，是直接说走路这个动作，还是说走得有多慢？",
+            "lines": [
+              "He walked very slowly."
+            ]
+          },
+          {
+            "id": "read",
+            "at": 10.988,
+            "caption": "",
+            "lines": [
+              "He walked very slowly."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 13.564,
+            "caption": "他走得非常慢。慢说的是走路的方式，非常又给慢加了一层程度。",
+            "lines": [
+              "He walked very slowly."
+            ]
+          },
+          {
+            "id": "last",
+            "at": 20.738,
+            "caption": "碰到几个副词，先找每个词在说明什么，再看它放在哪里。",
+            "lines": [
+              "He walked very *slowly*."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          10.988,
+          13.564,
+          20.738
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/seventh/S04/explain-1.mp3",
+        "seconds": 8.422,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S04/explain-2.mp3",
+        "seconds": 10.654,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S04/explain-3.mp3",
+        "seconds": 8.734,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S04/explain-4.mp3",
+        "seconds": 8.902,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S04/explain-5.mp3",
+        "seconds": 12.43,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S04/explain-6.mp3",
+        "seconds": 9.622,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      }
+    ]
+  },
+  "S05": {
+    "phases": [
+      "够不够要看需要",
+      "enough 的位置",
+      "so 和 such 的强调方式",
+      "程度、要求与句子结构"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "临时又来了两位朋友。房间没变，现在怎么说？",
+        "sentence": "The room is ___.",
+        "pieces": [
+          "big enough",
+          "too small"
+        ],
+        "answer": "too small",
+        "hint": "现在有二十二个人，只有二十个座位。",
+        "gloss": "room 房间"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "你想说，屋里够暖和。把表示够的词放到合适的位置。",
+        "sentence": "The room is warm.",
+        "pieces": [
+          "前面",
+          "后面"
+        ],
+        "answer": "后面",
+        "hint": "暖和说的是房间的特点。回想刚才“够大”是怎么说的。",
+        "wordHints": {
+          "前面": "这里说的是暖和的程度。想想 big enough 里，哪个词在前面？"
+        }
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "换个场合。演出散场了，你想说，真是场精彩的演出！这里怎么填？",
+        "sentence": "It was ___ a great show!",
+        "pieces": [
+          "so",
+          "too",
+          "such"
+        ],
+        "answer": "such",
+        "hint": "看空后面带冠词的整个名词短语。",
+        "gloss": "show 演出 · great 精彩的"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/seventh/S05/chapter-1.mp3",
+        "seconds": 50.402,
+        "cues": [
+          {
+            "id": "intro",
+            "at": 1.35,
+            "caption": "有二十个人报名参加读书会。你推开门，数一数，屋里只有十六个座位。",
+            "lines": [
+              "读书会　20 人"
+            ]
+          },
+          {
+            "id": "small",
+            "at": 8.518,
+            "caption": "",
+            "lines": [
+              "The room is too small."
+            ]
+          },
+          {
+            "id": "smallZh",
+            "at": 10.854,
+            "caption": "房间太小了。这里的太小，说的是小到坐不下所有人。还差四个座位。",
+            "lines": [
+              "The room is *too small*."
+            ]
+          },
+          {
+            "id": "grow",
+            "at": 18.582,
+            "caption": "管理员把隔板拉开，旁边还有四个座位。再数一遍，刚好二十个。",
+            "lines": [
+              "20 人　·　20 个座位"
+            ]
+          },
+          {
+            "id": "big",
+            "at": 25.35,
+            "caption": "",
+            "lines": [
+              "Now the room is big enough."
+            ]
+          },
+          {
+            "id": "bigZh",
+            "at": 28.166,
+            "caption": "现在房间够大了。说某个特点达到要求，表示够的这个词放在形容词后面。",
+            "lines": [
+              "Now the room is big *enough*."
+            ]
+          },
+          {
+            "id": "raise",
+            "at": 36.092,
+            "caption": "临时又来了两位朋友。房间没变，现在怎么说？",
+            "lines": [
+              "The room is ___."
+            ]
+          },
+          {
+            "id": "no",
+            "at": 42.206,
+            "caption": "还是这间屋子，人数一变，又坐不下了。关键是拿实际条件和需要比。",
+            "lines": [
+              "The room is *too small*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "人数变化后重新判断",
+            "review": 18.582,
+            "openAt": 36.092,
+            "at": 40.806,
+            "resume": 42.056
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.518,
+          10.854,
+          18.582,
+          25.35,
+          28.166,
+          36.092,
+          42.206
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S05/chapter-2.mp3",
+        "seconds": 50.274,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "我们又搬来两把椅子。这下，大家都有座位了。听听怎么说。",
+            "lines": [
+              "读书会　·　22 人"
+            ]
+          },
+          {
+            "id": "seats",
+            "at": 7.118,
+            "caption": "",
+            "lines": [
+              "We have enough seats."
+            ]
+          },
+          {
+            "id": "n",
+            "at": 9.286,
+            "caption": "我们有足够的座位。说数量够，表示足够的词通常放在名词前面。",
+            "lines": [
+              "We have *enough* seats."
+            ]
+          },
+          {
+            "id": "side",
+            "at": 16.53,
+            "caption": "一起读一遍。够大，先说大。座位够，先说够。",
+            "lines": [
+              "big enough",
+              "enough seats"
+            ]
+          },
+          {
+            "id": "window",
+            "at": 22.154,
+            "caption": "你在窗边坐下，朋友问，要不要把窗户关上？",
+            "lines": [
+              "The room is warm.::屋里很暖和"
+            ]
+          },
+          {
+            "id": "where",
+            "at": 26.718,
+            "caption": "你想说，屋里够暖和。把表示够的词放到合适的位置。",
+            "lines": [
+              "The room is warm."
+            ]
+          },
+          {
+            "id": "warm",
+            "at": 33.312,
+            "caption": "",
+            "lines": [
+              "The room is warm enough."
+            ]
+          },
+          {
+            "id": "warmZh",
+            "at": 35.72,
+            "caption": "屋里够暖和，不用关窗。暖和是房间的特点，所以表示够的词，跟在形容词后面。",
+            "lines": [
+              "The room is warm *enough*."
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 44.206,
+            "caption": "再看座位。说的是数量够，它就放在名词前面。",
+            "lines": [
+              "The room is warm enough.",
+              "We have *enough* seats."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "给 enough 找位置",
+            "review": 7.118,
+            "openAt": 26.718,
+            "at": 31.912,
+            "resume": 33.162
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.118,
+          9.286,
+          16.53,
+          22.154,
+          26.718,
+          33.312,
+          35.72,
+          44.206
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S05/chapter-3.mp3",
+        "seconds": 45.314,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "读书会结束，朋友夸场地很安静。她只是感叹，并没有说安静得过了头。",
+            "lines": [
+              "夸一夸场地"
+            ]
+          },
+          {
+            "id": "so",
+            "at": 7.358,
+            "caption": "",
+            "lines": [
+              "It’s so quiet!"
+            ]
+          },
+          {
+            "id": "soZh",
+            "at": 9.286,
+            "caption": "真安静呀！直接强调安静这个特点，用屏幕上这个短词。",
+            "lines": [
+              "It’s *so* quiet!::强调特点"
+            ]
+          },
+          {
+            "id": "such",
+            "at": 15.714,
+            "caption": "",
+            "lines": [
+              "It’s so quiet!",
+              "It’s such a quiet room!"
+            ]
+          },
+          {
+            "id": "suchZh",
+            "at": 18.29,
+            "caption": "真是个安静的房间！这次带上了房间这个名词，用下面的结构，别漏掉冠词。",
+            "lines": [
+              "It’s so quiet!",
+              "It’s *such a quiet room*!::带着名词一起说"
+            ]
+          },
+          {
+            "id": "showPick",
+            "at": 26.526,
+            "caption": "换个场合。演出散场了，你想说，真是场精彩的演出！这里怎么填？",
+            "lines": [
+              "It was ___ a great show!"
+            ]
+          },
+          {
+            "id": "show",
+            "at": 34.464,
+            "caption": "",
+            "lines": [
+              "It was such a great show!"
+            ]
+          },
+          {
+            "id": "showZh",
+            "at": 36.968,
+            "caption": "真是一场精彩的演出！如果只说精彩，也可以像这样说。",
+            "lines": [
+              "It was *such* a great show!"
+            ]
+          },
+          {
+            "id": "great",
+            "at": 42.866,
+            "caption": "",
+            "lines": [
+              "It was such a great show!",
+              "It was so great!"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "换一种感叹",
+            "review": 15.714,
+            "openAt": 26.526,
+            "at": 33.064,
+            "resume": 34.314
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.358,
+          9.286,
+          15.714,
+          18.29,
+          26.526,
+          34.464,
+          36.968,
+          42.866
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S05/chapter-4.mp3",
+        "seconds": 21.978,
+        "cues": [
+          {
+            "id": "hold",
+            "at": 0.75,
+            "caption": "茶很烫，茶烫得没法喝。要表达第二种意思，你会选哪个词？",
+            "lines": [
+              "The tea is so hot!",
+              "The tea is too hot to drink."
+            ]
+          },
+          {
+            "id": "tea",
+            "at": 9.798,
+            "caption": "",
+            "lines": [
+              "The tea is so hot!",
+              "The tea is *too hot* to drink."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 12.374,
+            "caption": "茶太烫了，没法喝。先看有没有超过限度。表达程度，还要看接什么词。",
+            "lines": [
+              "too hot　·　cool enough",
+              "enough time",
+              "so hot　·　such a hot day"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          9.798,
+          12.374
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/seventh/S05/explain-1.mp3",
+        "seconds": 8.902,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S05/explain-2.mp3",
+        "seconds": 9.142,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.294
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S05/explain-3.mp3",
+        "seconds": 8.974,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.126
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S05/explain-4.mp3",
+        "seconds": 8.254,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/S05/explain-5.mp3",
+        "seconds": 9.142,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      }
+    ]
+  },
+  "K01": {
+    "phases": [
+      "两者相比与整组之最",
+      "短词的词尾与拼写",
+      "以辅音字母加 y 结尾的变化",
+      "用 more、most 和不规则形式",
+      "先定范围，再选形式"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "请点出三只包里最重的那一只。",
+        "sentence": "Which bag is the heaviest?",
+        "pieces": [
+          "蓝包",
+          "绿包",
+          "橙包"
+        ],
+        "answer": "橙包",
+        "hint": "这次三只都要看，哪一只的公斤数最大？",
+        "gloss": "bag 包 · kg 公斤"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "今天比昨天热。看看这个词的结尾，试着写出它的比较级。",
+        "sentence": "It’s ___ today than it was yesterday.",
+        "pieces": [
+          "hotter"
+        ],
+        "answer": "hotter",
+        "hint": "先双写最后的 t，再接 er。",
+        "wordHints": {
+          "hoter": "已经加了 er，还少一次双写。看看结尾的 t。",
+          "hottest": "这是最高级。今天只跟昨天比，换一个词尾。"
+        }
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "请写出容易的最高级。",
+        "sentence": "This is the ___ question.",
+        "pieces": [
+          "easiest"
+        ],
+        "answer": "easiest",
+        "hint": "先换最后一个字母，再用表示整组之最的词尾。",
+        "wordHints": {
+          "easyest": "词尾选对了。还要先把 y 换成 i。",
+          "easier": "拼写变化做对了，这里要说最容易。"
+        }
+      },
+      "4": {
+        "kind": "choice",
+        "prompt": "昨天已经很冷，今天天气更糟了。怎么补全这句话？",
+        "sentence": "The weather is ___ today.",
+        "pieces": [
+          "worse",
+          "worst",
+          "badder"
+        ],
+        "answer": "worse",
+        "hint": "比较今天和昨天的天气，在表示差的那一组里找比较级。",
+        "gloss": "weather 天气"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/seventh/K01/chapter-1.mp3",
+        "seconds": 63.436,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "你要帮朋友分行李。先拎一下这两个包，蓝色的两公斤，绿色的四公斤。",
+            "lines": [
+              "两只背包"
+            ]
+          },
+          {
+            "id": "heavy",
+            "at": 8.558,
+            "caption": "",
+            "lines": [
+              "The green bag is heavier than the blue one."
+            ]
+          },
+          {
+            "id": "zh",
+            "at": 11.926,
+            "caption": "绿包比蓝包重。两只包比的是重量，绿色的那只更重。",
+            "lines": [
+              "The green bag is *heavier* than the blue one."
+            ]
+          },
+          {
+            "id": "than",
+            "at": 18.214,
+            "caption": "这就是比较级。先说谁更重，跟在这个小词后面的，是拿来作比较的蓝包。",
+            "lines": [
+              "The green bag is heavier *than* the blue one."
+            ]
+          },
+          {
+            "id": "third",
+            "at": 26.038,
+            "caption": "门边还有一个橙色的包，重五公斤。刚才那句话还对吗？",
+            "lines": [
+              "The green bag is heavier than the blue one."
+            ]
+          },
+          {
+            "id": "keep",
+            "at": 33.296,
+            "caption": "当然对。绿包依然比蓝包重。现在换个问题，三只包里哪一只最重？",
+            "lines": [
+              "The green bag is heavier than the blue one."
+            ]
+          },
+          {
+            "id": "choose",
+            "at": 40.664,
+            "caption": "请点出三只包里最重的那一只。",
+            "lines": [
+              "Which bag is the heaviest?"
+            ]
+          },
+          {
+            "id": "high",
+            "at": 45.818,
+            "caption": "",
+            "lines": [
+              "The orange bag is the heaviest of the three."
+            ]
+          },
+          {
+            "id": "highZh",
+            "at": 49.042,
+            "caption": "三只包中，橙包最重。把它放回整组，重量排在第一，这才用最高级。",
+            "lines": [
+              "The orange bag is the *heaviest* of the three."
+            ]
+          },
+          {
+            "id": "the",
+            "at": 57.67,
+            "caption": "这里最高级前用定冠词，句尾还交代了比较的范围。",
+            "lines": [
+              "The orange bag is *the heaviest* of the three."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "换到整组来判断",
+            "review": 26.038,
+            "openAt": 40.664,
+            "at": 44.418,
+            "resume": 45.668
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.558,
+          11.926,
+          18.214,
+          26.038,
+          33.296,
+          40.664,
+          45.818,
+          49.042,
+          57.67
+        ]
+      },
+      {
+        "file": "/grammar/seventh/K01/chapter-2.mp3",
+        "seconds": 62.84,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "比较绳子的长度，怎么说更长，怎么说最长呢？先看看这两个词尾。",
+            "lines": [
+              "long"
+            ]
+          },
+          {
+            "id": "long",
+            "at": 8.818,
+            "caption": "",
+            "lines": [
+              "This rope is longer than mine."
+            ]
+          },
+          {
+            "id": "zh",
+            "at": 11.466,
+            "caption": "这根绳子比我的长。许多短的形容词，比较级用左边的词尾，最高级用右边的。",
+            "lines": [
+              "longer　·　longest"
+            ]
+          },
+          {
+            "id": "e",
+            "at": 19.912,
+            "caption": "如果结尾已经有不发音的 E，就留下它，只补缺的部分。",
+            "lines": [
+              "nice　→　nicer　·　nicest"
+            ]
+          },
+          {
+            "id": "g",
+            "at": 25.74,
+            "caption": "再看大。这个单音节词末尾是一个短元音，后面只有一个辅音字母。先双写它。",
+            "lines": [
+              "big　→　bigger　·　biggest"
+            ]
+          },
+          {
+            "id": "contrast",
+            "at": 34.388,
+            "caption": "再看表示长度的这个词。元音后面已经有两个辅音字母，不用双写。下面这三个字母在词尾时，也不用双写。",
+            "lines": [
+              "long　→　longer",
+              "big　→　bigger"
+            ]
+          },
+          {
+            "id": "try",
+            "at": 45.434,
+            "caption": "今天比昨天热。看看这个词的结尾，试着写出它的比较级。",
+            "lines": [
+              "It’s ___ today than it was yesterday."
+            ]
+          },
+          {
+            "id": "hot",
+            "at": 52.34,
+            "caption": "",
+            "lines": [
+              "It’s hotter today than it was yesterday."
+            ]
+          },
+          {
+            "id": "hotZh",
+            "at": 55.564,
+            "caption": "今天比昨天热。中间两个相同的字母，就是双写留下的痕迹。",
+            "lines": [
+              "It’s *hotter* today than it was yesterday."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "自己写比较级",
+            "review": 25.74,
+            "openAt": 45.434,
+            "at": 50.94,
+            "resume": 52.19
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.818,
+          11.466,
+          19.912,
+          25.74,
+          34.388,
+          45.434,
+          52.34,
+          55.564
+        ]
+      },
+      {
+        "file": "/grammar/seventh/K01/chapter-3.mp3",
+        "seconds": 41.182,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "回到刚才的背包。重这个词有两个音节，最后一个字母是 Y，它前面是辅音字母。",
+            "lines": [
+              "heavy"
+            ]
+          },
+          {
+            "id": "change",
+            "at": 9.098,
+            "caption": "这类常见的双音节形容词，先把 Y 换成 I，再接比较级或最高级的词尾。",
+            "lines": [
+              "heavy　→　heavier　·　heaviest"
+            ]
+          },
+          {
+            "id": "big",
+            "at": 17.172,
+            "caption": "",
+            "lines": [
+              "This is the heaviest bag."
+            ]
+          },
+          {
+            "id": "bigZh",
+            "at": 19.436,
+            "caption": "这是最重的包。现在把重换成容易，试着说最容易的那道题。",
+            "lines": [
+              "This is the *heaviest* bag."
+            ]
+          },
+          {
+            "id": "easyTry",
+            "at": 26.74,
+            "caption": "请写出容易的最高级。",
+            "lines": [
+              "This is the ___ question."
+            ]
+          },
+          {
+            "id": "easy",
+            "at": 31.006,
+            "caption": "",
+            "lines": [
+              "This is the easiest question."
+            ]
+          },
+          {
+            "id": "easyZh",
+            "at": 33.654,
+            "caption": "这是最容易的一道题。比较级和最高级在这里都得先换字母。",
+            "lines": [
+              "easier　·　easiest"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "把新词放回句中",
+            "review": 9.098,
+            "openAt": 26.74,
+            "at": 29.606,
+            "resume": 30.856
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          9.098,
+          17.172,
+          19.436,
+          26.74,
+          31.006,
+          33.654
+        ]
+      },
+      {
+        "file": "/grammar/seventh/K01/chapter-4.mp3",
+        "seconds": 72.118,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "下次挑包，朋友更看重舒适度。听听比较这两个包的时候，哪里发生了变化。",
+            "lines": [
+              "换一个标准　·　舒适度"
+            ]
+          },
+          {
+            "id": "more",
+            "at": 8.726,
+            "caption": "",
+            "lines": [
+              "This bag is more comfortable than mine."
+            ]
+          },
+          {
+            "id": "moreZh",
+            "at": 11.854,
+            "caption": "这只包比我的更舒服。像这样较长的词，通常让原词保持不动，在前面加一个词。",
+            "lines": [
+              "This bag is *more* comfortable than mine."
+            ]
+          },
+          {
+            "id": "most",
+            "at": 20.558,
+            "caption": "",
+            "lines": [
+              "This is the most comfortable bag."
+            ]
+          },
+          {
+            "id": "mostZh",
+            "at": 22.966,
+            "caption": "这是最舒服的包。表示最，就把前面的小词换掉。别再给后面加一次最高级词尾。",
+            "lines": [
+              "This is the *most* comfortable bag."
+            ]
+          },
+          {
+            "id": "edge",
+            "at": 32.02,
+            "caption": "双音节词有时会有两种常用说法。碰到拿不准的词，可以查词典。",
+            "lines": [
+              "cleverer　·　more clever"
+            ]
+          },
+          {
+            "id": "odd",
+            "at": 39.188,
+            "caption": "还有两组特别常用，得把它们当一组记。好、更好、最好。差、更差、最差。",
+            "lines": [
+              "good　　better　　best",
+              "bad　　worse　　worst"
+            ]
+          },
+          {
+            "id": "better",
+            "at": 47.664,
+            "caption": "",
+            "lines": [
+              "This one is better."
+            ]
+          },
+          {
+            "id": "best",
+            "at": 49.688,
+            "caption": "",
+            "lines": [
+              "This one is better.",
+              "It’s the best of the three."
+            ]
+          },
+          {
+            "id": "bestZh",
+            "at": 51.952,
+            "caption": "这个更好，是三个里最好的。现在回到表示差的那一组。",
+            "lines": [
+              "good　　better　　best",
+              "bad　　worse　　worst"
+            ]
+          },
+          {
+            "id": "bad",
+            "at": 58.408,
+            "caption": "昨天已经很冷，今天天气更糟了。怎么补全这句话？",
+            "lines": [
+              "The weather is ___ today."
+            ]
+          },
+          {
+            "id": "worse",
+            "at": 64.354,
+            "caption": "",
+            "lines": [
+              "The weather is worse today."
+            ]
+          },
+          {
+            "id": "worseZh",
+            "at": 66.522,
+            "caption": "今天天气更糟。这个比较级整个词都变了。",
+            "lines": [
+              "The weather is *worse* today."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 4,
+            "label": "换用不规则形式",
+            "review": 39.188,
+            "openAt": 58.408,
+            "at": 62.954,
+            "resume": 64.204
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.726,
+          11.854,
+          20.558,
+          22.966,
+          32.02,
+          39.188,
+          47.664,
+          49.688,
+          51.952,
+          58.408,
+          64.354,
+          66.522
+        ]
+      },
+      {
+        "file": "/grammar/seventh/K01/chapter-5.mp3",
+        "seconds": 29.86,
+        "cues": [
+          {
+            "id": "hold",
+            "at": 0.75,
+            "caption": "最后看三条路。绿线比蓝线长，却不是三条里最长的。想一想，这两个空怎么填？",
+            "lines": [
+              "The green route is ___ than the blue one.",
+              "The orange route is the ___."
+            ]
+          },
+          {
+            "id": "one",
+            "at": 12.274,
+            "caption": "",
+            "lines": [
+              "The green route is longer than the blue one.",
+              "The orange route is the ___."
+            ]
+          },
+          {
+            "id": "two",
+            "at": 15.258,
+            "caption": "",
+            "lines": [
+              "The green route is longer than the blue one.",
+              "The orange route is the longest."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 18.794,
+            "caption": "绿线比蓝线长，橙线最长。先看比什么、和谁比，还是要在整组里找第一，再选词形。",
+            "lines": [
+              "The green route is *longer* than the blue one.",
+              "The orange route is the longest."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          12.274,
+          15.258,
+          18.794
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/seventh/K01/explain-1.mp3",
+        "seconds": 8.11,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/K01/explain-2.mp3",
+        "seconds": 9.55,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/K01/explain-3.mp3",
+        "seconds": 10.414,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/K01/explain-4.mp3",
+        "seconds": 11.48,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.198
+          },
+          {
+            "at": 4.632
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/K01/explain-5.mp3",
+        "seconds": 10.582,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/K01/explain-6.mp3",
+        "seconds": 11.374,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/K01/explain-7.mp3",
+        "seconds": 8.974,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      }
+    ]
+  },
+  "K02": {
+    "phases": [
+      "同一属性达到相同程度",
+      "否定比较的方向",
+      "比较两端要对应"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "要说清这两只包哪一点相同，怎么把这句话补完整？",
+        "sentence": "The orange bag is ___ the blue one.",
+        "pieces": [
+          "as expensive as",
+          "as heavy as"
+        ],
+        "answer": "as expensive as",
+        "hint": "对照两张标签。公斤数和价钱，哪一项相同？",
+        "gloss": "heavy 重的 · expensive 贵的 · orange 橙色的",
+        "wordHints": {
+          "as heavy as": "看看两个公斤数。它们真的一样重吗？"
+        }
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "换成两条路。读这句话，你会选哪条更短的路？",
+        "sentence": "The lake road is not as long as the hill road.",
+        "pieces": [
+          "湖边的路",
+          "山上的路",
+          "两条一样长"
+        ],
+        "answer": "湖边的路",
+        "hint": "前面那条路没达到后面那条路的长度。",
+        "gloss": "lake 湖 · hill 山丘 · long 长的"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "我的自行车和你的一样快。看看句尾还留着什么，再填空。",
+        "sentence": "My bike is as fast as ___ bike.",
+        "pieces": [
+          "yours",
+          "you",
+          "your"
+        ],
+        "answer": "your",
+        "hint": "如果要把你的自行车完整说出来，名词前面放哪一个词？",
+        "gloss": "bike 自行车 · fast 快的",
+        "wordHints": {
+          "yours": "这个词独自就能代表你的自行车。再读读空格后面。",
+          "you": "比较的两端都是自行车。这里要表达的是谁的车。"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/seventh/K02/chapter-1.mp3",
+        "seconds": 61.969,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "给相机挑个背包。绿包和蓝包往秤上一放，都是两公斤。该怎么说？",
+            "lines": [
+              "两只包都重两公斤"
+            ]
+          },
+          {
+            "id": "equal",
+            "at": 8.748,
+            "caption": "",
+            "lines": [
+              "The green bag is as heavy as the blue one."
+            ]
+          },
+          {
+            "id": "zh",
+            "at": 12.452,
+            "caption": "绿包和蓝包一样重。两个相同的小词，把表示重量的形容词夹在了中间。",
+            "lines": [
+              "The green bag is as *heavy* as the blue one."
+            ]
+          },
+          {
+            "id": "form",
+            "at": 19.998,
+            "caption": "这里直接用原形。我们说的是一样重，用不着再给它加上更重的词尾。",
+            "lines": [
+              "as *heavy* as::原形"
+            ]
+          },
+          {
+            "id": "price",
+            "at": 27.366,
+            "caption": "不过，绿包只要八十元，蓝包却要一百元。一样重，价钱可不一样。",
+            "lines": [
+              "¥80　·　¥100"
+            ]
+          },
+          {
+            "id": "swap",
+            "at": 35.022,
+            "caption": "先放下绿色的包，换一个橙色的。看看两张标签。",
+            "lines": [
+              "蓝包　·　橙包"
+            ]
+          },
+          {
+            "id": "check",
+            "at": 40.57,
+            "caption": "要说清这两只包哪一点相同，怎么把这句话补完整？",
+            "lines": [
+              "The orange bag is ___ the blue one."
+            ]
+          },
+          {
+            "id": "samePrice",
+            "at": 46.828,
+            "caption": "",
+            "lines": [
+              "The orange bag is as expensive as the blue one."
+            ]
+          },
+          {
+            "id": "confirm",
+            "at": 51.031,
+            "caption": "橙色的包和蓝色的一样贵。两个都卖一百元，重量却差了一公斤。中间的形容词，决定我们在比什么。",
+            "lines": [
+              "The orange bag is as *expensive* as the blue one."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "读标签，选择比较的方面",
+            "review": 35.022,
+            "openAt": 40.57,
+            "at": 45.428,
+            "resume": 46.678
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.748,
+          12.452,
+          19.998,
+          27.366,
+          35.022,
+          40.57,
+          46.828,
+          51.031
+        ]
+      },
+      {
+        "file": "/grammar/seventh/K02/chapter-2.mp3",
+        "seconds": 39.626,
+        "cues": [
+          {
+            "id": "return",
+            "at": 0.75,
+            "caption": "再把八十元的绿包放回来。绿包和蓝包的价格不一样，该怎么说呢？",
+            "lines": [
+              "蓝包　·　绿包"
+            ]
+          },
+          {
+            "id": "not",
+            "at": 7.098,
+            "caption": "",
+            "lines": [
+              "The green bag is not as expensive as the blue one."
+            ]
+          },
+          {
+            "id": "zh",
+            "at": 10.634,
+            "caption": "绿包没有蓝包贵。绿包是八十元，对照的蓝包是一百元。",
+            "lines": [
+              "The green bag is *not as expensive as* the blue one."
+            ]
+          },
+          {
+            "id": "orient",
+            "at": 16.8,
+            "caption": "看清谁排在前面。说它没那么贵，指的就是前面的绿包价格更低。",
+            "lines": [
+              "The *green bag* is not as expensive as the blue one."
+            ]
+          },
+          {
+            "id": "new",
+            "at": 23.778,
+            "caption": "换成两条路。读这句话，你会选哪条更短的路？",
+            "lines": [
+              "The lake road is not as long as the hill road."
+            ]
+          },
+          {
+            "id": "roads",
+            "at": 29.964,
+            "caption": "",
+            "lines": [
+              "The lake road is not as long as the hill road."
+            ]
+          },
+          {
+            "id": "roadsZh",
+            "at": 33.572,
+            "caption": "湖边的路没有山上的路长。所以想少走一点，选湖边的路。",
+            "lines": [
+              "The *lake road* is not as long as the hill road."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "读出否定方向",
+            "review": 7.098,
+            "openAt": 23.778,
+            "at": 28.564,
+            "resume": 29.814
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.098,
+          10.634,
+          16.8,
+          23.778,
+          29.964,
+          33.572
+        ]
+      },
+      {
+        "file": "/grammar/seventh/K02/chapter-3.mp3",
+        "seconds": 69.287,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "要比两个人的书包，听听这句话，末尾指的是什么？",
+            "lines": [
+              "我的包　·　你的包"
+            ]
+          },
+          {
+            "id": "mine",
+            "at": 5.678,
+            "caption": "",
+            "lines": [
+              "My bag is as heavy as yours."
+            ]
+          },
+          {
+            "id": "back",
+            "at": 8.422,
+            "caption": "我的包和你的一样重。这里最后一个词，替你省去了你的包这整组词。",
+            "lines": [
+              "My bag is as heavy as *yours*.::your bag"
+            ]
+          },
+          {
+            "id": "which",
+            "at": 15.786,
+            "caption": "我的自行车和你的一样快。看看句尾还留着什么，再填空。",
+            "lines": [
+              "My bike is as fast as ___ bike."
+            ]
+          },
+          {
+            "id": "bike",
+            "at": 22.932,
+            "caption": "",
+            "lines": [
+              "My bike is as fast as your bike."
+            ]
+          },
+          {
+            "id": "bikeZh",
+            "at": 26.235,
+            "caption": "我的自行车和你的一样快。句尾还留着自行车这个名词，就用能接名词的形式。要省去名词，才换成下面这个词。",
+            "lines": [
+              "My bike is as fast as *your bike*.",
+              "My bike is as fast as *yours*."
+            ]
+          },
+          {
+            "id": "run",
+            "at": 37.503,
+            "caption": "",
+            "lines": [
+              "I run as fast as you."
+            ]
+          },
+          {
+            "id": "runZh",
+            "at": 40.151,
+            "caption": "我和你跑得一样快。说跑得怎么样，中间换成了副词，照样用原形。",
+            "lines": [
+              "I run as *fast* as you.::说明动作"
+            ]
+          },
+          {
+            "id": "hold",
+            "at": 47.857,
+            "caption": "自己试一句。两条丝带一样长，中间用长的原形，还是比较级？",
+            "lines": [
+              "This ribbon is as ___ as that one."
+            ]
+          },
+          {
+            "id": "answer",
+            "at": 57.255,
+            "caption": "",
+            "lines": [
+              "This ribbon is as long as that one."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 59.999,
+            "caption": "这条丝带和那条一样长。先对齐两端，中间放原形，再留意有没有否定。",
+            "lines": [
+              "This ribbon is as *long* as that one.::一样长"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "比较项和名词的保留",
+            "review": 5.678,
+            "openAt": 15.786,
+            "at": 21.532,
+            "resume": 22.782
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.678,
+          8.422,
+          15.786,
+          22.932,
+          26.235,
+          37.503,
+          40.151,
+          47.857,
+          57.255,
+          59.999
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/seventh/K02/explain-1.mp3",
+        "seconds": 7.942,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/K02/explain-2.mp3",
+        "seconds": 9.238,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/K02/explain-3.mp3",
+        "seconds": 7.87,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.566
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/K02/explain-4.mp3",
+        "seconds": 10.582,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/K02/explain-5.mp3",
+        "seconds": 8.59,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.566
+          }
+        ]
+      }
+    ]
+  },
+  "K04": {
+    "phases": [
+      "整段长度与比较基准",
+      "多出来的部分与差值",
+      "从结构判断数量关系"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "换成红绳和白绳。读这个句子，哪一根被当作一份？",
+        "sentence": "The red rope is twice as long as the white one.",
+        "pieces": [
+          "红绳",
+          "白绳"
+        ],
+        "answer": "白绳",
+        "hint": "把两倍的长度放在一边，先找拿来作比较的那根绳。",
+        "gloss": "rope 绳子 · white 白色的"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "蓝绳长四米。读读这句话，红绳一共多长？",
+        "sentence": "The red rope is two meters longer than the blue one.",
+        "pieces": [
+          "两米",
+          "八米",
+          "六米"
+        ],
+        "answer": "六米",
+        "hint": "先看蓝绳有多长，再读比较级前面的数量。",
+        "wordHints": {
+          "两米": "句子里的两米，是整根红绳，还是多出来的一段？",
+          "八米": "这里的 two 后面跟的是长度单位，还是表示倍数的词？"
+        },
+        "gloss": "meter 米 · longer 更长的"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/seventh/K04/chapter-1.mp3",
+        "seconds": 49.834,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "裁缝量了两条带子。蓝色的是三米，绿色的是六米。先拿蓝色的当尺子。",
+            "lines": [
+              "蓝带 3 米　·　绿带 6 米"
+            ]
+          },
+          {
+            "id": "fit",
+            "at": 9.826,
+            "caption": "从左边对齐。绿带正好能排下两条蓝带。听听这两倍怎么说。",
+            "lines": [
+              "两段一样长的蓝带"
+            ]
+          },
+          {
+            "id": "twice",
+            "at": 17.082,
+            "caption": "",
+            "lines": [
+              "The green ribbon is twice as long as the blue one."
+            ]
+          },
+          {
+            "id": "zh",
+            "at": 21.506,
+            "caption": "绿带的长度是蓝带的两倍。表示两倍的词，放在刚学过的同级比较结构前。",
+            "lines": [
+              "The green ribbon is *twice* as long as the blue one."
+            ]
+          },
+          {
+            "id": "base",
+            "at": 28.914,
+            "caption": "后面这条蓝带，才是用来当尺子的基准。两倍说的是整条绿带。",
+            "lines": [
+              "The green ribbon is twice as long as *the blue one*."
+            ]
+          },
+          {
+            "id": "pick",
+            "at": 36.142,
+            "caption": "换成红绳和白绳。读这个句子，哪一根被当作一份？",
+            "lines": [
+              "The red rope is twice as long as the white one."
+            ]
+          },
+          {
+            "id": "right",
+            "at": 42.64,
+            "caption": "红绳是白绳的两倍长。所以白绳是一份，红绳有这样的两份。",
+            "lines": [
+              "The red rope is twice as long as *the white one*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "找出一份的长度",
+            "review": 17.082,
+            "openAt": 36.142,
+            "at": 41.24,
+            "resume": 42.49
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.826,
+          17.082,
+          21.506,
+          28.914,
+          36.142,
+          42.64
+        ]
+      },
+      {
+        "file": "/grammar/seventh/K04/chapter-2.mp3",
+        "seconds": 45.241,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "回到刚才的两条带子。这回，按住一样长的这一截，只看右边多出来多少。",
+            "lines": [
+              "蓝带 3 米　·　绿带 6 米"
+            ]
+          },
+          {
+            "id": "delta",
+            "at": 8.066,
+            "caption": "",
+            "lines": [
+              "The green ribbon is three meters longer than the blue one."
+            ]
+          },
+          {
+            "id": "deltaZh",
+            "at": 12.394,
+            "caption": "绿带比蓝带长三米。这里的三米，指的是多出来的那一截。",
+            "lines": [
+              "The green ribbon is *three meters* longer than the blue one."
+            ]
+          },
+          {
+            "id": "form",
+            "at": 18.55,
+            "caption": "要说多出多少，在比较级前面加上差值和单位。",
+            "lines": [
+              "three meters *longer* than::比……长三米"
+            ]
+          },
+          {
+            "id": "how",
+            "at": 24.766,
+            "caption": "蓝绳长四米。读读这句话，红绳一共多长？",
+            "lines": [
+              "The red rope is two meters longer than the blue one."
+            ]
+          },
+          {
+            "id": "longer",
+            "at": 31.36,
+            "caption": "",
+            "lines": [
+              "The red rope is two meters longer than the blue one."
+            ]
+          },
+          {
+            "id": "solve",
+            "at": 35.433,
+            "caption": "红绳比蓝绳长两米。先留出和蓝绳一样长的四米，再接上多出的两米。红绳一共六米。",
+            "lines": [
+              "4 m + 2 m = 6 m"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "从差值读出全长",
+            "review": 8.066,
+            "openAt": 24.766,
+            "at": 29.96,
+            "resume": 31.21
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.066,
+          12.394,
+          18.55,
+          24.766,
+          31.36,
+          35.433
+        ]
+      },
+      {
+        "file": "/grammar/seventh/K04/chapter-3.mp3",
+        "seconds": 47.726,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "两倍有专门的说法。三倍、四倍呢？听听这张新桌子有多长。",
+            "lines": [
+              "旧桌 1 米"
+            ]
+          },
+          {
+            "id": "triple",
+            "at": 8.318,
+            "caption": "",
+            "lines": [
+              "The new table is three times as long as the old one."
+            ]
+          },
+          {
+            "id": "zh",
+            "at": 12.022,
+            "caption": "新桌是旧桌的三倍长。三倍用这两个词，后面仍然跟表示一样长的结构。",
+            "lines": [
+              "The new table is *three times* as long as the old one."
+            ]
+          },
+          {
+            "id": "hold",
+            "at": 19.518,
+            "caption": "旧桌长一米。想一想，新桌长几米？比旧桌多几米？",
+            "lines": [
+              "旧桌 1 米　·　新桌？"
+            ]
+          },
+          {
+            "id": "answer",
+            "at": 28.046,
+            "caption": "新桌全长三米。去掉旧桌的一米，多出来两米。",
+            "lines": [
+              "3 m − 1 m = 2 m"
+            ]
+          },
+          {
+            "id": "diff",
+            "at": 33.852,
+            "caption": "",
+            "lines": [
+              "The new table is two meters longer."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 36.908,
+            "caption": "新桌比旧桌多了两米。要说全长是几倍，先找一份。要说两者相差多少，只看多出来的那一段。",
+            "lines": [
+              "three times as long",
+              "two meters longer"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          8.318,
+          12.022,
+          19.518,
+          28.046,
+          33.852,
+          36.908
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/seventh/K04/explain-1.mp3",
+        "seconds": 9.718,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/K04/explain-2.mp3",
+        "seconds": 10.102,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.974
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/K04/explain-3.mp3",
+        "seconds": 10.174,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.398
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/K04/explain-4.mp3",
+        "seconds": 8.83,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.326
+          }
+        ]
+      }
+    ]
+  },
+  "K06": {
+    "phases": [
+      "同一个特点，两个对象",
+      "从后半句判断侧重点"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "散会后，同事这样评价刚才的会议。他更想表达什么？",
+        "sentence": "The meeting was more tiring than useful.",
+        "pieces": [
+          "比上一次开会更累",
+          "说它累人更贴切",
+          "说它有用更贴切"
+        ],
+        "answer": "说它累人更贴切",
+        "hint": "先看句末有没有提到另一场会，再找说话人更强调的评价。",
+        "wordHints": {
+          "比上一次开会更累": "末尾是另一场会，还是对同一场会的另一种评价？",
+          "说它有用更贴切": "两个评价都在句子里。看看哪一个跟在 more 后面。"
+        },
+        "gloss": "tiring 累人的 · useful 有用的"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "现在换一句话。读完后半句，他在比什么？",
+        "sentence": "The film was more exciting than the book.",
+        "pieces": [
+          "电影和书",
+          "刺激和吓人"
+        ],
+        "answer": "电影和书",
+        "hint": "最后提到的是另一个东西，还是另一种感受？",
+        "gloss": "film 电影 · exciting 令人兴奋的"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/seventh/K06/chapter-1.mp3",
+        "seconds": 65.21,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "连续两个周末去徒步。朋友问你，这两趟走下来，哪一趟更累？",
+            "lines": [
+              "上次的徒步　·　这次的徒步"
+            ]
+          },
+          {
+            "id": "two",
+            "at": 7.166,
+            "caption": "",
+            "lines": [
+              "This hike was more tiring than the last one."
+            ]
+          },
+          {
+            "id": "twoZh",
+            "at": 10.294,
+            "caption": "这次徒步比上次更累。上次那一趟，就是句末这个短语代替的内容。",
+            "lines": [
+              "This hike was more tiring than *the last one*.::上次徒步"
+            ]
+          },
+          {
+            "id": "axis",
+            "at": 17.578,
+            "caption": "摆在两边的是两次徒步。两次都用同一个标准来比，看哪次更累人。",
+            "lines": [
+              "This hike was *more tiring* than the last one."
+            ]
+          },
+          {
+            "id": "turn",
+            "at": 25.124,
+            "caption": "可是朋友接着问，这条路是不是特别难走？现在我们只说今天这一次。",
+            "lines": [
+              "今天这一次"
+            ]
+          },
+          {
+            "id": "one",
+            "at": 32.468,
+            "caption": "",
+            "lines": [
+              "This hike was more tiring than difficult."
+            ]
+          },
+          {
+            "id": "oneZh",
+            "at": 35.596,
+            "caption": "这次徒步，与其说难，不如说累。路倒不难走，只是走得腿都酸了。",
+            "lines": [
+              "This hike was more *tiring* than difficult."
+            ]
+          },
+          {
+            "id": "explain",
+            "at": 43.484,
+            "caption": "末尾变成了另一个评价。我们在给同一次经历挑一个更贴切的词。",
+            "lines": [
+              "This hike was more tiring than *difficult*.::另一个评价"
+            ]
+          },
+          {
+            "id": "match",
+            "at": 50.52,
+            "caption": "散会后，同事这样评价刚才的会议。他更想表达什么？",
+            "lines": [
+              "The meeting was more tiring than useful."
+            ]
+          },
+          {
+            "id": "correct",
+            "at": 57.114,
+            "caption": "与其说这场会有用，不如说它累人。说话人觉得累人这个评价更贴切。",
+            "lines": [
+              "The meeting was more *tiring* than useful."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "从语境选评价",
+            "review": 32.468,
+            "openAt": 50.52,
+            "at": 55.714,
+            "resume": 56.964
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          7.166,
+          10.294,
+          17.578,
+          25.124,
+          32.468,
+          35.596,
+          43.484,
+          50.52,
+          57.114
+        ]
+      },
+      {
+        "file": "/grammar/seventh/K06/chapter-2.mp3",
+        "seconds": 59.582,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "朋友推荐了一本书，说完前半句，你能确定他在比较哪两样东西吗？",
+            "lines": [
+              "The book was more amusing than …"
+            ]
+          },
+          {
+            "id": "fun",
+            "at": 8.244,
+            "caption": "",
+            "lines": [
+              "The book was more amusing than scary."
+            ]
+          },
+          {
+            "id": "funZh",
+            "at": 11.06,
+            "caption": "这本书与其说吓人，不如说好笑。这里刻意把两种评价放在一起。",
+            "lines": [
+              "The book was more *amusing* than scary."
+            ]
+          },
+          {
+            "id": "caution",
+            "at": 18.794,
+            "caption": "这不表示书里一点吓人的地方也没有。只说好笑更能概括他的感受。",
+            "lines": [
+              "amusing　·　scary"
+            ]
+          },
+          {
+            "id": "swap",
+            "at": 25.19,
+            "caption": "现在换一句话。读完后半句，他在比什么？",
+            "lines": [
+              "The film was more exciting than the book."
+            ]
+          },
+          {
+            "id": "film",
+            "at": 30.824,
+            "caption": "",
+            "lines": [
+              "The film was more exciting than the book."
+            ]
+          },
+          {
+            "id": "filmZh",
+            "at": 33.64,
+            "caption": "电影比书更精彩。这次，后面是另一个对象。",
+            "lines": [
+              "The film was more exciting than *the book*."
+            ]
+          },
+          {
+            "id": "hold",
+            "at": 39.534,
+            "caption": "再看这两句，只读后半截。哪一句在描述同一件事的两个方面？",
+            "lines": [
+              "The trip was more relaxing than the last one.",
+              "The trip was more relaxing than exciting."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 48.298,
+            "caption": "第二句。与其说这趟旅行刺激，不如说很放松。读到比较词，别急着翻译，先读完后半句。",
+            "lines": [
+              "The trip was more relaxing than the last one.",
+              "The trip was more relaxing than *exciting*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "找出比较对象",
+            "review": 8.244,
+            "openAt": 25.19,
+            "at": 29.424,
+            "resume": 30.674
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.244,
+          11.06,
+          18.794,
+          25.19,
+          30.824,
+          33.64,
+          39.534,
+          48.298
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/seventh/K06/explain-1.mp3",
+        "seconds": 10.006,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.398
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/K06/explain-2.mp3",
+        "seconds": 9.382,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/K06/explain-3.mp3",
+        "seconds": 9.142,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventh/K06/explain-4.mp3",
+        "seconds": 15.416,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          },
+          {
+            "at": 6.888
+          }
+        ]
+      }
+    ]
+  }
+}

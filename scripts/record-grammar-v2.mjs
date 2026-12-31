@@ -27,11 +27,14 @@ for(const [i,text] of ["I bought a book.","The book is interesting.","I bought i
 const tense=process.argv.includes("--tense");
 const questions=process.argv.includes("--questions");
 const subject=process.argv.includes("--subject");
-const chapterArgs=process.argv.filter(a=>/^--(first|second)/.test(a));
-const chapter=chapterArgs[0]?.split("=")[1];
-const authoring=chapterArgs[0]?.startsWith("--second")?await import("./second-chapter.mjs"):await import("./first-chapter.mjs");
-if(chapterArgs.length&&(chapterArgs.length!==1||!/^--(first|second)=\w+$/.test(chapterArgs[0])||!authoring.units.includes(chapter)))throw Error("Unknown lesson");
-const classroom=chapter?authoring.script(chapter).takes:subject?subjectTakes:questions?questionTakes:tense?tenseTakes:relativeTakes;
+import {reviewTakes} from "./grammar-review-takes.mjs";
+import {chapterChoice,guidedChapter} from "./guided-chapters.mjs";
+const selected=chapterChoice(process.argv.slice(2),true);
+const chapter=selected?.unit;
+const review=chapter==="review";
+const authoring=selected&&!review&&await guidedChapter(selected.name);
+if(chapter&&!review&&!authoring.units.includes(chapter))throw Error("Unknown lesson");
+const classroom=review?reviewTakes(selected.name):chapter?authoring.script(chapter).takes:subject?subjectTakes:questions?questionTakes:tense?tenseTakes:relativeTakes;
 const continuous=!!chapter||subject||questions||tense||process.argv.includes("--continuous");
 const only=process.argv.find(arg=>arg.startsWith("--only="))?.slice(7).split(",");
 if(only&&(!continuous||only.some(id=>!classroom.some(t=>t.id===id))))throw Error("Unknown classroom take");
@@ -42,11 +45,13 @@ const takes=continuous
   :original;
 if(original.length!==27||new Set(takes.map(t=>t.file)).size!==takes.length)throw Error("Check the recording list");
 console.log("Planned clips",takes.length,"Text characters",takes.reduce((n,t)=>n+[...t.text].length,0));
-const edited=hash=>continuous&&existsSync(join(cache,hash+".pcm"));
+const edited=hash=>continuous&&!review&&existsSync(join(cache,hash+".pcm"));
+const counted=new Set();
 let estimate=0,missing=0;
 for(const {text,voice} of takes){
   const hash=speechKey(model+":"+voice,text);
-  if(edited(hash)||await readMP3(join(cache,hash+".mp3")))continue;
+  if(counted.has(hash)||edited(hash)||await readMP3(join(cache,hash+".mp3")))continue;
+  counted.add(hash);
   estimate+=[...text].reduce((n,c)=>n+(/[\u3400-\u9fff]/u.test(c)?2:1),0);
   missing++;
 }

@@ -1,0 +1,71 @@
+.intro,.comparison,.example {
+  display:grid;align-content:center;justify-items:center;min-height:clamp(175px,26vh,260px);
+  font:clamp(24px,2.72vw,38px)/1.5 var(--font-reading);letter-spacing:-.012em;
+}
+.intro {gap:12px}
+.intro svg {color:var(--green)}
+.comparison {gap:clamp(16px,3vh,34px);--offset:2.35em;--width:7.9em}
+.comparison[data-camera=true] {--width:11.75em}
+.comparison[data-kitchen=true] {--width:9.7em}
+.comparison[data-summary=true] {gap:clamp(7px,1.35vh,15px);font-size:clamp(22px,2.4vw,32px)}
+.comparison[data-summary=true] .entry {min-height:calc(1.7em + 30px)}
+.entry {position:relative;min-height:calc(1.7em + 31px)}
+.entry[data-quiet=true] {opacity:.48}
+.line {
+  position:relative;display:block;text-align:left;white-space:nowrap;
+  width:var(--width);font:inherit;line-height:1.7;letter-spacing:inherit;
+}
+.line .subject {display:inline-block;min-width:var(--offset);text-align:right}
+.verb,.group,.unit,[data-focus].subject,.group>span {position:relative;isolation:isolate}
+.verb[data-link=true]::after {
+  content:"";position:absolute;left:-.32em;right:-.32em;height:.19em;bottom:-.14em;
+  border:1.5px solid var(--green);border-top:0;border-radius:0 0 5px 5px;
+}
+.group [data-focus=true],.subject[data-focus=true],.unit[data-active=true],.line[data-state=correct] {color:var(--green)}
+.group[data-pair=true]::before,
+.group [data-focus=true]:not([data-link=true])::before,
+.unit[data-active=true]::before,.unit button[data-state=correct]::before {
+  content:"";position:absolute;inset:60% -.08em .01em;z-index:-1;
+  background:url("/brand/word-brush.svg") center/100% 100% no-repeat;
+}
+.note,.role {font:550 clamp(14px,1.1vw,16px)/1.45 var(--font-ui);letter-spacing:0;color:var(--green)}
+.note {display:block;margin-top:6px}
+.line:is(button) {border-radius:10px;box-shadow:0 0 0 1px var(--border-default);background:var(--bg-surface)}
+.line:is(button):enabled:hover,.unit button:enabled:hover {background:var(--accent-soft);color:var(--green)}
+.line[data-state=correct] {box-shadow:0 0 0 1px #62b686;background:var(--accent-soft)}
+.line[data-state=wrong],.unit button[data-state=wrong] {color:var(--amber);background:#faecda}
+.entry .line[data-state=wrong] {box-shadow:0 0 0 1px #d3a46f}
+.line[data-state=wrong]:enabled:hover,.unit button[data-state=wrong]:enabled:hover {color:var(--amber);background:#faecda}
+.example {font-size:clamp(23px,2.46vw,34px);padding-inline:1em}
+.words {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;column-gap:.27em;row-gap:1.4em;padding-bottom:1.15em}
+.unit {display:inline-block;white-space:nowrap}
+.unit button {position:relative;font:inherit;color:inherit;letter-spacing:inherit;border-radius:6px}
+.unit button:enabled {text-decoration:underline;text-underline-offset:.21em;text-decoration-thickness:1px;text-decoration-color:#95a9a3}
+.unit[data-retained=true] {color:var(--green)}
+.unit[data-retained=true]:not([data-active=true])::after {
+  content:"";height:2px;border-radius:2px;background:#74ad90;position:absolute;bottom:1px;left:0;right:0
+}
+.role {position:absolute;white-space:nowrap;top:calc(100% + 8px);left:50%;translate:-50% 0}
+.unit[data-pair=true]::before {content:"";position:absolute;inset:60% -.15em .18em;z-index:-1;background:var(--wash)}
+@media(prefers-reduced-motion:no-preference){
+  .comparison[data-summary=true] .line {animation:arrive .48s ease-out both}
+  .comparison[data-summary=true] .entry:nth-child(2) .line {animation-delay:.12s}
+  .comparison[data-summary=true] .entry:nth-child(3) .line {animation-delay:.24s}
+  .entry[data-arrive=true] .line,.unit[data-arrive=true]>span {animation:arrive .42s ease-out both}
+  .intro,.role,.note,.entry[data-shift=true] .subject span,.entry[data-shift=true] .verb span {animation:arrive .42s ease-out both}
+  .entry[data-shift=true] .verb span {animation-delay:.24s}
+  .entry,.line,.unit,.unit button,.group span {transition:opacity .4s ease,color .3s ease,background-color .22s ease,box-shadow .25s ease}
+  .group::before,.group [data-focus=true]::before,.verb::after,.unit::before,.unit::after,.unit button::before {
+    animation:trace .53s cubic-bezier(.24,.65,.2,1) both
+  }
+  button.line:enabled:active,.unit button:enabled:active {transform:scale(.97)}
+  @keyframes trace {from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+  @keyframes arrive {from{opacity:0;transform:translateY(4px)}}
+}
+@media(max-width:560px){
+  .comparison:is([data-camera=true],[data-kitchen=true]) {font-size:clamp(18px,6.3vw,25px)}
+  .example {font-size:clamp(19px,5.6vw,24px);padding-inline:.6em}
+  .role {font-size:12px}
+  .unit button {min-height:34px}
+  .line:is(button) {min-height:44px}
+}

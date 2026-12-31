@@ -1,0 +1,4151 @@
+{
+  "P01": {
+    "phases": [
+      "主句的动作与中间的说明",
+      "完整主语和主句谓语"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "今天早上发生了哪件事？",
+        "sentence": "The parcel that arrived this morning was sent from Rome.",
+        "pieces": [
+          "包裹寄出",
+          "包裹送达",
+          "两件事都在今早"
+        ],
+        "answer": "包裹送达",
+        "hint": "两个动作之间夹着时间，试着从前往后读到时间这里停一下。",
+        "gloss": "parcel 包裹 · arrive 到达 · send 寄"
+      },
+      "2": {
+        "kind": "span",
+        "prompt": "哪一组词一起说书被寄出了？请圈出来。",
+        "sentence": "The books that we paid for last week were shipped yesterday.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@8-9",
+        "hint": "表示「被寄出」，要把表示过去的助动词也带上。",
+        "gloss": "pay for 付款购买 · ship 发货"
+      },
+      "3": {
+        "kind": "structure",
+        "prompt": "在通知里圈出完整主语和主句的谓语动词组。",
+        "sentence": "The bikes that we ordered in June were delivered today.",
+        "parts": [
+          {
+            "label": "完整主语",
+            "start": 0,
+            "end": 6,
+            "hint": "把「我们六月订的」接在自行车后面，再一起圈起来。",
+            "why": "这整组词说的是哪批车。",
+            "near": {
+              "@0-1": "找到了中心词。哪一批车呢？把后面的说明也带上。",
+              "@2-6": "这是给车加的说明，还要接回它说的是哪样东西。"
+            }
+          },
+          {
+            "label": "主句谓语",
+            "start": 7,
+            "end": 8,
+            "hint": "表示「被送到」要连同助动词，时间词留在外面。",
+            "why": "这两个词一起告诉我们车被送到了。",
+            "near": {
+              "@8": "少了一个词。把前面帮助表示「被送到」的词也圈上。",
+              "@7-9": "今天是送达的时间，把时间留在圈外。",
+              "@4": "订购是我们做的，主句说的是车怎么样了。"
+            }
+          }
+        ],
+        "hint": "先看今天送到了什么，再把能说明是哪一批的词接回去。",
+        "gloss": "order 订购 · deliver 送达"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentyfourth/P01/chapter-1.mp3",
+        "seconds": 73.208,
+        "cues": [
+          {
+            "id": "lead",
+            "at": 1.35,
+            "caption": "包裹到了。寄件人问你，能从这句话里看出包裹是哪天寄的吗？先听一遍。",
+            "lines": [
+              "一件包裹 · 两个时间？"
+            ]
+          },
+          {
+            "id": "parcel",
+            "at": 9.738,
+            "caption": "",
+            "lines": [
+              "The parcel that arrived this morning was sent from Rome."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 14.266,
+            "caption": "今天早上发生了哪件事？",
+            "lines": [
+              "The parcel that arrived this morning was sent from Rome."
+            ]
+          },
+          {
+            "id": "name",
+            "at": 18.052,
+            "caption": "今早送到的那个包裹，是从罗马寄出的。先看开头，说的是一个包裹。",
+            "lines": [
+              "*The parcel* that arrived this morning was sent from Rome."
+            ]
+          },
+          {
+            "id": "which",
+            "at": 26.648,
+            "caption": "哪个包裹呢？今早到的那个。这几个词连起来，帮我们认出是哪一个。",
+            "lines": [
+              "The parcel *that arrived this morning* was sent from Rome."
+            ]
+          },
+          {
+            "id": "raise",
+            "at": 34.926,
+            "caption": "先把这段说明托起来，看看两边合在一起，说了什么。",
+            "lines": [
+              "The parcel was sent from Rome.::暂放 · that arrived this morning"
+            ]
+          },
+          {
+            "id": "bare",
+            "at": 40.98,
+            "caption": "",
+            "lines": [
+              "The parcel was sent from Rome.::暂放 · that arrived this morning"
+            ]
+          },
+          {
+            "id": "sent",
+            "at": 43.954,
+            "caption": "包裹是从罗马寄出的。注意，表示「被寄出」要把这两个词连起来看。它们一起作主句的谓语动词组。",
+            "lines": [
+              "The parcel *was sent* from Rome.::暂放 · that arrived this morning"
+            ]
+          },
+          {
+            "id": "back",
+            "at": 54.112,
+            "caption": "再把说明放回去。现在，完整的主语，要从包裹一直读到今天早上。",
+            "lines": [
+              "The parcel that arrived this morning was sent from Rome."
+            ]
+          },
+          {
+            "id": "whole",
+            "at": 61.568,
+            "caption": "说的是「今早到的那个包裹」。这里面已经有一个动作了。",
+            "lines": [
+              "*The parcel that arrived this morning* was sent from Rome."
+            ]
+          },
+          {
+            "id": "time",
+            "at": 67.572,
+            "caption": "早上说的是到达。至于哪天寄的，原文没交代。",
+            "lines": [
+              "The parcel that *arrived this morning* was sent from Rome."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "判断时间",
+            "review": 9.738,
+            "openAt": 14.266,
+            "at": 16.652,
+            "resume": 17.902
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.738,
+          14.266,
+          18.052,
+          26.648,
+          34.926,
+          40.98,
+          43.954,
+          54.112,
+          61.568,
+          67.572
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P01/chapter-2.mp3",
+        "seconds": 67.766,
+        "cues": [
+          {
+            "id": "guide",
+            "at": 0.75,
+            "caption": "你也试一试。先只找主句里的动作，别把中间的说明算进去。",
+            "lines": [
+              "快递进度 · 另一件货"
+            ]
+          },
+          {
+            "id": "books",
+            "at": 6.906,
+            "caption": "",
+            "lines": [
+              "The books that we paid for last week were shipped yesterday."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 11.02,
+            "caption": "哪一组词一起说书被寄出了？请圈出来。",
+            "lines": [
+              "The books that we paid for last week were shipped yesterday."
+            ]
+          },
+          {
+            "id": "paid",
+            "at": 16.246,
+            "caption": "上周我们付了书款。书是昨天发出的。先看到的动作说的是我们付款。",
+            "lines": [
+              "The books that we *paid for* last week were shipped yesterday."
+            ]
+          },
+          {
+            "id": "shipped",
+            "at": 24.504,
+            "caption": "回到前面的书，你就能读出，书被寄出了。这才是主句在说的动作。",
+            "lines": [
+              "~The books~ that we paid for last week *were shipped* yesterday."
+            ]
+          },
+          {
+            "id": "new",
+            "at": 32,
+            "caption": "最后这一单，主语和主句里的动词，交给你自己找。先找哪一组都行。",
+            "lines": [
+              "物流通知 · 核对两处信息"
+            ]
+          },
+          {
+            "id": "bike",
+            "at": 39.524,
+            "caption": "",
+            "lines": [
+              "The bikes that we ordered in June were delivered today."
+            ]
+          },
+          {
+            "id": "check3",
+            "at": 43.892,
+            "caption": "在通知里圈出完整主语和主句的谓语动词组。",
+            "lines": [
+              "The bikes that we ordered in June were delivered today."
+            ]
+          },
+          {
+            "id": "final",
+            "at": 49.118,
+            "caption": "六月份订的那批自行车，今天送到了。六月说的是订车，今天说的是送到。",
+            "lines": [
+              "The bikes that we ordered *in June*",
+              "were delivered *today*."
+            ]
+          },
+          {
+            "id": "wrap",
+            "at": 57.862,
+            "caption": "句子里有好几个动作，先看整句在说什么。读通了主干，再把中间的说明接回原处。",
+            "lines": [
+              "*The bikes that we ordered in June*::说的是哪一批车",
+              "*were delivered* today.::主句告诉我们，车送到了"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "圈全动词组",
+            "review": 6.906,
+            "openAt": 11.02,
+            "at": 14.846,
+            "resume": 16.096
+          },
+          {
+            "step": 3,
+            "label": "独立拆句",
+            "review": 39.524,
+            "openAt": 43.892,
+            "at": 47.718,
+            "resume": 48.968
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.906,
+          11.02,
+          16.246,
+          24.504,
+          32,
+          39.524,
+          43.892,
+          49.118,
+          57.862
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentyfourth/P01/explain-1.mp3",
+        "seconds": 12.19,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.046
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P01/explain-2.mp3",
+        "seconds": 10.51,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.734
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P01/explain-3.mp3",
+        "seconds": 9.55,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.974
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P01/explain-4.mp3",
+        "seconds": 10.894,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.046
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P01/explain-5.mp3",
+        "seconds": 9.425,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.681
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:sent": [
+        6.34
+      ],
+      "1:wrap": [
+        4.7
+      ]
+    },
+    "captions": {
+      "0:sent": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:wrap": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "P02": {
+    "phases": [
+      "分词短语和定语从句的修饰对象",
+      "语序改变后的修饰范围"
+    ],
+    "checks": {
+      "1": {
+        "kind": "word",
+        "prompt": "有人举着牌子。请点出表示这群人身份的名词。",
+        "sentence": "Drivers holding signs met passengers who needed a ride.",
+        "selection": {},
+        "answer": "@0",
+        "hint": "试着把举着牌子和它前面的身份连起来读。",
+        "gloss": "hold a sign 举牌 · need a ride 需要搭车"
+      },
+      "2": {
+        "kind": "structure",
+        "prompt": "分别圈出描述学生和面包的两段话，不用圈名词本身。",
+        "sentence": "Students who work here sell bread baked nearby.",
+        "parts": [
+          {
+            "label": "描述学生",
+            "start": 1,
+            "end": 3,
+            "hint": "学生在哪儿工作？从引出从句的词开始圈。",
+            "why": "这段限定了哪些学生在卖面包。",
+            "near": {
+              "@0-3": "学生是被描述的对象，只圈后面的说明。",
+              "@2-3": "往前多带一个词，把从句的开头也圈上。"
+            }
+          },
+          {
+            "label": "描述面包",
+            "start": 6,
+            "end": 7,
+            "hint": "找出怎么做、在哪儿做的两个词。",
+            "why": "这段说面包是在附近烤的。",
+            "near": {
+              "@5-7": "从面包后面开始，只要说明制作情况的词。",
+              "@6": "把烤面包的地点也圈进来。"
+            }
+          }
+        ],
+        "hint": "先看卖这个动作的两边。",
+        "gloss": "work 工作 · bake 烘焙 · nearby 在附近"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentyfourth/P02/chapter-1.mp3",
+        "seconds": 70.498,
+        "cues": [
+          {
+            "id": "scene",
+            "at": 1.35,
+            "caption": "景区入口，一群人围在一起。看看照片下面的说明，谁帮了谁？",
+            "lines": [
+              "照片说明 · 两拨人"
+            ]
+          },
+          {
+            "id": "guides",
+            "at": 9.018,
+            "caption": "",
+            "lines": [
+              "The guides carrying flags",
+              "helped visitors who were lost."
+            ]
+          },
+          {
+            "id": "frame",
+            "at": 13.156,
+            "caption": "先找帮忙这个动作。左边是导游，右边是游客。导游帮了游客。",
+            "lines": [
+              "The guides ~carrying flags~",
+              "*helped* visitors ~who were lost~."
+            ]
+          },
+          {
+            "id": "flag",
+            "at": 19.804,
+            "caption": "哪几位导游呢？举着旗子的。这里的分词短语接在导游后面，交代他们手里拿着什么。",
+            "lines": [
+              "The guides *carrying flags*",
+              "helped visitors who were lost."
+            ]
+          },
+          {
+            "id": "lost",
+            "at": 29.628,
+            "caption": "再看游客。后面的定语从句把范围缩小了，说的是迷路的那些人。",
+            "lines": [
+              "The guides carrying flags",
+              "helped visitors *who were lost*."
+            ]
+          },
+          {
+            "id": "recap",
+            "at": 36.704,
+            "caption": "合起来，举着旗子的导游，帮助了迷路的游客。两段说明，各管一边。",
+            "lines": [
+              "The guides carrying flags::举旗的导游",
+              "helped visitors who were lost.::帮助了迷路的游客"
+            ]
+          },
+          {
+            "id": "new",
+            "at": 44.42,
+            "caption": "换到车站出口。来接人的和刚下车的挤在一起，怎么认人呢？",
+            "lines": [
+              "车站出口 · 接人"
+            ]
+          },
+          {
+            "id": "cars",
+            "at": 51.536,
+            "caption": "",
+            "lines": [
+              "Drivers holding signs met passengers who needed a ride."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 55.554,
+            "caption": "有人举着牌子。请点出表示这群人身份的名词。",
+            "lines": [
+              "Drivers holding signs met passengers who needed a ride."
+            ]
+          },
+          {
+            "id": "read",
+            "at": 62.22,
+            "caption": "司机们举着牌子，接到了需要搭车的乘客。举牌的是司机，需要搭车的才是乘客。",
+            "lines": [
+              "*Drivers* holding signs",
+              "met *passengers* who needed a ride."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "区分两拨人",
+            "review": 44.42,
+            "openAt": 55.554,
+            "at": 60.82,
+            "resume": 62.07
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.018,
+          13.156,
+          19.804,
+          29.628,
+          36.704,
+          44.42,
+          51.536,
+          55.554,
+          62.22
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P02/chapter-2.mp3",
+        "seconds": 64.27,
+        "cues": [
+          {
+            "id": "shop",
+            "at": 0.75,
+            "caption": "这回去逛画展。先前放在后半句的定语从句，能不能出现在前半句呢？",
+            "lines": [
+              "画展 · 作品介绍"
+            ]
+          },
+          {
+            "id": "art",
+            "at": 7.938,
+            "caption": "",
+            "lines": [
+              "The artists who live here",
+              "sell prints made by hand."
+            ]
+          },
+          {
+            "id": "first",
+            "at": 11.876,
+            "caption": "住在这儿的艺术家，卖手工制作的版画。这次，从句紧跟着艺术家。",
+            "lines": [
+              "The artists *who live here*",
+              "sell prints made by hand."
+            ]
+          },
+          {
+            "id": "passive",
+            "at": 19.944,
+            "caption": "版画是被制作出来的。这里换成过去分词，连同后面的制作方式，一起说明是哪种版画。",
+            "lines": [
+              "The artists who live here",
+              "sell prints *made by hand*."
+            ]
+          },
+          {
+            "id": "question",
+            "at": 29.038,
+            "caption": "所以，别凭先后顺序来分配。问一句，谁做了这件事，或者什么东西是这样做出来的？",
+            "lines": [
+              "The artists ~who live here~",
+              "*sell* prints ~made by hand~."
+            ]
+          },
+          {
+            "id": "cafe",
+            "at": 38.356,
+            "caption": "来看这家小店。顾客问，谁在卖面包？面包又是哪儿做的？",
+            "lines": [
+              "店门口 · 今日供应"
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 44.68,
+            "caption": "分别圈出描述学生和面包的两段话，不用圈名词本身。",
+            "lines": [
+              "Students who work here sell bread baked nearby."
+            ]
+          },
+          {
+            "id": "bread",
+            "at": 51.346,
+            "caption": "",
+            "lines": [
+              "Students who work here sell bread baked nearby."
+            ]
+          },
+          {
+            "id": "finish",
+            "at": 55.462,
+            "caption": "在这儿打工的学生，卖的是附近烤的面包。别把打工的地方和烤面包的地方混在一起。",
+            "lines": [
+              "Students *who work here*",
+              "sell bread *baked nearby*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "分配两段说明",
+            "review": 38.356,
+            "openAt": 44.68,
+            "at": 49.946,
+            "resume": 51.196
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.938,
+          11.876,
+          19.944,
+          29.038,
+          38.356,
+          44.68,
+          51.346,
+          55.462
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentyfourth/P02/explain-1.mp3",
+        "seconds": 11.302,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 5.078
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P02/explain-2.mp3",
+        "seconds": 11.206,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.878
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P02/explain-3.mp3",
+        "seconds": 11.878,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.734
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P02/explain-4.mp3",
+        "seconds": 10.75,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.526
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P02/explain-5.mp3",
+        "seconds": 11.374,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 5.006
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:flag": [
+        3.76
+      ],
+      "0:read": [
+        3.84
+      ],
+      "1:passive": [
+        2.08
+      ],
+      "1:question": [
+        3.46
+      ],
+      "1:finish": [
+        3.93
+      ]
+    },
+    "captions": {
+      "0:flag": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:read": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:passive": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:question": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:finish": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "P03": {
+    "phases": [
+      "两层从句的不同作用",
+      "从句中被隔开的主谓"
+    ],
+    "checks": {
+      "1": {
+        "kind": "word",
+        "prompt": "请点出还书人的名字。",
+        "sentence": "Leo said that Anna had returned the book that Max borrowed.",
+        "selection": {},
+        "answer": "@3",
+        "hint": "先找到归还这个动作，往前看谁做了这件事。",
+        "gloss": "return 归还 · borrow 借入"
+      },
+      "2": {
+        "kind": "span",
+        "prompt": "从第一个连接词起，圈出完整的宾语从句。",
+        "sentence": "The email says that the keys that we ordered have arrived.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@3-10",
+        "hint": "只说我们订的钥匙还没完。邮件说这些钥匙怎么了？",
+        "gloss": "key 钥匙 · order 订购 · arrive 到达"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentyfourth/P03/chapter-1.mp3",
+        "seconds": 81.588,
+        "cues": [
+          {
+            "id": "open",
+            "at": 1.35,
+            "caption": "我丢了一枚戒指。刚才，朋友带来了好消息。仔细听，里面有两个长得一模一样的词。",
+            "lines": [
+              "失物招领 · 一条好消息"
+            ]
+          },
+          {
+            "id": "ring",
+            "at": 11.034,
+            "caption": "",
+            "lines": [
+              "Mia said",
+              "that she had found the ring",
+              "that I lost."
+            ]
+          },
+          {
+            "id": "all",
+            "at": 14.97,
+            "caption": "米娅说，她找到了我弄丢的那枚戒指。先留意最外面，说话的人是谁？",
+            "lines": [
+              "*Mia said*",
+              "that she had found the ring",
+              "that I lost."
+            ]
+          },
+          {
+            "id": "speech",
+            "at": 22.434,
+            "caption": "米娅说了什么呢？从第一个连接词开始，一直到句尾，都是她说的内容。",
+            "lines": [
+              "Mia said",
+              "*that she had found the ring*",
+              "*that I lost.*"
+            ]
+          },
+          {
+            "id": "object",
+            "at": 30.152,
+            "caption": "这么长一段，整个儿作「说」的宾语。所以叫宾语从句。",
+            "lines": [
+              "Mia said",
+              "*that* she had found the ring",
+              "that I lost."
+            ]
+          },
+          {
+            "id": "which",
+            "at": 36.846,
+            "caption": "再往里看。找到的是哪枚戒指？第二个连接词带出「我弄丢的」，专门说明这枚戒指。",
+            "lines": [
+              "Mia said",
+              "that she had found ~the ring~",
+              "*that I lost.*"
+            ]
+          },
+          {
+            "id": "jobs",
+            "at": 46.092,
+            "caption": "我弄丢了什么？就是戒指。第二个词指回戒指，引出定语从句。这一小段也在米娅说的内容里面。",
+            "lines": [
+              "Mia said::谁说的",
+              "that she had found the ring::说的内容从这里开始",
+              "*that I lost.*::哪枚戒指"
+            ]
+          },
+          {
+            "id": "new",
+            "at": 56.408,
+            "caption": "再听一个消息。这次，试着分清谁借过东西，谁把东西还了回来。",
+            "lines": [
+              "图书角 · 一张便条"
+            ]
+          },
+          {
+            "id": "borrow",
+            "at": 64.412,
+            "caption": "",
+            "lines": [
+              "Leo said that Anna had returned the book that Max borrowed."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 68.046,
+            "caption": "请点出还书人的名字。",
+            "lines": [
+              "Leo said that Anna had returned the book that Max borrowed."
+            ]
+          },
+          {
+            "id": "actors",
+            "at": 71.832,
+            "caption": "利奥说，安娜把马克斯借的那本书还了。说话的、还书的、借书的，刚好是三个人。",
+            "lines": [
+              "Leo said",
+              "*that Anna had returned the book*",
+              "that Max borrowed."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "分清动作",
+            "review": 56.408,
+            "openAt": 68.046,
+            "at": 70.432,
+            "resume": 71.682
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          11.034,
+          14.97,
+          22.434,
+          30.152,
+          36.846,
+          46.092,
+          56.408,
+          64.412,
+          68.046,
+          71.832
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P03/chapter-2.mp3",
+        "seconds": 65.1,
+        "cues": [
+          {
+            "id": "move",
+            "at": 0.75,
+            "caption": "如果说明插在中间呢？我们要找卖地图的店，门口有张告示。",
+            "lines": [
+              "街角 · 商店告示"
+            ]
+          },
+          {
+            "id": "notice",
+            "at": 6.978,
+            "caption": "",
+            "lines": [
+              "The notice says",
+              "that the shop that sells maps is closed."
+            ]
+          },
+          {
+            "id": "start",
+            "at": 11.216,
+            "caption": "告示上写着，卖地图的店没开门。先锁定告示的内容。",
+            "lines": [
+              "The notice says",
+              "*that the shop that sells maps is closed.*"
+            ]
+          },
+          {
+            "id": "inside",
+            "at": 18.074,
+            "caption": "只读里面。第二个连接词后面说的是哪家店？卖地图的那家。",
+            "lines": [
+              "the shop *that sells maps* is closed::告示的内容"
+            ]
+          },
+          {
+            "id": "clear",
+            "at": 24.902,
+            "caption": "把这小段暂时移开，店和没开门就连上了。",
+            "lines": [
+              "the shop is closed::暂放 · that sells maps"
+            ]
+          },
+          {
+            "id": "back",
+            "at": 29.91,
+            "caption": "再放回来。尽管中间隔了一层，没开门的还是那家店。",
+            "lines": [
+              "the shop that sells maps is closed"
+            ]
+          },
+          {
+            "id": "task",
+            "at": 36.798,
+            "caption": "下面是一封邮件。把消息来源留在外面，试着一次圈全邮件说的内容。",
+            "lines": [
+              "收件箱 · 确认送达"
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 44.466,
+            "caption": "从第一个连接词起，圈出完整的宾语从句。",
+            "lines": [
+              "The email says that the keys that we ordered have arrived."
+            ]
+          },
+          {
+            "id": "keys",
+            "at": 49.62,
+            "caption": "",
+            "lines": [
+              "The email says",
+              "that the keys that we ordered have arrived."
+            ]
+          },
+          {
+            "id": "end",
+            "at": 54.976,
+            "caption": "邮件说，我们订的钥匙已经到了。我们订的，说明是哪批钥匙。已经到了，才把消息讲完。",
+            "lines": [
+              "The email says",
+              "that the keys ~that we ordered~ *have arrived.*"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "圈全消息",
+            "review": 11.216,
+            "openAt": 44.466,
+            "at": 48.22,
+            "resume": 49.47
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.978,
+          11.216,
+          18.074,
+          24.902,
+          29.91,
+          36.798,
+          44.466,
+          49.62,
+          54.976
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentyfourth/P03/explain-1.mp3",
+        "seconds": 13.63,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.974
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P03/explain-2.mp3",
+        "seconds": 9.214,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.398
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P03/explain-3.mp3",
+        "seconds": 10.966,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.358
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P03/explain-4.mp3",
+        "seconds": 10.918,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.214
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P03/explain-5.mp3",
+        "seconds": 13.15,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.526
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:open": [
+        5.16
+      ],
+      "0:which": [
+        3.29
+      ],
+      "0:jobs": [
+        6.27
+      ],
+      "0:actors": [
+        3.99
+      ],
+      "1:end": [
+        3.17
+      ]
+    },
+    "captions": {
+      "0:open": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:which": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:jobs": [
+        [
+          1,
+          3
+        ]
+      ],
+      "0:actors": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:end": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "P04": {
+    "phases": [
+      "定语从句里的并列",
+      "跨过从句的并列",
+      "没有词尾提示时的判断"
+    ],
+    "checks": {
+      "1": {
+        "kind": "word",
+        "prompt": "谁把海报寄给学校？请点句中相应的主语。",
+        "sentence": "Jo checks the posters that we print and sends them to the school.",
+        "selection": {},
+        "answer": "@0",
+        "hint": "看寄送这个词的词尾，再看看它后面有没有自己的宾语。",
+        "gloss": "poster 海报 · print 印刷 · send 寄送"
+      },
+      "2": {
+        "kind": "word",
+        "prompt": "「把它们包好」和哪个动作并列？请点那个动词。",
+        "sentence": "I sold the bowls that May made and wrapped them for the customer.",
+        "selection": {},
+        "answer": "@1",
+        "hint": "包好后面有「它们」，这次不用两次借用从句开头的词。",
+        "gloss": "bowl 碗 · wrap 包好 · customer 顾客"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentyfourth/P04/chapter-1.mp3",
+        "seconds": 36.038,
+        "cues": [
+          {
+            "id": "setup",
+            "at": 1.35,
+            "caption": "我们在果酱店帮忙。老板检查罐子。至于贴标签，听听是我们干，还是老板干。",
+            "lines": [
+              "果酱店 · 谁来贴标签"
+            ]
+          },
+          {
+            "id": "line",
+            "at": 8.946,
+            "caption": "",
+            "lines": [
+              "The owner checks the jars",
+              "that we fill and label."
+            ]
+          },
+          {
+            "id": "inside",
+            "at": 12.532,
+            "caption": "老板检查我们装好、贴好标签的罐子。后面这一段，整个儿说明是哪批罐子。",
+            "lines": [
+              "The owner checks the jars",
+              "*that we fill and label.*"
+            ]
+          },
+          {
+            "id": "fill",
+            "at": 20.426,
+            "caption": "从句里面，我们装罐，也由我们贴标签。两个动作，共用一个主语。",
+            "lines": [
+              "The owner checks the jars",
+              "that we *fill and label.*::我们装罐，也贴标签"
+            ]
+          },
+          {
+            "id": "jars",
+            "at": 27.922,
+            "caption": "再问，装满什么？给什么贴标签？两个动作的对象也一样，都是前面的罐子。",
+            "lines": [
+              "The owner checks *the jars*",
+              "that we fill and label."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          8.946,
+          12.532,
+          20.426,
+          27.922
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P04/chapter-2.mp3",
+        "seconds": 70.788,
+        "cues": [
+          {
+            "id": "swap",
+            "at": 0.75,
+            "caption": "明天换个分工。注意听，贴标签这个词的词尾变了。",
+            "lines": [
+              "果酱店 · 明天的分工"
+            ]
+          },
+          {
+            "id": "lineB",
+            "at": 6.018,
+            "caption": "",
+            "lines": [
+              "The owner checks the jars",
+              "that we fill",
+              "and labels them."
+            ]
+          },
+          {
+            "id": "change",
+            "at": 10.082,
+            "caption": "这次，老板检查我们装好的罐子，再给它们贴标签。看这个词尾，多了一个音。",
+            "lines": [
+              "The owner checks the jars",
+              "that we fill",
+              "and label*s* them."
+            ]
+          },
+          {
+            "id": "owner",
+            "at": 19.258,
+            "caption": "一般现在时里，说我们贴标签，动词用原形。这里多了个单数词尾，对应的是老板。",
+            "lines": [
+              "The ~owner~ checks the jars",
+              "that we fill",
+              "and *labels* them."
+            ]
+          },
+          {
+            "id": "them",
+            "at": 28.662,
+            "caption": "后面还多了一个代词，指回这些罐子。贴标签这件事，自己又带上了宾语。",
+            "lines": [
+              "The owner checks the jars",
+              "that we fill",
+              "and labels *them*."
+            ]
+          },
+          {
+            "id": "read",
+            "at": 36.678,
+            "caption": "从句到装罐这里就收住了。回到外面，检查和贴标签，都是老板做的。",
+            "lines": [
+              "The owner *checks* the jars",
+              "~that we fill~",
+              "and *labels* them."
+            ]
+          },
+          {
+            "id": "listen",
+            "at": 44.876,
+            "caption": "换到印刷店。乔和同事要给学校寄海报。听听他们是怎么分工的。",
+            "lines": [
+              "印刷店 · 发出海报"
+            ]
+          },
+          {
+            "id": "poster",
+            "at": 51.92,
+            "caption": "",
+            "lines": [
+              "Jo checks the posters that we print and sends them to the school."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 55.866,
+            "caption": "谁把海报寄给学校？请点句中相应的主语。",
+            "lines": [
+              "Jo checks the posters that we print and sends them to the school."
+            ]
+          },
+          {
+            "id": "result",
+            "at": 62.052,
+            "caption": "乔检查我们印的海报，然后把它们寄到学校。我们负责印，乔负责检查和寄送。",
+            "lines": [
+              "Jo *checks* the posters",
+              "~that we print~",
+              "and *sends* them to the school."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "接回主语",
+            "review": 19.258,
+            "openAt": 55.866,
+            "at": 60.652,
+            "resume": 61.902
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.018,
+          10.082,
+          19.258,
+          28.662,
+          36.678,
+          44.876,
+          51.92,
+          55.866,
+          62.052
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P04/chapter-3.mp3",
+        "seconds": 47.692,
+        "cues": [
+          {
+            "id": "past",
+            "at": 0.75,
+            "caption": "如果换成过去时，就很难靠词尾判断是谁了。咱们试试换条线索。",
+            "lines": [
+              "昨晚 · 画室收工"
+            ]
+          },
+          {
+            "id": "pastline",
+            "at": 7.554,
+            "caption": "",
+            "lines": [
+              "I sold the bowls that May made and painted."
+            ]
+          },
+          {
+            "id": "object",
+            "at": 11.188,
+            "caption": "我卖掉了小梅做的彩绘碗。碗是小梅做的，上面的图案也是她画的。两个动作都跟碗有关。",
+            "lines": [
+              "I sold the bowls",
+              "that May *made and painted.*"
+            ]
+          },
+          {
+            "id": "counter",
+            "at": 20.996,
+            "caption": "还是这些碗。店主又提到给顾客包好，读一读，这件事是谁做的？",
+            "lines": [
+              "店主的回忆 · 包装"
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 27.632,
+            "caption": "「把它们包好」和哪个动作并列？请点那个动词。",
+            "lines": [
+              "I sold the bowls that May made and wrapped them for the customer."
+            ]
+          },
+          {
+            "id": "wrap",
+            "at": 33.65,
+            "caption": "",
+            "lines": [
+              "I sold the bowls",
+              "that May made",
+              "and wrapped them for the customer."
+            ]
+          },
+          {
+            "id": "end",
+            "at": 37.994,
+            "caption": "我卖了小梅做的碗，还替顾客把碗包好。先看动作缺不缺对象，再把主语放回去读，意思就清楚了。",
+            "lines": [
+              "I *sold* the bowls",
+              "~that May made~",
+              "and *wrapped* them for the customer."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "核对动作对象",
+            "review": 7.554,
+            "openAt": 27.632,
+            "at": 32.25,
+            "resume": 33.5
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.554,
+          11.188,
+          20.996,
+          27.632,
+          33.65,
+          37.994
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentyfourth/P04/explain-1.mp3",
+        "seconds": 10.174,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.878
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P04/explain-2.mp3",
+        "seconds": 9.046,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.398
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P04/explain-3.mp3",
+        "seconds": 11.854,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.838
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P04/explain-4.mp3",
+        "seconds": 11.374,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.046
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P04/explain-5.mp3",
+        "seconds": 11.782,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.326
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:setup": [
+        3.26
+      ],
+      "1:change": [
+        5.59
+      ],
+      "1:owner": [
+        5.14
+      ],
+      "1:result": [
+        4.04
+      ],
+      "2:object": [
+        2.57
+      ],
+      "2:end": [
+        3.49
+      ]
+    },
+    "captions": {
+      "0:setup": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:change": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:owner": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:result": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:object": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:end": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "P05": {
+    "phases": [
+      "插入语两边的主谓",
+      "来源和限制的保留"
+    ],
+    "checks": {
+      "1": {
+        "kind": "structure",
+        "prompt": "分别圈出插入的消息来源和主句的谓语动词组。",
+        "sentence": "The repairs, the engineer says, could take a week.",
+        "parts": [
+          {
+            "label": "消息来源",
+            "start": 2,
+            "end": 4,
+            "hint": "从身份前面的冠词，一直圈到表示说话的动词。",
+            "why": "这整个插入语告诉我们是工程师说的。",
+            "near": {
+              "@2-3": "人找对了，再包括说话这个动作。",
+              "@3-4": "还需要把身份前的冠词带上。"
+            }
+          },
+          {
+            "label": "主句谓语",
+            "start": 5,
+            "end": 6,
+            "hint": "找维修可能花多久。不要把一周圈进来。",
+            "why": "could 表示「可能」，要和 take 一起读，一周只是预计的时长。",
+            "near": {
+              "@6": "还漏了表示可能的那个词。",
+              "@5-8": "已经找对了动作。把表示时长的部分留在外面。"
+            }
+          }
+        ],
+        "hint": "先试着把工程跟可能持续多久连起来。",
+        "gloss": "repairs 维修工程 · engineer 工程师 · take 花费"
+      },
+      "2": {
+        "kind": "retell",
+        "prompt": "用中文回一句。说完再核对消息来源和时间。",
+        "sentence": "The bags, the clerk says, should be here by noon.",
+        "listen": true,
+        "translation": "工作人员说，行李预计最迟中午到这儿。",
+        "points": [
+          {
+            "label": "谁说的",
+            "source": "the clerk says",
+            "target": "工作人员说",
+            "why": "把插入语提到中文开头，朋友就知道依据是什么。"
+          },
+          {
+            "label": "预期",
+            "source": "should",
+            "target": "预计",
+            "why": "这是预计到达的时间，没说一定能到。"
+          },
+          {
+            "label": "时间",
+            "source": "by noon",
+            "target": "最迟中午",
+            "why": "中午可以，更早也可以。"
+          }
+        ],
+        "alternative": "也可以说「听工作人员说，到中午行李应该就到了」。",
+        "hint": "想想你是在替谁传话，有没有人作过保证。",
+        "gloss": "clerk 工作人员 · noon 中午"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentyfourth/P05/chapter-1.mp3",
+        "seconds": 77.746,
+        "cues": [
+          {
+            "id": "topic",
+            "at": 1.35,
+            "caption": "有人在等车。听完这句话，先别急着告诉他火车几点到。",
+            "lines": [
+              "站台广播 · 到站时间"
+            ]
+          },
+          {
+            "id": "train",
+            "at": 7.674,
+            "caption": "",
+            "lines": [
+              "The train, the station manager says, should arrive by six."
+            ]
+          },
+          {
+            "id": "separate",
+            "at": 12.322,
+            "caption": "句子里有两个动作。说话的是站长，到站的呢？先把逗号中间这几词读成一组。",
+            "lines": [
+              "The train*, the station manager says,* should arrive by six."
+            ]
+          },
+          {
+            "id": "remove",
+            "at": 21.158,
+            "caption": "暂时搁在旁边，听听主句。",
+            "lines": [
+              "The train should arrive by six.::暂放 · the station manager says"
+            ]
+          },
+          {
+            "id": "main",
+            "at": 25.424,
+            "caption": "",
+            "lines": [
+              "The train should arrive by six.::暂放 · the station manager says"
+            ]
+          },
+          {
+            "id": "pair",
+            "at": 28.492,
+            "caption": "这儿说的是预计，火车应该最迟六点到。它没保证一定能准时。",
+            "lines": [
+              "The train *should arrive* by six.::暂放 · the station manager says"
+            ]
+          },
+          {
+            "id": "return",
+            "at": 35.33,
+            "caption": "再把站长请回来。站长说，火车最迟六点应该就能到。也有可能更早。",
+            "lines": [
+              "The train, the station manager says, should arrive by six."
+            ]
+          },
+          {
+            "id": "source",
+            "at": 43.286,
+            "caption": "中间这句插入语，告诉我们这个估计是谁给的。拆句时可以挪开，转告别人可别漏了。",
+            "lines": [
+              "The train*, the station manager says,* should arrive by six."
+            ]
+          },
+          {
+            "id": "phone",
+            "at": 52.48,
+            "caption": "朋友又来问，修路的工程要多久？请你把消息来源和主句的动词分开。",
+            "lines": [
+              "道路施工 · 工期"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 60.148,
+            "caption": "分别圈出插入的消息来源和主句的谓语动词组。",
+            "lines": [
+              "The repairs, the engineer says, could take a week."
+            ]
+          },
+          {
+            "id": "road",
+            "at": 65.374,
+            "caption": "",
+            "lines": [
+              "The repairs, the engineer says, could take a week."
+            ]
+          },
+          {
+            "id": "echo",
+            "at": 68.942,
+            "caption": "据工程师说，维修可能要花一周。工程师说了这句话，却未必能把工期定下来。",
+            "lines": [
+              "The repairs, ~the engineer says~, *could take* a week."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "分开两个动作",
+            "review": 21.158,
+            "openAt": 60.148,
+            "at": 63.974,
+            "resume": 65.22399999999999
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          7.674,
+          12.322,
+          21.158,
+          25.424,
+          28.492,
+          35.33,
+          43.286,
+          52.48,
+          60.148,
+          65.374,
+          68.942
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P05/chapter-2.mp3",
+        "seconds": 53.818,
+        "cues": [
+          {
+            "id": "why",
+            "at": 0.75,
+            "caption": "插进来的也可能是一小段限定。看这份时刻表，能不能靠它安排周末的出行？",
+            "lines": [
+              "换乘 · 周末的安排"
+            ]
+          },
+          {
+            "id": "bus",
+            "at": 8.178,
+            "caption": "",
+            "lines": [
+              "The bus, at least on weekdays, runs every hour."
+            ]
+          },
+          {
+            "id": "limit",
+            "at": 11.924,
+            "caption": "这趟车，至少在工作日，每小时一班。要是把中间的限制丢了，碰上周末停运，你可能就白等了。",
+            "lines": [
+              "The bus, *at least on weekdays*, runs every hour."
+            ]
+          },
+          {
+            "id": "rule",
+            "at": 21.512,
+            "caption": "认插入语，也不能只数逗号。把主谓接起来，再看中间补的是谁的说法，还是这话在什么范围里成立。",
+            "lines": [
+              "The bus, ~at least on weekdays~, *runs* every hour."
+            ]
+          },
+          {
+            "id": "trainnote",
+            "at": 31.646,
+            "caption": "回到车站。行李还没来，朋友发消息来问。你准备怎么回他？",
+            "lines": [
+              "到达大厅 · 转告朋友"
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 38.282,
+            "caption": "用中文回一句。说完再核对消息来源和时间。",
+            "lines": [
+              "The bags, the clerk says, should be here by noon."
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 44.78,
+            "caption": "给朋友报个预计时间就好。说成中午一定到，既把话说满了，又容易让人以为恰好十二点才来。",
+            "lines": [
+              "The bags, ~the clerk says~, *should be here by noon*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "转告预计时间",
+            "review": 21.512,
+            "openAt": 38.282,
+            "at": 43.38,
+            "resume": 44.63
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.178,
+          11.924,
+          21.512,
+          31.646,
+          38.282,
+          44.78
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentyfourth/P05/explain-1.mp3",
+        "seconds": 11.95,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.566
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P05/explain-2.mp3",
+        "seconds": 10.894,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.878
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P05/explain-3.mp3",
+        "seconds": 10.102,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.878
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P05/explain-4.mp3",
+        "seconds": 11.446,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.598
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P05/explain-5.mp3",
+        "seconds": 9.214,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.118
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:separate": [
+        5.13
+      ],
+      "0:source": [
+        4.34
+      ],
+      "0:echo": [
+        3.58
+      ],
+      "1:limit": [
+        3.49
+      ],
+      "1:rule": [
+        2.82
+      ],
+      "1:compare": [
+        2.28
+      ]
+    },
+    "captions": {
+      "0:separate": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:source": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:echo": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:limit": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:rule": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:compare": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "P06": {
+    "phases": [
+      "让步保留的事实",
+      "部分否定与全部否定"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "作者明确承认了哪件事？",
+        "sentence": "Although the cafe stayed open later, not everyone could eat there.",
+        "pieces": [
+          "有人要求延长营业",
+          "餐厅比原先关门晚",
+          "所有人都吃到了饭"
+        ],
+        "answer": "餐厅比原先关门晚",
+        "hint": "前半句交代实际发生的事。后半句只限制它带来的效果。",
+        "gloss": "stay open later 比原来更晚打烊"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "大巴出发时，能确定什么？",
+        "sentence": "The bus left early, although not all the players were on board.",
+        "pieces": [
+          "球员全没上车",
+          "只有一人没上车",
+          "至少有一名球员没上车"
+        ],
+        "answer": "至少有一名球员没上车",
+        "hint": "如果队员都上了车，还能这样说吗？别猜具体数量。",
+        "gloss": "leave early 提前出发 · on board 在车上"
+      },
+      "3": {
+        "kind": "retell",
+        "prompt": "周六能进所有展厅吗？请把整句意思告诉同伴。",
+        "sentence": "Although the museum now opens on Saturdays, not every gallery is open.",
+        "listen": true,
+        "translation": "博物馆现在周六也开门了，但并非所有展厅都开放。",
+        "points": [
+          {
+            "label": "让步",
+            "source": "Although",
+            "target": "但",
+            "why": "中文可以省去「虽然」，用「但」照样能读出转折。"
+          },
+          {
+            "label": "时间",
+            "source": "on Saturdays",
+            "target": "周六",
+            "why": "说的是周六的安排，不能扩大成整个周末。"
+          },
+          {
+            "label": "范围",
+            "source": "not every gallery",
+            "target": "并非所有展厅",
+            "why": "至少有展厅没开。不能说所有展厅都关着。"
+          }
+        ],
+        "hint": "先说博物馆开放时间的变化，再说哪些地方未必能进。",
+        "gloss": "gallery 展厅"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentyfourth/P06/chapter-1.mp3",
+        "seconds": 65.014,
+        "cues": [
+          {
+            "id": "setup",
+            "at": 1.35,
+            "caption": "月票打折了。校报想用「全校同学都省了钱」做标题。先听调查里怎么说。",
+            "lines": [
+              "交通调查 · 拟标题"
+            ]
+          },
+          {
+            "id": "tickets",
+            "at": 9.018,
+            "caption": "",
+            "lines": [
+              "Although the pass cost less,",
+              "not every student saved money."
+            ]
+          },
+          {
+            "id": "low",
+            "at": 14.522,
+            "caption": "虽然月票便宜了，但并非每个学生都省了钱。前半句承认的是，月票确实降价了。",
+            "lines": [
+              "*Although the pass cost less,*",
+              "not every student saved money."
+            ]
+          },
+          {
+            "id": "claim",
+            "at": 23.756,
+            "caption": "通常，票价低了，大家会期待人人都省钱。后半句把这个期待打断了。",
+            "lines": [
+              "Although the pass cost less,",
+              "*not every student saved money.*"
+            ]
+          },
+          {
+            "id": "reason",
+            "at": 30.872,
+            "caption": "比如，有人以前走路上学，原本一分钱也不用花。这只是一种可能，调查里可没说原因。",
+            "lines": [
+              "~Although the pass cost less,~",
+              "not every student saved money.::可能的解释 ≠ 调查给出的事实"
+            ]
+          },
+          {
+            "id": "next",
+            "at": 40.298,
+            "caption": "换一个标题。现在说的是食堂延长营业时间。先检查，什么事实没有被推翻？",
+            "lines": [
+              "食堂 · 核对报道"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 49.022,
+            "caption": "作者明确承认了哪件事？",
+            "lines": [
+              "Although the cafe stayed open later, not everyone could eat there."
+            ]
+          },
+          {
+            "id": "read",
+            "at": 52.736,
+            "caption": "",
+            "lines": [
+              "Although the cafe stayed open later,",
+              "not everyone could eat there."
+            ]
+          },
+          {
+            "id": "why",
+            "at": 57.26,
+            "caption": "虽然餐厅关门晚了，还是有人没法在那儿吃饭。两件事完全可以同时成立。",
+            "lines": [
+              "*Although the cafe stayed open later,*",
+              "not everyone could eat there."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "保留事实",
+            "review": 14.522,
+            "openAt": 49.022,
+            "at": 51.336,
+            "resume": 52.586
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.018,
+          14.522,
+          23.756,
+          30.872,
+          40.298,
+          49.022,
+          52.736,
+          57.26
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P06/chapter-2.mp3",
+        "seconds": 84.132,
+        "cues": [
+          {
+            "id": "back",
+            "at": 0.75,
+            "caption": "回到月票。只要找出一个没省钱的学生，人人都省了钱这个标题，就站不住了。",
+            "lines": [
+              "Every student saved money.::待核实的标题"
+            ]
+          },
+          {
+            "id": "every",
+            "at": 8.556,
+            "caption": "",
+            "lines": [
+              "*Not every* student saved money."
+            ]
+          },
+          {
+            "id": "test",
+            "at": 11.424,
+            "caption": "不是每个人都省了钱。咱们能确定，有人没省。没省钱的有几个，单靠这句话还数不出来。",
+            "lines": [
+              "*Not every* student saved money.::至少有一人没省钱"
+            ]
+          },
+          {
+            "id": "none",
+            "at": 20.532,
+            "caption": "",
+            "lines": [
+              "Not every student saved money.",
+              "*No student* saved money."
+            ]
+          },
+          {
+            "id": "distinguish",
+            "at": 23.316,
+            "caption": "第二句就说得很绝对了。没有一个学生省钱。要这样说，光找到一个没省钱的可不够。",
+            "lines": [
+              "Not every student saved money.::不能说人人都省了",
+              "*No student* saved money.::一个省钱的都没有"
+            ]
+          },
+          {
+            "id": "all",
+            "at": 32.712,
+            "caption": "把每个人换成所有人，道理一样。注意后半句开头，否定管到哪里。",
+            "lines": [
+              "球队大巴 · 出发时间"
+            ]
+          },
+          {
+            "id": "take",
+            "at": 39.9,
+            "caption": "",
+            "lines": [
+              "The bus left early,",
+              "although not all the players were on board."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 44.104,
+            "caption": "大巴出发时，能确定什么？",
+            "lines": [
+              "The bus left early, although not all the players were on board."
+            ]
+          },
+          {
+            "id": "seat",
+            "at": 48.202,
+            "caption": "车提前开走了，尽管球员还没到齐。只知道有人没上车，不知道缺了几个人。让步这次放在后面。",
+            "lines": [
+              "The bus left early,",
+              "although *not all* the players were on board."
+            ]
+          },
+          {
+            "id": "transfer",
+            "at": 59.57,
+            "caption": "朋友想约你周六去看新展。读读这条公告，看看需不需要先打个电话。",
+            "lines": [
+              "展馆 · 周末安排"
+            ]
+          },
+          {
+            "id": "check3",
+            "at": 66.686,
+            "caption": "周六能进所有展厅吗？请把整句意思告诉同伴。",
+            "lines": [
+              "Although the museum now opens on Saturdays, not every gallery is open."
+            ]
+          },
+          {
+            "id": "close",
+            "at": 72.944,
+            "caption": "博物馆周六开门了，可还有展厅没开放。把好消息留下，也把限制说清楚，对方才好安排行程。",
+            "lines": [
+              "Although the museum now opens on Saturdays,",
+              "*not every gallery* is open."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "判断能推出什么",
+            "review": 23.316,
+            "openAt": 44.104,
+            "at": 46.802,
+            "resume": 48.052
+          },
+          {
+            "step": 3,
+            "label": "转达两项信息",
+            "review": 32.712,
+            "openAt": 66.686,
+            "at": 71.544,
+            "resume": 72.794
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.556,
+          11.424,
+          20.532,
+          23.316,
+          32.712,
+          39.9,
+          44.104,
+          48.202,
+          59.57,
+          66.686,
+          72.944
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentyfourth/P06/explain-1.mp3",
+        "seconds": 12.022,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.766
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P06/explain-2.mp3",
+        "seconds": 10.75,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.214
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P06/explain-3.mp3",
+        "seconds": 12.742,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.974
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P06/explain-4.mp3",
+        "seconds": 9.214,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.566
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P06/explain-5.mp3",
+        "seconds": 11.134,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.286
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:low": [
+        4.46
+      ],
+      "0:reason": [
+        4.49
+      ],
+      "1:test": [
+        4.22
+      ],
+      "1:distinguish": [
+        4.49
+      ],
+      "1:seat": [
+        4.8
+      ],
+      "1:close": [
+        4.35
+      ]
+    },
+    "captions": {
+      "0:low": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:reason": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:test": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:distinguish": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:seat": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:close": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "P09": {
+    "phases": [
+      "分句前先找完整的意思",
+      "两种断法里的同一个说话人",
+      "换个句式独立分译"
+    ],
+    "checks": {
+      "1": {
+        "kind": "word",
+        "prompt": "先把背景单独译成一句。请点出这部分最后一个词。",
+        "sentence": "When the tunnel reopened, officials said that traffic might increase.",
+        "selection": {},
+        "answer": "@3",
+        "hint": "先交代发生了什么，发言人的身份留在后半句。",
+        "gloss": "tunnel 隧道 · reopen 重新开放 · official 官员"
+      },
+      "2": {
+        "kind": "retell",
+        "prompt": "请把这条消息分成两句中文，保留原来的说话人。",
+        "sentence": "After the new bridge opened, drivers said that trips were shorter but that tolls were higher.",
+        "listen": true,
+        "action": "对照两种断法",
+        "translation": "新桥通车了。司机们说，路程短了，过桥费却涨了。",
+        "divisions": [
+          {
+            "label": "先交代背景",
+            "after": "bridge opened,"
+          },
+          {
+            "label": "在转折处停",
+            "after": "were shorter",
+            "translation": "新桥通车后，司机们说路程短了。不过他们也说，过桥费涨了。",
+            "targets": [
+              "新桥通车后",
+              "司机们说",
+              "过桥费涨了"
+            ]
+          }
+        ],
+        "points": [
+          {
+            "label": "背景",
+            "source": "After the new bridge opened",
+            "target": "新桥通车了",
+            "why": "单独说成一句，或在句首带过，时间顺序都保留了。"
+          },
+          {
+            "label": "来源",
+            "source": "drivers said",
+            "target": "司机们说",
+            "why": "两件事都是司机们说的。分开译也要保留这个意思。"
+          },
+          {
+            "label": "第二项评价",
+            "source": "that tolls were higher",
+            "target": "过桥费却涨了",
+            "why": "第二个连接词仍接着前面的「说」，后一项也属于司机们的评价。"
+          }
+        ],
+        "alternative": "短线标出这一种断法。换个位置，试读一下中文是否还连贯。",
+        "hint": "试着先说清什么时候，再说谁觉得有了哪些变化。",
+        "gloss": "trip 路程 · toll 通行费"
+      },
+      "3": {
+        "kind": "retell",
+        "prompt": "请把整句转给同事，再看换一种说法行不行。",
+        "sentence": "The company, which moved in May, says that the new office could cut costs.",
+        "listen": true,
+        "translation": "公司五月搬了家。公司表示，新办公室有望降低成本。",
+        "points": [
+          {
+            "label": "事实",
+            "source": "which moved in May",
+            "target": "五月搬了家",
+            "why": "可以先交代已经发生的事。"
+          },
+          {
+            "label": "归属",
+            "source": "says",
+            "target": "表示",
+            "why": "把是谁作的判断带回来。"
+          },
+          {
+            "label": "程度",
+            "source": "could",
+            "target": "有望",
+            "why": "可能省钱，还没有说已经省了。"
+          }
+        ],
+        "alternative": "也可以说「公司五月搬了家。据公司介绍，换了新办公室，成本也许能降下来」。",
+        "hint": "搬迁是已经发生的事。省下费用是谁的预测？",
+        "gloss": "move 搬迁 · cut costs 降低成本"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentyfourth/P09/chapter-1.mp3",
+        "seconds": 79.284,
+        "cues": [
+          {
+            "id": "intro",
+            "at": 1.35,
+            "caption": "帮朋友读一则交通消息。英文只有一句，中文一口气念完有点累。咱们试试分开说。",
+            "lines": [
+              "河口 · 交通简讯"
+            ]
+          },
+          {
+            "id": "report",
+            "at": 9.114,
+            "caption": "",
+            "lines": [
+              "After the storm passed,",
+              "the port said that ferries could sail again."
+            ]
+          },
+          {
+            "id": "sense",
+            "at": 14.138,
+            "caption": "风暴过后，港口方面说，渡轮可以复航了。前面说发生了什么。后面是谁说了什么。",
+            "lines": [
+              "*After the storm passed,*",
+              "the port said that ferries could sail again."
+            ]
+          },
+          {
+            "id": "split",
+            "at": 23.614,
+            "caption": "先把风暴这件事说完。风暴过去了。港口方面说，渡轮可以复航了。听，中文分成了两句。",
+            "lines": [
+              "After the storm passed,::风暴过去了。",
+              "the port said that ferries could sail again.::港口方面说，渡轮可以复航了。"
+            ]
+          },
+          {
+            "id": "risk",
+            "at": 33.658,
+            "caption": "有个地方却不适合直接画句号。只说「港口方面说」，听的人还得等它说了什么。",
+            "lines": [
+              "After the storm passed,",
+              "*the port said* that ferries could sail again."
+            ]
+          },
+          {
+            "id": "mode",
+            "at": 41.802,
+            "caption": "再留心这个词。可以复航，跟已经有船开出去了，差得可不小。",
+            "lines": [
+              "After the storm passed,",
+              "the port said that ferries *could* sail again."
+            ]
+          },
+          {
+            "id": "practice",
+            "at": 49.24,
+            "caption": "再看一条。先把发生的事情说完，后面的一整条消息留给发言人。",
+            "lines": [
+              "交通简讯 · 隧道"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 56.356,
+            "caption": "先把背景单独译成一句。请点出这部分最后一个词。",
+            "lines": [
+              "When the tunnel reopened, officials said that traffic might increase."
+            ]
+          },
+          {
+            "id": "tunnel",
+            "at": 63.022,
+            "caption": "",
+            "lines": [
+              "When the tunnel reopened,",
+              "officials said that traffic might increase."
+            ]
+          },
+          {
+            "id": "zh",
+            "at": 67.47,
+            "caption": "隧道重新开放了。官员们说，车流量可能会增加。这样一断，既没拆散后面的消息，也没把预测说成事实。",
+            "lines": [
+              "When the tunnel reopened,::隧道重新开放了。",
+              "officials said that traffic *might* increase.::官员们说，车流量可能会增加。"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "试一个停顿",
+            "review": 23.614,
+            "openAt": 56.356,
+            "at": 61.622,
+            "resume": 62.872
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.114,
+          14.138,
+          23.614,
+          33.658,
+          41.802,
+          49.24,
+          56.356,
+          63.022,
+          67.47
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P09/chapter-2.mp3",
+        "seconds": 50.448,
+        "cues": [
+          {
+            "id": "news",
+            "at": 0.75,
+            "caption": "接下来，听听司机们对新桥的看法。你可以先说背景，也可以在转折那儿停。先试一种就行。",
+            "lines": [
+              "桥头 · 司机的看法"
+            ]
+          },
+          {
+            "id": "work",
+            "at": 10.266,
+            "caption": "说完以后，试着换一种断法。看看说话的人还清不清楚。",
+            "lines": [
+              "读一遍 · 译成两句"
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 16.11,
+            "caption": "请把这条消息分成两句中文，保留原来的说话人。",
+            "lines": [
+              "After the new bridge opened, drivers said that trips were shorter but that tolls were higher."
+            ]
+          },
+          {
+            "id": "show",
+            "at": 22.536,
+            "caption": "要是先说新桥通车了，下一句开头交代司机们说，后面的两点就都有了出处。",
+            "lines": [
+              "After the new bridge opened,",
+              "*drivers said* that trips were shorter",
+              "but that tolls were higher."
+            ]
+          },
+          {
+            "id": "twice",
+            "at": 30.584,
+            "caption": "要是在转折这儿停，第二句话可以补上「他们也说」。这样就不会让人误会，涨价是记者自己的判断。",
+            "lines": [
+              "After the new bridge opened,",
+              "drivers said that trips were shorter",
+              "*but that* tolls were higher.::不过他们也说，过桥费涨了。"
+            ]
+          },
+          {
+            "id": "clue",
+            "at": 40.63,
+            "caption": "看看这两个词。说的内容有两项，转折后又引出一项，仍在司机们说的话里面。",
+            "lines": [
+              "After the new bridge opened,",
+              "drivers said *that* trips were shorter",
+              "but *that* tolls were higher."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "比较两种断法",
+            "review": 0.75,
+            "openAt": 16.11,
+            "at": 21.136,
+            "resume": 22.386
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          10.266,
+          16.11,
+          22.536,
+          30.584,
+          40.63
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P09/chapter-3.mp3",
+        "seconds": 31.366,
+        "cues": [
+          {
+            "id": "swap",
+            "at": 0.75,
+            "caption": "这回没有时间开头了。要发给同事的是一则搬迁消息。先自己定在哪儿停。",
+            "lines": [
+              "新办公室 · 一则消息"
+            ]
+          },
+          {
+            "id": "check3",
+            "at": 8.346,
+            "caption": "请把整句转给同事，再看换一种说法行不行。",
+            "lines": [
+              "The company, which moved in May, says that the new office could cut costs."
+            ]
+          },
+          {
+            "id": "may",
+            "at": 13.884,
+            "caption": "公司五月搬了家。这是已经发生的事，可以先讲。",
+            "lines": [
+              "The company, *which moved in May*,",
+              "says that the new office could cut costs."
+            ]
+          },
+          {
+            "id": "might",
+            "at": 19.35,
+            "caption": "公司表示，新办公室有望降低成本。先把意思读完整，再决定中文怎么断。断开了，谁在说、说得多肯定，都要留住。",
+            "lines": [
+              "The company, ~which moved in May~,",
+              "*says that the new office could cut costs.*"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "分译新消息",
+            "review": 0.75,
+            "openAt": 8.346,
+            "at": 12.484,
+            "resume": 13.734
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.346,
+          13.884,
+          19.35
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentyfourth/P09/explain-1.mp3",
+        "seconds": 12.094,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.118
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P09/explain-2.mp3",
+        "seconds": 12.262,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.934
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P09/explain-3.mp3",
+        "seconds": 12.814,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.598
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P09/explain-4.mp3",
+        "seconds": 12.334,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.766
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P09/explain-5.mp3",
+        "seconds": 12.262,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.358
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:intro": [
+        2.23
+      ],
+      "0:sense": [
+        4.57
+      ],
+      "0:split": [
+        3.92
+      ],
+      "0:risk": [
+        3.2
+      ],
+      "0:zh": [
+        5.47
+      ],
+      "1:news": [
+        3.71
+      ],
+      "1:twice": [
+        4.62
+      ],
+      "2:might": [
+        6.86
+      ]
+    },
+    "captions": {
+      "0:intro": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:sense": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:split": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:risk": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:zh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:news": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:twice": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:might": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "P10": {
+    "phases": [
+      "两句话里的预测与事实",
+      "换个顺序连起来译"
+    ],
+    "checks": {
+      "1": {
+        "kind": "retell",
+        "prompt": "你会怎么把这段消息讲给朋友听？",
+        "sentence": "The museum says that longer opening hours could attract more visitors.\nSo far, however, it has tested the change at only one branch.",
+        "listen": true,
+        "translation": "馆方认为，延长开放时间可能吸引更多观众。不过，到目前为止，馆方只在一家分馆试行了这一做法。",
+        "points": [
+          {
+            "label": "来源",
+            "source": "The museum says",
+            "target": "馆方认为",
+            "why": "这是馆方的判断。译成「据馆方介绍」也能保留来源。"
+          },
+          {
+            "label": "可能性",
+            "source": "could",
+            "target": "可能",
+            "why": "「有望」也可以。「观众增加了」会把预测变成结果。"
+          },
+          {
+            "label": "转折",
+            "source": "however",
+            "target": "不过",
+            "why": "后面说的是实际试行情况。中文可以把这个转折放在句首。"
+          },
+          {
+            "label": "范围",
+            "source": "only one branch",
+            "target": "只在一家分馆",
+            "why": "有过试行，不代表所有分馆都试过。"
+          }
+        ],
+        "alternative": "也可以先说「按馆方的说法，延时开放有望吸引更多观众」。",
+        "hint": "先找谁作了判断。后一句说已经试了，还是已经见效了？",
+        "gloss": "opening hours 开放时间 · branch 分馆 · test 试行"
+      },
+      "2": {
+        "kind": "retell",
+        "prompt": "请你先把这段话连起来译一遍，再对照细节。",
+        "sentence": "The city opened a riverside path in May.\nShopkeepers say it has brought them more customers.\nThe city has yet to publish any figures.",
+        "listen": true,
+        "translation": "五月，市里开放了一条河边步道。店主们说，这条步道给他们带来了更多顾客。不过，市里尚未公布任何数据。",
+        "points": [
+          {
+            "label": "说话人",
+            "source": "Shopkeepers say",
+            "target": "店主们说",
+            "why": "客流增加是店主的说法，没有说市里也证实了。"
+          },
+          {
+            "label": "指代",
+            "source": "it has brought them",
+            "target": "这条步道给他们带来了",
+            "why": "用「步道」点明代词指向，前后就接上了。"
+          },
+          {
+            "label": "已知情况",
+            "source": "has yet to publish",
+            "target": "尚未公布",
+            "why": "没有公布数据，和没有收集数据是两件事。"
+          }
+        ],
+        "alternative": "也可以把后两句合成「据店主说，步道招来了更多顾客，但市里还没公布数据」。",
+        "hint": "第二句是谁的感受？最后一句有没有提供数据？",
+        "gloss": "riverside path 河边步道 · shopkeeper 店主 · figures 数据"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentyfourth/P10/chapter-1.mp3",
+        "seconds": 75.726,
+        "cues": [
+          {
+            "id": "lead",
+            "at": 1.35,
+            "caption": "报社准备发一条消息。编辑写的是，博物馆延长开放时间，观众增多了。咱们对照原文，看这条消息能发吗？",
+            "lines": [
+              "延长开放时间，博物馆观众增多::编辑的初稿"
+            ]
+          },
+          {
+            "id": "step",
+            "at": 13.026,
+            "caption": "先自己读一遍。可以试着说出来，也可以在心里组织一句中文。等你想好了，再看一种译法。",
+            "lines": [
+              "先读原文 · 试着转述"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 22.062,
+            "caption": "你会怎么把这段消息讲给朋友听？",
+            "lines": [
+              "The museum says that longer opening hours could attract more visitors.",
+              "So far, however, it has tested the change at only one branch."
+            ]
+          },
+          {
+            "id": "owner",
+            "at": 26.256,
+            "caption": "馆方认为，延长开放时间，可能吸引更多观众。先把判断还给说这话的人。",
+            "lines": [
+              "*The museum says* that longer opening hours could attract more visitors.",
+              "So far, however, it has tested the change at only one branch."
+            ]
+          },
+          {
+            "id": "could",
+            "at": 34.532,
+            "caption": "再看这个词。说「有望吸引」，也讲得通。可是说「观众已经增多」，就把预测写成了结果。",
+            "lines": [
+              "The museum says that longer opening hours *could* attract more visitors.",
+              "So far, however, it has tested the change at only one branch."
+            ]
+          },
+          {
+            "id": "turn",
+            "at": 43.778,
+            "caption": "后面话锋一转。不过，到目前为止，馆方只在一家分馆试行了这项调整。",
+            "lines": [
+              "The museum says that longer opening hours could attract more visitors.",
+              "So far, *however*, it has tested the change at only one branch."
+            ]
+          },
+          {
+            "id": "it",
+            "at": 51.226,
+            "caption": "第二句里的「它」，指的还是博物馆。中文顺着说「馆方」，意思就连上了。",
+            "lines": [
+              "~The museum~ says that longer opening hours could attract more visitors.",
+              "So far, however, *it* has tested the change at only one branch."
+            ]
+          },
+          {
+            "id": "limit",
+            "at": 58.394,
+            "caption": "能当作事实写进消息的，是一家分馆试过了。试得怎么样？还不知道。",
+            "lines": [
+              "The museum says that longer opening hours could attract more visitors.",
+              "So far, however, it *has tested the change at only one branch*."
+            ]
+          },
+          {
+            "id": "edit",
+            "at": 66.338,
+            "caption": "所以，标题可以改成「一家分馆试行延时开放」。只写有把握的事，读者就不会误解了。",
+            "lines": [
+              "~延长开放时间，博物馆观众增多~::初稿",
+              "一家分馆试行延时开放::改稿 · 保留已知事实"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "试译博物馆简讯",
+            "review": 1.35,
+            "openAt": 22.062,
+            "at": 24.856,
+            "resume": 26.106
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          13.026,
+          22.062,
+          26.256,
+          34.532,
+          43.778,
+          51.226,
+          58.394,
+          66.338
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P10/chapter-2.mp3",
+        "seconds": 60.322,
+        "cues": [
+          {
+            "id": "next",
+            "at": 0.75,
+            "caption": "再来一段。这回先说发生了什么，再说有人怎么评价它。留意，最后一句是谁补充的。",
+            "lines": [
+              "河岸步道 · 一则报道"
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 11.466,
+            "caption": "请你先把这段话连起来译一遍，再对照细节。",
+            "lines": [
+              "The city opened a riverside path in May.",
+              "Shopkeepers say it has brought them more customers.",
+              "The city has yet to publish any figures."
+            ]
+          },
+          {
+            "id": "path",
+            "at": 17.244,
+            "caption": "五月，市里开放了一条河边步道。第二句的主角换了，是店主们在说话。",
+            "lines": [
+              "The city opened a riverside path in May.",
+              "*Shopkeepers say* it has brought them more customers.",
+              "The city has yet to publish any figures."
+            ]
+          },
+          {
+            "id": "refer",
+            "at": 24.89,
+            "caption": "他们说，步道给店里带来了更多顾客。这里直接把代词译成「步道」，比用「它」更清楚。",
+            "lines": [
+              "The city opened ~a riverside path~ in May.",
+              "Shopkeepers say *it* has brought them more customers.",
+              "The city has yet to publish any figures."
+            ]
+          },
+          {
+            "id": "yet",
+            "at": 32.858,
+            "caption": "最后这句说，市里还没有公布任何数据。注意，是尚未公布。不能再往前推一步，说他们连数据都没收集。",
+            "lines": [
+              "The city opened a riverside path in May.",
+              "Shopkeepers say it has brought them more customers.",
+              "The city *has yet to publish* any figures."
+            ]
+          },
+          {
+            "id": "read",
+            "at": 43.362,
+            "caption": "把这两层意思放在一起，中文加个「不过」，也很顺。",
+            "lines": [
+              "店主说，步道给店里带来了更多顾客。",
+              "不过，市里尚未公布任何数据。"
+            ]
+          },
+          {
+            "id": "check",
+            "at": 49.606,
+            "caption": "译完了，像读者一样再想一遍。谁说的？已经证实了吗？换了个说法，这两个答案还该和原文一样。",
+            "lines": [
+              "对照原文::谁说的？有多确定？后面补了什么？"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "独立转达报道",
+            "review": 0.75,
+            "openAt": 11.466,
+            "at": 15.844,
+            "resume": 17.094
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          11.466,
+          17.244,
+          24.89,
+          32.858,
+          43.362,
+          49.606
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentyfourth/P10/explain-1.mp3",
+        "seconds": 14.086,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 6.278
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P10/explain-2.mp3",
+        "seconds": 13.054,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.766
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P10/explain-3.mp3",
+        "seconds": 12.358,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.454
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P10/explain-4.mp3",
+        "seconds": 12.91,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.526
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P10/explain-5.mp3",
+        "seconds": 17.446,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 7.478
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:lead": [
+        7.85
+      ],
+      "0:step": [
+        5.54
+      ],
+      "0:could": [
+        3.94
+      ],
+      "0:edit": [
+        5.03
+      ],
+      "1:next": [
+        6.44
+      ],
+      "1:refer": [
+        3.04
+      ],
+      "1:yet": [
+        5.5
+      ],
+      "1:check": [
+        5.76
+      ]
+    },
+    "captions": {
+      "0:lead": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:step": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:could": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:edit": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:next": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:refer": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:yet": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:check": [
+        [
+          1,
+          3
+        ]
+      ]
+    }
+  },
+  "P07": {
+    "phases": [
+      "比较中省去的动作",
+      "接着比较关系找所指",
+      "证据不足的代词"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "读到句尾，西店做了什么？",
+        "sentence": "The east branch sold more tickets than the west branch did.",
+        "pieces": [
+          "从东店买票",
+          "卖票",
+          "把票卖给东店"
+        ],
+        "answer": "卖票",
+        "hint": "把同一个问题分别问东店和西店。",
+        "gloss": "branch 分店 · east 东边 · west 西边"
+      },
+      "2": {
+        "kind": "retell",
+        "prompt": "请用中文说说两个人各借了几本书。",
+        "sentence": "Jo borrowed two fewer books than Max did.\nThe former borrowed three.",
+        "listen": true,
+        "action": "对照借阅记录",
+        "translation": "乔比马克斯少借两本书。乔借了三本，所以马克斯借了五本。",
+        "points": [
+          {
+            "label": "谁借三本",
+            "source": "The former borrowed three",
+            "target": "乔借了三本",
+            "why": "前者指乔，三本先归给乔。"
+          },
+          {
+            "label": "差多少",
+            "source": "two fewer books",
+            "target": "少借两本书",
+            "why": "乔少两本，反过来就是马克斯多两本。"
+          },
+          {
+            "label": "省略的动作",
+            "source": "Max did",
+            "target": "马克斯借了五本",
+            "why": "补回动作就知道马克斯也借书。五本是由两条信息推出来的。"
+          }
+        ],
+        "hint": "前者是先提到的人。少借两本的是谁？",
+        "gloss": "borrow 借入 · fewer 更少 · former 前者"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentyfourth/P07/chapter-1.mp3",
+        "seconds": 59.92,
+        "cues": [
+          {
+            "id": "intro",
+            "at": 1.35,
+            "caption": "两家分店在核对周末的售票情况。先用一句短的，看看英语里怎么少说几个词。",
+            "lines": [
+              "周末票房 · 对数"
+            ]
+          },
+          {
+            "id": "buy",
+            "at": 9.354,
+            "caption": "",
+            "lines": [
+              "I bought more tickets than Jo did."
+            ]
+          },
+          {
+            "id": "more",
+            "at": 12.1,
+            "caption": "我买的票比乔多。后面只用了一个助动词，没把买票这个动作再说一遍。",
+            "lines": [
+              "I bought more tickets than Jo *did*."
+            ]
+          },
+          {
+            "id": "how",
+            "at": 19.334,
+            "caption": "还原时，试着分成两个小问题。我买了多少张？乔又买了多少张？比较的是这两个数。",
+            "lines": [
+              "I bought … tickets.",
+              "Jo bought … tickets."
+            ]
+          },
+          {
+            "id": "wrong",
+            "at": 28.788,
+            "caption": "要是说成了我给乔买票，那就把一起比较的人，误当成收票的人了。",
+            "lines": [
+              "I bought more tickets than *Jo* did.::两边都有人买票"
+            ]
+          },
+          {
+            "id": "branches",
+            "at": 36.046,
+            "caption": "换成两家店。读到最后一个词时，试着把它没有重复的那件事说出来。",
+            "lines": [
+              "东店与西店 · 票数"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 43.57,
+            "caption": "读到句尾，西店做了什么？",
+            "lines": [
+              "The east branch sold more tickets than the west branch did."
+            ]
+          },
+          {
+            "id": "ticket",
+            "at": 47.836,
+            "caption": "",
+            "lines": [
+              "The east branch sold more tickets",
+              "than the west branch did."
+            ]
+          },
+          {
+            "id": "answer",
+            "at": 52.104,
+            "caption": "东店比西店卖的票多。西店也在卖票。可我们还不知道，两边差了多少。",
+            "lines": [
+              "The east branch *sold more tickets*",
+              "than the west branch ~did~."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "还原比较的动作",
+            "review": 12.1,
+            "openAt": 43.57,
+            "at": 46.436,
+            "resume": 47.686
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.354,
+          12.1,
+          19.334,
+          28.788,
+          36.046,
+          43.57,
+          47.836,
+          52.104
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P07/chapter-2.mp3",
+        "seconds": 56.528,
+        "cues": [
+          {
+            "id": "receipt",
+            "at": 0.75,
+            "caption": "如果后面又补一句呢？留意，接下来报的是哪一家。",
+            "lines": [
+              "核对票数 · 再听一句"
+            ]
+          },
+          {
+            "id": "ten",
+            "at": 6.426,
+            "caption": "",
+            "lines": [
+              "The east branch sold ten more tickets than the west branch did.",
+              "The latter sold ninety."
+            ]
+          },
+          {
+            "id": "number",
+            "at": 10.802,
+            "caption": "",
+            "lines": [
+              "The east branch sold ten more tickets than the west branch did.",
+              "The latter sold ninety."
+            ]
+          },
+          {
+            "id": "order",
+            "at": 13.24,
+            "caption": "东店多卖了十张。下一句说，后者卖了九十张。前后两方都在时，后者就是第二个提到的，西店。",
+            "lines": [
+              "The east branch sold ten more tickets than ~the west branch~ did.",
+              "*The latter* sold ninety."
+            ]
+          },
+          {
+            "id": "math",
+            "at": 24.054,
+            "caption": "西店九十张，东店比它多十张，所以是一百张。把九十张安到东店，结果就算反了。",
+            "lines": [
+              "the west branch · 90",
+              "the east branch · *90 + 10*"
+            ]
+          },
+          {
+            "id": "transfer",
+            "at": 33.558,
+            "caption": "试试这份借阅记录。先还原两边的动作，再看第二句说的是谁。前者是先提到的人。",
+            "lines": [
+              "图书馆 · 借阅记录"
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 42.354,
+            "caption": "请用中文说说两个人各借了几本书。",
+            "lines": [
+              "Jo borrowed two fewer books than Max did.",
+              "The former borrowed three."
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 46.932,
+            "caption": "乔比马克斯少借了两本。前者，也就是乔，借了三本。所以马克斯借了五本。",
+            "lines": [
+              "Jo borrowed ~two fewer books~ than Max did.",
+              "*The former* borrowed three."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "核对两个人",
+            "review": 33.558,
+            "openAt": 42.354,
+            "at": 45.532,
+            "resume": 46.782
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.426,
+          10.802,
+          13.24,
+          24.054,
+          33.558,
+          42.354,
+          46.932
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P07/chapter-3.mp3",
+        "seconds": 37.648,
+        "cues": [
+          {
+            "id": "uncertain",
+            "at": 0.75,
+            "caption": "现在把明确的前者、后者换成一个普通的代词。还能照搬刚才的顺序吗？",
+            "lines": [
+              "两家商店 · 周末营业"
+            ]
+          },
+          {
+            "id": "shops",
+            "at": 8.418,
+            "caption": "",
+            "lines": [
+              "The shop near the pier opens earlier than the shop near the park does.",
+              "It also opens on Sundays."
+            ]
+          },
+          {
+            "id": "it",
+            "at": 13.112,
+            "caption": "",
+            "lines": [
+              "The shop near the pier opens earlier than the shop near the park does.",
+              "It also opens on Sundays."
+            ]
+          },
+          {
+            "id": "explain",
+            "at": 15.518,
+            "caption": "码头边的店比公园边的店开门早。接着说，它周日也营业。顺着话题，很容易想到第一家。",
+            "lines": [
+              "~The shop near the pier~ opens earlier than the shop near the park does.",
+              "*It* also opens on Sundays."
+            ]
+          },
+          {
+            "id": "limit",
+            "at": 26.464,
+            "caption": "可两家店都能用这个代词。要专程跑一趟，最好问清店名。普通代词没有规定一定指前者或后者。",
+            "lines": [
+              "The shop near the pier opens earlier than the shop near the park does.",
+              "*It* also opens on Sundays."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          8.418,
+          13.112,
+          15.518,
+          26.464
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentyfourth/P07/explain-1.mp3",
+        "seconds": 10.51,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.326
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P07/explain-2.mp3",
+        "seconds": 11.23,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P07/explain-3.mp3",
+        "seconds": 11.878,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 5.654
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P07/explain-4.mp3",
+        "seconds": 10.726,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 5.558
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P07/explain-5.mp3",
+        "seconds": 12.67,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.734
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:intro": [
+        3.06
+      ],
+      "0:how": [
+        4.8
+      ],
+      "1:order": [
+        4.94
+      ],
+      "1:math": [
+        4.68
+      ],
+      "1:transfer": [
+        2.06
+      ],
+      "2:explain": [
+        4.22
+      ],
+      "2:limit": [
+        6.1
+      ]
+    },
+    "captions": {
+      "0:intro": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:how": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:order": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:math": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:transfer": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:explain": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:limit": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "P08": {
+    "phases": [
+      "把名词里的事读出来",
+      "被动句里有没有执行者"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "周五可以确定发生了什么？",
+        "sentence": "The cancellation of the match was confirmed on Friday.",
+        "pieces": [
+          "原定在周五比赛",
+          "周五确认比赛取消",
+          "比赛改到了周五"
+        ],
+        "answer": "周五确认比赛取消",
+        "hint": "先把前半句译成一件事，再看后半段的动作。",
+        "gloss": "cancellation 取消 · confirm 确认 · match 比赛"
+      },
+      "2": {
+        "kind": "retell",
+        "prompt": "请自己译一句，留意周二和做事的人。",
+        "sentence": "The reopening of the park was announced on Tuesday.",
+        "listen": true,
+        "translation": "周二公布了公园重新开放的消息。",
+        "points": [
+          {
+            "label": "事件",
+            "source": "The reopening of the park",
+            "target": "公园重新开放",
+            "why": "把名词说成一件事，不必硬译成「公园的重新开放」。"
+          },
+          {
+            "label": "日期",
+            "source": "on Tuesday",
+            "target": "周二",
+            "why": "这是发布消息的时间。"
+          },
+          {
+            "label": "执行者",
+            "source": "was announced",
+            "target": "公布了",
+            "why": "原文没点名，市政府或园方都不能擅自补进去。"
+          }
+        ],
+        "alternative": "也可以从公园说起。「公园重新开放的消息，是周二公布的。」",
+        "hint": "先区分重新开放和公布消息。原文交代了谁发布吗？",
+        "gloss": "reopening 重新开放 · announce 公布"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentyfourth/P08/chapter-1.mp3",
+        "seconds": 66.138,
+        "cues": [
+          {
+            "id": "notice",
+            "at": 1.35,
+            "caption": "同事看到一则通知，说美术馆周一关门，咱们白跑一趟了。先别改行程，看看原文。",
+            "lines": [
+              "美术馆 · 出发前"
+            ]
+          },
+          {
+            "id": "original",
+            "at": 9.906,
+            "caption": "",
+            "lines": [
+              "The closure of the gallery was announced on Monday."
+            ]
+          },
+          {
+            "id": "two",
+            "at": 14.03,
+            "caption": "这里其实提了两件事。一件是闭馆，藏在开头这个名词里。",
+            "lines": [
+              "The *closure* of the gallery was announced on Monday."
+            ]
+          },
+          {
+            "id": "event",
+            "at": 21.098,
+            "caption": "把这一组译成「美术馆闭馆」。英语里用名词装着的事，到了中文里，可以用动作讲出来。",
+            "lines": [
+              "*The closure of the gallery* was announced on Monday.::美术馆闭馆"
+            ]
+          },
+          {
+            "id": "news",
+            "at": 29.956,
+            "caption": "另一件事是消息公布了。星期一，跟的是公布这个动作。",
+            "lines": [
+              "The closure of the gallery *was announced on Monday.*"
+            ]
+          },
+          {
+            "id": "plain",
+            "at": 36.502,
+            "caption": "周一公布了美术馆闭馆的消息。哪天闭馆呢？还得另查。",
+            "lines": [
+              "The closure of the gallery was announced on Monday.::周一公布了美术馆闭馆的消息。"
+            ]
+          },
+          {
+            "id": "new",
+            "at": 42.84,
+            "caption": "同事又发来一句话。这次，原文把具体日期给了哪件事？",
+            "lines": [
+              "改看比赛 · 日程通知"
+            ]
+          },
+          {
+            "id": "match",
+            "at": 49.308,
+            "caption": "",
+            "lines": [
+              "The cancellation of the match was confirmed on Friday."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 53.566,
+            "caption": "周五可以确定发生了什么？",
+            "lines": [
+              "The cancellation of the match was confirmed on Friday."
+            ]
+          },
+          {
+            "id": "why",
+            "at": 57.112,
+            "caption": "周五确认了比赛取消的消息。比赛原本定在哪天，没说。连作出取消决定的时间，也可能早于周五。",
+            "lines": [
+              "The cancellation of the match *was confirmed on Friday.*"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "日期归谁",
+            "review": 29.956,
+            "openAt": 53.566,
+            "at": 55.712,
+            "resume": 56.962
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.906,
+          14.03,
+          21.098,
+          29.956,
+          36.502,
+          42.84,
+          49.308,
+          53.566,
+          57.112
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P08/chapter-2.mp3",
+        "seconds": 74.29,
+        "cues": [
+          {
+            "id": "who",
+            "at": 0.75,
+            "caption": "刚才那句话里，谁确认的？有人猜是主办方。合理的猜测，能直接写进译文吗？",
+            "lines": [
+              "The cancellation of the match *was confirmed* on Friday."
+            ]
+          },
+          {
+            "id": "missing",
+            "at": 8.694,
+            "caption": "原文没有交代。中文说「周五确认了」，意思已经通了，用不着补一个人。",
+            "lines": [
+              "~The cancellation of the match~ was confirmed on Friday.::周五确认了比赛取消的消息。"
+            ]
+          },
+          {
+            "id": "change",
+            "at": 16.232,
+            "caption": "如果消息末尾多了这样一段呢？",
+            "lines": [
+              "赛事更新 · 消息来源"
+            ]
+          },
+          {
+            "id": "added",
+            "at": 19.58,
+            "caption": "",
+            "lines": [
+              "The cancellation of the match was confirmed *by the coach*."
+            ]
+          },
+          {
+            "id": "active",
+            "at": 23.606,
+            "caption": "教练确认，比赛取消了。原文点出了教练，中文可以请他来做主语，顺着说就好。",
+            "lines": [
+              "The cancellation of the match was confirmed ~by the coach~.::教练确认，比赛取消了。"
+            ]
+          },
+          {
+            "id": "time",
+            "at": 32.812,
+            "caption": "也别一看到这个介词，就等着后面来一个人。听下一句。",
+            "lines": [
+              "桥梁 · 施工进度"
+            ]
+          },
+          {
+            "id": "deadline",
+            "at": 38.56,
+            "caption": "",
+            "lines": [
+              "Work on the bridge was completed *by noon*."
+            ]
+          },
+          {
+            "id": "distinguish",
+            "at": 42.366,
+            "caption": "到中午，桥上的施工已经完成了。这回跟着的是时间。谁干的活呢？仍然不知道。",
+            "lines": [
+              "Work on the bridge was completed *by noon*.::最晚到中午，不是执行者"
+            ]
+          },
+          {
+            "id": "last",
+            "at": 51.802,
+            "caption": "最后看一则街区通知。抓住两件事，用自己的话发给邻居。",
+            "lines": [
+              "街区通知 · 转给邻居"
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 58.27,
+            "caption": "请自己译一句，留意周二和做事的人。",
+            "lines": [
+              "The reopening of the park was announced on Tuesday."
+            ]
+          },
+          {
+            "id": "finish",
+            "at": 63.184,
+            "caption": "周二公布了公园重开的消息。英语里用了被动，中文不一定要添个「被」字。要紧的是，别多加一个原文没提到的人。",
+            "lines": [
+              "The reopening of the park *was announced on Tuesday.*::周二公布了公园重开的消息。"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "翻译通知",
+            "review": 8.694,
+            "openAt": 58.27,
+            "at": 61.784,
+            "resume": 63.034
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.694,
+          16.232,
+          19.58,
+          23.606,
+          32.812,
+          38.56,
+          42.366,
+          51.802,
+          58.27,
+          63.184
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentyfourth/P08/explain-1.mp3",
+        "seconds": 10.03,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.734
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P08/explain-2.mp3",
+        "seconds": 9.718,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.494
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P08/explain-3.mp3",
+        "seconds": 8.662,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.638
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P08/explain-4.mp3",
+        "seconds": 10.27,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.566
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfourth/P08/explain-5.mp3",
+        "seconds": 10.414,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:notice": [
+        5.29
+      ],
+      "0:event": [
+        2.88
+      ],
+      "0:why": [
+        4.44
+      ],
+      "1:who": [
+        3.91
+      ],
+      "1:active": [
+        2.75
+      ],
+      "1:distinguish": [
+        3.53
+      ],
+      "1:finish": [
+        6.43
+      ]
+    },
+    "captions": {
+      "0:notice": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:event": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:why": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:who": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:active": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:distinguish": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:finish": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  }
+}

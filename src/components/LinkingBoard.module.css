@@ -1,0 +1,48 @@
+/* The same shot stays in place when the speaker switches to describing a still. */
+.shot {position:relative;padding-inline:4px}
+.shot::after {
+  content:"";
+  position:absolute;
+  inset:4px 3%;
+  pointer-events:none;
+  border:1.5px solid var(--quiet);
+  border-radius:8px;
+  mask:linear-gradient(to right,#000 8%,transparent 8% 92%,#000 92%),
+       linear-gradient(to bottom,#000 14%,transparent 14% 86%,#000 86%);
+  mask-composite:intersect;
+  opacity:0;
+}
+.shot[data-still=true]::after {opacity:1}
+.caption {position:relative}
+.caption>svg {opacity:0}
+.caption[data-link=true]>svg {opacity:1}
+.caption>svg path {transform:translateY(-.31em);stroke-dasharray:1;stroke-dashoffset:1;animation:none}
+.caption[data-link=true]>svg path {stroke-dashoffset:0}
+.degree {display:inline-grid;vertical-align:baseline;grid-template-columns:0fr}
+.degree>span {min-width:0;overflow:hidden;white-space:pre;opacity:0}
+.degree[data-show=true] {grid-template-columns:1fr}
+.degree[data-show=true]>span {opacity:1}
+.degree[data-focus=true],.quality[data-focus=true] {color:var(--green)}
+/* The underline starts at quiet and reaches back to include very. */
+.meaning {position:relative;display:inline-block}
+.meaning::after {
+  content:"";position:absolute;bottom:-.03em;left:0;right:0;height:2px;
+  background:var(--stroke);border-radius:2px;opacity:0;transform:scaleX(0);transform-origin:right;
+}
+.meaning[data-range=true] {color:var(--green)}
+.meaning[data-range=true]::after {opacity:1;transform:scaleX(1)}
+@media(prefers-reduced-motion:no-preference){
+  .shot::after {transition:opacity .6s ease}
+  .caption>svg {transition:opacity .25s}
+  .caption>svg path {transition:stroke-dashoffset 0s .26s}
+  .caption[data-link=true]>svg path {transition:stroke-dashoffset .68s var(--ease)}
+  .degree>span {transition:opacity .28s .2s}
+  .quality,.meaning {transition:color .32s}
+  .degree {transition:color .32s,grid-template-columns .6s var(--ease)}
+  .meaning::after {transition:opacity .3s,transform .65s var(--ease)}
+}
+@media(max-width:760px){
+  .caption {word-spacing:.045em}
+  /* Keep the three Chinese labels apart under short English words such as is. */
+  .caption[data-trio=true] [data-from] [lang=zh] {margin-inline-start:.45em}
+}

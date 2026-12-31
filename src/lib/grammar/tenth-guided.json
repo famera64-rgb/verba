@@ -1,0 +1,3783 @@
+{
+  "M01": {
+    "phases": [
+      "一般疑问句里的 be",
+      "已有助动词的位置",
+      "普通动词和 do 的配合",
+      "从问句还原陈述"
+    ],
+    "checks": {
+      "1": {
+        "kind": "word",
+        "prompt": "你又看到这条消息。要问其他人也准备好了吗，点出要移到前面的词。",
+        "sentence": "The others are ready.",
+        "answer": "are",
+        "hint": "说的是其他人。找出现在和他们搭配的动词。",
+        "gloss": "the others 其他人"
+      },
+      "2": {
+        "kind": "word",
+        "prompt": "米娅到时候会在这儿等。要确认这一点，点出要提到主语前面的词。",
+        "sentence": "Mia will be waiting here.",
+        "answer": "will",
+        "hint": "先找出表示将来的那个词，后面的两个词还要一起表示正在等。",
+        "gloss": "will 将会 · wait 等候 · here 在这里",
+        "wordHints": {
+          "be": "它后面还跟着等待这个动作。再看看它前面还有没有助动词。",
+          "waiting": "这个词说的是做什么。要找排在最前面的助动词。"
+        }
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "昨天本乘公交车了吗？把这个问题补完整。",
+        "sentence": "Did Ben ___ the bus yesterday?",
+        "pieces": [
+          "takes",
+          "took",
+          "take"
+        ],
+        "answer": "take",
+        "hint": "过去只需要标一次。看看提问用的词有没有把时间说清楚。",
+        "gloss": "take the bus 乘公交车 · took 是 take 的过去式",
+        "wordHints": {
+          "took": "句首已经表示过去。现在只要把乘车这个动词换回原形。",
+          "takes": "本是第三人称单数，但句首已经有了助动词。"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/tenth/M01/chapter-1.mp3",
+        "seconds": 51.859,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "演出结束了。明天大家一起去郊外，群里还有几条消息要核实。先看第一条。",
+            "lines": [
+              "出发前　·　确认同行的人"
+            ]
+          },
+          {
+            "id": "mia",
+            "at": 9.268,
+            "caption": "",
+            "lines": [
+              "Mia is ready."
+            ]
+          },
+          {
+            "id": "miaZh",
+            "at": 12.065,
+            "caption": "米娅准备好了。这是一句肯定的话。要是你还不确定，想请同伴确认呢？",
+            "lines": [
+              "Mia is ready."
+            ]
+          },
+          {
+            "id": "turn",
+            "at": 20.999,
+            "caption": "先留着原句。把表示状态的这个动词，移到米娅前面。",
+            "lines": [
+              "Mia is ready.",
+              "Is Mia ready?"
+            ]
+          },
+          {
+            "id": "ask",
+            "at": 26.565,
+            "caption": "",
+            "lines": [
+              "Mia is ready.",
+              "Is Mia ready?"
+            ]
+          },
+          {
+            "id": "confirm",
+            "at": 28.589,
+            "caption": "米娅准备好了吗？这种先确认是或不是的问题，叫一般疑问句。",
+            "lines": [
+              "Mia is ready.",
+              "*Is* Mia ready?"
+            ]
+          },
+          {
+            "id": "two",
+            "at": 35.337,
+            "caption": "你又看到这条消息。要问其他人也准备好了吗，点出要移到前面的词。",
+            "lines": [
+              "The others are ready."
+            ]
+          },
+          {
+            "id": "others",
+            "at": 43.131,
+            "caption": "",
+            "lines": [
+              "Are the others ready?"
+            ]
+          },
+          {
+            "id": "othersZh",
+            "at": 45.155,
+            "caption": "其他人准备好了吗？主语换成复数，就把原句里的复数形式移到前面。",
+            "lines": [
+              "*Are* the others ready?"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "确认其他人",
+            "review": 20.999,
+            "openAt": 35.337,
+            "at": 41.731,
+            "resume": 42.981
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.268,
+          12.065,
+          20.999,
+          26.565,
+          28.589,
+          35.337,
+          43.131,
+          45.155
+        ]
+      },
+      {
+        "file": "/grammar/tenth/M01/chapter-2.mp3",
+        "seconds": 54.624,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "同伴说，米娅正在等车。句子里这次有两个动词，听听提问时哪个动了。",
+            "lines": [
+              "等车　·　正在发生的动作"
+            ]
+          },
+          {
+            "id": "wait",
+            "at": 8.808,
+            "caption": "",
+            "lines": [
+              "Mia is waiting."
+            ]
+          },
+          {
+            "id": "waiting",
+            "at": 11.072,
+            "caption": "",
+            "lines": [
+              "Mia is waiting.",
+              "Is Mia waiting?"
+            ]
+          },
+          {
+            "id": "waitZh",
+            "at": 13.168,
+            "caption": "米娅在等吗？表示正在做的助动词提到主语前面，后面表示等的词留在原处。",
+            "lines": [
+              "Mia is waiting.",
+              "*Is* Mia waiting?"
+            ]
+          },
+          {
+            "id": "drive",
+            "at": 22.252,
+            "caption": "",
+            "lines": [
+              "Ben can drive."
+            ]
+          },
+          {
+            "id": "driveZh",
+            "at": 24.516,
+            "caption": "本会开车。这里表示会的情态动词，也能直接放到主语前面。",
+            "lines": [
+              "Ben *can* drive."
+            ]
+          },
+          {
+            "id": "can",
+            "at": 30.26,
+            "caption": "",
+            "lines": [
+              "Ben can drive.",
+              "Can Ben drive?"
+            ]
+          },
+          {
+            "id": "keep",
+            "at": 32.68,
+            "caption": "本会开车吗？如果前面有好几个助动词，通常只提第一个。",
+            "lines": [
+              "Ben can drive.",
+              "*Can* Ben drive?"
+            ]
+          },
+          {
+            "id": "long",
+            "at": 39.474,
+            "caption": "米娅到时候会在这儿等。要确认这一点，点出要提到主语前面的词。",
+            "lines": [
+              "Mia will be waiting here."
+            ]
+          },
+          {
+            "id": "still",
+            "at": 46.788,
+            "caption": "",
+            "lines": [
+              "Will Mia be waiting here?"
+            ]
+          },
+          {
+            "id": "stillZh",
+            "at": 49.196,
+            "caption": "到时候米娅会在这儿等吗？后面两个词还是连在一起的。",
+            "lines": [
+              "*Will* Mia be waiting here?"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "保留后面的动词",
+            "review": 13.168,
+            "openAt": 39.474,
+            "at": 45.388,
+            "resume": 46.638
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.808,
+          11.072,
+          13.168,
+          22.252,
+          24.516,
+          30.26,
+          32.68,
+          39.474,
+          46.788,
+          49.196
+        ]
+      },
+      {
+        "file": "/grammar/tenth/M01/chapter-3.mp3",
+        "seconds": 78.402,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "还有一条消息，说的是本平常怎么出门。",
+            "lines": [
+              "出行习惯"
+            ]
+          },
+          {
+            "id": "habit",
+            "at": 4.718,
+            "caption": "",
+            "lines": [
+              "Ben drives to work."
+            ]
+          },
+          {
+            "id": "habitZh",
+            "at": 7.126,
+            "caption": "本开车上班。这里只有一个普通动词。要问是不是这样，就得请助动词来帮忙。",
+            "lines": [
+              "Ben *drives* to work."
+            ]
+          },
+          {
+            "id": "does",
+            "at": 14.862,
+            "caption": "一般现在时，主语是第三人称单数，用这一种。后面开车这个动词就回到原形。",
+            "lines": [
+              "Ben drives to work.",
+              "Does Ben drive to work?"
+            ]
+          },
+          {
+            "id": "check",
+            "at": 24.326,
+            "caption": "",
+            "lines": [
+              "Ben drives to work.",
+              "Does Ben drive to work?"
+            ]
+          },
+          {
+            "id": "pair",
+            "at": 26.592,
+            "caption": "本开车上班吗？换成他们，就用另一种。说我、你、我们也一样。",
+            "lines": [
+              "*Does* Ben drive to work?",
+              "*Do* they drive to work?"
+            ]
+          },
+          {
+            "id": "they",
+            "at": 33.866,
+            "caption": "",
+            "lines": [
+              "Do they drive to work?"
+            ]
+          },
+          {
+            "id": "time",
+            "at": 35.962,
+            "caption": "他们开车上班吗？要问昨天的事，就用过去式的助动词，后面照样用原形。",
+            "lines": [
+              "Do they drive to work?",
+              "*Did* they drive to work yesterday?"
+            ]
+          },
+          {
+            "id": "past",
+            "at": 43.586,
+            "caption": "",
+            "lines": [
+              "Did they drive to work yesterday?"
+            ]
+          },
+          {
+            "id": "pastZh",
+            "at": 46.57,
+            "caption": "他们昨天开车上班了吗？表示过去的任务，已经交给了句首的词。",
+            "lines": [
+              "*Did* they drive to work yesterday?"
+            ]
+          },
+          {
+            "id": "yesterday",
+            "at": 52.698,
+            "caption": "昨天本乘公交车了吗？把这个问题补完整。",
+            "lines": [
+              "Did Ben ___ the bus yesterday?"
+            ]
+          },
+          {
+            "id": "bus",
+            "at": 57.924,
+            "caption": "",
+            "lines": [
+              "Did Ben take the bus yesterday?"
+            ]
+          },
+          {
+            "id": "busZh",
+            "at": 60.572,
+            "caption": "本昨天乘公交车了吗？把这句话还原成肯定陈述时，过去的意思又回到乘车这个词上。",
+            "lines": [
+              "Did Ben take the bus yesterday?",
+              "Ben took the bus yesterday."
+            ]
+          },
+          {
+            "id": "back",
+            "at": 69.31,
+            "caption": "",
+            "lines": [
+              "Ben took the bus yesterday."
+            ]
+          },
+          {
+            "id": "backZh",
+            "at": 71.646,
+            "caption": "本昨天乘了公交车。这个过去式不规则，整个词都要换。",
+            "lines": [
+              "Ben *took* the bus yesterday."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "核实昨天的安排",
+            "review": 35.962,
+            "openAt": 52.698,
+            "at": 56.524,
+            "resume": 57.774
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          4.718,
+          7.126,
+          14.862,
+          24.326,
+          26.592,
+          33.866,
+          35.962,
+          43.586,
+          46.57,
+          52.698,
+          57.924,
+          60.572,
+          69.31,
+          71.646
+        ]
+      },
+      {
+        "file": "/grammar/tenth/M01/chapter-4.mp3",
+        "seconds": 30.665,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "现在倒过来试试。听两个问题，假设消息属实，想想各自的陈述句。",
+            "lines": [
+              "听完问题　·　默想肯定的消息"
+            ]
+          },
+          {
+            "id": "one",
+            "at": 7.838,
+            "caption": "",
+            "lines": [
+              "Can Ben drive?"
+            ]
+          },
+          {
+            "id": "oneZh",
+            "at": 10.258,
+            "caption": "本会开车吗？",
+            "lines": [
+              "Can Ben drive?"
+            ]
+          },
+          {
+            "id": "two",
+            "at": 13.764,
+            "caption": "",
+            "lines": [
+              "Can Ben drive?",
+              "Does Ben drive to work?"
+            ]
+          },
+          {
+            "id": "twoZh",
+            "at": 16.031,
+            "caption": "本开车上班吗？",
+            "lines": [
+              "Can Ben drive?",
+              "Does Ben drive to work?"
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 19.997,
+            "caption": "说他会开车，把表示会的词放回主语后。说他开车上班，撤掉助动词，动词要跟主语配好。",
+            "lines": [
+              "Ben can drive.",
+              "Ben drives to work."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          7.838,
+          10.258,
+          13.764,
+          16.031,
+          19.997
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/tenth/M01/explain-1.mp3",
+        "seconds": 8.086,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/tenth/M01/explain-2.mp3",
+        "seconds": 13.976,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          },
+          {
+            "at": 5.76
+          }
+        ]
+      },
+      {
+        "file": "/grammar/tenth/M01/explain-3.mp3",
+        "seconds": 12.992,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 1.958
+          },
+          {
+            "at": 4.296
+          }
+        ]
+      },
+      {
+        "file": "/grammar/tenth/M01/explain-4.mp3",
+        "seconds": 9.526,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/tenth/M01/explain-5.mp3",
+        "seconds": 9.07,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      },
+      {
+        "file": "/grammar/tenth/M01/explain-6.mp3",
+        "seconds": 8.422,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.054
+          }
+        ]
+      }
+    ]
+  },
+  "M02": {
+    "phases": [
+      "疑问词作主语",
+      "疑问词作宾语",
+      "其他疑问词与语序",
+      "根据缺口还原问题"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "有人打开了门。想问是谁开的门，把这个问题补完整。",
+        "sentence": "Who ___ the door?",
+        "pieces": [
+          "did opened",
+          "opened",
+          "open"
+        ],
+        "answer": "opened",
+        "hint": "问的是做动作的人，原来的过去式可以保留。",
+        "gloss": "opened 打开了 · door 门",
+        "wordHints": {
+          "did opened": "不用把过去表示两遍。这里问的是动作的发出者。",
+          "open": "门已经打开了，问的是过去发生的事。"
+        }
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "换一通电话。安在这个问题里是什么角色？",
+        "sentence": "Who did Ann call?",
+        "pieces": [
+          "打电话的人",
+          "电话要打给的人",
+          "没有说明"
+        ],
+        "answer": "打电话的人",
+        "hint": "先找出助动词后面保留下来的人名。",
+        "gloss": "Ann 安 · call 打电话"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "班车通常什么时候开？请把问题补完整。",
+        "sentence": "When ___ the bus leave?",
+        "pieces": [
+          "is",
+          "do",
+          "does"
+        ],
+        "answer": "does",
+        "hint": "开车这个动作要借助动词提问。再看看主语是几辆车。",
+        "gloss": "when 什么时候 · bus 班车 · leave 出发"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/tenth/M02/chapter-1.mp3",
+        "seconds": 59.184,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "出发前有人打过一通电话。我们先听完整的消息，再把没听清的地方遮住。",
+            "lines": [
+              "通话记录"
+            ]
+          },
+          {
+            "id": "call",
+            "at": 9.318,
+            "caption": "",
+            "lines": [
+              "Mia called Ben."
+            ]
+          },
+          {
+            "id": "callZh",
+            "at": 11.486,
+            "caption": "米娅给本打了电话。现在，假设没听清打电话的人是谁。",
+            "lines": [
+              "Mia called Ben."
+            ]
+          },
+          {
+            "id": "gap",
+            "at": 17.894,
+            "caption": "空着的正是主语。这里问人，直接把表示谁的疑问词放在主语的位置。",
+            "lines": [
+              "___ called Ben."
+            ]
+          },
+          {
+            "id": "who",
+            "at": 25.782,
+            "caption": "",
+            "lines": [
+              "Who called Ben?"
+            ]
+          },
+          {
+            "id": "whoZh",
+            "at": 28.106,
+            "caption": "谁给本打了电话？疑问词自己做主语。像这样平常地问，后面照着陈述句的顺序说。",
+            "lines": [
+              "*Who* called Ben?::主语"
+            ]
+          },
+          {
+            "id": "meaning",
+            "at": 36.91,
+            "caption": "我们要的是具体信息。这类问题叫特殊疑问句。回答这个问题，说出人名就够了。",
+            "lines": [
+              "Who called Ben?",
+              "Mia."
+            ]
+          },
+          {
+            "id": "win",
+            "at": 44.438,
+            "caption": "有人打开了门。想问是谁开的门，把这个问题补完整。",
+            "lines": [
+              "Who ___ the door?"
+            ]
+          },
+          {
+            "id": "door",
+            "at": 50.384,
+            "caption": "",
+            "lines": [
+              "Who opened the door?"
+            ]
+          },
+          {
+            "id": "doorZh",
+            "at": 52.72,
+            "caption": "谁开的门？疑问词补上了主语，打开这个动词还带着过去的意思。",
+            "lines": [
+              "*Who* opened the door?"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "找到缺少的角色",
+            "review": 28.106,
+            "openAt": 44.438,
+            "at": 48.984,
+            "resume": 50.234
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.318,
+          11.486,
+          17.894,
+          25.782,
+          28.106,
+          36.91,
+          44.438,
+          50.384,
+          52.72
+        ]
+      },
+      {
+        "file": "/grammar/tenth/M02/chapter-2.mp3",
+        "seconds": 59.643,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "再听一遍原来的消息。这次打电话的人听清了，没听清她打给了谁。",
+            "lines": [
+              "通话记录　·　接电话的人"
+            ]
+          },
+          {
+            "id": "call",
+            "at": 7.214,
+            "caption": "",
+            "lines": [
+              "Mia called Ben."
+            ]
+          },
+          {
+            "id": "hide",
+            "at": 9.382,
+            "caption": "米娅给谁打了电话？缺的是动词指向的对象，也就是宾语。主语米娅还在。",
+            "lines": [
+              "Mia called ___."
+            ]
+          },
+          {
+            "id": "lead",
+            "at": 18.278,
+            "caption": "把问人的词放到最前面。后面，照刚才学的一般疑问句来排。",
+            "lines": [
+              "Who …"
+            ]
+          },
+          {
+            "id": "did",
+            "at": 24.726,
+            "caption": "打电话这件事发生在过去。米娅前面加上过去式的助动词，后面改用原形。",
+            "lines": [
+              "Who did Mia call?"
+            ]
+          },
+          {
+            "id": "other",
+            "at": 33.014,
+            "caption": "",
+            "lines": [
+              "Who did Mia call?"
+            ]
+          },
+          {
+            "id": "otherZh",
+            "at": 35.257,
+            "caption": "米娅给谁打了电话？这回，回答的是本。",
+            "lines": [
+              "Who did Mia call?",
+              "Ben."
+            ]
+          },
+          {
+            "id": "contrast",
+            "at": 40.263,
+            "caption": "上下两句都问谁。先看是缺打电话的人，还是缺电话打给的那个人。",
+            "lines": [
+              "Who called Ben?",
+              "Who did Mia call?"
+            ]
+          },
+          {
+            "id": "role",
+            "at": 48.527,
+            "caption": "换一通电话。安在这个问题里是什么角色？",
+            "lines": [
+              "Who did Ann call?"
+            ]
+          },
+          {
+            "id": "solve",
+            "at": 53.345,
+            "caption": "安给谁打了电话？安仍然是主语。我们要找的是她打给的那个人。",
+            "lines": [
+              "Who did *Ann* call?::主语"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "读懂问题在问谁",
+            "review": 40.263,
+            "openAt": 48.527,
+            "at": 51.945,
+            "resume": 53.195
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.214,
+          9.382,
+          18.278,
+          24.726,
+          33.014,
+          35.257,
+          40.263,
+          48.527,
+          53.345
+        ]
+      },
+      {
+        "file": "/grammar/tenth/M02/chapter-3.mp3",
+        "seconds": 59.469,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "光知道谁来还不够。我们得确认大家在哪儿等，班车什么时候开。",
+            "lines": [
+              "集合信息　·　地点与时间"
+            ]
+          },
+          {
+            "id": "place",
+            "at": 7.454,
+            "caption": "",
+            "lines": [
+              "They are at the gate."
+            ]
+          },
+          {
+            "id": "placeZh",
+            "at": 9.79,
+            "caption": "他们在大门口。要问地点，就用表示哪里的疑问词。后面的动词放到主语前面。",
+            "lines": [
+              "They are *at the gate*."
+            ]
+          },
+          {
+            "id": "where",
+            "at": 17.838,
+            "caption": "",
+            "lines": [
+              "Where are they?"
+            ]
+          },
+          {
+            "id": "whereZh",
+            "at": 19.934,
+            "caption": "他们在哪儿？主语还在，所以沿用一般疑问句的语序。",
+            "lines": [
+              "Where *are they*?"
+            ]
+          },
+          {
+            "id": "leave",
+            "at": 25.438,
+            "caption": "",
+            "lines": [
+              "The bus leaves at eight."
+            ]
+          },
+          {
+            "id": "leaveZh",
+            "at": 27.534,
+            "caption": "班车八点开。现在问时间，先放表示什么时候的词，再按一般现在时来问。",
+            "lines": [
+              "The bus leaves *at eight*."
+            ]
+          },
+          {
+            "id": "time",
+            "at": 35.438,
+            "caption": "班车通常什么时候开？请把问题补完整。",
+            "lines": [
+              "When ___ the bus leave?"
+            ]
+          },
+          {
+            "id": "when",
+            "at": 40.904,
+            "caption": "",
+            "lines": [
+              "When does the bus leave?"
+            ]
+          },
+          {
+            "id": "whenZh",
+            "at": 43.072,
+            "caption": "班车什么时候开？主语是第三人称单数，提问用这个助动词，出发照样用原形。",
+            "lines": [
+              "When *does* the bus leave?"
+            ]
+          },
+          {
+            "id": "what",
+            "at": 51.048,
+            "caption": "",
+            "lines": [
+              "What happened?"
+            ]
+          },
+          {
+            "id": "whatZh",
+            "at": 52.881,
+            "caption": "发生了什么？问事情也能问到主语。决定语序的是空缺的位置。",
+            "lines": [
+              "*What* happened?::主语"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "打听发车时间",
+            "review": 19.934,
+            "openAt": 35.438,
+            "at": 39.504,
+            "resume": 40.754
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.454,
+          9.79,
+          17.838,
+          19.934,
+          25.438,
+          27.534,
+          35.438,
+          40.904,
+          43.072,
+          51.048,
+          52.881
+        ]
+      },
+      {
+        "file": "/grammar/tenth/M02/chapter-4.mp3",
+        "seconds": 24.599,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "回到这条消息。先问打电话的是谁，再问米娅打给了谁。两句都在心里说一遍。",
+            "lines": [
+              "Mia called Ben."
+            ]
+          },
+          {
+            "id": "first",
+            "at": 10.418,
+            "caption": "",
+            "lines": [
+              "Who called Ben?"
+            ]
+          },
+          {
+            "id": "second",
+            "at": 12.742,
+            "caption": "",
+            "lines": [
+              "Who called Ben?",
+              "Who did Mia call?"
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 14.985,
+            "caption": "问谁打的，疑问词就是主语。问打给谁，原来的主语还在。疑问词后面按一般疑问句来排。",
+            "lines": [
+              "Who called Ben?",
+              "Who did Mia call?"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          10.418,
+          12.742,
+          14.985
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/tenth/M02/explain-1.mp3",
+        "seconds": 8.998,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.294
+          }
+        ]
+      },
+      {
+        "file": "/grammar/tenth/M02/explain-2.mp3",
+        "seconds": 10.678,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/tenth/M02/explain-3.mp3",
+        "seconds": 11.648,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.126
+          },
+          {
+            "at": 4.152
+          }
+        ]
+      },
+      {
+        "file": "/grammar/tenth/M02/explain-4.mp3",
+        "seconds": 9.214,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      },
+      {
+        "file": "/grammar/tenth/M02/explain-5.mp3",
+        "seconds": 7.942,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.198
+          }
+        ]
+      }
+    ]
+  },
+  "Q09": {
+    "phases": [
+      "可选项和答语",
+      "选择和确认的区别",
+      "用 either 和 neither 回应选择",
+      "用对方的目的检查回答"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "订票员还要记座位。你想靠窗，怎么直接回答？",
+        "sentence": "An aisle seat or a window seat?",
+        "pieces": [
+          "Yes, please.",
+          "The late bus.",
+          "A window seat, please."
+        ],
+        "answer": "A window seat, please.",
+        "hint": "这次表格里缺的是座位偏好。把你想要的座位告诉他。",
+        "gloss": "aisle seat 过道座位 · window seat 靠窗座位",
+        "wordHints": {
+          "Yes, please.": "态度很客气，订票员还不知道要留哪个位置。",
+          "The late bus.": "车次已经选好了，现在轮到座位。"
+        }
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "你是司机。这是你和乘客的对话。现在能把接人的时间填上吗？",
+        "sentence": "Should I pick you up at eight or nine?\nYes, please.",
+        "pieces": [
+          "能，填八点",
+          "还得问清几点",
+          "能，填九点"
+        ],
+        "answer": "还得问清几点",
+        "hint": "乘客同意你来接。你能确定他选了哪一个时间吗？",
+        "gloss": "pick you up 来接你 · should 应该",
+        "wordHints": {
+          "能，填八点": "八点是司机先提出的时间。乘客明确选它了吗？",
+          "能，填九点": "最后一个时间也在问句里。看看乘客说了什么。"
+        }
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "朋友约你见面。偏偏这两天你都赶不上，怎么回答？",
+        "sentence": "Wednesday or Thursday?",
+        "pieces": [
+          "Either is fine.",
+          "Neither."
+        ],
+        "answer": "Neither.",
+        "hint": "要让朋友知道，你能从两天里任选一天，还是得另外挑一天？",
+        "gloss": "Wednesday 周三 · Thursday 周四",
+        "wordHints": {
+          "Either is fine.": "这样说，对方就可以从中选一天了。那天你去得了吗？"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/tenth/Q09/chapter-1.mp3",
+        "seconds": 54.628,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "小组出行前，同伴负责订票。每个人只能选一班车，他要把你的选择写进表格。",
+            "lines": [
+              "订票　·　车次待填"
+            ]
+          },
+          {
+            "id": "bus",
+            "at": 9.958,
+            "caption": "",
+            "lines": [
+              "Do you want the early bus or the late bus?"
+            ]
+          },
+          {
+            "id": "busZh",
+            "at": 13.566,
+            "caption": "你要早班车还是晚班车？听到中间那个表示或者的词，看看它连起了哪两项。",
+            "lines": [
+              "Do you want the early bus *or* the late bus?"
+            ]
+          },
+          {
+            "id": "or",
+            "at": 21.47,
+            "caption": "这是选择疑问句。对方让你从几个选项里挑。光说想坐，还不知道要订哪一班。",
+            "lines": [
+              "the early bus　·　the late bus"
+            ]
+          },
+          {
+            "id": "late",
+            "at": 30.126,
+            "caption": "",
+            "lines": [
+              "The late bus, please."
+            ]
+          },
+          {
+            "id": "lateZh",
+            "at": 32.462,
+            "caption": "麻烦订晚班车。把选中的那一项说出来，就能填表了。",
+            "lines": [
+              "The *late bus*, please."
+            ]
+          },
+          {
+            "id": "seat",
+            "at": 38.758,
+            "caption": "订票员还要记座位。你想靠窗，怎么直接回答？",
+            "lines": [
+              "An aisle seat or a window seat?"
+            ]
+          },
+          {
+            "id": "answer",
+            "at": 44.536,
+            "caption": "",
+            "lines": [
+              "A window seat, please."
+            ]
+          },
+          {
+            "id": "answerZh",
+            "at": 47.112,
+            "caption": "请给我靠窗的座位。口语里，提问的人也可以省去前面的话，只留下两个选项。",
+            "lines": [
+              "An aisle seat or a *window seat*?",
+              "A window seat, please."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "补上座位信息",
+            "review": 21.47,
+            "openAt": 38.758,
+            "at": 43.136,
+            "resume": 44.386
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.958,
+          13.566,
+          21.47,
+          30.126,
+          32.462,
+          38.758,
+          44.536,
+          47.112
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q09/chapter-2.mp3",
+        "seconds": 77.438,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "再听一句。活动改到了周末。先想象组织者正在排班，要你定下一天。",
+            "lines": [
+              "安排值班　·　定下一天"
+            ]
+          },
+          {
+            "id": "free",
+            "at": 9.046,
+            "caption": "",
+            "lines": [
+              "Are you free on Saturday or Sunday?"
+            ]
+          },
+          {
+            "id": "freeZh",
+            "at": 12.51,
+            "caption": "周六还是周日有空？他等着写下具体哪天。",
+            "lines": [
+              "Are you free on *Saturday or Sunday*?"
+            ]
+          },
+          {
+            "id": "sat",
+            "at": 17.794,
+            "caption": "",
+            "lines": [
+              "Saturday works for me."
+            ]
+          },
+          {
+            "id": "satZh",
+            "at": 20.37,
+            "caption": "我周六可以。这样就能把你排在周六。",
+            "lines": [
+              "*Saturday* works for me."
+            ]
+          },
+          {
+            "id": "shift",
+            "at": 24.026,
+            "caption": "换个情况。还没开始排班，只统计周末至少有一天能来的人数。听听同一句话。",
+            "lines": [
+              "统计人数　·　至少有一天"
+            ]
+          },
+          {
+            "id": "again",
+            "at": 32.652,
+            "caption": "",
+            "lines": [
+              "Are you free on Saturday or Sunday?"
+            ]
+          },
+          {
+            "id": "either",
+            "at": 36.116,
+            "caption": "周六、周日，有哪一天有空吗？这回，只需要确认有没有时间。",
+            "lines": [
+              "Are you free on Saturday or Sunday?"
+            ]
+          },
+          {
+            "id": "yes",
+            "at": 43.462,
+            "caption": "",
+            "lines": [
+              "Yes, I am."
+            ]
+          },
+          {
+            "id": "yesZh",
+            "at": 45.486,
+            "caption": "有空。这次光说有空，就能把你算进去。要看对方还缺什么信息，不能只看中间那个词。",
+            "lines": [
+              "Yes, I am."
+            ]
+          },
+          {
+            "id": "choose",
+            "at": 55.112,
+            "caption": "你是司机。这是你和乘客的对话。现在能把接人的时间填上吗？",
+            "lines": [
+              "Should I pick you up at eight or nine?",
+              "Yes, please."
+            ]
+          },
+          {
+            "id": "clarify",
+            "at": 62.33,
+            "caption": "乘客说好啊，麻烦你了。可你还不知道他要选几点。再听听他补的这一句。",
+            "lines": [
+              "Should I pick you up at eight or nine?",
+              "Yes, please."
+            ]
+          },
+          {
+            "id": "nine",
+            "at": 69.358,
+            "caption": "",
+            "lines": [
+              "At nine, please."
+            ]
+          },
+          {
+            "id": "nineZh",
+            "at": 71.694,
+            "caption": "麻烦九点来。给出钟点，接你的时间就定下来了。",
+            "lines": [
+              "At *nine*, please."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "判断能否记下接人时间",
+            "review": 24.026,
+            "openAt": 55.112,
+            "at": 60.93,
+            "resume": 62.18
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          9.046,
+          12.51,
+          17.794,
+          20.37,
+          24.026,
+          32.652,
+          36.116,
+          43.462,
+          45.486,
+          55.112,
+          62.33,
+          69.358,
+          71.694
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q09/chapter-3.mp3",
+        "seconds": 50.278,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "如果这两个时间都赶不上呢？可以直接说明，再提一个新时间。",
+            "lines": [
+              "两个时间都不行"
+            ]
+          },
+          {
+            "id": "time",
+            "at": 6.974,
+            "caption": "",
+            "lines": [
+              "Eight or nine?"
+            ]
+          },
+          {
+            "id": "neither",
+            "at": 9.07,
+            "caption": "",
+            "lines": [
+              "Eight or nine?",
+              "Neither. How about ten?"
+            ]
+          },
+          {
+            "id": "neitherZh",
+            "at": 11.886,
+            "caption": "八点还是九点？都不行。十点怎么样？开头这个词就把两个选项都排除了。",
+            "lines": [
+              "Eight or nine?",
+              "*Neither*. How about ten?"
+            ]
+          },
+          {
+            "id": "either",
+            "at": 20.032,
+            "caption": "",
+            "lines": [
+              "Either is fine."
+            ]
+          },
+          {
+            "id": "eitherZh",
+            "at": 22.128,
+            "caption": "要是两个都方便，就说哪一个都行。这样对方就能替你选。",
+            "lines": [
+              "*Either* is fine."
+            ]
+          },
+          {
+            "id": "other",
+            "at": 28.836,
+            "caption": "朋友约你见面。偏偏这两天你都赶不上，怎么回答？",
+            "lines": [
+              "Wednesday or Thursday?"
+            ]
+          },
+          {
+            "id": "offer",
+            "at": 34.95,
+            "caption": "两个时间都不行。要是周五有空，还可以这样提议。",
+            "lines": [
+              "Wednesday or Thursday?",
+              "Neither."
+            ]
+          },
+          {
+            "id": "change",
+            "at": 40.158,
+            "caption": "",
+            "lines": [
+              "Neither. How about Friday?"
+            ]
+          },
+          {
+            "id": "result",
+            "at": 42.902,
+            "caption": "两天都不行。周五怎么样？你的回答也可以带出一个新问题。",
+            "lines": [
+              "*Neither.* How about Friday?"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "说明两个时间都不合适",
+            "review": 11.886,
+            "openAt": 28.836,
+            "at": 33.55,
+            "resume": 34.8
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.974,
+          9.07,
+          11.886,
+          20.032,
+          22.128,
+          28.836,
+          34.95,
+          40.158,
+          42.902
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q09/chapter-4.mp3",
+        "seconds": 23.67,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "回到订票。表格还缺车次，你想坐晚班。听完先自己回答。",
+            "lines": [
+              "车次　·　晚班"
+            ]
+          },
+          {
+            "id": "ask",
+            "at": 6.878,
+            "caption": "",
+            "lines": [
+              "Do you want the early bus or the late bus?"
+            ]
+          },
+          {
+            "id": "tell",
+            "at": 12.026,
+            "caption": "",
+            "lines": [
+              "The late bus, please."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 14.362,
+            "caption": "请订晚班车。对方要你选择，就说出哪一个。只想确认有没有可能，回答能不能也够用。",
+            "lines": [
+              "The late bus, please."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          6.878,
+          12.026,
+          14.362
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/tenth/Q09/explain-1.mp3",
+        "seconds": 11.398,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q09/explain-2.mp3",
+        "seconds": 8.602,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 1.898
+          }
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q09/explain-3.mp3",
+        "seconds": 14.087,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          },
+          {
+            "at": 4.911
+          }
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q09/explain-4.mp3",
+        "seconds": 7.702,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.126
+          }
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q09/explain-5.mp3",
+        "seconds": 10.51,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      }
+    ]
+  },
+  "Q10": {
+    "phases": [
+      "附加问句里的肯定和否定",
+      "找回助动词和代词",
+      "过去的事和否定线索",
+      "从判断接出一句确认"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "乘客们还没有准备好，对吧？补上常见的反意问法。",
+        "sentence": "The passengers aren’t ready, ___?",
+        "pieces": [
+          "aren’t they",
+          "is it",
+          "are they"
+        ],
+        "answer": "are they",
+        "hint": "前面是否定，后面改用肯定。乘客不止一个。",
+        "gloss": "passengers 乘客们 · ready 准备好的",
+        "wordHints": {
+          "aren’t they": "乘客的代词对了。前面已有否定，检查后面的肯否。",
+          "is it": "注意是很多乘客。先换成表示他们的代词。"
+        }
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "安会开车。用常见的反意问法，请朋友确认。",
+        "sentence": "Ann can drive, ___?",
+        "pieces": [
+          "can’t she",
+          "doesn’t she",
+          "can’t he"
+        ],
+        "answer": "can’t she",
+        "hint": "先从前面找表示能力的词，再看安的代词。",
+        "gloss": "Ann 安（女）· drive 开车",
+        "wordHints": {
+          "doesn’t she": "代词选对了。前面已经有表示能力的词，不必另外借助动词。",
+          "can’t he": "助动词已经选对了。再确认一下安的代词。"
+        }
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "两位朋友昨天离开了。用常见的反意问法，确认这个消息。",
+        "sentence": "They left yesterday, ___?",
+        "pieces": [
+          "don’t they",
+          "didn’t they",
+          "did they"
+        ],
+        "answer": "didn’t they",
+        "hint": "离开已经用了过去式，前面是肯定的陈述。",
+        "gloss": "left 离开了 · yesterday 昨天",
+        "wordHints": {
+          "don’t they": "留意昨天。短问句也需要过去式。",
+          "did they": "过去式对了。这次前面说他们已经走了，是肯定的。"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/tenth/Q10/chapter-1.mp3",
+        "seconds": 60.165,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "你觉得快到车站了，想跟同伴确认一下。听听一句话后面怎么接。",
+            "lines": [
+              "路上　·　确认位置"
+            ]
+          },
+          {
+            "id": "near",
+            "at": 7.818,
+            "caption": "",
+            "lines": [
+              "The station is close, isn’t it?"
+            ]
+          },
+          {
+            "id": "nearZh",
+            "at": 10.491,
+            "caption": "车站很近了，对吧？前面已经说了一个判断，后面又加了一个短问题。",
+            "lines": [
+              "The station is close, *isn’t it*?::附加问句"
+            ]
+          },
+          {
+            "id": "polarity",
+            "at": 16.955,
+            "caption": "先学最常见的一种。前面是肯定，后面常换成否定。把这里的动词和否定词缩在一起。",
+            "lines": [
+              "The station *is* close, isn’t it?"
+            ]
+          },
+          {
+            "id": "pronoun",
+            "at": 27.711,
+            "caption": "再看主语。前面提过车站，短问句就用这个代词指回它。",
+            "lines": [
+              "The station is close, isn’t *it*?"
+            ]
+          },
+          {
+            "id": "far",
+            "at": 34.289,
+            "caption": "",
+            "lines": [
+              "The station isn’t far, is it?"
+            ]
+          },
+          {
+            "id": "farZh",
+            "at": 36.793,
+            "caption": "车站不远，对吧？这次前面已经是否定，后面就用肯定。",
+            "lines": [
+              "The station *isn’t* far, *is* it?"
+            ]
+          },
+          {
+            "id": "people",
+            "at": 43.787,
+            "caption": "乘客们还没有准备好，对吧？补上常见的反意问法。",
+            "lines": [
+              "The passengers aren’t ready, ___?"
+            ]
+          },
+          {
+            "id": "answer",
+            "at": 49.733,
+            "caption": "",
+            "lines": [
+              "The passengers aren’t ready, are they?"
+            ]
+          },
+          {
+            "id": "match",
+            "at": 53.029,
+            "caption": "乘客们还没准备好，对吧？动词和后面的代词都跟复数的乘客搭配。",
+            "lines": [
+              "The passengers aren’t ready, *are they*?"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "替乘客确认",
+            "review": 36.793,
+            "openAt": 43.787,
+            "at": 48.333,
+            "resume": 49.583
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          7.818,
+          10.491,
+          16.955,
+          27.711,
+          34.289,
+          36.793,
+          43.787,
+          49.733,
+          53.029
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q10/chapter-2.mp3",
+        "seconds": 60.87,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "坐上车后，大家在确认谁会看地图，谁认识路。",
+            "lines": [
+              "车上　·　确认分工"
+            ]
+          },
+          {
+            "id": "map",
+            "at": 6.254,
+            "caption": "",
+            "lines": [
+              "Mia can read a map, can’t she?"
+            ]
+          },
+          {
+            "id": "mapZh",
+            "at": 9.142,
+            "caption": "米娅会看地图，对吧？前面有表示能力的词，后面就用它的否定缩略形式，再接她。",
+            "lines": [
+              "Mia *can* read a map, *can’t* she?"
+            ]
+          },
+          {
+            "id": "road",
+            "at": 16.796,
+            "caption": "",
+            "lines": [
+              "Ben knows the way, doesn’t he?"
+            ]
+          },
+          {
+            "id": "roadZh",
+            "at": 19.204,
+            "caption": "本认识路，对吧？前面只有普通动词，想想把它变成一般疑问句时，要借哪个词。",
+            "lines": [
+              "Ben *knows* the way, …?"
+            ]
+          },
+          {
+            "id": "rebuild",
+            "at": 28.332,
+            "caption": "主语是第三人称单数。用这个助动词的否定缩略形式，再接表示他的代词。",
+            "lines": [
+              "Does Ben know the way?",
+              "Ben knows the way, *doesn’t he*?"
+            ]
+          },
+          {
+            "id": "all",
+            "at": 36.598,
+            "caption": "",
+            "lines": [
+              "They know the way, don’t they?"
+            ]
+          },
+          {
+            "id": "allZh",
+            "at": 38.95,
+            "caption": "他们认识路，对吧？主语换成他们，后面的助动词和代词一起换。",
+            "lines": [
+              "They know the way, *don’t they*?"
+            ]
+          },
+          {
+            "id": "capable",
+            "at": 46.044,
+            "caption": "安会开车。用常见的反意问法，请朋友确认。",
+            "lines": [
+              "Ann can drive, ___?"
+            ]
+          },
+          {
+            "id": "ann",
+            "at": 51.75,
+            "caption": "",
+            "lines": [
+              "Ann can drive, can’t she?"
+            ]
+          },
+          {
+            "id": "annZh",
+            "at": 54.494,
+            "caption": "安会开车，对吧？表示会的词，就能帮我们接上这个小问题。",
+            "lines": [
+              "Ann can drive, *can’t she*?"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "确认一位同事的能力",
+            "review": 9.142,
+            "openAt": 46.044,
+            "at": 50.35,
+            "resume": 51.6
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.254,
+          9.142,
+          16.796,
+          19.204,
+          28.332,
+          36.598,
+          38.95,
+          46.044,
+          51.75,
+          54.494
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q10/chapter-3.mp3",
+        "seconds": 56.248,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "再确认一件昨天的事。时间变了，短问句也得跟着变。",
+            "lines": [
+              "昨天　·　车票"
+            ]
+          },
+          {
+            "id": "book",
+            "at": 6.494,
+            "caption": "",
+            "lines": [
+              "You booked the tickets, didn’t you?"
+            ]
+          },
+          {
+            "id": "past",
+            "at": 9.07,
+            "caption": "你订了票，对吧？订票发生在过去。普通动词要借过去式的助动词，再变成否定。",
+            "lines": [
+              "You *booked* the tickets, *didn’t* you?"
+            ]
+          },
+          {
+            "id": "miss",
+            "at": 17.858,
+            "caption": "",
+            "lines": [
+              "You didn’t cancel them, did you?"
+            ]
+          },
+          {
+            "id": "missZh",
+            "at": 20.602,
+            "caption": "你没取消吧？前面已经有了否定的过去式，后面用肯定的过去式。",
+            "lines": [
+              "You *didn’t* cancel them, *did* you?"
+            ]
+          },
+          {
+            "id": "never",
+            "at": 28.3,
+            "caption": "",
+            "lines": [
+              "You never drive, do you?"
+            ]
+          },
+          {
+            "id": "neverZh",
+            "at": 31.044,
+            "caption": "你从不开车，对吧？从不这个词，本身就有否定意思。所以短问句用肯定。",
+            "lines": [
+              "You *never* drive, do you?::从不"
+            ]
+          },
+          {
+            "id": "leave",
+            "at": 40.208,
+            "caption": "两位朋友昨天离开了。用常见的反意问法，确认这个消息。",
+            "lines": [
+              "They left yesterday, ___?"
+            ]
+          },
+          {
+            "id": "left",
+            "at": 46.634,
+            "caption": "",
+            "lines": [
+              "They left yesterday, didn’t they?"
+            ]
+          },
+          {
+            "id": "leftZh",
+            "at": 49.21,
+            "caption": "他们昨天离开的，对吧？前后时间要一致，肯否是相反的。",
+            "lines": [
+              "They left yesterday, *didn’t they*?"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "还原过去的事",
+            "review": 9.07,
+            "openAt": 40.208,
+            "at": 45.234,
+            "resume": 46.484
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.494,
+          9.07,
+          17.858,
+          20.602,
+          28.3,
+          31.044,
+          40.208,
+          46.634,
+          49.21
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q10/chapter-4.mp3",
+        "seconds": 20.454,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "回到车站。先说车站不远，再接一句小问题，请同伴确认。",
+            "lines": [
+              "The station isn’t far, ___?"
+            ]
+          },
+          {
+            "id": "back",
+            "at": 8.454,
+            "caption": "",
+            "lines": [
+              "The station isn’t far, is it?"
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 10.958,
+            "caption": "车站不远，对吧？听到前面是否定，后面换肯定。沿用前面的动词，再用代词指回车站。",
+            "lines": [
+              "The station isn’t far, is it?"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          8.454,
+          10.958
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/tenth/Q10/explain-1.mp3",
+        "seconds": 9.694,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q10/explain-2.mp3",
+        "seconds": 11.23,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q10/explain-3.mp3",
+        "seconds": 10.726,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q10/explain-4.mp3",
+        "seconds": 9.238,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q10/explain-5.mp3",
+        "seconds": 12.91,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.494
+          }
+        ]
+      }
+    ]
+  },
+  "Q11": {
+    "phases": [
+      "听话人和动词原形",
+      "提醒和请求的语气",
+      "否定祈使句",
+      "用同一个动作改变提醒"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "你手里拿着东西。请同伴帮你开门，用祈使句，选动词的合适形式。",
+        "sentence": "Please ___ the door.",
+        "pieces": [
+          "opening",
+          "open",
+          "opens"
+        ],
+        "answer": "open",
+        "hint": "开头的请让口气缓和了，动词仍然要用原形。",
+        "gloss": "door 门 · open 打开"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "旁边的墙刚刷好漆。请提醒同伴别碰墙，把表示不要的词放在合适的位置。",
+        "sentence": "Touch the wall.",
+        "pieces": [
+          "开头",
+          "动词后"
+        ],
+        "answer": "开头",
+        "hint": "听见不要做什么，先说不要，再说动作。",
+        "gloss": "touch 触碰 · wall 墙"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/tenth/Q11/chapter-1.mp3",
+        "seconds": 48.734,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "你带着票走到入口。工作人员看着你，指了指旁边的一条线。",
+            "lines": [
+              "入口　·　工作人员对你说"
+            ]
+          },
+          {
+            "id": "wait",
+            "at": 7.954,
+            "caption": "",
+            "lines": [
+              "Wait here."
+            ]
+          },
+          {
+            "id": "listener",
+            "at": 9.738,
+            "caption": "在这儿等。整句话没说你，可要等的人就是听话的人。",
+            "lines": [
+              "Wait here."
+            ]
+          },
+          {
+            "id": "define",
+            "at": 15.482,
+            "caption": "这种用来请人做事、提醒或发出指令的句子，叫祈使句。主语通常不说出来。",
+            "lines": [
+              "Wait here.::祈使句"
+            ]
+          },
+          {
+            "id": "form",
+            "at": 24.578,
+            "caption": "看句首的等。用动词原形。对一个人说，或对一群人说，这个形式都不变。",
+            "lines": [
+              "*Wait* here.::原形"
+            ]
+          },
+          {
+            "id": "enter",
+            "at": 32.264,
+            "caption": "轮到你进场了。门口没人在说话，只有一块指示牌。",
+            "lines": [
+              "入口"
+            ]
+          },
+          {
+            "id": "sign",
+            "at": 37.52,
+            "caption": "",
+            "lines": [
+              "Enter here."
+            ]
+          },
+          {
+            "id": "signZh",
+            "at": 39.376,
+            "caption": "从这里进。看到牌子的你，就是听指令的人。开头这个动词告诉你，要做的动作是进入。",
+            "lines": [
+              "*Enter* here."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          7.954,
+          9.738,
+          15.482,
+          24.578,
+          32.264,
+          37.52,
+          39.376
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q11/chapter-2.mp3",
+        "seconds": 54.226,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "走上台阶，同伴没注意脚下。要他小心一点，听听句首的动词。",
+            "lines": [
+              "台阶　·　提醒同伴"
+            ]
+          },
+          {
+            "id": "care",
+            "at": 7.694,
+            "caption": "",
+            "lines": [
+              "Be careful!"
+            ]
+          },
+          {
+            "id": "careZh",
+            "at": 9.718,
+            "caption": "小心！这里说的是要保持怎样的状态。用表示状态的动词原形，后面接形容词。",
+            "lines": [
+              "*Be* careful!::原形"
+            ]
+          },
+          {
+            "id": "quiet",
+            "at": 18.122,
+            "caption": "",
+            "lines": [
+              "Be quiet."
+            ]
+          },
+          {
+            "id": "quietZh",
+            "at": 19.906,
+            "caption": "安静。这样说很直接。要请大家安静一点，可以在开头加上请。",
+            "lines": [
+              "Be quiet."
+            ]
+          },
+          {
+            "id": "please",
+            "at": 26.754,
+            "caption": "",
+            "lines": [
+              "Please be quiet."
+            ]
+          },
+          {
+            "id": "polite",
+            "at": 28.778,
+            "caption": "请安静。请也能放在句末。用不用这种直接的说法，还要看场合和语气。",
+            "lines": [
+              "Please be quiet.",
+              "Be quiet, please."
+            ]
+          },
+          {
+            "id": "help",
+            "at": 37.632,
+            "caption": "你手里拿着东西。请同伴帮你开门，用祈使句，选动词的合适形式。",
+            "lines": [
+              "Please ___ the door."
+            ]
+          },
+          {
+            "id": "door",
+            "at": 45.426,
+            "caption": "",
+            "lines": [
+              "Please open the door."
+            ]
+          },
+          {
+            "id": "doorZh",
+            "at": 47.45,
+            "caption": "请帮我开一下门。哪怕加上了请，后面的动作还是原形。",
+            "lines": [
+              "Please *open* the door."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "给同伴一个请求",
+            "review": 28.778,
+            "openAt": 37.632,
+            "at": 44.026,
+            "resume": 45.276
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.694,
+          9.718,
+          18.122,
+          19.906,
+          26.754,
+          28.778,
+          37.632,
+          45.426,
+          47.45
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q11/chapter-3.mp3",
+        "seconds": 43.372,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "走廊里铺了新地板。工作人员想提醒大家别跑。",
+            "lines": [
+              "走廊　·　提醒大家"
+            ]
+          },
+          {
+            "id": "run",
+            "at": 6.158,
+            "caption": "",
+            "lines": [
+              "Don’t run."
+            ]
+          },
+          {
+            "id": "runZh",
+            "at": 7.942,
+            "caption": "别跑。把表示不要的这两个词放在原形前面。说话时，常把它们缩成一个词。",
+            "lines": [
+              "Do not run.",
+              "Don’t run."
+            ]
+          },
+          {
+            "id": "late",
+            "at": 16.086,
+            "caption": "",
+            "lines": [
+              "Don’t be late."
+            ]
+          },
+          {
+            "id": "lateZh",
+            "at": 17.814,
+            "caption": "别迟到。这次说的是状态，表示不要的词后面，也要保留动词原形。",
+            "lines": [
+              "Don’t *be* late."
+            ]
+          },
+          {
+            "id": "wet",
+            "at": 25.152,
+            "caption": "旁边的墙刚刷好漆。请提醒同伴别碰墙，把表示不要的词放在合适的位置。",
+            "lines": [
+              "Touch the wall."
+            ]
+          },
+          {
+            "id": "paint",
+            "at": 34.29,
+            "caption": "",
+            "lines": [
+              "Don’t touch the wall."
+            ]
+          },
+          {
+            "id": "paintZh",
+            "at": 36.458,
+            "caption": "别碰墙。把动作原形留在后面，提醒的意思就很清楚了。",
+            "lines": [
+              "*Don’t* touch the wall."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "把提醒变成禁止",
+            "review": 7.942,
+            "openAt": 25.152,
+            "at": 32.89,
+            "resume": 34.14
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.158,
+          7.942,
+          16.086,
+          17.814,
+          25.152,
+          34.29,
+          36.458
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q11/chapter-4.mp3",
+        "seconds": 23.894,
+        "cues": [
+          {
+            "id": "hold",
+            "at": 0.75,
+            "caption": "同伴问你能不能在入口等。试着给两种不同的答复。先请他在这儿等，再说别在这儿等。",
+            "lines": [
+              "在这里等　·　别在这里等"
+            ]
+          },
+          {
+            "id": "yes",
+            "at": 10.526,
+            "caption": "",
+            "lines": [
+              "Please wait here."
+            ]
+          },
+          {
+            "id": "no",
+            "at": 12.622,
+            "caption": "",
+            "lines": [
+              "Please wait here.",
+              "Don’t wait here."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 14.79,
+            "caption": "请在这儿等。别在这儿等。一个是请求，一个是否定提醒，动作都用原形。",
+            "lines": [
+              "Please wait here.",
+              "Don’t wait here."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          10.526,
+          12.622,
+          14.79
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/tenth/Q11/explain-1.mp3",
+        "seconds": 8.422,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q11/explain-2.mp3",
+        "seconds": 6.838,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.054
+          }
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q11/explain-3.mp3",
+        "seconds": 10.342,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.126
+          }
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q11/explain-4.mp3",
+        "seconds": 10.174,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q11/explain-5.mp3",
+        "seconds": 8.11,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.054
+          }
+        ]
+      }
+    ]
+  },
+  "Q12": {
+    "phases": [
+      "what 和名词短语",
+      "复数和不可数名词",
+      "感叹特点与动作",
+      "同一景色的两种表达"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "把这句感叹补完整。",
+        "sentence": "多古老的一座桥啊！\nWhat ___ old bridge!",
+        "pieces": [
+          "a",
+          "an",
+          "不加冠词"
+        ],
+        "answer": "an",
+        "hint": "一座桥要有冠词。听紧跟在空格后面的 old，开头是什么音？",
+        "listening": {
+          "cue": "old 的开头像 open，读 /oʊ/。",
+          "mutedReview": "one"
+        },
+        "wordHints": {
+          "a": "一座桥确实要用冠词。紧跟在空格后的 old 以元音 /oʊ/ 开头。",
+          "不加冠词": "说的是一座桥。bridge 是单数可数名词，这里需要一个冠词。"
+        }
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "一群鸟飞了过来。怎么赞叹它们真漂亮？",
+        "sentence": "birds",
+        "pieces": [
+          "What a beautiful birds!",
+          "How a beautiful bird!",
+          "What beautiful birds!"
+        ],
+        "answer": "What beautiful birds!",
+        "hint": "看看鸟是单数还是复数。",
+        "gloss": "birds 鸟 · beautiful 漂亮的"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "看到朋友游得很快。补全这句感叹。",
+        "sentence": "___ fast you swim!",
+        "pieces": [
+          "How",
+          "What a",
+          "What"
+        ],
+        "answer": "How",
+        "hint": "现在要突出的是游得怎么样，后面没有名词短语。",
+        "gloss": "fast 快 · swim 游泳"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/tenth/Q12/chapter-1.mp3",
+        "seconds": 66.267,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "穿过树林，眼前突然出现一片湖。听听同伴脱口而出的第一句话。",
+            "lines": [
+              "山路尽头"
+            ]
+          },
+          {
+            "id": "lake",
+            "at": 8.934,
+            "caption": "",
+            "lines": [
+              "What a beautiful lake!"
+            ]
+          },
+          {
+            "id": "lakeZh",
+            "at": 11.198,
+            "caption": "好美的湖啊！这是感叹句。这里开头的词没有在提问，它带出了后面一整组词。",
+            "lines": [
+              "*What* a beautiful lake!"
+            ]
+          },
+          {
+            "id": "group",
+            "at": 19.174,
+            "caption": "这一组的中心是湖。有了一个名词短语，就能用这种方式感叹。",
+            "lines": [
+              "What *a beautiful lake*!::名词短语"
+            ]
+          },
+          {
+            "id": "one",
+            "at": 25.752,
+            "caption": "一片湖，湖是单数可数名词。别漏掉前面的冠词。选哪一个，要听紧跟它的声音。",
+            "lines": [
+              "What *a* beautiful lake!"
+            ]
+          },
+          {
+            "id": "island",
+            "at": 33.73,
+            "caption": "",
+            "lines": [
+              "What an amazing island!"
+            ]
+          },
+          {
+            "id": "islandZh",
+            "at": 35.994,
+            "caption": "多美妙的一座岛啊！这里形容词开头是元音，所以冠词也跟着换。",
+            "lines": [
+              "What *an* amazing island!"
+            ]
+          },
+          {
+            "id": "crossing",
+            "at": 43.43,
+            "caption": "再试一句，多古老的一座桥啊！",
+            "lines": [
+              "湖边的古桥"
+            ]
+          },
+          {
+            "id": "sound",
+            "at": 47.141,
+            "caption": "",
+            "lines": [
+              "old　·　古老的"
+            ]
+          },
+          {
+            "id": "old",
+            "at": 49.029,
+            "caption": "把这句感叹补完整。",
+            "lines": [
+              "多古老的一座桥啊！",
+              "What ___ old bridge!"
+            ]
+          },
+          {
+            "id": "bridge",
+            "at": 52.369,
+            "caption": "",
+            "lines": [
+              "What an old bridge!"
+            ]
+          },
+          {
+            "id": "bridgeZh",
+            "at": 54.633,
+            "caption": "多古老的一座桥啊！冠词后面直接跟着的，是古老这个词。",
+            "lines": [
+              "What an *old* bridge!"
+            ]
+          },
+          {
+            "id": "soundRule",
+            "at": 60.621,
+            "caption": "这个词读出来，是元音开头。冠词也要跟着换。",
+            "lines": [
+              "What *an* old bridge!"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "赞叹古桥",
+            "review": 47.141,
+            "openAt": 49.029,
+            "at": 50.969,
+            "resume": 52.219
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.934,
+          11.198,
+          19.174,
+          25.752,
+          33.73,
+          35.994,
+          43.43,
+          47.141,
+          49.029,
+          52.369,
+          54.633,
+          60.621
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q12/chapter-2.mp3",
+        "seconds": 39.71,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "再把目光移向湖边。先看那一排树，再抬头看看天气。",
+            "lines": [
+              "树木　·　天气"
+            ]
+          },
+          {
+            "id": "trees",
+            "at": 6.638,
+            "caption": "",
+            "lines": [
+              "What tall trees!"
+            ]
+          },
+          {
+            "id": "treesZh",
+            "at": 8.902,
+            "caption": "这些树好高啊！这回树是复数，前面不用表示一个的冠词。",
+            "lines": [
+              "What tall *trees*!"
+            ]
+          },
+          {
+            "id": "sky",
+            "at": 16.608,
+            "caption": "",
+            "lines": [
+              "What lovely weather!"
+            ]
+          },
+          {
+            "id": "skyZh",
+            "at": 18.776,
+            "caption": "天气真好！这里天气是不可数名词，同样不用表示一个的冠词。",
+            "lines": [
+              "What lovely *weather*!"
+            ]
+          },
+          {
+            "id": "birds",
+            "at": 26.092,
+            "caption": "一群鸟飞了过来。怎么赞叹它们真漂亮？",
+            "lines": [
+              "birds"
+            ]
+          },
+          {
+            "id": "answer",
+            "at": 31.318,
+            "caption": "",
+            "lines": [
+              "What beautiful birds!"
+            ]
+          },
+          {
+            "id": "birdsZh",
+            "at": 33.414,
+            "caption": "多漂亮的鸟啊！这一群鸟可以一起说，不需要单数的冠词。",
+            "lines": [
+              "What beautiful *birds*!"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "换成一群鸟",
+            "review": 8.902,
+            "openAt": 26.092,
+            "at": 29.918,
+            "resume": 31.168
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.638,
+          8.902,
+          16.608,
+          18.776,
+          26.092,
+          31.318,
+          33.414
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q12/chapter-3.mp3",
+        "seconds": 56.128,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "同一片湖，这次想把美这个特点直接说出来。",
+            "lines": [
+              "What a beautiful lake!"
+            ]
+          },
+          {
+            "id": "beauty",
+            "at": 5.366,
+            "caption": "",
+            "lines": [
+              "How beautiful the lake is!"
+            ]
+          },
+          {
+            "id": "beautyZh",
+            "at": 8.182,
+            "caption": "这湖多美啊！开头的词直接带出形容词。后面要保留主语和动词，就按陈述的顺序放。",
+            "lines": [
+              "How *beautiful* the lake is!::形容词"
+            ]
+          },
+          {
+            "id": "short",
+            "at": 17.21,
+            "caption": "说话时，如果大家都看着这片湖，后面那部分也可以省去。",
+            "lines": [
+              "How beautiful the lake is!"
+            ]
+          },
+          {
+            "id": "shorter",
+            "at": 23.136,
+            "caption": "",
+            "lines": [
+              "How beautiful!"
+            ]
+          },
+          {
+            "id": "look",
+            "at": 25.472,
+            "caption": "真美啊！再听听，同伴这次夸的是鸟飞得怎么样。",
+            "lines": [
+              "How beautiful!"
+            ]
+          },
+          {
+            "id": "fly",
+            "at": 30.976,
+            "caption": "",
+            "lines": [
+              "How high they fly!"
+            ]
+          },
+          {
+            "id": "flyZh",
+            "at": 33.48,
+            "caption": "它们飞得真高！这里的高说明飞得怎么样，是副词，也能放在这个位置。",
+            "lines": [
+              "How *high* they fly!::副词"
+            ]
+          },
+          {
+            "id": "swim",
+            "at": 41.824,
+            "caption": "看到朋友游得很快。补全这句感叹。",
+            "lines": [
+              "___ fast you swim!"
+            ]
+          },
+          {
+            "id": "swimmer",
+            "at": 46.738,
+            "caption": "",
+            "lines": [
+              "How fast you swim!"
+            ]
+          },
+          {
+            "id": "swimZh",
+            "at": 49.314,
+            "caption": "你游得真快！后面先说你，再说游，保留了陈述的顺序。",
+            "lines": [
+              "How fast *you swim*!"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "夸朋友游得快",
+            "review": 33.48,
+            "openAt": 41.824,
+            "at": 45.338,
+            "resume": 46.588
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.366,
+          8.182,
+          17.21,
+          23.136,
+          25.472,
+          30.976,
+          33.48,
+          41.824,
+          46.738,
+          49.314
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q12/chapter-4.mp3",
+        "seconds": 24.424,
+        "cues": [
+          {
+            "id": "hold",
+            "at": 0.75,
+            "caption": "回到湖边。一次先想一片美丽的湖，一次只想真美。试着换两个不同的开头。",
+            "lines": [
+              "a beautiful lake",
+              "beautiful"
+            ]
+          },
+          {
+            "id": "noun",
+            "at": 10.158,
+            "caption": "",
+            "lines": [
+              "What a beautiful lake!"
+            ]
+          },
+          {
+            "id": "quality",
+            "at": 12.422,
+            "caption": "",
+            "lines": [
+              "What a beautiful lake!",
+              "How beautiful!"
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 14.758,
+            "caption": "好美的湖啊！真美啊！第一句带出整个名词短语。第二句直接突出美这个特点。",
+            "lines": [
+              "What a beautiful lake!",
+              "How beautiful!"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          10.158,
+          12.422,
+          14.758
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/tenth/Q12/explain-1.mp3",
+        "seconds": 10.006,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q12/explain-2.mp3",
+        "seconds": 9.79,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q12/explain-3.mp3",
+        "seconds": 13.328,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          },
+          {
+            "at": 5.112
+          }
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q12/explain-4.mp3",
+        "seconds": 8.11,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q12/explain-5.mp3",
+        "seconds": 8.734,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.198
+          }
+        ]
+      }
+    ]
+  },
+  "Q13": {
+    "phases": [
+      "口语缩略和完整写法",
+      "相同缩写的不同来源",
+      "简答里保留的动词",
+      "顺着前文补回省略的内容",
+      "一问一答里的两种省略"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "同伴说他们还没准备好。把句子里的缩略形式展开。",
+        "sentence": "They aren’t ready.",
+        "pieces": [
+          "are not",
+          "am not",
+          "is not"
+        ],
+        "answer": "are not",
+        "hint": "先确认说的是他们，再把表示否定的词补回去。",
+        "gloss": "ready 准备好的"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "同伴说他在车站。把开头的缩写展开。",
+        "sentence": "He’s at the station.",
+        "pieces": [
+          "He has",
+          "He is",
+          "He will"
+        ],
+        "answer": "He is",
+        "hint": "后面只说明他在哪儿。",
+        "gloss": "at the station 在车站"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "朋友只问你一个人，你能看见那辆车吗？你能。怎么简短回答？",
+        "sentence": "Can you see the bus?",
+        "pieces": [
+          "Yes, you can.",
+          "Yes, I do.",
+          "Yes, I can."
+        ],
+        "answer": "Yes, I can.",
+        "hint": "问的是你有没有这个能力。回答时用我，保留表示能的词。",
+        "gloss": "see 看见 · bus 公交车",
+        "wordHints": {
+          "Yes, you can.": "保留能这个词是对的。对方问你，需要换成你的视角。",
+          "Yes, I do.": "回答用我没错。再听问题开头，问的是能不能。"
+        }
+      },
+      "4": {
+        "kind": "choice",
+        "prompt": "看看这段新对话。要把第二句的意思说完整，主语后面接哪一组词？",
+        "sentence": "Did Mia bring the map?\nYes, she did.",
+        "pieces": [
+          "brought the tickets",
+          "brought the map",
+          "didn’t bring the map"
+        ],
+        "answer": "brought the map",
+        "hint": "先看这次问的是哪样东西，再看答话人是在肯定还是否定。",
+        "gloss": "bring 带来 · 过去式 brought · map 地图 · tickets 票",
+        "wordHints": {
+          "brought the tickets": "这是刚才讨论的东西。这次换了什么？",
+          "didn’t bring the map": "东西找对了。答话开头是 Yes，再想一想动作发生了没有。"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/tenth/Q13/chapter-1.mp3",
+        "seconds": 56.54,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "集合时间快到了，群里有人发来语音。同一句话，先听说得完整的，再听短一点的。",
+            "lines": [
+              "集合前　·　同一条消息"
+            ]
+          },
+          {
+            "id": "full",
+            "at": 9.326,
+            "caption": "",
+            "lines": [
+              "We are here."
+            ]
+          },
+          {
+            "id": "short",
+            "at": 11.734,
+            "caption": "",
+            "lines": [
+              "We’re here."
+            ]
+          },
+          {
+            "id": "here",
+            "at": 13.392,
+            "caption": "我们到了。第二次把主语和后面的动词连在了一起。写下来，用撇号标出省掉的字母。",
+            "lines": [
+              "We are here.",
+              "We’re here."
+            ]
+          },
+          {
+            "id": "not",
+            "at": 23.378,
+            "caption": "",
+            "lines": [
+              "We aren’t late."
+            ]
+          },
+          {
+            "id": "notZh",
+            "at": 25.034,
+            "caption": "我们没迟到。否定的时候，也能把动词和后面的否定词缩在一起。",
+            "lines": [
+              "We are not late.",
+              "We aren’t late."
+            ]
+          },
+          {
+            "id": "both",
+            "at": 32.142,
+            "caption": "",
+            "lines": [
+              "We’re not late."
+            ]
+          },
+          {
+            "id": "same",
+            "at": 33.798,
+            "caption": "还是我们没迟到。这次是前面两个词缩在一起，否定词单独留下了。",
+            "lines": [
+              "We aren’t late.",
+              "We’re not late."
+            ]
+          },
+          {
+            "id": "room",
+            "at": 41.402,
+            "caption": "同伴说他们还没准备好。把句子里的缩略形式展开。",
+            "lines": [
+              "They aren’t ready."
+            ]
+          },
+          {
+            "id": "back",
+            "at": 47.66,
+            "caption": "",
+            "lines": [
+              "They are not ready."
+            ]
+          },
+          {
+            "id": "readyZh",
+            "at": 50.236,
+            "caption": "他们还没准备好。展开以后，动词还是跟他们搭配的复数形式。",
+            "lines": [
+              "They *are not* ready."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "把缩略形式展开",
+            "review": 25.034,
+            "openAt": 41.402,
+            "at": 46.26,
+            "resume": 47.51
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.326,
+          11.734,
+          13.392,
+          23.378,
+          25.034,
+          32.142,
+          33.798,
+          41.402,
+          47.66,
+          50.236
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q13/chapter-2.mp3",
+        "seconds": 62.652,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "有时看见同一种缩写，也别急着认定它是哪一个词。往后听一点。",
+            "lines": [
+              "两条关于米娅的消息"
+            ]
+          },
+          {
+            "id": "gate",
+            "at": 7.214,
+            "caption": "",
+            "lines": [
+              "She’s at the gate."
+            ]
+          },
+          {
+            "id": "gateZh",
+            "at": 9.238,
+            "caption": "她在大门口。后面说的是位置。把前面的两个词展开，就是她在。",
+            "lines": [
+              "She’s at the gate.",
+              "She is at the gate."
+            ]
+          },
+          {
+            "id": "bag",
+            "at": 17.736,
+            "caption": "",
+            "lines": [
+              "She’s left her bag here."
+            ]
+          },
+          {
+            "id": "bagZh",
+            "at": 20.312,
+            "caption": "她把包落在这里了。这里说的是已经发生的事，后面是留下这个动作的过去分词。",
+            "lines": [
+              "She’s *left* her bag here.::过去分词"
+            ]
+          },
+          {
+            "id": "expand",
+            "at": 28.708,
+            "caption": "这里要补回和过去分词搭配的助动词。先认识这一种，完成时以后再细讲。",
+            "lines": [
+              "She’s left her bag here.",
+              "She has left her bag here."
+            ]
+          },
+          {
+            "id": "has",
+            "at": 36.486,
+            "caption": "",
+            "lines": [
+              "She has left her bag here."
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 39.652,
+            "caption": "她把包落在这儿了。同样是撇号加一个字母，展开成哪个词，要看后面的内容。",
+            "lines": [
+              "She *is* at the gate.",
+              "She *has* left her bag here."
+            ]
+          },
+          {
+            "id": "place",
+            "at": 47.216,
+            "caption": "同伴说他在车站。把开头的缩写展开。",
+            "lines": [
+              "He’s at the station."
+            ]
+          },
+          {
+            "id": "home",
+            "at": 52.514,
+            "caption": "",
+            "lines": [
+              "He is at the station."
+            ]
+          },
+          {
+            "id": "homeZh",
+            "at": 55.018,
+            "caption": "他在车站。这里后面直接跟地点，展开后跟刚才在大门口的说法一样。",
+            "lines": [
+              "*He is* at the station."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "借后面的词判断",
+            "review": 9.238,
+            "openAt": 47.216,
+            "at": 51.114,
+            "resume": 52.364
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.214,
+          9.238,
+          17.736,
+          20.312,
+          28.708,
+          36.486,
+          39.652,
+          47.216,
+          52.514,
+          55.018
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q13/chapter-3.mp3",
+        "seconds": 65.838,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "现在同伴直接问你。注意听回答里，哪些话没再重复。",
+            "lines": [
+              "同伴问你　·　你来回答"
+            ]
+          },
+          {
+            "id": "ask",
+            "at": 6.734,
+            "caption": "",
+            "lines": [
+              "Are you at the gate?"
+            ]
+          },
+          {
+            "id": "long",
+            "at": 8.902,
+            "caption": "",
+            "lines": [
+              "Are you at the gate?",
+              "Yes, I am at the gate."
+            ]
+          },
+          {
+            "id": "longZh",
+            "at": 11.55,
+            "caption": "你在大门口吗？是的，我在大门口。问你，回答就要换成我。",
+            "lines": [
+              "Are *you* at the gate?",
+              "Yes, *I* am at the gate."
+            ]
+          },
+          {
+            "id": "omit",
+            "at": 19.568,
+            "caption": "在哪儿，前面已经问过了。回答时，把彼此都知道的这一截省去。",
+            "lines": [
+              "Are you at the gate?",
+              "Yes, I am at the gate."
+            ]
+          },
+          {
+            "id": "reply",
+            "at": 26.244,
+            "caption": "",
+            "lines": [
+              "Yes, I am."
+            ]
+          },
+          {
+            "id": "keep",
+            "at": 28.268,
+            "caption": "是的，我在。肯定简答停在这个动词上，通常要把它说完整，不能再跟主语缩在一起。",
+            "lines": [
+              "Yes, I *am*."
+            ]
+          },
+          {
+            "id": "no",
+            "at": 37.966,
+            "caption": "",
+            "lines": [
+              "No, I’m not."
+            ]
+          },
+          {
+            "id": "noZh",
+            "at": 39.99,
+            "caption": "不，我不在。否定答话里，后面还留着否定词，前面就可以缩写。",
+            "lines": [
+              "No, I’m *not*."
+            ]
+          },
+          {
+            "id": "able",
+            "at": 47.584,
+            "caption": "朋友只问你一个人，你能看见那辆车吗？你能。怎么简短回答？",
+            "lines": [
+              "Can you see the bus?"
+            ]
+          },
+          {
+            "id": "can",
+            "at": 55.858,
+            "caption": "",
+            "lines": [
+              "Yes, I can."
+            ]
+          },
+          {
+            "id": "canZh",
+            "at": 57.882,
+            "caption": "是的，我看得见。保留表示能的词，就能从问题里找回后面的内容。",
+            "lines": [
+              "Yes, I *can*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "换成自己来回答",
+            "review": 11.55,
+            "openAt": 47.584,
+            "at": 54.458,
+            "resume": 55.708
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.734,
+          8.902,
+          11.55,
+          19.568,
+          26.244,
+          28.268,
+          37.966,
+          39.99,
+          47.584,
+          55.858,
+          57.882
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q13/chapter-4.mp3",
+        "seconds": 58.954,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "你还听见两位同伴讨论车票。试着从问题里找回答话省掉的内容。",
+            "lines": [
+              "讨论车票"
+            ]
+          },
+          {
+            "id": "q",
+            "at": 7.526,
+            "caption": "",
+            "lines": [
+              "Did Mia get the tickets?"
+            ]
+          },
+          {
+            "id": "a",
+            "at": 10.03,
+            "caption": "",
+            "lines": [
+              "Did Mia get the tickets?",
+              "No, she didn’t."
+            ]
+          },
+          {
+            "id": "aZh",
+            "at": 12.294,
+            "caption": "米娅拿到票了吗？没有。这里换成她，保留了过去的意思和否定。",
+            "lines": [
+              "Did Mia get the tickets?",
+              "No, *she didn’t*."
+            ]
+          },
+          {
+            "id": "restore",
+            "at": 19.25,
+            "caption": "把前面拿到票这组词补回去，就能听出完整的意思。",
+            "lines": [
+              "No, she didn’t get the tickets."
+            ]
+          },
+          {
+            "id": "tickets",
+            "at": 24.838,
+            "caption": "",
+            "lines": [
+              "No, she didn’t get the tickets."
+            ]
+          },
+          {
+            "id": "fullZh",
+            "at": 27.414,
+            "caption": "没有，她没拿到票。否定的缩写在简答末尾也可以保留。",
+            "lines": [
+              "No, she *didn’t* get the tickets."
+            ]
+          },
+          {
+            "id": "get",
+            "at": 33.732,
+            "caption": "看看这段新对话。要把第二句的意思说完整，主语后面接哪一组词？",
+            "lines": [
+              "Did Mia bring the map?",
+              "Yes, she did."
+            ]
+          },
+          {
+            "id": "recover",
+            "at": 41.046,
+            "caption": "米娅带地图了吗？带了。把动作说完整，用带来这个词的过去式。",
+            "lines": [
+              "Did Mia bring the map?",
+              "Yes, she did.",
+              "Yes, she brought the map."
+            ]
+          },
+          {
+            "id": "map",
+            "at": 47.682,
+            "caption": "",
+            "lines": [
+              "Yes, she brought the map."
+            ]
+          },
+          {
+            "id": "mapZh",
+            "at": 50.018,
+            "caption": "她带了地图。下次再听到简短的回答，先听是肯定还是否定，再回到问句里找动作。",
+            "lines": [
+              "Yes, she *brought the map*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 4,
+            "label": "还原简答中的动作",
+            "review": 7.526,
+            "openAt": 33.732,
+            "at": 39.646,
+            "resume": 40.896
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.526,
+          10.03,
+          12.294,
+          19.25,
+          24.838,
+          27.414,
+          33.732,
+          41.046,
+          47.682,
+          50.018
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q13/chapter-5.mp3",
+        "seconds": 26.49,
+        "cues": [
+          {
+            "id": "hold",
+            "at": 0.75,
+            "caption": "现在你到了大门口。听到这句问话，自己先用肯定简答回应，再试着补上地点。",
+            "lines": [
+              "你已到达大门口"
+            ]
+          },
+          {
+            "id": "listen",
+            "at": 8.486,
+            "caption": "",
+            "lines": [
+              "Are you at the gate?"
+            ]
+          },
+          {
+            "id": "answer",
+            "at": 12.194,
+            "caption": "",
+            "lines": [
+              "Yes, I am."
+            ]
+          },
+          {
+            "id": "all",
+            "at": 14.218,
+            "caption": "",
+            "lines": [
+              "Yes, I am.",
+              "Yes, I’m at the gate."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 16.386,
+            "caption": "是的，我到了。简答省去地点，句尾动词说完整。补回地点，前面两个词就可以缩写。",
+            "lines": [
+              "Yes, I am.",
+              "Yes, I’m at the gate."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          8.486,
+          12.194,
+          14.218,
+          16.386
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/tenth/Q13/explain-1.mp3",
+        "seconds": 9.046,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q13/explain-2.mp3",
+        "seconds": 13.898,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          },
+          {
+            "at": 4.89
+          }
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q13/explain-3.mp3",
+        "seconds": 9.55,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.054
+          }
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q13/explain-4.mp3",
+        "seconds": 9.718,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.054
+          }
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q13/explain-5.mp3",
+        "seconds": 9.07,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.054
+          }
+        ]
+      },
+      {
+        "file": "/grammar/tenth/Q13/explain-6.mp3",
+        "seconds": 12.704,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          },
+          {
+            "at": 4.488
+          }
+        ]
+      }
+    ]
+  }
+}

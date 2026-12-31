@@ -1,0 +1,19 @@
+.board,.intro {
+  display:grid;min-width:0;align-content:center;justify-items:center;
+  min-height:clamp(182px,29vh,250px);gap:clamp(14px,2.5vh,24px);
+}
+.intro {gap:12px}
+.intro svg {color:var(--green)}
+.line {min-width:0;max-width:100%;min-height:calc(clamp(23px,2.55vw,36px) * 1.65 + 36px)}
+.line[data-quiet=true] {opacity:.54}
+.line p {position:relative;letter-spacing:-.012em}
+.line small {margin-top:7px}
+.term,.name {display:inline-block;position:relative}
+@media(max-width:540px){
+  .line p[lang=en] {font-size:clamp(18px,5.75vw,25px)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .line {transition:opacity .32s}
+  .intro,.name {animation:arrive .5s var(--ease-out-expo) both}
+  @keyframes arrive {from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+}

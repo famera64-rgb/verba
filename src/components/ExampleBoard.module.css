@@ -1,0 +1,10 @@
+.sentence {font:var(--size)/1.46 var(--font-reading);text-wrap:balance}
+.sentence[data-long=true][lang=en] {font-size:calc(var(--size)*.89)}
+.sentence[data-note=true][lang=en] {padding-bottom:1.16em}
+@media (prefers-reduced-motion:no-preference){
+  .sentence {animation:write .42s var(--fade) both}
+  .sentence[data-hold=true] {animation:none}
+  .sentence [data-tone]::after {animation:underline .52s var(--fade) both}
+  @keyframes write{from{opacity:0;transform:translateY(.12em)}}
+  @keyframes underline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}

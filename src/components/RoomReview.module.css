@@ -1,0 +1,4 @@
+.rooms {display:flex;justify-content:space-around;gap:.8em;margin:0;padding:1em 0;list-style:none;border-block:1px solid color-mix(in srgb,var(--muted) 18%,transparent);font-size:14px;font-variant-numeric:tabular-nums}
+.rooms li {display:flex;align-items:baseline;justify-content:center;gap:.4em .85em;flex-wrap:wrap}
+.rooms b {font:600 1.26em/1.2 var(--font-reading)}
+.rooms span:last-child {color:var(--muted);white-space:nowrap}

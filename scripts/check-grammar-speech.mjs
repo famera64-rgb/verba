@@ -2,12 +2,13 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {units,script} from "./first-chapter.mjs";
+import {chapterNames,guidedChapter} from "./guided-chapters.mjs";
 import * as questions from "./questions-takes.mjs";
 import * as subject from "./subject-takes.mjs";
 import {run,pcm,seconds} from "./grammar-mix.mjs";
 
 const load=name=>JSON.parse(readFileSync("src/lib/grammar/"+name+"-guided.json","utf8"));
-let checked=0,flags=0,tracksChecked=0,explanations=0,unsplit=0;
+let chinese=0,checked=0,flags=0,tracksChecked=0,explanations=0,unsplit=0;
 function voiceFrames(clip){
   const active=[];
   // 10 ms windows of 24 kHz mono PCM. Exclude leading and trailing room tone.
@@ -28,12 +29,34 @@ function scan(file,at,text,clip){
   if(words>=2&&words<=5&&span>words*56+25)reasons.push("slow");
   for(let i=1;i<active.length;i++){
     const gap=active[i]-active[i-1]-1;
-    if(gap>=28&&active.at(-1)-active[i]<12)reasons.push("tail");
-    else if(gap>=37&&!/[,;:…]/.test(text))reasons.push("pause");
+    // A short sound isolated at either end can be a false start or stray
+    // syllable. Listen before changing anything, including genuine short words.
+    if(gap>=20&&active[i-1]-active[0]<28)reasons.push("lead");
+    else if(gap>=20&&active.at(-1)-active[i]<20)reasons.push("tail");
+    else if(gap>=(/[.?!]\s+\w/.test(text)?75:37)&&!/[，,;:…]/.test(text))reasons.push("pause");
   }
   if(reasons.length){
     flags++;
     console.log(file,at+"s",text,span/100+"s",[...new Set(reasons)].join(", "));
+  }
+}
+
+function checkNarration(file,at,text,clip){
+  const active=voiceFrames(clip);
+  assert(active.length>5,file+" silent narration "+at);
+  chinese++;
+  const span=(active.at(-1)-active[0]+1)/100;
+  const speed=text.replace(/[\p{P}\s]/gu,"").length/span;
+  const reasons=[];
+  if(span>2.6&&speed<2.85||speed>6.3)reasons.push("pace");
+  if(active[0]>52||clip.length/480-active.at(-1)>52)reasons.push("edge");
+  // A full sentence break often takes about 0.7 seconds. Flag longer holds
+  // and unexpected gaps inside a single clause.
+  const boundary=/[。？！]./u.test(text)?101:66;
+  if(active.some((n,i)=>i>0&&n-active[i-1]>boundary))reasons.push("pause");
+  if(reasons.length){
+    flags++;
+    console.log(file,at+"s",text.slice(0,28),speed.toFixed(1)+"字/秒",reasons.join(", "));
   }
 }
 
@@ -55,7 +78,7 @@ function timed(track,rows){
     assert(Number.isFinite(start)&&start>=0&&Number.isFinite(gap)&&gap>=0&&next-gap>start,file+" cue "+i);
     const clip=audio.subarray(Math.round(start*24000)*2,Math.round((next-gap)*24000)*2);
     if(row.voice==="Jennifer"||(!row.voice&&!/\p{Script=Han}/u.test(row.text)))scan(file,start,row.text,clip);
-    else assert(voiceFrames(clip).length,file+" silent narration "+i);
+    else checkNarration(file,start,row.text,clip);
   }
   tracksChecked++;
 }
@@ -89,7 +112,11 @@ function lesson(base,tracks,groups,solutions){
   solutions.forEach((rows,i)=>explanation("/grammar/"+base+"/explain-"+(i+1)+".mp3",rows));
 }
 
-if(process.argv.length>2){
+const chapterOnly=process.argv[2]?.match(/^--chapter=(\w+)$/)?.[1];
+if(chapterOnly){
+  assert(process.argv.length===3&&chapterOnly!=="first","Use a chapter with timed explanations");
+  checkChapter(chapterOnly,await guidedChapter(chapterOnly));
+}else if(process.argv.length>2){
   const file=process.argv[2].match(/^--manifest=(.+)$/)?.[1];
   assert(file&&process.argv.length===3,"Expected --manifest=path/to/local.json");
   const data=JSON.parse(readFileSync(file,"utf8"));
@@ -105,16 +132,23 @@ if(process.argv.length>2){
   for(const [base,{chapters,solutions}] of Object.entries({questions,subject}))
     lesson(base,load(base),chapters,solutions);
   for(const track of JSON.parse(readFileSync("src/lib/grammar/first-review.json","utf8")))timed(track);
-  const second=load("second");
-  const chapter=await import("./second-chapter.mjs");
+  for(const name of chapterNames.filter(name=>name!=="first"))checkChapter(name,await guidedChapter(name));
+}
+
+function checkChapter(name,chapter){
+  const data=load(name);
+  assert.deepEqual(Object.keys(data).sort(),[...chapter.units].sort(),name+" recorded lesson mismatch");
   for(const unit of chapter.units){
     const {chapters,solutions}=chapter.script(unit);
-    const {tracks,explanations}=second[unit];
+    const {tracks,explanations}=data[unit];
     assert.equal(tracks.length,chapters.length);
     assert.equal(explanations.length,solutions.length);
-    tracks.forEach((t,i)=>timed(t,chapters[i].rows));
+    tracks.forEach((t,i)=>{
+      assert.deepEqual(t.cues.map(c=>c.id),chapters[i].rows.map(r=>r.id),t.file+" narration order");
+      timed(t,chapters[i].rows);
+    });
     explanations.forEach((t,i)=>timed(t,solutions[i]));
   }
 }
 console.log(tracksChecked+" timed tracks, "+explanations+" legacy explanations ("+unsplit+" uncertain), "+
-  checked+" English clips scanned, "+flags+" for listening review.");
+  chinese+" Mandarin, "+checked+" English clips scanned, "+flags+" for listening review.");

@@ -1,0 +1,5453 @@
+{
+  "L01": {
+    "phases": [
+      "情态动词和主要动作",
+      "情态动词后面用原形",
+      "带上正在发生的动作"
+    ],
+    "checks": {
+      "1": {
+        "kind": "span",
+        "prompt": "展厅经理发来新通知。圈出把要求和动作连在一起的完整动词组。",
+        "sentence": "Visitors must show a ticket.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@1-2",
+        "hint": "只选出示就少了要求。选到票，又把出示的东西也带进来了。",
+        "gloss": "visitor 参观者 · must 必须 · show 出示"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "现在安排米娅帮忙。要说她会检查门票，空里用哪一组？",
+        "sentence": "Mia ___ tickets.",
+        "pieces": [
+          "can checks",
+          "cans check",
+          "can check"
+        ],
+        "answer": "can check",
+        "hint": "检查这个动作前面已经有情态动词了。两个词中哪一个需要另加词尾？",
+        "gloss": "check 检查 · ticket 票"
+      },
+      "3": {
+        "kind": "span",
+        "prompt": "同事还没回消息。圈出表示「可能正在忙什么」的完整动词组。",
+        "sentence": "They might be moving the chairs.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@1-3",
+        "hint": "从推测开始，读到搬动这个动作。椅子是被搬的东西。",
+        "gloss": "move 搬动 · chair 椅子"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twelfth/L01/chapter-1.mp3",
+        "seconds": 64.738,
+        "cues": [
+          {
+            "id": "scene",
+            "at": 1.35,
+            "caption": "展览马上开始，投影仪却坏了。看见本发来的消息，你会把维修任务标成已完成吗？",
+            "lines": [
+              "开场前 · 投影仪坏了"
+            ]
+          },
+          {
+            "id": "first",
+            "at": 10.514,
+            "caption": "",
+            "lines": [
+              "Ben can fix the projector."
+            ]
+          },
+          {
+            "id": "meaning",
+            "at": 12.852,
+            "caption": "本会修投影仪。这里真正的动作是修，前面那个小词说他有这个能力。修没修好，还不知道。",
+            "lines": [
+              "Ben can *fix* the projector."
+            ]
+          },
+          {
+            "id": "modal",
+            "at": 23.348,
+            "caption": "这些表示能力、可能、要求的小词，叫情态动词。读句子时，要把它和它带的动作放在一起。",
+            "lines": [
+              "Ben *can fix* the projector.::情态动词组"
+            ]
+          },
+          {
+            "id": "more",
+            "at": 34.496,
+            "caption": "",
+            "lines": [
+              "Ben might fix the projector."
+            ]
+          },
+          {
+            "id": "might",
+            "at": 37.65,
+            "caption": "本也许会修投影仪。动作没换，前面的小词一换，原来的能力变成了可能性。",
+            "lines": [
+              "Ben ~can~ fix the projector.",
+              "Ben *might* fix the projector."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 45.306,
+            "caption": "展厅经理发来新通知。圈出把要求和动作连在一起的完整动词组。",
+            "lines": [
+              "Visitors must show a ticket."
+            ]
+          },
+          {
+            "id": "show",
+            "at": 52.692,
+            "caption": "",
+            "lines": [
+              "Visitors must show a ticket."
+            ]
+          },
+          {
+            "id": "joined",
+            "at": 55.27,
+            "caption": "参观者必须出示票。要求从必须开始，到出示这个动作就结束了。票是出示的东西，放在外面。",
+            "lines": [
+              "Visitors *must show* a ticket."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "取出动词组",
+            "review": 23.348,
+            "openAt": 45.306,
+            "at": 51.292,
+            "resume": 52.542
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          10.514,
+          12.852,
+          23.348,
+          34.496,
+          37.65,
+          45.306,
+          52.692,
+          55.27
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/L01/chapter-2.mp3",
+        "seconds": 48.45,
+        "cues": [
+          {
+            "id": "singular",
+            "at": 0.75,
+            "caption": "平时说本修相机，只有他一个人，动词结尾通常要变。听听这两种介绍。",
+            "lines": [
+              "维修台的工作"
+            ]
+          },
+          {
+            "id": "fixes",
+            "at": 8.396,
+            "caption": "",
+            "lines": [
+              "Ben fixes cameras."
+            ]
+          },
+          {
+            "id": "every",
+            "at": 10.734,
+            "caption": "本的工作是修相机。一般现在时，第三人称单数，修这个词要加上两个字母。",
+            "lines": [
+              "Ben fix*es* cameras."
+            ]
+          },
+          {
+            "id": "can",
+            "at": 19.648,
+            "caption": "",
+            "lines": [
+              "Ben can fix cameras."
+            ]
+          },
+          {
+            "id": "plain",
+            "at": 22.154,
+            "caption": "本会修相机。加上表示能力的词之后，后面直接用原形。这里的情态动词本身，也不用跟着主语变。",
+            "lines": [
+              "Ben ~fixes~ cameras.",
+              "Ben can *fix* cameras."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 32.418,
+            "caption": "现在安排米娅帮忙。要说她会检查门票，空里用哪一组？",
+            "lines": [
+              "Mia ___ tickets."
+            ]
+          },
+          {
+            "id": "checking",
+            "at": 39.084,
+            "caption": "",
+            "lines": [
+              "Mia can check tickets."
+            ]
+          },
+          {
+            "id": "checkZh",
+            "at": 41.662,
+            "caption": "米娅会检查门票。前面不跟着她变，后面的检查也保留原形。",
+            "lines": [
+              "Mia *can check* tickets."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "给一个人分工",
+            "review": 19.648,
+            "openAt": 32.418,
+            "at": 37.684,
+            "resume": 38.934
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.396,
+          10.734,
+          19.648,
+          22.154,
+          32.418,
+          39.084,
+          41.662
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/L01/chapter-3.mp3",
+        "seconds": 44.358,
+        "cues": [
+          {
+            "id": "later",
+            "at": 0.75,
+            "caption": "后台传来了说话声。你猜本在做什么？这时后面的动作还可以再长一点。",
+            "lines": [
+              "后台 · 听见说话声"
+            ]
+          },
+          {
+            "id": "talk",
+            "at": 7.798,
+            "caption": "",
+            "lines": [
+              "He may be talking to a visitor."
+            ]
+          },
+          {
+            "id": "three",
+            "at": 10.232,
+            "caption": "他可能正在和一位参观者说话。情态动词后面紧接的是原形，后面再把正在交谈的动作补齐。",
+            "lines": [
+              "He may *be* talking to a visitor."
+            ]
+          },
+          {
+            "id": "whole",
+            "at": 18.956,
+            "caption": "所以，圈完整的动词组，不用死记圈几个词。一直读到这次的主要动作。",
+            "lines": [
+              "He *may be talking* to a visitor."
+            ]
+          },
+          {
+            "id": "check3",
+            "at": 27.272,
+            "caption": "同事还没回消息。圈出表示「可能正在忙什么」的完整动词组。",
+            "lines": [
+              "They might be moving the chairs."
+            ]
+          },
+          {
+            "id": "moving",
+            "at": 34.01,
+            "caption": "",
+            "lines": [
+              "They might be moving the chairs."
+            ]
+          },
+          {
+            "id": "done",
+            "at": 36.444,
+            "caption": "他们也许正在搬椅子。从可能，到正在搬，三个词共同交代了这件事。",
+            "lines": [
+              "They *might be moving* the chairs."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "更长的动作",
+            "review": 7.798,
+            "openAt": 27.272,
+            "at": 32.61,
+            "resume": 33.86
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.798,
+          10.232,
+          18.956,
+          27.272,
+          34.01,
+          36.444
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twelfth/L01/explain-1.mp3",
+        "seconds": 8.566,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/L01/explain-2.mp3",
+        "seconds": 9.31,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/L01/explain-3.mp3",
+        "seconds": 9.622,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.198
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/L01/explain-4.mp3",
+        "seconds": 9.694,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/L01/explain-5.mp3",
+        "seconds": 10.03,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:scene": [
+        3.42
+      ],
+      "0:meaning": [
+        7.15
+      ],
+      "0:modal": [
+        5.66
+      ],
+      "0:joined": [
+        5.75
+      ],
+      "1:plain": [
+        5.36
+      ],
+      "2:three": [
+        2.52
+      ]
+    },
+    "captions": {
+      "0:scene": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:meaning": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:modal": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:joined": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:plain": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:three": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "U01": {
+    "phases": [
+      "能力和许可",
+      "问能力还是请人行动",
+      "换一个人问同一句"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "在展厅门口，参观者手里举着手机问志愿者。他想知道什么？",
+        "sentence": "Can I take photos here?",
+        "pieces": [
+          "志愿者会不会拍照",
+          "这里是否允许拍照",
+          "请对方帮他拍照"
+        ],
+        "answer": "这里是否允许拍照",
+        "hint": "谁举着手机？谁在问这里的规定？",
+        "gloss": "take photos 拍照"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "门口的人抱着两个大箱子，对身边的你说了这句。怎样回应最有帮助？",
+        "sentence": "Can you open the door?",
+        "pieces": [
+          "帮他开门",
+          "介绍开门技巧",
+          "告诉他门的颜色"
+        ],
+        "answer": "帮他开门",
+        "hint": "想想对方的两只手正在做什么。",
+        "gloss": "open 打开"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "医生指着旁边的门，也用了这句问话。她最可能想知道什么？",
+        "sentence": "Can you open the door?",
+        "pieces": [
+          "你愿不愿意帮她开门",
+          "她现在能不能开门",
+          "你的手腕能否完成动作"
+        ],
+        "answer": "你的手腕能否完成动作",
+        "hint": "想想刚才转手腕、握拳，医生在检查什么？",
+        "gloss": "open the door 开门"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twelfth/U01/chapter-1.mp3",
+        "seconds": 58.7,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "来到摄影展，我想找人拍照，先确认朋友会不会用这台相机。",
+            "lines": [
+              "找摄影帮手"
+            ]
+          },
+          {
+            "id": "able",
+            "at": 7.918,
+            "caption": "",
+            "lines": [
+              "Can you use this camera?"
+            ]
+          },
+          {
+            "id": "ability",
+            "at": 10.112,
+            "caption": "你会用这台相机吗？现在是在了解对方的本领。",
+            "lines": [
+              "Can *you* use this camera?::会用吗"
+            ]
+          },
+          {
+            "id": "borrow",
+            "at": 15.4,
+            "caption": "换个位置。相机在朋友手里，我想借来拍照，怎么开口？",
+            "lines": [
+              "我想借用朋友的相机"
+            ]
+          },
+          {
+            "id": "permission",
+            "at": 21.656,
+            "caption": "",
+            "lines": [
+              "Can I use your camera?"
+            ]
+          },
+          {
+            "id": "allow",
+            "at": 23.85,
+            "caption": "我能用一下你的相机吗？动作是我来做，决定借不借的人是你。这次是在征求许可。",
+            "lines": [
+              "Can *I* use your camera?::能借用吗"
+            ]
+          },
+          {
+            "id": "formal",
+            "at": 32.956,
+            "caption": "",
+            "lines": [
+              "May I use your camera?"
+            ]
+          },
+          {
+            "id": "formalZh",
+            "at": 35.222,
+            "caption": "这样问，也是征求许可。跟不太熟的人说话时，这个说法听起来更正式一些。",
+            "lines": [
+              "*May* I use your camera?"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 44.038,
+            "caption": "在展厅门口，参观者手里举着手机问志愿者。他想知道什么？",
+            "lines": [
+              "Can I take photos here?"
+            ]
+          },
+          {
+            "id": "visitors",
+            "at": 51.256,
+            "caption": "他问的是这里能不能拍照。自己要做这件事，先听场馆允不允许。",
+            "lines": [
+              "Can *I* take photos here?"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "看谁要行动",
+            "review": 21.656,
+            "openAt": 44.038,
+            "at": 49.856,
+            "resume": 51.106
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          7.918,
+          10.112,
+          15.4,
+          21.656,
+          23.85,
+          32.956,
+          35.222,
+          44.038,
+          51.256
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/U01/chapter-2.mp3",
+        "seconds": 46.404,
+        "cues": [
+          {
+            "id": "next",
+            "at": 0.75,
+            "caption": "如果我已经站到了展板旁边，摆好了姿势，又把相机递给你呢？",
+            "lines": [
+              "展板旁 · 我递给你相机"
+            ]
+          },
+          {
+            "id": "picture",
+            "at": 7.038,
+            "caption": "",
+            "lines": [
+              "Can you take a picture of me?"
+            ]
+          },
+          {
+            "id": "request",
+            "at": 9.472,
+            "caption": "能帮我拍张照吗？虽然字面上问你能不能做，可在这个场合，我希望你接过相机帮我拍。",
+            "lines": [
+              "Can *you* take a picture of me?"
+            ]
+          },
+          {
+            "id": "polite",
+            "at": 18.548,
+            "caption": "",
+            "lines": [
+              "Could you take a picture of me?"
+            ]
+          },
+          {
+            "id": "softer",
+            "at": 20.982,
+            "caption": "换这个词，通常更委婉。请求仍然是现在的请求，别一听就翻成过去会不会。",
+            "lines": [
+              "*Could* you take a picture of me?"
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 29.676,
+            "caption": "门口的人抱着两个大箱子，对身边的你说了这句。怎样回应最有帮助？",
+            "lines": [
+              "Can you open the door?"
+            ]
+          },
+          {
+            "id": "sure",
+            "at": 37.23,
+            "caption": "",
+            "lines": [
+              "Sure. Let me get it."
+            ]
+          },
+          {
+            "id": "sureZh",
+            "at": 39.256,
+            "caption": "当然，我来开。这时说一声，再去做对方需要的事，才接住了这句话。",
+            "lines": [
+              "Sure. *Let me get it.*"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "同一句换个背景",
+            "review": 7.038,
+            "openAt": 29.676,
+            "at": 35.83,
+            "resume": 37.08
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.038,
+          9.472,
+          18.548,
+          20.982,
+          29.676,
+          37.23,
+          39.256
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/U01/chapter-3.mp3",
+        "seconds": 27.306,
+        "cues": [
+          {
+            "id": "test",
+            "at": 0.75,
+            "caption": "再换个场合。复诊时，医生先让你转了转受伤的手腕，又请你握了握拳。",
+            "lines": [
+              "复诊 · 手腕受伤后"
+            ]
+          },
+          {
+            "id": "check3",
+            "at": 8.574,
+            "caption": "医生指着旁边的门，也用了这句问话。她最可能想知道什么？",
+            "lines": [
+              "Can you open the door?"
+            ]
+          },
+          {
+            "id": "same",
+            "at": 15.552,
+            "caption": "",
+            "lines": [
+              "Can you open the door?"
+            ]
+          },
+          {
+            "id": "difference",
+            "at": 17.89,
+            "caption": "同一句话，这一次问的是能不能做到。先看谁做动作，再看对方为什么现在开口。",
+            "lines": [
+              "Can you open the door?",
+              "搬箱子 · 请你帮忙",
+              "复诊 · 了解能力"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "转移情境",
+            "review": 0.75,
+            "openAt": 8.574,
+            "at": 14.152,
+            "resume": 15.402
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.574,
+          15.552,
+          17.89
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twelfth/U01/explain-1.mp3",
+        "seconds": 8.83,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 1.814
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/U01/explain-2.mp3",
+        "seconds": 8.182,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.126
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/U01/explain-3.mp3",
+        "seconds": 9.382,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/U01/explain-4.mp3",
+        "seconds": 8.494,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/U01/explain-5.mp3",
+        "seconds": 9.07,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.294
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:allow": [
+        1.97
+      ],
+      "2:difference": [
+        3.92
+      ]
+    },
+    "captions": {
+      "0:allow": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:difference": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "U02": {
+    "phases": [
+      "建议与必须满足的条件",
+      "have to 的变化",
+      "同一规定的两种说法"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "换到另一场活动。哪一项没办好会违反报名要求？",
+        "sentence": "You must book a place.\nYou should bring water.",
+        "pieces": [
+          "没带水",
+          "没有预约",
+          "两项都是"
+        ],
+        "answer": "没有预约",
+        "hint": "看看组织者把哪一项写成了必须做到的事。",
+        "gloss": "book a place 预约名额 · bring water 带水"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "回到现在的日程。米娅每天都得换车，空里放哪一组？",
+        "sentence": "Mia ___ change buses every day.",
+        "pieces": [
+          "had to",
+          "have to",
+          "has to"
+        ],
+        "answer": "has to",
+        "hint": "先看是平时还是过去，再看谁要换车。",
+        "gloss": "change buses 换车"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twelfth/U02/chapter-1.mp3",
+        "seconds": 56.064,
+        "cues": [
+          {
+            "id": "open",
+            "at": 1.35,
+            "caption": "参观摄影展要提前报名。朋友给了你一条建议，展馆也发来一条通知。先听朋友的。",
+            "lines": [
+              "周末摄影展 · 报名"
+            ]
+          },
+          {
+            "id": "shoes",
+            "at": 9.794,
+            "caption": "",
+            "lines": [
+              "You should wear comfortable shoes."
+            ]
+          },
+          {
+            "id": "advice",
+            "at": 12.708,
+            "caption": "你最好穿双舒服的鞋。朋友觉得这样走起来轻松一些，用这个词提出建议。",
+            "lines": [
+              "You *should* wear comfortable shoes.::建议"
+            ]
+          },
+          {
+            "id": "id",
+            "at": 20.254,
+            "caption": "",
+            "lines": [
+              "You must show your ID at the entrance."
+            ]
+          },
+          {
+            "id": "rule",
+            "at": 23.888,
+            "caption": "入场时必须出示身份证件。通知说得很明确，这是要遵守的要求。",
+            "lines": [
+              "You *must* show your ID at the entrance.::要求"
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 31.972,
+            "caption": "这两个词后面都接原形。区别在于，一件是最好做，另一件是必须做。",
+            "lines": [
+              "should wear::最好穿",
+              "must show::必须出示"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 40.186,
+            "caption": "换到另一场活动。哪一项没办好会违反报名要求？",
+            "lines": [
+              "You must book a place.",
+              "You should bring water."
+            ]
+          },
+          {
+            "id": "book",
+            "at": 46.132,
+            "caption": "",
+            "lines": [
+              "You must book a place."
+            ]
+          },
+          {
+            "id": "bookZh",
+            "at": 48.23,
+            "caption": "你必须预约名额。带水是建议，没带水不能只凭这条通知就说你违规。",
+            "lines": [
+              "You *must* book a place.",
+              "You *should* bring water."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "给参观者提醒",
+            "review": 20.254,
+            "openAt": 40.186,
+            "at": 44.732,
+            "resume": 45.982
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.794,
+          12.708,
+          20.254,
+          23.888,
+          31.972,
+          40.186,
+          46.132,
+          48.23
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/U02/chapter-2.mp3",
+        "seconds": 59.768,
+        "cues": [
+          {
+            "id": "need",
+            "at": 0.75,
+            "caption": "听听同伴怎么解释，为什么我们得早出发。",
+            "lines": [
+              "早上的车只有一班"
+            ]
+          },
+          {
+            "id": "leave",
+            "at": 5.438,
+            "caption": "",
+            "lines": [
+              "We have to leave at seven."
+            ]
+          },
+          {
+            "id": "leaveZh",
+            "at": 8.112,
+            "caption": "我们得七点出发。这里的两个词合起来，也表示有必要做某事。后面接出发的原形。",
+            "lines": [
+              "We *have to* leave at seven."
+            ]
+          },
+          {
+            "id": "one",
+            "at": 17.328,
+            "caption": "",
+            "lines": [
+              "Mia has to leave at seven."
+            ]
+          },
+          {
+            "id": "oneZh",
+            "at": 19.906,
+            "caption": "米娅得七点出发。跟前面的情态动词不同，这一组要看主语。米娅一个人，前面的动词用第三人称单数。",
+            "lines": [
+              "We ~have to~ leave at seven.",
+              "Mia *has to* leave at seven."
+            ]
+          },
+          {
+            "id": "yesterday",
+            "at": 31.39,
+            "caption": "",
+            "lines": [
+              "Yesterday, we had to leave at six."
+            ]
+          },
+          {
+            "id": "past",
+            "at": 34.136,
+            "caption": "昨天，我们不得不六点出发。说过去有这个需要，就换成过去式。",
+            "lines": [
+              "Yesterday, we *had to* leave at six."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 40.87,
+            "caption": "回到现在的日程。米娅每天都得换车，空里放哪一组？",
+            "lines": [
+              "Mia ___ change buses every day."
+            ]
+          },
+          {
+            "id": "waiting",
+            "at": 47.056,
+            "caption": "",
+            "lines": [
+              "Mia has to change buses every day."
+            ]
+          },
+          {
+            "id": "waitingZh",
+            "at": 50.21,
+            "caption": "米娅每天都得换车。这里已经回到现在的日程，说的是她一个人，用第三人称单数。",
+            "lines": [
+              "Mia *has to* change buses every day."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "判断人称和时间",
+            "review": 17.328,
+            "openAt": 40.87,
+            "at": 45.656,
+            "resume": 46.906
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.438,
+          8.112,
+          17.328,
+          19.906,
+          31.39,
+          34.136,
+          40.87,
+          47.056,
+          50.21
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/U02/chapter-3.mp3",
+        "seconds": 32.402,
+        "cues": [
+          {
+            "id": "voice",
+            "at": 0.75,
+            "caption": "我们回到入口。听听工作人员和朋友怎么说同一条规定。",
+            "lines": [
+              "入口处 · 同一件事"
+            ]
+          },
+          {
+            "id": "notice",
+            "at": 6.798,
+            "caption": "",
+            "lines": [
+              "You must show your ticket."
+            ]
+          },
+          {
+            "id": "report",
+            "at": 8.992,
+            "caption": "",
+            "lines": [
+              "You must show your ticket.",
+              "We have to show our tickets."
+            ]
+          },
+          {
+            "id": "both",
+            "at": 11.33,
+            "caption": "请务必出示票。我们得出示票。前一句直接提出要求，后一句在说明需要怎么做。两句都可以来自同一条规定。",
+            "lines": [
+              "You *must* show your ticket.",
+              "We *have to* show our tickets."
+            ]
+          },
+          {
+            "id": "end",
+            "at": 23.978,
+            "caption": "所以先听力度，是建议还是需要做到。至于要求是谁定的，要看具体情境。",
+            "lines": [
+              "建议 · should",
+              "必要 · must 或 have to"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          6.798,
+          8.992,
+          11.33,
+          23.978
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twelfth/U02/explain-1.mp3",
+        "seconds": 8.662,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/U02/explain-2.mp3",
+        "seconds": 9.622,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/U02/explain-3.mp3",
+        "seconds": 10.414,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/U02/explain-4.mp3",
+        "seconds": 8.998,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/U02/explain-5.mp3",
+        "seconds": 11.686,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.878
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:open": [
+        2.43
+      ],
+      "1:leaveZh": [
+        5.9
+      ],
+      "1:oneZh": [
+        6.32
+      ],
+      "1:waitingZh": [
+        2.46
+      ],
+      "2:both": [
+        3.77,
+        8.69
+      ]
+    },
+    "captions": {
+      "0:open": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:leaveZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:oneZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:waitingZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:both": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    }
+  },
+  "L02": {
+    "phases": [
+      "规定中的 must",
+      "根据证据推测",
+      "同一句话的两种读法"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "走廊里听到热烈的掌声。同伴说这句，他在做什么？",
+        "sentence": "The audience must love the show.",
+        "pieces": [
+          "要求大家鼓掌",
+          "提醒演出规定",
+          "根据掌声作判断"
+        ],
+        "answer": "根据掌声作判断",
+        "hint": "同伴知道什么？他能规定观众一定得喜欢吗？",
+        "gloss": "audience 观众 · show 演出"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "工作人员出发前收到一份值班守则。这一句在守则里起什么作用？",
+        "sentence": "The staff must be inside.",
+        "pieces": [
+          "对工作人员提出要求",
+          "从声音推测有人",
+          "报告刚才的见闻"
+        ],
+        "answer": "对工作人员提出要求",
+        "hint": "通知的对象读了以后，需要照着做吗？",
+        "gloss": "staff 工作人员 · inside 在室内"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twelfth/L02/chapter-1.mp3",
+        "seconds": 25.434,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "展厅入口有一块牌子。先看看它要你做什么。",
+            "lines": [
+              "入口 · 参观须知"
+            ]
+          },
+          {
+            "id": "outside",
+            "at": 6.718,
+            "caption": "",
+            "lines": [
+              "Visitors must leave bags outside."
+            ]
+          },
+          {
+            "id": "required",
+            "at": 10.424,
+            "caption": "参观者必须把包放在外面。这句话写给准备进门的人，告诉他们该怎么做。",
+            "lines": [
+              "Visitors *must leave* bags outside.::要求"
+            ]
+          },
+          {
+            "id": "who",
+            "at": 18.31,
+            "caption": "这时可以试着问，谁应该照办？答案就是进门的参观者。",
+            "lines": [
+              "*Visitors* must leave bags outside."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          6.718,
+          10.424,
+          18.31
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/L02/chapter-2.mp3",
+        "seconds": 45.446,
+        "cues": [
+          {
+            "id": "scene",
+            "at": 0.75,
+            "caption": "晚上，我们站在展厅外，看见窗户里还亮着灯，又听到了脚步声。朋友说了一句。",
+            "lines": [
+              "晚上 · 灯光和脚步声"
+            ]
+          },
+          {
+            "id": "light",
+            "at": 9.406,
+            "caption": "",
+            "lines": [
+              "Someone must be inside."
+            ]
+          },
+          {
+            "id": "guess",
+            "at": 11.84,
+            "caption": "里面一定有人。朋友没有命令谁待在里面，他在根据灯光和脚步声作判断。",
+            "lines": [
+              "Someone *must be* inside.::很有把握的推测"
+            ]
+          },
+          {
+            "id": "evidence",
+            "at": 20.058,
+            "caption": "同一个词，用来推测时把握很大。可推测还是可能有误，比如脚步声也许来自隔壁。",
+            "lines": [
+              "有依据的判断",
+              "还没有亲眼确认"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 29.526,
+            "caption": "走廊里听到热烈的掌声。同伴说这句，他在做什么？",
+            "lines": [
+              "The audience must love the show."
+            ]
+          },
+          {
+            "id": "applause",
+            "at": 36.192,
+            "caption": "",
+            "lines": [
+              "The audience must love the show."
+            ]
+          },
+          {
+            "id": "people",
+            "at": 38.698,
+            "caption": "观众一定很喜欢演出。掌声是依据，喜欢是他推出来的结论。",
+            "lines": [
+              "The audience *must love* the show."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "辨别同伴的意思",
+            "review": 9.406,
+            "openAt": 29.526,
+            "at": 34.792,
+            "resume": 36.042
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          9.406,
+          11.84,
+          20.058,
+          29.526,
+          36.192,
+          38.698
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/L02/chapter-3.mp3",
+        "seconds": 49.046,
+        "cues": [
+          {
+            "id": "change",
+            "at": 0.75,
+            "caption": "最能帮我们判断的往往是前面的情况。比如，这次是负责人在安排集合。",
+            "lines": [
+              "同一句话，换个场合"
+            ]
+          },
+          {
+            "id": "here",
+            "at": 8.686,
+            "caption": "",
+            "lines": [
+              "Ben must be here by nine."
+            ]
+          },
+          {
+            "id": "arrive",
+            "at": 11.024,
+            "caption": "现场负责人安排集合，本九点前必须到。这时是要求。",
+            "lines": [
+              "Ben *must be here* by nine.::集合要求"
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 18.038,
+            "caption": "工作人员出发前收到一份值班守则。这一句在守则里起什么作用？",
+            "lines": [
+              "The staff must be inside."
+            ]
+          },
+          {
+            "id": "counter",
+            "at": 25.664,
+            "caption": "换成你在门外听到里面有人讨论，又知道只有工作人员有钥匙。现在再听。",
+            "lines": [
+              "门外 · 听见讨论声"
+            ]
+          },
+          {
+            "id": "staff",
+            "at": 32.708,
+            "caption": "",
+            "lines": [
+              "The staff must be inside."
+            ]
+          },
+          {
+            "id": "counterZh",
+            "at": 35.142,
+            "caption": "工作人员一定在里面。词没换，前面提供的信息换了。读到这里，问问自己，谁需要照做？如果没有，看看前面给了什么推测的依据。",
+            "lines": [
+              "The staff *must be inside*.::推测"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "同形不同意思",
+            "review": 8.686,
+            "openAt": 18.038,
+            "at": 24.264,
+            "resume": 25.514
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.686,
+          11.024,
+          18.038,
+          25.664,
+          32.708,
+          35.142
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twelfth/L02/explain-1.mp3",
+        "seconds": 8.278,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/L02/explain-2.mp3",
+        "seconds": 7.846,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.198
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/L02/explain-3.mp3",
+        "seconds": 12.262,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.974
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/L02/explain-4.mp3",
+        "seconds": 10.03,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.294
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/L02/explain-5.mp3",
+        "seconds": 10.342,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "1:evidence": [
+        3.54
+      ],
+      "2:counterZh": [
+        5.91,
+        9.46
+      ]
+    },
+    "captions": {
+      "1:evidence": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:counterZh": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    }
+  },
+  "K07": {
+    "phases": [
+      "先找到否定落在哪个动作上",
+      "只否定一个成分",
+      "否定整件事时的证据"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "值班员要登记「承诺今晚不打电话」的人。哪一条符合？",
+        "sentence": "Ben promised not to call tonight.\nMia didn’t promise to call tonight.",
+        "pieces": [
+          "米娅",
+          "两个人",
+          "本"
+        ],
+        "answer": "本",
+        "hint": "先看谁真的作出了承诺，再看承诺的内容。",
+        "gloss": "promise 承诺 · call 打电话 · tonight 今晚"
+      },
+      "2": {
+        "kind": "span",
+        "prompt": "同事在更正集合安排。圈出否定词和它排除的完整地点。",
+        "sentence": "Meet me at the gate, not in the hall.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@5-8",
+        "hint": "从否定词开始，把地点前的小词和后面的整个地点一起圈进来。",
+        "gloss": "gate 大门 · hall 大厅"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twelfth/K07/chapter-1.mp3",
+        "seconds": 69.006,
+        "cues": [
+          {
+            "id": "open",
+            "at": 1.35,
+            "caption": "志愿者这边有两份会议记录。有人说没答应留下，有人说答应了不留下。这两句话算一回事吗？",
+            "lines": [
+              "散会后 · 核对承诺"
+            ]
+          },
+          {
+            "id": "first",
+            "at": 10.166,
+            "caption": "",
+            "lines": [
+              "Mia didn’t agree to stay."
+            ]
+          },
+          {
+            "id": "firstZh",
+            "at": 12.504,
+            "caption": "米娅没有同意留下来。前半段就否定了同意这件事。我们还不能说她作出了什么承诺。",
+            "lines": [
+              "Mia *didn’t agree* to stay."
+            ]
+          },
+          {
+            "id": "unfold",
+            "at": 21.588,
+            "caption": "把缩写打开，否定词跟在过去的助动词后面。后面的同意用原形。",
+            "lines": [
+              "didn’t → did *not*",
+              "Mia did *not agree* to stay."
+            ]
+          },
+          {
+            "id": "second",
+            "at": 29.142,
+            "caption": "",
+            "lines": [
+              "Mia agreed not to stay."
+            ]
+          },
+          {
+            "id": "secondZh",
+            "at": 32.056,
+            "caption": "米娅同意不留下来。这句先确认她同意了，再说同意做什么。否定词放到了后面，和不留下连在一起。",
+            "lines": [
+              "Mia agreed *not to stay*."
+            ]
+          },
+          {
+            "id": "contrast",
+            "at": 41.964,
+            "caption": "把两份记录上下对齐。上面没有同意，下面已经同意。光看最后有没有留下，还分不清原话。",
+            "lines": [
+              "Mia *didn’t agree* to stay.",
+              "Mia *agreed* not to stay."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 52.62,
+            "caption": "值班员要登记「承诺今晚不打电话」的人。哪一条符合？",
+            "lines": [
+              "Ben promised not to call tonight.",
+              "Mia didn’t promise to call tonight."
+            ]
+          },
+          {
+            "id": "ben",
+            "at": 59.214,
+            "caption": "",
+            "lines": [
+              "Ben promised not to call tonight."
+            ]
+          },
+          {
+            "id": "benZh",
+            "at": 61.72,
+            "caption": "本答应今晚不打电话。米娅只是没有答应要打，不等于她承诺不打。",
+            "lines": [
+              "Ben promised *not to call* tonight.",
+              "Mia ~didn’t promise~ to call tonight."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "核对承诺",
+            "review": 29.142,
+            "openAt": 52.62,
+            "at": 57.814,
+            "resume": 59.064
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          10.166,
+          12.504,
+          21.588,
+          29.142,
+          32.056,
+          41.964,
+          52.62,
+          59.214,
+          61.72
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/K07/chapter-2.mp3",
+        "seconds": 48.062,
+        "cues": [
+          {
+            "id": "when",
+            "at": 0.75,
+            "caption": "再看一份班表。有同事把日期抄错了，我这样提醒他。",
+            "lines": [
+              "更正班表"
+            ]
+          },
+          {
+            "id": "day",
+            "at": 6.798,
+            "caption": "",
+            "lines": [
+              "I work on Friday, not on Thursday."
+            ]
+          },
+          {
+            "id": "dayZh",
+            "at": 10.576,
+            "caption": "我星期五上班，星期四不上。这一次，否定的只是其中一个时间。前面说的周五上班，仍然成立。",
+            "lines": [
+              "I work on Friday, *not on Thursday*."
+            ]
+          },
+          {
+            "id": "item",
+            "at": 21,
+            "caption": "",
+            "lines": [
+              "We need a driver, not a guide."
+            ]
+          },
+          {
+            "id": "itemZh",
+            "at": 24.058,
+            "caption": "我们要一位司机，不要导游。这里把同类的两样东西摆在一起，排除的是后者。",
+            "lines": [
+              "We need a driver, *not a guide*."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 32.434,
+            "caption": "同事在更正集合安排。圈出否定词和它排除的完整地点。",
+            "lines": [
+              "Meet me at the gate, not in the hall."
+            ]
+          },
+          {
+            "id": "gate",
+            "at": 39.268,
+            "caption": "",
+            "lines": [
+              "Meet me at the gate, not in the hall."
+            ]
+          },
+          {
+            "id": "gateZh",
+            "at": 41.774,
+            "caption": "到门口见我，别在大厅。集合这件事照旧，变的是地点。",
+            "lines": [
+              "Meet me at the gate, *not in the hall*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "排除的部分",
+            "review": 6.798,
+            "openAt": 32.434,
+            "at": 37.868,
+            "resume": 39.118
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.798,
+          10.576,
+          21,
+          24.058,
+          32.434,
+          39.268,
+          41.774
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/K07/chapter-3.mp3",
+        "seconds": 25.944,
+        "cues": [
+          {
+            "id": "late",
+            "at": 0.75,
+            "caption": "如果没有摆出来对照的部分，还要小心别替别人补细节。",
+            "lines": [
+              "昨天的值班记录"
+            ]
+          },
+          {
+            "id": "report",
+            "at": 5.878,
+            "caption": "",
+            "lines": [
+              "Ben didn’t work yesterday."
+            ]
+          },
+          {
+            "id": "no",
+            "at": 8.384,
+            "caption": "本昨天没有上班。至于是生病、休假，还是调班，句子都没说。",
+            "lines": [
+              "Ben *didn’t work* yesterday."
+            ]
+          },
+          {
+            "id": "wrap",
+            "at": 15.148,
+            "caption": "先找否定词，再读完它管的那一段。最后看一眼，剩下哪些事仍然成立，哪些事我们其实不知道。",
+            "lines": [
+              "否定了哪一段？",
+              "还能确定什么？"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          5.878,
+          8.384,
+          15.148
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twelfth/K07/explain-1.mp3",
+        "seconds": 11.96,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          },
+          {
+            "at": 4.872
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/K07/explain-2.mp3",
+        "seconds": 8.734,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/K07/explain-3.mp3",
+        "seconds": 8.83,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/K07/explain-4.mp3",
+        "seconds": 10.27,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/K07/explain-5.mp3",
+        "seconds": 10.894,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:open": [
+        2.39
+      ],
+      "0:firstZh": [
+        4.79
+      ],
+      "0:secondZh": [
+        5.55
+      ],
+      "0:contrast": [
+        5.86
+      ],
+      "1:dayZh": [
+        6.33
+      ],
+      "1:itemZh": [
+        2.77
+      ],
+      "2:wrap": [
+        3.82
+      ]
+    },
+    "captions": {
+      "0:open": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:firstZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:secondZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:contrast": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:dayZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:itemZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:wrap": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "L03": {
+    "phases": [
+      "禁止与没有必要",
+      "换成第三人称",
+      "从证据推出不可能"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "另一个展馆写了这条。小林带了自己的耳机，单看这条算违规吗？",
+        "sentence": "You don’t have to bring your own headphones.",
+        "pieces": [
+          "不算，这条没禁止",
+          "算，必须留在外面"
+        ],
+        "answer": "不算，这条没禁止",
+        "hint": "规定是在取消带耳机的义务，还是在下禁令？",
+        "gloss": "own 自己的 · headphones 耳机"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "本和米娅两人都免票。一起告诉他们不必付款，怎么说？",
+        "sentence": "Ben and Mia ___ pay.",
+        "pieces": [
+          "mustn’t",
+          "don’t have to",
+          "doesn’t have to"
+        ],
+        "answer": "don’t have to",
+        "hint": "把不必和禁止分开。再留意现在说的是几个人。",
+        "gloss": "pay 付款"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "今天周三，展馆只在周末开放。同伴看着紧闭的大门这样说。他的意思是？",
+        "sentence": "It can’t be open today.",
+        "pieces": [
+          "今天一定禁止开门",
+          "有人不必来",
+          "推测今天不可能开门"
+        ],
+        "answer": "推测今天不可能开门",
+        "hint": "同伴有没有在给场馆下命令？他知道什么情况？",
+        "gloss": "open 开放 · today 今天"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twelfth/L03/chapter-1.mp3",
+        "seconds": 57.45,
+        "cues": [
+          {
+            "id": "intro",
+            "at": 1.35,
+            "caption": "到展馆门口了，背包里有水，还有一个小本子。听两句规定，看看哪一样得先拿出来。",
+            "lines": [
+              "入场前 · 水和笔记本"
+            ]
+          },
+          {
+            "id": "water",
+            "at": 10.286,
+            "caption": "",
+            "lines": [
+              "You mustn’t bring drinks inside."
+            ]
+          },
+          {
+            "id": "waterZh",
+            "at": 12.96,
+            "caption": "饮料不准带进去。把缩写拆开看，表示必须的词和否定词在这里合起来表示禁止。",
+            "lines": [
+              "mustn’t → *must not*",
+              "You *mustn’t bring* drinks inside."
+            ]
+          },
+          {
+            "id": "book",
+            "at": 22.044,
+            "caption": "",
+            "lines": [
+              "You don’t have to bring a notebook."
+            ]
+          },
+          {
+            "id": "bookZh",
+            "at": 24.382,
+            "caption": "你不用带笔记本。原来是有必要带，现在否定的是这份必要性。带也可以，不带也可以。",
+            "lines": [
+              "You *don’t have to* bring a notebook."
+            ]
+          },
+          {
+            "id": "comparison",
+            "at": 32.97,
+            "caption": "所以入场前先把水放在外面。笔记本愿意带就带。两个说法里都有否定，给你的选择却不同。",
+            "lines": [
+              "mustn’t bring::禁止带入",
+              "don’t have to bring::不要求带"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 43.828,
+            "caption": "另一个展馆写了这条。小林带了自己的耳机，单看这条算违规吗？",
+            "lines": [
+              "You don’t have to bring your own headphones."
+            ]
+          },
+          {
+            "id": "optional",
+            "at": 51.046,
+            "caption": "不算。这条通知只说不必自带耳机。它没有说不许带。",
+            "lines": [
+              "You *don’t have to* bring your own headphones."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "检查是否违规",
+            "review": 22.044,
+            "openAt": 43.828,
+            "at": 49.646,
+            "resume": 50.896
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          10.286,
+          12.96,
+          22.044,
+          24.382,
+          32.97,
+          43.828,
+          51.046
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/L03/chapter-2.mp3",
+        "seconds": 33.744,
+        "cues": [
+          {
+            "id": "one",
+            "at": 0.75,
+            "caption": "同伴要替米娅买票。工作人员提醒了一句。",
+            "lines": [
+              "儿童免票时段"
+            ]
+          },
+          {
+            "id": "free",
+            "at": 5.328,
+            "caption": "",
+            "lines": [
+              "She doesn’t have to buy a ticket."
+            ]
+          },
+          {
+            "id": "freeZh",
+            "at": 7.762,
+            "caption": "她不必买票。换成她，用第三人称单数的否定形式，后面表示需要的动词要回到原形。",
+            "lines": [
+              "She has to buy a ticket.",
+              "She *doesn’t have to* buy a ticket."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 17.136,
+            "caption": "本和米娅两人都免票。一起告诉他们不必付款，怎么说？",
+            "lines": [
+              "Ben and Mia ___ pay."
+            ]
+          },
+          {
+            "id": "paid",
+            "at": 24.042,
+            "caption": "",
+            "lines": [
+              "Ben and Mia don’t have to pay."
+            ]
+          },
+          {
+            "id": "payZh",
+            "at": 26.62,
+            "caption": "本和米娅都不必付款。这次说的是两个人，否定助动词也跟着变。",
+            "lines": [
+              "Ben and Mia *don’t have to* pay."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "通知家长",
+            "review": 5.328,
+            "openAt": 17.136,
+            "at": 22.642,
+            "resume": 23.892
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.328,
+          7.762,
+          17.136,
+          24.042,
+          26.62
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/L03/chapter-3.mp3",
+        "seconds": 46.936,
+        "cues": [
+          {
+            "id": "guess",
+            "at": 0.75,
+            "caption": "再来听一个门口的小插曲。有人指着远处说那是本，可本就在我身边。",
+            "lines": [
+              "本就在我旁边"
+            ]
+          },
+          {
+            "id": "impossible",
+            "at": 7.886,
+            "caption": "",
+            "lines": [
+              "That can’t be Ben."
+            ]
+          },
+          {
+            "id": "why",
+            "at": 9.912,
+            "caption": "那不可能是本。这次没有人发指令，而是在根据眼前的证据，排除一种可能。",
+            "lines": [
+              "That *can’t be* Ben.::推断不可能"
+            ]
+          },
+          {
+            "id": "ban",
+            "at": 17.818,
+            "caption": "",
+            "lines": [
+              "You can’t park here."
+            ]
+          },
+          {
+            "id": "banZh",
+            "at": 20.012,
+            "caption": "这里不能停车。把同一个词放进停车管理的语境，又可以用来告诉别人不允许做什么。",
+            "lines": [
+              "You *can’t park* here.::不允许"
+            ]
+          },
+          {
+            "id": "check3",
+            "at": 28.368,
+            "caption": "今天周三，展馆只在周末开放。同伴看着紧闭的大门这样说。他的意思是？",
+            "lines": [
+              "It can’t be open today."
+            ]
+          },
+          {
+            "id": "close",
+            "at": 37.122,
+            "caption": "他根据开放时间判断今天不可能开门。看到否定时，先分清说的是规定，还是在作推断。",
+            "lines": [
+              "It *can’t be open* today."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "从情境判断",
+            "review": 7.886,
+            "openAt": 28.368,
+            "at": 35.722,
+            "resume": 36.972
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.886,
+          9.912,
+          17.818,
+          20.012,
+          28.368,
+          37.122
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twelfth/L03/explain-1.mp3",
+        "seconds": 9.622,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/L03/explain-2.mp3",
+        "seconds": 10.174,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/L03/explain-3.mp3",
+        "seconds": 10.27,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/L03/explain-4.mp3",
+        "seconds": 10.414,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/L03/explain-5.mp3",
+        "seconds": 8.59,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:intro": [
+        4.95
+      ],
+      "0:bookZh": [
+        5.11
+      ],
+      "0:comparison": [
+        5.46
+      ],
+      "2:close": [
+        3.98
+      ]
+    },
+    "captions": {
+      "0:intro": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:bookZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:comparison": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:close": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "L04": {
+    "phases": [
+      "回头推测已经发生的事",
+      "预期和事后评价",
+      "看前后的证据"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "另一趟车只有时刻表信息。管理员收到这句，能直接填「已确认到站」吗？",
+        "sentence": "The last train should have arrived by now.",
+        "pieces": [
+          "能，已经确认",
+          "不能，还要查实",
+          "不能，肯定没到"
+        ],
+        "answer": "不能，还要查实",
+        "hint": "想想记录里是有实际到站信息，还是只有预计时间。",
+        "gloss": "last train 末班车 · arrive 到达"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "他说没赶上公交车，后一句想表达什么？",
+        "sentence": "I missed the bus. I should have left earlier.",
+        "pieces": [
+          "觉得自己本该早点出发",
+          "说自己其实已提前出发",
+          "说明下一次的出发计划"
+        ],
+        "answer": "觉得自己本该早点出发",
+        "hint": "他在回顾错过车的那一次。是在说实际发生的事，还是当时怎样做更好？",
+        "gloss": "miss 错过 · leave earlier 早点出发"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twelfth/L04/chapter-1.mp3",
+        "seconds": 41.356,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "昨晚米娅的车还在公司，外套却不见了。同事看到一张刚用过的地铁票，说了这么一句。",
+            "lines": [
+              "昨晚 · 车还在，地铁票用过了"
+            ]
+          },
+          {
+            "id": "metro",
+            "at": 9.508,
+            "caption": "",
+            "lines": [
+              "She must have taken the subway."
+            ]
+          },
+          {
+            "id": "inference",
+            "at": 12.014,
+            "caption": "她一定是坐地铁走了。这是对先前行程的推测。说话人很有把握，但没亲眼看到。",
+            "lines": [
+              "She *must have taken* the subway."
+            ]
+          },
+          {
+            "id": "how",
+            "at": 20.758,
+            "caption": "情态动词后先接原形，再接过去分词。坐车这个动词的过去分词跟过去式长得不一样。",
+            "lines": [
+              "must + have + 过去分词",
+              "take → took → *taken*"
+            ]
+          },
+          {
+            "id": "maybe",
+            "at": 31.926,
+            "caption": "",
+            "lines": [
+              "She might have taken the subway."
+            ]
+          },
+          {
+            "id": "softer",
+            "at": 34.192,
+            "caption": "她可能是坐地铁走的。还是在猜她之前怎么走的。这次把握小了一些。",
+            "lines": [
+              "She ~must~ have taken the subway.",
+              "She *might* have taken the subway."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          9.508,
+          12.014,
+          20.758,
+          31.926,
+          34.192
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/L04/chapter-2.mp3",
+        "seconds": 57.682,
+        "cues": [
+          {
+            "id": "timetable",
+            "at": 0.75,
+            "caption": "今天你去车站接她。现在九点十分，按时刻表，车九点到。还没看见她，朋友这样说。",
+            "lines": [
+              "时刻表 · 九点到站",
+              "现在 · 九点十分"
+            ]
+          },
+          {
+            "id": "arrival",
+            "at": 10.616,
+            "caption": "",
+            "lines": [
+              "The train should have arrived by now."
+            ]
+          },
+          {
+            "id": "expect",
+            "at": 13.602,
+            "caption": "按说火车现在应该已经到了。这是根据时刻表作出的预期。我们还没查到列车的实时位置。",
+            "lines": [
+              "The train *should have arrived* by now."
+            ]
+          },
+          {
+            "id": "regret",
+            "at": 22.738,
+            "caption": "后来才知道，列车临时改了站台，我们扑了个空。",
+            "lines": [
+              "错过了接站"
+            ]
+          },
+          {
+            "id": "checked",
+            "at": 28.202,
+            "caption": "",
+            "lines": [
+              "We should have checked the platform."
+            ]
+          },
+          {
+            "id": "regretZh",
+            "at": 30.636,
+            "caption": "我们本该先查一下站台的。这次是在事后反省，说原本怎样做更好。结合扑空的情形，听起来是当时没查。",
+            "lines": [
+              "We *should have checked* the platform."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 42.484,
+            "caption": "另一趟车只有时刻表信息。管理员收到这句，能直接填「已确认到站」吗？",
+            "lines": [
+              "The last train should have arrived by now."
+            ]
+          },
+          {
+            "id": "reply",
+            "at": 50.038,
+            "caption": "还得查。这句话说的是按理已经到了。它既没证实到站，也没说肯定没到。",
+            "lines": [
+              "The last train *should have arrived* by now."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "判断能否确认",
+            "review": 10.616,
+            "openAt": 42.484,
+            "at": 48.638,
+            "resume": 49.888
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          10.616,
+          13.602,
+          22.738,
+          28.202,
+          30.636,
+          42.484,
+          50.038
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/L04/chapter-3.mp3",
+        "seconds": 25.07,
+        "cues": [
+          {
+            "id": "choice",
+            "at": 0.75,
+            "caption": "再听一句。先听当事人做完什么，再决定他这句话是在表达什么。",
+            "lines": [
+              "返程时 · 一段自述"
+            ]
+          },
+          {
+            "id": "forgot",
+            "at": 7.814,
+            "caption": "",
+            "lines": [
+              "I missed the bus. I should have left earlier."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 10.968,
+            "caption": "他说没赶上公交车，后一句想表达什么？",
+            "lines": [
+              "I missed the bus. I should have left earlier."
+            ]
+          },
+          {
+            "id": "regretTwo",
+            "at": 16.194,
+            "caption": "我没赶上公交车。我本该早点出发的。这里在评价自己的做法，依据就在前一句。",
+            "lines": [
+              "I ~missed~ the bus. I *should have left* earlier."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "辨别语气",
+            "review": 0.75,
+            "openAt": 10.968,
+            "at": 14.794,
+            "resume": 16.044
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.814,
+          10.968,
+          16.194
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twelfth/L04/explain-1.mp3",
+        "seconds": 8.422,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/L04/explain-2.mp3",
+        "seconds": 8.758,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/L04/explain-3.mp3",
+        "seconds": 9.79,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/L04/explain-4.mp3",
+        "seconds": 7.606,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:start": [
+        3.81
+      ],
+      "0:inference": [
+        4.58
+      ],
+      "0:how": [
+        4.82
+      ],
+      "1:timetable": [
+        6.33
+      ],
+      "1:expect": [
+        5.36
+      ],
+      "1:regretZh": [
+        6.93
+      ],
+      "2:regretTwo": [
+        3.67
+      ]
+    },
+    "captions": {
+      "0:start": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:inference": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:how": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:timetable": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:expect": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:regretZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:regretTwo": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "D07": {
+    "phases": [
+      "同一次寄件的两个角度",
+      "be 加过去分词",
+      "没有写出的人物",
+      "把被动还原成动作"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "昨晚送达了三箱书。按过去的被动说法，补全通知。",
+        "sentence": "Three boxes of books ___ last night.",
+        "pieces": [
+          "was delivered",
+          "were delivered",
+          "were deliver"
+        ],
+        "answer": "were delivered",
+        "hint": "先看有几箱，再找送达的过去分词。",
+        "gloss": "deliver → delivered 送达 · box 箱子"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "换一份通知，登记表上可以确定的是什么？",
+        "sentence": "A card was sent to Mia.",
+        "pieces": [
+          "米娅寄了卡片",
+          "本是寄件人",
+          "卡片寄给米娅"
+        ],
+        "answer": "卡片寄给米娅",
+        "hint": "找找米娅前面的小词表示寄给谁，还是由谁寄。",
+        "gloss": "card 卡片 · send … to … 把……寄给……"
+      },
+      "3": {
+        "kind": "word",
+        "prompt": "现在可以给寄件人打电话了。请点出寄件人的名字。",
+        "sentence": "The tickets were sent to Ben by Lisa.",
+        "selection": {},
+        "answer": "@7",
+        "hint": "先按小词把两个名字分成寄给谁和由谁寄。",
+        "gloss": "ticket 票"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twelfth/D07/chapter-1.mp3",
+        "seconds": 41.546,
+        "cues": [
+          {
+            "id": "intro",
+            "at": 1.35,
+            "caption": "本去给朋友寄包裹。一个同事问本做了什么，另一个只关心包裹怎么样了。",
+            "lines": [
+              "快递柜台 · 一次寄件"
+            ]
+          },
+          {
+            "id": "send",
+            "at": 9.354,
+            "caption": "",
+            "lines": [
+              "Ben sent the parcel."
+            ]
+          },
+          {
+            "id": "active",
+            "at": 11.62,
+            "caption": "本寄出了包裹。从本说起，他是动作的发出者。包裹在后面，是被寄出去的东西。",
+            "lines": [
+              "*Ben* sent the parcel."
+            ]
+          },
+          {
+            "id": "received",
+            "at": 20.296,
+            "caption": "",
+            "lines": [
+              "The parcel was sent by Ben."
+            ]
+          },
+          {
+            "id": "passive",
+            "at": 22.874,
+            "caption": "包裹是本寄出的。这一次从包裹说起。它到了主语的位置，实际做寄件动作的人还是本。",
+            "lines": [
+              "*The parcel* was sent by Ben."
+            ]
+          },
+          {
+            "id": "agent",
+            "at": 33.042,
+            "caption": "要把做事的人也说明白，可以把他放到这个小词后面。动作的方向并没有倒过来。",
+            "lines": [
+              "The parcel was sent *by Ben*."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          9.354,
+          11.62,
+          20.296,
+          22.874,
+          33.042
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/D07/chapter-2.mp3",
+        "seconds": 63.226,
+        "cues": [
+          {
+            "id": "shape",
+            "at": 0.75,
+            "caption": "主语换成被寄出的东西，动词也要跟着调整。先找表示时间和单复数的那个词。",
+            "lines": [
+              "The parcel *was* sent by Ben."
+            ]
+          },
+          {
+            "id": "time",
+            "at": 8.874,
+            "caption": "昨天寄的，一个包裹，前面用单数过去式。后面接寄出的过去分词。它恰好跟过去式长得一样。",
+            "lines": [
+              "send → sent → *sent*",
+              "The parcel was *sent*."
+            ]
+          },
+          {
+            "id": "many",
+            "at": 18.878,
+            "caption": "",
+            "lines": [
+              "Two parcels were sent yesterday."
+            ]
+          },
+          {
+            "id": "manyZh",
+            "at": 21.456,
+            "caption": "昨天寄出了两个包裹。这次主语变成两个，前面跟着换成复数，过去分词保持不变。",
+            "lines": [
+              "One parcel ~was~ sent.",
+              "Two parcels *were* sent."
+            ]
+          },
+          {
+            "id": "every",
+            "at": 30.292,
+            "caption": "",
+            "lines": [
+              "The mail is collected every morning."
+            ]
+          },
+          {
+            "id": "everyZh",
+            "at": 33.038,
+            "caption": "每天早上都有人收邮件。说现在的常规安排，这里用一般现在时的单数形式。收取这个词按规则加词尾。",
+            "lines": [
+              "collect → collect*ed*",
+              "The mail *is* collected every morning."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 45.274,
+            "caption": "昨晚送达了三箱书。按过去的被动说法，补全通知。",
+            "lines": [
+              "Three boxes of books ___ last night."
+            ]
+          },
+          {
+            "id": "boxes",
+            "at": 51.532,
+            "caption": "",
+            "lines": [
+              "Three boxes of books were delivered last night."
+            ]
+          },
+          {
+            "id": "boxesZh",
+            "at": 54.758,
+            "caption": "昨晚三箱书送到了。说的是三箱，前面要用复数。后面是送达的过去分词。",
+            "lines": [
+              "Three boxes of books *were delivered* last night."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "自己填通知",
+            "review": 18.878,
+            "openAt": 45.274,
+            "at": 50.132,
+            "resume": 51.382
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.874,
+          18.878,
+          21.456,
+          30.292,
+          33.038,
+          45.274,
+          51.532,
+          54.758
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/D07/chapter-3.mp3",
+        "seconds": 34.262,
+        "cues": [
+          {
+            "id": "news",
+            "at": 0.75,
+            "caption": "回到寄件的事。收件人手机上可能只看到这样一句。",
+            "lines": [
+              "手机通知"
+            ]
+          },
+          {
+            "id": "unknown",
+            "at": 5.806,
+            "caption": "",
+            "lines": [
+              "Your parcel was sent yesterday."
+            ]
+          },
+          {
+            "id": "unknownZh",
+            "at": 8.24,
+            "caption": "你的包裹昨天寄出了。这一次没有提寄件人。知道包裹被寄，不等于知道谁寄的。",
+            "lines": [
+              "Your parcel *was sent* yesterday."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 16.776,
+            "caption": "换一份通知，登记表上可以确定的是什么？",
+            "lines": [
+              "A card was sent to Mia."
+            ]
+          },
+          {
+            "id": "card",
+            "at": 22.314,
+            "caption": "",
+            "lines": [
+              "A card was sent to Mia."
+            ]
+          },
+          {
+            "id": "to",
+            "at": 24.748,
+            "caption": "有人给米娅寄了一张卡片。她是收件人，寄件人的名字没有出现。收件人和寄件人得分两栏。",
+            "lines": [
+              "A card was sent *to Mia*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "分清收件人与寄件人",
+            "review": 5.806,
+            "openAt": 16.776,
+            "at": 20.914,
+            "resume": 22.164
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.806,
+          8.24,
+          16.776,
+          22.314,
+          24.748
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/D07/chapter-4.mp3",
+        "seconds": 32.932,
+        "cues": [
+          {
+            "id": "end",
+            "at": 0.75,
+            "caption": "最后来读一份寄件记录。这里两个名字都有了。",
+            "lines": [
+              "寄件记录"
+            ]
+          },
+          {
+            "id": "check3",
+            "at": 5.688,
+            "caption": "现在可以给寄件人打电话了。请点出寄件人的名字。",
+            "lines": [
+              "The tickets were sent to Ben by Lisa."
+            ]
+          },
+          {
+            "id": "lisa",
+            "at": 11.946,
+            "caption": "",
+            "lines": [
+              "The tickets were sent to Ben by Lisa."
+            ]
+          },
+          {
+            "id": "meaning",
+            "at": 14.932,
+            "caption": "这些票是丽莎寄给本的。从名字说起，就能还原成这样。",
+            "lines": [
+              "The tickets were sent to Ben *by Lisa*."
+            ]
+          },
+          {
+            "id": "restored",
+            "at": 21.178,
+            "caption": "",
+            "lines": [
+              "Lisa sent the tickets to Ben."
+            ]
+          },
+          {
+            "id": "summary",
+            "at": 23.756,
+            "caption": "丽莎把票寄给了本。先看主语是做事的，还是动作落到的对象。再看有没有交代由谁做。",
+            "lines": [
+              "*Lisa* sent the tickets to Ben."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "找动作发出者",
+            "review": 0.75,
+            "openAt": 5.688,
+            "at": 10.546,
+            "resume": 11.796
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.688,
+          11.946,
+          14.932,
+          21.178,
+          23.756
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twelfth/D07/explain-1.mp3",
+        "seconds": 8.902,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/D07/explain-2.mp3",
+        "seconds": 9.214,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/D07/explain-3.mp3",
+        "seconds": 10.966,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/D07/explain-4.mp3",
+        "seconds": 10.918,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/D07/explain-5.mp3",
+        "seconds": 10.03,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:active": [
+        4.58
+      ],
+      "0:passive": [
+        4.17
+      ],
+      "0:agent": [
+        5.08
+      ],
+      "1:shape": [
+        4.02
+      ],
+      "1:time": [
+        4.18
+      ],
+      "1:manyZh": [
+        2.14
+      ],
+      "1:everyZh": [
+        7.84
+      ],
+      "2:unknownZh": [
+        4.17
+      ],
+      "2:to": [
+        2.42
+      ],
+      "3:summary": [
+        5.84
+      ]
+    },
+    "captions": {
+      "0:active": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:passive": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:agent": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:shape": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:time": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:manyZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:everyZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:unknownZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:to": [
+        [
+          1,
+          1
+        ]
+      ],
+      "3:summary": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "D08": {
+    "phases": [
+      "从检查惯例到本次结果",
+      "情态动词和被动",
+      "同一个被动动作，换主语"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "换到维修单。哪条能让你把电脑从「待修」移到「已维修」？",
+        "sentence": "The computer is checked every day.\nThe computer has been repaired.",
+        "pieces": [
+          "两条都可以",
+          "第一条",
+          "第二条"
+        ],
+        "answer": "第二条",
+        "hint": "一条说检查的惯例，另一条在说一项维修的进度。",
+        "gloss": "repair 维修 · check 检查"
+      },
+      "2": {
+        "kind": "span",
+        "prompt": "给出发前的通知划重点。圈出规定里包含要求和动作的完整动词组。",
+        "sentence": "All bags must be sealed at the gate.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@2-4",
+        "hint": "从要求开始，带上表示被动的部分，地点留在外面。",
+        "gloss": "bag 包 · seal 封好 · gate 门口"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "要写明两支话筒都已检查过，哪一组能补全记录？",
+        "sentence": "Both microphones ___ checked.",
+        "pieces": [
+          "have been",
+          "has been",
+          "must be"
+        ],
+        "answer": "have been",
+        "hint": "分清要求和记录，再看这次有几支话筒。",
+        "gloss": "both 两个都 · microphone 话筒"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twelfth/D08/chapter-1.mp3",
+        "seconds": 69.222,
+        "cues": [
+          {
+            "id": "room",
+            "at": 1.35,
+            "caption": "去录音室之前想用话筒。值班表说每天检查一次，这能证明今天这支已经检查过吗？",
+            "lines": [
+              "录音前 · 查看检查表"
+            ]
+          },
+          {
+            "id": "routine",
+            "at": 10.346,
+            "caption": "",
+            "lines": [
+              "The microphone is checked every day."
+            ]
+          },
+          {
+            "id": "regular",
+            "at": 13.332,
+            "caption": "话筒每天都会检查。这是平时的流程。话筒始终是被检查的东西。",
+            "lines": [
+              "The microphone *is checked* every day."
+            ]
+          },
+          {
+            "id": "today",
+            "at": 20.81,
+            "caption": "",
+            "lines": [
+              "The microphone has been checked."
+            ]
+          },
+          {
+            "id": "result",
+            "at": 23.776,
+            "caption": "话筒已经检查过了。现在记录写的是一项已经做过的检查。至于有没有通过，得看检查结果。",
+            "lines": [
+              "The microphone *has been checked*."
+            ]
+          },
+          {
+            "id": "shape",
+            "at": 33.484,
+            "caption": "为什么中间多了一个词？前面要表示完成，要求后面用过去分词。表示被动的这个动词，过去分词就是它。",
+            "lines": [
+              "be → was / were → *been*",
+              "has *been* checked"
+            ]
+          },
+          {
+            "id": "last",
+            "at": 44.432,
+            "caption": "最后那个过去分词仍然表示检查。连起来，从开头到结尾，才同时读出了已经和被检查。",
+            "lines": [
+              "The microphone *has been checked*."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 53.966,
+            "caption": "换到维修单。哪条能让你把电脑从「待修」移到「已维修」？",
+            "lines": [
+              "The computer is checked every day.",
+              "The computer has been repaired."
+            ]
+          },
+          {
+            "id": "repair",
+            "at": 60.32,
+            "caption": "",
+            "lines": [
+              "The computer has been repaired."
+            ]
+          },
+          {
+            "id": "repairZh",
+            "at": 62.586,
+            "caption": "电脑已经修好了。这一次记录里明确交代了维修已经完成。",
+            "lines": [
+              "The computer *has been repaired*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "写清进展",
+            "review": 20.81,
+            "openAt": 53.966,
+            "at": 58.92,
+            "resume": 60.17
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          10.346,
+          13.332,
+          20.81,
+          23.776,
+          33.484,
+          44.432,
+          53.966,
+          60.32,
+          62.586
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/D08/chapter-2.mp3",
+        "seconds": 45.376,
+        "cues": [
+          {
+            "id": "before",
+            "at": 0.75,
+            "caption": "再听安全员怎么说。话筒和检查动作都没换。",
+            "lines": [
+              "开场前 · 安全要求"
+            ]
+          },
+          {
+            "id": "need",
+            "at": 5.974,
+            "caption": "",
+            "lines": [
+              "The microphone must be checked."
+            ]
+          },
+          {
+            "id": "needZh",
+            "at": 8.168,
+            "caption": "话筒必须经过检查。这里说的是要求。情态动词后面接原形，所以中间这次换成原形。",
+            "lines": [
+              "The microphone must *be* checked."
+            ]
+          },
+          {
+            "id": "side",
+            "at": 17.396,
+            "caption": "现在上下对照。上面告诉你做过了，下面告诉你必须做。最后表示检查的词始终不变。",
+            "lines": [
+              "The microphone ~has been~ checked.",
+              "The microphone *must be* checked."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 26.944,
+            "caption": "给出发前的通知划重点。圈出规定里包含要求和动作的完整动词组。",
+            "lines": [
+              "All bags must be sealed at the gate."
+            ]
+          },
+          {
+            "id": "bags",
+            "at": 35.05,
+            "caption": "",
+            "lines": [
+              "All bags must be sealed at the gate."
+            ]
+          },
+          {
+            "id": "bagsZh",
+            "at": 37.868,
+            "caption": "所有包都必须在门口封好。三个词一起看，不能漏掉最前面的要求。",
+            "lines": [
+              "All bags *must be sealed* at the gate."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "完整的要求",
+            "review": 5.974,
+            "openAt": 26.944,
+            "at": 33.65,
+            "resume": 34.9
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.974,
+          8.168,
+          17.396,
+          26.944,
+          35.05,
+          37.868
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/D08/chapter-3.mp3",
+        "seconds": 22.31,
+        "cues": [
+          {
+            "id": "plural",
+            "at": 0.75,
+            "caption": "话筒有两支。现在我们更新的是检查记录。",
+            "lines": [
+              "两支话筒 · 更新记录"
+            ]
+          },
+          {
+            "id": "check3",
+            "at": 5.254,
+            "caption": "要写明两支话筒都已检查过，哪一组能补全记录？",
+            "lines": [
+              "Both microphones ___ checked."
+            ]
+          },
+          {
+            "id": "done",
+            "at": 10.888,
+            "caption": "",
+            "lines": [
+              "Both microphones have been checked."
+            ]
+          },
+          {
+            "id": "pl",
+            "at": 13.394,
+            "caption": "两支话筒都已经检查过了。表示完成的助动词跟着复数变，后面两个过去分词都保留。",
+            "lines": [
+              "Both microphones *have* been checked."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "复数的检查记录",
+            "review": 0.75,
+            "openAt": 5.254,
+            "at": 9.488,
+            "resume": 10.738
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.254,
+          10.888,
+          13.394
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twelfth/D08/explain-1.mp3",
+        "seconds": 13.256,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          },
+          {
+            "at": 5.592
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/D08/explain-2.mp3",
+        "seconds": 11.782,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.494
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/D08/explain-3.mp3",
+        "seconds": 10.102,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/D08/explain-4.mp3",
+        "seconds": 9.55,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/D08/explain-5.mp3",
+        "seconds": 10.582,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:room": [
+        2.77
+      ],
+      "0:result": [
+        5.48
+      ],
+      "0:shape": [
+        6.07
+      ],
+      "0:last": [
+        3.5
+      ],
+      "1:needZh": [
+        3.54
+      ],
+      "1:side": [
+        5.61
+      ],
+      "2:pl": [
+        2.5
+      ]
+    },
+    "captions": {
+      "0:room": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:result": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:shape": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:last": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:needZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:side": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:pl": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "U03": {
+    "phases": [
+      "一个动作，两种被动主语",
+      "保留动词搭配"
+    ],
+    "checks": {
+      "1": {
+        "kind": "word",
+        "prompt": "同事告诉你礼物的去向。谁收到了礼物？请点出人名。",
+        "sentence": "A gift was given to Ben by Mia.",
+        "selection": {},
+        "answer": "@5",
+        "hint": "回想刚才交钥匙的例子。哪个小词后面跟着接收的人？",
+        "gloss": "gift 礼物"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "救助站想从猫说起。用刚才三个词的搭配，补全过去的被动记录。",
+        "sentence": "The cats were ___ while we were away.",
+        "pieces": [
+          "taken care",
+          "taken care of",
+          "took care of"
+        ],
+        "answer": "taken care of",
+        "hint": "第一步检查过去分词，第二步看看搭配里的小词是不是都在。",
+        "gloss": "take → took → taken · away 不在"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twelfth/U03/chapter-1.mp3",
+        "seconds": 65.648,
+        "cues": [
+          {
+            "id": "open",
+            "at": 1.35,
+            "caption": "朋友要出门几天，请米娅帮忙照看小狗。他把家门钥匙交给了她。",
+            "lines": [
+              "出发前 · 交钥匙"
+            ]
+          },
+          {
+            "id": "base",
+            "at": 7.778,
+            "caption": "",
+            "lines": [
+              "Ben gave Mia a key."
+            ]
+          },
+          {
+            "id": "baseZh",
+            "at": 10.356,
+            "caption": "本给了米娅一把钥匙。这个动作后面有两项，拿到钥匙的人，和交出去的东西。",
+            "lines": [
+              "Ben gave ~Mia~ *a key*."
+            ]
+          },
+          {
+            "id": "person",
+            "at": 17.932,
+            "caption": "",
+            "lines": [
+              "Mia was given a key."
+            ]
+          },
+          {
+            "id": "personZh",
+            "at": 20.27,
+            "caption": "米娅收到了一把钥匙。从收到的人说起，钥匙放在后面。给这个词的过去分词要单独认。",
+            "lines": [
+              "give → gave → *given*",
+              "Mia was *given* a key."
+            ]
+          },
+          {
+            "id": "item",
+            "at": 28.946,
+            "caption": "",
+            "lines": [
+              "A key was given to Mia."
+            ]
+          },
+          {
+            "id": "itemZh",
+            "at": 31.212,
+            "caption": "一把钥匙交给了米娅。改从钥匙说起，后面要把表示给谁的小词也带上。",
+            "lines": [
+              "A key was given *to Mia*."
+            ]
+          },
+          {
+            "id": "limit",
+            "at": 39.36,
+            "caption": "两种说法都没有改变收东西的人。我们刚才学的是赠送东西时的两种常见说法。遇到别的动词，要另外核对搭配。",
+            "lines": [
+              "*Mia* was given a key.",
+              "A key was given ~to Mia~."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 50.916,
+            "caption": "同事告诉你礼物的去向。谁收到了礼物？请点出人名。",
+            "lines": [
+              "A gift was given to Ben by Mia."
+            ]
+          },
+          {
+            "id": "gift",
+            "at": 58.062,
+            "caption": "礼物是米娅交给本的。表示给谁的部分指向本，末尾才交代送礼的人。",
+            "lines": [
+              "A gift was given *to Ben* by Mia."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "分辨接收者",
+            "review": 28.946,
+            "openAt": 50.916,
+            "at": 56.662,
+            "resume": 57.912
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          7.778,
+          10.356,
+          17.932,
+          20.27,
+          28.946,
+          31.212,
+          39.36,
+          50.916,
+          58.062
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/U03/chapter-2.mp3",
+        "seconds": 54.212,
+        "cues": [
+          {
+            "id": "pet",
+            "at": 0.75,
+            "caption": "回到小狗。这次我们想从小狗说起，先听米娅做了什么。",
+            "lines": [
+              "主人离开期间"
+            ]
+          },
+          {
+            "id": "dog",
+            "at": 6.818,
+            "caption": "",
+            "lines": [
+              "Mia looked after the dog."
+            ]
+          },
+          {
+            "id": "means",
+            "at": 9.084,
+            "caption": "米娅照看了这只狗。这里两个词合起来才表示照看。",
+            "lines": [
+              "Mia *looked after* the dog."
+            ]
+          },
+          {
+            "id": "watched",
+            "at": 15.242,
+            "caption": "",
+            "lines": [
+              "The dog was looked after by Mia."
+            ]
+          },
+          {
+            "id": "hold",
+            "at": 17.988,
+            "caption": "这只狗由米娅照看。动词变成被动，搭配里的小词不能被甩掉。",
+            "lines": [
+              "The dog was looked *after* by Mia."
+            ]
+          },
+          {
+            "id": "other",
+            "at": 26.136,
+            "caption": "另一种表示照看的说法有三个词。朋友照看这些猫，先把这一组一起记下来。",
+            "lines": [
+              "Our friends *take care of* the cats."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 33.78,
+            "caption": "救助站想从猫说起。用刚才三个词的搭配，补全过去的被动记录。",
+            "lines": [
+              "The cats were ___ while we were away."
+            ]
+          },
+          {
+            "id": "cats",
+            "at": 41.574,
+            "caption": "",
+            "lines": [
+              "The cats were taken care of while we were away."
+            ]
+          },
+          {
+            "id": "catsZh",
+            "at": 44.968,
+            "caption": "我们不在的时候，有人照看了这些猫。先认出原来的搭配，再找被动形式，意思就接上了。",
+            "lines": [
+              "The cats were *taken care of* while we were away."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "核对照看记录",
+            "review": 26.136,
+            "openAt": 33.78,
+            "at": 40.174,
+            "resume": 41.424
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.818,
+          9.084,
+          15.242,
+          17.988,
+          26.136,
+          33.78,
+          41.574,
+          44.968
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twelfth/U03/explain-1.mp3",
+        "seconds": 10.678,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/U03/explain-2.mp3",
+        "seconds": 8.566,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/U03/explain-3.mp3",
+        "seconds": 9.766,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/U03/explain-4.mp3",
+        "seconds": 9.622,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 1.958
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:baseZh": [
+        1.91
+      ],
+      "0:personZh": [
+        4.69
+      ],
+      "0:limit": [
+        3.04,
+        7.09
+      ],
+      "1:catsZh": [
+        3.16
+      ]
+    },
+    "captions": {
+      "0:baseZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:personZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:limit": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "1:catsZh": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "U04": {
+    "phases": [
+      "镜头对着动作",
+      "镜头对着状态",
+      "换一扇窗"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "编辑只留下了这句。回到文章里，哪条信息最能帮你确定译法？",
+        "sentence": "The gate was closed.",
+        "pieces": [
+          "门口当时有没有保安",
+          "这扇门每天几点关",
+          "在记动作还是讲当时的样子"
+        ],
+        "answer": "在记动作还是讲当时的样子",
+        "hint": "哪条补充能让你知道说话人是在回放过程，还是在描述看到的情景？",
+        "gloss": "gate 大门"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "他在屋外等了很久。哪一段最能说明窗户的情况一直没变？",
+        "sentence": "The windows stayed closed all morning.",
+        "pieces": [
+          "all morning",
+          "stayed closed",
+          "The windows"
+        ],
+        "answer": "stayed closed",
+        "hint": "哪个词组说窗户保持着什么状态？不是只找一段时间。",
+        "gloss": "stay 保持 · window 窗户"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twelfth/U04/chapter-1.mp3",
+        "seconds": 24.644,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "同一扇大门，先听昨晚的值班记录。工作人员在八点做了什么？",
+            "lines": [
+              "昨晚 · 值班记录"
+            ]
+          },
+          {
+            "id": "night",
+            "at": 7.846,
+            "caption": "",
+            "lines": [
+              "The gate was closed by the guard at eight."
+            ]
+          },
+          {
+            "id": "guard",
+            "at": 10.76,
+            "caption": "门在八点由保安关上了。这句交代了谁关的门，也告诉了我们关门的时刻。",
+            "lines": [
+              "The gate was closed *by the guard* at eight."
+            ]
+          },
+          {
+            "id": "act",
+            "at": 18.616,
+            "caption": "镜头对准的是关上那一下，属于典型的被动动作。",
+            "lines": [
+              "The gate *was closed* by the guard at eight."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          7.846,
+          10.76,
+          18.616
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/U04/chapter-2.mp3",
+        "seconds": 45.24,
+        "cues": [
+          {
+            "id": "morning",
+            "at": 0.75,
+            "caption": "第二天一早，你来到门口，并没有看到关门的过程。先听同伴怎么形容眼前的景象。",
+            "lines": [
+              "清晨 · 刚到门口"
+            ]
+          },
+          {
+            "id": "arrival",
+            "at": 9.004,
+            "caption": "",
+            "lines": [
+              "When we arrived, the gate was still closed."
+            ]
+          },
+          {
+            "id": "state",
+            "at": 11.99,
+            "caption": "我们到达时，门还关着。这个表示仍然的词，让我们注意到当时的状态，关门这个动作发生在哪一刻并没说。",
+            "lines": [
+              "When we arrived, the gate was *still closed*."
+            ]
+          },
+          {
+            "id": "same",
+            "at": 21.866,
+            "caption": "单独拿出中间这几个词，两个情境都可以用。",
+            "lines": [
+              "The gate was closed."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 26.922,
+            "caption": "编辑只留下了这句。回到文章里，哪条信息最能帮你确定译法？",
+            "lines": [
+              "The gate was closed."
+            ]
+          },
+          {
+            "id": "guide",
+            "at": 34.476,
+            "caption": "门口有保安，也不等于看见了关门的过程。要看作者在记录关门这个动作，还是在描述到场时的情形。",
+            "lines": [
+              "动作 · 什么时候关上的？",
+              "状态 · 当时是什么样？"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "补足证据",
+            "review": 9.004,
+            "openAt": 26.922,
+            "at": 33.076,
+            "resume": 34.326
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          9.004,
+          11.99,
+          21.866,
+          26.922,
+          34.476
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/U04/chapter-3.mp3",
+        "seconds": 26.39,
+        "cues": [
+          {
+            "id": "change",
+            "at": 0.75,
+            "caption": "这一次，我们去看一位清晨来访的人写的日记。",
+            "lines": [
+              "清晨的日记"
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 5.254,
+            "caption": "他在屋外等了很久。哪一段最能说明窗户的情况一直没变？",
+            "lines": [
+              "The windows stayed closed all morning."
+            ]
+          },
+          {
+            "id": "windows",
+            "at": 12.088,
+            "caption": "",
+            "lines": [
+              "The windows stayed closed all morning."
+            ]
+          },
+          {
+            "id": "end",
+            "at": 15.074,
+            "caption": "窗户一上午都关着。表示保持的动词，帮助我们读出状态。看见过去分词时，记得把它放回前后的话里。",
+            "lines": [
+              "The windows *stayed closed* all morning."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "判断叙述重点",
+            "review": 0.75,
+            "openAt": 5.254,
+            "at": 10.688,
+            "resume": 11.938
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.254,
+          12.088,
+          15.074
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twelfth/U04/explain-1.mp3",
+        "seconds": 10.918,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/U04/explain-2.mp3",
+        "seconds": 10.654,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/U04/explain-3.mp3",
+        "seconds": 8.998,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.054
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "1:morning": [
+        4.63
+      ],
+      "1:state": [
+        1.9
+      ],
+      "1:guide": [
+        4.15
+      ],
+      "2:end": [
+        6.22
+      ]
+    },
+    "captions": {
+      "1:morning": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:state": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:guide": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:end": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "K08": {
+    "phases": [
+      "所有人和并非所有人",
+      "一个也没有",
+      "避免有两种读法的说法"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "换到一场五人赛跑。只看字面，哪份记录肯定与这一句冲突？",
+        "sentence": "Not all five runners finished.",
+        "pieces": [
+          "五人全部跑完",
+          "三人跑完",
+          "无人跑完"
+        ],
+        "answer": "五人全部跑完",
+        "hint": "试着把每份名单读成一句话。哪一份能让「全部跑完」成立？",
+        "gloss": "runner 跑步者 · finish 完成"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "收到另一条报名消息。管理员现在可以准确写下几个人到场？",
+        "sentence": "None of the six guests came.",
+        "pieces": [
+          "至少一人",
+          "零人",
+          "只知道不是六人"
+        ],
+        "answer": "零人",
+        "hint": "和并非全部比较。这次有没有留下哪怕一个到场的人？",
+        "gloss": "guest 客人 · came 来了"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twelfth/K08/chapter-1.mp3",
+        "seconds": 73.088,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "四个人报名参加试音。假设名单上亮起来的人都通过了，先从最好认的一种情况开始。",
+            "lines": [
+              "四位报名者 · 试音结果"
+            ]
+          },
+          {
+            "id": "everyone",
+            "at": 9.744,
+            "caption": "",
+            "lines": [
+              "All four students passed."
+            ]
+          },
+          {
+            "id": "all",
+            "at": 12.322,
+            "caption": "四位同学全都通过了。每个人都亮起来，我们可以确认四个都满足条件。",
+            "lines": [
+              "*All four* students passed."
+            ]
+          },
+          {
+            "id": "three",
+            "at": 19.826,
+            "caption": "现在第四位没有通过。听听工作人员怎么说。",
+            "lines": [
+              "四位报名者"
+            ]
+          },
+          {
+            "id": "partial",
+            "at": 24.982,
+            "caption": "",
+            "lines": [
+              "Not all four students passed."
+            ]
+          },
+          {
+            "id": "notAll",
+            "at": 27.416,
+            "caption": "四位同学并非全部通过。否定落在全部这个范围上。只要有一个没过，就不能说全过了。",
+            "lines": [
+              "*Not all* four students passed."
+            ]
+          },
+          {
+            "id": "two",
+            "at": 36.644,
+            "caption": "要是只有两个人通过，刚才那句话还成立。单看字面，它只排除所有人都通过这一种情况，究竟通过几个还不知道。",
+            "lines": [
+              "*Not all* four students passed."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 48.098,
+            "caption": "换到一场五人赛跑。只看字面，哪份记录肯定与这一句冲突？",
+            "lines": [
+              "Not all five runners finished."
+            ]
+          },
+          {
+            "id": "race",
+            "at": 55.076,
+            "caption": "五人全部跑完，才和原话直接冲突。它至少告诉你，有人没有跑完。",
+            "lines": [
+              "*Not all* five runners finished."
+            ]
+          },
+          {
+            "id": "zero",
+            "at": 62.4,
+            "caption": "要注意，日常对话里，人们这么说常常暗示有些人跑完了。但只看字面，就连全没跑完也没有被排除。",
+            "lines": [
+              "Not all five runners finished."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "判定范围",
+            "review": 19.826,
+            "openAt": 48.098,
+            "at": 53.676,
+            "resume": 54.926
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.744,
+          12.322,
+          19.826,
+          24.982,
+          27.416,
+          36.644,
+          48.098,
+          55.076,
+          62.4
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/K08/chapter-2.mp3",
+        "seconds": 31.29,
+        "cues": [
+          {
+            "id": "clear",
+            "at": 0.75,
+            "caption": "那如果确切知道，四位同学一个都没通过呢？要说得更清楚，就换一个词。",
+            "lines": [
+              "试音结果 · 无人通过"
+            ]
+          },
+          {
+            "id": "none",
+            "at": 7.798,
+            "caption": "",
+            "lines": [
+              "None of the four students passed."
+            ]
+          },
+          {
+            "id": "noneZh",
+            "at": 10.544,
+            "caption": "四人中一个都没通过。这次范围很明确，人数就是零。",
+            "lines": [
+              "*None of* the four students passed."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 17.188,
+            "caption": "收到另一条报名消息。管理员现在可以准确写下几个人到场？",
+            "lines": [
+              "None of the six guests came."
+            ]
+          },
+          {
+            "id": "guests",
+            "at": 23.782,
+            "caption": "六名客人一个都没来。这个说法比并非全部到场更明确，可以直接填零。",
+            "lines": [
+              "*None* of the six guests came."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "核对人数",
+            "review": 7.798,
+            "openAt": 17.188,
+            "at": 22.382,
+            "resume": 23.632
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.798,
+          10.544,
+          17.188,
+          23.782
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/K08/chapter-3.mp3",
+        "seconds": 26.082,
+        "cues": [
+          {
+            "id": "risk",
+            "at": 0.75,
+            "caption": "最后看一句容易让人听岔的话。",
+            "lines": [
+              "编辑试音简报"
+            ]
+          },
+          {
+            "id": "unclear",
+            "at": 4.796,
+            "caption": "",
+            "lines": [
+              "All the students didn’t pass."
+            ]
+          },
+          {
+            "id": "uncertain",
+            "at": 7.302,
+            "caption": "有人会把它听成并非人人通过，也有人会听成一个都没过。正式写通知时，最好换成意思更清楚的说法。",
+            "lines": [
+              "All the students *didn’t* pass."
+            ]
+          },
+          {
+            "id": "fix",
+            "at": 17.158,
+            "caption": "想说并非全过，就把否定放到全部前面。想说没人通过，直接说一个也没有。",
+            "lines": [
+              "*Not all* the students passed.::并非全过",
+              "*None* of the students passed.::一个也没过"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          4.796,
+          7.302,
+          17.158
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twelfth/K08/explain-1.mp3",
+        "seconds": 8.974,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.198
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/K08/explain-2.mp3",
+        "seconds": 8.11,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.326
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/K08/explain-3.mp3",
+        "seconds": 11.542,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/K08/explain-4.mp3",
+        "seconds": 9.286,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/K08/explain-5.mp3",
+        "seconds": 10.342,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:start": [
+        2.31
+      ],
+      "0:notAll": [
+        4.91
+      ],
+      "0:two": [
+        3.83
+      ],
+      "0:zero": [
+        5.57
+      ],
+      "2:uncertain": [
+        4.66
+      ]
+    },
+    "captions": {
+      "0:start": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:notAll": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:two": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:zero": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:uncertain": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "K09": {
+    "phases": [
+      "先读懂里面的否定",
+      "有可能和必然"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "审稿人谨慎地说了这句。哪条标题最能保留他的分寸？",
+        "sentence": "Delays are not uncommon.",
+        "pieces": [
+          "延误极其普遍",
+          "延误并不少见",
+          "从来不会延误"
+        ],
+        "answer": "延误并不少见",
+        "hint": "先读最后一个词，再看看前面的否定排除了什么。",
+        "gloss": "delay 延误 · uncommon 不常见"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "同事留下这条评语。只凭这句能把任务登记为轻而易举吗？",
+        "sentence": "The task isn’t impossible.",
+        "pieces": [
+          "能，肯定很轻松",
+          "能，已经完成了",
+          "不能，只知道有可能做到"
+        ],
+        "answer": "不能，只知道有可能做到",
+        "hint": "一件事能完成，就一定容易完成吗？",
+        "gloss": "task 任务 · isn’t 是 is not 的缩写"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twelfth/K09/chapter-1.mp3",
+        "seconds": 59.474,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "有人问编辑，投稿时写错日期这种事到底多不多。听听她怎样挑词。",
+            "lines": [
+              "核稿时 · 日期写错"
+            ]
+          },
+          {
+            "id": "rare",
+            "at": 8.906,
+            "caption": "",
+            "lines": [
+              "It’s uncommon."
+            ]
+          },
+          {
+            "id": "inside",
+            "at": 10.764,
+            "caption": "这种情况不常见。常见这个词前面多了一小段，意思就变成了不常见。",
+            "lines": [
+              "common → *un*common"
+            ]
+          },
+          {
+            "id": "reserved",
+            "at": 18.792,
+            "caption": "",
+            "lines": [
+              "It’s not uncommon."
+            ]
+          },
+          {
+            "id": "outside",
+            "at": 20.818,
+            "caption": "这事并不少见。外面又加了一层否定。现在说话人不接受它很罕见这个判断。",
+            "lines": [
+              "It’s *not* uncommon."
+            ]
+          },
+          {
+            "id": "strong",
+            "at": 29.766,
+            "caption": "",
+            "lines": [
+              "It’s very common."
+            ]
+          },
+          {
+            "id": "difference",
+            "at": 31.864,
+            "caption": "这句才直接说非常常见。前面那种说法有时也在强调，可没有足够背景，别自动替人加上非常。",
+            "lines": [
+              "It’s ~not uncommon~.",
+              "It’s *very common*."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 42.082,
+            "caption": "审稿人谨慎地说了这句。哪条标题最能保留他的分寸？",
+            "lines": [
+              "Delays are not uncommon."
+            ]
+          },
+          {
+            "id": "delays",
+            "at": 48.58,
+            "caption": "",
+            "lines": [
+              "Delays are not uncommon."
+            ]
+          },
+          {
+            "id": "careful",
+            "at": 51.326,
+            "caption": "延误并不少见。保留原话的分寸，没有擅自加上极其，也没有补具体次数。",
+            "lines": [
+              "Delays are *not uncommon*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "避免写过头",
+            "review": 18.792,
+            "openAt": 42.082,
+            "at": 47.18,
+            "resume": 48.43
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.906,
+          10.764,
+          18.792,
+          20.818,
+          29.766,
+          31.864,
+          42.082,
+          48.58,
+          51.326
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/K09/chapter-2.mp3",
+        "seconds": 34.254,
+        "cues": [
+          {
+            "id": "plan",
+            "at": 0.75,
+            "caption": "再看看明天的计划。场地很难订，朋友这样回答。",
+            "lines": [
+              "明天还有机会吗？"
+            ]
+          },
+          {
+            "id": "possible",
+            "at": 6.264,
+            "caption": "",
+            "lines": [
+              "It’s not impossible."
+            ]
+          },
+          {
+            "id": "scope",
+            "at": 8.362,
+            "caption": "并不是不可能。先读出不可能，再看看外面怎么否定它。我们知道还有可能，可没有人保证一定能订到。",
+            "lines": [
+              "impossible::不可能",
+              "*not* impossible::并非不可能"
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 18.58,
+            "caption": "同事留下这条评语。只凭这句能把任务登记为轻而易举吗？",
+            "lines": [
+              "The task isn’t impossible."
+            ]
+          },
+          {
+            "id": "answer",
+            "at": 25.246,
+            "caption": "能做到和做起来轻松是两回事。遇到两层否定，先把每一层读清，再看语气留了多少余地。",
+            "lines": [
+              "The task *isn’t impossible*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "决定是否下结论",
+            "review": 6.264,
+            "openAt": 18.58,
+            "at": 23.846,
+            "resume": 25.096
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.264,
+          8.362,
+          18.58,
+          25.246
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twelfth/K09/explain-1.mp3",
+        "seconds": 9.622,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/K09/explain-2.mp3",
+        "seconds": 10.726,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/K09/explain-3.mp3",
+        "seconds": 8.998,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.294
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:difference": [
+        2.65
+      ],
+      "1:scope": [
+        5.17
+      ],
+      "1:answer": [
+        2.75
+      ]
+    },
+    "captions": {
+      "0:difference": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:scope": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:answer": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "K10": {
+    "phases": [
+      "几乎不发生和从不发生",
+      "剩得少和还有一点",
+      "同样的词也能表示大小"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "本说自己上个月也坐过一次出租车。与下面这句话矛盾吗？",
+        "sentence": "I hardly ever take a taxi.",
+        "pieces": [
+          "一定矛盾",
+          "不一定矛盾"
+        ],
+        "answer": "不一定矛盾",
+        "hint": "偶尔一次，和一次都没有是同一个意思吗？",
+        "gloss": "take a taxi 打出租车"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "同伴打算取消打车，改坐便宜的公交车。哪种说法最符合他的理由？",
+        "sentence": "We have ___ money left. Let’s take the bus.",
+        "pieces": [
+          "a little",
+          "little",
+          "many"
+        ],
+        "answer": "little",
+        "hint": "换成更便宜的方式，是想强调手头还宽裕，还是想强调不够用？",
+        "gloss": "money left 剩余的钱 · bus 公交车"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "这两句话中，哪一句在说数量还剩一点？",
+        "sentence": "There’s a little milk in the fridge.\nThere’s a little dog in the yard.",
+        "pieces": [
+          "第一句",
+          "两句都是",
+          "第二句"
+        ],
+        "answer": "第一句",
+        "hint": "牛奶和狗，哪一个在这里说的是不可数的量？",
+        "gloss": "milk 牛奶 · fridge 冰箱 · yard 院子"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twelfth/K10/chapter-1.mp3",
+        "seconds": 54.882,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "朋友想知道，米娅早上会不会在食堂吃饭。先听她平常的安排。",
+            "lines": [
+              "食堂 · 早饭时间"
+            ]
+          },
+          {
+            "id": "seldom",
+            "at": 7.874,
+            "caption": "",
+            "lines": [
+              "I rarely eat breakfast here."
+            ]
+          },
+          {
+            "id": "seldomZh",
+            "at": 10.308,
+            "caption": "我很少在这里吃早饭。这个词本身就带着否定的意思，表示次数很少，但不一定是零。",
+            "lines": [
+              "I *rarely* eat breakfast here."
+            ]
+          },
+          {
+            "id": "hardly",
+            "at": 19.572,
+            "caption": "",
+            "lines": [
+              "I hardly ever eat breakfast here."
+            ]
+          },
+          {
+            "id": "hardlyZh",
+            "at": 22.486,
+            "caption": "我几乎从来不在这里吃早饭。两个词放在一起说，频率很低。还不能把它改成一次也没有。",
+            "lines": [
+              "I *hardly ever* eat breakfast here."
+            ]
+          },
+          {
+            "id": "never",
+            "at": 31.222,
+            "caption": "",
+            "lines": [
+              "I never eat breakfast here."
+            ]
+          },
+          {
+            "id": "none",
+            "at": 33.32,
+            "caption": "这句才明确说从来不在这里吃早饭。前面两种没有固定的次数标准，别替它们标百分比。",
+            "lines": [
+              "rarely · 很少",
+              "hardly ever · 几乎从不",
+              "never · 从不"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 42.444,
+            "caption": "本说自己上个月也坐过一次出租车。与下面这句话矛盾吗？",
+            "lines": [
+              "I hardly ever take a taxi."
+            ]
+          },
+          {
+            "id": "taxi",
+            "at": 48.798,
+            "caption": "他说自己几乎不打车。偶尔打过一次，并不能推翻这句话。",
+            "lines": [
+              "I *hardly ever* take a taxi."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "理解频率",
+            "review": 19.572,
+            "openAt": 42.444,
+            "at": 47.398,
+            "resume": 48.648
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          7.874,
+          10.308,
+          19.572,
+          22.486,
+          31.222,
+          33.32,
+          42.444,
+          48.798
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/K10/chapter-2.mp3",
+        "seconds": 64.252,
+        "cues": [
+          {
+            "id": "time",
+            "at": 0.75,
+            "caption": "去车站前，朋友问要不要顺路买杯咖啡。听第一种答复。",
+            "lines": [
+              "出发前 · 买咖啡吗？"
+            ]
+          },
+          {
+            "id": "little",
+            "at": 6.934,
+            "caption": "",
+            "lines": [
+              "We have little time. Let’s go now."
+            ]
+          },
+          {
+            "id": "littleZh",
+            "at": 10.16,
+            "caption": "我们没什么时间了，现在就走吧。说话人把注意力放在时间不够上，虽然没有直接说不，语气已经偏向否定。",
+            "lines": [
+              "We have *little time*. Let’s go now."
+            ]
+          },
+          {
+            "id": "some",
+            "at": 21.196,
+            "caption": "",
+            "lines": [
+              "We have a little time. Let’s get coffee."
+            ]
+          },
+          {
+            "id": "someZh",
+            "at": 24.59,
+            "caption": "我们还有一点时间，去买咖啡吧。只多了一个很短的词，重点就变成还有一些时间可用。",
+            "lines": [
+              "We have *a little time*. Let’s get coffee."
+            ]
+          },
+          {
+            "id": "look",
+            "at": 33.298,
+            "caption": "两种说法未必对应不同的分钟数，差别是说话人怎样看这点时间。读读接下来做什么，常常能帮你确认。",
+            "lines": [
+              "little time::没多少",
+              "a little time::还有一点"
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 44.782,
+            "caption": "同伴打算取消打车，改坐便宜的公交车。哪种说法最符合他的理由？",
+            "lines": [
+              "We have ___ money left. Let’s take the bus."
+            ]
+          },
+          {
+            "id": "send",
+            "at": 52.648,
+            "caption": "",
+            "lines": [
+              "We have little money left. Let’s take the bus."
+            ]
+          },
+          {
+            "id": "reply",
+            "at": 55.874,
+            "caption": "我们没剩多少钱了，坐公交吧。换成省钱的办法，说明这里想强调手头紧。",
+            "lines": [
+              "We have *little* money left. Let’s take the bus."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "用后续行动核对",
+            "review": 6.934,
+            "openAt": 44.782,
+            "at": 51.248,
+            "resume": 52.498
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.934,
+          10.16,
+          21.196,
+          24.59,
+          33.298,
+          44.782,
+          52.648,
+          55.874
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/K10/chapter-3.mp3",
+        "seconds": 35.96,
+        "cues": [
+          {
+            "id": "change",
+            "at": 0.75,
+            "caption": "可别把这点区别套到每一个相同的词上。来看看窗边有什么。",
+            "lines": [
+              "窗边的声音"
+            ]
+          },
+          {
+            "id": "cat",
+            "at": 6.698,
+            "caption": "",
+            "lines": [
+              "A little cat is sleeping by the window."
+            ]
+          },
+          {
+            "id": "size",
+            "at": 10.164,
+            "caption": "一只小猫在窗边睡觉。猫是能一个个数的。最前面说一只，后面的小描述的是它的个头。",
+            "lines": [
+              "A *little* cat is sleeping by the window."
+            ]
+          },
+          {
+            "id": "check3",
+            "at": 19.75,
+            "caption": "这两句话中，哪一句在说数量还剩一点？",
+            "lines": [
+              "There’s a little milk in the fridge.",
+              "There’s a little dog in the yard."
+            ]
+          },
+          {
+            "id": "milk",
+            "at": 24.904,
+            "caption": "冰箱里还有一点牛奶。第二句是院子里有一只小狗。先看它在修饰什么，再判断说的是数量、大小，还是语气。",
+            "lines": [
+              "a little *milk*::一点牛奶",
+              "a little *dog*::一只小狗"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "看后面的名词",
+            "review": 6.698,
+            "openAt": 19.75,
+            "at": 23.504,
+            "resume": 24.754
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.698,
+          10.164,
+          19.75,
+          24.904
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twelfth/K10/explain-1.mp3",
+        "seconds": 8.518,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/K10/explain-2.mp3",
+        "seconds": 8.662,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/K10/explain-3.mp3",
+        "seconds": 11.302,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.878
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/K10/explain-4.mp3",
+        "seconds": 8.734,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twelfth/K10/explain-5.mp3",
+        "seconds": 10.414,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:seldomZh": [
+        1.98
+      ],
+      "0:hardlyZh": [
+        2.56
+      ],
+      "0:none": [
+        3.49
+      ],
+      "1:littleZh": [
+        3.26
+      ],
+      "1:someZh": [
+        2.99
+      ],
+      "1:look": [
+        6.85
+      ],
+      "2:size": [
+        4.56
+      ],
+      "2:milk": [
+        4.76
+      ]
+    },
+    "captions": {
+      "0:seldomZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:hardlyZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:none": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:littleZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:someZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:look": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:size": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:milk": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  }
+}

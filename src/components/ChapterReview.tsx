@@ -15,6 +15,7 @@ import s from "./ChapterReview.module.css";
 export type ChapterReviewProps={
   rows?:CourseRow[];
   resultsOnly?:boolean;
+  nextChapter?:{title:string;open:()=>void};
   busy?:boolean;
   retry?:ReactNode;
   exit?:()=>void;
@@ -37,7 +38,7 @@ const skills=[
   ["介绍身份","Ben is a student."],["当面提问","Do you play tennis?"],["简短回答","No, I don’t."],
   ["表达否定","Ben does not play tennis."],["描述习惯","He plays basketball."],
 ];
-const labels=["当面确认","更正信息","补全介绍","读一读"];
+const labels=["当面提问","改为否定","第三人称","整句核对"];
 const enter={opacity:0,y:7};
 const show={opacity:1,y:0};
 
@@ -90,12 +91,14 @@ function Draft({step,cue,part}:{step:number;cue:string;part:number}){
   </article>;
 }
 
-function Results({rows,busy,revisit,again,exit}:{again:()=>void}&ChapterReviewProps){
+export function ReviewResults({rows,busy,revisit,again,exit,nextChapter,heading,chapter,skills}:ChapterReviewProps&{
+  again:()=>void;heading:string;chapter:string;skills:readonly (readonly string[])[];
+}){
   const count=rows?.reduce((n,r)=>n+r.completed,0)??0;
   const helped=rows?.flatMap(row=>row.helpedSteps.map(i=>({row,i})))??[];
   return <motion.div initial={enter} animate={show} className={s.results}>
-    <h2>你已经能用英语介绍一个人了</h2>
-    <p>{rows?<>第一章 · {rows.length} 节课　完成 {count} 题，独立答对 {count-helped.length} 题</>:"本地预览 · 不读取个人成绩"}</p>
+    <h2>{heading}</h2>
+    <p>{rows?<>{chapter} · {rows.length} 节核心课　完成 {count} 题，独立答对 {count-helped.length} 题</>:"本地预览 · 不读取个人成绩"}</p>
     <dl>{skills.map(([skill,en],i)=><motion.div key={skill} initial={enter} animate={show} transition={{delay:i*.07}}>
       <dt>{skill}</dt><dd lang="en">{en}</dd>
     </motion.div>)}</dl>
@@ -110,7 +113,8 @@ function Results({rows,busy,revisit,again,exit}:{again:()=>void}&ChapterReviewPr
     </details>}
     <div className={s.actions}>
       <button className="btn btn-secondary" disabled={busy} onClick={again}><RotateCcw size={15}/>再试一次</button>
-      <button className="btn btn-accent" disabled={busy} onClick={exit}>返回目录 <ArrowRight size={16}/></button>
+      {nextChapter?<button className="btn btn-accent" disabled={busy} onClick={nextChapter.open}>{nextChapter.title} <ArrowRight size={16}/></button>:
+        <button className="btn btn-accent" disabled={busy} onClick={exit}>返回目录 <ArrowRight size={16}/></button>}
     </div>
   </motion.div>;
 }
@@ -169,7 +173,7 @@ export default function ChapterReview({exit:onExit,...props}:ChapterReviewProps)
         {stage!=="results"&&<button onClick={()=>go(tracks.length)}>直接看成果 <ChevronRight size={15}/></button>}
       </header>
       {props.retry}
-      {stage==="results"?<Results {...props} exit={exit} again={()=>go(0)}/>:<>
+      {stage==="results"?<ReviewResults heading="你已经能用英语介绍一个人了" chapter="第一章" skills={skills} {...props} exit={exit} again={()=>go(0)}/>:<>
         <nav className={s.path} aria-label="回顾进度">{labels.map((label,i)=>
           <button key={label} disabled={i>furthest} data-done={i<step} onClick={()=>go(i)} aria-current={i===step?"step":undefined}>
             <span/>{i<step&&<Check size={13} aria-hidden="true"/>}{label}

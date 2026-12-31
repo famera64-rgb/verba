@@ -100,14 +100,15 @@ for(const [i,t] of tenseMix.entries()){
 const questionMix=JSON.parse(readFileSync("src/lib/grammar/questions-guided.json","utf8"));
 assert.equal(questionMix.length,5);
 const recap=questionMix[4].cues;
-for(const suffix of ["Be","Do","Short","Not"]){
+for(const suffix of ["Do","Short"]){
   const i=recap.findIndex(c=>c.id==="recall"+suffix);
   assert.ok(i>=0 && recap[i].lines.every(line=>!/[→*]/.test(line)));
   assert.equal(recap[i+1].id,"verify"+suffix);
+  assert.ok(questionChapters[4][i].gap>=5);
 }
-assert.equal(recap.at(-1).lines.length,5);
-assert.ok(recap.at(-1).lines.every(line=>line.split(" → ").length===2));
-assert.match(recap.at(-1).lines.at(-1),/No, .*doesn’t/);
+assert.deepEqual(recap.find(c=>c.id==="recallShort").lines,["Is Lily free after school?","Does Lily like tennis?"]);
+assert.deepEqual(recap.filter(c=>["method","ordinary","respond"].includes(c.id)).map(c=>c.lines.length),[1,2,3]);
+assert.deepEqual(recap.at(-1).lines.map(line=>line.split(" → ")[0]),["有 be 动词","普通动词","简短回答"]);
 for(const [i,track] of questionMix.entries()){
   assert.deepEqual(track.cues.map(({id,lines,caption})=>({id,lines,caption})),
     questionChapters[i].map(({id,lines,text,voice})=>({id,lines,caption:voice==="Jennifer"?"":text})));
@@ -444,7 +445,7 @@ async function runStudyTests(){
       Q01:["am","are","is","are","are"],
       Q02:["Girls","sing songs","The book","is happy","is a student"],
       Q03:["opens","Anna","the car","没有宾语","没有宾语"],
-      Q04:["walks","play / plays","watches","flies","has"],
+      Q04:["walk","play / plays","watches","flies","has"],
       Q05:["I am not hungry.","are not","do not","does not / study","do not / have"],
       A02:["clear / clearly","nice","packed","slowly","形容词"]
     };
@@ -496,9 +497,10 @@ async function runStudyTests(){
       }
     }
     await request("backup",oldChapter);
-    for(const [point,id,version,index,key] of [["Q02","Q02",1,0,"Girls"],["Q04-v2","Q04",2,0,"walks"],["Q05-v2","Q05",2,3,"does not / study"],["A02","A02",1,0,"clear / clearly"]]){
+    for(const [point,id,version,index,key] of [["Q02","Q02",1,0,"Girls"],["Q04-v2","Q04",2,0,"walk"],["Q05-v2","Q05",2,3,"does not / study"],["A02","A02",1,0,"clear / clearly"]]){
       const v=await request(endpoint+"?id="+id);
-      assert.equal(v.version,version+1);
+      assert.equal(v.version,id==="Q04"?4:version+1);
+      assert.equal(v.replacedQuestion,index+1);
       assert.deepEqual(v.items.map(i=>i.done),[0,1,2,3,4].map(i=>i!==index));
       assert.equal(v.question.selected,null);
       await act({...v,version},"answer",0,409);

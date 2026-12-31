@@ -1,0 +1,57 @@
+.scene,.example {display:grid;justify-items:center;align-content:center;min-width:0;gap:6px}
+.example {min-height:clamp(152px,25vh,236px)}
+.reserve,.art {width:min(100%,clamp(228px,38vh,328px));aspect-ratio:8/5;display:block}
+.reserve {display:grid;place-items:center}
+.reserve .art {width:100%}
+.art {overflow:visible}
+.fold,.print,.building {transform-box:fill-box;transform-origin:center}
+.fold[data-small=true] {transform:scale(.77)}
+.streets[data-visible=false] {opacity:0}
+.print {filter:drop-shadow(0 5px 6px #17382814)}
+.art[data-focus=photo] .print {transform:rotate(-4deg) scale(1.025)}
+.art[data-focus=photo] .frame {stroke:#258255;stroke-width:3px}
+.art[data-focus=school] .surroundings,.art[data-focus=school] .frame {opacity:.32}
+.art[data-focus=school] .building {transform:scale(1.14)}
+.comparison {display:grid;align-content:center;min-height:3.35em;width:100%;font-size:clamp(23px,2.55vw,36px)}
+.note {min-height:1.65em;font:500 clamp(14px,1.18vw,17px)/1.65 var(--font-ui);color:var(--ink-secondary)}
+.note span {display:block}
+.mapLine {white-space:nowrap}
+.add,.tail {display:inline-grid;grid-template-columns:0fr;vertical-align:bottom;opacity:0}
+.add>span,.tail>span {white-space:pre;overflow:hidden;min-width:0}
+.add[data-open=true],.tail[aria-hidden=false] {grid-template-columns:1fr;opacity:1}
+.example[data-cue=restore] .tail {color:var(--green)}
+.core,.extra,.color {position:relative;isolation:isolate}
+.core::before,.extra::before,.color::before {
+  content:"";position:absolute;inset:-2% -.1em -5%;z-index:-1;
+  background:url("/brand/word-brush.svg") center/100% 100% no-repeat;
+  opacity:0;clip-path:inset(0 100% 0 0);
+}
+.mapLine[data-cue=strip] .add,.photoLine[data-muted=true],
+.photoLine[data-active=true] .extra,.example:is([data-cue=need],[data-cue=keyPhrase]) .prefix,
+.example[data-cue=keyZh] .tail,.example[data-cue=bagZh] :is(.extra,.color) {opacity:.45}
+.mapLine:is([data-cue=head],[data-cue=strip]) .core,.photoLine[data-active=true] .core,
+.example:is([data-cue=keyZh],[data-cue=bagZh],[data-cue=end]) .core,
+.example[data-cue=where] .extra,.example[data-cue=color] .color {color:var(--green)}
+.mapLine[data-cue=head] .core::before,.photoLine[data-active=true] .core::before,
+.example:is([data-cue=keyZh],[data-cue=bagZh],[data-cue=end]) .core::before,
+.example[data-cue=where] .extra::before,.example[data-cue=color] .color::before {opacity:1;clip-path:inset(0)}
+@media(prefers-reduced-motion:no-preference){
+  .fold,.print,.building,.surroundings,.frame {transition:transform .76s var(--ease-out-expo),opacity .56s ease,stroke .5s,stroke-width .5s}
+  .streets {transition:opacity .68s ease}
+  .reserve .art,.note span {animation:rise .5s var(--ease-out-expo) both}
+  .add,.tail {transition:grid-template-columns .72s var(--ease-out-expo),opacity .45s ease,color .4s}
+  .tail[aria-hidden=true] {transition-delay:.1s,0s,0s}
+  .example[data-cue=restore] .tail {transition-delay:0s,.18s,0s}
+  /* The shared question player remounts the explanation after success.
+     Start at the same neutral image, including on a direct replay. */
+  @starting-style {
+    .art[data-focus=photo] .print,.art[data-focus=school] .building {transform:none}
+    .art[data-focus=photo] .frame {stroke:#c6d6ce;stroke-width:1.5px}
+    .art[data-focus=school] .surroundings,.art[data-focus=school] .frame {opacity:1}
+    .photoLine[data-active=true] .extra,.example[data-cue=keyZh] .tail {opacity:1}
+  }
+  .mapLine[data-cue=small] .add:first-child,.mapLine[data-cue=city] .add:last-child {transition-delay:0s,.19s}
+  .core,.extra,.color,.prefix,.photoLine {transition:opacity .55s ease,color .34s ease}
+  .core::before,.extra::before,.color::before {transition:opacity .24s,clip-path .46s var(--ease-out-expo)}
+  @keyframes rise {from{opacity:0;transform:translateY(5px)}}
+}

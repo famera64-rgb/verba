@@ -1,0 +1,4840 @@
+{
+  "H01": {
+    "phases": [
+      "现在分词跟在名词后面",
+      "分词可以描述状态",
+      "正在被做的事"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "再听到一条通知。有人在咖啡馆旁等，有人在售票处旁等，哪组要留下？",
+        "sentence": "Passengers waiting by the ticket office should stay here.",
+        "pieces": [
+          "两组人都要留下",
+          "咖啡馆旁的乘客",
+          "售票处旁的乘客"
+        ],
+        "answer": "售票处旁的乘客",
+        "hint": "找一找等候地点，它紧跟在等车的动作后面。",
+        "gloss": "by 在…旁 · ticket office 售票处 · stay 留下"
+      },
+      "2": {
+        "kind": "word",
+        "prompt": "车站正在采访几名运动员。句子里，谁在接受采访？点出这个名词。",
+        "sentence": "The athletes being interviewed are from Leeds.",
+        "selection": {},
+        "answer": "@1",
+        "hint": "把两个词合起来读成正在被采访，再往前找被描述的人。",
+        "gloss": "athlete 运动员 · interview 采访 · Leeds 利兹"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/eighteenth/H01/chapter-1.mp3",
+        "seconds": 65.984,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "车站临时换了站台。先听通知，把句子读到最后，再想想谁需要换地方。",
+            "lines": [
+              "车站广播 · 换站台"
+            ]
+          },
+          {
+            "id": "call",
+            "at": 9.186,
+            "caption": "",
+            "lines": [
+              "Passengers waiting for the airport bus should go to gate six."
+            ]
+          },
+          {
+            "id": "main",
+            "at": 13.06,
+            "caption": "等机场大巴的乘客，请去六号门。先抓住这句提醒，乘客应该去六号门。中间等车的那段，帮我们挑出是哪一批乘客。",
+            "lines": [
+              "Passengers ~waiting for the airport bus~ *should go* to gate six."
+            ]
+          },
+          {
+            "id": "who",
+            "at": 25.234,
+            "caption": "谁在等车？乘客自己在等。放在名词后面、用来限定这个名词的部分，叫后置定语。这里用的是现在分词短语。",
+            "lines": [
+              "Passengers *waiting for the airport bus* should go to gate six."
+            ]
+          },
+          {
+            "id": "expand",
+            "at": 36.81,
+            "caption": "也可以用熟悉的定语从句来读。把正在等车的意思说全，通知的内容一样。",
+            "lines": [
+              "Passengers waiting for the airport bus should go to gate six."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 44.338,
+            "caption": "再听到一条通知。有人在咖啡馆旁等，有人在售票处旁等，哪组要留下？",
+            "lines": [
+              "Passengers waiting by the ticket office should stay here."
+            ]
+          },
+          {
+            "id": "stay",
+            "at": 52.684,
+            "caption": "",
+            "lines": [
+              "Passengers waiting by the ticket office should stay here."
+            ]
+          },
+          {
+            "id": "stayZh",
+            "at": 56.318,
+            "caption": "在售票处旁等候的乘客请留在这里。地点也得跟着等候这个动作一起读，才知道是哪组人。",
+            "lines": [
+              "Passengers *waiting by the ticket office* should stay here."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "分清两组人",
+            "review": 25.234,
+            "openAt": 44.338,
+            "at": 51.284,
+            "resume": 52.534
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.186,
+          13.06,
+          25.234,
+          36.81,
+          44.338,
+          52.684,
+          56.318
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H01/chapter-2.mp3",
+        "seconds": 43.346,
+        "cues": [
+          {
+            "id": "state",
+            "at": 0.75,
+            "caption": "换一条旅客须知。注意，分词描述的也可能是一个持续的情况。",
+            "lines": [
+              "托运行李须知"
+            ]
+          },
+          {
+            "id": "lost",
+            "at": 7.554,
+            "caption": "",
+            "lines": [
+              "Bags containing liquids need a special label."
+            ]
+          },
+          {
+            "id": "lostZh",
+            "at": 10.78,
+            "caption": "装有液体的包需要特别的标签。包里装着什么，描述的是状态。这里的现在分词，并不表示包正在做一个动作。",
+            "lines": [
+              "Bags *containing liquids* need a special label."
+            ]
+          },
+          {
+            "id": "clock",
+            "at": 21.326,
+            "caption": "同样的结构也能放进昨天的事里。时间要看整句话。",
+            "lines": [
+              "昨天 · 在车站"
+            ]
+          },
+          {
+            "id": "past",
+            "at": 27.074,
+            "caption": "",
+            "lines": [
+              "The man carrying a guitar got on first."
+            ]
+          },
+          {
+            "id": "pastZh",
+            "at": 30.54,
+            "caption": "背着吉他的那位男士先上了车。背吉他和上车都发生在过去。现在分词是形式的名字，别用它给整句定时间。",
+            "lines": [
+              "The man carrying a guitar *got on* first."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          7.554,
+          10.78,
+          21.326,
+          27.074,
+          30.54
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H01/chapter-3.mp3",
+        "seconds": 54.782,
+        "cues": [
+          {
+            "id": "pic",
+            "at": 0.75,
+            "caption": "站里有人在拍宣传片。对比一下，拍照的人，和正在被拍的人。",
+            "lines": [
+              "拍摄现场 · 镜头的两边"
+            ]
+          },
+          {
+            "id": "photo",
+            "at": 7.866,
+            "caption": "",
+            "lines": [
+              "The woman taking photos is my aunt."
+            ]
+          },
+          {
+            "id": "photoZh",
+            "at": 10.852,
+            "caption": "正在拍照的女士是我姑姑。她拿着相机，自己在拍。",
+            "lines": [
+              "The woman *taking photos* is my aunt."
+            ]
+          },
+          {
+            "id": "filmed",
+            "at": 17.238,
+            "caption": "",
+            "lines": [
+              "The woman being photographed is my aunt."
+            ]
+          },
+          {
+            "id": "filmedZh",
+            "at": 20.464,
+            "caption": "这回，正在被拍照的女士才是我姑姑。多看一步，后面跟着过去分词，整个结构表达的是正在被拍。",
+            "lines": [
+              "The woman *being photographed* is my aunt."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 31.63,
+            "caption": "车站正在采访几名运动员。句子里，谁在接受采访？点出这个名词。",
+            "lines": [
+              "The athletes being interviewed are from Leeds."
+            ]
+          },
+          {
+            "id": "news",
+            "at": 40.696,
+            "caption": "",
+            "lines": [
+              "The athletes being interviewed are from Leeds."
+            ]
+          },
+          {
+            "id": "newsZh",
+            "at": 43.754,
+            "caption": "正在接受采访的运动员来自利兹。运动员是被采访的一方。先圈完整的修饰语，再看它和前面名词的关系。",
+            "lines": [
+              "The athletes *being interviewed* are from Leeds."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "核对动作方向",
+            "review": 20.464,
+            "openAt": 31.63,
+            "at": 39.296,
+            "resume": 40.546
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.866,
+          10.852,
+          17.238,
+          20.464,
+          31.63,
+          40.696,
+          43.754
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/eighteenth/H01/explain-1.mp3",
+        "seconds": 11.854,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.398
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H01/explain-2.mp3",
+        "seconds": 9.622,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.566
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H01/explain-3.mp3",
+        "seconds": 10.27,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.566
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H01/explain-4.mp3",
+        "seconds": 10.822,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.326
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H01/explain-5.mp3",
+        "seconds": 11.374,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:main": [
+        7.2
+      ],
+      "0:who": [
+        3.28,
+        7.99
+      ],
+      "0:stayZh": [
+        3.52
+      ],
+      "1:lostZh": [
+        5.59
+      ],
+      "1:pastZh": [
+        6.96
+      ],
+      "2:filmedZh": [
+        4.08
+      ],
+      "2:newsZh": [
+        4.97
+      ]
+    },
+    "captions": {
+      "0:main": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:who": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "0:stayZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:lostZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:pastZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:filmedZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:newsZh": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "H02": {
+    "phases": [
+      "过去分词与主句谓语",
+      "被动关系与结果状态",
+      "少数过去分词只表示完成"
+    ],
+    "checks": {
+      "1": {
+        "kind": "word",
+        "prompt": "快递记录有两个日期。点出今天实际发生的动作。",
+        "sentence": "The files sent on Monday arrived today.",
+        "selection": {},
+        "answer": "@5",
+        "hint": "把周一和它前面的动作先放到一边。哪些文件怎么样了？",
+        "gloss": "file 文件 · sent 寄出 · arrived 到达"
+      },
+      "2": {
+        "kind": "span",
+        "prompt": "货架上有两批箱子。一批已封好，一批还开着。请圈出告诉你该搬哪一批的完整修饰语。",
+        "sentence": "Move the boxes sealed with red tape.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@3-6",
+        "hint": "从表示封好的词开始，把用什么封的也包括进去。",
+        "gloss": "seal 封好 · tape 胶带 · move 搬"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/eighteenth/H02/chapter-1.mp3",
+        "seconds": 71.174,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "编辑部接到一个电话，想知道报告改好了没有。先听一句直接的回答。",
+            "lines": [
+              "编辑部 · 报告的进度"
+            ]
+          },
+          {
+            "id": "edit",
+            "at": 8.706,
+            "caption": "",
+            "lines": [
+              "The report was revised yesterday."
+            ]
+          },
+          {
+            "id": "editZh",
+            "at": 11.932,
+            "caption": "报告昨天修改过了。把这两个词连起来读，昨天被修改，是整句要告诉我们的事。",
+            "lines": [
+              "The report *was revised* yesterday."
+            ]
+          },
+          {
+            "id": "change",
+            "at": 19.808,
+            "caption": "接下来，同事想知道今天公布的是哪一版。听听昨天修改这件事，放在新句子里起什么作用。",
+            "lines": [
+              "报告昨天改过 · 今天呢"
+            ]
+          },
+          {
+            "id": "send",
+            "at": 29.564,
+            "caption": "",
+            "lines": [
+              "The report revised yesterday came out today."
+            ]
+          },
+          {
+            "id": "sendZh",
+            "at": 32.79,
+            "caption": "昨天修改的那份报告今天公布了。这次说的是公布。昨天修改这几个字，紧跟在报告后面，限定是哪一份。",
+            "lines": [
+              "The report ~revised yesterday~ *came out today*."
+            ]
+          },
+          {
+            "id": "tie",
+            "at": 43.834,
+            "caption": "报告是被人修改的。放在名词后面的过去分词短语，在这里作后置定语。也可以这样把被修改的关系展开。",
+            "lines": [
+              "The report *revised yesterday* came out today."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 54.73,
+            "caption": "快递记录有两个日期。点出今天实际发生的动作。",
+            "lines": [
+              "The files sent on Monday arrived today."
+            ]
+          },
+          {
+            "id": "files",
+            "at": 60.676,
+            "caption": "",
+            "lines": [
+              "The files sent on Monday arrived today."
+            ]
+          },
+          {
+            "id": "filesZh",
+            "at": 63.59,
+            "caption": "周一寄出的文件今天到了。寄出说明是哪批文件，今天发生的是到达。",
+            "lines": [
+              "The files ~sent on Monday~ *arrived today*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "分清时间",
+            "review": 32.79,
+            "openAt": 54.73,
+            "at": 59.276,
+            "resume": 60.526
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.706,
+          11.932,
+          19.808,
+          29.564,
+          32.79,
+          43.834,
+          54.73,
+          60.676,
+          63.59
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H02/chapter-2.mp3",
+        "seconds": 51.402,
+        "cues": [
+          {
+            "id": "new",
+            "at": 0.75,
+            "caption": "读通知的时候，有时我们更关心东西现在处在什么状态。",
+            "lines": [
+              "前台 · 如何领包裹"
+            ]
+          },
+          {
+            "id": "mark",
+            "at": 6.834,
+            "caption": "",
+            "lines": [
+              "Parcels marked with a star are ready for pickup."
+            ]
+          },
+          {
+            "id": "markZh",
+            "at": 9.988,
+            "caption": "标有星号的包裹可以领取了。有人给包裹做了标记，留下的结果是包裹上有星号。过去分词让我们凭这个状态认出它们。",
+            "lines": [
+              "Parcels *marked with a star* are ready for pickup."
+            ]
+          },
+          {
+            "id": "note",
+            "at": 22.424,
+            "caption": "这里没有交代什么时候做的标记。过去分词这个名称，不能替整句话定时。",
+            "lines": [
+              "Parcels marked with a star *are* ready for pickup."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 29.652,
+            "caption": "货架上有两批箱子。一批已封好，一批还开着。请圈出告诉你该搬哪一批的完整修饰语。",
+            "lines": [
+              "Move the boxes sealed with red tape."
+            ]
+          },
+          {
+            "id": "boxes",
+            "at": 39.126,
+            "caption": "",
+            "lines": [
+              "Move the boxes sealed with red tape."
+            ]
+          },
+          {
+            "id": "boxesZh",
+            "at": 41.944,
+            "caption": "搬走用红胶带封好的箱子。箱子是被封的，红胶带还告诉我们怎么认出这批箱子。",
+            "lines": [
+              "Move the boxes *sealed with red tape*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "认出这一批",
+            "review": 9.988,
+            "openAt": 29.652,
+            "at": 37.726,
+            "resume": 38.976
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.834,
+          9.988,
+          22.424,
+          29.652,
+          39.126,
+          41.944
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H02/chapter-3.mp3",
+        "seconds": 37.816,
+        "cues": [
+          {
+            "id": "odd",
+            "at": 0.75,
+            "caption": "不过，别一见到过去分词，就把它读成被动。想想秒表上显示的时间。",
+            "lines": [
+              "跑步计时 · 秒表"
+            ]
+          },
+          {
+            "id": "rain",
+            "at": 8.346,
+            "caption": "",
+            "lines": [
+              "The screen shows the time that has elapsed since the start."
+            ]
+          },
+          {
+            "id": "rainZh",
+            "at": 11.812,
+            "caption": "屏幕显示从起跑到现在过去了多久。时间自己流逝。现在把表示时间已经过去的从句，说得简短一点。",
+            "lines": [
+              "The screen shows the time *that has elapsed since the start*."
+            ]
+          },
+          {
+            "id": "short",
+            "at": 23.69,
+            "caption": "",
+            "lines": [
+              "The screen shows the time elapsed since the start."
+            ]
+          },
+          {
+            "id": "shortZh",
+            "at": 27.468,
+            "caption": "屏幕上还是那段已经过去的时间。这里的过去分词表示时间已经流逝，没说时间被谁做了什么。",
+            "lines": [
+              "The screen shows the time *elapsed since the start*."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          8.346,
+          11.812,
+          23.69,
+          27.468
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/eighteenth/H02/explain-1.mp3",
+        "seconds": 10.03,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.494
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H02/explain-2.mp3",
+        "seconds": 10.414,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H02/explain-3.mp3",
+        "seconds": 10.99,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.566
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H02/explain-4.mp3",
+        "seconds": 9.79,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.494
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H02/explain-5.mp3",
+        "seconds": 13.606,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.838
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:editZh": [
+        1.86
+      ],
+      "0:change": [
+        4.59
+      ],
+      "0:sendZh": [
+        5.07
+      ],
+      "0:tie": [
+        6.88
+      ],
+      "1:markZh": [
+        7.6
+      ],
+      "1:check2": [
+        4.73
+      ],
+      "1:boxesZh": [
+        2.73
+      ],
+      "2:rainZh": [
+        6.16
+      ],
+      "2:shortZh": [
+        3.06
+      ]
+    },
+    "captions": {
+      "0:editZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:change": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:sendZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:tie": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:markZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:check2": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:boxesZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:rainZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:shortZh": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "H03": {
+    "phases": [
+      "名词是动作的发出者",
+      "名词是动作的对象",
+      "不定式交代名词的内容"
+    ],
+    "checks": {
+      "1": {
+        "kind": "word",
+        "prompt": "换一项工作。谁会在入口接待客人？点出句子里的那个人。",
+        "sentence": "We need someone to welcome guests at the entrance.",
+        "selection": {},
+        "answer": "@2",
+        "hint": "有一群人需要帮忙，有一群人是客人，还有一个人要负责接待。",
+        "gloss": "welcome 欢迎 · guest 客人 · entrance 入口"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "开放日快结束了，主持人提到三位来宾。哪句说清了谁要感谢谁？",
+        "sentence": "I have three guests to thank.",
+        "pieces": [
+          "Three guests need to thank me.",
+          "I need to thank three guests.",
+          "I've already thanked three guests."
+        ],
+        "answer": "I need to thank three guests.",
+        "hint": "试着问，感谢谁？这句话说已经谢过了吗？",
+        "gloss": "guest 来宾 · thank 感谢 · already 已经"
+      },
+      "3": {
+        "kind": "span",
+        "prompt": "邮件里说大家支持一个计划。把说明计划内容的部分完整圈出来。",
+        "sentence": "We support the plan to plant more trees.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@4-7",
+        "hint": "前面是态度，后面说计划里具体要做什么。记得包括要种的东西。",
+        "gloss": "support 支持 · plant 栽种"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/eighteenth/H03/chapter-1.mp3",
+        "seconds": 53.184,
+        "cues": [
+          {
+            "id": "open",
+            "at": 1.35,
+            "caption": "明天有一批新同学来参观。筹备会上，大家说还缺一个人。听听这个人要做什么。",
+            "lines": [
+              "校园开放日 · 招募帮手"
+            ]
+          },
+          {
+            "id": "guide",
+            "at": 10.554,
+            "caption": "",
+            "lines": [
+              "We need a guide to show us around."
+            ]
+          },
+          {
+            "id": "guideZh",
+            "at": 13.228,
+            "caption": "我们需要一位带我们参观的向导。哪种向导？能带我们参观的人。这里，不定式跟在向导后面，帮我们说清需要谁。",
+            "lines": [
+              "We need a guide *to show us around*."
+            ]
+          },
+          {
+            "id": "readBack",
+            "at": 24.074,
+            "caption": "把向导放在动作前面，试着说成一个短句。向导带我们参观，意思通了。向导就是动作的发出者。",
+            "lines": [
+              "a guide to show us around"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 34.888,
+            "caption": "换一项工作。谁会在入口接待客人？点出句子里的那个人。",
+            "lines": [
+              "We need someone to welcome guests at the entrance."
+            ]
+          },
+          {
+            "id": "desk",
+            "at": 41.794,
+            "caption": "",
+            "lines": [
+              "We need someone to welcome guests at the entrance."
+            ]
+          },
+          {
+            "id": "deskZh",
+            "at": 45.428,
+            "caption": "我们需要一个人在入口接待客人。那个还没找到的人，将来负责接待。",
+            "lines": [
+              "We need *someone* to welcome guests at the entrance."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "找到办事的人",
+            "review": 13.228,
+            "openAt": 34.888,
+            "at": 40.394,
+            "resume": 41.644
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          10.554,
+          13.228,
+          24.074,
+          34.888,
+          41.794,
+          45.428
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H03/chapter-2.mp3",
+        "seconds": 54.654,
+        "cues": [
+          {
+            "id": "next",
+            "at": 0.75,
+            "caption": "忙完招募，我桌上还有一件事。听完想一想，前面的名词还能放在动作前面吗？",
+            "lines": [
+              "我的待办"
+            ]
+          },
+          {
+            "id": "letter",
+            "at": 9.306,
+            "caption": "",
+            "lines": [
+              "I have a letter to write."
+            ]
+          },
+          {
+            "id": "letterZh",
+            "at": 11.644,
+            "caption": "我有封信要写。信可不会写字。把它放到写的后面，谁写什么，就清楚了。",
+            "lines": [
+              "I have a letter *to write*."
+            ]
+          },
+          {
+            "id": "rule",
+            "at": 19.742,
+            "caption": "两次都是不定式作后置定语。前面，向导是带路的人。后面，信是要写的东西。试着把名词放回动作里，位置就能告诉你它们的关系。",
+            "lines": [
+              "a guide ~to show us around~",
+              "a letter *to write*"
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 33.026,
+            "caption": "开放日快结束了，主持人提到三位来宾。哪句说清了谁要感谢谁？",
+            "lines": [
+              "I have three guests to thank."
+            ]
+          },
+          {
+            "id": "thanks",
+            "at": 40.652,
+            "caption": "",
+            "lines": [
+              "I have three guests to thank."
+            ]
+          },
+          {
+            "id": "thanksZh",
+            "at": 43.158,
+            "caption": "我还有三位来宾要感谢。这次，名词虽然指人，却是被感谢的一方。把三位来宾放到感谢后面，关系就清楚了。",
+            "lines": [
+              "I have three guests to thank."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "还原动作的对象",
+            "review": 11.644,
+            "openAt": 33.026,
+            "at": 39.252,
+            "resume": 40.502
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          9.306,
+          11.644,
+          19.742,
+          33.026,
+          40.652,
+          43.158
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H03/chapter-3.mp3",
+        "seconds": 46.136,
+        "cues": [
+          {
+            "id": "decision",
+            "at": 0.75,
+            "caption": "还有一类名词，像计划、决定。不定式可以直接告诉我们，计划的内容是什么。",
+            "lines": [
+              "筹备组的决定"
+            ]
+          },
+          {
+            "id": "choice",
+            "at": 8.346,
+            "caption": "",
+            "lines": [
+              "Their decision to leave surprised me."
+            ]
+          },
+          {
+            "id": "choiceZh",
+            "at": 11.404,
+            "caption": "他们离开的决定让我吃惊。他们决定做什么？离开。决定本身不会走，也没有人离开这个决定。后面的动作给出了决定的内容。",
+            "lines": [
+              "Their decision *to leave* surprised me."
+            ]
+          },
+          {
+            "id": "check3",
+            "at": 24.47,
+            "caption": "邮件里说大家支持一个计划。把说明计划内容的部分完整圈出来。",
+            "lines": [
+              "We support the plan to plant more trees."
+            ]
+          },
+          {
+            "id": "tree",
+            "at": 31.688,
+            "caption": "",
+            "lines": [
+              "We support the plan to plant more trees."
+            ]
+          },
+          {
+            "id": "treeZh",
+            "at": 35.082,
+            "caption": "我们支持多种树的计划。种树是计划本身的内容。读到名词后的不定式，先弄清这层联系，再决定怎么翻译。",
+            "lines": [
+              "We support the plan *to plant more trees*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "读出内容",
+            "review": 11.404,
+            "openAt": 24.47,
+            "at": 30.288,
+            "resume": 31.538
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.346,
+          11.404,
+          24.47,
+          31.688,
+          35.082
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/eighteenth/H03/explain-1.mp3",
+        "seconds": 11.062,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H03/explain-2.mp3",
+        "seconds": 10.51,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H03/explain-3.mp3",
+        "seconds": 9.934,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.638
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H03/explain-4.mp3",
+        "seconds": 10.03,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H03/explain-5.mp3",
+        "seconds": 11.302,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.734
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:open": [
+        2.78
+      ],
+      "0:guideZh": [
+        5.48
+      ],
+      "0:readBack": [
+        4.27
+      ],
+      "1:next": [
+        3.43
+      ],
+      "1:rule": [
+        5.04,
+        7.88
+      ],
+      "1:thanksZh": [
+        6.45
+      ],
+      "2:decision": [
+        2.84
+      ],
+      "2:choiceZh": [
+        5.01
+      ],
+      "2:treeZh": [
+        4.62
+      ]
+    },
+    "captions": {
+      "0:open": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:guideZh": [
+        [
+          1,
+          3
+        ]
+      ],
+      "0:readBack": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:next": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:rule": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "1:thanksZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:decision": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:choiceZh": [
+        [
+          1,
+          3
+        ]
+      ],
+      "2:treeZh": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "H04": {
+    "phases": [
+      "补足动作与交代目的",
+      "找出谁怀着这个意图",
+      "计划和实际结果"
+    ],
+    "checks": {
+      "1": {
+        "kind": "span",
+        "prompt": "乔放了张便条提醒本。先圈出放便条这个动作需要的地点。",
+        "sentence": "Jo put a note by the door to remind Ben.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@4-6",
+        "hint": "只回答放在哪儿。后面表示她这样安排的用意。",
+        "gloss": "note 便条 · by 在…旁 · remind 提醒"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "谁想把路看清楚一点？注意谁调整了座位。",
+        "sentence": "To see the road better, Mia raised her seat.",
+        "pieces": [
+          "Mia",
+          "the road",
+          "her seat"
+        ],
+        "answer": "Mia",
+        "hint": "想把路看清楚的，和把座位调高的，是同一个人。",
+        "gloss": "road 道路 · raise 调高 · seat 座位"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "听到这句，你能在记录上写下哪一项？",
+        "sentence": "We left early to catch the train.",
+        "pieces": [
+          "已经赶上火车",
+          "提前出发，能否赶上还未知",
+          "肯定错过了火车"
+        ],
+        "answer": "提前出发，能否赶上还未知",
+        "hint": "句子停在了想做的事情上，有没有继续说最后发生了什么？",
+        "gloss": "leave early 提前出发 · catch 赶上"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/eighteenth/H04/chapter-1.mp3",
+        "seconds": 64.73,
+        "cues": [
+          {
+            "id": "move",
+            "at": 1.35,
+            "caption": "搬家那天，乔抱着一摞书。先听她把书放在了哪儿。",
+            "lines": [
+              "搬家日 · 那摞书"
+            ]
+          },
+          {
+            "id": "shelf",
+            "at": 6.858,
+            "caption": "",
+            "lines": [
+              "Jo put the books on the shelf."
+            ]
+          },
+          {
+            "id": "shelfZh",
+            "at": 9.196,
+            "caption": "乔把书放到了架子上。只说她把书放了，总觉得还差一句，放在哪儿了？这个表示放置的动词，在这里需要地点把意思补齐。",
+            "lines": [
+              "Jo put the books *on the shelf*."
+            ]
+          },
+          {
+            "id": "walk",
+            "at": 22.48,
+            "caption": "",
+            "lines": [
+              "Jo went upstairs to find a box."
+            ]
+          },
+          {
+            "id": "walkZh",
+            "at": 25.298,
+            "caption": "乔上楼去找箱子。只说上楼，这个动作已经交代清楚了。再接上去找箱子，就回答了为什么上楼。",
+            "lines": [
+              "Jo went upstairs ~to find a box~."
+            ]
+          },
+          {
+            "id": "goal",
+            "at": 35.522,
+            "caption": "像这样，用不定式交代一个动作想达到的目的，就是不定式作目的状语。",
+            "lines": [
+              "Jo went upstairs *to find a box*."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 43.758,
+            "caption": "乔放了张便条提醒本。先圈出放便条这个动作需要的地点。",
+            "lines": [
+              "Jo put a note by the door to remind Ben."
+            ]
+          },
+          {
+            "id": "keys",
+            "at": 50.976,
+            "caption": "",
+            "lines": [
+              "Jo put a note by the door to remind Ben."
+            ]
+          },
+          {
+            "id": "keysZh",
+            "at": 54.994,
+            "caption": "她把便条放在门边，为的是提醒本。门边补足了放置的地点，后面的不定式才说用意。",
+            "lines": [
+              "Jo put a note by the door *to remind Ben*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "分开两层意思",
+            "review": 9.196,
+            "openAt": 43.758,
+            "at": 49.576,
+            "resume": 50.826
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          6.858,
+          9.196,
+          22.48,
+          25.298,
+          35.522,
+          43.758,
+          50.976,
+          54.994
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H04/chapter-2.mp3",
+        "seconds": 52.65,
+        "cues": [
+          {
+            "id": "intro",
+            "at": 0.75,
+            "caption": "不定式有时也会放到前面。先听目的，再找是谁为了这件事采取行动。",
+            "lines": [
+              "搬家前一晚"
+            ]
+          },
+          {
+            "id": "early",
+            "at": 7.866,
+            "caption": "",
+            "lines": [
+              "To save time, Ben packed everything the night before."
+            ]
+          },
+          {
+            "id": "earlyZh",
+            "at": 12.22,
+            "caption": "为了省时间，本在前一天晚上就打包好了一切。打包的是本，想节省时间的也是本。像这样的句子，两处动作通常共用主语。",
+            "lines": [
+              "To save time, *Ben* packed everything the night before."
+            ]
+          },
+          {
+            "id": "position",
+            "at": 24.544,
+            "caption": "把目的放回后面，行动还是那一个，想达到的目标也没变。",
+            "lines": [
+              "Ben packed everything the night before *to save time*."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 31.372,
+            "caption": "谁想把路看清楚一点？注意谁调整了座位。",
+            "lines": [
+              "To see the road better, Mia raised her seat."
+            ]
+          },
+          {
+            "id": "driver",
+            "at": 37.15,
+            "caption": "",
+            "lines": [
+              "To see the road better, Mia raised her seat."
+            ]
+          },
+          {
+            "id": "driverZh",
+            "at": 40.784,
+            "caption": "为了把路看得更清楚，米娅调高了座位。她有这个意图，也采取了行动。那她到底看清楚了吗？我们再听个例子。",
+            "lines": [
+              "To see the road better, *Mia* raised her seat."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "找准意图",
+            "review": 12.22,
+            "openAt": 31.372,
+            "at": 35.75,
+            "resume": 37
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.866,
+          12.22,
+          24.544,
+          31.372,
+          37.15,
+          40.784
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H04/chapter-3.mp3",
+        "seconds": 32.236,
+        "cues": [
+          {
+            "id": "phone",
+            "at": 0.75,
+            "caption": "",
+            "lines": [
+              "I called Ben to ask for help, but he didn't answer."
+            ]
+          },
+          {
+            "id": "phoneZh",
+            "at": 4.696,
+            "caption": "我打电话给本想请他帮忙，可他没接。电话打了，用意也有了。至于求助这件事，这次没能在电话里办成。",
+            "lines": [
+              "I called Ben to ask for help, *but he didn't answer*."
+            ]
+          },
+          {
+            "id": "check3",
+            "at": 15.612,
+            "caption": "听到这句，你能在记录上写下哪一项？",
+            "lines": [
+              "We left early to catch the train."
+            ]
+          },
+          {
+            "id": "train",
+            "at": 20.598,
+            "caption": "",
+            "lines": [
+              "We left early to catch the train."
+            ]
+          },
+          {
+            "id": "trainZh",
+            "at": 23.512,
+            "caption": "我们为了赶火车提前出发了。可以确定提前走了。赶没赶上，还得等下一条消息。",
+            "lines": [
+              "We left early *to catch the train*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "能确定什么",
+            "review": 4.696,
+            "openAt": 15.612,
+            "at": 19.198,
+            "resume": 20.448
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          4.696,
+          15.612,
+          20.598,
+          23.512
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/eighteenth/H04/explain-1.mp3",
+        "seconds": 9.142,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H04/explain-2.mp3",
+        "seconds": 9.55,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.326
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H04/explain-3.mp3",
+        "seconds": 9.934,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.806
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H04/explain-4.mp3",
+        "seconds": 10.102,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.638
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H04/explain-5.mp3",
+        "seconds": 10.654,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:shelfZh": [
+        7.16
+      ],
+      "0:walkZh": [
+        5.61
+      ],
+      "0:keysZh": [
+        3.83
+      ],
+      "1:earlyZh": [
+        4.06
+      ],
+      "1:driverZh": [
+        3.78
+      ],
+      "2:phoneZh": [
+        6
+      ],
+      "2:trainZh": [
+        4.71
+      ]
+    },
+    "captions": {
+      "0:shelfZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:walkZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:keysZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:earlyZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:driverZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:phoneZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:trainZh": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "H05": {
+    "phases": [
+      "不定式带出意料之外的结果",
+      "只为一件事和结果却"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "同事要更新进度。哪一件是已经发现的意外情况？",
+        "sentence": "We opened the box, only to find it empty.",
+        "pieces": [
+          "打算打开箱子",
+          "箱子里是空的",
+          "计划把箱子清空"
+        ],
+        "answer": "箱子里是空的",
+        "hint": "先读实际做了什么，再读打开后发现了什么。",
+        "gloss": "open 打开 · empty 空的"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "前台问她来做什么。怎样理解她这句回答？",
+        "sentence": "I stopped by only to return your keys.",
+        "pieces": [
+          "结果却拿走了钥匙",
+          "意外发现钥匙不见了",
+          "只是顺路来还钥匙"
+        ],
+        "answer": "只是顺路来还钥匙",
+        "hint": "她在说明来意，后面是否出现了和原先预期不一样的新情况？",
+        "gloss": "stop by 顺路来 · return 归还"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/eighteenth/H05/chapter-1.mp3",
+        "seconds": 76.038,
+        "cues": [
+          {
+            "id": "station",
+            "at": 1.35,
+            "caption": "上一条消息说，他们早早出发去赶火车。能确定赶上了吗？现在，新消息来了。",
+            "lines": [
+              "We left early to catch the train."
+            ]
+          },
+          {
+            "id": "new",
+            "at": 9.738,
+            "caption": "",
+            "lines": [
+              "We reached the station, only to find that the train had left."
+            ]
+          },
+          {
+            "id": "newZh",
+            "at": 14.332,
+            "caption": "我们到了车站，结果却发现火车已经开了。发现车走了，当然不是来车站的目的。它是到了以后，没想到会碰上的结果。",
+            "lines": [
+              "We reached the station, *only to find* that the train had left."
+            ]
+          },
+          {
+            "id": "expect",
+            "at": 25.626,
+            "caption": "前面是实际做过的事，后面来了个转折。这种结构里的不定式常用来补充意外的结果，可以试着读成，结果却。",
+            "lines": [
+              "We reached the station, only to find that the train had left."
+            ]
+          },
+          {
+            "id": "plus",
+            "at": 37.52,
+            "caption": "这个结果也可能是惊喜。想象一下，去柜台准备付钱。",
+            "lines": [
+              "售票处 · 补票"
+            ]
+          },
+          {
+            "id": "lucky",
+            "at": 43.508,
+            "caption": "",
+            "lines": [
+              "I went to pay, only to learn that the ticket was free."
+            ]
+          },
+          {
+            "id": "luckyZh",
+            "at": 47.382,
+            "caption": "我去付款，没想到票是免费的。去付款是我的用意，后来才得知免费，这一点出乎意料。",
+            "lines": [
+              "I went ~to pay~, *only to learn that the ticket was free*."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 57.41,
+            "caption": "同事要更新进度。哪一件是已经发现的意外情况？",
+            "lines": [
+              "We opened the box, only to find it empty."
+            ]
+          },
+          {
+            "id": "box",
+            "at": 63.284,
+            "caption": "",
+            "lines": [
+              "We opened the box, only to find it empty."
+            ]
+          },
+          {
+            "id": "boxZh",
+            "at": 66.102,
+            "caption": "我们打开箱子，结果发现里面是空的。箱子空，是已经发现的情况，和想把它清空是两回事。",
+            "lines": [
+              "We opened the box, *only to find it empty*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "更新进展",
+            "review": 14.332,
+            "openAt": 57.41,
+            "at": 61.884,
+            "resume": 63.134
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.738,
+          14.332,
+          25.626,
+          37.52,
+          43.508,
+          47.382,
+          57.41,
+          63.284,
+          66.102
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H05/chapter-2.mp3",
+        "seconds": 41.6,
+        "cues": [
+          {
+            "id": "shift",
+            "at": 0.75,
+            "caption": "还有个容易误会的地方。只盯着这两个挨在一起的词，有时会读反。听听一个人的来意。",
+            "lines": [
+              "他来这儿，还有别的事吗"
+            ]
+          },
+          {
+            "id": "switch",
+            "at": 9.474,
+            "caption": "",
+            "lines": [
+              "I came here only to say goodbye."
+            ]
+          },
+          {
+            "id": "switchZh",
+            "at": 12.148,
+            "caption": "我来这儿只是为了道别。这里强调目的只有一个，后面没有出现让人意外的情况。",
+            "lines": [
+              "I came here *only to say goodbye*."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 20.312,
+            "caption": "前台问她来做什么。怎样理解她这句回答？",
+            "lines": [
+              "I stopped by only to return your keys."
+            ]
+          },
+          {
+            "id": "drop",
+            "at": 25.946,
+            "caption": "",
+            "lines": [
+              "I stopped by only to return your keys."
+            ]
+          },
+          {
+            "id": "dropZh",
+            "at": 29.172,
+            "caption": "我顺路过来，只是为了还你的钥匙。可以把两种意思放回上下文试读。只为了，说来意。结果却，带出后来的转折。",
+            "lines": [
+              "I stopped by *only to return your keys*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "核对语境",
+            "review": 12.148,
+            "openAt": 20.312,
+            "at": 24.546,
+            "resume": 25.796
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          9.474,
+          12.148,
+          20.312,
+          25.946,
+          29.172
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/eighteenth/H05/explain-1.mp3",
+        "seconds": 10.822,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.046
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H05/explain-2.mp3",
+        "seconds": 9.238,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.734
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H05/explain-3.mp3",
+        "seconds": 8.902,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H05/explain-4.mp3",
+        "seconds": 13.702,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 5.078
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:station": [
+        3.69
+      ],
+      "0:newZh": [
+        3.92
+      ],
+      "0:expect": [
+        3.89
+      ],
+      "0:luckyZh": [
+        3.18
+      ],
+      "0:boxZh": [
+        3.78
+      ],
+      "1:shift": [
+        2.02
+      ],
+      "1:switchZh": [
+        2.21
+      ],
+      "1:dropZh": [
+        6.28
+      ]
+    },
+    "captions": {
+      "0:station": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:newZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:expect": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:luckyZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:boxZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:shift": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:switchZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:dropZh": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "H06": {
+    "phases": [
+      "句首的分词交代行动背景",
+      "用语境判断时间和原因",
+      "前面整件事引发结果"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "换到后台。开头说的是搬椅子，放在这句话里有什么作用？",
+        "sentence": "Carrying chairs backstage, Jo bumped into Ben.",
+        "pieces": [
+          "说明乔当时在做什么",
+          "是整句的主语",
+          "说明本在做什么"
+        ],
+        "answer": "说明乔当时在做什么",
+        "hint": "先单独读逗号后面的部分。谁撞到了别人？那个动作已经有主语了吗？",
+        "gloss": "backstage 在后台 · bump into 撞到 · carry 搬"
+      },
+      "2": {
+        "kind": "word",
+        "prompt": "门外有点吵。点出听见响声的人。",
+        "sentence": "Hearing a noise, the guard called Ben.",
+        "selection": {},
+        "answer": "@4",
+        "hint": "不要选被叫来的那个人。主句里是谁主动发出了呼叫？",
+        "gloss": "noise 响声 · guard 保安 · call 呼叫"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "通知说有人在门外等。哪一项完整解释了大家为什么得在外面等？",
+        "sentence": "The doors opened late, leaving us outside for an hour.",
+        "pieces": [
+          "只有门这个物体",
+          "我们自己想在外面待着",
+          "开门晚了这件事"
+        ],
+        "answer": "开门晚了这件事",
+        "hint": "把逗号前面的内容读全，哪一项变化让等待发生了？",
+        "gloss": "open late 开门晚 · leave us outside 让我们留在外面"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/eighteenth/H06/chapter-1.mp3",
+        "seconds": 75.082,
+        "cues": [
+          {
+            "id": "old",
+            "at": 1.35,
+            "caption": "上次在句首看到拍照这项活动，整件事可以做主语。现在，请你留心逗号后面，看看谁出来了。",
+            "lines": [
+              "摄影展 · 意外重逢"
+            ]
+          },
+          {
+            "id": "come",
+            "at": 11.514,
+            "caption": "",
+            "lines": [
+              "Walking into the room, I saw an old friend."
+            ]
+          },
+          {
+            "id": "comeZh",
+            "at": 15.868,
+            "caption": "走进房间时，我看见一位老朋友。先读逗号后面，我看见一位老朋友。这个主句，已经有主语了。",
+            "lines": [
+              "~Walking into the room,~ *I saw an old friend*."
+            ]
+          },
+          {
+            "id": "owner",
+            "at": 26.414,
+            "caption": "那是谁走进房间？还是我。句首的现在分词短语作状语，交代我是在什么情况下看到朋友的。",
+            "lines": [
+              "Walking into the room, *I* saw an old friend."
+            ]
+          },
+          {
+            "id": "full",
+            "at": 35.808,
+            "caption": "我们也可以把这里的时间关系说清楚。",
+            "lines": [
+              "Walking into the room, I saw an old friend."
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 39.982,
+            "caption": "",
+            "lines": [
+              "Walking into the room took courage."
+            ]
+          },
+          {
+            "id": "compareZh",
+            "at": 42.968,
+            "caption": "走进那个房间需要勇气。什么需要勇气？是走进去这件事。所以这里开头的整个短语，就是主语。",
+            "lines": [
+              "*Walking into the room* took courage."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 53.762,
+            "caption": "换到后台。开头说的是搬椅子，放在这句话里有什么作用？",
+            "lines": [
+              "Carrying chairs backstage, Jo bumped into Ben."
+            ]
+          },
+          {
+            "id": "fox",
+            "at": 60.428,
+            "caption": "",
+            "lines": [
+              "Carrying chairs backstage, Jo bumped into Ben."
+            ]
+          },
+          {
+            "id": "foxZh",
+            "at": 64.854,
+            "caption": "乔在后台搬椅子时，撞到了本。后面说的是乔撞到了人，开头的分词短语交代她当时在做什么。",
+            "lines": [
+              "Carrying chairs backstage, *Jo* bumped into Ben."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "背景还是主语",
+            "review": 42.968,
+            "openAt": 53.762,
+            "at": 59.028,
+            "resume": 60.278
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          11.514,
+          15.868,
+          26.414,
+          35.808,
+          39.982,
+          42.968,
+          53.762,
+          60.428,
+          64.854
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H06/chapter-2.mp3",
+        "seconds": 40.664,
+        "cues": [
+          {
+            "id": "feel",
+            "at": 0.75,
+            "caption": "读懂是谁在做，还要想一想这个背景为什么值得一提。朋友刚来，有点迷路。",
+            "lines": [
+              "展馆入口 · 问路"
+            ]
+          },
+          {
+            "id": "know",
+            "at": 8.346,
+            "caption": "",
+            "lines": [
+              "Not knowing the way, Ben asked a guard for help."
+            ]
+          },
+          {
+            "id": "knowZh",
+            "at": 12.22,
+            "caption": "本不认识路，就找保安帮忙。谁不认识路？本。这里，不认识路正好能解释他为什么求助。",
+            "lines": [
+              "*Not knowing the way*, Ben asked a guard for help."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 21.564,
+            "caption": "门外有点吵。点出听见响声的人。",
+            "lines": [
+              "Hearing a noise, the guard called Ben."
+            ]
+          },
+          {
+            "id": "noise",
+            "at": 26.622,
+            "caption": "",
+            "lines": [
+              "Hearing a noise, the guard called Ben."
+            ]
+          },
+          {
+            "id": "noiseZh",
+            "at": 29.68,
+            "caption": "保安听见响声，就叫了本。这回听到声音的是保安。我们先认清人，再按语境读出两件事的联系。",
+            "lines": [
+              "Hearing a noise, the *guard* called Ben."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "确定动作主体",
+            "review": 12.22,
+            "openAt": 21.564,
+            "at": 25.222,
+            "resume": 26.472
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.346,
+          12.22,
+          21.564,
+          26.622,
+          29.68
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H06/chapter-3.mp3",
+        "seconds": 41.096,
+        "cues": [
+          {
+            "id": "result",
+            "at": 0.75,
+            "caption": "再往下读，有一种情况不宜只连到主语。留意逗号后面出现了什么结果。",
+            "lines": [
+              "展馆通告 · 临时闭馆"
+            ]
+          },
+          {
+            "id": "flood",
+            "at": 7.794,
+            "caption": "",
+            "lines": [
+              "A pipe burst, flooding the hall."
+            ]
+          },
+          {
+            "id": "floodZh",
+            "at": 11.092,
+            "caption": "一根水管爆了，结果大厅进了水。这里，造成大厅进水的，是水管爆裂这件事。",
+            "lines": [
+              "*A pipe burst*, flooding the hall."
+            ]
+          },
+          {
+            "id": "check3",
+            "at": 21.05,
+            "caption": "通知说有人在门外等。哪一项完整解释了大家为什么得在外面等？",
+            "lines": [
+              "The doors opened late, leaving us outside for an hour."
+            ]
+          },
+          {
+            "id": "late",
+            "at": 28.364,
+            "caption": "",
+            "lines": [
+              "The doors opened late, leaving us outside for an hour."
+            ]
+          },
+          {
+            "id": "lateZh",
+            "at": 32.238,
+            "caption": "开门晚了，害我们在外面等了一个小时。要解释这个结果，得保留前面整件事。",
+            "lines": [
+              "*The doors opened late*, leaving us outside for an hour."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "选出原因范围",
+            "review": 11.092,
+            "openAt": 21.05,
+            "at": 26.964,
+            "resume": 28.214
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.794,
+          11.092,
+          21.05,
+          28.364,
+          32.238
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/eighteenth/H06/explain-1.mp3",
+        "seconds": 11.374,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.806
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H06/explain-2.mp3",
+        "seconds": 8.974,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H06/explain-3.mp3",
+        "seconds": 10.006,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H06/explain-4.mp3",
+        "seconds": 10.894,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.878
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H06/explain-5.mp3",
+        "seconds": 11.926,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.838
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:old": [
+        5.18
+      ],
+      "0:comeZh": [
+        3.26
+      ],
+      "0:owner": [
+        2.96
+      ],
+      "0:compareZh": [
+        4.53
+      ],
+      "0:foxZh": [
+        3.63
+      ],
+      "1:knowZh": [
+        4.24
+      ],
+      "1:noiseZh": [
+        5.52
+      ],
+      "2:floodZh": [
+        3.9
+      ],
+      "2:lateZh": [
+        3.99
+      ]
+    },
+    "captions": {
+      "0:old": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:comeZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:owner": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:compareZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:foxZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:knowZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:noiseZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:floodZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:lateZh": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "H07": {
+    "phases": [
+      "过去分词描写主句的谁",
+      "结合语境还原时间与条件",
+      "主动动作与受到的影响"
+    ],
+    "checks": {
+      "1": {
+        "kind": "word",
+        "prompt": "舞台上的表演刚刚结束。点出受到掌声鼓励的人。",
+        "sentence": "Encouraged by the applause, the dancers returned to the stage.",
+        "selection": {},
+        "answer": "@5",
+        "hint": "掌声给了谁鼓励？看看主句里是谁回到了台上。",
+        "gloss": "encourage 鼓励 · applause 掌声 · stage 舞台"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "包装上写着这句话。它在教你怎么保存，哪种理解最合适？",
+        "sentence": "Stored in a cool place, the film will last longer.",
+        "pieces": [
+          "胶卷已存放了很久",
+          "如果放在阴凉处，胶卷能保存更久",
+          "胶卷让房间变凉了"
+        ],
+        "answer": "如果放在阴凉处，胶卷能保存更久",
+        "hint": "先看什么东西需要保存。再看说明书是在讲已经发生的事，还是适当的做法。",
+        "gloss": "store 存放 · film 胶卷 · last 持续"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "现在要表达被主持人叫到台上。怎么填，才能让米娅成为被叫的人？",
+        "sentence": "___ onto the stage by the host, Mia stepped forward.",
+        "pieces": [
+          "Calling",
+          "Called"
+        ],
+        "answer": "Called",
+        "hint": "看主持人和米娅的分工。是她在叫别人，还是别人叫她？",
+        "gloss": "call 叫 · host 主持人 · step forward 走上前"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/eighteenth/H07/chapter-1.mp3",
+        "seconds": 59.626,
+        "cues": [
+          {
+            "id": "invite",
+            "at": 1.35,
+            "caption": "摄影展的开幕式上，乔先收到邀请，后来上台讲话。我们把这两件事放在一起听。",
+            "lines": [
+              "开幕式 · 嘉宾发言"
+            ]
+          },
+          {
+            "id": "line",
+            "at": 10.626,
+            "caption": "",
+            "lines": [
+              "Invited by the host, Jo gave a short speech."
+            ]
+          },
+          {
+            "id": "lineZh",
+            "at": 13.924,
+            "caption": "乔应主持人的邀请，作了简短发言。主句说乔作了发言。回到前面，主持人邀请的是谁？也是乔。",
+            "lines": [
+              "Invited by the host, *Jo* gave a short speech."
+            ]
+          },
+          {
+            "id": "same",
+            "at": 25.378,
+            "caption": "句首的过去分词短语作状语。它描述的是主句的主语。这里乔先接受别人的邀请，又自己上台说话。",
+            "lines": [
+              "*Invited by the host*, Jo gave a short speech."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 35.616,
+            "caption": "舞台上的表演刚刚结束。点出受到掌声鼓励的人。",
+            "lines": [
+              "Encouraged by the applause, the dancers returned to the stage."
+            ]
+          },
+          {
+            "id": "stage",
+            "at": 41.802,
+            "caption": "",
+            "lines": [
+              "Encouraged by the applause, the dancers returned to the stage."
+            ]
+          },
+          {
+            "id": "stageZh",
+            "at": 47.02,
+            "caption": "受到掌声的鼓励，舞者又回到了台上。舞者承受前面的影响，又发出后面的动作。这次从情境里，还能读出他们回来的原因。",
+            "lines": [
+              "*Encouraged by the applause*, the dancers returned to the stage."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "判断对象",
+            "review": 13.924,
+            "openAt": 35.616,
+            "at": 40.402,
+            "resume": 41.652
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          10.626,
+          13.924,
+          25.378,
+          35.616,
+          41.802,
+          47.02
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H07/chapter-2.mp3",
+        "seconds": 59.578,
+        "cues": [
+          {
+            "id": "after",
+            "at": 0.75,
+            "caption": "再听一句采访报道。记者把提问和回答放在了一起。",
+            "lines": [
+              "演出之后 · 采访"
+            ]
+          },
+          {
+            "id": "ask",
+            "at": 6.426,
+            "caption": "",
+            "lines": [
+              "Asked about the show, Mia smiled."
+            ]
+          },
+          {
+            "id": "askZh",
+            "at": 9.34,
+            "caption": "被问到这场演出时，米娅笑了。最稳妥的是说被问到时。她笑的原因可能有很多，单凭这句还说不准。",
+            "lines": [
+              "*Asked about the show*, Mia smiled."
+            ]
+          },
+          {
+            "id": "dry",
+            "at": 21.324,
+            "caption": "现在换成服装上的保养说明。",
+            "lines": [
+              "演出服 · 洗护说明"
+            ]
+          },
+          {
+            "id": "hand",
+            "at": 25.08,
+            "caption": "",
+            "lines": [
+              "Washed by hand, this shirt will last longer."
+            ]
+          },
+          {
+            "id": "handZh",
+            "at": 28.618,
+            "caption": "这件衬衫如果用手洗，会穿得更久。说明书在讲保养的条件，并没有报告已经洗过。",
+            "lines": [
+              "*Washed by hand*, this shirt will last longer."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 37.446,
+            "caption": "包装上写着这句话。它在教你怎么保存，哪种理解最合适？",
+            "lines": [
+              "Stored in a cool place, the film will last longer."
+            ]
+          },
+          {
+            "id": "film",
+            "at": 44.112,
+            "caption": "",
+            "lines": [
+              "Stored in a cool place, the film will last longer."
+            ]
+          },
+          {
+            "id": "filmZh",
+            "at": 49.09,
+            "caption": "如果放在阴凉处，胶卷能保存得更久。这里胶卷是被存放的东西。前面的条件和后面的效果要连起来读。",
+            "lines": [
+              "*Stored in a cool place*, the film will last longer."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "还原关系",
+            "review": 28.618,
+            "openAt": 37.446,
+            "at": 42.712,
+            "resume": 43.962
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.426,
+          9.34,
+          21.324,
+          25.08,
+          28.618,
+          37.446,
+          44.112,
+          49.09
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H07/chapter-3.mp3",
+        "seconds": 43.696,
+        "cues": [
+          {
+            "id": "last",
+            "at": 0.75,
+            "caption": "最后听两句容易混的。都是米娅走到台前，先看是谁在挥手。",
+            "lines": [
+              "上台的两种情形"
+            ]
+          },
+          {
+            "id": "wave",
+            "at": 7.626,
+            "caption": "",
+            "lines": [
+              "Waving to the crowd, Mia stepped forward."
+            ]
+          },
+          {
+            "id": "waveZh",
+            "at": 11.02,
+            "caption": "米娅向观众挥着手走上前。挥手是她自己做的，句首用现在分词。",
+            "lines": [
+              "*Waving to the crowd*, Mia stepped forward."
+            ]
+          },
+          {
+            "id": "check3",
+            "at": 20.146,
+            "caption": "现在要表达被主持人叫到台上。怎么填，才能让米娅成为被叫的人？",
+            "lines": [
+              "___ onto the stage by the host, Mia stepped forward."
+            ]
+          },
+          {
+            "id": "called",
+            "at": 28.732,
+            "caption": "",
+            "lines": [
+              "Called onto the stage by the host, Mia stepped forward."
+            ]
+          },
+          {
+            "id": "calledZh",
+            "at": 33.158,
+            "caption": "主持人叫米娅上台，她就走上前去。对象找对了，再去看主动还是被动，最后才决定两件事怎么连。",
+            "lines": [
+              "*Called onto the stage by the host*, Mia stepped forward."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "表达动作方向",
+            "review": 11.02,
+            "openAt": 20.146,
+            "at": 27.332,
+            "resume": 28.582
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.626,
+          11.02,
+          20.146,
+          28.732,
+          33.158
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/eighteenth/H07/explain-1.mp3",
+        "seconds": 11.062,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.598
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H07/explain-2.mp3",
+        "seconds": 12.19,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.566
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H07/explain-3.mp3",
+        "seconds": 10.75,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.326
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H07/explain-4.mp3",
+        "seconds": 11.926,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.118
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H07/explain-5.mp3",
+        "seconds": 11.95,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.046
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:invite": [
+        5.29
+      ],
+      "0:lineZh": [
+        6.31
+      ],
+      "0:same": [
+        4.98
+      ],
+      "0:stageZh": [
+        7.68
+      ],
+      "1:askZh": [
+        6.41
+      ],
+      "1:handZh": [
+        3.6
+      ],
+      "1:filmZh": [
+        3.59
+      ],
+      "2:calledZh": [
+        3.41
+      ]
+    },
+    "captions": {
+      "0:invite": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:lineZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:same": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:stageZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:askZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:handZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:filmZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:calledZh": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "H08": {
+    "phases": [
+      "分词前面自带主语",
+      "过去分词也可以有自己的主语"
+    ],
+    "checks": {
+      "1": {
+        "kind": "word",
+        "prompt": "队员在什么情况下能去户外训练？找出允许训练的条件，点出分词自己的主语。",
+        "sentence": "Weather permitting, the players will train outside.",
+        "selection": {},
+        "answer": "@0",
+        "hint": "队员是参加训练的人。看一看句首，说的是哪一项条件允许。",
+        "gloss": "permit 允许 · train 训练 · outside 户外"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "把这条现场记录读成两句，哪组保留了原来的关系？",
+        "sentence": "The gates locked, the guards went home.",
+        "pieces": [
+          "The guards went home. Then the gates were locked.",
+          "The gates were locked. The guards went home."
+        ],
+        "answer": "The gates were locked. The guards went home.",
+        "hint": "守卫回家的时候，门已经锁上了，还是要等他们走后才锁？",
+        "gloss": "gate 大门 · guard 守卫 · lock 锁上"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/eighteenth/H08/chapter-1.mp3",
+        "seconds": 72.658,
+        "cues": [
+          {
+            "id": "sky",
+            "at": 1.35,
+            "caption": "前面几句，句首动作都能找到主句里的那个人。现在，表演结束，大家走出场馆。",
+            "lines": [
+              "演出结束 · 日落"
+            ]
+          },
+          {
+            "id": "sun",
+            "at": 11.658,
+            "caption": "",
+            "lines": [
+              "The sun setting, we headed home."
+            ]
+          },
+          {
+            "id": "sunZh",
+            "at": 14.884,
+            "caption": "太阳渐渐落山，我们往家走。谁在落下？太阳。谁往家走？我们。这里必须给两个动作分别找主语。",
+            "lines": [
+              "*The sun* setting, we headed home."
+            ]
+          },
+          {
+            "id": "term",
+            "at": 26.582,
+            "caption": "分词前面自己带着一个主语，和主句的主语不同。这一小段一起交代背景，语法里叫独立主格。",
+            "lines": [
+              "*The sun setting*, we headed home."
+            ]
+          },
+          {
+            "id": "read",
+            "at": 37.3,
+            "caption": "",
+            "lines": [
+              "The sun was setting. We headed home."
+            ]
+          },
+          {
+            "id": "readZh",
+            "at": 40.358,
+            "caption": "把它读成两句话也行。太阳正在落山，我们动身回家。放回原句，落山仍是当时的背景。",
+            "lines": [
+              "The sun was setting.",
+              "We headed home."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 51.026,
+            "caption": "队员在什么情况下能去户外训练？找出允许训练的条件，点出分词自己的主语。",
+            "lines": [
+              "Weather permitting, the players will train outside."
+            ]
+          },
+          {
+            "id": "coach",
+            "at": 59.372,
+            "caption": "",
+            "lines": [
+              "Weather permitting, the players will train outside."
+            ]
+          },
+          {
+            "id": "coachZh",
+            "at": 62.91,
+            "caption": "天气允许的话，队员们会在户外训练。句首有自己的主语，天气。主句说的才是队员们。",
+            "lines": [
+              "Weather permitting, *the players* will train outside."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "分词的主语",
+            "review": 14.884,
+            "openAt": 51.026,
+            "at": 57.972,
+            "resume": 59.222
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          11.658,
+          14.884,
+          26.582,
+          37.3,
+          40.358,
+          51.026,
+          59.372,
+          62.91
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H08/chapter-2.mp3",
+        "seconds": 42.608,
+        "cues": [
+          {
+            "id": "box",
+            "at": 0.75,
+            "caption": "如果是东西被收好了，也可以这样交代。看看收好的是什么，走的又是谁。",
+            "lines": [
+              "收工 · 离开现场"
+            ]
+          },
+          {
+            "id": "packed",
+            "at": 8.418,
+            "caption": "",
+            "lines": [
+              "Our bags packed, we left the hotel."
+            ]
+          },
+          {
+            "id": "packedZh",
+            "at": 11.644,
+            "caption": "行李收拾妥当，我们就离开了酒店。过去分词说的是行李已经收好。主句说的是人离开酒店。",
+            "lines": [
+              "*Our bags packed*, we left the hotel."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 22.29,
+            "caption": "把这条现场记录读成两句，哪组保留了原来的关系？",
+            "lines": [
+              "The gates locked, the guards went home."
+            ]
+          },
+          {
+            "id": "gate",
+            "at": 28.404,
+            "caption": "",
+            "lines": [
+              "The gates were locked. The guards went home."
+            ]
+          },
+          {
+            "id": "gateZh",
+            "at": 31.462,
+            "caption": "大门锁好了。守卫们回家了。分开读是为了看清关系。原句没有明说谁锁的门，也不用替作者添上去。",
+            "lines": [
+              "The gates were locked.",
+              "The guards went home."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "展开两层",
+            "review": 11.644,
+            "openAt": 22.29,
+            "at": 27.004,
+            "resume": 28.254
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.418,
+          11.644,
+          22.29,
+          28.404,
+          31.462
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/eighteenth/H08/explain-1.mp3",
+        "seconds": 11.782,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.046
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H08/explain-2.mp3",
+        "seconds": 10.51,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.326
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H08/explain-3.mp3",
+        "seconds": 10.582,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H08/explain-4.mp3",
+        "seconds": 11.062,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.638
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:sky": [
+        5.73
+      ],
+      "0:sunZh": [
+        4.58
+      ],
+      "0:term": [
+        4.65
+      ],
+      "0:readZh": [
+        6.37
+      ],
+      "0:check1": [
+        3.02
+      ],
+      "0:coachZh": [
+        3.75
+      ],
+      "1:packedZh": [
+        3.41
+      ],
+      "1:gateZh": [
+        5.62
+      ]
+    },
+    "captions": {
+      "0:sky": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:sunZh": [
+        [
+          1,
+          3
+        ]
+      ],
+      "0:term": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:readZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:check1": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:coachZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:packedZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:gateZh": [
+        [
+          1,
+          3
+        ]
+      ]
+    }
+  },
+  "H09": {
+    "phases": [
+      "对象和它的状态",
+      "同时看清两个对象",
+      "动作、位置和完成的状态"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "隔壁同事也下班了。对照门和灯，选出符合她这句话的房间。",
+        "sentence": "I left with the door open and the light off.",
+        "pieces": [
+          "A",
+          "B",
+          "C"
+        ],
+        "answer": "C",
+        "hint": "分两步检查。先排除门关着的房间，再确认灯是否亮着。",
+        "gloss": "door 门 · light 灯 · on 亮着 · off 关着"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "包已经装好，人正等出租车。补完整句话。",
+        "sentence": "With her bag ___, Jo waited for a taxi.",
+        "pieces": [
+          "packed",
+          "packing"
+        ],
+        "answer": "packed",
+        "hint": "装行李的人是乔，包本身处在什么状态呢？",
+        "gloss": "pack 收拾行李 · wait 等候 · taxi 出租车"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/eighteenth/H09/chapter-1.mp3",
+        "seconds": 36.188,
+        "cues": [
+          {
+            "id": "light",
+            "at": 1.35,
+            "caption": "夜里，值班室里还有人工作。请先看看门的状态。",
+            "lines": [
+              "值班室 · 夜班"
+            ]
+          },
+          {
+            "id": "one",
+            "at": 7.394,
+            "caption": "",
+            "lines": [
+              "Ben worked with the door closed."
+            ]
+          },
+          {
+            "id": "oneZh",
+            "at": 9.732,
+            "caption": "本关着门工作。先读出本在工作。接下来有两部分，门，是我们要看的对象。关着，说的是门的状态。",
+            "lines": [
+              "Ben worked with *the door closed*."
+            ]
+          },
+          {
+            "id": "two",
+            "at": 20.546,
+            "caption": "",
+            "lines": [
+              "Ben worked with the door open."
+            ]
+          },
+          {
+            "id": "twoZh",
+            "at": 22.884,
+            "caption": "现在，本开着门工作。工作的人没换，门的状态换了。介词后带一个对象，再补充它的状态，就是这里的复合结构。",
+            "lines": [
+              "Ben worked with the door *open*."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          7.394,
+          9.732,
+          20.546,
+          22.884
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H09/chapter-2.mp3",
+        "seconds": 39.562,
+        "cues": [
+          {
+            "id": "dark",
+            "at": 0.75,
+            "caption": "下班了。走之前要检查两件事，门和灯。",
+            "lines": [
+              "值班室 · 离开前"
+            ]
+          },
+          {
+            "id": "demo",
+            "at": 6.186,
+            "caption": "",
+            "lines": [
+              "I left with the door closed and the light on."
+            ]
+          },
+          {
+            "id": "demoZh",
+            "at": 9.652,
+            "caption": "我离开时门关着，灯还亮着。前面一组说门，后面一组说灯。读完一组再看下一组，就不容易串在一起。",
+            "lines": [
+              "I left with ~the door closed~ and *the light on*."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 21.206,
+            "caption": "隔壁同事也下班了。对照门和灯，选出符合她这句话的房间。",
+            "lines": [
+              "I left with the door open and the light off."
+            ]
+          },
+          {
+            "id": "other",
+            "at": 28.52,
+            "caption": "",
+            "lines": [
+              "I left with the door open and the light off."
+            ]
+          },
+          {
+            "id": "otherZh",
+            "at": 31.914,
+            "caption": "我走时门开着，灯关了。两处都符合的，才是她离开时的样子。",
+            "lines": [
+              "I left with *the door open and the light off*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "对照房间",
+            "review": 9.652,
+            "openAt": 21.206,
+            "at": 27.12,
+            "resume": 28.37
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.186,
+          9.652,
+          21.206,
+          28.52,
+          31.914
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H09/chapter-3.mp3",
+        "seconds": 56.612,
+        "cues": [
+          {
+            "id": "walk",
+            "at": 0.75,
+            "caption": "除了状态，我们也能补上一幅正在发生的画面。",
+            "lines": [
+              "下班路上"
+            ]
+          },
+          {
+            "id": "music",
+            "at": 6.018,
+            "caption": "",
+            "lines": [
+              "Jo walked home with music playing in her headphones."
+            ]
+          },
+          {
+            "id": "musicZh",
+            "at": 9.724,
+            "caption": "乔戴着耳机，听着音乐走回家。走路的是乔，在播放的是音乐。音乐后面跟现在分词，补充同时发生的事情。",
+            "lines": [
+              "Jo walked home with *music playing in her headphones*."
+            ]
+          },
+          {
+            "id": "bag",
+            "at": 21.662,
+            "caption": "",
+            "lines": [
+              "Jo stood there with a bag on her shoulder."
+            ]
+          },
+          {
+            "id": "bagZh",
+            "at": 24.888,
+            "caption": "乔站在那儿，肩上背着个包。包在肩上，这回跟在对象后面的，是一段表示位置的短语。",
+            "lines": [
+              "Jo stood there with *a bag on her shoulder*."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 34.584,
+            "caption": "包已经装好，人正等出租车。补完整句话。",
+            "lines": [
+              "With her bag ___, Jo waited for a taxi."
+            ]
+          },
+          {
+            "id": "taxi",
+            "at": 40.938,
+            "caption": "",
+            "lines": [
+              "With her bag packed, Jo waited for a taxi."
+            ]
+          },
+          {
+            "id": "taxiZh",
+            "at": 44.644,
+            "caption": "包收拾好了，乔等着出租车。过去分词说明包已经装好。即使整组放到开头，也先看紧挨在介词后面的对象。",
+            "lines": [
+              "With *her bag packed*, Jo waited for a taxi."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "状态属于谁",
+            "review": 9.724,
+            "openAt": 34.584,
+            "at": 39.538,
+            "resume": 40.788
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.018,
+          9.724,
+          21.662,
+          24.888,
+          34.584,
+          40.938,
+          44.644
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/eighteenth/H09/explain-1.mp3",
+        "seconds": 9.214,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H09/explain-2.mp3",
+        "seconds": 8.494,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H09/explain-3.mp3",
+        "seconds": 10.102,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.638
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H09/explain-4.mp3",
+        "seconds": 11.614,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.566
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:oneZh": [
+        3.13
+      ],
+      "0:twoZh": [
+        6.01
+      ],
+      "1:demoZh": [
+        6.49
+      ],
+      "2:musicZh": [
+        6.49
+      ],
+      "2:bagZh": [
+        3.03
+      ],
+      "2:taxiZh": [
+        5.54
+      ]
+    },
+    "captions": {
+      "0:oneZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:twoZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:demoZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:musicZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:bagZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:taxiZh": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "H10": {
+    "phases": [
+      "检查句首动作的主语",
+      "保留主句，把背景说完整",
+      "独立结构和说话人的评注"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "作者想说，走回家时我看见了一座塔。哪一版让走路的人也做了主句主语？",
+        "sentence": "Walking home, the tower came into view.",
+        "pieces": [
+          "Walking home, the tower looked tall.",
+          "Walking home, I saw the tower.",
+          "Walking home, I passed the station."
+        ],
+        "answer": "Walking home, I saw the tower.",
+        "hint": "先问自己，是谁在走路？再核对有没有保留看见塔这件事。",
+        "gloss": "tower 塔 · come into view 进入视野"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "我在车站等车，天开始下雨了。保留下雨这个主句，选合适的开头。",
+        "sentence": "___, it started to rain.",
+        "pieces": [
+          "Waiting at the station",
+          "While I was waiting at the station"
+        ],
+        "answer": "While I was waiting at the station",
+        "hint": "主句是在说天气，不是说谁在等。怎么让开头明确出现等车的人？",
+        "gloss": "station 车站 · rain 下雨"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "编辑想核对这个开头。应当把它理解成谁的哪种行为？",
+        "sentence": "Strictly speaking, the forecast was wrong.",
+        "pieces": [
+          "预报员当时在讲话",
+          "说话人在限定判断",
+          "提醒读者要严肃发言"
+        ],
+        "answer": "说话人在限定判断",
+        "hint": "严格说来，是在说某人当时的动作，还是在限定作者的判断？",
+        "gloss": "strictly 严格地 · forecast 预报"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/eighteenth/H10/chapter-1.mp3",
+        "seconds": 71.8,
+        "cues": [
+          {
+            "id": "notice",
+            "at": 1.35,
+            "caption": "我在读通知，注意到了上面的日期。草稿写成这样。先别学着用，我们来给它挑个毛病。",
+            "lines": [
+              "作者想说 · 我读通知时注意到了日期"
+            ]
+          },
+          {
+            "id": "draft",
+            "at": 9.738,
+            "caption": "",
+            "lines": [
+              "Reading the notice, the date caught my eye.::待修改"
+            ]
+          },
+          {
+            "id": "draftZh",
+            "at": 12.724,
+            "caption": "按原意，是我读通知，日期引起了我的注意。可按平常的读法，句首分词会往后找主句的主语。这里找到的却是日期。",
+            "lines": [
+              "Reading the notice, *the date* caught my eye.::待修改"
+            ]
+          },
+          {
+            "id": "odd",
+            "at": 25.12,
+            "caption": "日期能读通知吗？读的人明明是我，可主语的位置上没有我。这就叫悬垂修饰。",
+            "lines": [
+              "Reading the notice, the date caught my eye.::待修改"
+            ]
+          },
+          {
+            "id": "fix",
+            "at": 34.816,
+            "caption": "可以让真正读通知的人来做主语。",
+            "lines": [
+              "原意 · 我读通知时注意到了日期"
+            ]
+          },
+          {
+            "id": "right",
+            "at": 38.404,
+            "caption": "",
+            "lines": [
+              "Reading the notice, I noticed the date."
+            ]
+          },
+          {
+            "id": "rightZh",
+            "at": 41.222,
+            "caption": "读通知时，我注意到了日期。现在，我既读了通知，也注意到了日期。句子就顺了。",
+            "lines": [
+              "Reading the notice, *I* noticed the date."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 50.238,
+            "caption": "作者想说，走回家时我看见了一座塔。哪一版让走路的人也做了主句主语？",
+            "lines": [
+              "Walking home, the tower came into view."
+            ]
+          },
+          {
+            "id": "path",
+            "at": 60.336,
+            "caption": "",
+            "lines": [
+              "Walking home, I saw the tower."
+            ]
+          },
+          {
+            "id": "pathZh",
+            "at": 63.322,
+            "caption": "走回家时，我看见了那座塔。保留原来的意思，让我在主语的位置上出现。",
+            "lines": [
+              "Walking home, *I* saw the tower."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "修订草稿",
+            "review": 41.222,
+            "openAt": 50.238,
+            "at": 58.936,
+            "resume": 60.186
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.738,
+          12.724,
+          25.12,
+          34.816,
+          38.404,
+          41.222,
+          50.238,
+          60.336,
+          63.322
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H10/chapter-2.mp3",
+        "seconds": 45.128,
+        "cues": [
+          {
+            "id": "second",
+            "at": 0.75,
+            "caption": "也有另一种改法。假如我们很想保留日期引起我注意这个说法，可以让前面的背景有自己的主语和谓语。",
+            "lines": [
+              "Reading the notice, the date caught my eye.::待修改"
+            ]
+          },
+          {
+            "id": "while",
+            "at": 10.338,
+            "caption": "",
+            "lines": [
+              "While I was reading the notice, the date caught my eye."
+            ]
+          },
+          {
+            "id": "whileZh",
+            "at": 13.972,
+            "caption": "我读通知的时候，日期引起了我的注意。前面有了完整的时间从句，读的人已经说清楚了。",
+            "lines": [
+              "*While I was reading the notice*, the date caught my eye."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 22.87,
+            "caption": "我在车站等车，天开始下雨了。保留下雨这个主句，选合适的开头。",
+            "lines": [
+              "___, it started to rain."
+            ]
+          },
+          {
+            "id": "rain",
+            "at": 30.496,
+            "caption": "",
+            "lines": [
+              "While I was waiting at the station, it started to rain."
+            ]
+          },
+          {
+            "id": "rainZh",
+            "at": 34.922,
+            "caption": "我在车站等车时，天开始下雨了。前半句说明我在等，后半句说天气，两个主语各自清楚。",
+            "lines": [
+              "*While I was waiting at the station*, it started to rain."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "选择修订方法",
+            "review": 13.972,
+            "openAt": 22.87,
+            "at": 29.096,
+            "resume": 30.346
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          10.338,
+          13.972,
+          22.87,
+          30.496,
+          34.922
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H10/chapter-3.mp3",
+        "seconds": 56.638,
+        "cues": [
+          {
+            "id": "safe",
+            "at": 0.75,
+            "caption": "最后当一回编辑。有两种开头，看上去和主句主语对不上，其实不用改。",
+            "lines": [
+              "校对 · 先看有没有自己的主语"
+            ]
+          },
+          {
+            "id": "night",
+            "at": 8.034,
+            "caption": "",
+            "lines": [
+              "The sun setting, we headed home."
+            ]
+          },
+          {
+            "id": "nightZh",
+            "at": 11.26,
+            "caption": "太阳落山时，我们往家走。落山的动作前面已经写着太阳。这是有自己主语的独立结构。",
+            "lines": [
+              "*The sun setting*, we headed home."
+            ]
+          },
+          {
+            "id": "speaking",
+            "at": 21.228,
+            "caption": "",
+            "lines": [
+              "Generally speaking, the trains are reliable."
+            ]
+          },
+          {
+            "id": "speakingZh",
+            "at": 24.382,
+            "caption": "一般来说，这些列车挺可靠。开头这组词是说话人在评述整句话，相当于一般来说。它不要求列车真的开口讲话。",
+            "lines": [
+              "*Generally speaking*, the trains are reliable."
+            ]
+          },
+          {
+            "id": "check3",
+            "at": 36.09,
+            "caption": "编辑想核对这个开头。应当把它理解成谁的哪种行为？",
+            "lines": [
+              "Strictly speaking, the forecast was wrong."
+            ]
+          },
+          {
+            "id": "forecast",
+            "at": 42.204,
+            "caption": "",
+            "lines": [
+              "Strictly speaking, the forecast was wrong."
+            ]
+          },
+          {
+            "id": "forecastZh",
+            "at": 45.43,
+            "caption": "严格说来，预报错了。这个开头说明作者怎样评价整句话。先确定它的作用，再决定有没有人放错了位置。",
+            "lines": [
+              "*Strictly speaking*, the forecast was wrong."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "决定要不要改",
+            "review": 24.382,
+            "openAt": 36.09,
+            "at": 40.804,
+            "resume": 42.054
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.034,
+          11.26,
+          21.228,
+          24.382,
+          36.09,
+          42.204,
+          45.43
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/eighteenth/H10/explain-1.mp3",
+        "seconds": 13.702,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.734
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H10/explain-2.mp3",
+        "seconds": 9.55,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H10/explain-3.mp3",
+        "seconds": 10.966,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.638
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H10/explain-4.mp3",
+        "seconds": 10.99,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/H10/explain-5.mp3",
+        "seconds": 11.782,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.398
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:notice": [
+        3.03
+      ],
+      "0:draftZh": [
+        4.33
+      ],
+      "0:rightZh": [
+        2.53
+      ],
+      "1:second": [
+        1.71
+      ],
+      "1:whileZh": [
+        3.37
+      ],
+      "1:rainZh": [
+        3.33
+      ],
+      "2:nightZh": [
+        6.25
+      ],
+      "2:speakingZh": [
+        2.8,
+        7.88
+      ],
+      "2:forecastZh": [
+        5.69
+      ]
+    },
+    "captions": {
+      "0:notice": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:draftZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:rightZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:second": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:whileZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:rainZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:nightZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:speakingZh": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "2:forecastZh": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "J10": {
+    "phases": [
+      "主语相同时的省略",
+      "过去分词前补回被动",
+      "固定表达里省略的主语"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "工具说明书没有明写使用者。哪一种开头保留了原来的操作人和操作时间？",
+        "sentence": "When using this tool, keep both hands dry.",
+        "pieces": [
+          "When someone else is using this tool",
+          "When you are using this tool",
+          "When you have finished using this tool"
+        ],
+        "answer": "When you are using this tool",
+        "hint": "后面的指令是说给读者听的。谁在使用工具？",
+        "gloss": "tool 工具 · keep dry 保持干燥"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "这回说的是几块电池。如果使用不当，可能过热。哪组词能补回去？",
+        "sentence": "If ___ used incorrectly, these batteries may overheat.",
+        "pieces": [
+          "they are",
+          "it is",
+          "you are"
+        ],
+        "answer": "they are",
+        "hint": "后面提到复数的电池。它们是被使用的一方。",
+        "gloss": "battery 电池 · incorrectly 不正确地 · overheat 过热"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/eighteenth/J10/chapter-1.mp3",
+        "seconds": 70.886,
+        "cues": [
+          {
+            "id": "lab",
+            "at": 1.35,
+            "caption": "进实验室前，老师给了一个提醒。先听完整的说法，留意前后说的都是谁。",
+            "lines": [
+              "实验室 · 使用机器"
+            ]
+          },
+          {
+            "id": "full",
+            "at": 9.114,
+            "caption": "",
+            "lines": [
+              "While you are using the machine, you must wear gloves."
+            ]
+          },
+          {
+            "id": "fullZh",
+            "at": 12.892,
+            "caption": "使用机器时，你必须戴手套。前面是你在用机器，后面是你要戴手套。两边的主语相同。",
+            "lines": [
+              "While you are using the machine, *you* must wear gloves."
+            ]
+          },
+          {
+            "id": "trim",
+            "at": 22.736,
+            "caption": "在这个时间从句里，主语和后面构成进行时的助动词可以一起省去。你看，划掉这两个词，前后仍然接得上。",
+            "lines": [
+              "While you are using the machine, you must wear gloves."
+            ]
+          },
+          {
+            "id": "short",
+            "at": 33.512,
+            "caption": "",
+            "lines": [
+              "While using the machine, you must wear gloves."
+            ]
+          },
+          {
+            "id": "shortZh",
+            "at": 36.666,
+            "caption": "使用机器时，你必须戴手套。时间关系还在，主句也说清楚了操作的人。省掉的部分，我们能从下文补回来。",
+            "lines": [
+              "*While using the machine*, you must wear gloves."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 48.034,
+            "caption": "工具说明书没有明写使用者。哪一种开头保留了原来的操作人和操作时间？",
+            "lines": [
+              "When using this tool, keep both hands dry."
+            ]
+          },
+          {
+            "id": "manual",
+            "at": 56.692,
+            "caption": "",
+            "lines": [
+              "When using this tool, keep both hands dry."
+            ]
+          },
+          {
+            "id": "manualZh",
+            "at": 60.158,
+            "caption": "使用这件工具时，双手要保持干燥。发出指令时，主句的你常常不写。真正的使用者还是你。",
+            "lines": [
+              "When using this tool, keep both hands dry."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "还原指令",
+            "review": 36.666,
+            "openAt": 48.034,
+            "at": 55.292,
+            "resume": 56.542
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.114,
+          12.892,
+          22.736,
+          33.512,
+          36.666,
+          48.034,
+          56.692,
+          60.158
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/J10/chapter-2.mp3",
+        "seconds": 40.258,
+        "cues": [
+          {
+            "id": "wash",
+            "at": 0.75,
+            "caption": "再看一张标签，主句的主语这次是衣服。",
+            "lines": [
+              "洗护标签 · 注意缩水"
+            ]
+          },
+          {
+            "id": "label",
+            "at": 5.226,
+            "caption": "",
+            "lines": [
+              "If washed in hot water, this shirt may shrink."
+            ]
+          },
+          {
+            "id": "labelZh",
+            "at": 8.764,
+            "caption": "如果用热水洗，这件衬衫可能会缩水。衣服是被洗的对象。补回指衬衫的代词，还要带上构成被动的助动词。",
+            "lines": [
+              "If washed in hot water, this shirt may shrink."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 20.45,
+            "caption": "这回说的是几块电池。如果使用不当，可能过热。哪组词能补回去？",
+            "lines": [
+              "If ___ used incorrectly, these batteries may overheat."
+            ]
+          },
+          {
+            "id": "cells",
+            "at": 28.148,
+            "caption": "",
+            "lines": [
+              "If they are used incorrectly, these batteries may overheat."
+            ]
+          },
+          {
+            "id": "cellsZh",
+            "at": 31.614,
+            "caption": "如果使用不当，这些电池可能过热。补回的是指电池的复数代词和对应的助动词。",
+            "lines": [
+              "If *they are* used incorrectly, these batteries may overheat."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "保留方向",
+            "review": 8.764,
+            "openAt": 20.45,
+            "at": 26.748,
+            "resume": 27.998
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.226,
+          8.764,
+          20.45,
+          28.148,
+          31.614
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/J10/chapter-3.mp3",
+        "seconds": 31.714,
+        "cues": [
+          {
+            "id": "need",
+            "at": 0.75,
+            "caption": "还有个短短的提醒。它不能直接照搬前面的主语。",
+            "lines": [
+              "技术支持"
+            ]
+          },
+          {
+            "id": "help",
+            "at": 5.946,
+            "caption": "",
+            "lines": [
+              "If necessary, call the office."
+            ]
+          },
+          {
+            "id": "helpZh",
+            "at": 8.62,
+            "caption": "如有必要，给办公室打电话。必要的是打电话这件事，并不是你这个人有必要。这个常见表达通常这样补。",
+            "lines": [
+              "If necessary, call the office."
+            ]
+          },
+          {
+            "id": "limit",
+            "at": 19.786,
+            "caption": "还原时要找到依据。有连接词、意思对得上，再试着补全。有些开头只是分词交代背景，不必硬说原句一定删了几个词。",
+            "lines": [
+              "While using … ",
+              "If necessary, …"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          5.946,
+          8.62,
+          19.786
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/eighteenth/J10/explain-1.mp3",
+        "seconds": 11.782,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 5.078
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/J10/explain-2.mp3",
+        "seconds": 14.422,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 5.078
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/J10/explain-3.mp3",
+        "seconds": 12.094,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.638
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/J10/explain-4.mp3",
+        "seconds": 10.03,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:fullZh": [
+        2.88
+      ],
+      "0:trim": [
+        5.74
+      ],
+      "0:shortZh": [
+        6.91
+      ],
+      "0:manualZh": [
+        3.77
+      ],
+      "1:labelZh": [
+        5.89
+      ],
+      "1:cellsZh": [
+        3.43
+      ],
+      "2:helpZh": [
+        2.71
+      ],
+      "2:limit": [
+        5.19
+      ]
+    },
+    "captions": {
+      "0:fullZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:trim": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:shortZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:manualZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:labelZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:cellsZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:helpZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:limit": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "U15": {
+    "phases": [
+      "安排别人处理一件事",
+      "同样的结构也能表示遭遇",
+      "口语中的另一种说法"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "店员帮我换了车胎。哪一句能表达我请别人换的？",
+        "sentence": "At the bike shop",
+        "pieces": [
+          "I changed the tyre.",
+          "I had the tyre changed."
+        ],
+        "answer": "I had the tyre changed.",
+        "hint": "想一想哪句把车胎放在过去分词前，让它成为被处理的对象。",
+        "gloss": "tyre 轮胎 · change 更换"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "同事在拥挤的地铁上丢了东西，还联系了警察。留言说的是什么？",
+        "sentence": "I had my wallet stolen on the subway.",
+        "pieces": [
+          "遭遇钱包失窃",
+          "请人保管钱包",
+          "捡到了钱包"
+        ],
+        "answer": "遭遇钱包失窃",
+        "hint": "先看钱包发生了什么，再把报警的背景放回来。",
+        "gloss": "wallet 钱包 · stolen 被偷 · subway 地铁"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/eighteenth/U15/chapter-1.mp3",
+        "seconds": 49.972,
+        "cues": [
+          {
+            "id": "bike",
+            "at": 1.35,
+            "caption": "周一，我把自行车推到维修店。师傅换好了链条。我怎么跟朋友说这件事呢？",
+            "lines": [
+              "周一 · 自行车维修店"
+            ]
+          },
+          {
+            "id": "repair",
+            "at": 9.426,
+            "caption": "",
+            "lines": [
+              "I had my bike repaired."
+            ]
+          },
+          {
+            "id": "repairZh",
+            "at": 11.692,
+            "caption": "我请人把自行车修好了。这个句子里，先看车和修的关系。车是被修的，真正动手的是维修师傅。",
+            "lines": [
+              "I had *my bike repaired*."
+            ]
+          },
+          {
+            "id": "self",
+            "at": 21.43,
+            "caption": "",
+            "lines": [
+              "I repaired my bike."
+            ]
+          },
+          {
+            "id": "selfZh",
+            "at": 23.7,
+            "caption": "这回是我自己修了车。前一句我安排别人修，这一句我亲自动手。描述同一辆车，分工变了。",
+            "lines": [
+              "I *had my bike repaired*.",
+              "I *repaired* my bike."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 33.596,
+            "caption": "店员帮我换了车胎。哪一句能表达我请别人换的？",
+            "lines": [
+              "At the bike shop"
+            ]
+          },
+          {
+            "id": "tyre",
+            "at": 39.23,
+            "caption": "",
+            "lines": [
+              "I had the tyre changed."
+            ]
+          },
+          {
+            "id": "tyreZh",
+            "at": 41.568,
+            "caption": "我请人换了车胎。先说安排这件事的人，再说被处理的东西和发生在它上面的变化。",
+            "lines": [
+              "I had *the tyre changed*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "请人还是自己",
+            "review": 23.7,
+            "openAt": 33.596,
+            "at": 37.83,
+            "resume": 39.08
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.426,
+          11.692,
+          21.43,
+          23.7,
+          33.596,
+          39.23,
+          41.568
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/U15/chapter-2.mp3",
+        "seconds": 40.738,
+        "cues": [
+          {
+            "id": "bad",
+            "at": 0.75,
+            "caption": "没想到周三我报警了。我把车锁在车站外，回来时车没了。",
+            "lines": [
+              "周三 · 车站外"
+            ]
+          },
+          {
+            "id": "loss",
+            "at": 7.146,
+            "caption": "",
+            "lines": [
+              "I had my bike stolen."
+            ]
+          },
+          {
+            "id": "lossZh",
+            "at": 9.724,
+            "caption": "我的自行车被偷了。车是被偷的，我是蒙受损失的人。显然，我没有安排别人偷车。",
+            "lines": [
+              "I had *my bike stolen*."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 19.118,
+            "caption": "同事在拥挤的地铁上丢了东西，还联系了警察。留言说的是什么？",
+            "lines": [
+              "I had my wallet stolen on the subway."
+            ]
+          },
+          {
+            "id": "wallet",
+            "at": 26.576,
+            "caption": "",
+            "lines": [
+              "I had my wallet stolen on the subway."
+            ]
+          },
+          {
+            "id": "walletZh",
+            "at": 29.562,
+            "caption": "我的钱包在地铁上被偷了。同样是宾语加过去分词，这次表达的是遭遇。要分清这两种意思，需要上下文。",
+            "lines": [
+              "I had *my wallet stolen* on the subway."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "读留言",
+            "review": 9.724,
+            "openAt": 19.118,
+            "at": 25.176,
+            "resume": 26.426
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.146,
+          9.724,
+          19.118,
+          26.576,
+          29.562
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/U15/chapter-3.mp3",
+        "seconds": 33.822,
+        "cues": [
+          {
+            "id": "get",
+            "at": 0.75,
+            "caption": "说到送修，日常聊天中也常换一个动词，来说明事情已经办妥。",
+            "lines": [
+              "维修店 · 取车"
+            ]
+          },
+          {
+            "id": "got",
+            "at": 7.866,
+            "caption": "",
+            "lines": [
+              "I got my bike repaired."
+            ]
+          },
+          {
+            "id": "gotZh",
+            "at": 10.132,
+            "caption": "我找人修好了车。和前面的送修一样，车仍是被修的对象。这里换了前面的动词，口气更随意。",
+            "lines": [
+              "~I had my bike repaired.~",
+              "I *got* my bike repaired."
+            ]
+          },
+          {
+            "id": "acc",
+            "at": 20.4,
+            "caption": "",
+            "lines": [
+              "I got my phone stolen at the festival."
+            ]
+          },
+          {
+            "id": "accZh",
+            "at": 23.458,
+            "caption": "我在节庆活动上手机被偷了。这种口语说法也能表达不幸遭遇。别单凭前面的一个动词，就认定是自己安排的。",
+            "lines": [
+              "I got *my phone stolen* at the festival."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          7.866,
+          10.132,
+          20.4,
+          23.458
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/eighteenth/U15/explain-1.mp3",
+        "seconds": 9.718,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/U15/explain-2.mp3",
+        "seconds": 10.75,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/U15/explain-3.mp3",
+        "seconds": 7.702,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighteenth/U15/explain-4.mp3",
+        "seconds": 8.662,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:repairZh": [
+        5.03
+      ],
+      "0:selfZh": [
+        5.8
+      ],
+      "1:lossZh": [
+        5.31
+      ],
+      "1:walletZh": [
+        6.66
+      ],
+      "2:gotZh": [
+        5.38
+      ],
+      "2:accZh": [
+        5.21
+      ]
+    },
+    "captions": {
+      "0:repairZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:selfZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:lossZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:walletZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:gotZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:accZh": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  }
+}

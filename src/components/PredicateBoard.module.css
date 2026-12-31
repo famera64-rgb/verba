@@ -1,0 +1,95 @@
+.board {
+  display:grid;
+  align-items:center;
+  min-width:0;
+  --stroke:var(--green);
+  --quiet:color-mix(in srgb,var(--muted) 45%,transparent);
+  --ease:cubic-bezier(.23,.68,.22,1);
+}
+.line {
+  color:inherit;
+  font:clamp(22px,2.55vw,35px)/1.36 var(--font-reading);
+  text-align:center;
+  text-wrap:balance;
+  padding-block:1.26em;
+}
+.compare {display:grid;gap:clamp(4px,1.5vh,16px)}
+.line[aria-hidden=true] {visibility:hidden}
+.part,.phrase,.compound,.stem,.rest,.aside {
+  display:inline-block;
+  white-space:nowrap;
+  position:relative;
+  vertical-align:baseline;
+}
+.rest {white-space:pre}
+.part::after,.stem::after,.rest::after {
+  content:"";
+  position:absolute;
+  inset:auto 0 -.03em;
+  height:2px;
+  background:var(--stroke);
+  border-radius:2px;
+  transform-origin:left;
+  opacity:0;
+  transform:scaleX(0);
+}
+.stem::after {border-radius:2px 0 0 2px}
+.rest::after {border-radius:0 2px 2px 0}
+.board [data-tone=focus] {color:var(--green)}
+.board [data-tone=reference]::after {background:var(--quiet)}
+.board :is([data-tone=reference],[data-tone=focus])::after {opacity:1;transform:scaleX(1)}
+.note,.above {
+  pointer-events:none;
+  user-select:none;
+  position:absolute;
+  left:50%;
+  white-space:nowrap;
+  font:550 clamp(13px,1.05vw,15px)/1.45 var(--font-ui);
+  color:var(--muted);
+  transform:translateX(-50%);
+}
+.note [lang=en] {font:600 1.2em var(--font-reading)}
+.note {top:calc(100% + 7px);opacity:0}
+[data-tone=focus]>.note,.note[data-open=true] {color:var(--green)}
+[data-tone=reference]>.note,.note[data-muted=true] {color:var(--muted)}
+[data-tone]:not([data-tone=false])>.note:not([data-open]),.note[data-open=true] {opacity:1}
+.above {bottom:calc(100% + 7px)}
+.aside::before {
+  content:"";
+  position:absolute;
+  inset:-.13em 0 auto;
+  border:1px solid var(--quiet);
+  border-bottom:none;
+  border-radius:4px 4px 0 0;
+  height:.16em;
+}
+.aside::before,.above {opacity:0}
+.aside[data-shown=true]::before,.aside[data-shown=true] .above {opacity:1}
+.aside[data-soft=true]>span:last-child {opacity:.32}
+[data-guide="1"] .stem,[data-guide="2"] :is(.stem,.rest) {
+  background:linear-gradient(transparent 10%,var(--accent-soft) 10% 86%,transparent 86%);
+}
+@media(prefers-reduced-motion:no-preference){
+  .line:not([aria-hidden=true]) {animation:arrive .38s ease-out both}
+  .part,.stem,.rest,.aside>span:last-child {transition:color .32s,opacity .5s}
+  .part::after,.stem::after,.rest::after {transition:opacity .23s,background-color .32s,transform .42s var(--ease)}
+  .board [data-tone=false]::after {transition:opacity .22s,transform 0s .23s}
+  .board [data-tone=focus]::after {transition-duration:.24s,.34s,.58s}
+  .note,.above,.aside::before {transition:opacity .22s}
+  [data-tone]:not([data-tone=false])>.note:not([data-open]),.note[data-open=true],.aside[data-shown=true] .above {
+    transition:opacity .34s .35s,color .29s;
+  }
+  .board[data-stroke=true] .rest::after {
+    animation:extend .72s var(--ease) both;
+    transition:none;
+  }
+  .board[data-playing=false] .rest::after {animation-play-state:paused}
+  @keyframes extend {from{transform:scaleX(0)} to{transform:scaleX(1)}}
+  @keyframes arrive {from{opacity:0}}
+}
+@media(max-width:760px){
+  .line {font-size:clamp(19px,5vw,25px);line-height:1.5;padding-block:0}
+  .line>.part,.line>.phrase,.line>.aside,.line>.compound {margin-block:1.27em}
+  .compare {gap:0}
+  .line .note,.line .above {font-size:12px}
+}

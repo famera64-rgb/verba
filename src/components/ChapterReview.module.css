@@ -78,7 +78,7 @@
 .player progress::-webkit-progress-value {background:var(--green);transition:width .22s linear}
 .results {margin-top:clamp(30px,7vh,86px);max-width:610px}
 .results dl {border-top:2px solid var(--green);padding:6px 0;text-align:left}
-.results dl div {display:grid;grid-template-columns:27% 1fr;align-items:baseline;padding:14px 8px;border-bottom:1px solid var(--border-default)}
+.results dl div {display:grid;grid-template-columns:27% minmax(0,1fr);column-gap:14px;align-items:baseline;padding:14px 8px;border-bottom:1px solid var(--border-default)}
 .results dt {font-size:14px;color:var(--quiet)}
 .results dd {font:22px var(--font-reading)}
 .weak {text-align:left;margin-top:12px}

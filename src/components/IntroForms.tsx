@@ -1,4 +1,4 @@
-import {Focus,Line,formTiming} from "./FormBoard";
+import {Focus,Line,formTiming,pagedTiming} from "./FormBoard";
 import s from "./VerbForms.module.css";
 
 // Reserve space for the second reading without giving away the answer.
@@ -35,11 +35,12 @@ function nounFrame(phase:number,id:string,elapsed:number){
 }
 export const nounBoard={beats:roles.beats,frame:nounFrame};
 
-const forms=formTiming({
+const forms=pagedTiming({
   "0:c0":[1.2,3.6],"0:c2":[1.2],"0:c6":[1.4],"0:c8":[1.4],"0:c10":[1.1,2.8],
-  "1:c11":[1.4],"2:c10":[1.4,3.1],"2:c12":[2.3,4.2],
+  "1:c11":[1.4],"2:c4":[1.25,2.46],"2:c6":[1.48,3,4.34,5.88],
+  "2:c10":[1.4,3.1],"2:c12":[2.3,4.2],
   "3:c13":[2.6,4.6,6],
-});
+},{"2:c6":[[1,1],[3,2]]});
 const speakers=[
   ["I","am","米娅说自己"],["You","are","当面跟米娅说"],["She","is","向别人说起米娅"],
 ];
@@ -57,6 +58,23 @@ function Tired({n,beat}:{n:number;beat:number}){
   });
 }
 
+// Keep "They are ready." between the two comparisons. A change of speaker
+// becomes a change of description without asking for the same verb twice.
+function Plurals({n,beat}:{n:number;beat:number}){
+  const people=n===4&&beat===1;
+  const sameVerb=n===4&&beat===2,they=n===6&&beat===3,identity=n===6&&beat===4;
+  return <div className={s.plurals} data-pair={n<3?"one":n<5?"people":"description"}>
+    <Line hidden={n>=5} note={note("说我们",n>=2)}>
+      <Focus on={people}>We</Focus> <Focus on={sameVerb}>are</Focus> ready.
+    </Line>
+    <Line hidden={n<3} note={note(n<5?"说他们":"说状态",n===4||n===6&&beat>=1)}>
+      <Focus on={people||they}>They</Focus> <Focus on={sameVerb||identity}>are</Focus> ready.
+    </Line>
+    <Line hidden={n<5} note={note("说身份",n===6&&beat>=2)}>
+      <Focus on={they}>They</Focus> <Focus on={identity}>are</Focus> teachers.
+    </Line>
+  </div>;
+}
 function Names({n,beat}:{n:number;beat:number}){
   const plural=n>=11;
   return [["Mia","she","is"],["Mia and Leo","they","are"]].map(([who,pronoun,verb],i)=>{
@@ -109,7 +127,8 @@ function beFrame(phase:number,id:string,elapsed:number){
       <Focus on={group&&n<13}>{who}</Focus> <Focus on={n===13||n===9}>is</Focus> ready.
     </Line>);
   }
-  if(phase===2&&n>=7&&n<=12)return <Names n={n} beat={beat}/>;
+  if(phase===2&&n<7)return <Plurals n={n} beat={beat}/>;
+  if(phase===2&&n<=12)return <Names n={n} beat={beat}/>;
   if(phase===2&&n>=18)return <>
     <Line>The boy <Focus on={n===19}>is</Focus> happy.</Line>
     <Line>The boys <Focus on>are</Focus> happy.</Line>
@@ -117,4 +136,4 @@ function beFrame(phase:number,id:string,elapsed:number){
   if(phase===3)return <Recall n={n} beat={beat}/>;
   return null;
 }
-export const beBoard={beats:forms.beats,frame:beFrame};
+export const beBoard={...forms,frame:beFrame};

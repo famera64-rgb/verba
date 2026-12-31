@@ -8,6 +8,7 @@ import s from "./GrammarStudio.module.css";
 import GrammarDirectory,{initialDirectory,directoryAt} from "./GrammarDirectory";
 import type { Point } from "@/lib/grammar/outline";
 import ClauseClass from "./ClauseClass";
+import { prepareClassroom } from "./advancedClassrooms";
 import { classrooms } from "./grammarClassrooms";
 import { grammarPath } from "./grammarChapters";
 
@@ -32,6 +33,9 @@ function Demonstration({item}: {item:LessonView["examples"][number]}) {
 export default function GrammarStudio({accent}:{accent:"en-US"|"en-GB"}){
   const [points,setPoints]=useState<Point[]>([]);
   const [directory,setDirectory]=useState(initialDirectory);
+  // A shortcut temporarily follows the training sequence without replacing
+  // the route, stage, open chapter or search the reader will return to.
+  const [training,setTraining]=useState(false);
   const [rows,setRows]=useState<CourseRow[]>([]);
   const [lesson,setLesson]=useState<LessonView|null>(null);
   const [reviewing,setReviewing]=useState<ChapterScreen>();
@@ -41,6 +45,8 @@ export default function GrammarStudio({accent}:{accent:"en-US"|"en-GB"}){
   const [error,setError]=useState("");
   const [example,setExample]=useState(0);
   const pending=useRef(false);
+  const activeLoad=useRef<AbortController|null>(null);
+  const retryLoad=useRef<(()=>void)|undefined>(undefined);
   const title=useRef<HTMLHeadingElement>(null);
 
   // A learner can finish several lessons in a row without revisiting the directory.
@@ -49,12 +55,19 @@ export default function GrammarStudio({accent}:{accent:"en-US"|"en-GB"}){
     if(value.complete)setRows(old=>old.map(r=>r.id!==value.id?r:{...r,completed:value.practiceCount,
       helpedSteps:value.helpedSteps,status:value.helpedSteps.length?"需要巩固":"已完成"}));
   },[]);
-  const fetchCourse=useCallback((id?:string,signal?:AbortSignal,review?:ChapterScreen,question?:number)=>{
+  const fetchCourse=useCallback(function requestCourse(id?:string,signal?:AbortSignal,review?:ChapterScreen,question?:number,fromTraining=false){
     const query=id?"?id="+encodeURIComponent(id)+(question!==undefined?"&review=1":""):"?directory=1";
-    return apiFetch(url+query,{signal}).then(async res=>{
+    activeLoad.current?.abort();
+    const handle=new AbortController();
+    activeLoad.current=handle;
+    signal?.addEventListener("abort",()=>handle.abort(),{once:true});
+    const aborted=()=>handle.signal.aborted;
+    retryLoad.current=undefined;
+    return Promise.all([apiFetch(url+query,{signal:handle.signal}),prepareClassroom(id??review?.chapter)]).then(async ([res])=>{
       const body=await res.json();
-      if(signal?.aborted)return;
+      if(aborted())return;
       if(!res.ok)throw Error(body.error);
+      setTraining(fromTraining);
       setReviewing(review);
       setInitialQuestion(question!==undefined&&body.review?.[question]?question:undefined);
       if(id){
@@ -74,18 +87,24 @@ export default function GrammarStudio({accent}:{accent:"en-US"|"en-GB"}){
         setLesson(null);
       }
     }).catch(()=>{
-      if(!signal?.aborted)setError("课程加载失败，请稍后重试。");
-    }).finally(()=>{if(!signal?.aborted)setBusy(false);});
+      if(aborted())return;
+      retryLoad.current=()=>{
+        setBusy(true);
+        setError("");
+        void requestCourse(id,signal,review,question,fromTraining);
+      };
+      setError("课程加载失败，请稍后重试。");
+    }).finally(()=>{if(!aborted())setBusy(false);});
   },[showLesson]);
-  function load(id?:string,review?:ChapterScreen,question?:number){
+  function load(id?:string,review?:ChapterScreen,question?:number,fromTraining=training&&!!(id||review)){
     setBusy(true);
     setError("");
-    return fetchCourse(id,undefined,review,question);
+    return fetchCourse(id,undefined,review,question,fromTraining);
   }
   useEffect(()=>{
     const controller=new AbortController();
     void fetchCourse(undefined,controller.signal);
-    return ()=>controller.abort();
+    return ()=>{controller.abort();activeLoad.current?.abort();};
   },[fetchCourse]);
   useEffect(()=>{
     title.current?.focus({preventScroll:true});
@@ -118,25 +137,31 @@ export default function GrammarStudio({accent}:{accent:"en-US"|"en-GB"}){
   const q=lesson?.question;
   const feedback=q?.feedback;
   const retry=error&&<div className={s.notice} role="alert">{error}
-    <button className="btn btn-secondary btn-sm" disabled={busy} onClick={()=>load(lesson?.id)}>重新同步</button></div>;
+    <button className="btn btn-secondary btn-sm" disabled={busy} onClick={()=>retryLoad.current?retryLoad.current():load(lesson?.id)}>重新同步</button></div>;
 
   const openReview=(chapter:number)=>load(undefined,{chapter});
   if(reviewing){
-    const review=grammarPath(rows,points).reviewFor(reviewing.chapter);
+    const path=grammarPath(rows,points);
+    const review=path.reviewFor(reviewing.chapter);
+    const next=path.afterChapter(reviewing.chapter);
     if(review)return <review.Screen rows={review.rows} busy={busy} exit={()=>load()} retry={retry}
+      nextChapter={next?{title:"下一章 · "+next.title,open:()=>{setDirectory(directoryAt(reviewing.chapter+1));load(next.id);}}:undefined}
       resultsOnly={reviewing.resultsOnly} revisit={(id,i)=>load(id,undefined,i)}/>;
   }
-  if(!lesson||!row)return <GrammarDirectory title={title} rows={rows} points={points} load={load} retry={retry} busy={busy} state={directory} change={setDirectory} openReview={openReview}/>;
+  if(!lesson||!row)return <GrammarDirectory title={title} rows={rows} points={points} load={load} retry={retry} busy={busy} state={directory} change={setDirectory} openReview={openReview} startTraining={id=>load(id,undefined,undefined,true)}/>;
 
   const course=classrooms.get(lesson.id);
   if(!course&&row.unit==="互动课堂")return <div role="alert" className={s.notice}>
     这节课的互动配置暂时不可用。
     <button className="btn btn-secondary" onClick={()=>load()}>返回目录</button>
   </div>;
+  const path=lesson.complete?grammarPath(rows,points):undefined;
+  // A question opened through the chapter results belongs to that review,
+  // even when the reader originally launched the shortcut from the exam tab.
+  const onExam=directory.exam&&!training&&initialQuestion===undefined;
+  const next=onExam?path?.nextExam(lesson.id):path?.nextAfter(lesson.id);
   if(course){
-    const path=!directory.exam&&lesson.complete?grammarPath(rows,points):undefined;
-    const next=path?.nextAfter(lesson.id);
-    const review=path?.reviewFor(course.chapter);
+    const review=onExam?undefined:path?.reviewFor(course.chapter);
     return <ClauseClass course={course} key={lesson.id} accent={accent} lesson={lesson} send={send}
       chapterReview={review?{title:review.title,open:()=>openReview(review.chapter)}:undefined} initialQuestion={initialQuestion}
       nextCourse={next?{title:next.title,resume:next.status==="学习中",open:()=>load(next.id)}:undefined}
@@ -164,6 +189,7 @@ export default function GrammarStudio({accent}:{accent:"en-US"|"en-GB"}){
         </div>
       </>:q?<div className={s.exercise} key={lesson.step}>
         <p className={s.label}>{"课后练习 · "+(lesson.step+1)+" / "+lesson.practiceCount}</p>
+        {lesson.replacedQuestion&&<p className={s.note}>第 {lesson.replacedQuestion} 题已更新，其他题的作答已保留。</p>}
         <p className={s.rule}>{q.prompt}</p>
         <p className={s.english}>{q.sentence}</p>
         <div className={s.options}>{q.options.map((option,i)=><button key={i} disabled={busy||!!feedback||i===q.first}
@@ -178,14 +204,16 @@ export default function GrammarStudio({accent}:{accent:"en-US"|"en-GB"}){
         <div className={s.actions}>
           {!feedback&&!q.hint&&<button disabled={busy} className="btn btn-ghost" onClick={()=>send("hint")}><Lightbulb size={16}/>给我提示</button>}
           {feedback&&<button disabled={busy} className="btn btn-accent" onClick={()=>send("next")}>
-            {lesson.step+1<lesson.practiceCount?"下一题":"完成练习"}<ArrowRight size={16}/></button>}
+            {lesson.complete?"完成练习":"下一题"}<ArrowRight size={16}/></button>}
         </div>
       </div>:<>
         <p role="status" className={s.rule}>已完成 {lesson.practiceCount} 道练习，独立答对 {lesson.practiceCount-lesson.helpedSteps.length} 道。</p>
         {lesson.review.map((item,i)=><div key={i} className={s.note}><strong>{i+1}. {item.prompt}</strong>
           <p>{item.sentence}</p>{item.feedback?.explanation}</div>)}
         <div className={s.actions}><button className="btn btn-ghost" onClick={()=>setMode("read")}><RotateCcw size={15}/>重看讲解</button>
-          <button className="btn btn-accent" disabled={busy} onClick={()=>load()}>返回目录</button></div>
+          <button className={"btn "+(next?"btn-secondary":"btn-accent")} disabled={busy} onClick={()=>load()}>返回目录</button>
+          {next&&<button className="btn btn-accent" disabled={busy} onClick={()=>load(next.id)}>
+            {next.status==="学习中"?"继续下一课":"学习下一课"} · {next.title}<ArrowRight size={16}/></button>}</div>
       </>}
     </div>
   </section>;

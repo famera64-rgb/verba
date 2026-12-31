@@ -1,0 +1,4755 @@
+{
+  "D03": {
+    "phases": [
+      "现在完成时与眼前的结果",
+      "have、has 和过去分词",
+      "截至现在的经历",
+      "从过去持续到现在的状态",
+      "三种用法的共同点"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "只看这两条消息，哪条确认电池已经充好？",
+        "sentence": "I’ve asked Ben to charge the battery.\nBen has charged the battery.",
+        "pieces": [
+          "第一条",
+          "第二条"
+        ],
+        "answer": "第二条",
+        "hint": "请别人充电，和充电这件事已经办好，意思一样吗？",
+        "gloss": "ask 请 · charge 充电 · battery 电池"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "换成米娅一个人。她已经拍了三张照片，怎么补全？",
+        "sentence": "Mia ___ three photos.",
+        "pieces": [
+          "has taken",
+          "have taken",
+          "has took"
+        ],
+        "answer": "has taken",
+        "hint": "先看米娅能换成哪个代词，再找拍照这个动词的过去分词。",
+        "gloss": "take photos 拍照"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "只凭这句话，能在采访记录里写下哪一项？",
+        "sentence": "I’ve used this camera twice.",
+        "pieces": [
+          "上周用过两次",
+          "现在还在用",
+          "到现在用过两次"
+        ],
+        "answer": "到现在用过两次",
+        "hint": "句子交代了次数。有没有说具体是哪一周？",
+        "gloss": "twice 两次"
+      },
+      "4": {
+        "kind": "choice",
+        "prompt": "换一位同事。按她的介绍，哪项记录符合她现在的情况？",
+        "sentence": "I’ve been the editor for two years.",
+        "pieces": [
+          "仍是编辑",
+          "两年前离职",
+          "准备两年后入职"
+        ],
+        "answer": "仍是编辑",
+        "hint": "这两年说的是她当编辑的时长，还是离开后过了多久？",
+        "gloss": "editor 编辑"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/eleventh/D03/chapter-1.mp3",
+        "seconds": 55.76,
+        "cues": [
+          {
+            "id": "camera",
+            "at": 1.35,
+            "caption": "校刊的摄影师来了。相机昨天借给了本，现在能不能拿去拍照？先听同事怎么说。",
+            "lines": [
+              "校刊编辑部",
+              "相机在哪儿？"
+            ]
+          },
+          {
+            "id": "returned",
+            "at": 9.358,
+            "caption": "",
+            "lines": [
+              "Ben has returned the camera."
+            ]
+          },
+          {
+            "id": "back",
+            "at": 11.792,
+            "caption": "本已经把相机还回来了。还相机这个动作发生在之前，我们关心的是现在可以拿它拍照了。",
+            "lines": [
+              "Ben has *returned* the camera."
+            ]
+          },
+          {
+            "id": "present",
+            "at": 20.96,
+            "caption": "这就是现在完成时的一种用法。把过去发生的事，和现在的情况联系起来。",
+            "lines": [
+              "Ben *has returned* the camera.::现在完成时"
+            ]
+          },
+          {
+            "id": "charge",
+            "at": 28.158,
+            "caption": "偏偏电池没电了。听听这两条消息，哪一条能让你放心出发？",
+            "lines": [
+              "拍照还需要电池"
+            ]
+          },
+          {
+            "id": "askBen",
+            "at": 34.254,
+            "caption": "",
+            "lines": [
+              "I’ve asked Ben to charge the battery."
+            ]
+          },
+          {
+            "id": "charged",
+            "at": 37.24,
+            "caption": "",
+            "lines": [
+              "I’ve asked Ben to charge the battery.",
+              "Ben has charged the battery."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 39.434,
+            "caption": "只看这两条消息，哪条确认电池已经充好？",
+            "lines": [
+              "I’ve asked Ben to charge the battery.",
+              "Ben has charged the battery."
+            ]
+          },
+          {
+            "id": "battery",
+            "at": 44.732,
+            "caption": "第二条才确认本已经充好了电。第一条只是说，我已经请他去充电。两句都用现在完成时，完成的事可不一样。",
+            "lines": [
+              "I’ve *asked* Ben to charge the battery.",
+              "Ben has *charged* the battery."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "确认结果",
+            "review": 34.254,
+            "openAt": 39.434,
+            "at": 43.332,
+            "resume": 44.582
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.358,
+          11.792,
+          20.96,
+          28.158,
+          34.254,
+          37.24,
+          39.434,
+          44.732
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/D03/chapter-2.mp3",
+        "seconds": 64.678,
+        "cues": [
+          {
+            "id": "form",
+            "at": 0.75,
+            "caption": "回到第一条好消息。要表达现在完成时，先看主语。本是一个人，可以换成他，前面用这个词。",
+            "lines": [
+              "Ben *has* returned the camera.::第三人称单数"
+            ]
+          },
+          {
+            "id": "others",
+            "at": 10.254,
+            "caption": "换成我们。主语是我、你，或者好几个人，就换成下面这一种。",
+            "lines": [
+              "Ben ~has~ returned the camera.",
+              "We *have* returned the camera."
+            ]
+          },
+          {
+            "id": "participle",
+            "at": 17.758,
+            "caption": "再看后面。接的是动词的过去分词。像归还这个词，按规则在原形后面加上两个字母。",
+            "lines": [
+              "We have *returned* the camera.",
+              "return → return*ed*"
+            ]
+          },
+          {
+            "id": "photo",
+            "at": 27.514,
+            "caption": "有些词得另外记。比如拍照用的这个动词。中间是过去式，最右边才是过去分词。",
+            "lines": [
+              "take → took → *taken*::过去分词"
+            ]
+          },
+          {
+            "id": "taken",
+            "at": 38.652,
+            "caption": "",
+            "lines": [
+              "We have taken ten photos."
+            ]
+          },
+          {
+            "id": "ten",
+            "at": 41.47,
+            "caption": "我们已经拍了十张照片。留意，放在这里的是第三种形式。",
+            "lines": [
+              "We have *taken* ten photos."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 47.486,
+            "caption": "换成米娅一个人。她已经拍了三张照片，怎么补全？",
+            "lines": [
+              "Mia ___ three photos."
+            ]
+          },
+          {
+            "id": "mia",
+            "at": 54.08,
+            "caption": "",
+            "lines": [
+              "Mia has taken three photos."
+            ]
+          },
+          {
+            "id": "miaZh",
+            "at": 57.474,
+            "caption": "米娅已经拍了三张。她是第三人称单数，前面换了，后面的过去分词不变。",
+            "lines": [
+              "Mia *has* ~taken~ three photos."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "选择动词组",
+            "review": 27.514,
+            "openAt": 47.486,
+            "at": 52.68,
+            "resume": 53.93
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          10.254,
+          17.758,
+          27.514,
+          38.652,
+          41.47,
+          47.486,
+          54.08,
+          57.474
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/D03/chapter-3.mp3",
+        "seconds": 45.262,
+        "cues": [
+          {
+            "id": "join",
+            "at": 0.75,
+            "caption": "现在要找人帮新同学拍照。你想问对方有没有用过这种相机。",
+            "lines": [
+              "选一位摄影助手"
+            ]
+          },
+          {
+            "id": "used",
+            "at": 5.986,
+            "caption": "",
+            "lines": [
+              "Have you ever used this camera?"
+            ]
+          },
+          {
+            "id": "usedZh",
+            "at": 8.492,
+            "caption": "你用过这台相机吗？这是问到现在为止，有没有过这样的经历。提问时，把助动词放到主语前面。",
+            "lines": [
+              "*Have* you ever used this camera?"
+            ]
+          },
+          {
+            "id": "never",
+            "at": 18,
+            "caption": "",
+            "lines": [
+              "I’ve never used it."
+            ]
+          },
+          {
+            "id": "neverZh",
+            "at": 20.026,
+            "caption": "我从来没用过。开头的缩写展开，就是我和助动词连在一起。中间这个词表示一次也没有。",
+            "lines": [
+              "I’ve *never* used it.",
+              "I’ve → I have"
+            ]
+          },
+          {
+            "id": "check3",
+            "at": 28.67,
+            "caption": "只凭这句话，能在采访记录里写下哪一项？",
+            "lines": [
+              "I’ve used this camera twice."
+            ]
+          },
+          {
+            "id": "twice",
+            "at": 34.928,
+            "caption": "",
+            "lines": [
+              "I’ve used this camera twice."
+            ]
+          },
+          {
+            "id": "twiceZh",
+            "at": 37.506,
+            "caption": "我用过这台相机两次。知道次数就够了，具体是哪两天，话里没有说。",
+            "lines": [
+              "I’ve used this camera *twice*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "看懂经历",
+            "review": 5.986,
+            "openAt": 28.67,
+            "at": 33.528,
+            "resume": 34.778
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.986,
+          8.492,
+          18,
+          20.026,
+          28.67,
+          34.928,
+          37.506
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/D03/chapter-4.mp3",
+        "seconds": 51.674,
+        "cues": [
+          {
+            "id": "stay",
+            "at": 0.75,
+            "caption": "还有一种情况，很容易被“完成”两个字骗到。听摄影师怎么介绍自己。",
+            "lines": [
+              "摄影师的自我介绍"
+            ]
+          },
+          {
+            "id": "since",
+            "at": 7.486,
+            "caption": "",
+            "lines": [
+              "I’ve been on the team since May."
+            ]
+          },
+          {
+            "id": "sinceZh",
+            "at": 9.992,
+            "caption": "我从五月起就是队员了。这里说的是一种身份。从五月一直延续到现在，我还是队员。",
+            "lines": [
+              "I’ve been on the team *since May*.::从五月起"
+            ]
+          },
+          {
+            "id": "duration",
+            "at": 19.756,
+            "caption": "",
+            "lines": [
+              "I’ve been on the team for six months."
+            ]
+          },
+          {
+            "id": "months",
+            "at": 22.502,
+            "caption": "我加入这个团队已经六个月了。刚才说从哪天开始，这次说持续了多久。",
+            "lines": [
+              "I’ve been on the team ~since May~.",
+              "I’ve been on the team *for six months*."
+            ]
+          },
+          {
+            "id": "been",
+            "at": 30.14,
+            "caption": "两句都用了表示身份的动词。它的过去分词是这个形式。",
+            "lines": [
+              "I have *been* on the team for six months.",
+              "be → was / were → *been*"
+            ]
+          },
+          {
+            "id": "check4",
+            "at": 35.876,
+            "caption": "换一位同事。按她的介绍，哪项记录符合她现在的情况？",
+            "lines": [
+              "I’ve been the editor for two years."
+            ]
+          },
+          {
+            "id": "still",
+            "at": 42.47,
+            "caption": "她当编辑已经两年了，这个身份还在继续。所以，完成时里的事，不一定已经结束。",
+            "lines": [
+              "I’ve been the editor *for two years*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 4,
+            "label": "判断现在的状态",
+            "review": 7.486,
+            "openAt": 35.876,
+            "at": 41.07,
+            "resume": 42.32
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.486,
+          9.992,
+          19.756,
+          22.502,
+          30.14,
+          35.876,
+          42.47
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/D03/chapter-5.mp3",
+        "seconds": 27.79,
+        "cues": [
+          {
+            "id": "recall",
+            "at": 0.75,
+            "caption": "还相机、用过几次、当了多久的编辑。先想想，三个说法都跟哪个时间点有关系？",
+            "lines": [
+              "相机已经还了",
+              "到现在用过两次",
+              "当编辑已有两年"
+            ]
+          },
+          {
+            "id": "now",
+            "at": 11.198,
+            "caption": "都联系着现在。可以说眼前的结果，也能谈到现在的经历，或者一直持续的状态。",
+            "lines": [
+              "has returned · 眼前的结果",
+              "have used · 此前的经历",
+              "have been · 持续的状态"
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 19.366,
+            "caption": "自己说的时候，先根据主语选助动词，再接过去分词。接下来，换几条新消息试一试。",
+            "lines": [
+              "have / has + 过去分词"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          11.198,
+          19.366
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/eleventh/D03/explain-1.mp3",
+        "seconds": 9.454,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.126
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/D03/explain-2.mp3",
+        "seconds": 10.654,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/D03/explain-3.mp3",
+        "seconds": 10.75,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/D03/explain-4.mp3",
+        "seconds": 9.862,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/D03/explain-5.mp3",
+        "seconds": 10.582,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/D03/explain-6.mp3",
+        "seconds": 10.678,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:camera": [
+        1.88
+      ],
+      "0:back": [
+        2.23
+      ],
+      "0:battery": [
+        6.35
+      ],
+      "1:form": [
+        5.03
+      ],
+      "1:participle": [
+        3.93
+      ],
+      "1:photo": [
+        5.58
+      ],
+      "2:usedZh": [
+        5.4
+      ],
+      "2:neverZh": [
+        5.02
+      ],
+      "3:sinceZh": [
+        4.96
+      ],
+      "3:still": [
+        4.21
+      ],
+      "4:recall": [
+        3.72
+      ],
+      "4:sum": [
+        4.71
+      ]
+    },
+    "captions": {
+      "0:camera": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:back": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:battery": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:form": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:participle": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:photo": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:usedZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:neverZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "3:sinceZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "3:still": [
+        [
+          1,
+          1
+        ]
+      ],
+      "4:recall": [
+        [
+          1,
+          1
+        ]
+      ],
+      "4:sum": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "D04": {
+    "phases": [
+      "过去完成时的参照点",
+      "had 和过去分词",
+      "已经说清先后的叙述"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "换到朋友看电影的那天。按发生顺序，先把哪件事放上时间线？",
+        "sentence": "I got to the cinema at seven.\nThe film had already started.",
+        "pieces": [
+          "朋友到影院",
+          "电影开场",
+          "同时发生"
+        ],
+        "answer": "电影开场",
+        "hint": "把自己放到七点的影院门口。进门时电影是什么情况？",
+        "gloss": "cinema 电影院 · start 开始"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "昨天我上车时，米娅已经选好了座位。怎么补全？",
+        "sentence": "Mia ___ a seat.",
+        "pieces": [
+          "had chosen",
+          "has chosen",
+          "had chose"
+        ],
+        "answer": "had chosen",
+        "hint": "参照点在昨天。先选助动词，再看表里最后的过去分词。",
+        "gloss": "choose → chose → chosen 选择 · seat 座位"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "同事的记录里，两处都是过去式。能读出先后吗？",
+        "sentence": "We packed our bags before we left.",
+        "pieces": [
+          "不能判断",
+          "先出发",
+          "先收拾行李"
+        ],
+        "answer": "先收拾行李",
+        "hint": "找出把两个动作连起来的小词。它说的是哪件事之前？",
+        "gloss": "pack bags 收拾行李 · leave 出发"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/eleventh/D04/chapter-1.mp3",
+        "seconds": 55.424,
+        "cues": [
+          {
+            "id": "in",
+            "at": 1.35,
+            "caption": "昨晚，我在车站给朋友发了两条消息。先听第一条，你能不能看出我赶上了车？",
+            "lines": [
+              "昨晚 · 车站"
+            ]
+          },
+          {
+            "id": "station",
+            "at": 9.046,
+            "caption": "",
+            "lines": [
+              "I got to the station at eight."
+            ]
+          },
+          {
+            "id": "stationZh",
+            "at": 11.624,
+            "caption": "我八点到了车站。光听这一句，还不知道车什么时候走。",
+            "lines": [
+              "I got to the station *at eight*."
+            ]
+          },
+          {
+            "id": "train",
+            "at": 17.7,
+            "caption": "",
+            "lines": [
+              "I got to the station at eight.",
+              "The train had already left."
+            ]
+          },
+          {
+            "id": "leftZh",
+            "at": 20.496,
+            "caption": "火车已经开走了。你看，车开走的时间，在我到站之前。",
+            "lines": [
+              "I got to the station ~at eight~.",
+              "The train *had already left*."
+            ]
+          },
+          {
+            "id": "rewind",
+            "at": 26.79,
+            "caption": "现在站到昨晚八点，往前看。先开车，后到站。说在过去某个时刻之前就发生的事，可以用过去完成时。",
+            "lines": [
+              "The train *had already left*.::过去完成时"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 37.246,
+            "caption": "换到朋友看电影的那天。按发生顺序，先把哪件事放上时间线？",
+            "lines": [
+              "I got to the cinema at seven.",
+              "The film had already started."
+            ]
+          },
+          {
+            "id": "film",
+            "at": 44.464,
+            "caption": "",
+            "lines": [
+              "I got to the cinema at seven.",
+              "The film had already started."
+            ]
+          },
+          {
+            "id": "movie",
+            "at": 47.138,
+            "caption": "电影已经开始了。先说到影院，后说电影，可时间线上电影开场要放在前面。",
+            "lines": [
+              "I got to the cinema ~at seven~.",
+              "The film *had already started*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "前后顺序",
+            "review": 17.7,
+            "openAt": 37.246,
+            "at": 43.064,
+            "resume": 44.314
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.046,
+          11.624,
+          17.7,
+          20.496,
+          26.79,
+          37.246,
+          44.464,
+          47.138
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/D04/chapter-2.mp3",
+        "seconds": 48.758,
+        "cues": [
+          {
+            "id": "build",
+            "at": 0.75,
+            "caption": "刚才的两件事，有一个共同的说法。前面放这个助动词，后面接过去分词。中间还可以插进表示已经的词。",
+            "lines": [
+              "had + 过去分词",
+              "had ~already~ *started*"
+            ]
+          },
+          {
+            "id": "irregular",
+            "at": 12.038,
+            "caption": "开走这个词的过去分词不规则，跟它的过去式写法一样。",
+            "lines": [
+              "leave → left → *left*",
+              "had already *left*"
+            ]
+          },
+          {
+            "id": "people",
+            "at": 17.824,
+            "caption": "换成两个人，助动词也不用变。听听他们做了什么。",
+            "lines": [
+              "I had …",
+              "We had …"
+            ]
+          },
+          {
+            "id": "tickets",
+            "at": 23.148,
+            "caption": "",
+            "lines": [
+              "We had bought our tickets online."
+            ]
+          },
+          {
+            "id": "bought",
+            "at": 25.582,
+            "caption": "我们之前已经在网上买好了票。买这个词也一样，记住右边的过去分词。",
+            "lines": [
+              "We *had bought* our tickets online.",
+              "buy → bought → *bought*"
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 32.768,
+            "caption": "昨天我上车时，米娅已经选好了座位。怎么补全？",
+            "lines": [
+              "Mia ___ a seat."
+            ]
+          },
+          {
+            "id": "mia",
+            "at": 38.786,
+            "caption": "",
+            "lines": [
+              "Mia had chosen a seat."
+            ]
+          },
+          {
+            "id": "miaZh",
+            "at": 41.124,
+            "caption": "她已经选好了座位。无论是我们还是她，回到那个时刻看之前，结构是一样的。",
+            "lines": [
+              "Mia *had chosen* a seat."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "换主语",
+            "review": 17.824,
+            "openAt": 32.768,
+            "at": 37.386,
+            "resume": 38.636
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          12.038,
+          17.824,
+          23.148,
+          25.582,
+          32.768,
+          38.786,
+          41.124
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/D04/chapter-3.mp3",
+        "seconds": 50.902,
+        "cues": [
+          {
+            "id": "clock",
+            "at": 0.75,
+            "caption": "可是，昨天先后发生了两件事，早的那一件就必须用过去完成时吗？听这句话。",
+            "lines": [
+              "按先后说一遍"
+            ]
+          },
+          {
+            "id": "before",
+            "at": 10.534,
+            "caption": "",
+            "lines": [
+              "I bought a ticket before I got on the bus."
+            ]
+          },
+          {
+            "id": "beforeZh",
+            "at": 13.448,
+            "caption": "我上车前买了票。这个词已经说清了前后，两个动作都用一般过去时就很自然。",
+            "lines": [
+              "I bought a ticket *before* I got on the bus."
+            ]
+          },
+          {
+            "id": "focus",
+            "at": 21.304,
+            "caption": "",
+            "lines": [
+              "I had bought a ticket before I got on the bus."
+            ]
+          },
+          {
+            "id": "focusZh",
+            "at": 24.362,
+            "caption": "这样说也可以。说到上车时，再强调买票这件事已经办妥。区别在你想突出什么。",
+            "lines": [
+              "I ~bought~ a ticket before I got on the bus.",
+              "I *had bought* a ticket before I got on the bus."
+            ]
+          },
+          {
+            "id": "check3",
+            "at": 33.736,
+            "caption": "同事的记录里，两处都是过去式。能读出先后吗？",
+            "lines": [
+              "We packed our bags before we left."
+            ]
+          },
+          {
+            "id": "pack",
+            "at": 39.754,
+            "caption": "我们出发前收好了行李。顺序已经清楚，这句话不用改。读故事时，先找你站在哪一刻，再看有没有往前回想。",
+            "lines": [
+              "We packed our bags *before* we left."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "读懂先后",
+            "review": 10.534,
+            "openAt": 33.736,
+            "at": 38.354,
+            "resume": 39.604
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          10.534,
+          13.448,
+          21.304,
+          24.362,
+          33.736,
+          39.754
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/eleventh/D04/explain-1.mp3",
+        "seconds": 12.118,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.494
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/D04/explain-2.mp3",
+        "seconds": 9.934,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/D04/explain-3.mp3",
+        "seconds": 9.622,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/D04/explain-4.mp3",
+        "seconds": 10.99,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/D04/explain-5.mp3",
+        "seconds": 11.062,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:in": [
+        3.47
+      ],
+      "0:rewind": [
+        4.47
+      ],
+      "1:build": [
+        3.64
+      ],
+      "1:miaZh": [
+        1.77
+      ],
+      "2:focusZh": [
+        5.76
+      ],
+      "2:pack": [
+        5.04
+      ]
+    },
+    "captions": {
+      "0:in": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:rewind": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:build": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:miaZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:focusZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:pack": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "T08": {
+    "phases": [
+      "一直在做的事",
+      "活动刚停下的痕迹",
+      "活动和持续的状态"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "本从早上就在修窗，手里的活还没停。用刚学的形式补全。",
+        "sentence": "Ben ___ fixing the window since this morning.",
+        "pieces": [
+          "have been",
+          "has",
+          "has been"
+        ],
+        "answer": "has been",
+        "hint": "看本能换成哪个代词，再检查动词前面的中间一段有没有漏。",
+        "gloss": "fix the window 修窗 · fixing 正在修"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "同事刚洗完刷子，只说了这句。能在记录里写什么？",
+        "sentence": "I’ve been painting the door.",
+        "pieces": [
+          "门已全部刷好",
+          "刚才在刷门",
+          "门还没开始刷"
+        ],
+        "answer": "刚才在刷门",
+        "hint": "想想只凭做过这个动作，能不能知道最后一处也刷到了？",
+        "gloss": "door 门"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/eleventh/T08/chapter-1.mp3",
+        "seconds": 67.638,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "周末，米娅来帮忙粉刷工作室。我来送午饭的时候，她还站在梯子上。",
+            "lines": [
+              "中午 · 刷子还在动"
+            ]
+          },
+          {
+            "id": "paint",
+            "at": 8.258,
+            "caption": "",
+            "lines": [
+              "Mia has been painting the wall all morning."
+            ]
+          },
+          {
+            "id": "paintZh",
+            "at": 12.276,
+            "caption": "米娅一上午都在刷墙。先前就开始刷了，到我说话的这一刻还在刷。",
+            "lines": [
+              "Mia has been painting the wall *all morning*."
+            ]
+          },
+          {
+            "id": "watch",
+            "at": 19.22,
+            "caption": "如果只说她现在在刷墙，像是拍了张照片。这次，我们连前面这一上午的过程也看到了。",
+            "lines": [
+              "Mia is ~painting~ the wall.",
+              "Mia *has been painting* the wall all morning."
+            ]
+          },
+          {
+            "id": "build",
+            "at": 28.668,
+            "caption": "这叫现在完成进行时。前面根据主语选助动词，中间固定用这个过去分词，最后接正在做的动作。",
+            "lines": [
+              "have / has + *been* + 动词的 -ing 形式",
+              "Mia has *been* painting."
+            ]
+          },
+          {
+            "id": "plural",
+            "at": 39.836,
+            "caption": "",
+            "lines": [
+              "We’ve been painting since nine."
+            ]
+          },
+          {
+            "id": "pluralZh",
+            "at": 42.342,
+            "caption": "我们从九点就开始刷了。换成我们，开头也跟着变，中间和后面照旧。",
+            "lines": [
+              "We’ve → We *have*",
+              "We *have* been painting since nine."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 49.45,
+            "caption": "本从早上就在修窗，手里的活还没停。用刚学的形式补全。",
+            "lines": [
+              "Ben ___ fixing the window since this morning."
+            ]
+          },
+          {
+            "id": "ben",
+            "at": 55.876,
+            "caption": "",
+            "lines": [
+              "Ben has been fixing the window since this morning."
+            ]
+          },
+          {
+            "id": "benZh",
+            "at": 59.51,
+            "caption": "本从今早就一直在修窗。前面用第三人称单数对应的形式，接着是固定的这一段。",
+            "lines": [
+              "Ben *has been* fixing the window since this morning."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "持续的活动",
+            "review": 28.668,
+            "openAt": 49.45,
+            "at": 54.476,
+            "resume": 55.726
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.258,
+          12.276,
+          19.22,
+          28.668,
+          39.836,
+          42.342,
+          49.45,
+          55.876,
+          59.51
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T08/chapter-2.mp3",
+        "seconds": 55.442,
+        "cues": [
+          {
+            "id": "later",
+            "at": 0.75,
+            "caption": "换到午饭桌旁。米娅已经放下刷子，袖口上还沾着漆。有人问，这是怎么弄的？",
+            "lines": [
+              "午饭时 · 袖口有漆"
+            ]
+          },
+          {
+            "id": "stopped",
+            "at": 8.718,
+            "caption": "",
+            "lines": [
+              "I’ve been painting the wall."
+            ]
+          },
+          {
+            "id": "why",
+            "at": 11.224,
+            "caption": "我刚才一直在刷墙。这次刷子已经放下了，可刚才做的事能解释现在袖子上的漆。",
+            "lines": [
+              "I’ve *been painting* the wall."
+            ]
+          },
+          {
+            "id": "infer",
+            "at": 19.76,
+            "caption": "听一段新的对话。我们把它写进工作记录时，得分清哪些事确实知道。",
+            "lines": [
+              "刷子已经洗干净了"
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 27.176,
+            "caption": "同事刚洗完刷子，只说了这句。能在记录里写什么？",
+            "lines": [
+              "I’ve been painting the door."
+            ]
+          },
+          {
+            "id": "door",
+            "at": 34.154,
+            "caption": "",
+            "lines": [
+              "I’ve been painting the door."
+            ]
+          },
+          {
+            "id": "doorZh",
+            "at": 36.66,
+            "caption": "刚才一直在刷门。可能只刷了一半，也可能已经刷完。这句话没有交代进度到了哪儿。",
+            "lines": [
+              "I’ve *been painting* the door.::做了什么"
+            ]
+          },
+          {
+            "id": "done",
+            "at": 46.148,
+            "caption": "",
+            "lines": [
+              "I’ve finished painting the door."
+            ]
+          },
+          {
+            "id": "doneZh",
+            "at": 48.654,
+            "caption": "这句才说我已经把门刷完了。要确认完工，得听到这样的结果。",
+            "lines": [
+              "I’ve been painting the door.",
+              "I’ve *finished* painting the door."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "判断进度",
+            "review": 8.718,
+            "openAt": 27.176,
+            "at": 32.754,
+            "resume": 34.004
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.718,
+          11.224,
+          19.76,
+          27.176,
+          34.154,
+          36.66,
+          46.148,
+          48.654
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T08/chapter-3.mp3",
+        "seconds": 28.29,
+        "cues": [
+          {
+            "id": "old",
+            "at": 0.75,
+            "caption": "再想想前面说过的身份。一直在刷墙，和一直是这个团队的成员，能用同一个说法吗？",
+            "lines": [
+              "一直在做事",
+              "一直是成员"
+            ]
+          },
+          {
+            "id": "team",
+            "at": 9.584,
+            "caption": "",
+            "lines": [
+              "I’ve been on the team since May."
+            ]
+          },
+          {
+            "id": "teamZh",
+            "at": 12.09,
+            "caption": "我从五月起就是队员了。这里说的是一种状态，普通的现在完成时就够了。",
+            "lines": [
+              "I’ve *been on the team* since May."
+            ]
+          },
+          {
+            "id": "close",
+            "at": 19.636,
+            "caption": "看到这两个词连在一起，先别急着归类。看看后面还有没有一个正在做的动作。",
+            "lines": [
+              "I’ve been ~on the team~.",
+              "I’ve been *painting* the wall."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          9.584,
+          12.09,
+          19.636
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/eleventh/T08/explain-1.mp3",
+        "seconds": 10.582,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T08/explain-2.mp3",
+        "seconds": 9.694,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 1.958
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T08/explain-3.mp3",
+        "seconds": 10.174,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T08/explain-4.mp3",
+        "seconds": 12.358,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T08/explain-5.mp3",
+        "seconds": 11.542,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.286
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:watch": [
+        4.48
+      ],
+      "0:build": [
+        2.87
+      ],
+      "0:benZh": [
+        2.32
+      ],
+      "1:later": [
+        5.33
+      ],
+      "1:why": [
+        1.81
+      ],
+      "1:doorZh": [
+        5.58
+      ],
+      "2:old": [
+        2.41
+      ],
+      "2:close": [
+        3.95
+      ]
+    },
+    "captions": {
+      "0:watch": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:build": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:benZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:later": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:why": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:doorZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:old": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:close": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "T09": {
+    "phases": [
+      "把观察点移回过去",
+      "过去留下的痕迹"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "换到昨晚的球场。这里的三小时算到什么时候？",
+        "sentence": "The rain stopped at nine.\nIt had been raining for three hours.",
+        "pieces": [
+          "今天早上",
+          "昨晚六点",
+          "昨晚九点"
+        ],
+        "answer": "昨晚九点",
+        "hint": "先找到说话人回忆的那件事，再从那个时刻往前看。",
+        "gloss": "rain 下雨 · stop 停"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "日记里，说话人用哪件事解释昨晚手上有油？",
+        "sentence": "My hands were oily.\nI had been fixing my bike.",
+        "pieces": [
+          "修自行车",
+          "洗过手",
+          "打算骑车"
+        ],
+        "answer": "修自行车",
+        "hint": "油是看到的痕迹。看看前面一直做的事情是什么。",
+        "gloss": "oily 沾油的 · fix 修理"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/eleventh/T09/chapter-1.mp3",
+        "seconds": 60.29,
+        "cues": [
+          {
+            "id": "intro",
+            "at": 1.35,
+            "caption": "昨晚剧场突然停电了。今天我们来听听演员当时排了多久。",
+            "lines": [
+              "昨晚 · 剧场"
+            ]
+          },
+          {
+            "id": "power",
+            "at": 8.254,
+            "caption": "",
+            "lines": [
+              "The lights went out at eight."
+            ]
+          },
+          {
+            "id": "powerZh",
+            "at": 10.52,
+            "caption": "八点灯灭了。先把时间定在昨天晚上八点。接着听听他们是从几点开始排练的。",
+            "lines": [
+              "The lights went out *at eight*."
+            ]
+          },
+          {
+            "id": "practice",
+            "at": 18.734,
+            "caption": "",
+            "lines": [
+              "We had been practicing for two hours."
+            ]
+          },
+          {
+            "id": "practiceZh",
+            "at": 22.128,
+            "caption": "那时我们已经连续排练了两个小时。从八点往前推，六点左右就开始了。",
+            "lines": [
+              "We had been practicing *for two hours*."
+            ]
+          },
+          {
+            "id": "structure",
+            "at": 30.316,
+            "caption": "把持续的活动放在过去的参照点前面，可以用过去完成进行时。开头换成过去的助动词，后面两部分保留。",
+            "lines": [
+              "We ~have~ been practicing.",
+              "We *had* been practicing."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 41.272,
+            "caption": "换到昨晚的球场。这里的三小时算到什么时候？",
+            "lines": [
+              "The rain stopped at nine.",
+              "It had been raining for three hours."
+            ]
+          },
+          {
+            "id": "rain",
+            "at": 47.386,
+            "caption": "",
+            "lines": [
+              "It had been raining for three hours."
+            ]
+          },
+          {
+            "id": "rainZh",
+            "at": 51.092,
+            "caption": "到昨晚九点雨停时，已经连下了三个小时。六点左右是起点，九点才是我们回看的时刻。",
+            "lines": [
+              "The rain stopped ~at nine~.",
+              "It had been raining *for three hours*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "找到时长的终点",
+            "review": 8.254,
+            "openAt": 41.272,
+            "at": 45.986,
+            "resume": 47.236
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.254,
+          10.52,
+          18.734,
+          22.128,
+          30.316,
+          41.272,
+          47.386,
+          51.092
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T09/chapter-2.mp3",
+        "seconds": 35.804,
+        "cues": [
+          {
+            "id": "earlier",
+            "at": 0.75,
+            "caption": "还有一种读法。昨晚九点半，雨早就停了，可球场是什么样呢？",
+            "lines": [
+              "昨晚九点半 · 球场"
+            ]
+          },
+          {
+            "id": "wet",
+            "at": 7.468,
+            "caption": "",
+            "lines": [
+              "The field was wet. It had been raining."
+            ]
+          },
+          {
+            "id": "wetZh",
+            "at": 10.766,
+            "caption": "球场是湿的，先前一直在下雨。下雨可以提前结束，我们用它来解释那时的情形。",
+            "lines": [
+              "The field was ~wet~. It *had been raining*."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 20.062,
+            "caption": "日记里，说话人用哪件事解释昨晚手上有油？",
+            "lines": [
+              "My hands were oily.",
+              "I had been fixing my bike."
+            ]
+          },
+          {
+            "id": "bike",
+            "at": 26.56,
+            "caption": "我当时手上都是油，因为之前一直在修车。先抓住过去的情景，再回看那之前持续的事。",
+            "lines": [
+              "My hands were ~oily~.",
+              "I *had been fixing* my bike."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "解释当时的情况",
+            "review": 7.468,
+            "openAt": 20.062,
+            "at": 25.16,
+            "resume": 26.41
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.468,
+          10.766,
+          20.062,
+          26.56
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/eleventh/T09/explain-1.mp3",
+        "seconds": 11.062,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.806
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T09/explain-2.mp3",
+        "seconds": 11.95,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 5.246
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T09/explain-3.mp3",
+        "seconds": 9.142,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T09/explain-4.mp3",
+        "seconds": 13.534,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.806
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:powerZh": [
+        3.91
+      ],
+      "0:structure": [
+        5.96
+      ],
+      "0:rainZh": [
+        3.96
+      ],
+      "1:wetZh": [
+        3.47
+      ],
+      "1:bike": [
+        3.79
+      ]
+    },
+    "captions": {
+      "0:powerZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:structure": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:rainZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:wetZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:bike": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "D05": {
+    "phases": [
+      "结果、数量和过程",
+      "两种形式都合适的时候",
+      "把两种侧重带回过去"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "烘焙店要确认能交货几盒。哪条消息直接回答了这个问题？",
+        "sentence": "I’ve been packing boxes for an hour.\nI’ve packed six boxes.",
+        "pieces": [
+          "第二条",
+          "两条都行",
+          "第一条"
+        ],
+        "answer": "第二条",
+        "hint": "交货单上要填的单位是小时，还是盒？",
+        "gloss": "pack 装好 · box 盒"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "一位仍在职的店员写履历。两句能否都表示在这儿工作了六年？",
+        "sentence": "I’ve worked here for six years.\nI’ve been working here for six years.",
+        "pieces": [
+          "只有第一句",
+          "只有第二句",
+          "两句都可以"
+        ],
+        "answer": "两句都可以",
+        "hint": "这里在数完成了几份工作，还是在说一段经历的长度？",
+        "gloss": "work 工作"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/eleventh/D05/chapter-1.mp3",
+        "seconds": 60.324,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "下午三点，编辑问我要进度。财务同事也发来一条消息，要我填工时。听听这两个回答。",
+            "lines": [
+              "编辑 · 进度",
+              "财务 · 工时"
+            ]
+          },
+          {
+            "id": "pages",
+            "at": 9.886,
+            "caption": "",
+            "lines": [
+              "I’ve written three pages."
+            ]
+          },
+          {
+            "id": "pagesZh",
+            "at": 12.392,
+            "caption": "我已经写了三页。这里可以把三页交给编辑看。写的过去分词，是最右边这个形式。",
+            "lines": [
+              "I’ve written *three pages*.",
+              "write → wrote → written"
+            ]
+          },
+          {
+            "id": "hours",
+            "at": 20.896,
+            "caption": "",
+            "lines": [
+              "I’ve been writing for three hours."
+            ]
+          },
+          {
+            "id": "hoursZh",
+            "at": 24.362,
+            "caption": "我一直在写，写了三个小时。这次可以填工时了，但究竟写了几页，光听这句还不知道。",
+            "lines": [
+              "I’ve been writing *for three hours*."
+            ]
+          },
+          {
+            "id": "contrast",
+            "at": 32.97,
+            "caption": "同一个下午，说成果、次数，常用现在完成时。把目光放在一直做的事上，常用现在完成进行时。",
+            "lines": [
+              "I’ve *written* three pages.::成果",
+              "I’ve *been writing* for three hours.::过程"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 44.024,
+            "caption": "烘焙店要确认能交货几盒。哪条消息直接回答了这个问题？",
+            "lines": [
+              "I’ve been packing boxes for an hour.",
+              "I’ve packed six boxes."
+            ]
+          },
+          {
+            "id": "boxed",
+            "at": 50.69,
+            "caption": "",
+            "lines": [
+              "I’ve packed six boxes."
+            ]
+          },
+          {
+            "id": "six",
+            "at": 53.268,
+            "caption": "我已经装好六盒。第一条只说装了一个小时，可能多也可能少。",
+            "lines": [
+              "I’ve been packing boxes for an hour.",
+              "I’ve packed *six boxes*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "按需要读进度",
+            "review": 9.886,
+            "openAt": 44.024,
+            "at": 49.29,
+            "resume": 50.54
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.886,
+          12.392,
+          20.896,
+          24.362,
+          32.97,
+          44.024,
+          50.69,
+          53.268
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/D05/chapter-2.mp3",
+        "seconds": 40.108,
+        "cues": [
+          {
+            "id": "live",
+            "at": 0.75,
+            "caption": "再听一对句子。这次，说话人现在仍然住在这里。",
+            "lines": [
+              "市民访谈 · 仍住在这里"
+            ]
+          },
+          {
+            "id": "lived",
+            "at": 6.236,
+            "caption": "",
+            "lines": [
+              "I’ve lived here for ten years."
+            ]
+          },
+          {
+            "id": "living",
+            "at": 8.814,
+            "caption": "",
+            "lines": [
+              "I’ve lived here for ten years.",
+              "I’ve been living here for ten years."
+            ]
+          },
+          {
+            "id": "both",
+            "at": 11.632,
+            "caption": "我在这儿住了十年。两句都能这样理解。第一句陈述居住的事实，第二句更容易让人注意到这段持续的生活。",
+            "lines": [
+              "I’ve *lived* here for ten years.",
+              "I’ve *been living* here for ten years."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 21.748,
+            "caption": "一位仍在职的店员写履历。两句能否都表示在这儿工作了六年？",
+            "lines": [
+              "I’ve worked here for six years.",
+              "I’ve been working here for six years."
+            ]
+          },
+          {
+            "id": "overlap",
+            "at": 28.822,
+            "caption": "两句都可以。像居住、工作这样的动词，两种形式有时非常接近。看到一段时间，别急着只选一种。",
+            "lines": [
+              "I’ve ~worked~ here for six years.",
+              "I’ve *been working* here for six years."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "不强行二选一",
+            "review": 6.236,
+            "openAt": 21.748,
+            "at": 27.422,
+            "resume": 28.672
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.236,
+          8.814,
+          11.632,
+          21.748,
+          28.822
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/D05/chapter-3.mp3",
+        "seconds": 36.908,
+        "cues": [
+          {
+            "id": "last",
+            "at": 0.75,
+            "caption": "把日期往回翻一天。昨天三点开会，大家也问过这两个问题。",
+            "lines": [
+              "昨天三点 · 开会"
+            ]
+          },
+          {
+            "id": "written",
+            "at": 7.718,
+            "caption": "",
+            "lines": [
+              "By three, I had written two pages."
+            ]
+          },
+          {
+            "id": "count",
+            "at": 11.256,
+            "caption": "到三点，我已经写好了两页。昨天那一刻回看，数的是成果。",
+            "lines": [
+              "By three, I had written *two pages*."
+            ]
+          },
+          {
+            "id": "writing",
+            "at": 17.674,
+            "caption": "",
+            "lines": [
+              "I had been writing for an hour."
+            ]
+          },
+          {
+            "id": "spent",
+            "at": 20.108,
+            "caption": "当时我已经写了一个小时。过去的助动词没变，后面换成了表示过程的形式。",
+            "lines": [
+              "I had ~written~ two pages.",
+              "I had *been writing* for an hour."
+            ]
+          },
+          {
+            "id": "wrap",
+            "at": 28.734,
+            "caption": "先确定是从哪一刻回看。再问自己，对方要的是成果，还是活动的过程？",
+            "lines": [
+              "从哪一刻回看？",
+              "数成果，还是看过程？"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          7.718,
+          11.256,
+          17.674,
+          20.108,
+          28.734
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/eleventh/D05/explain-1.mp3",
+        "seconds": 10.904,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          },
+          {
+            "at": 5.016
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/D05/explain-2.mp3",
+        "seconds": 10.414,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/D05/explain-3.mp3",
+        "seconds": 12.68,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          },
+          {
+            "at": 5.352
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/D05/explain-4.mp3",
+        "seconds": 9.934,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/D05/explain-5.mp3",
+        "seconds": 11.638,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:start": [
+        2.91
+      ],
+      "0:pagesZh": [
+        4.03
+      ],
+      "0:hoursZh": [
+        2.4
+      ],
+      "0:contrast": [
+        5.13
+      ],
+      "1:both": [
+        3.45
+      ],
+      "1:overlap": [
+        6.89
+      ]
+    },
+    "captions": {
+      "0:start": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:pagesZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:hoursZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:contrast": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:both": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:overlap": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "T10": {
+    "phases": [
+      "将来的时刻和进行中的事",
+      "从别人的日程作答",
+      "正在做和刚开始"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "换到下午的直播。哪通电话正好打在直播当中？",
+        "sentence": "Live show · 2:15–3:00 p.m.",
+        "pieces": [
+          "下午两点",
+          "下午三点半",
+          "下午两点半"
+        ],
+        "answer": "下午两点半",
+        "hint": "看看哪一刻既晚于开播，又早于结束。",
+        "gloss": "live show 直播"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "明天飞机十点起飞，十二点到。用将来进行时说十一点的情况。",
+        "sentence": "At eleven tomorrow, we ___ to Rome.",
+        "pieces": [
+          "will be flying",
+          "will flying",
+          "will be fly"
+        ],
+        "answer": "will be flying",
+        "hint": "把动作放进进行时的结构，看看助动词和动作的形式都齐了吗？",
+        "gloss": "fly → flying 飞行 · Rome 罗马"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/eleventh/T10/chapter-1.mp3",
+        "seconds": 62.726,
+        "cues": [
+          {
+            "id": "intro",
+            "at": 1.35,
+            "caption": "明天早上，主播从八点半工作到九点半。你打算九点给她打电话。先把九点放进值班表。",
+            "lines": [
+              "明天上午 · 8:30 到 9:30"
+            ]
+          },
+          {
+            "id": "nine",
+            "at": 10.614,
+            "caption": "",
+            "lines": [
+              "At nine tomorrow, I’ll be hosting a show."
+            ]
+          },
+          {
+            "id": "nineZh",
+            "at": 13.84,
+            "caption": "明天九点，我会在主持节目。九点落在节目中间。那是我们看进去的时刻，并不表示节目九点才开始。",
+            "lines": [
+              "At *nine tomorrow*, I’ll be hosting a show."
+            ]
+          },
+          {
+            "id": "form",
+            "at": 24.196,
+            "caption": "这叫将来进行时。把开头的缩写展开。先指向将来，再接进行的动作。",
+            "lines": [
+              "I’ll → I *will*",
+              "I *will be hosting* a show."
+            ]
+          },
+          {
+            "id": "now",
+            "at": 33.542,
+            "caption": "从现在正在做的事，也可以搭出这个形式。看，换到将来，原来的助动词要用原形，后面的动作保留。",
+            "lines": [
+              "I ~am~ hosting a show.",
+              "I will *be* hosting a show."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 44.21,
+            "caption": "换到下午的直播。哪通电话正好打在直播当中？",
+            "lines": [
+              "Live show · 2:15–3:00 p.m."
+            ]
+          },
+          {
+            "id": "live",
+            "at": 50.156,
+            "caption": "",
+            "lines": [
+              "I’ll be hosting a live show at two thirty."
+            ]
+          },
+          {
+            "id": "liveZh",
+            "at": 53.382,
+            "caption": "两点半我会在主持直播。节目两点十五分才开始，三点结束，两点半正好在中间。",
+            "lines": [
+              "I’ll be *hosting* a live show at two thirty."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "把来电放进日程",
+            "review": 10.614,
+            "openAt": 44.21,
+            "at": 48.756,
+            "resume": 50.006
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          10.614,
+          13.84,
+          24.196,
+          33.542,
+          44.21,
+          50.156,
+          53.382
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T10/chapter-2.mp3",
+        "seconds": 36.208,
+        "cues": [
+          {
+            "id": "tomorrow",
+            "at": 0.75,
+            "caption": "如果要说整个团队那个时候在做什么呢？听他们的回复。",
+            "lines": [
+              "明早十点 · 录音室"
+            ]
+          },
+          {
+            "id": "record",
+            "at": 6.118,
+            "caption": "",
+            "lines": [
+              "We’ll be recording at ten."
+            ]
+          },
+          {
+            "id": "recordZh",
+            "at": 8.552,
+            "caption": "十点我们会在录音。人数变了，缩写前面的主语换成我们，后面的结构不变。",
+            "lines": [
+              "We’ll → We *will*",
+              "We *will be recording* at ten."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 17.04,
+            "caption": "明天飞机十点起飞，十二点到。用将来进行时说十一点的情况。",
+            "lines": [
+              "At eleven tomorrow, we ___ to Rome."
+            ]
+          },
+          {
+            "id": "flight",
+            "at": 24.666,
+            "caption": "",
+            "lines": [
+              "At eleven tomorrow, we’ll be flying to Rome."
+            ]
+          },
+          {
+            "id": "flightZh",
+            "at": 27.964,
+            "caption": "明天十一点，我们会在飞往罗马的途中。这个时刻在航程中间，动作正在发生。",
+            "lines": [
+              "At eleven tomorrow, we’ll *be flying* to Rome."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "补全日程说明",
+            "review": 6.118,
+            "openAt": 17.04,
+            "at": 23.266,
+            "resume": 24.516
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.118,
+          8.552,
+          17.04,
+          24.666,
+          27.964
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T10/chapter-3.mp3",
+        "seconds": 23.864,
+        "cues": [
+          {
+            "id": "compare",
+            "at": 0.75,
+            "caption": "最后，留意一下你给别人约的时间。",
+            "lines": [
+              "约定时间"
+            ]
+          },
+          {
+            "id": "begin",
+            "at": 4.798,
+            "caption": "",
+            "lines": [
+              "The show will start at nine."
+            ]
+          },
+          {
+            "id": "beginZh",
+            "at": 7.136,
+            "caption": "节目会在九点开始。这一次，说的是起点。",
+            "lines": [
+              "The show will *start* at nine."
+            ]
+          },
+          {
+            "id": "ongoing",
+            "at": 12.202,
+            "caption": "",
+            "lines": [
+              "At nine, we’ll be doing the show."
+            ]
+          },
+          {
+            "id": "ongoingZh",
+            "at": 15.356,
+            "caption": "九点我们会在做节目。只知道到时在做，至于几点开始，还得另问。",
+            "lines": [
+              "At nine, we’ll *be doing* the show."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          4.798,
+          7.136,
+          12.202,
+          15.356
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/eleventh/T10/explain-1.mp3",
+        "seconds": 8.086,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T10/explain-2.mp3",
+        "seconds": 11.206,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T10/explain-3.mp3",
+        "seconds": 10.198,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T10/explain-4.mp3",
+        "seconds": 10.03,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T10/explain-5.mp3",
+        "seconds": 11.71,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.454
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:intro": [
+        3.88
+      ],
+      "0:nineZh": [
+        4.64
+      ],
+      "0:now": [
+        3.89
+      ],
+      "0:liveZh": [
+        2.75
+      ],
+      "1:flightZh": [
+        3.5
+      ]
+    },
+    "captions": {
+      "0:intro": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:nineZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:now": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:liveZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:flightZh": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "T11": {
+    "phases": [
+      "将来完成时的界点",
+      "will have 和过去分词",
+      "某时正在做与已经做完"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "明天客人抵达前要装好座椅。看到回复，现在能确认哪一点？",
+        "sentence": "We’ll have installed the seats by noon.",
+        "pieces": [
+          "现在已装好",
+          "必须中午才装",
+          "预计到中午已装好"
+        ],
+        "answer": "预计到中午已装好",
+        "hint": "先看说话人站在哪个时间点。今天能查到明天的实际结果吗？",
+        "gloss": "install 安装 · seat 座椅 · noon 中午"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "本预计到周三会寄出所有邀请。补出将来完成时。",
+        "sentence": "Ben ___ all the invitations by Wednesday.",
+        "pieces": [
+          "will have sent",
+          "will has sent",
+          "will have send"
+        ],
+        "answer": "will have sent",
+        "hint": "中间需要原形，最后要用寄出的过去分词。",
+        "gloss": "send → sent → sent 寄出 · invitation 邀请"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/eleventh/T11/chapter-1.mp3",
+        "seconds": 58.11,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "今天才周一，编辑已经在排周五的版面了。他想知道，到周五能收到几篇采访稿。",
+            "lines": [
+              "今天 · 周一",
+              "周五 · 排版"
+            ]
+          },
+          {
+            "id": "two",
+            "at": 9.874,
+            "caption": "",
+            "lines": [
+              "By Friday, I’ll have finished two interviews."
+            ]
+          },
+          {
+            "id": "twoZh",
+            "at": 13.34,
+            "caption": "到周五，我预计会做完两次采访。先把自己放到周五，再回头数一数，预计到那时有两次。",
+            "lines": [
+              "*By Friday*, I’ll have finished two interviews."
+            ]
+          },
+          {
+            "id": "limit",
+            "at": 23.674,
+            "caption": "这个表示期限的词，给了我们一个界点。可以提前做好，并没有约定两次采访都在周五。",
+            "lines": [
+              "*By Friday*::到周五时",
+              "I’ll have finished two interviews."
+            ]
+          },
+          {
+            "id": "slots",
+            "at": 32.29,
+            "caption": "这里画的是一种可能的安排。下周的实际记录，还得等采访做完再看。",
+            "lines": [
+              "预计完成两次",
+              "具体日期待定"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 39.394,
+            "caption": "明天客人抵达前要装好座椅。看到回复，现在能确认哪一点？",
+            "lines": [
+              "We’ll have installed the seats by noon."
+            ]
+          },
+          {
+            "id": "seats",
+            "at": 46.78,
+            "caption": "",
+            "lines": [
+              "We’ll have installed the seats by noon."
+            ]
+          },
+          {
+            "id": "seatsZh",
+            "at": 49.766,
+            "caption": "我们预计到中午就把座椅装好了。今天只能记为预计，别急着把任务打上完成的勾。",
+            "lines": [
+              "We’ll have installed the seats *by noon*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "核对交付信息",
+            "review": 9.874,
+            "openAt": 39.394,
+            "at": 45.38,
+            "resume": 46.63
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.874,
+          13.34,
+          23.674,
+          32.29,
+          39.394,
+          46.78,
+          49.766
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T11/chapter-2.mp3",
+        "seconds": 47.508,
+        "cues": [
+          {
+            "id": "chain",
+            "at": 0.75,
+            "caption": "刚才是将来完成时。展开缩写，最前面说将来，接着用原形，最后是过去分词。",
+            "lines": [
+              "We’ll have installed → We *will have installed*",
+              "will + have + 过去分词"
+            ]
+          },
+          {
+            "id": "one",
+            "at": 10.334,
+            "caption": "换成她一个人，前面两部分都保留。最后试试写这个动词。",
+            "lines": [
+              "She will have …",
+              "write → wrote → *written*"
+            ]
+          },
+          {
+            "id": "written",
+            "at": 16.802,
+            "caption": "",
+            "lines": [
+              "She’ll have written the report by then."
+            ]
+          },
+          {
+            "id": "writtenZh",
+            "at": 19.476,
+            "caption": "到那时，她预计会写好报告。前面有表示将来的助动词，所以中间不用换成第三人称单数。",
+            "lines": [
+              "She *will have* written the report by then."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 28.96,
+            "caption": "本预计到周三会寄出所有邀请。补出将来完成时。",
+            "lines": [
+              "Ben ___ all the invitations by Wednesday."
+            ]
+          },
+          {
+            "id": "sent",
+            "at": 35.314,
+            "caption": "",
+            "lines": [
+              "Ben will have sent all the invitations by Wednesday."
+            ]
+          },
+          {
+            "id": "sentZh",
+            "at": 38.78,
+            "caption": "预计到周三，本就会寄出所有邀请。中间是原形，最后这个词才是过去分词。",
+            "lines": [
+              "Ben will have *sent* all the invitations by Wednesday."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "检查动词链",
+            "review": 10.334,
+            "openAt": 28.96,
+            "at": 33.914,
+            "resume": 35.164
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          10.334,
+          16.802,
+          19.476,
+          28.96,
+          35.314,
+          38.78
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T11/chapter-3.mp3",
+        "seconds": 25.414,
+        "cues": [
+          {
+            "id": "end",
+            "at": 0.75,
+            "caption": "再听听同一个时间点，两种进度的差别。",
+            "lines": [
+              "明天下午四点"
+            ]
+          },
+          {
+            "id": "during",
+            "at": 5.298,
+            "caption": "",
+            "lines": [
+              "At four, we’ll be editing the report."
+            ]
+          },
+          {
+            "id": "duringZh",
+            "at": 8.212,
+            "caption": "四点时，我们会在编辑报告。这时你看到的是工作中的人。",
+            "lines": [
+              "At four, we’ll *be editing* the report."
+            ]
+          },
+          {
+            "id": "after",
+            "at": 14.92,
+            "caption": "",
+            "lines": [
+              "By four, we’ll have edited the report."
+            ]
+          },
+          {
+            "id": "afterZh",
+            "at": 17.738,
+            "caption": "到四点，我们会把报告编辑好。现在要看的，是预计那时就有的成果。",
+            "lines": [
+              "By four, we’ll *have edited* the report."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          5.298,
+          8.212,
+          14.92,
+          17.738
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/eleventh/T11/explain-1.mp3",
+        "seconds": 11.302,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T11/explain-2.mp3",
+        "seconds": 10.75,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.326
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T11/explain-3.mp3",
+        "seconds": 12.574,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T11/explain-4.mp3",
+        "seconds": 11.398,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T11/explain-5.mp3",
+        "seconds": 10.438,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:start": [
+        4.2
+      ],
+      "0:twoZh": [
+        3.44
+      ],
+      "0:limit": [
+        3.19
+      ],
+      "0:seatsZh": [
+        2.79
+      ],
+      "1:chain": [
+        2.39
+      ],
+      "1:writtenZh": [
+        2.93
+      ]
+    },
+    "captions": {
+      "0:start": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:twoZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:limit": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:seatsZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:chain": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:writtenZh": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "T12": {
+    "phases": [
+      "将来的界点与时长",
+      "持续多久和完成多少"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "现在是早上八点。到十点就连续开车三小时，哪份日程吻合？",
+        "sentence": "By ten, we’ll have been driving for three hours.",
+        "pieces": [
+          "七点出发",
+          "八点出发",
+          "十点出发"
+        ],
+        "answer": "七点出发",
+        "hint": "先找到计算终点，再把三个小时倒回去。",
+        "gloss": "drive 开车 · by ten 到十点"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/eleventh/T12/chapter-1.mp3",
+        "seconds": 62.644,
+        "cues": [
+          {
+            "id": "entry",
+            "at": 1.35,
+            "caption": "今年六月，老师刚拿到一张九年服务证书。她指着明年的日历说了这句话。",
+            "lines": [
+              "今年六月 · 任教九年"
+            ]
+          },
+          {
+            "id": "ten",
+            "at": 9.186,
+            "caption": "",
+            "lines": [
+              "By next June, I’ll have been teaching here for ten years."
+            ]
+          },
+          {
+            "id": "tenZh",
+            "at": 12.892,
+            "caption": "到明年六月，我在这儿就连续教了十年书了。把目光放到明年六月，九年再加一年，正好十年。",
+            "lines": [
+              "*By next June*, I’ll have been teaching here for ten years."
+            ]
+          },
+          {
+            "id": "read",
+            "at": 22.8,
+            "caption": "这一长串，前面把我们带到将来，后面说的是到那时一直在做的事。先读出时间关系，再认形式。",
+            "lines": [
+              "I *will* have been teaching …",
+              "持续到将来的某一刻"
+            ]
+          },
+          {
+            "id": "span",
+            "at": 33.754,
+            "caption": "最后这组说的是时长。六月只是算到那里，老师未必六月就退休。",
+            "lines": [
+              "I’ll have been teaching here *for ten years*."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 40.768,
+            "caption": "现在是早上八点。到十点就连续开车三小时，哪份日程吻合？",
+            "lines": [
+              "By ten, we’ll have been driving for three hours."
+            ]
+          },
+          {
+            "id": "drive",
+            "at": 48.562,
+            "caption": "",
+            "lines": [
+              "By ten, we’ll have been driving for three hours."
+            ]
+          },
+          {
+            "id": "driveZh",
+            "at": 52.1,
+            "caption": "到十点，我们就连续开了三小时车。十点往前数三小时，是七点出发。现在八点只开了一小时。",
+            "lines": [
+              "到十点 · 连续开车三小时"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "核对日程",
+            "review": 9.186,
+            "openAt": 40.768,
+            "at": 47.162,
+            "resume": 48.412
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.186,
+          12.892,
+          22.8,
+          33.754,
+          40.768,
+          48.562,
+          52.1
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T12/chapter-2.mp3",
+        "seconds": 27.282,
+        "cues": [
+          {
+            "id": "report",
+            "at": 0.75,
+            "caption": "同一段旅程也能从另一个角度汇报。",
+            "lines": [
+              "上午十点 · 行程报告"
+            ]
+          },
+          {
+            "id": "distance",
+            "at": 4.266,
+            "caption": "",
+            "lines": [
+              "By ten, we’ll have covered two hundred kilometers."
+            ]
+          },
+          {
+            "id": "howFar",
+            "at": 7.66,
+            "caption": "到十点，我们预计已经走了两百公里。这次用将来完成时，说的是预计走完的里程。",
+            "lines": [
+              "We’ll have covered *two hundred kilometers*."
+            ]
+          },
+          {
+            "id": "returning",
+            "at": 16.084,
+            "caption": "要问开了多久，才需要把持续的过程带出来。遇到这种长结构，先找时间界点，再看后面说的是数量还是时长。",
+            "lines": [
+              "We’ll have ~covered~ two hundred kilometers.",
+              "We’ll have *been driving* for three hours."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          4.266,
+          7.66,
+          16.084
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/eleventh/T12/explain-1.mp3",
+        "seconds": 13.774,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.286
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T12/explain-2.mp3",
+        "seconds": 11.23,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.734
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T12/explain-3.mp3",
+        "seconds": 12.19,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:tenZh": [
+        3.93
+      ],
+      "0:read": [
+        6.59
+      ],
+      "0:driveZh": [
+        3.42
+      ],
+      "1:howFar": [
+        3.09
+      ],
+      "1:returning": [
+        3.89
+      ]
+    },
+    "captions": {
+      "0:tenZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:read": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:driveZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:howFar": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:returning": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "T13": {
+    "phases": [
+      "过去视角下的将来",
+      "过去已有的打算",
+      "找补充事实"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "周五读到这条记录。按原来的说法，包裹预计哪天到？",
+        "sentence": "On Tuesday, Ben said the parcel would arrive on Thursday.",
+        "pieces": [
+          "周二",
+          "周四",
+          "周五"
+        ],
+        "answer": "周四",
+        "hint": "分清本说话的日期、包裹预计到的日期和你读记录的日期。",
+        "gloss": "parcel 包裹 · arrive 到达"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "只读到同事这条旧留言，哪一项适合记入档案？",
+        "sentence": "We were going to open a new store.",
+        "pieces": [
+          "新店确定开张",
+          "计划确定取消",
+          "当时有开店的打算"
+        ],
+        "answer": "当时有开店的打算",
+        "hint": "留言里有没有提到后来到底怎么样？",
+        "gloss": "open a store 开店"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/eleventh/T13/chapter-1.mp3",
+        "seconds": 63.056,
+        "cues": [
+          {
+            "id": "begin",
+            "at": 1.35,
+            "caption": "周三收拾收件箱，我翻到米娅周一的一条语音。注意，她录音的时候是周一。",
+            "lines": [
+              "周一 · 米娅的留言",
+              "周三 · 重听留言"
+            ]
+          },
+          {
+            "id": "original",
+            "at": 9.246,
+            "caption": "",
+            "lines": [
+              "I’ll call you tomorrow."
+            ]
+          },
+          {
+            "id": "then",
+            "at": 11.272,
+            "caption": "我明天给你打电话。她说的明天，是从周一往后一天，也就是周二。",
+            "lines": [
+              "周一 · I’ll call you *tomorrow*."
+            ]
+          },
+          {
+            "id": "retell",
+            "at": 19.318,
+            "caption": "",
+            "lines": [
+              "On Monday, Mia said she would call me on Tuesday."
+            ]
+          },
+          {
+            "id": "retellZh",
+            "at": 23.672,
+            "caption": "周一米娅说，她周二会给我打电话。今天虽然已经是周三，但这件事对说话时的她来说还在将来。",
+            "lines": [
+              "On Monday, Mia said she *would call* me on Tuesday."
+            ]
+          },
+          {
+            "id": "would",
+            "at": 34.088,
+            "caption": "这种从过去看将来的说法，常用这个词加动词原形。时间线上的两天没有变，变的是讲述的角度。",
+            "lines": [
+              "I ~will call~ …",
+              "She *would call* …"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 44.224,
+            "caption": "周五读到这条记录。按原来的说法，包裹预计哪天到？",
+            "lines": [
+              "On Tuesday, Ben said the parcel would arrive on Thursday."
+            ]
+          },
+          {
+            "id": "parcel",
+            "at": 50.338,
+            "caption": "",
+            "lines": [
+              "On Tuesday, Ben said the parcel would arrive on Thursday."
+            ]
+          },
+          {
+            "id": "when",
+            "at": 54.212,
+            "caption": "周二本说，包裹周四会到。周五是你读到记录的日子，不能拿来替换当时的预计。",
+            "lines": [
+              "On ~Tuesday~, Ben said the parcel would arrive on *Thursday*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "确定当时的将来",
+            "review": 19.318,
+            "openAt": 44.224,
+            "at": 48.938,
+            "resume": 50.188
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.246,
+          11.272,
+          19.318,
+          23.672,
+          34.088,
+          44.224,
+          50.338,
+          54.212
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T13/chapter-2.mp3",
+        "seconds": 44.774,
+        "cues": [
+          {
+            "id": "plan",
+            "at": 0.75,
+            "caption": "也可以直接回忆自己原本的安排，不一定是谁说过一句话。",
+            "lines": [
+              "回忆周末的安排"
+            ]
+          },
+          {
+            "id": "visit",
+            "at": 6.358,
+            "caption": "",
+            "lines": [
+              "I was going to visit my aunt."
+            ]
+          },
+          {
+            "id": "visitZh",
+            "at": 8.864,
+            "caption": "我那时打算去看望姑妈。这种说法把当时已有的打算带了出来。把表示现在的助动词换到过去，后面接动作原形。",
+            "lines": [
+              "I ~am~ going to visit …",
+              "I *was* going to visit …"
+            ]
+          },
+          {
+            "id": "parents",
+            "at": 20.348,
+            "caption": "",
+            "lines": [
+              "We were going to take the train."
+            ]
+          },
+          {
+            "id": "parentsZh",
+            "at": 23.094,
+            "caption": "我们那时打算坐火车去。主语换成我们，前面的过去式也跟着变。",
+            "lines": [
+              "We *were* going to take the train."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 30.252,
+            "caption": "只读到同事这条旧留言，哪一项适合记入档案？",
+            "lines": [
+              "We were going to open a new store."
+            ]
+          },
+          {
+            "id": "store",
+            "at": 35.718,
+            "caption": "他们当时计划开新店。这个说法有时让人猜测计划有变，但不能只凭它就断言取消了。",
+            "lines": [
+              "We *were going to open* a new store."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "计划与结果",
+            "review": 6.358,
+            "openAt": 30.252,
+            "at": 34.318,
+            "resume": 35.568
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.358,
+          8.864,
+          20.348,
+          23.094,
+          30.252,
+          35.718
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T13/chapter-3.mp3",
+        "seconds": 21.438,
+        "cues": [
+          {
+            "id": "truth",
+            "at": 0.75,
+            "caption": "再回到第一条语音。米娅后来到底打没打？看看后面的通话记录。",
+            "lines": [
+              "周一 · 说好周二来电"
+            ]
+          },
+          {
+            "id": "called",
+            "at": 7.974,
+            "caption": "",
+            "lines": [
+              "She called me on Tuesday morning."
+            ]
+          },
+          {
+            "id": "calledZh",
+            "at": 10.792,
+            "caption": "她周二上午打来了。这句才是实际发生的事。读旧消息，先找到当时的打算，再找有没有后续证据。",
+            "lines": [
+              "She ~would call~ me.::原来的说法",
+              "She *called* me.::后来的事实"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          7.974,
+          10.792
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/eleventh/T13/explain-1.mp3",
+        "seconds": 10.486,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T13/explain-2.mp3",
+        "seconds": 9.694,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T13/explain-3.mp3",
+        "seconds": 9.07,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T13/explain-4.mp3",
+        "seconds": 12.022,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.974
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T13/explain-5.mp3",
+        "seconds": 10.246,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:retellZh": [
+        3.59
+      ],
+      "0:would": [
+        4.86
+      ],
+      "0:when": [
+        2.88
+      ],
+      "1:visitZh": [
+        5.72
+      ],
+      "1:store": [
+        2.24
+      ],
+      "2:calledZh": [
+        4.28
+      ]
+    },
+    "captions": {
+      "0:retellZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:would": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:when": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:visitZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:store": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:calledZh": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "T14": {
+    "phases": [
+      "预想中的进行时刻",
+      "节目期间与开播时刻"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "周二排节目。要避开预想中的直播，哪通电话应该改时间？",
+        "sentence": "On Tuesday, Ben said they would be airing the news at seven on Friday.",
+        "pieces": [
+          "周二七点",
+          "周五七点",
+          "周四七点"
+        ],
+        "answer": "周五七点",
+        "hint": "找出排节目那天，然后看新闻播出放在哪一天的几点。",
+        "gloss": "air the news 播新闻"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/eleventh/T14/chapter-1.mp3",
+        "seconds": 47.366,
+        "cues": [
+          {
+            "id": "monday",
+            "at": 1.35,
+            "caption": "周一，节目组说周二傍晚没空接电话。先听他们当时怎么安排。",
+            "lines": [
+              "周一 · 商量周二的安排"
+            ]
+          },
+          {
+            "id": "news",
+            "at": 8.144,
+            "caption": "",
+            "lines": [
+              "They said they would be filming at six on Tuesday."
+            ]
+          },
+          {
+            "id": "newsZh",
+            "at": 11.37,
+            "caption": "他们说，周二六点会在拍摄。从周一往后看，先找到周二六点。",
+            "lines": [
+              "They said they would be filming *at six on Tuesday*."
+            ]
+          },
+          {
+            "id": "inside",
+            "at": 19.206,
+            "caption": "再拉近一点。六点落在预计的拍摄过程中。跟将来进行时比，只换最前面表示视角的词。",
+            "lines": [
+              "will be filming",
+              "*would* be filming"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 29.992,
+            "caption": "周二排节目。要避开预想中的直播，哪通电话应该改时间？",
+            "lines": [
+              "On Tuesday, Ben said they would be airing the news at seven on Friday."
+            ]
+          },
+          {
+            "id": "friday",
+            "at": 37.21,
+            "caption": "本周二说，周五七点他们会在播新闻。周二是他说话的日子，周五七点才是预计播出的时刻。",
+            "lines": [
+              "On Tuesday, Ben said they would be airing the news",
+              "*at seven on Friday*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "定位预想时刻",
+            "review": 8.144,
+            "openAt": 29.992,
+            "at": 35.81,
+            "resume": 37.06
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.144,
+          11.37,
+          19.206,
+          29.992,
+          37.21
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T14/chapter-2.mp3",
+        "seconds": 20.208,
+        "cues": [
+          {
+            "id": "exact",
+            "at": 0.75,
+            "caption": "这能不能用来填写准确的开播时间？听另一条通知。",
+            "lines": [
+              "要填的是开播时间"
+            ]
+          },
+          {
+            "id": "start",
+            "at": 6.358,
+            "caption": "",
+            "lines": [
+              "Ben said the news would start at seven."
+            ]
+          },
+          {
+            "id": "startZh",
+            "at": 9.512,
+            "caption": "本说新闻会在七点开始。要确定预计的起点，得有开始这样的信息。光说到时正在播，还不够。",
+            "lines": [
+              "would be airing the news::预计正在播",
+              "would *start* at seven::预计七点开播"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          6.358,
+          9.512
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/eleventh/T14/explain-1.mp3",
+        "seconds": 12.43,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.526
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T14/explain-2.mp3",
+        "seconds": 10.174,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T14/explain-3.mp3",
+        "seconds": 10.03,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:inside": [
+        5.08
+      ],
+      "0:friday": [
+        4.14
+      ],
+      "1:startZh": [
+        6.33
+      ]
+    },
+    "captions": {
+      "0:inside": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:friday": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:startZh": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "T15": {
+    "phases": [
+      "过去作出的完成预期",
+      "只有预计时怎样记"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "仅凭这份简报，能给工程登记什么状态？",
+        "sentence": "In April, the builder predicted they would have finished by June.",
+        "pieces": [
+          "已确认如期交付",
+          "当时预计到六月会完工",
+          "已确认延期"
+        ],
+        "answer": "当时预计到六月会完工",
+        "hint": "四月说这句话时，六月的实际结果已经出来了吗？",
+        "gloss": "builder 建筑商 · predict 预计 · by June 到六月时"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/eleventh/T15/chapter-1.mp3",
+        "seconds": 42.088,
+        "cues": [
+          {
+            "id": "intro",
+            "at": 1.35,
+            "caption": "现在是周六。翻到周一的会议记录，项目负责人当时说了一句话。",
+            "lines": [
+              "周一 · 会议记录"
+            ]
+          },
+          {
+            "id": "expected",
+            "at": 8.358,
+            "caption": "",
+            "lines": [
+              "On Monday, Ben said the team would have finished by Friday."
+            ]
+          },
+          {
+            "id": "explain",
+            "at": 11.992,
+            "caption": "周一本说，预计团队到周五就会完工。先站到周一往后看，周五是他给出的期限。",
+            "lines": [
+              "On ~Monday~, Ben said the team would have finished *by Friday*."
+            ]
+          },
+          {
+            "id": "split",
+            "at": 21.17,
+            "caption": "现在，从预想中的周五回头看，他预计工作已经做完。前面表示过去的预期，后面说到那时完成。",
+            "lines": [
+              "*would* have finished::当时预计",
+              "would *have finished*::到时已完成"
+            ]
+          },
+          {
+            "id": "fact",
+            "at": 31.264,
+            "caption": "",
+            "lines": [
+              "The team finished on Saturday."
+            ]
+          },
+          {
+            "id": "factZh",
+            "at": 34.082,
+            "caption": "实际记录写的是周六完工。原来的预计和最后的事实，完全可能不一样。",
+            "lines": [
+              "would have finished ~by Friday~",
+              "finished *on Saturday*"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          8.358,
+          11.992,
+          21.17,
+          31.264,
+          34.082
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T15/chapter-2.mp3",
+        "seconds": 28.672,
+        "cues": [
+          {
+            "id": "library",
+            "at": 0.75,
+            "caption": "这次换到图书馆。你只有施工前的一份旧简报，没有验收记录。",
+            "lines": [
+              "图书馆 · 施工前简报"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 7.486,
+            "caption": "仅凭这份简报，能给工程登记什么状态？",
+            "lines": [
+              "In April, the builder predicted they would have finished by June."
+            ]
+          },
+          {
+            "id": "june",
+            "at": 13.36,
+            "caption": "",
+            "lines": [
+              "In April, the builder predicted they would have finished by June."
+            ]
+          },
+          {
+            "id": "missing",
+            "at": 17.378,
+            "caption": "四月，建筑商预计到六月就会完工。实际交付可能准时，也可能延期。要判断结果，得再找后来的记录。",
+            "lines": [
+              "In April … *would have finished* by June.::当时的预计"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "判断证据",
+            "review": 0.75,
+            "openAt": 7.486,
+            "at": 11.96,
+            "resume": 13.21
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.486,
+          13.36,
+          17.378
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/eleventh/T15/explain-1.mp3",
+        "seconds": 10.726,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.598
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T15/explain-2.mp3",
+        "seconds": 9.526,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T15/explain-3.mp3",
+        "seconds": 13.15,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.934
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:explain": [
+        3.61
+      ],
+      "0:split": [
+        5.03
+      ],
+      "1:missing": [
+        3.46
+      ]
+    },
+    "captions": {
+      "0:explain": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:split": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:missing": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "T16": {
+    "phases": [
+      "在旧访谈里找两处时间",
+      "换一份采访记录"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "这十五年应该填在哪一栏？",
+        "sentence": "He said he would have been playing in the band for fifteen years by July.",
+        "pieces": [
+          "采访当天的年数",
+          "七月之后再演奏的年数",
+          "预计到七月的总年数"
+        ],
+        "answer": "预计到七月的总年数",
+        "hint": "先找到七月，再看这十五年是从那里向前算，还是以后再加的。",
+        "gloss": "play in the band 在乐团演奏 · by July 到七月"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/eleventh/T16/chapter-1.mp3",
+        "seconds": 41.96,
+        "cues": [
+          {
+            "id": "intro",
+            "at": 1.35,
+            "caption": "这是一段十年前的采访。那时陈老师教书二十年了，再过十年才计划退休。",
+            "lines": [
+              "采访时 · 已教二十年",
+              "计划十年后退休"
+            ]
+          },
+          {
+            "id": "retire",
+            "at": 9.564,
+            "caption": "",
+            "lines": [
+              "She said she would have been teaching",
+              "for thirty years by the time she retired."
+            ]
+          },
+          {
+            "id": "meaning",
+            "at": 14.062,
+            "caption": "她说，等到退休时，她就连续教书三十年了。先找到她当时往后看的那一天。",
+            "lines": [
+              "She said she would have been teaching",
+              "for thirty years *by the time she retired*."
+            ]
+          },
+          {
+            "id": "years",
+            "at": 23.436,
+            "caption": "再从预计退休那天往前算，原来的二十年，再加后来预计的十年。三十年指的是整段教龄。",
+            "lines": [
+              "She said she would have been teaching",
+              "*for thirty years* by the time she retired."
+            ]
+          },
+          {
+            "id": "read",
+            "at": 32.984,
+            "caption": "前面看到这个词，回到她当时的想法。后面这一串合在一起，说到那一天预计会持续多久。",
+            "lines": [
+              "*would* have been teaching",
+              "would *have been teaching*"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          9.564,
+          14.062,
+          23.436,
+          32.984
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T16/chapter-2.mp3",
+        "seconds": 27.208,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "换到乐团。现在整理的是几年前团长说的话。",
+            "lines": [
+              "乐团 · 旧采访"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 5.974,
+            "caption": "这十五年应该填在哪一栏？",
+            "lines": [
+              "He said he would have been playing in the band for fifteen years by July."
+            ]
+          },
+          {
+            "id": "july",
+            "at": 10.072,
+            "caption": "",
+            "lines": [
+              "He said he would have been playing in the band",
+              "for fifteen years by July."
+            ]
+          },
+          {
+            "id": "result",
+            "at": 14.57,
+            "caption": "他说，到七月自己就在乐团连续演奏十五年了。采访当天还没到七月，十五年也包含了后面预计的那一段。",
+            "lines": [
+              "for fifteen years *by July*"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "时长归属",
+            "review": 0.75,
+            "openAt": 5.974,
+            "at": 8.672,
+            "resume": 9.922
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.974,
+          10.072,
+          14.57
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/eleventh/T16/explain-1.mp3",
+        "seconds": 11.062,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.358
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T16/explain-2.mp3",
+        "seconds": 11.926,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.878
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T16/explain-3.mp3",
+        "seconds": 14.494,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.598
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:years": [
+        5.83
+      ],
+      "0:read": [
+        3.39
+      ],
+      "1:result": [
+        5.82
+      ]
+    },
+    "captions": {
+      "0:years": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:read": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:result": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "T17": {
+    "phases": [
+      "过去的状态和习惯",
+      "有背景的反复动作",
+      "一次发生的事件"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "现在操场是草地，以前这里有个水池。怎么介绍过去的样子？",
+        "sentence": "There ___ a pond here.",
+        "pieces": [
+          "used to be",
+          "used to was",
+          "used be"
+        ],
+        "answer": "used to be",
+        "hint": "把表示以前的整组留下，再找表示存在的动词原形。",
+        "gloss": "pond 水池 · be → was 原形和过去式"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "童年回忆里，哪件事适合用刚才表示常常的说法来讲？",
+        "sentence": "We owned a boat.\nWe rowed across the river every Sunday.",
+        "pieces": [
+          "两句都只说一次",
+          "第一句的拥有",
+          "第二句的划船"
+        ],
+        "answer": "第二句的划船",
+        "hint": "哪个说的是长期拥有，哪个动作每周重复？",
+        "gloss": "own 拥有 · row 划船 · every Sunday 每周日"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "给旧照片配说明。哪一句说的是某一次发生的事？",
+        "sentence": "We played there every day.\nOne morning, we found a kitten.\nWe used to feed the birds.",
+        "pieces": [
+          "第一句",
+          "第二句",
+          "第三句"
+        ],
+        "answer": "第二句",
+        "hint": "看看哪一句把镜头放到某一天的早晨。",
+        "gloss": "kitten 小猫 · feed 喂 · birds 鸟"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/eleventh/T17/chapter-1.mp3",
+        "seconds": 62.568,
+        "cues": [
+          {
+            "id": "intro",
+            "at": 1.35,
+            "caption": "同样是在回忆过去，这一次我们不用等后续结果。听一听，小学时的家在哪里？放学后又常做什么？",
+            "lines": [
+              "一段放学路上的回忆"
+            ]
+          },
+          {
+            "id": "home",
+            "at": 12.274,
+            "caption": "",
+            "lines": [
+              "I used to live near the river."
+            ]
+          },
+          {
+            "id": "homeZh",
+            "at": 14.54,
+            "caption": "我以前住在河边。这是一段持续的居住状态。这样说，通常也让人理解为现在已经不住那儿了。",
+            "lines": [
+              "I *used to live* near the river."
+            ]
+          },
+          {
+            "id": "after",
+            "at": 23.648,
+            "caption": "",
+            "lines": [
+              "I used to walk home from school."
+            ]
+          },
+          {
+            "id": "afterZh",
+            "at": 26.154,
+            "caption": "我以前常从学校走回家。走路是一件反复做的事。前面这一组既能说以前的状态，也能说以前的习惯。",
+            "lines": [
+              "I used to ~live~ near the river.",
+              "I used to *walk* home from school."
+            ]
+          },
+          {
+            "id": "base",
+            "at": 37.118,
+            "caption": "留意，过去的意思已经在前面了。后面的动作保留原形，不用再变成过去式。",
+            "lines": [
+              "used to + 动词原形",
+              "used to *live* · used to *walk*"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 45.854,
+            "caption": "现在操场是草地，以前这里有个水池。怎么介绍过去的样子？",
+            "lines": [
+              "There ___ a pond here."
+            ]
+          },
+          {
+            "id": "pond",
+            "at": 53.072,
+            "caption": "",
+            "lines": [
+              "There used to be a pond here."
+            ]
+          },
+          {
+            "id": "pondZh",
+            "at": 55.89,
+            "caption": "这里以前有个水池。我们描述的是过去的一种状态，后面用原形。",
+            "lines": [
+              "There used to *be* a pond here."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "描述过去的状态",
+            "review": 12.274,
+            "openAt": 45.854,
+            "at": 51.672,
+            "resume": 52.922
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          12.274,
+          14.54,
+          23.648,
+          26.154,
+          37.118,
+          45.854,
+          53.072,
+          55.89
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T17/chapter-2.mp3",
+        "seconds": 57.014,
+        "cues": [
+          {
+            "id": "set",
+            "at": 0.75,
+            "caption": "已经说清是小时候了，接下来还可以这样往下讲。",
+            "lines": [
+              "小时候 · 每天放学后"
+            ]
+          },
+          {
+            "id": "memory",
+            "at": 5.806,
+            "caption": "",
+            "lines": [
+              "When I was little, I would stop at the bakery every day."
+            ]
+          },
+          {
+            "id": "memoryZh",
+            "at": 9.344,
+            "caption": "我小时候每天都会在面包店停一停。这里有过去的背景，也有反复发生的动作，所以这个词读成过去常常。",
+            "lines": [
+              "~When I was little~, I *would stop* at the bakery every day."
+            ]
+          },
+          {
+            "id": "past",
+            "at": 20.088,
+            "caption": "前面讲旧留言时，同一个词表示后来会怎么样。现在一听到小时候每天做什么，就知道是在回忆习惯。",
+            "lines": [
+              "She said she *would call*.::当时说会打来",
+              "Every day I *would stop* …::那时常停下"
+            ]
+          },
+          {
+            "id": "state",
+            "at": 29.462,
+            "caption": "如果只想说过去一直住在哪儿，用前面学的说法，或者直接用一般过去时更自然。",
+            "lines": [
+              "I *used to live* near the river.",
+              "I lived near the river."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 37.578,
+            "caption": "童年回忆里，哪件事适合用刚才表示常常的说法来讲？",
+            "lines": [
+              "We owned a boat.",
+              "We rowed across the river every Sunday."
+            ]
+          },
+          {
+            "id": "boat",
+            "at": 43.284,
+            "caption": "",
+            "lines": [
+              "Every Sunday, we would row across the river."
+            ]
+          },
+          {
+            "id": "boatZh",
+            "at": 46.51,
+            "caption": "那时每周日，我们都会划船过河。划船可以一次又一次地做，拥有一条船描述的是状态。",
+            "lines": [
+              "We ~owned~ a boat.",
+              "Every Sunday, we *would row* across the river."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "分辨动作和状态",
+            "review": 5.806,
+            "openAt": 37.578,
+            "at": 41.884,
+            "resume": 43.134
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.806,
+          9.344,
+          20.088,
+          29.462,
+          37.578,
+          43.284,
+          46.51
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T17/chapter-3.mp3",
+        "seconds": 36.774,
+        "cues": [
+          {
+            "id": "one",
+            "at": 0.75,
+            "caption": "有一天，面包店里出了件意料之外的事。",
+            "lines": [
+              "放学路上的意外"
+            ]
+          },
+          {
+            "id": "lost",
+            "at": 5.326,
+            "caption": "",
+            "lines": [
+              "One Friday, I lost my keys there."
+            ]
+          },
+          {
+            "id": "lostZh",
+            "at": 8.24,
+            "caption": "有个星期五，我在那儿丢了钥匙。这次只发生了一回，直接用一般过去时。",
+            "lines": [
+              "~One Friday~, I *lost* my keys there."
+            ]
+          },
+          {
+            "id": "check3",
+            "at": 16.404,
+            "caption": "给旧照片配说明。哪一句说的是某一次发生的事？",
+            "lines": [
+              "We played there every day.",
+              "One morning, we found a kitten.",
+              "We used to feed the birds."
+            ]
+          },
+          {
+            "id": "found",
+            "at": 22.038,
+            "caption": "",
+            "lines": [
+              "One morning, we found a kitten."
+            ]
+          },
+          {
+            "id": "final",
+            "at": 24.856,
+            "caption": "一天早上，我们发现一只小猫。第一句也用一般过去时，却是在说每天玩。分清一次和反复，还要看时间背景。",
+            "lines": [
+              "We played there *every day*.",
+              "*One morning*, we found a kitten."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "挑出单次事件",
+            "review": 0.75,
+            "openAt": 16.404,
+            "at": 20.638,
+            "resume": 21.888
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.326,
+          8.24,
+          16.404,
+          22.038,
+          24.856
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/eleventh/T17/explain-1.mp3",
+        "seconds": 10.342,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T17/explain-2.mp3",
+        "seconds": 10.246,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T17/explain-3.mp3",
+        "seconds": 13.222,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.358
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T17/explain-4.mp3",
+        "seconds": 11.062,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.638
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eleventh/T17/explain-5.mp3",
+        "seconds": 10.582,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:intro": [
+        5.02
+      ],
+      "0:homeZh": [
+        4
+      ],
+      "0:afterZh": [
+        5.01
+      ],
+      "1:memoryZh": [
+        3.42
+      ],
+      "1:past": [
+        4.11
+      ],
+      "1:boatZh": [
+        3.74
+      ],
+      "2:final": [
+        7.05
+      ]
+    },
+    "captions": {
+      "0:intro": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:homeZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:afterZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:memoryZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:past": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:boatZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:final": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,4236 @@
+{
+  "I01": {
+    "phases": [
+      "一句话放进宾语位置",
+      "引导词和从句内部的主谓",
+      "说话、想法和事实"
+    ],
+    "checks": {
+      "1": {
+        "kind": "span",
+        "prompt": "换一份新闻。连同连接词，圈出校长说的全部内容，别漏掉否定。",
+        "sentence": "The principal says that the library is not closing.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@3-8",
+        "hint": "先读到校长说。后面的内容里，图书馆是主语，它到底关不关？",
+        "gloss": "principal 校长 · library 图书馆 · close 关闭"
+      },
+      "2": {
+        "kind": "word",
+        "prompt": "查一条招募消息。真正负责接待的是谁？请点出原文里的名词。",
+        "sentence": "The coach says that volunteers will welcome guests.",
+        "selection": {},
+        "answer": "@4",
+        "hint": "谁在说这条消息？从连接词后重新出发，谁将要接待？",
+        "gloss": "coach 教练 · volunteer 志愿者 · welcome 接待"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fifteenth/I01/chapter-1.mp3",
+        "seconds": 73.524,
+        "cues": [
+          {
+            "id": "studio",
+            "at": 1.35,
+            "caption": "你来帮校报整理采访。记者问，游泳馆今天开不开？先听馆长怎么回答。",
+            "lines": [
+              "采访现场 · 泳池开放时间"
+            ]
+          },
+          {
+            "id": "said",
+            "at": 8.466,
+            "caption": "",
+            "lines": [
+              "The pool is open."
+            ]
+          },
+          {
+            "id": "fact",
+            "at": 10.42,
+            "caption": "泳池开着。这句话可以单独说出来。写成报道时，我们还想把消息来源留在前面。",
+            "lines": [
+              "“The pool is open.”"
+            ]
+          },
+          {
+            "id": "report",
+            "at": 19.396,
+            "caption": "",
+            "lines": [
+              "The manager says that the pool is open."
+            ]
+          },
+          {
+            "id": "voice",
+            "at": 22.55,
+            "caption": "馆长说泳池开着。先读到馆长说，谁在说，到这儿我们就知道了。",
+            "lines": [
+              "*The manager says* that the pool is open."
+            ]
+          },
+          {
+            "id": "thing",
+            "at": 30.126,
+            "caption": "说了什么？把原来的整句话接到说后面。前面加上板书里的这个连接词，从这里一直读到句末，整体作宾语。",
+            "lines": [
+              "“The pool is open.”"
+            ]
+          },
+          {
+            "id": "object",
+            "at": 41.574,
+            "caption": "以前，宾语可以是一个名词。现在，连同后面的一组主谓，整个从句都在回答同一个问题。",
+            "lines": [
+              "I know *the answer*.",
+              "I know *that the pool is open*."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 51.158,
+            "caption": "换一份新闻。连同连接词，圈出校长说的全部内容，别漏掉否定。",
+            "lines": [
+              "The principal says that the library is not closing."
+            ]
+          },
+          {
+            "id": "notice",
+            "at": 59.264,
+            "caption": "",
+            "lines": [
+              "The principal says that the library is not closing."
+            ]
+          },
+          {
+            "id": "not",
+            "at": 62.898,
+            "caption": "校长说图书馆不会关闭。句子开头交代谁说的，后面一整段才是报道的内容。漏掉否定，新闻就写反了。",
+            "lines": [
+              "The principal says *that the library is not closing*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "记录消息",
+            "review": 30.126,
+            "openAt": 51.158,
+            "at": 57.864,
+            "resume": 59.114
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.466,
+          10.42,
+          19.396,
+          22.55,
+          30.126,
+          41.574,
+          51.158,
+          59.264,
+          62.898
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I01/chapter-2.mp3",
+        "seconds": 50.586,
+        "cues": [
+          {
+            "id": "words",
+            "at": 0.75,
+            "caption": "回到馆长说的那句话。刚才多加的小词，在后面做动作吗？",
+            "lines": [
+              "The manager says *that* the pool is open."
+            ]
+          },
+          {
+            "id": "inside",
+            "at": 7.188,
+            "caption": "单看后半句，泳池是主语，开着是它的状态。句子已经能说完整。这里的连接词用来引出内容，自己不当主语或宾语。",
+            "lines": [
+              "The manager says that *the pool is open*."
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 19.662,
+            "caption": "回想一下上一章。说到昨天关闭的泳池，关闭这个动作需要一个主语。这时，关系词接手了泳池的位置。",
+            "lines": [
+              "the pool *that closed yesterday*::昨天关闭的泳池"
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 30.978,
+            "caption": "查一条招募消息。真正负责接待的是谁？请点出原文里的名词。",
+            "lines": [
+              "The coach says that volunteers will welcome guests."
+            ]
+          },
+          {
+            "id": "guests",
+            "at": 38.364,
+            "caption": "",
+            "lines": [
+              "The coach says that volunteers will welcome guests."
+            ]
+          },
+          {
+            "id": "doer",
+            "at": 42.382,
+            "caption": "教练说志愿者会接待客人。教练是消息来源，志愿者才是从句里做事的人。",
+            "lines": [
+              "The coach says that *volunteers* will welcome guests."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "听清谁做",
+            "review": 7.188,
+            "openAt": 30.978,
+            "at": 36.964,
+            "resume": 38.214
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.188,
+          19.662,
+          30.978,
+          38.364,
+          42.382
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I01/chapter-3.mp3",
+        "seconds": 29.954,
+        "cues": [
+          {
+            "id": "believe",
+            "at": 0.75,
+            "caption": "除了说，我们还能把一个想法放到相信、认为这些动词后面。",
+            "lines": [
+              "校报 · 赛前预测"
+            ]
+          },
+          {
+            "id": "think",
+            "at": 6.978,
+            "caption": "",
+            "lines": [
+              "I think that our team will win."
+            ]
+          },
+          {
+            "id": "guess",
+            "at": 9.652,
+            "caption": "我觉得我们队会赢。后面是我想的内容。写报道时也要保留这是我的判断，不能把它当成比赛结果。",
+            "lines": [
+              "I think *that our team will win*."
+            ]
+          },
+          {
+            "id": "end",
+            "at": 19.808,
+            "caption": "碰到这样的句子，先读消息来自谁，再读完整的内容。里面还可以有另一组人、动作和时间。",
+            "lines": [
+              "主句 · 谁说或谁认为",
+              "宾语从句 · 说了什么，怎么想"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          6.978,
+          9.652,
+          19.808
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fifteenth/I01/explain-1.mp3",
+        "seconds": 10.654,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.806
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I01/explain-2.mp3",
+        "seconds": 8.59,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I01/explain-3.mp3",
+        "seconds": 8.11,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I01/explain-4.mp3",
+        "seconds": 10.726,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I01/explain-5.mp3",
+        "seconds": 9.622,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:fact": [
+        3.85
+      ],
+      "0:thing": [
+        4.05
+      ],
+      "0:object": [
+        2.9
+      ],
+      "0:not": [
+        6.64
+      ],
+      "1:inside": [
+        6.61
+      ],
+      "1:compare": [
+        6.81
+      ],
+      "2:guess": [
+        3.93
+      ],
+      "2:end": [
+        5.36
+      ]
+    },
+    "captions": {
+      "0:fact": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:thing": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:object": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:not": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:inside": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:compare": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:guess": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:end": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "I02": {
+    "phases": [
+      "省去引导内容的词",
+      "名词后也可能省去关系词",
+      "读到第二个主语时"
+    ],
+    "checks": {
+      "1": {
+        "kind": "word",
+        "prompt": "想把省去的连接词补回来。它应该紧跟在哪个词后面？请点那个词。",
+        "sentence": "I know the shop closes at six.",
+        "selection": {},
+        "answer": "@1",
+        "hint": "先找表示知道的动作。商店是关门这个动作的主语，要留在后面的小句里。",
+        "gloss": "shop 商店 · close 关门"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "同事写下两句话。哪一句里，米娅写的这部分用来说明是哪张便条？",
+        "sentence": "A  I think Mia wrote the note.\nB  The note Mia wrote was short.",
+        "pieces": [
+          "A",
+          "B"
+        ],
+        "answer": "B",
+        "hint": "试着先单独读两个句子的主干。剩下的那一段，放回去能不能回答是哪张便条？",
+        "gloss": "note 便条 · short 短的"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fifteenth/I02/chapter-1.mp3",
+        "seconds": 60.42,
+        "cues": [
+          {
+            "id": "opening",
+            "at": 1.35,
+            "caption": "编辑发来一句很短的回复。先听完整一点的说法。",
+            "lines": [
+              "校报编辑 · 等待稿件"
+            ]
+          },
+          {
+            "id": "full",
+            "at": 6.546,
+            "caption": "",
+            "lines": [
+              "I think that Ben took the photo."
+            ]
+          },
+          {
+            "id": "translate",
+            "at": 9.292,
+            "caption": "我想这张照片是本拍的。认为后面的内容有自己的主语，还有拍照这个动作。",
+            "lines": [
+              "I think *that* Ben took the photo."
+            ]
+          },
+          {
+            "id": "fewer",
+            "at": 17.176,
+            "caption": "",
+            "lines": [
+              "I think Ben took the photo."
+            ]
+          },
+          {
+            "id": "same",
+            "at": 19.61,
+            "caption": "意思没变。日常说话里，认为后面引出内容的这个词常常省去。它没写出来，从句还在。",
+            "lines": [
+              "I think ~that~ Ben took the photo.",
+              "I think Ben took the photo."
+            ]
+          },
+          {
+            "id": "short",
+            "at": 29.914,
+            "caption": "试着在心里补回来。本拍了照片这句话已经完整，把这一整段放在认为后面，就知道说话人怎么想。",
+            "lines": [
+              "I think *Ben took the photo*."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 39.978,
+            "caption": "想把省去的连接词补回来。它应该紧跟在哪个词后面？请点那个词。",
+            "lines": [
+              "I know the shop closes at six."
+            ]
+          },
+          {
+            "id": "shop",
+            "at": 47.604,
+            "caption": "",
+            "lines": [
+              "I know the shop closes at six."
+            ]
+          },
+          {
+            "id": "known",
+            "at": 50.662,
+            "caption": "我知道店六点关门。把连接词补在知道后面，商店和关门时间就都在后面这件事里了。",
+            "lines": [
+              "I know the shop closes at six."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "补回连接词",
+            "review": 29.914,
+            "openAt": 39.978,
+            "at": 46.204,
+            "resume": 47.454
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          6.546,
+          9.292,
+          17.176,
+          19.61,
+          29.914,
+          39.978,
+          47.604,
+          50.662
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I02/chapter-2.mp3",
+        "seconds": 63.558,
+        "cues": [
+          {
+            "id": "switch",
+            "at": 0.75,
+            "caption": "再来读一个开头很像的片段。这次，从报道本身说起。",
+            "lines": [
+              "The story …"
+            ]
+          },
+          {
+            "id": "other",
+            "at": 6.666,
+            "caption": "",
+            "lines": [
+              "The story Mia wrote was short."
+            ]
+          },
+          {
+            "id": "report",
+            "at": 9.82,
+            "caption": "米娅写的那篇报道很短。先轻读中间几个词，你会听到，报道很短。",
+            "lines": [
+              "The story ~Mia wrote~ was short."
+            ]
+          },
+          {
+            "id": "restore",
+            "at": 18.684,
+            "caption": "中间说米娅写，写了什么呢？把报道放回去，刚好作写的宾语。这里省掉的是描述报道的关系词。",
+            "lines": [
+              "The story *Mia wrote* was short."
+            ]
+          },
+          {
+            "id": "two",
+            "at": 29.262,
+            "caption": "上一句，我们问认为的内容是什么。这一句，我们问是哪一篇报道。即使两边都能补同一个词，它们担任的工作也不同。",
+            "lines": [
+              "I think *that* Ben took the photo.",
+              "The story *that* Mia wrote was short."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 41.738,
+            "caption": "同事写下两句话。哪一句里，米娅写的这部分用来说明是哪张便条？",
+            "lines": [
+              "A  I think Mia wrote the note.",
+              "B  The note Mia wrote was short."
+            ]
+          },
+          {
+            "id": "note",
+            "at": 49.772,
+            "caption": "",
+            "lines": [
+              "The note Mia wrote was short."
+            ]
+          },
+          {
+            "id": "which",
+            "at": 52.35,
+            "caption": "米娅写的便条很短。米娅写的是便条，整段修饰便条。另一句则是我认为，这张便条是米娅写的。",
+            "lines": [
+              "The note *Mia wrote* was short."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "比较两句",
+            "review": 18.684,
+            "openAt": 41.738,
+            "at": 48.372,
+            "resume": 49.622
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.666,
+          9.82,
+          18.684,
+          29.262,
+          41.738,
+          49.772,
+          52.35
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I02/chapter-3.mp3",
+        "seconds": 25.414,
+        "cues": [
+          {
+            "id": "last",
+            "at": 0.75,
+            "caption": "再听一句稍长的。同一个句子里，前面是报道这件事，后面还有另一组主谓。",
+            "lines": [
+              "校报 · 设备情况"
+            ]
+          },
+          {
+            "id": "room",
+            "at": 8.754,
+            "caption": "",
+            "lines": [
+              "The editor says the camera still works."
+            ]
+          },
+          {
+            "id": "finish",
+            "at": 12.46,
+            "caption": "编辑说相机还能用。相机自己作后面那句话的主语。意思容易误读，或者句子更复杂时，把连接词写出来会更清楚。",
+            "lines": [
+              "The editor says *the camera still works*."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          8.754,
+          12.46
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fifteenth/I02/explain-1.mp3",
+        "seconds": 8.734,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I02/explain-2.mp3",
+        "seconds": 9.934,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I02/explain-3.mp3",
+        "seconds": 9.382,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.294
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I02/explain-4.mp3",
+        "seconds": 13.88,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          },
+          {
+            "at": 4.944
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I02/explain-5.mp3",
+        "seconds": 11.062,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:same": [
+        6.56
+      ],
+      "0:short": [
+        2.04
+      ],
+      "0:known": [
+        2.54
+      ],
+      "1:restore": [
+        6.21
+      ],
+      "1:two": [
+        6.76
+      ],
+      "1:which": [
+        5.77
+      ],
+      "2:finish": [
+        5.75
+      ]
+    },
+    "captions": {
+      "0:same": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:short": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:known": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:restore": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:two": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:which": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:finish": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "I03": {
+    "phases": [
+      "主语可以是一件事",
+      "主句谓语在整段主语之后",
+      "从句作主语时的一致"
+    ],
+    "checks": {
+      "1": {
+        "kind": "span",
+        "prompt": "图书馆收到迟来的好消息。请圈出让我们高兴的完整主语。",
+        "sentence": "That the books finally arrived pleased us.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@0-4",
+        "hint": "是书本身，还是书终于到了？从句首的连接词读到到达。",
+        "gloss": "finally 终于 · arrive 到达 · please 使高兴"
+      },
+      "2": {
+        "kind": "word",
+        "prompt": "报告里先后提到两件事。请点出主句中表达老师感受的那个动词。",
+        "sentence": "That Jo stayed and helped impressed the teacher.",
+        "selection": {},
+        "answer": "@5",
+        "hint": "留下和帮忙都属于乔做的事。把它们一起当成这件事，再往后读。",
+        "gloss": "stay 留下 · help 帮忙 · impress 给…留下深刻印象"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fifteenth/I03/chapter-1.mp3",
+        "seconds": 62.424,
+        "cues": [
+          {
+            "id": "begin",
+            "at": 1.35,
+            "caption": "昨天的比赛爆出冷门。先用一个名词告诉同事，什么让我们吃惊。",
+            "lines": [
+              "体育新闻 · 爆冷"
+            ]
+          },
+          {
+            "id": "result",
+            "at": 7.674,
+            "caption": "",
+            "lines": [
+              "The result surprised us."
+            ]
+          },
+          {
+            "id": "meaning",
+            "at": 10.732,
+            "caption": "比赛结果让我们吃惊。结果是主语，后面说这个结果带来了什么感受。",
+            "lines": [
+              "*The result* surprised us."
+            ]
+          },
+          {
+            "id": "change",
+            "at": 18.41,
+            "caption": "",
+            "lines": [
+              "That our team won surprised us."
+            ]
+          },
+          {
+            "id": "whole",
+            "at": 21.228,
+            "caption": "我们队获胜这件事让我们吃惊。后面让我们吃惊几个词没动，前面的结果换成了一整件事。",
+            "lines": [
+              "The result surprised us."
+            ]
+          },
+          {
+            "id": "subject",
+            "at": 30.264,
+            "caption": "从句像原来的名词一样占着主语的位置，就叫主语从句。这里开头的连接词要保留，帮我们认出整个主语从哪里开始。",
+            "lines": [
+              "*That our team won* surprised us.::主语从句"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 42.06,
+            "caption": "图书馆收到迟来的好消息。请圈出让我们高兴的完整主语。",
+            "lines": [
+              "That the books finally arrived pleased us."
+            ]
+          },
+          {
+            "id": "books",
+            "at": 48.654,
+            "caption": "",
+            "lines": [
+              "That the books finally arrived pleased us."
+            ]
+          },
+          {
+            "id": "event",
+            "at": 51.88,
+            "caption": "书终于到了，我们为这件事高兴。开头的从句要读到到达为止，后面才说我们有什么感受。",
+            "lines": [
+              "*That the books finally arrived* pleased us."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "找整件事",
+            "review": 30.264,
+            "openAt": 42.06,
+            "at": 47.254,
+            "resume": 48.504
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          7.674,
+          10.732,
+          18.41,
+          21.228,
+          30.264,
+          42.06,
+          48.654,
+          51.88
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I03/chapter-2.mp3",
+        "seconds": 45.922,
+        "cues": [
+          {
+            "id": "again",
+            "at": 0.75,
+            "caption": "回到比赛那一句。两个动词挨得很近，哪个才说出消息的影响？",
+            "lines": [
+              "That our team won surprised us."
+            ]
+          },
+          {
+            "id": "inner",
+            "at": 7.218,
+            "caption": "第一个动作是赢。谁赢了？我们队。它跟队伍配对，在从句里面。",
+            "lines": [
+              "That our team *won* surprised us."
+            ]
+          },
+          {
+            "id": "outer",
+            "at": 14.874,
+            "caption": "第二个是让人吃惊。这次问什么让人吃惊，回答是我们队赢了这件事。所以它才是主句的谓语。",
+            "lines": [
+              "That our team won *surprised* us."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 24.87,
+            "caption": "报告里先后提到两件事。请点出主句中表达老师感受的那个动词。",
+            "lines": [
+              "That Jo stayed and helped impressed the teacher."
+            ]
+          },
+          {
+            "id": "teacher",
+            "at": 32.184,
+            "caption": "",
+            "lines": [
+              "That Jo stayed and helped impressed the teacher."
+            ]
+          },
+          {
+            "id": "action",
+            "at": 35.578,
+            "caption": "乔留下来帮忙，让老师印象深刻。里面两个动作共用乔这个主语。外面的动词评价的是整个表现。",
+            "lines": [
+              "That Jo stayed and helped *impressed* the teacher."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "穿过两个动作",
+            "review": 14.874,
+            "openAt": 24.87,
+            "at": 30.784,
+            "resume": 32.034
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.218,
+          14.874,
+          24.87,
+          32.184,
+          35.578
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I03/chapter-3.mp3",
+        "seconds": 30.764,
+        "cues": [
+          {
+            "id": "rule",
+            "at": 0.75,
+            "caption": "从句里面有好几个人，外面的动词是不是就得用复数？",
+            "lines": [
+              "名单出来了"
+            ]
+          },
+          {
+            "id": "full",
+            "at": 6.426,
+            "caption": "",
+            "lines": [
+              "That two players are missing is a problem."
+            ]
+          },
+          {
+            "id": "state",
+            "at": 9.724,
+            "caption": "两名队员没到，这是个问题。里面说两个人，动词用复数。外面把缺人看作一件事，动词用单数。",
+            "lines": [
+              "That two players *are* missing *is* a problem."
+            ]
+          },
+          {
+            "id": "wrap",
+            "at": 20.168,
+            "caption": "像这样，整个陈述从句当一个主语，谓语通常用单数。口语里，人们也常把这么长的主语往后放。",
+            "lines": [
+              "*That two players are missing* is a problem."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          6.426,
+          9.724,
+          20.168
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fifteenth/I03/explain-1.mp3",
+        "seconds": 10.894,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.398
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I03/explain-2.mp3",
+        "seconds": 11.878,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I03/explain-3.mp3",
+        "seconds": 12.19,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.974
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I03/explain-4.mp3",
+        "seconds": 12.118,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.494
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I03/explain-5.mp3",
+        "seconds": 10.486,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:whole": [
+        2.82
+      ],
+      "0:subject": [
+        5.23
+      ],
+      "0:event": [
+        3.85
+      ],
+      "1:outer": [
+        6.27
+      ],
+      "1:action": [
+        3.38
+      ],
+      "2:state": [
+        5.53
+      ],
+      "2:wrap": [
+        5.56
+      ]
+    },
+    "captions": {
+      "0:whole": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:subject": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:event": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:outer": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:action": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:state": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:wrap": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "I04": {
+    "phases": [
+      "先说评价，再说事情",
+      "指代具体的事物",
+      "用还原法核对"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "会议上有人这样评价。哪一项把真正的主语放回了句首，意思也没变？",
+        "sentence": "It is strange that both rooms are empty.",
+        "pieces": [
+          "Both rooms are strange.",
+          "That both rooms are empty is strange.",
+          "One room is empty."
+        ],
+        "answer": "That both rooms are empty is strange.",
+        "hint": "觉得奇怪的，是房间本身，还是两间屋子都空着这件事？",
+        "gloss": "strange 奇怪的 · empty 空的"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "两次都用这个代词开头。哪一次能直接用具体的东西替换它？",
+        "sentence": "A  Try this chair. It is comfortable.\nB  It is lucky that we found a seat.",
+        "pieces": [
+          "A",
+          "B"
+        ],
+        "answer": "A",
+        "hint": "哪一句里有样东西能直接坐上去？另一句里幸运的是一件什么事？",
+        "gloss": "comfortable 舒服的 · lucky 幸运的 · seat 座位"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fifteenth/I04/chapter-1.mp3",
+        "seconds": 61.114,
+        "cues": [
+          {
+            "id": "intro",
+            "at": 1.35,
+            "caption": "上一节的主语很长。把一件事先全部说完，听的人要等一会儿才听到评价。",
+            "lines": [
+              "活动排期 · 两种表达"
+            ]
+          },
+          {
+            "id": "first",
+            "at": 8.778,
+            "caption": "",
+            "lines": [
+              "That we need more time is clear."
+            ]
+          },
+          {
+            "id": "before",
+            "at": 11.524,
+            "caption": "我们需要更多时间，这一点很清楚。主语在前面，评价在最后。",
+            "lines": [
+              "*That we need more time* is clear."
+            ]
+          },
+          {
+            "id": "after",
+            "at": 18.638,
+            "caption": "",
+            "lines": [
+              "It is clear that we need more time."
+            ]
+          },
+          {
+            "id": "moved",
+            "at": 21.312,
+            "caption": "很明显，我们需要更多时间。现在先听到很明显，再听到究竟什么事很明显。",
+            "lines": [
+              "That we need more time is clear."
+            ]
+          },
+          {
+            "id": "start",
+            "at": 29.736,
+            "caption": "句首这个小词先占住主语的位置，叫形式主语。它在这里没有专门指哪一件物品，内容在后面等着我们。",
+            "lines": [
+              "*It* is clear that we need more time.::形式主语"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 39.922,
+            "caption": "会议上有人这样评价。哪一项把真正的主语放回了句首，意思也没变？",
+            "lines": [
+              "It is strange that both rooms are empty."
+            ]
+          },
+          {
+            "id": "room",
+            "at": 47.62,
+            "caption": "",
+            "lines": [
+              "It is strange that both rooms are empty."
+            ]
+          },
+          {
+            "id": "rooms",
+            "at": 51.086,
+            "caption": "两个房间都是空的，这很奇怪。把空房间的情况整体移回句首，这次评价的对象就看清了。",
+            "lines": [
+              "It is strange that both rooms are empty."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "还原内容",
+            "review": 21.312,
+            "openAt": 39.922,
+            "at": 46.22,
+            "resume": 47.47
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.778,
+          11.524,
+          18.638,
+          21.312,
+          29.736,
+          39.922,
+          47.62,
+          51.086
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I04/chapter-2.mp3",
+        "seconds": 46.88,
+        "cues": [
+          {
+            "id": "change",
+            "at": 0.75,
+            "caption": "这回，同事递给你一张地图。仔细对照，两次开头的三个词完全一样。",
+            "lines": [
+              "接待台 · 同事递来一张地图"
+            ]
+          },
+          {
+            "id": "map",
+            "at": 8.514,
+            "caption": "",
+            "lines": [
+              "Look at this map. It is clear."
+            ]
+          },
+          {
+            "id": "point",
+            "at": 11.428,
+            "caption": "看这张地图。它画得很清楚。这里能直接指出来，它就是这张地图。",
+            "lines": [
+              "Look at this map. *It* is clear."
+            ]
+          },
+          {
+            "id": "comparison",
+            "at": 19.456,
+            "caption": "而刚才的很明显，后面跟着需要更多时间这一整件事。眼前不必有任何物品。",
+            "lines": [
+              "It is clear *that we need more time*.",
+              "Look at this map. *It* is clear."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 27.52,
+            "caption": "两次都用这个代词开头。哪一次能直接用具体的东西替换它？",
+            "lines": [
+              "A  Try this chair. It is comfortable.",
+              "B  It is lucky that we found a seat."
+            ]
+          },
+          {
+            "id": "chair",
+            "at": 33.946,
+            "caption": "",
+            "lines": [
+              "Try this chair. It is comfortable."
+            ]
+          },
+          {
+            "id": "chairZh",
+            "at": 37.652,
+            "caption": "试试这把椅子。它坐起来很舒服。能直接换成这把椅子，说明这里是普通的指代。",
+            "lines": [
+              "It is comfortable.",
+              "*This chair* is comfortable."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "联系上文",
+            "review": 11.428,
+            "openAt": 27.52,
+            "at": 32.546,
+            "resume": 33.796
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.514,
+          11.428,
+          19.456,
+          27.52,
+          33.946,
+          37.652
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I04/chapter-3.mp3",
+        "seconds": 31.046,
+        "cues": [
+          {
+            "id": "last",
+            "at": 0.75,
+            "caption": "找到后面那一段，再问自己，它能不能作为整件事，放回开头？",
+            "lines": [
+              "会议纪要 · 还原验证"
+            ]
+          },
+          {
+            "id": "true",
+            "at": 7.218,
+            "caption": "",
+            "lines": [
+              "It is true that the library is moving."
+            ]
+          },
+          {
+            "id": "move",
+            "at": 10.372,
+            "caption": "图书馆确实要搬了。把图书馆要搬这件事放回开头，仍然说得通。",
+            "lines": [
+              "It is true that the library is moving."
+            ]
+          },
+          {
+            "id": "boundary",
+            "at": 17.918,
+            "caption": "这种还原是用来帮你理解的。实际说话时，先说评价往往更顺口。天气、时间这些说法里也会出现这个小词，不必硬找从句。",
+            "lines": [
+              "It is true *that the library is moving*.",
+              "*It* is raining.::天气表达另看"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          7.218,
+          10.372,
+          17.918
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fifteenth/I04/explain-1.mp3",
+        "seconds": 8.734,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.566
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I04/explain-2.mp3",
+        "seconds": 8.902,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I04/explain-3.mp3",
+        "seconds": 13.232,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          },
+          {
+            "at": 4.944
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I04/explain-4.mp3",
+        "seconds": 8.326,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I04/explain-5.mp3",
+        "seconds": 9.934,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:start": [
+        4.48
+      ],
+      "0:rooms": [
+        3.3
+      ],
+      "1:chairZh": [
+        3.87
+      ],
+      "2:boundary": [
+        6.31
+      ]
+    },
+    "captions": {
+      "0:start": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:rooms": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:chairZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:boundary": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "I05": {
+    "phases": [
+      "先分清动作和评价",
+      "后面也可以是一整句"
+    ],
+    "checks": {
+      "1": {
+        "kind": "span",
+        "prompt": "换一种学习建议。圈出对方觉得容易的具体活动，带上动作前的小词。",
+        "sentence": "I find it easy to remember names.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@4-6",
+        "hint": "先放轻评价容易，再找具体做什么、记住什么。",
+        "gloss": "easy 容易的 · remember 记住 · name 名字"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "前台只想记下她明确说的规定。哪条记录准确？",
+        "sentence": "She made it clear that guests could not enter.",
+        "pieces": [
+          "Guests cannot enter.",
+          "Guests can enter.",
+          "She cannot enter."
+        ],
+        "answer": "Guests cannot enter.",
+        "hint": "进入的动作是谁做的？把后面那一小句里的否定一起读进去。",
+        "gloss": "guest 访客 · enter 进入"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fifteenth/I05/chapter-1.mp3",
+        "seconds": 63.13,
+        "cues": [
+          {
+            "id": "ask",
+            "at": 1.35,
+            "caption": "刚才看地图时，你说这张图很有用。还记得怎样给一个东西加上评价吗？",
+            "lines": [
+              "复习 · 怎样评价一个东西"
+            ]
+          },
+          {
+            "id": "map",
+            "at": 8.634,
+            "caption": "",
+            "lines": [
+              "I find this map helpful."
+            ]
+          },
+          {
+            "id": "meaning",
+            "at": 10.828,
+            "caption": "我觉得这张地图有用。觉得什么有用？这张地图是宾语，后面那个有用，补充对地图的评价。",
+            "lines": [
+              "I find *this map* helpful."
+            ]
+          },
+          {
+            "id": "reading",
+            "at": 20.254,
+            "caption": "",
+            "lines": [
+              "I find it helpful to read aloud."
+            ]
+          },
+          {
+            "id": "say",
+            "at": 23.408,
+            "caption": "我觉得朗读很有帮助。这次觉得有用的，是朗读这件事。先听到评价，具体说什么活动，留在了后面。",
+            "lines": [
+              "I find it helpful *to read aloud*."
+            ]
+          },
+          {
+            "id": "position",
+            "at": 33.156,
+            "caption": "留意动词后面。本来放地图的位置，现在用一个小词先占着，叫形式宾语。后面那一组才交代具体内容。",
+            "lines": [
+              "I find *it* helpful to read aloud.::形式宾语"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 43.874,
+            "caption": "换一种学习建议。圈出对方觉得容易的具体活动，带上动作前的小词。",
+            "lines": [
+              "I find it easy to remember names."
+            ]
+          },
+          {
+            "id": "names",
+            "at": 51.908,
+            "caption": "",
+            "lines": [
+              "I find it easy to remember names."
+            ]
+          },
+          {
+            "id": "correct",
+            "at": 54.966,
+            "caption": "我觉得记名字很容易。容易是评价，后面的记名字才是被评价的活动。",
+            "lines": [
+              "I find it easy *to remember names*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "找出做法",
+            "review": 23.408,
+            "openAt": 43.874,
+            "at": 50.508,
+            "resume": 51.758
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.634,
+          10.828,
+          20.254,
+          23.408,
+          33.156,
+          43.874,
+          51.908,
+          54.966
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I05/chapter-2.mp3",
+        "seconds": 54.846,
+        "cues": [
+          {
+            "id": "notice",
+            "at": 0.75,
+            "caption": "校长要把一条规定讲清楚。这里也能用同样的办法，先说讲清楚，再给出规定的内容。",
+            "lines": [
+              "校规 · 说明要求"
+            ]
+          },
+          {
+            "id": "clear",
+            "at": 10.266,
+            "caption": "",
+            "lines": [
+              "The principal made it clear that we needed a pass."
+            ]
+          },
+          {
+            "id": "tell",
+            "at": 13.9,
+            "caption": "校长明确说，我们需要通行证。把什么讲清楚了呢？连接词后面的一整件事。",
+            "lines": [
+              "The principal made it clear *that we needed a pass*."
+            ]
+          },
+          {
+            "id": "role",
+            "at": 23.014,
+            "caption": "这里的小词跟在动作后面，先占宾语位置。清楚说明结果，后面的句子才是被说清楚的内容。",
+            "lines": [
+              "The principal made *it* clear that we needed a pass."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 32.418,
+            "caption": "前台只想记下她明确说的规定。哪条记录准确？",
+            "lines": [
+              "She made it clear that guests could not enter."
+            ]
+          },
+          {
+            "id": "entry",
+            "at": 38.916,
+            "caption": "",
+            "lines": [
+              "She made it clear that guests could not enter."
+            ]
+          },
+          {
+            "id": "finish",
+            "at": 42.382,
+            "caption": "她明确表示访客不能入内。内容里还有自己的主语访客。回到前头，这个小词仍跟在动词后面，和上一节的句首占位不同。",
+            "lines": [
+              "She made it clear *that guests could not enter*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "核实规定",
+            "review": 13.9,
+            "openAt": 32.418,
+            "at": 37.516,
+            "resume": 38.766
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          10.266,
+          13.9,
+          23.014,
+          32.418,
+          38.916,
+          42.382
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fifteenth/I05/explain-1.mp3",
+        "seconds": 10.174,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.326
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I05/explain-2.mp3",
+        "seconds": 10.006,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I05/explain-3.mp3",
+        "seconds": 11.398,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I05/explain-4.mp3",
+        "seconds": 10.102,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:meaning": [
+        3.57
+      ],
+      "0:say": [
+        4.73
+      ],
+      "0:position": [
+        6.67
+      ],
+      "1:notice": [
+        2.98
+      ],
+      "1:role": [
+        3.75
+      ],
+      "1:finish": [
+        5.45
+      ]
+    },
+    "captions": {
+      "0:meaning": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:say": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:position": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:notice": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:role": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:finish": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "I06": {
+    "phases": [
+      "系动词后的内容",
+      "表语和宾语的区别",
+      "表语也可以是待解决的问题"
+    ],
+    "checks": {
+      "1": {
+        "kind": "word",
+        "prompt": "回想当时的好消息。哪个词把好消息和具体内容连成主系表结构？",
+        "sentence": "The good news was that the driver had arrived.",
+        "selection": {},
+        "answer": "@3",
+        "hint": "找主句的系动词。引出从句的词和司机已经到达的动词都属于后面。",
+        "gloss": "driver 司机 · arrive 到达"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "比较两份简报。哪一句把后半段用作表语，直接说明计划是什么？",
+        "sentence": "A  Our plan is that Jo will drive.\nB  We hope that Jo will drive.",
+        "pieces": [
+          "A",
+          "B"
+        ],
+        "answer": "A",
+        "hint": "看前面是把计划和内容接起来，还是有人在表达愿望。",
+        "gloss": "plan 计划 · hope 希望 · drive 开车"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fifteenth/I06/chapter-1.mp3",
+        "seconds": 65.994,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "校车还没来，领队正在汇报。前面去听谁说了什么，这次我们直接问，问题是什么？",
+            "lines": [
+              "出发前 · 校车迟迟未到"
+            ]
+          },
+          {
+            "id": "delay",
+            "at": 9.834,
+            "caption": "",
+            "lines": [
+              "The problem is the delay."
+            ]
+          },
+          {
+            "id": "noun",
+            "at": 12.172,
+            "caption": "问题是延误。前面的主语是问题，中间用系动词接起来，后面的名词把问题说清楚，作表语。",
+            "lines": [
+              "The problem is *the delay*."
+            ]
+          },
+          {
+            "id": "bus",
+            "at": 22.31,
+            "caption": "",
+            "lines": [
+              "The problem is that the bus is late."
+            ]
+          },
+          {
+            "id": "content",
+            "at": 24.984,
+            "caption": "问题是校车晚点了。现在，用一整句话说明问题的内容。位置还是表语，所以叫表语从句。",
+            "lines": [
+              "The problem is the delay."
+            ]
+          },
+          {
+            "id": "verbs",
+            "at": 34.72,
+            "caption": "仔细看，两个小词长得一样。前一个把问题和具体内容接起来，后一个留在从句里，说公交车怎么了。",
+            "lines": [
+              "The problem *is* that the bus ~is~ late."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 44.328,
+            "caption": "回想当时的好消息。哪个词把好消息和具体内容连成主系表结构？",
+            "lines": [
+              "The good news was that the driver had arrived."
+            ]
+          },
+          {
+            "id": "news",
+            "at": 52.434,
+            "caption": "",
+            "lines": [
+              "The good news was that the driver had arrived."
+            ]
+          },
+          {
+            "id": "explain",
+            "at": 55.588,
+            "caption": "好消息是司机已经到了。消息后面的系动词，把好消息和司机已经到了这整件事连在一起。",
+            "lines": [
+              "The good news *was* that the driver had arrived."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "找出好消息",
+            "review": 24.984,
+            "openAt": 44.328,
+            "at": 51.034,
+            "resume": 52.284
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.834,
+          12.172,
+          22.31,
+          24.984,
+          34.72,
+          44.328,
+          52.434,
+          55.588
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I06/chapter-2.mp3",
+        "seconds": 50.218,
+        "cues": [
+          {
+            "id": "contrast",
+            "at": 0.75,
+            "caption": "都是车晚点了，前面的开头一换，后面整段担任的工作也会变。",
+            "lines": [
+              "that the bus is late"
+            ]
+          },
+          {
+            "id": "tell",
+            "at": 7.314,
+            "caption": "",
+            "lines": [
+              "The driver says that the bus is late."
+            ]
+          },
+          {
+            "id": "tells",
+            "at": 9.988,
+            "caption": "司机说车晚点了。说这个动作后面，回答说了什么，所以是宾语从句。",
+            "lines": [
+              "The driver *says* that the bus is late."
+            ]
+          },
+          {
+            "id": "other",
+            "at": 18.082,
+            "caption": "开头换成问题是，同一段话直接说明问题是什么，就成了表语从句。先读它前面的动词，比只看连接词管用。",
+            "lines": [
+              "The driver *says* that the bus is late.",
+              "The problem *is* that the bus is late."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 28.826,
+            "caption": "比较两份简报。哪一句把后半段用作表语，直接说明计划是什么？",
+            "lines": [
+              "A  Our plan is that Jo will drive.",
+              "B  We hope that Jo will drive."
+            ]
+          },
+          {
+            "id": "plan",
+            "at": 38.924,
+            "caption": "",
+            "lines": [
+              "Our plan is that Jo will drive."
+            ]
+          },
+          {
+            "id": "idea",
+            "at": 41.91,
+            "caption": "我们的计划是让乔来开车。另一句说的是我们希望，后面才是希望的内容。",
+            "lines": [
+              "Our plan *is* that Jo will drive."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "角色对照",
+            "review": 18.082,
+            "openAt": 28.826,
+            "at": 37.524,
+            "resume": 38.774
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.314,
+          9.988,
+          18.082,
+          28.826,
+          38.924,
+          41.91
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I06/chapter-3.mp3",
+        "seconds": 21.328,
+        "cues": [
+          {
+            "id": "question",
+            "at": 0.75,
+            "caption": "事情还没定下来时，表语位置也能放一个待回答的问题。",
+            "lines": [
+              "出发时间还没定"
+            ]
+          },
+          {
+            "id": "time",
+            "at": 6.978,
+            "caption": "",
+            "lines": [
+              "The question is when we can leave."
+            ]
+          },
+          {
+            "id": "unknown",
+            "at": 9.412,
+            "caption": "问题在于我们什么时候可以走。后面交代的是要弄清的时间。它仍在说明前面的主语，至于具体几点，还没有答案。",
+            "lines": [
+              "The question is *when we can leave*."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          6.978,
+          9.412
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fifteenth/I06/explain-1.mp3",
+        "seconds": 9.55,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.566
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I06/explain-2.mp3",
+        "seconds": 11.782,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.398
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I06/explain-3.mp3",
+        "seconds": 8.734,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I06/explain-4.mp3",
+        "seconds": 10.678,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I06/explain-5.mp3",
+        "seconds": 11.71,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.494
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:start": [
+        2.76
+      ],
+      "0:content": [
+        5.26
+      ],
+      "0:verbs": [
+        2.41
+      ],
+      "0:explain": [
+        3.07
+      ],
+      "1:other": [
+        5.53
+      ],
+      "2:unknown": [
+        6.01
+      ]
+    },
+    "captions": {
+      "0:start": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:content": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:verbs": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:explain": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:other": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:unknown": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "I07": {
+    "phases": [
+      "同一个名词，两种信息",
+      "内容完整还是留有空位",
+      "在新句子里还原"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "你在记会议记录。从哪一句能写出学校具体答应了什么？",
+        "sentence": "A  The promise that the school made reassured us.\nB  The promise that the school would keep the pool open reassured us.",
+        "pieces": [
+          "A",
+          "B"
+        ],
+        "answer": "B",
+        "hint": "第一句告诉你谁作了承诺。光凭这点，知道学校答应做什么了吗？",
+        "gloss": "promise 承诺 · reassure 使安心 · pool 泳池"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "读下一条记录，把定语从句还原成短句。哪一项还原对了？",
+        "sentence": "The idea that the students supported came from a parent.",
+        "pieces": [
+          "The students supported the idea.",
+          "A parent supported the idea.",
+          "The students supported a parent."
+        ],
+        "answer": "The students supported the idea.",
+        "hint": "支持建议的是谁？提出想法的人和支持它的人，分开看。",
+        "gloss": "idea 想法 · support 支持 · parent 家长"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fifteenth/I07/chapter-1.mp3",
+        "seconds": 47.152,
+        "cues": [
+          {
+            "id": "intro",
+            "at": 1.35,
+            "caption": "朋友说有个消息让大家很意外。听完这句话，你能告诉我究竟发生了什么吗？",
+            "lines": [
+              "体育组 · 一条意外的消息"
+            ]
+          },
+          {
+            "id": "fact",
+            "at": 7.986,
+            "caption": "",
+            "lines": [
+              "The news that the match was cancelled surprised us."
+            ]
+          },
+          {
+            "id": "factZh",
+            "at": 12.1,
+            "caption": "比赛取消的消息让我们很意外。听完你能直接告诉别人，比赛取消了。",
+            "lines": [
+              "The news that the match was cancelled surprised us."
+            ]
+          },
+          {
+            "id": "next",
+            "at": 19.334,
+            "caption": "再听一句。这次，开头和结尾都一样。",
+            "lines": [
+              "The news … surprised us."
+            ]
+          },
+          {
+            "id": "shared",
+            "at": 24.532,
+            "caption": "",
+            "lines": [
+              "The news that Mia shared surprised us."
+            ]
+          },
+          {
+            "id": "sharedZh",
+            "at": 27.59,
+            "caption": "米娅分享的那条消息让我们很意外。我们知道了是谁分享的，消息里具体说了什么，还不知道。",
+            "lines": [
+              "The news that Mia shared surprised us."
+            ]
+          },
+          {
+            "id": "both",
+            "at": 37.608,
+            "caption": "把两句放在一起看。上面这一段直接给出了消息的内容。下面这一段告诉我们，是哪一条消息。",
+            "lines": [
+              "哪条消息？　消息说了什么？"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          7.986,
+          12.1,
+          19.334,
+          24.532,
+          27.59,
+          37.608
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I07/chapter-2.mp3",
+        "seconds": 77.556,
+        "cues": [
+          {
+            "id": "full",
+            "at": 0.75,
+            "caption": "先读上面那件事。比赛取消了，主语和谓语都齐全，消息这个名词不需要放进去。",
+            "lines": [
+              "The news that the match was cancelled surprised us."
+            ]
+          },
+          {
+            "id": "term",
+            "at": 9.108,
+            "caption": "这样直接说明前面名词内容的从句，叫同位语从句。这里的连接词负责引出内容，自己不当句子成分。",
+            "lines": [
+              "The news *that the match was cancelled* surprised us.::同位语从句"
+            ]
+          },
+          {
+            "id": "object",
+            "at": 19.972,
+            "caption": "再读下面。米娅分享了什么？试着把前面的消息放进这个空位。",
+            "lines": [
+              "The news that Mia shared surprised us."
+            ]
+          },
+          {
+            "id": "recover",
+            "at": 26.896,
+            "caption": "",
+            "lines": [
+              "The news that Mia shared surprised us.",
+              "Mia shared *the news*."
+            ]
+          },
+          {
+            "id": "rel",
+            "at": 29.162,
+            "caption": "米娅分享了这条消息。消息能放在分享后面当宾语。原来的关系词就占这个位置，整段是定语从句。",
+            "lines": [
+              "The news *that Mia shared* surprised us.::定语从句"
+            ]
+          },
+          {
+            "id": "distinct",
+            "at": 40.286,
+            "caption": "两句都对，只是提供的信息不同。读到这类名词，试试是直接写出内容，还是能把名词放回去。",
+            "lines": [
+              "说明内容，还是描述对象？"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 49.95,
+            "caption": "你在记会议记录。从哪一句能写出学校具体答应了什么？",
+            "lines": [
+              "A  The promise that the school made reassured us.",
+              "B  The promise that the school would keep the pool open reassured us."
+            ]
+          },
+          {
+            "id": "kept",
+            "at": 56.064,
+            "caption": "学校答应让泳池继续开放。这就是能写进记录的具体内容。",
+            "lines": [
+              "The promise *that the school would keep the pool open* reassured us."
+            ]
+          },
+          {
+            "id": "promise",
+            "at": 62.862,
+            "caption": "",
+            "lines": [
+              "The promise that the school would keep the pool open reassured us."
+            ]
+          },
+          {
+            "id": "meaning",
+            "at": 66.808,
+            "caption": "学校承诺让泳池继续开放，我们听了很安心。另一句里，能还原的是学校作了承诺，还不知道承诺的细节。",
+            "lines": [
+              "The promise that the school made reassured us."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "核对承诺",
+            "review": 19.972,
+            "openAt": 49.95,
+            "at": 54.664,
+            "resume": 55.914
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          9.108,
+          19.972,
+          26.896,
+          29.162,
+          40.286,
+          49.95,
+          56.064,
+          62.862,
+          66.808
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I07/chapter-3.mp3",
+        "seconds": 42.976,
+        "cues": [
+          {
+            "id": "different",
+            "at": 0.75,
+            "caption": "再换成建议。不要只凭建议这个名词下结论，跟着后面的动作再走一遍。",
+            "lines": [
+              "会议结束 · 一条建议"
+            ]
+          },
+          {
+            "id": "proposal",
+            "at": 8.034,
+            "caption": "",
+            "lines": [
+              "The suggestion that we discussed came from Jo."
+            ]
+          },
+          {
+            "id": "reported",
+            "at": 11.98,
+            "caption": "我们讨论的那条建议来自乔。讨论的对象就是建议。整句话告诉你谁提的，还没说建议具体怎么做。",
+            "lines": [
+              "The suggestion *that we discussed* came from Jo."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 22.294,
+            "caption": "读下一条记录，把定语从句还原成短句。哪一项还原对了？",
+            "lines": [
+              "The idea that the students supported came from a parent."
+            ]
+          },
+          {
+            "id": "support",
+            "at": 29.2,
+            "caption": "",
+            "lines": [
+              "The students supported the idea."
+            ]
+          },
+          {
+            "id": "end",
+            "at": 31.778,
+            "caption": "学生们支持这个想法。原句说想法来自一位家长，支持它的却是学生。把名词放回去，也要放对位置。",
+            "lines": [
+              "The idea that the students supported came from a parent."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "还原描述",
+            "review": 11.98,
+            "openAt": 22.294,
+            "at": 27.8,
+            "resume": 29.05
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.034,
+          11.98,
+          22.294,
+          29.2,
+          31.778
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fifteenth/I07/explain-1.mp3",
+        "seconds": 14.672,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.878
+          },
+          {
+            "at": 6.624
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I07/explain-2.mp3",
+        "seconds": 11.446,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.638
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I07/explain-3.mp3",
+        "seconds": 10.822,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I07/explain-4.mp3",
+        "seconds": 12.19,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I07/explain-5.mp3",
+        "seconds": 12.43,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.326
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:sharedZh": [
+        3.48
+      ],
+      "0:both": [
+        4.82
+      ],
+      "1:term": [
+        5.3
+      ],
+      "1:rel": [
+        5.2
+      ],
+      "1:distinct": [
+        3.13
+      ],
+      "1:meaning": [
+        4.5
+      ],
+      "2:reported": [
+        4.8
+      ],
+      "2:end": [
+        6.95
+      ]
+    },
+    "captions": {
+      "0:sharedZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:both": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:term": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:rel": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:distinct": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:meaning": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:reported": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:end": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "I08": {
+    "phases": [
+      "整段表示做出来的东西",
+      "同样几个词也能带出疑问",
+      "里外各有一个位置"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "工作台上有几件作品。这句话说的是实际拿走的东西，还是一个等着回答的问题？",
+        "sentence": "Ben took what I painted.",
+        "pieces": [
+          "一个问题",
+          "拿走的作品",
+          "他自己画的画"
+        ],
+        "answer": "拿走的作品",
+        "hint": "是谁在画？拿走这个动作后面要接拿走的东西。",
+        "gloss": "take 拿走 · paint 画"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "同学收到了一个盒子。哪一句表示他还不知道盒子里有什么？",
+        "sentence": "A  He wonders what is inside.\nB  He keeps what is inside.",
+        "pieces": [
+          "A",
+          "B"
+        ],
+        "answer": "A",
+        "hint": "留着盒子里的东西，和好奇里面是什么，哪一个明确表示在发问？",
+        "gloss": "inside 在里面 · wonder 想知道 · keep 留着"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fifteenth/I08/chapter-1.mp3",
+        "seconds": 58.942,
+        "cues": [
+          {
+            "id": "opening",
+            "at": 1.35,
+            "caption": "朋友上过陶艺课，回来送了我一份礼物。我们还不知道这份礼物叫什么。听我怎么说。",
+            "lines": [
+              "工作室 · 陶艺课后"
+            ]
+          },
+          {
+            "id": "kept",
+            "at": 9.354,
+            "caption": "",
+            "lines": [
+              "I kept what she made."
+            ]
+          },
+          {
+            "id": "meaning",
+            "at": 11.452,
+            "caption": "我留下了她做的东西。留下了什么？后面三个词合起来，就像一个物品的名字，整体作宾语。",
+            "lines": [
+              "I kept *what she made*."
+            ]
+          },
+          {
+            "id": "form",
+            "at": 21.64,
+            "caption": "把它展开，可以说她做的那样东西。最前面的这个词已经把东西的意思带进来了，前面不用另放一个名词。",
+            "lines": [
+              "what she made",
+              "*the thing* she made"
+            ]
+          },
+          {
+            "id": "inside",
+            "at": 31.974,
+            "caption": "往里面看，她做了什么？这个小词还给做这个动作当宾语。所以要分里外两层看。",
+            "lines": [
+              "I kept what she made."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 41.462,
+            "caption": "工作台上有几件作品。这句话说的是实际拿走的东西，还是一个等着回答的问题？",
+            "lines": [
+              "Ben took what I painted."
+            ]
+          },
+          {
+            "id": "taken",
+            "at": 49.88,
+            "caption": "",
+            "lines": [
+              "Ben took what I painted."
+            ]
+          },
+          {
+            "id": "read",
+            "at": 52.626,
+            "caption": "本拿走了我画的东西。拿走的是一件作品，画画的人是我。",
+            "lines": [
+              "Ben took *what I painted*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "判断整体",
+            "review": 11.452,
+            "openAt": 41.462,
+            "at": 48.48,
+            "resume": 49.73
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.354,
+          11.452,
+          21.64,
+          31.974,
+          41.462,
+          49.88,
+          52.626
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I08/chapter-2.mp3",
+        "seconds": 46.512,
+        "cues": [
+          {
+            "id": "contrast",
+            "at": 0.75,
+            "caption": "这次我没收到礼物，也没看见作品，正想问朋友她做了什么。",
+            "lines": [
+              "工作室 · 还没看到作品"
+            ]
+          },
+          {
+            "id": "wonder",
+            "at": 7.218,
+            "caption": "",
+            "lines": [
+              "I wonder what she made."
+            ]
+          },
+          {
+            "id": "ask",
+            "at": 9.412,
+            "caption": "我想知道她做了什么。跟在想知道后面，表达的是一个还要回答的问题。",
+            "lines": [
+              "I wonder *what she made*."
+            ]
+          },
+          {
+            "id": "pair",
+            "at": 16.636,
+            "caption": "后面几个词完全一样。留下什么东西，和想知道什么问题，要看前面的动作和说话场景。",
+            "lines": [
+              "I *kept* what she made.",
+              "I *wonder* what she made."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 26.372,
+            "caption": "同学收到了一个盒子。哪一句表示他还不知道盒子里有什么？",
+            "lines": [
+              "A  He wonders what is inside.",
+              "B  He keeps what is inside."
+            ]
+          },
+          {
+            "id": "box",
+            "at": 33.59,
+            "caption": "",
+            "lines": [
+              "He wonders what is inside."
+            ]
+          },
+          {
+            "id": "boxZh",
+            "at": 36.096,
+            "caption": "他想知道里面是什么。现在里面这一小句，什么东西在里面，开头的疑问词自己就当主语。",
+            "lines": [
+              "He wonders *what* is inside.::疑问词本身作主语"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "听出问题",
+            "review": 9.412,
+            "openAt": 26.372,
+            "at": 32.19,
+            "resume": 33.440000000000005
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.218,
+          9.412,
+          16.636,
+          26.372,
+          33.59,
+          36.096
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I08/chapter-3.mp3",
+        "seconds": 27.742,
+        "cues": [
+          {
+            "id": "other",
+            "at": 0.75,
+            "caption": "前两句都是把整段放在动作后面。它也能走到大句子的开头。",
+            "lines": [
+              "陶艺教室 · 作品上架"
+            ]
+          },
+          {
+            "id": "beautiful",
+            "at": 6.834,
+            "caption": "",
+            "lines": [
+              "What she made was beautiful."
+            ]
+          },
+          {
+            "id": "beauty",
+            "at": 9.412,
+            "caption": "她做的东西很漂亮。外面问什么很漂亮，回答是她做的东西，整段作主语。",
+            "lines": [
+              "*What she made* was beautiful.::主句的主语"
+            ]
+          },
+          {
+            "id": "inside2",
+            "at": 17.878,
+            "caption": "里面问她做了什么，开头这个词又是做的宾语。先读完整句，再切到里面看，就不会把两个位置混在一起。",
+            "lines": [
+              "*What* she made was beautiful.::从句里的宾语"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          6.834,
+          9.412,
+          17.878
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fifteenth/I08/explain-1.mp3",
+        "seconds": 8.038,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I08/explain-2.mp3",
+        "seconds": 7.294,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.198
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I08/explain-3.mp3",
+        "seconds": 10.03,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I08/explain-4.mp3",
+        "seconds": 9.694,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I08/explain-5.mp3",
+        "seconds": 9.622,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:opening": [
+        3.82
+      ],
+      "0:meaning": [
+        3.42
+      ],
+      "0:form": [
+        3.23
+      ],
+      "0:inside": [
+        3
+      ],
+      "0:check1": [
+        2.07
+      ],
+      "1:pair": [
+        2.33
+      ],
+      "1:boxZh": [
+        2.54
+      ],
+      "2:inside2": [
+        3.85
+      ]
+    },
+    "captions": {
+      "0:opening": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:meaning": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:form": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:inside": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:check1": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:pair": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:boxZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:inside2": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "I09": {
+    "phases": [
+      "疑问内容里的陈述语序",
+      "撤去提问用的助动词",
+      "疑问词自己作主语"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "你还想知道行李在哪里。怎样把问题放进后半句？",
+        "sentence": "Do you know ___?",
+        "pieces": [
+          "where is my bag",
+          "my bag is where",
+          "where my bag is"
+        ],
+        "answer": "where my bag is",
+        "hint": "先保留地点词。剩下的是我的包和动词，谁在前面？",
+        "gloss": "bag 包"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "改成“我想知道柜台几点关门”，填好后半句。",
+        "sentence": "When does the desk close?\nI wonder ___.",
+        "pieces": [
+          "when the desk closes",
+          "when does the desk close",
+          "when the desk close"
+        ],
+        "answer": "when the desk closes",
+        "hint": "提问的助动词拿掉后，单数主语后面的动词该怎么变？",
+        "gloss": "desk 服务台 · close 关门"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fifteenth/I09/chapter-1.mp3",
+        "seconds": 59.998,
+        "cues": [
+          {
+            "id": "opening",
+            "at": 1.35,
+            "caption": "下了飞机，你要找接驳车。赶时间，可以直接问。",
+            "lines": [
+              "机场 · 找接驳车"
+            ]
+          },
+          {
+            "id": "direct",
+            "at": 6.954,
+            "caption": "",
+            "lines": [
+              "Where is the bus?"
+            ]
+          },
+          {
+            "id": "loc",
+            "at": 8.908,
+            "caption": "接驳车在哪儿？地点放在前面问，系动词也跑到了车的前面。",
+            "lines": [
+              "Where *is* the bus?"
+            ]
+          },
+          {
+            "id": "outside",
+            "at": 16.104,
+            "caption": "这次想客气一点，请别人告诉你。开头已经在提问了，里面只要说清你想问的事。",
+            "lines": [
+              "Could you tell me … ?",
+              "Where is the bus?"
+            ]
+          },
+          {
+            "id": "move",
+            "at": 24.898,
+            "caption": "地点词留在前面。把车放回动词前面，里面就用上了陈述语序。",
+            "lines": [
+              "Where is the bus?"
+            ]
+          },
+          {
+            "id": "join",
+            "at": 31.872,
+            "caption": "",
+            "lines": [
+              "Could you tell me where the bus is?"
+            ]
+          },
+          {
+            "id": "read",
+            "at": 34.786,
+            "caption": "能告诉我接驳车在哪儿吗？外面在发问，句末有问号。里面这个小问题，叫间接疑问。",
+            "lines": [
+              "Could you tell me *where the bus is*?"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 44.42,
+            "caption": "你还想知道行李在哪里。怎样把问题放进后半句？",
+            "lines": [
+              "Do you know ___?"
+            ]
+          },
+          {
+            "id": "bag",
+            "at": 50.054,
+            "caption": "",
+            "lines": [
+              "Do you know where my bag is?"
+            ]
+          },
+          {
+            "id": "bagZh",
+            "at": 52.632,
+            "caption": "你知道我的包在哪儿吗？地点词开头，接着说我的包，最后才是动词。",
+            "lines": [
+              "Do you know *where my bag is*?"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "问路",
+            "review": 24.898,
+            "openAt": 44.42,
+            "at": 48.654,
+            "resume": 49.904
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          6.954,
+          8.908,
+          16.104,
+          24.898,
+          31.872,
+          34.786,
+          44.42,
+          50.054,
+          52.632
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I09/chapter-2.mp3",
+        "seconds": 58.54,
+        "cues": [
+          {
+            "id": "clock",
+            "at": 0.75,
+            "caption": "问班车的发车时间，又会多出一个词。",
+            "lines": [
+              "机场 · 发车时刻"
+            ]
+          },
+          {
+            "id": "depart",
+            "at": 5.226,
+            "caption": "",
+            "lines": [
+              "When does the bus leave?"
+            ]
+          },
+          {
+            "id": "depZh",
+            "at": 7.324,
+            "caption": "车什么时候开？这里有个帮忙提问的助动词，它还带着一般现在时第三人称单数的信息。",
+            "lines": [
+              "When *does* the bus leave?"
+            ]
+          },
+          {
+            "id": "remove",
+            "at": 16.618,
+            "caption": "我想说，我不知道它什么时候开。里面不用这个提问的小帮手了。",
+            "lines": [
+              "When ~does~ the bus leave?"
+            ]
+          },
+          {
+            "id": "back",
+            "at": 23.152,
+            "caption": "车是单数。原先由助动词表示的单数变化，回到了表示出发的动词上。",
+            "lines": [
+              "when the bus leave*s*"
+            ]
+          },
+          {
+            "id": "unsure",
+            "at": 31.41,
+            "caption": "",
+            "lines": [
+              "I don't know when the bus leaves."
+            ]
+          },
+          {
+            "id": "unsureZh",
+            "at": 34.228,
+            "caption": "我不知道车什么时候开。整句话只是在说我不知道，所以结尾用句号。",
+            "lines": [
+              "I don't know *when the bus leaves*."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 41.534,
+            "caption": "改成“我想知道柜台几点关门”，填好后半句。",
+            "lines": [
+              "When does the desk close?",
+              "I wonder ___."
+            ]
+          },
+          {
+            "id": "close",
+            "at": 47.888,
+            "caption": "",
+            "lines": [
+              "I wonder when the desk closes."
+            ]
+          },
+          {
+            "id": "closeZh",
+            "at": 50.322,
+            "caption": "我想知道服务台什么时候关门。把单数变化留给关门这个动词，意思就完整了。",
+            "lines": [
+              "I wonder when the desk close*s*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "转述疑问",
+            "review": 23.152,
+            "openAt": 41.534,
+            "at": 46.488,
+            "resume": 47.738
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.226,
+          7.324,
+          16.618,
+          23.152,
+          31.41,
+          34.228,
+          41.534,
+          47.888,
+          50.322
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I09/chapter-3.mp3",
+        "seconds": 26.694,
+        "cues": [
+          {
+            "id": "last",
+            "at": 0.75,
+            "caption": "这回有人拿走了我的包。",
+            "lines": [
+              "行李区 · 找失物"
+            ]
+          },
+          {
+            "id": "who",
+            "at": 3.786,
+            "caption": "",
+            "lines": [
+              "Who took my bag?"
+            ]
+          },
+          {
+            "id": "whoZh",
+            "at": 5.884,
+            "caption": "谁拿了我的包？要找的人就是做动作的人。疑问词自己作主语，已经在动词前面了。",
+            "lines": [
+              "*Who* took my bag?::谁拿了"
+            ]
+          },
+          {
+            "id": "lost",
+            "at": 14.592,
+            "caption": "",
+            "lines": [
+              "Do you know who took my bag?"
+            ]
+          },
+          {
+            "id": "lostZh",
+            "at": 17.026,
+            "caption": "你知道谁拿了我的包吗？里面的顺序直接保留。先找主语，比见到问题就交换两个词可靠。",
+            "lines": [
+              "Do you know *who took my bag*?"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          3.786,
+          5.884,
+          14.592,
+          17.026
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fifteenth/I09/explain-1.mp3",
+        "seconds": 9.07,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I09/explain-2.mp3",
+        "seconds": 11.264,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.294
+          },
+          {
+            "at": 4.248
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I09/explain-3.mp3",
+        "seconds": 9.286,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I09/explain-4.mp3",
+        "seconds": 10.51,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I09/explain-5.mp3",
+        "seconds": 9.55,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:outside": [
+        3.52
+      ],
+      "0:read": [
+        5.43
+      ],
+      "1:closeZh": [
+        2.94
+      ],
+      "2:whoZh": [
+        3.96
+      ],
+      "2:lostZh": [
+        4.35
+      ]
+    },
+    "captions": {
+      "0:outside": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:read": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:closeZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:whoZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:lostZh": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "I10": {
+    "phases": [
+      "是否和如果",
+      "两种问法都能表示是否",
+      "是否做某事和介词后的选择"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "朋友发来这句话。她是请你查询情况，还是约定在某种情况下见面？",
+        "sentence": "I'll meet you outside if the gate is locked.",
+        "pieces": [
+          "约定见面的条件",
+          "询问门锁没锁",
+          "确认门已经锁了"
+        ],
+        "answer": "约定见面的条件",
+        "hint": "先看前面有没有说好一个行动。后面是这个行动发生的前提吗？",
+        "gloss": "gate 大门 · locked 锁着的"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "把这句话里的后半段展开。哪一句说的还是同一个意思？",
+        "sentence": "She hasn't decided whether to stay.",
+        "pieces": [
+          "She has decided to stay.",
+          "She hasn't decided if she will stay.",
+          "She will stay if we do."
+        ],
+        "answer": "She hasn't decided if she will stay.",
+        "hint": "保留还没决定的意思，再把是否留下写成有主语的小句。",
+        "gloss": "stay 留下 · decide 决定"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fifteenth/I10/chapter-1.mp3",
+        "seconds": 61.178,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "我在车站等了好一会儿，给同事发了两条消息。听听看，哪一条是在问情况？哪一条说的是我接下来的打算？",
+            "lines": [
+              "站台 · 等班车"
+            ]
+          },
+          {
+            "id": "wonder",
+            "at": 11.658,
+            "caption": "",
+            "lines": [
+              "I wonder if the bus is late."
+            ]
+          },
+          {
+            "id": "wonderZh",
+            "at": 14.164,
+            "caption": "我想知道车是不是晚点了。想知道的，是一个能用是或不是来回答的问题。这里读成是否。",
+            "lines": [
+              "I wonder *if the bus is late*.::是否晚点"
+            ]
+          },
+          {
+            "id": "call",
+            "at": 23.11,
+            "caption": "",
+            "lines": [
+              "I'll call you if the bus is late."
+            ]
+          },
+          {
+            "id": "callZh",
+            "at": 25.448,
+            "caption": "如果车晚点，我就打电话给你。打电话的打算已经有了，后面说在什么条件下会做。",
+            "lines": [
+              "I'll call you *if the bus is late*.::如果晚点"
+            ]
+          },
+          {
+            "id": "test",
+            "at": 33.986,
+            "caption": "把后面盖住试试。想知道，等着填一个问题。会给你打电话，后面加的是条件。",
+            "lines": [
+              "I wonder …",
+              "I'll call you …"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 42.45,
+            "caption": "朋友发来这句话。她是请你查询情况，还是约定在某种情况下见面？",
+            "lines": [
+              "I'll meet you outside if the gate is locked."
+            ]
+          },
+          {
+            "id": "meet",
+            "at": 50.148,
+            "caption": "",
+            "lines": [
+              "I'll meet you outside if the gate is locked."
+            ]
+          },
+          {
+            "id": "meetZh",
+            "at": 52.822,
+            "caption": "如果门锁了，我就在外面跟你碰头。她给出见面的条件，并没有说门已经锁了。",
+            "lines": [
+              "I'll meet you outside *if the gate is locked*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "决定怎么做",
+            "review": 33.986,
+            "openAt": 42.45,
+            "at": 48.748,
+            "resume": 49.998
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          11.658,
+          14.164,
+          23.11,
+          25.448,
+          33.986,
+          42.45,
+          50.148,
+          52.822
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I10/chapter-2.mp3",
+        "seconds": 39.882,
+        "cues": [
+          {
+            "id": "come",
+            "at": 0.75,
+            "caption": "现在换成确认同事来不来。跟在想知道后面，表示是否，有两种常见说法。",
+            "lines": [
+              "车站 · 确认同行的人"
+            ]
+          },
+          {
+            "id": "ifLine",
+            "at": 8.994,
+            "caption": "",
+            "lines": [
+              "I wonder if Ben is coming."
+            ]
+          },
+          {
+            "id": "whether",
+            "at": 11.332,
+            "caption": "",
+            "lines": [
+              "I wonder if Ben is coming.",
+              "I wonder *whether* Ben is coming."
+            ]
+          },
+          {
+            "id": "both",
+            "at": 14.246,
+            "caption": "两句都在问，本会不会来。里面都按本在前，动词在后的顺序读。",
+            "lines": [
+              "I wonder if Ben is coming.",
+              "I wonder whether Ben is coming."
+            ]
+          },
+          {
+            "id": "not",
+            "at": 21.822,
+            "caption": "",
+            "lines": [
+              "I wonder whether or not Ben is coming."
+            ]
+          },
+          {
+            "id": "notZh",
+            "at": 24.88,
+            "caption": "我想知道本到底来不来。要把或不紧贴在连接词后面，用下面这一组。",
+            "lines": [
+              "I wonder *whether or not* Ben is coming."
+            ]
+          },
+          {
+            "id": "tail",
+            "at": 32.836,
+            "caption": "也可以把或不放到小句末尾。这时，前面两种选法又都可以了。",
+            "lines": [
+              "I wonder if Ben is coming *or not*.",
+              "I wonder whether Ben is coming *or not*."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          8.994,
+          11.332,
+          14.246,
+          21.822,
+          24.88,
+          32.836
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I10/chapter-3.mp3",
+        "seconds": 54.442,
+        "cues": [
+          {
+            "id": "go",
+            "at": 0.75,
+            "caption": "已经等了半小时。我要做的决定是，现在走，还是再等一等。看下面这组词。",
+            "lines": [
+              "to leave::离开、出发"
+            ]
+          },
+          {
+            "id": "inf",
+            "at": 8.826,
+            "caption": "",
+            "lines": [
+              "We haven't decided whether to leave."
+            ]
+          },
+          {
+            "id": "infZh",
+            "at": 11.332,
+            "caption": "我们还没决定要不要走。表示是否去做某事，直接接这种带有不定式标记的动词短语时，用这一组。",
+            "lines": [
+              "We haven't decided *whether to leave*.::是否离开"
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 22.008,
+            "caption": "把这句话里的后半段展开。哪一句说的还是同一个意思？",
+            "lines": [
+              "She hasn't decided whether to stay."
+            ]
+          },
+          {
+            "id": "stay",
+            "at": 28.986,
+            "caption": "",
+            "lines": [
+              "She hasn't decided if she will stay."
+            ]
+          },
+          {
+            "id": "stayZh",
+            "at": 32.764,
+            "caption": "她还没决定是否留下。把她和将来的打算说全，就可以换用前面学过的另一种问法了。",
+            "lines": [
+              "She hasn't decided *whether to stay*.",
+              "She hasn't decided *if she will stay*."
+            ]
+          },
+          {
+            "id": "prep",
+            "at": 40.78,
+            "caption": "",
+            "lines": [
+              "It depends on whether the bus is late."
+            ]
+          },
+          {
+            "id": "prepZh",
+            "at": 43.694,
+            "caption": "这要看车是不是晚点。这个表示取决于的短语，最后是个介词。在介词后引出是否，也选这种说法。",
+            "lines": [
+              "It depends on *whether* the bus is late.::on 是介词"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "决定去留",
+            "review": 11.332,
+            "openAt": 22.008,
+            "at": 27.586,
+            "resume": 28.836
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.826,
+          11.332,
+          22.008,
+          28.986,
+          32.764,
+          40.78,
+          43.694
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fifteenth/I10/explain-1.mp3",
+        "seconds": 8.974,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I10/explain-2.mp3",
+        "seconds": 8.734,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I10/explain-3.mp3",
+        "seconds": 11.854,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.326
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I10/explain-4.mp3",
+        "seconds": 11.23,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/I10/explain-5.mp3",
+        "seconds": 11.614,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:start": [
+        4.17
+      ],
+      "0:wonderZh": [
+        2.33
+      ],
+      "0:callZh": [
+        2.94
+      ],
+      "0:test": [
+        4.2
+      ],
+      "0:meetZh": [
+        3.42
+      ],
+      "2:infZh": [
+        2.59
+      ],
+      "2:stayZh": [
+        1.82
+      ],
+      "2:prepZh": [
+        6.2
+      ]
+    },
+    "captions": {
+      "0:start": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:wonderZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:callZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:test": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:meetZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:infZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:stayZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:prepZh": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "U08": {
+    "phases": [
+      "用条件指明一类人",
+      "指物时也能作宾语"
+    ],
+    "checks": {
+      "1": {
+        "kind": "span",
+        "prompt": "请圈出能领到奖品的那一整段主语，别漏掉领取条件。",
+        "sentence": "Whoever solves the puzzle gets a prize.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@0-3",
+        "hint": "先找到领到奖品这个动作。再往前找，谁符合条件？",
+        "gloss": "solve 解开 · puzzle 谜题 · prize 奖品"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "你借了三样东西，只有一样贴着标签。按这条规定，你该怎么做？",
+        "sentence": "Please return whatever you borrow.",
+        "pieces": [
+          "只还贴着标签的那件",
+          "把借的东西都归还",
+          "任选一件归还就行"
+        ],
+        "answer": "把借的东西都归还",
+        "hint": "把借来的物品放在归还后面。原句有没有把范围缩小到其中一件？",
+        "gloss": "borrow 借入 · return 归还"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fifteenth/U08/chapter-1.mp3",
+        "seconds": 61.288,
+        "cues": [
+          {
+            "id": "open",
+            "at": 1.35,
+            "caption": "排练室只有一把钥匙。每天谁先到，谁就来前台领。今天还不知道是谁，规则却能先写下来。",
+            "lines": [
+              "排练室 · 钥匙领取规则"
+            ]
+          },
+          {
+            "id": "key",
+            "at": 12.954,
+            "caption": "",
+            "lines": [
+              "Whoever arrives first gets the key."
+            ]
+          },
+          {
+            "id": "meaning",
+            "at": 15.868,
+            "caption": "谁先到谁就拿钥匙。前面这一整段，指符合先到这个条件的人。放到大句子里，正好回答谁拿钥匙。",
+            "lines": [
+              "*Whoever arrives first* gets the key.::整个主语"
+            ]
+          },
+          {
+            "id": "name",
+            "at": 25.962,
+            "caption": "如果今天是米娅最先到，把这段换成她的名字，后面就能接着读。",
+            "lines": [
+              "Mia gets the key."
+            ]
+          },
+          {
+            "id": "inside",
+            "at": 33.17,
+            "caption": "再回头看，在前面这小句里，第一个词自己作到达的主语。连同后面的词，才把是哪一类人说清楚。",
+            "lines": [
+              "*Whoever* arrives first gets the key."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 43.664,
+            "caption": "请圈出能领到奖品的那一整段主语，别漏掉领取条件。",
+            "lines": [
+              "Whoever solves the puzzle gets a prize."
+            ]
+          },
+          {
+            "id": "prize",
+            "at": 50.258,
+            "caption": "",
+            "lines": [
+              "Whoever solves the puzzle gets a prize."
+            ]
+          },
+          {
+            "id": "prizeZh",
+            "at": 53.484,
+            "caption": "谁解开谜题，谁就能得奖。光有开头的词，还没说清要解开什么。",
+            "lines": [
+              "*Whoever solves the puzzle* gets a prize."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "领取资格",
+            "review": 15.868,
+            "openAt": 43.664,
+            "at": 48.858,
+            "resume": 50.108
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          12.954,
+          15.868,
+          25.962,
+          33.17,
+          43.664,
+          50.258,
+          53.484
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/U08/chapter-2.mp3",
+        "seconds": 48.232,
+        "cues": [
+          {
+            "id": "floor",
+            "at": 0.75,
+            "caption": "排练结束，大家收拾桌上的材料。我们换个说法，把选择交给对方。",
+            "lines": [
+              "排练室 · 手工材料"
+            ]
+          },
+          {
+            "id": "take",
+            "at": 8.178,
+            "caption": "",
+            "lines": [
+              "Take whatever you need."
+            ]
+          },
+          {
+            "id": "takeZh",
+            "at": 10.132,
+            "caption": "你需要什么就拿什么。拿的对象是东西，后面一整段作拿的宾语。里面那个词又代表你需要的东西。",
+            "lines": [
+              "Take *whatever you need*.::拿的对象"
+            ]
+          },
+          {
+            "id": "free",
+            "at": 20.196,
+            "caption": "可以换成任何你需要的东西。现在这段话已经包含了东西的意思。",
+            "lines": [
+              "whatever you need",
+              "anything you need"
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 27.504,
+            "caption": "你借了三样东西，只有一样贴着标签。按这条规定，你该怎么做？",
+            "lines": [
+              "Please return whatever you borrow."
+            ]
+          },
+          {
+            "id": "return",
+            "at": 35.13,
+            "caption": "",
+            "lines": [
+              "Please return whatever you borrow."
+            ]
+          },
+          {
+            "id": "end",
+            "at": 38.524,
+            "caption": "借了什么都请还回来。先读大句子要一个什么位置，再看整段说的是人还是东西。",
+            "lines": [
+              "Please return *whatever you borrow*.::归还的对象"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "归还范围",
+            "review": 10.132,
+            "openAt": 27.504,
+            "at": 33.73,
+            "resume": 34.98
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.178,
+          10.132,
+          20.196,
+          27.504,
+          35.13,
+          38.524
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fifteenth/U08/explain-1.mp3",
+        "seconds": 8.974,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/U08/explain-2.mp3",
+        "seconds": 8.59,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.294
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifteenth/U08/explain-3.mp3",
+        "seconds": 10.726,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.198
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:open": [
+        5.91
+      ],
+      "0:meaning": [
+        5.43
+      ],
+      "0:inside": [
+        5.79
+      ],
+      "1:takeZh": [
+        6.13
+      ],
+      "1:end": [
+        2.21
+      ]
+    },
+    "captions": {
+      "0:open": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:meaning": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:inside": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:takeZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:end": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  }
+}

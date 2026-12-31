@@ -1,4 +1,13 @@
-.sentence {display:inline-block;white-space:nowrap;padding-bottom:1.25em}
+.sentence,.task {--label-room:1.25em}
+/* Short examples keep their size even when a vocabulary hint is available. */
+.sentence,.task [data-correct] [lang=en][data-positioned] {
+  font:clamp(23px,2.55vw,36px)/1.65 var(--font-reading);letter-spacing:-.012em;
+}
+.sentence {display:inline-block;white-space:nowrap;padding-bottom:var(--label-room)}
+.task {display:contents}
+/* Move the words and their selection ink as one. */
+.task [lang=en][data-positioned] {position:relative;bottom:calc(var(--label-room)/2)}
+.task [data-positioned] button[data-ink] {padding-inline:.18em}
 .part {position:relative;isolation:isolate}
 .sentence>.part:first-child {margin-right:.18em}
 .sentence>.part .part+.part {margin-left:.12em}
@@ -27,7 +36,7 @@
 .swap>span {width:1.8em}
 .swap>span:nth-child(2) {width:2.6em}
 @media(max-width:520px){
-  .sentence {padding-bottom:1.7em}
+  .sentence,.task {--label-room:1.7em}
   .sentence>.part:first-child {margin-right:.32em}
   .sentence>.part .part+.part {margin-left:.22em}
 }

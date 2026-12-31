@@ -1,0 +1,1982 @@
+{
+  "V01": {
+    "phases": [
+      "说原话还是转达意思",
+      "留在原地和换个地点",
+      "原话的明天和今天"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "这回本给我留言。我现在就转告一位朋友，两个空里分别填谁？",
+        "sentence": "Ben → me   “I'll call you.”\nBen says ___ will call ___.",
+        "pieces": [
+          "I · him",
+          "he · you",
+          "he · me"
+        ],
+        "answer": "he · me",
+        "hint": "打电话的是本。接电话的是转述这件事的人。",
+        "gloss": "call 打电话 · Ben → me 本对我说"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "乔在办公室说她会在这里等。我当天回家告诉室友，哪句能说清原来的地点？",
+        "sentence": "Jo at the office   “I'll wait here.”",
+        "pieces": [
+          "Jo says she'll wait at the office.",
+          "Jo says she'll wait at my house.",
+          "Jo says she'll wait here at home."
+        ],
+        "answer": "Jo says she'll wait at the office.",
+        "hint": "她当时在哪里说这句话？别把你现在的地点当成她等人的地方。",
+        "gloss": "office 办公室 · wait 等候"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "本周四留了言。今天是周五。要把他到达的日期写清楚，填星期几？",
+        "sentence": "Thursday   “I arrived yesterday.”\nFriday   Ben says he arrived on ___.",
+        "pieces": [
+          "Thursday",
+          "Wednesday",
+          "Friday"
+        ],
+        "answer": "Wednesday",
+        "hint": "昨天是相对哪一天说的？从原留言的日期倒推一天。",
+        "gloss": "Wednesday 周三 · Thursday 周四 · Friday 周五 · arrive 到达"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/nineteenth/V01/chapter-1.mp3",
+        "seconds": 70.104,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "周一下午，我们在图书馆。米娅给我留了一句话。先记住她和我各是谁。",
+            "lines": [
+              "周一 · 图书馆",
+              "米娅 → 我"
+            ]
+          },
+          {
+            "id": "line",
+            "at": 8.634,
+            "caption": "",
+            "lines": [
+              "“I'll meet you here tomorrow.”::周一 · 图书馆 · 米娅对我说"
+            ]
+          },
+          {
+            "id": "translate",
+            "at": 11.452,
+            "caption": "我明天在这儿和你见面。引号里是米娅的原话。这一句里的我，指米娅。你，指听这句话的我。",
+            "lines": [
+              "“I'll meet you here tomorrow.”::周一 · 米娅对我说"
+            ]
+          },
+          {
+            "id": "quote",
+            "at": 22.598,
+            "caption": "",
+            "lines": [
+              "Mia said, “I'll meet you here tomorrow.”"
+            ]
+          },
+          {
+            "id": "quoteZh",
+            "at": 25.752,
+            "caption": "米娅说，我明天在这里和你见面。逐字引用时，引号里的话保留她当时的视角。",
+            "lines": [
+              "Mia said, *“I'll meet you here tomorrow.”*"
+            ]
+          },
+          {
+            "id": "relay",
+            "at": 34.916,
+            "caption": "如果我现在就把意思告诉旁边的同事，听听指人的词怎么换。",
+            "lines": [
+              "“I'll meet you here tomorrow.”::周一 · 图书馆 · 米娅对我说"
+            ]
+          },
+          {
+            "id": "same",
+            "at": 40.424,
+            "caption": "",
+            "lines": [
+              "“I'll meet you here tomorrow.”",
+              "Mia says she'll meet me here tomorrow.::周一 · 图书馆 · 我对同事说"
+            ]
+          },
+          {
+            "id": "sameZh",
+            "at": 43.722,
+            "caption": "米娅说明天会在这里和我见面。转述时，我用她来指米娅。她当时面对的你，也得换成我。",
+            "lines": [
+              "“I'll meet you here tomorrow.”",
+              "Mia says she'll meet me here tomorrow."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 53.866,
+            "caption": "这回本给我留言。我现在就转告一位朋友，两个空里分别填谁？",
+            "lines": [
+              "Ben → me   “I'll call you.”",
+              "Ben says ___ will call ___."
+            ]
+          },
+          {
+            "id": "call",
+            "at": 60.844,
+            "caption": "",
+            "lines": [
+              "Ben says he will call me."
+            ]
+          },
+          {
+            "id": "callZh",
+            "at": 63.11,
+            "caption": "本说他会给我打电话。人物关系没变，只是现在由我来讲。",
+            "lines": [
+              "Ben says *he will call me*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "校对人物",
+            "review": 43.722,
+            "openAt": 53.866,
+            "at": 59.444,
+            "resume": 60.694
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.634,
+          11.452,
+          22.598,
+          25.752,
+          34.916,
+          40.424,
+          43.722,
+          53.866,
+          60.844,
+          63.11
+        ]
+      },
+      {
+        "file": "/grammar/nineteenth/V01/chapter-2.mp3",
+        "seconds": 51.44,
+        "cues": [
+          {
+            "id": "where",
+            "at": 0.75,
+            "caption": "回到图书馆。还是周一，米娅也没变。刚才我说这里，听的人就知道是图书馆。",
+            "lines": [
+              "“I'll meet you here tomorrow.”",
+              "Mia says she'll meet me *here* tomorrow.::周一 · 我仍在图书馆"
+            ]
+          },
+          {
+            "id": "go",
+            "at": 8.994,
+            "caption": "现在我回到家，和家人说这件事。我还能让他们把这里理解成图书馆吗？听听我怎么改。",
+            "lines": [
+              "“I'll meet you here tomorrow.”::米娅 · 周一在图书馆",
+              "我现在回到了家"
+            ]
+          },
+          {
+            "id": "away",
+            "at": 17.958,
+            "caption": "",
+            "lines": [
+              "“I'll meet you here tomorrow.”",
+              "Mia says she'll meet me at the library tomorrow.::我 · 周一在家"
+            ]
+          },
+          {
+            "id": "awayZh",
+            "at": 21.352,
+            "caption": "米娅说明天会在图书馆和我见面。地点换成明确的名字。还是同一天，明天说的仍是周二，所以先不用动。",
+            "lines": [
+              "“I'll meet you ~here~ tomorrow.”",
+              "Mia says she'll meet me *at the library* tomorrow."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 33.08,
+            "caption": "乔在办公室说她会在这里等。我当天回家告诉室友，哪句能说清原来的地点？",
+            "lines": [
+              "Jo at the office   “I'll wait here.”"
+            ]
+          },
+          {
+            "id": "office",
+            "at": 41.186,
+            "caption": "",
+            "lines": [
+              "Jo says she'll wait at the office."
+            ]
+          },
+          {
+            "id": "officeZh",
+            "at": 44.172,
+            "caption": "乔说她会在办公室等。地点容易混淆时，直接说出地名就好。",
+            "lines": [
+              "Jo says she'll wait *at the office*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "检查地点",
+            "review": 21.352,
+            "openAt": 33.08,
+            "at": 39.786,
+            "resume": 41.036
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.994,
+          17.958,
+          21.352,
+          33.08,
+          41.186,
+          44.172
+        ]
+      },
+      {
+        "file": "/grammar/nineteenth/V01/chapter-3.mp3",
+        "seconds": 41.182,
+        "cues": [
+          {
+            "id": "day",
+            "at": 0.75,
+            "caption": "已经是周二早上了。约定仍然有效。我在家说这件事，先按日历对一对。",
+            "lines": [
+              "“I'll meet you here tomorrow.”::原话 · 周一在图书馆"
+            ]
+          },
+          {
+            "id": "today",
+            "at": 8.026,
+            "caption": "",
+            "lines": [
+              "“I'll meet you here tomorrow.”",
+              "Mia says she'll meet me at the library today.::转述 · 周二早上在家"
+            ]
+          },
+          {
+            "id": "todayZh",
+            "at": 11.084,
+            "caption": "米娅说今天会在图书馆和我见面。她周一说的明天，是我周二说的今天。用哪个词，要保住原来的日期。",
+            "lines": [
+              "“I'll meet you here ~tomorrow~.”",
+              "Mia says she'll meet me at the library *today*."
+            ]
+          },
+          {
+            "id": "check3",
+            "at": 22.678,
+            "caption": "本周四留了言。今天是周五。要把他到达的日期写清楚，填星期几？",
+            "lines": [
+              "Thursday   “I arrived yesterday.”",
+              "Friday   Ben says he arrived on ___."
+            ]
+          },
+          {
+            "id": "fri",
+            "at": 29.752,
+            "caption": "",
+            "lines": [
+              "Ben says he arrived on Wednesday."
+            ]
+          },
+          {
+            "id": "friZh",
+            "at": 32.666,
+            "caption": "本说他周三就到了。周四说的昨天是周三。等到周五再说昨天，就错了一天。",
+            "lines": [
+              "Ben says he arrived on *Wednesday*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "对齐日期",
+            "review": 11.084,
+            "openAt": 22.678,
+            "at": 28.352,
+            "resume": 29.602
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.026,
+          11.084,
+          22.678,
+          29.752,
+          32.666
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/nineteenth/V01/explain-1.mp3",
+        "seconds": 8.494,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/nineteenth/V01/explain-2.mp3",
+        "seconds": 9.344,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 1.886
+          },
+          {
+            "at": 4.32
+          }
+        ]
+      },
+      {
+        "file": "/grammar/nineteenth/V01/explain-3.mp3",
+        "seconds": 9.454,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/nineteenth/V01/explain-4.mp3",
+        "seconds": 7.87,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      },
+      {
+        "file": "/grammar/nineteenth/V01/explain-5.mp3",
+        "seconds": 11.542,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:translate": [
+        4.85
+      ],
+      "0:quoteZh": [
+        3.43
+      ],
+      "0:sameZh": [
+        3.22
+      ],
+      "1:where": [
+        3.94
+      ],
+      "1:go": [
+        3.5
+      ],
+      "1:awayZh": [
+        5.59
+      ],
+      "2:todayZh": [
+        3.6
+      ]
+    },
+    "captions": {
+      "0:translate": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:quoteZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:sameZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:where": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:go": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:awayZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:todayZh": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "V02": {
+    "phases": [
+      "把观察点放回当时",
+      "仍然成立时可以怎样说",
+      "按原话的先后关系回移"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "本上个月说他在银行工作。只看这条转述，今天的工作情况能确定到哪一步？",
+        "sentence": "Ben said he worked at a bank.",
+        "pieces": [
+          "肯定已经离职",
+          "肯定仍在银行",
+          "现在的情况还不确定"
+        ],
+        "answer": "现在的情况还不确定",
+        "hint": "看看这句话报告的是哪个时点的信息，有没有补充今天的情况？",
+        "gloss": "work at 在…工作 · bank 银行"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "我刚核实这家店现在也九点开门。想突出今天仍然如此，哪个动词更直接？",
+        "sentence": "Jo said the shop ___ at nine.",
+        "pieces": [
+          "opens",
+          "opened"
+        ],
+        "answer": "opens",
+        "hint": "两种转述都可能成立。哪一个明确把视角放在现在？",
+        "gloss": "shop 店铺 · at nine 在九点"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "晚会上，米娅说自己已经吃过饭了。要突出吃饭在开口前已经完成，选哪组？",
+        "sentence": "Mia said she ___ dinner.",
+        "pieces": [
+          "would have",
+          "had already eaten",
+          "will eat"
+        ],
+        "answer": "had already eaten",
+        "hint": "先吃完，再说起这件事。找能表达过去之前已完成的形式。",
+        "gloss": "already 已经 · dinner 晚餐"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/nineteenth/V02/chapter-1.mp3",
+        "seconds": 61.318,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "去年，米娅和我聊起她住的地方。当时她这样说。",
+            "lines": [
+              "去年 · 米娅的原话"
+            ]
+          },
+          {
+            "id": "home",
+            "at": 7.434,
+            "caption": "",
+            "lines": [
+              "“I live near the station.”::去年 · 米娅"
+            ]
+          },
+          {
+            "id": "homeZh",
+            "at": 9.7,
+            "caption": "我住在车站附近。去年说话的时候，住在车站附近是她当时的情况。",
+            "lines": [
+              "“I live near the station.”"
+            ]
+          },
+          {
+            "id": "said",
+            "at": 16.978,
+            "caption": "",
+            "lines": [
+              "“I live near the station.”",
+              "Mia said she lived near the station.::今天 · 我转述"
+            ]
+          },
+          {
+            "id": "saidZh",
+            "at": 19.892,
+            "caption": "米娅说她住在车站附近。我用过去式来转述，后面的动词常常也跟着往过去挪一步。这叫时态回移。",
+            "lines": [
+              "“I ~live~ near the station.”",
+              "Mia said she *lived* near the station."
+            ]
+          },
+          {
+            "id": "meaning",
+            "at": 30.486,
+            "caption": "这个过去式把观察点放在她说话的时候。她现在住哪儿呢？光听这一句，还不能下结论。",
+            "lines": [
+              "Mia said she *lived* near the station."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 40.13,
+            "caption": "本上个月说他在银行工作。只看这条转述，今天的工作情况能确定到哪一步？",
+            "lines": [
+              "Ben said he worked at a bank."
+            ]
+          },
+          {
+            "id": "job",
+            "at": 48.068,
+            "caption": "",
+            "lines": [
+              "Ben said he worked at a bank."
+            ]
+          },
+          {
+            "id": "jobZh",
+            "at": 50.922,
+            "caption": "本说他在银行工作。过去式可能只是配合前面过去时的转述动词，不能据此断定他已经离职。",
+            "lines": [
+              "Ben said he *worked* at a bank."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "核实近况",
+            "review": 30.486,
+            "openAt": 40.13,
+            "at": 46.668,
+            "resume": 47.918
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          7.434,
+          9.7,
+          16.978,
+          19.892,
+          30.486,
+          40.13,
+          48.068,
+          50.922
+        ]
+      },
+      {
+        "file": "/grammar/nineteenth/V02/chapter-2.mp3",
+        "seconds": 49.724,
+        "cues": [
+          {
+            "id": "add",
+            "at": 0.75,
+            "caption": "这次我再告诉你一条可靠的消息。米娅现在仍住在车站旁边。听听两种都自然的说法。",
+            "lines": [
+              "去年说过 · 现在仍住在车站附近"
+            ]
+          },
+          {
+            "id": "then",
+            "at": 9.378,
+            "caption": "",
+            "lines": [
+              "Mia said she lived near the station."
+            ]
+          },
+          {
+            "id": "now",
+            "at": 12.292,
+            "caption": "",
+            "lines": [
+              "Mia said she lived near the station.",
+              "Mia said she lives near the station."
+            ]
+          },
+          {
+            "id": "nowZh",
+            "at": 15.686,
+            "caption": "两句都可以。第一句从过去的说话时间来看。第二句用现在时，突出我把这件事当作今天仍然成立的事实。",
+            "lines": [
+              "Mia said she *lived* near the station.",
+              "Mia said she *lives* near the station."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 26.35,
+            "caption": "我刚核实这家店现在也九点开门。想突出今天仍然如此，哪个动词更直接？",
+            "lines": [
+              "Jo said the shop ___ at nine."
+            ]
+          },
+          {
+            "id": "shop",
+            "at": 34.288,
+            "caption": "",
+            "lines": [
+              "Jo said the shop opens at nine."
+            ]
+          },
+          {
+            "id": "shopZh",
+            "at": 37.346,
+            "caption": "乔说这家店九点开门。这里现在时突出了仍在执行的安排。按常规回移说成过去时，也不能推断营业时间变了。",
+            "lines": [
+              "Jo said the shop *opens* at nine."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "按表达重心选择",
+            "review": 15.686,
+            "openAt": 26.35,
+            "at": 32.888,
+            "resume": 34.138
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          9.378,
+          12.292,
+          15.686,
+          26.35,
+          34.288,
+          37.346
+        ]
+      },
+      {
+        "file": "/grammar/nineteenth/V02/chapter-3.mp3",
+        "seconds": 68.228,
+        "cues": [
+          {
+            "id": "next",
+            "at": 0.75,
+            "caption": "再读两种常见变化。先听原话里还没发生的事。",
+            "lines": [
+              "过去的承诺"
+            ]
+          },
+          {
+            "id": "will",
+            "at": 5.946,
+            "caption": "",
+            "lines": [
+              "“I'll call later.”::本 · 当时"
+            ]
+          },
+          {
+            "id": "would",
+            "at": 7.804,
+            "caption": "",
+            "lines": [
+              "“I'll call later.”",
+              "Ben said he would call later."
+            ]
+          },
+          {
+            "id": "wouldZh",
+            "at": 10.31,
+            "caption": "本说他晚些时候会打电话。站回他说话的时点，电话在那之后。所以这里用过去将来时。后来打没打，还是没有交代。",
+            "lines": [
+              "Ben said he *would call* later."
+            ]
+          },
+          {
+            "id": "before",
+            "at": 22.584,
+            "caption": "再来看，说话前就做完的事。",
+            "lines": [
+              "稍早的行动"
+            ]
+          },
+          {
+            "id": "sent",
+            "at": 26.508,
+            "caption": "",
+            "lines": [
+              "“I sent the email.”::乔 · 原话"
+            ]
+          },
+          {
+            "id": "had",
+            "at": 28.606,
+            "caption": "",
+            "lines": [
+              "“I sent the email.”",
+              "Jo said she had sent the email."
+            ]
+          },
+          {
+            "id": "hadZh",
+            "at": 31.184,
+            "caption": "乔说她发过邮件了。原话的一般过去时可以回移到过去完成时，让发邮件在说话之前这层关系更清楚。时间已经清楚时，也常保留一般过去时。",
+            "lines": [
+              "Jo said she *had sent* the email."
+            ]
+          },
+          {
+            "id": "check3",
+            "at": 46.47,
+            "caption": "晚会上，米娅说自己已经吃过饭了。要突出吃饭在开口前已经完成，选哪组？",
+            "lines": [
+              "Mia said she ___ dinner."
+            ]
+          },
+          {
+            "id": "eat",
+            "at": 55.536,
+            "caption": "",
+            "lines": [
+              "Mia said she had already eaten dinner."
+            ]
+          },
+          {
+            "id": "eatZh",
+            "at": 58.594,
+            "caption": "米娅说她已经吃过晚饭了。先把两件事的先后弄明白，比机械地把每个动词都改一次更可靠。",
+            "lines": [
+              "Mia said she *had already eaten* dinner."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "比较两个时间",
+            "review": 31.184,
+            "openAt": 46.47,
+            "at": 54.136,
+            "resume": 55.386
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.946,
+          7.804,
+          10.31,
+          22.584,
+          26.508,
+          28.606,
+          31.184,
+          46.47,
+          55.536,
+          58.594
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/nineteenth/V02/explain-1.mp3",
+        "seconds": 9.622,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/nineteenth/V02/explain-2.mp3",
+        "seconds": 8.758,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/nineteenth/V02/explain-3.mp3",
+        "seconds": 7.606,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 1.958
+          }
+        ]
+      },
+      {
+        "file": "/grammar/nineteenth/V02/explain-4.mp3",
+        "seconds": 8.662,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/nineteenth/V02/explain-5.mp3",
+        "seconds": 10.75,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.326
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:saidZh": [
+        2.23
+      ],
+      "0:meaning": [
+        3.87
+      ],
+      "0:jobZh": [
+        2.13
+      ],
+      "1:add": [
+        3.04
+      ],
+      "1:nowZh": [
+        3.96
+      ],
+      "1:shopZh": [
+        6.01
+      ],
+      "2:wouldZh": [
+        5.99
+      ],
+      "2:hadZh": [
+        2.28,
+        9.76
+      ],
+      "2:eatZh": [
+        2.51
+      ]
+    },
+    "captions": {
+      "0:saidZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:meaning": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:jobZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:add": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:nowZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:shopZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:wouldZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:hadZh": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "2:eatZh": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "V03": {
+    "phases": [
+      "问是不是，用连接词保留两种可能",
+      "问时间地点，保留原来的疑问词",
+      "撤去提问用的助动词"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "这条购票记录能让我们确认什么？",
+        "sentence": "Ben asked if seats were still available on the last bus.",
+        "pieces": [
+          "末班车还有座位",
+          "本问了是否还有座位",
+          "末班车已经满座"
+        ],
+        "answer": "本问了是否还有座位",
+        "hint": "看看连接询问动作和询问内容的词。后面给出答复了吗？",
+        "gloss": "seat 座位 · available 可用的 · last bus 末班车"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "游客在问地铁入口。昨天的问路记录里，哪一项既保留问法，又用了转述语序？",
+        "sentence": "“Where is the entrance?”\nShe asked ___.",
+        "pieces": [
+          "where was the entrance",
+          "whether the entrance was open",
+          "where the entrance was"
+        ],
+        "answer": "where the entrance was",
+        "hint": "先确定要保留问地点的词，再看入口和动词谁排在前面。",
+        "gloss": "entrance 入口 · open 开着的"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "有人刚问售票处几点开门。现在向同事转述，怎么补全？",
+        "sentence": "“When does the office open?”\nShe wants to know ___.",
+        "pieces": [
+          "when the office opens",
+          "when does the office open",
+          "if the office opens"
+        ],
+        "answer": "when the office opens",
+        "hint": "问的是时间。用陈述语序后，别忘了动词要和单数主语配合。",
+        "gloss": "office 办公室 · open 开门"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/nineteenth/V03/chapter-1.mp3",
+        "seconds": 67.854,
+        "cues": [
+          {
+            "id": "door",
+            "at": 1.35,
+            "caption": "一位旅客打电话问前台，西门开着吗？我在旁边听到了她的问题，没听见回答。",
+            "lines": [
+              "车站 · 旅客的电话"
+            ]
+          },
+          {
+            "id": "direct",
+            "at": 9.354,
+            "caption": "",
+            "lines": [
+              "“Is the west gate open?”::旅客的原话"
+            ]
+          },
+          {
+            "id": "directZh",
+            "at": 11.788,
+            "caption": "西门开着吗？这类问题可以回答是或不是。现在我把她的问题转给你。",
+            "lines": [
+              "“Is the west gate open?”::旅客的原话"
+            ]
+          },
+          {
+            "id": "report",
+            "at": 19.384,
+            "caption": "",
+            "lines": [
+              "“Is the west gate open?”",
+              "She asked whether the west gate was open."
+            ]
+          },
+          {
+            "id": "reportZh",
+            "at": 22.058,
+            "caption": "她问西门开没开。注意这个表示是否的连接词，它把开和没开两种可能都留下来了。",
+            "lines": [
+              "“Is the west gate open?”",
+              "She asked *whether* the west gate was open."
+            ]
+          },
+          {
+            "id": "order",
+            "at": 31.002,
+            "caption": "还记得前面学过的宾语从句吗？问的内容放进句子里，主语在前，动词在后。这里转述过去的问题，也用了回移。",
+            "lines": [
+              "“Is the west gate open?”",
+              "She asked whether *the west gate was* open."
+            ]
+          },
+          {
+            "id": "also",
+            "at": 42.756,
+            "caption": "",
+            "lines": [
+              "She asked if the west gate was open."
+            ]
+          },
+          {
+            "id": "alsoZh",
+            "at": 45.262,
+            "caption": "同一个意思，也常用这个词来表示是否。这里它跟在询问的动词后面。",
+            "lines": [
+              "She asked *if* the west gate was open."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 52.84,
+            "caption": "这条购票记录能让我们确认什么？",
+            "lines": [
+              "Ben asked if seats were still available on the last bus."
+            ]
+          },
+          {
+            "id": "seats",
+            "at": 56.938,
+            "caption": "",
+            "lines": [
+              "Ben asked if seats were still available on the last bus."
+            ]
+          },
+          {
+            "id": "seatsZh",
+            "at": 60.476,
+            "caption": "本问末班车是否还有座位。记录了这个问题，仍然不知道有没有座位。",
+            "lines": [
+              "Ben asked *if* seats were still available on the last bus."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "保留疑问",
+            "review": 22.058,
+            "openAt": 52.84,
+            "at": 55.538,
+            "resume": 56.788
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.354,
+          11.788,
+          19.384,
+          22.058,
+          31.002,
+          42.756,
+          45.262,
+          52.84,
+          56.938,
+          60.476
+        ]
+      },
+      {
+        "file": "/grammar/nineteenth/V03/chapter-2.mp3",
+        "seconds": 51.376,
+        "cues": [
+          {
+            "id": "loc",
+            "at": 0.75,
+            "caption": "换一位旅客。这次他想找售票处。听听问题的开头。",
+            "lines": [
+              "站内问路"
+            ]
+          },
+          {
+            "id": "where",
+            "at": 7.794,
+            "caption": "",
+            "lines": [
+              "“Where is the ticket office?”::旅客的原话"
+            ]
+          },
+          {
+            "id": "flip",
+            "at": 9.988,
+            "caption": "售票处在哪里？这个问地点的词留下。放进转述里，先放售票处，再放动词。",
+            "lines": [
+              "“Where is the ticket office?”"
+            ]
+          },
+          {
+            "id": "back",
+            "at": 18.972,
+            "caption": "",
+            "lines": [
+              "“Where is the ticket office?”",
+              "He asked where the ticket office was."
+            ]
+          },
+          {
+            "id": "backZh",
+            "at": 21.478,
+            "caption": "他问售票处在哪里。语序摆好了，再从过去的时点转述。句末用句号，因为我在告诉你他问了什么。",
+            "lines": [
+              "He asked *where the ticket office was*."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 32.286,
+            "caption": "游客在问地铁入口。昨天的问路记录里，哪一项既保留问法，又用了转述语序？",
+            "lines": [
+              "“Where is the entrance?”",
+              "She asked ___."
+            ]
+          },
+          {
+            "id": "enter",
+            "at": 40.944,
+            "caption": "",
+            "lines": [
+              "She asked where the entrance was."
+            ]
+          },
+          {
+            "id": "enterZh",
+            "at": 43.858,
+            "caption": "她问入口在哪里。记录的是问路这件事，别把它改成入口开没开。",
+            "lines": [
+              "She asked *where the entrance was*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "转达问路",
+            "review": 21.478,
+            "openAt": 32.286,
+            "at": 39.544,
+            "resume": 40.794
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.794,
+          9.988,
+          18.972,
+          21.478,
+          32.286,
+          40.944,
+          43.858
+        ]
+      },
+      {
+        "file": "/grammar/nineteenth/V03/chapter-3.mp3",
+        "seconds": 58.49,
+        "cues": [
+          {
+            "id": "when",
+            "at": 0.75,
+            "caption": "最后这位想知道班车几点发车。直接提问时，多了个帮忙提问的助动词。",
+            "lines": [
+              "车站 · 查时间"
+            ]
+          },
+          {
+            "id": "bus",
+            "at": 8.754,
+            "caption": "",
+            "lines": [
+              "“When does the bus leave?”"
+            ]
+          },
+          {
+            "id": "simpler",
+            "at": 10.852,
+            "caption": "公交车什么时候开？恢复陈述语序，这个用来提问的助动词就用不着了。一般现在时的变化回到实义动词上。",
+            "lines": [
+              "“When does the bus leave?”"
+            ]
+          },
+          {
+            "id": "works",
+            "at": 22.268,
+            "caption": "",
+            "lines": [
+              "He wants to know when the bus leaves."
+            ]
+          },
+          {
+            "id": "worksZh",
+            "at": 25.254,
+            "caption": "他想知道公交车什么时候开。这回我就在现场，说的是他现在想知道的事。主语是这一班车，所以动词末尾有单数变化。",
+            "lines": [
+              "He wants to know when the bus *leaves*."
+            ]
+          },
+          {
+            "id": "check3",
+            "at": 37.63,
+            "caption": "有人刚问售票处几点开门。现在向同事转述，怎么补全？",
+            "lines": [
+              "“When does the office open?”",
+              "She wants to know ___."
+            ]
+          },
+          {
+            "id": "times",
+            "at": 44.536,
+            "caption": "",
+            "lines": [
+              "She wants to know when the office opens."
+            ]
+          },
+          {
+            "id": "timesZh",
+            "at": 47.354,
+            "caption": "她想知道售票处几点开门。先保留问的内容，再把语序和动词形式放回句子里。这就足够说清楚了。",
+            "lines": [
+              "She wants to know *when the office opens*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "现场转述",
+            "review": 25.254,
+            "openAt": 37.63,
+            "at": 43.136,
+            "resume": 44.386
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.754,
+          10.852,
+          22.268,
+          25.254,
+          37.63,
+          44.536,
+          47.354
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/nineteenth/V03/explain-1.mp3",
+        "seconds": 9.622,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.398
+          }
+        ]
+      },
+      {
+        "file": "/grammar/nineteenth/V03/explain-2.mp3",
+        "seconds": 9.622,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/nineteenth/V03/explain-3.mp3",
+        "seconds": 9.286,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/nineteenth/V03/explain-4.mp3",
+        "seconds": 9.622,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/nineteenth/V03/explain-5.mp3",
+        "seconds": 10.51,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.494
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:door": [
+        3.65
+      ],
+      "0:order": [
+        7.39
+      ],
+      "1:backZh": [
+        5.6
+      ],
+      "1:check2": [
+        1.91
+      ],
+      "2:simpler": [
+        6.65
+      ],
+      "2:worksZh": [
+        6.74
+      ],
+      "2:timesZh": [
+        2.5
+      ]
+    },
+    "captions": {
+      "0:door": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:order": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:backZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:check2": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:simpler": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:worksZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:timesZh": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "V04": {
+    "phases": [
+      "问句也可能是在请人做事",
+      "指令、提醒与动作的执行人",
+      "禁止做和没有提出要求"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "本手里拿满了箱子，指着空椅子请我挪开。哪句保留了这个请求？",
+        "sentence": "“Could you move that chair, please?”",
+        "pieces": [
+          "Ben said I had moved the chair.",
+          "Ben asked me to move the chair.",
+          "Ben asked if I was able to lift heavy chairs."
+        ],
+        "answer": "Ben asked me to move the chair.",
+        "hint": "他说话的目的是让我采取行动。也别把这件事写成我已经做完了。",
+        "gloss": "move 挪动 · chair 椅子"
+      },
+      "2": {
+        "kind": "word",
+        "prompt": "前台要记下谁去联系司机。点出负责联系的人。",
+        "sentence": "The manager told Mia to call the driver.",
+        "selection": {},
+        "answer": "@3",
+        "hint": "一位下指令，一位执行，还有一位接电话。动词和不定式中间是哪一位？",
+        "gloss": "manager 负责人 · driver 司机 · call 打电话"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "标牌写着不要开闪光灯。向导也明确禁止了。哪条记录能把禁令传给同伴？",
+        "sentence": "“Don't use flash.”",
+        "pieces": [
+          "The guide didn't tell us to use flash.",
+          "The guide told us to use flash.",
+          "The guide told us not to use flash."
+        ],
+        "answer": "The guide told us not to use flash.",
+        "hint": "指令已经给出。应该否定的是使用闪光灯这个动作。",
+        "gloss": "flash 闪光灯 · guide 向导"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/nineteenth/V04/chapter-1.mp3",
+        "seconds": 72.012,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "上次我们把问题转给同事。今天，乔抱着一叠书站在门口，朝我说了这样一句话。",
+            "lines": [
+              "乔抱着书 · 我就在门边"
+            ]
+          },
+          {
+            "id": "door",
+            "at": 9.426,
+            "caption": "",
+            "lines": [
+              "“Could you open the door, please?”::乔对我说"
+            ]
+          },
+          {
+            "id": "doorZh",
+            "at": 11.86,
+            "caption": "能帮我开一下门吗？乔想请我替她开门。把她的用意转给别人听，可以这样说。",
+            "lines": [
+              "“Could you open the door, please?”::乔对我说"
+            ]
+          },
+          {
+            "id": "ask",
+            "at": 20.488,
+            "caption": "",
+            "lines": [
+              "“Could you open the door, please?”",
+              "Jo asked me to open the door."
+            ]
+          },
+          {
+            "id": "askZh",
+            "at": 22.826,
+            "caption": "乔请我开门。表示请求的动词后面，先放接到请求的人，再接不定式交代要他做的事。",
+            "lines": [
+              "Jo asked *me to open the door*."
+            ]
+          },
+          {
+            "id": "contrast",
+            "at": 32.414,
+            "caption": "如果是在评估身体恢复得怎么样，医生问能不能自己开门，重点可能就是能力。这时才适合这样转述。",
+            "lines": [
+              "换个场景 · 询问能力"
+            ]
+          },
+          {
+            "id": "able",
+            "at": 42.098,
+            "caption": "",
+            "lines": [
+              "The doctor asked if I could open the door by myself."
+            ]
+          },
+          {
+            "id": "ableZh",
+            "at": 45.396,
+            "caption": "医生问我能不能自己开门。一个是请我去做，一个是问我做不做得到。要结合现场来选。",
+            "lines": [
+              "The doctor asked *if I could open the door by myself*."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 55.02,
+            "caption": "本手里拿满了箱子，指着空椅子请我挪开。哪句保留了这个请求？",
+            "lines": [
+              "“Could you move that chair, please?”"
+            ]
+          },
+          {
+            "id": "chair",
+            "at": 62.334,
+            "caption": "",
+            "lines": [
+              "Ben asked me to move the chair."
+            ]
+          },
+          {
+            "id": "chairZh",
+            "at": 64.768,
+            "caption": "本请我挪椅子。请求已经提出，椅子有没有挪动，还要看后面的行动。",
+            "lines": [
+              "Ben asked *me to move the chair*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "先辨来意",
+            "review": 22.826,
+            "openAt": 55.02,
+            "at": 60.934,
+            "resume": 62.184
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.426,
+          11.86,
+          20.488,
+          22.826,
+          32.414,
+          42.098,
+          45.396,
+          55.02,
+          62.334,
+          64.768
+        ]
+      },
+      {
+        "file": "/grammar/nineteenth/V04/chapter-2.mp3",
+        "seconds": 53.532,
+        "cues": [
+          {
+            "id": "direct",
+            "at": 0.75,
+            "caption": "再看场馆的工作安排。负责人在给工作人员下指令，听听谁需要行动。",
+            "lines": [
+              "场馆负责人 → 工作人员"
+            ]
+          },
+          {
+            "id": "close",
+            "at": 8.106,
+            "caption": "",
+            "lines": [
+              "“Close the side door.”::负责人给工作人员的指令"
+            ]
+          },
+          {
+            "id": "told",
+            "at": 10.132,
+            "caption": "",
+            "lines": [
+              "The manager told us to close the side door."
+            ]
+          },
+          {
+            "id": "toldZh",
+            "at": 13.358,
+            "caption": "负责人叫我们关上侧门。转达指令，常用这个动词。我们接到指令，也由我们去关门。",
+            "lines": [
+              "The manager *told us to close* the side door."
+            ]
+          },
+          {
+            "id": "remind",
+            "at": 21.926,
+            "caption": "",
+            "lines": [
+              "“Remember to take your passes.”::出发前又叮嘱了一句"
+            ]
+          },
+          {
+            "id": "notice",
+            "at": 24.432,
+            "caption": "",
+            "lines": [
+              "She reminded us to take our passes."
+            ]
+          },
+          {
+            "id": "noticeZh",
+            "at": 27.178,
+            "caption": "她提醒我们带上通行证。转述叮嘱，记得用提醒这个动词。原话中的通行证是我们要带的，所以说我们的通行证。",
+            "lines": [
+              "She *reminded* us to take our passes."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 38.212,
+            "caption": "前台要记下谁去联系司机。点出负责联系的人。",
+            "lines": [
+              "The manager told Mia to call the driver."
+            ]
+          },
+          {
+            "id": "driver",
+            "at": 44.71,
+            "caption": "",
+            "lines": [
+              "The manager told Mia to call the driver."
+            ]
+          },
+          {
+            "id": "driverZh",
+            "at": 47.528,
+            "caption": "负责人让米娅给司机打电话。我们要把这件事记在米娅名下。",
+            "lines": [
+              "The manager told *Mia* to call the driver."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "核对分工",
+            "review": 13.358,
+            "openAt": 38.212,
+            "at": 43.31,
+            "resume": 44.56
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.106,
+          10.132,
+          13.358,
+          21.926,
+          24.432,
+          27.178,
+          38.212,
+          44.71,
+          47.528
+        ]
+      },
+      {
+        "file": "/grammar/nineteenth/V04/chapter-3.mp3",
+        "seconds": 59.246,
+        "cues": [
+          {
+            "id": "stop",
+            "at": 0.75,
+            "caption": "最后，负责人拦住我们，指了指通道。",
+            "lines": [
+              "通道 · 安全指示"
+            ]
+          },
+          {
+            "id": "no",
+            "at": 5.394,
+            "caption": "",
+            "lines": [
+              "“Don't block the exit.”::负责人对我们说"
+            ]
+          },
+          {
+            "id": "negative",
+            "at": 7.348,
+            "caption": "",
+            "lines": [
+              "“Don't block the exit.”",
+              "She told us not to block the exit."
+            ]
+          },
+          {
+            "id": "negativeZh",
+            "at": 10.094,
+            "caption": "她叫我们不要堵住出口。她确实下了指令。禁止的是堵住出口这件事，否定词跟着后面的动作走。",
+            "lines": [
+              "She told us *not to block* the exit."
+            ]
+          },
+          {
+            "id": "diff",
+            "at": 20.77,
+            "caption": "",
+            "lines": [
+              "She didn't tell us to block the exit."
+            ]
+          },
+          {
+            "id": "diffZh",
+            "at": 23.516,
+            "caption": "她没叫我们堵住出口。这次否定的是她有没有这样要求。没叫我们去做，和明确叫我们不要做，意思不同。",
+            "lines": [
+              "She *didn't tell* us to block the exit."
+            ]
+          },
+          {
+            "id": "check3",
+            "at": 34.87,
+            "caption": "标牌写着不要开闪光灯。向导也明确禁止了。哪条记录能把禁令传给同伴？",
+            "lines": [
+              "“Don't use flash.”"
+            ]
+          },
+          {
+            "id": "flash",
+            "at": 43.216,
+            "caption": "",
+            "lines": [
+              "The guide told us not to use flash."
+            ]
+          },
+          {
+            "id": "flashZh",
+            "at": 46.61,
+            "caption": "向导叫我们不要用闪光灯。这条指令已经传达，大家是否照做，还要另外确认。转达时，记得把没办完的事留在待办里。",
+            "lines": [
+              "The guide told us *not to use flash*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "保留禁令",
+            "review": 10.094,
+            "openAt": 34.87,
+            "at": 41.816,
+            "resume": 43.066
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.394,
+          7.348,
+          10.094,
+          20.77,
+          23.516,
+          34.87,
+          43.216,
+          46.61
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/nineteenth/V04/explain-1.mp3",
+        "seconds": 8.662,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      },
+      {
+        "file": "/grammar/nineteenth/V04/explain-2.mp3",
+        "seconds": 8.974,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/nineteenth/V04/explain-3.mp3",
+        "seconds": 7.87,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/nineteenth/V04/explain-4.mp3",
+        "seconds": 7.774,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/nineteenth/V04/explain-5.mp3",
+        "seconds": 8.254,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:start": [
+        2.25
+      ],
+      "0:doorZh": [
+        4.39
+      ],
+      "0:contrast": [
+        6.61
+      ],
+      "0:ableZh": [
+        2.59
+      ],
+      "1:toldZh": [
+        4.55
+      ],
+      "1:noticeZh": [
+        5.18
+      ],
+      "2:negativeZh": [
+        3.76
+      ],
+      "2:diffZh": [
+        5.41
+      ],
+      "2:flashZh": [
+        7.51
+      ]
+    },
+    "captions": {
+      "0:start": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:doorZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:contrast": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:ableZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:toldZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:noticeZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:negativeZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:diffZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:flashZh": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  }
+}

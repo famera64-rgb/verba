@@ -1,0 +1,3694 @@
+{
+  "M09": {
+    "phases": [
+      "提问和肯定中的助动词",
+      "现在的强调与动词原形"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "乔说了下面这句话。她想纠正的是哪种说法？",
+        "sentence": "I did call the hotel, but nobody answered.",
+        "pieces": [
+          "你压根没给酒店打电话",
+          "你弄错了酒店的号码",
+          "你昨晚就订好了房间"
+        ],
+        "answer": "你压根没给酒店打电话",
+        "hint": "哪个动作被她特别肯定了？电话拨出去，跟有没有人接是两回事。",
+        "gloss": "call 打电话 · nobody 没有人 · answer 接听"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "朋友以为你妹妹不喜欢音乐。请强调她平时确实喜欢。",
+        "sentence": "My sister ___ music.",
+        "pieces": [
+          "did enjoy",
+          "does enjoy",
+          "does enjoys"
+        ],
+        "answer": "does enjoy",
+        "hint": "现在的喜好。谁负责表示第三人称单数？",
+        "gloss": "sister 姐姐或妹妹 · enjoy 喜欢"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentyfirst/M09/chapter-1.mp3",
+        "seconds": 78.53,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "活动结束以后，同事找不到那条通知。他问我。",
+            "lines": [
+              "活动结束 · 核对通知"
+            ]
+          },
+          {
+            "id": "question",
+            "at": 6.546,
+            "caption": "",
+            "lines": [
+              "Did you send the message?"
+            ]
+          },
+          {
+            "id": "questionZh",
+            "at": 8.884,
+            "caption": "你发那条消息了吗？提问时，表示过去的助动词在主语前面。",
+            "lines": [
+              "*Did you* send the message?"
+            ]
+          },
+          {
+            "id": "reply",
+            "at": 15.792,
+            "caption": "",
+            "lines": [
+              "I sent it this morning."
+            ]
+          },
+          {
+            "id": "replyZh",
+            "at": 18.226,
+            "caption": "我今天早上发了。平常告诉别人发生了什么，用过去式就可以了。可是，他还是不信。",
+            "lines": [
+              "I *sent* it this morning."
+            ]
+          },
+          {
+            "id": "insist",
+            "at": 27.102,
+            "caption": "",
+            "lines": [
+              "I did send it this morning."
+            ]
+          },
+          {
+            "id": "insistZh",
+            "at": 30.256,
+            "caption": "我今天早上确实发了。多出来的这个词放在主语后面，读的时候可以重一点。它在帮我纠正一个误会。",
+            "lines": [
+              "I *did* send it this morning."
+            ]
+          },
+          {
+            "id": "base",
+            "at": 39.692,
+            "caption": "看看后面。过去这层意思，已经交给了助动词，发送就恢复原形。",
+            "lines": [
+              "I sent it this morning.",
+              "I did *send* it this morning."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 47.208,
+            "caption": "乔说了下面这句话。她想纠正的是哪种说法？",
+            "lines": [
+              "I did call the hotel, but nobody answered."
+            ]
+          },
+          {
+            "id": "hotel",
+            "at": 52.746,
+            "caption": "",
+            "lines": [
+              "I did call the hotel, but nobody answered."
+            ]
+          },
+          {
+            "id": "hotelZh",
+            "at": 56.14,
+            "caption": "我确实给酒店打过电话，可没人接。她强调的是打了电话，不能推断联系上了对方。",
+            "lines": [
+              "I *did call* the hotel, but nobody answered."
+            ]
+          },
+          {
+            "id": "deny",
+            "at": 64.388,
+            "caption": "",
+            "lines": [
+              "I didn't call the hotel."
+            ]
+          },
+          {
+            "id": "denyZh",
+            "at": 67.854,
+            "caption": "我没给酒店打电话。加上否定，意思就反过来了。先看主语在前还是在后，再看有没有否定，最后听语气。",
+            "lines": [
+              "I did call the hotel.",
+              "I *didn't* call the hotel."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "听懂反驳",
+            "review": 30.256,
+            "openAt": 47.208,
+            "at": 51.346,
+            "resume": 52.596
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          6.546,
+          8.884,
+          15.792,
+          18.226,
+          27.102,
+          30.256,
+          39.692,
+          47.208,
+          52.746,
+          56.14,
+          64.388,
+          67.854
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M09/chapter-2.mp3",
+        "seconds": 51.864,
+        "cues": [
+          {
+            "id": "new",
+            "at": 0.75,
+            "caption": "现在，把时间换成平时。有人说米娅从来不帮忙，队友马上替她解释。",
+            "lines": [
+              "平时 · 米娅帮不帮忙"
+            ]
+          },
+          {
+            "id": "help",
+            "at": 8.178,
+            "caption": "",
+            "lines": [
+              "Mia does help us on weekends."
+            ]
+          },
+          {
+            "id": "helpZh",
+            "at": 11.164,
+            "caption": "米娅周末确实会帮忙。说现在的习惯，主语是一个人，第三人称单数的变化落在助动词上。",
+            "lines": [
+              "Mia *does* help us on weekends."
+            ]
+          },
+          {
+            "id": "many",
+            "at": 21.56,
+            "caption": "",
+            "lines": [
+              "We do help each other."
+            ]
+          },
+          {
+            "id": "manyZh",
+            "at": 23.658,
+            "caption": "我们确实会互相帮忙。主语换成我们，助动词也随之改变，后面的帮忙仍然用原形。",
+            "lines": [
+              "Mia does help us on weekends.",
+              "We *do* help each other."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 32.216,
+            "caption": "朋友以为你妹妹不喜欢音乐。请强调她平时确实喜欢。",
+            "lines": [
+              "My sister ___ music."
+            ]
+          },
+          {
+            "id": "music",
+            "at": 39.29,
+            "caption": "",
+            "lines": [
+              "My sister does enjoy music."
+            ]
+          },
+          {
+            "id": "musicZh",
+            "at": 42.348,
+            "caption": "我妹妹确实喜欢音乐。听到这种肯定句，可以顺手想想，说话人为什么要特意强调这件事。",
+            "lines": [
+              "My sister *does enjoy* music."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "补足语气",
+            "review": 23.658,
+            "openAt": 32.216,
+            "at": 37.89,
+            "resume": 39.14
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.178,
+          11.164,
+          21.56,
+          23.658,
+          32.216,
+          39.29,
+          42.348
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentyfirst/M09/explain-1.mp3",
+        "seconds": 9.55,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M09/explain-2.mp3",
+        "seconds": 9.382,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M09/explain-3.mp3",
+        "seconds": 10.414,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M09/explain-4.mp3",
+        "seconds": 10.51,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.806
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:replyZh": [
+        5.6
+      ],
+      "0:insistZh": [
+        6.11
+      ],
+      "0:hotelZh": [
+        3.09
+      ],
+      "0:denyZh": [
+        4.39
+      ],
+      "1:helpZh": [
+        2.3
+      ],
+      "1:manyZh": [
+        1.84
+      ],
+      "1:musicZh": [
+        2.09
+      ]
+    },
+    "captions": {
+      "0:replyZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:insistZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:hotelZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:denyZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:helpZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:manyZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:musicZh": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "M03": {
+    "phases": [
+      "否定状语前置",
+      "找不到现成的助动词",
+      "否定主语保留原语序"
+    ],
+    "checks": {
+      "1": {
+        "kind": "span",
+        "prompt": "换一段采访。请圈出做决定的完整主语，看看是谁很少改变决定。",
+        "sentence": "Rarely has the coach changed her mind.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@2-3",
+        "hint": "句首表示很少。越过助动词，谁在改变主意？",
+        "gloss": "rarely 很少 · coach 教练 · change one's mind 改变主意"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "哪一句把否定状语移到了句首？请找出需要倒装的那句。",
+        "sentence": "A  Not one guest complained about the noise.\nB  Never did a guest complain about the noise.",
+        "pieces": [
+          "A",
+          "B"
+        ],
+        "answer": "B",
+        "hint": "试着分别问谁投诉。第一句开头的三个词，是在说谁，还是在说频率？",
+        "gloss": "guest 客人 · complain 投诉 · noise 噪声"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentyfirst/M03/chapter-1.mp3",
+        "seconds": 68.394,
+        "cues": [
+          {
+            "id": "open",
+            "at": 1.35,
+            "caption": "一位摄影师回忆自己看过的星空。先听他用平常的语序说一遍。",
+            "lines": [
+              "摄影师的采访 · 星空"
+            ]
+          },
+          {
+            "id": "common",
+            "at": 7.986,
+            "caption": "",
+            "lines": [
+              "I have never seen so many stars."
+            ]
+          },
+          {
+            "id": "commonZh",
+            "at": 10.804,
+            "caption": "我从来没见过这么多星星。表示从来没有的词，原来在助动词和过去分词中间。",
+            "lines": [
+              "I have *never* seen so many stars."
+            ]
+          },
+          {
+            "id": "push",
+            "at": 19.262,
+            "caption": "如果他一开口，就把从来没有放到最前面，接下来会有什么变化？",
+            "lines": [
+              "*Never* …"
+            ]
+          },
+          {
+            "id": "first",
+            "at": 25.73,
+            "caption": "",
+            "lines": [
+              "Never have I seen so many stars."
+            ]
+          },
+          {
+            "id": "firstZh",
+            "at": 28.404,
+            "caption": "我从未见过这么多星星！先把否定状语提到句首，再把原有的助动词放到主语前。",
+            "lines": [
+              "Never *have I* seen so many stars."
+            ]
+          },
+          {
+            "id": "meaning",
+            "at": 36.962,
+            "caption": "这种调动叫部分倒装。尽管像个问句，摄影师仍在陈述，只是特别强调从没见过。",
+            "lines": [
+              "Never *have I* seen so many stars."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 46.638,
+            "caption": "换一段采访。请圈出做决定的完整主语，看看是谁很少改变决定。",
+            "lines": [
+              "Rarely has the coach changed her mind."
+            ]
+          },
+          {
+            "id": "coach",
+            "at": 54.432,
+            "caption": "",
+            "lines": [
+              "Rarely has the coach changed her mind."
+            ]
+          },
+          {
+            "id": "coachZh",
+            "at": 57.586,
+            "caption": "教练很少改变主意。很少，也带有接近否定的意思。把它放回中间，主语就重新排到助动词前面了。",
+            "lines": [
+              "Rarely has *the coach* changed her mind.",
+              "*The coach* has rarely changed her mind."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "还原主语",
+            "review": 36.962,
+            "openAt": 46.638,
+            "at": 53.032,
+            "resume": 54.282
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          7.986,
+          10.804,
+          19.262,
+          25.73,
+          28.404,
+          36.962,
+          46.638,
+          54.432,
+          57.586
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M03/chapter-2.mp3",
+        "seconds": 45.96,
+        "cues": [
+          {
+            "id": "plain",
+            "at": 0.75,
+            "caption": "",
+            "lines": [
+              "Mia never mentioned the cost."
+            ]
+          },
+          {
+            "id": "plainZh",
+            "at": 3.496,
+            "caption": "米娅从没提过费用。普通的过去式没有单独的助动词。把从没放到最前面，还缺什么呢？",
+            "lines": [
+              "Mia never *mentioned* the cost."
+            ]
+          },
+          {
+            "id": "new",
+            "at": 12.384,
+            "caption": "",
+            "lines": [
+              "Never did Mia mention the cost."
+            ]
+          },
+          {
+            "id": "newZh",
+            "at": 15.13,
+            "caption": "米娅从未提过费用。加一个表示过去的助动词，放在主语前，后面的动词回到原形。",
+            "lines": [
+              "Never *did Mia mention* the cost."
+            ]
+          },
+          {
+            "id": "now",
+            "at": 24.326,
+            "caption": "",
+            "lines": [
+              "Rarely do we eat out."
+            ]
+          },
+          {
+            "id": "nowZh",
+            "at": 27,
+            "caption": "我们很少下馆子。一般现在时也一样，要按主语选助动词。主语换成一个人时，看下面一句。",
+            "lines": [
+              "Rarely *do we* eat out."
+            ]
+          },
+          {
+            "id": "single",
+            "at": 36.428,
+            "caption": "",
+            "lines": [
+              "Rarely does Mia eat out."
+            ]
+          },
+          {
+            "id": "oneZh",
+            "at": 39.006,
+            "caption": "米娅很少在外面吃饭。这里的第三人称单数变化，也由助动词承担。",
+            "lines": [
+              "Rarely *does Mia eat* out."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          3.496,
+          12.384,
+          15.13,
+          24.326,
+          27,
+          36.428,
+          39.006
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M03/chapter-3.mp3",
+        "seconds": 39.088,
+        "cues": [
+          {
+            "id": "contrast",
+            "at": 0.75,
+            "caption": "不过，句首带否定意思，就一定要倒装吗？听一句会议记录。",
+            "lines": [
+              "会议记录 · 发言"
+            ]
+          },
+          {
+            "id": "nobody",
+            "at": 7.626,
+            "caption": "",
+            "lines": [
+              "Nobody mentioned the cost."
+            ]
+          },
+          {
+            "id": "nobodyZh",
+            "at": 10.06,
+            "caption": "没人提到费用。谁没提？这里的没人本身就是主语，动词照常跟在后面。",
+            "lines": [
+              "*Nobody* mentioned the cost."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 18.468,
+            "caption": "哪一句把否定状语移到了句首？请找出需要倒装的那句。",
+            "lines": [
+              "A  Not one guest complained about the noise.",
+              "B  Never did a guest complain about the noise."
+            ]
+          },
+          {
+            "id": "guest",
+            "at": 25.302,
+            "caption": "",
+            "lines": [
+              "Never did a guest complain about the noise."
+            ]
+          },
+          {
+            "id": "end",
+            "at": 28.6,
+            "caption": "从来没有客人抱怨过噪声。第二句把从来没有提到了前面。回看第一句，开头整组说的是谁，后面直接跟动词。",
+            "lines": [
+              "*Not one guest* complained about the noise.",
+              "*Never did* a guest complain about the noise."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "判断要不要换位置",
+            "review": 10.06,
+            "openAt": 18.468,
+            "at": 23.902,
+            "resume": 25.152
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.626,
+          10.06,
+          18.468,
+          25.302,
+          28.6
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentyfirst/M03/explain-1.mp3",
+        "seconds": 9.862,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.198
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M03/explain-2.mp3",
+        "seconds": 10.246,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M03/explain-3.mp3",
+        "seconds": 10.414,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M03/explain-4.mp3",
+        "seconds": 10.582,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M03/explain-5.mp3",
+        "seconds": 10.99,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:commonZh": [
+        2.39
+      ],
+      "0:firstZh": [
+        2.25
+      ],
+      "0:meaning": [
+        2.48
+      ],
+      "0:coachZh": [
+        5.37
+      ],
+      "1:plainZh": [
+        5.02
+      ],
+      "1:newZh": [
+        1.88
+      ],
+      "1:nowZh": [
+        5.36
+      ],
+      "2:end": [
+        4.64
+      ]
+    },
+    "captions": {
+      "0:commonZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:firstZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:meaning": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:coachZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:plainZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:newZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:nowZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:end": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "M04": {
+    "phases": [
+      "时间限制与部分倒装",
+      "只限定主语的情况",
+      "条件前置时的主句语序"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "这句话适合纠正哪种误会？",
+        "sentence": "Only Mia noticed the error.",
+        "pieces": [
+          "有人以为好几个人都发现了",
+          "有人以为她吃饭前就发现了"
+        ],
+        "answer": "有人以为好几个人都发现了",
+        "hint": "看看表示「只有」的词紧挨着谁。",
+        "gloss": "notice 发现 · error 错误"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "把「她到了以后，我们才开始」写进报道。开头已经给你了，后面怎么接？",
+        "sentence": "Only when she arrived ___ the meeting.",
+        "pieces": [
+          "we started",
+          "did we started",
+          "did we start"
+        ],
+        "answer": "did we start",
+        "hint": "先读完表示时间的那一段。主句的过去由谁来表示？",
+        "gloss": "arrive 到达 · start the meeting 开始开会"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentyfirst/M04/chapter-1.mp3",
+        "seconds": 65.256,
+        "cues": [
+          {
+            "id": "lead",
+            "at": 1.35,
+            "caption": "午饭前，有人问过米娅，账单有没有问题。她当时没看出来。听听后来发生了什么。",
+            "lines": [
+              "一张账单 · 两次检查"
+            ]
+          },
+          {
+            "id": "plain",
+            "at": 9.978,
+            "caption": "",
+            "lines": [
+              "Mia noticed the error only after lunch."
+            ]
+          },
+          {
+            "id": "plainZh",
+            "at": 13.636,
+            "caption": "米娅午饭后才发现错误。如果想让人一听就留意到，原来这么晚才发现，可以怎么说呢？",
+            "lines": [
+              "Mia noticed the error *only after lunch*."
+            ]
+          },
+          {
+            "id": "shift",
+            "at": 23.092,
+            "caption": "我们把表示时间限制的这一整组词，移到句首。",
+            "lines": [
+              "*Only after lunch* did Mia notice the error."
+            ]
+          },
+          {
+            "id": "subject",
+            "at": 28.44,
+            "caption": "发现错误的，还是米娅。现在要把助动词放到她前面。原句没有单独的助动词，怎么办？",
+            "lines": [
+              "Only after lunch did *Mia* notice the error."
+            ]
+          },
+          {
+            "id": "carry",
+            "at": 38.044,
+            "caption": "原来的动词，靠结尾表示过去。现在，请这个助动词来表示过去。",
+            "lines": [
+              "Only after lunch *did* Mia notice the error."
+            ]
+          },
+          {
+            "id": "base",
+            "at": 45.15,
+            "caption": "它落到米娅前面。后面表示发现的动词，就用原形。",
+            "lines": [
+              "Only after lunch did Mia *notice* the error."
+            ]
+          },
+          {
+            "id": "full",
+            "at": 51.078,
+            "caption": "",
+            "lines": [
+              "Only after lunch did Mia notice the error."
+            ]
+          },
+          {
+            "id": "fullZh",
+            "at": 54.392,
+            "caption": "直到午饭后，米娅才发现错误。这里把助动词提到主语前面，叫部分倒装。整句仍然在陈述一件事。",
+            "lines": [
+              "Only after lunch *did Mia* notice the error."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          9.978,
+          13.636,
+          23.092,
+          28.44,
+          38.044,
+          45.15,
+          51.078,
+          54.392
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M04/chapter-2.mp3",
+        "seconds": 34.21,
+        "cues": [
+          {
+            "id": "contrast",
+            "at": 0.75,
+            "caption": "换一条采访记录。请留意，这次记者要说的是谁。",
+            "lines": [
+              "同一张账单 · 另一条记录"
+            ]
+          },
+          {
+            "id": "person",
+            "at": 6.834,
+            "caption": "",
+            "lines": [
+              "Only Mia noticed the error."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 9.82,
+            "caption": "这句话适合纠正哪种误会？",
+            "lines": [
+              "Only Mia noticed the error."
+            ]
+          },
+          {
+            "id": "personZh",
+            "at": 13.846,
+            "caption": "只有米娅发现了错误。这里限制的是人。整组词就是主语，按平常的顺序，后面直接接动词。",
+            "lines": [
+              "*Only Mia* noticed the error."
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 25.054,
+            "caption": "读到句首的「只」，先等一下。它管的是谁，还是到什么时候才发生？这一步决定语序。",
+            "lines": [
+              "*Only Mia* noticed the error.",
+              "*Only after lunch* did Mia notice the error."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "辨认强调的对象",
+            "review": 0.75,
+            "openAt": 9.82,
+            "at": 12.446,
+            "resume": 13.696
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.834,
+          9.82,
+          13.846,
+          25.054
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M04/chapter-3.mp3",
+        "seconds": 47.27,
+        "cues": [
+          {
+            "id": "limit",
+            "at": 0.75,
+            "caption": "有时，放在开头的限制条件本身就是个小句。",
+            "lines": [
+              "符合什么条件 · 才能进门"
+            ]
+          },
+          {
+            "id": "door",
+            "at": 5.874,
+            "caption": "",
+            "lines": [
+              "Only if you have a pass can you enter."
+            ]
+          },
+          {
+            "id": "doorZh",
+            "at": 8.86,
+            "caption": "只有持证才能进入。先把整个条件读完。条件里面，主语和动词的顺序保持不变。",
+            "lines": [
+              "*Only if you have a pass* can you enter."
+            ]
+          },
+          {
+            "id": "modal",
+            "at": 17.684,
+            "caption": "真正调整的是后面的主句。原来就有表示许可的情态动词，把它放到主语前面就够了。",
+            "lines": [
+              "Only if you have a pass *can you* enter."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 27.902,
+            "caption": "把「她到了以后，我们才开始」写进报道。开头已经给你了，后面怎么接？",
+            "lines": [
+              "Only when she arrived ___ the meeting."
+            ]
+          },
+          {
+            "id": "meeting",
+            "at": 35.288,
+            "caption": "",
+            "lines": [
+              "Only when she arrived did we start the meeting."
+            ]
+          },
+          {
+            "id": "finish",
+            "at": 38.682,
+            "caption": "她到了以后，我们才开始开会。她到达这一段照常说，开会这一段才需要倒装。",
+            "lines": [
+              "Only when she arrived *did we start* the meeting."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "选择报道中的语序",
+            "review": 17.684,
+            "openAt": 27.902,
+            "at": 33.888,
+            "resume": 35.138
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.874,
+          8.86,
+          17.684,
+          27.902,
+          35.288,
+          38.682
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentyfirst/M04/explain-1.mp3",
+        "seconds": 10.246,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M04/explain-2.mp3",
+        "seconds": 9.55,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M04/explain-3.mp3",
+        "seconds": 10.726,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.638
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M04/explain-4.mp3",
+        "seconds": 13.708,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.5
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M04/explain-5.mp3",
+        "seconds": 12.742,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:lead": [
+        4.09
+      ],
+      "0:plainZh": [
+        2.77
+      ],
+      "0:subject": [
+        5.38
+      ],
+      "0:fullZh": [
+        3
+      ],
+      "1:personZh": [
+        4.28
+      ],
+      "1:compare": [
+        2.86
+      ],
+      "2:doorZh": [
+        3.9
+      ],
+      "2:modal": [
+        3.05
+      ],
+      "2:finish": [
+        3.2
+      ]
+    },
+    "captions": {
+      "0:lead": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:plainZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:subject": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:fullZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:personZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:compare": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:doorZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:modal": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:finish": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "M06": {
+    "phases": [
+      "过去的条件与真正的提问",
+      "现在或将来的假设",
+      "正式通知中的万一"
+    ],
+    "checks": {
+      "1": {
+        "kind": "span",
+        "prompt": "下面这一句，圈出表示「要是他们早点出发」的整个条件。",
+        "sentence": "Had they left sooner, they would have caught the ferry.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@0-3",
+        "hint": "留意谁早些出发。把后面赶船的结果留在圈外。",
+        "gloss": "sooner 早点 · ferry 渡船"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "换一封邮件。要保留原来的助动词和语气，怎样补回条件？",
+        "sentence": "Should a seat become available, we'll contact you.\nIf a seat ___ available, we'll contact you.",
+        "pieces": [
+          "had become",
+          "should become",
+          "would become"
+        ],
+        "answer": "should become",
+        "hint": "座位还没空出来，原句里的助动词跟着主语走就好。",
+        "gloss": "seat 座位 · available 空出的 · contact 联系"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentyfirst/M06/chapter-1.mp3",
+        "seconds": 74.182,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "回到一次没接上的电话。你在访谈里听到下面这句。先听完，别抢着回答。",
+            "lines": [
+              "未接来电 · 一段访谈"
+            ]
+          },
+          {
+            "id": "past",
+            "at": 9.114,
+            "caption": "",
+            "lines": [
+              "Had I known you were waiting, I would have called."
+            ]
+          },
+          {
+            "id": "pastZh",
+            "at": 12.988,
+            "caption": "我要是早知道你在等，我就打电话了。后面说的是过去没发生的结果，开头这一段就在给它设条件。",
+            "lines": [
+              "*Had I known you were waiting*, I would have called."
+            ]
+          },
+          {
+            "id": "restore",
+            "at": 22.604,
+            "caption": "把开头的助动词放回我后面，再补上如果。熟悉的过去假设就回来了。",
+            "lines": [
+              "Had I known you were waiting, …"
+            ]
+          },
+          {
+            "id": "ifPast",
+            "at": 30.422,
+            "caption": "",
+            "lines": [
+              "If I had known you were waiting, I would have called."
+            ]
+          },
+          {
+            "id": "ifZh",
+            "at": 34.056,
+            "caption": "意思没变。省去表示如果的词，把助动词提前，是一种比较正式的写法。",
+            "lines": [
+              "*If I had* known you were waiting, I would have called."
+            ]
+          },
+          {
+            "id": "question",
+            "at": 41.63,
+            "caption": "",
+            "lines": [
+              "Had you called before I left?"
+            ]
+          },
+          {
+            "id": "questionZh",
+            "at": 43.824,
+            "caption": "我离开前，你打过电话吗？这句才在等回答。开头相似，要看整句话能不能读成一个条件和一个结果。",
+            "lines": [
+              "Had you called before I left*?*"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 55.22,
+            "caption": "下面这一句，圈出表示「要是他们早点出发」的整个条件。",
+            "lines": [
+              "Had they left sooner, they would have caught the ferry."
+            ]
+          },
+          {
+            "id": "ship",
+            "at": 61.958,
+            "caption": "",
+            "lines": [
+              "Had they left sooner, they would have caught the ferry."
+            ]
+          },
+          {
+            "id": "shipZh",
+            "at": 65.256,
+            "caption": "他们要是早点出发，就赶上渡船了。把助动词放回他们后面，就能用熟悉的方式再说一遍。",
+            "lines": [
+              "*Had they left sooner*, they would have caught the ferry."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "找出条件边界",
+            "review": 34.056,
+            "openAt": 55.22,
+            "at": 60.558,
+            "resume": 61.808
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.114,
+          12.988,
+          22.604,
+          30.422,
+          34.056,
+          41.63,
+          43.824,
+          55.22,
+          61.958,
+          65.256
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M06/chapter-2.mp3",
+        "seconds": 32.352,
+        "cues": [
+          {
+            "id": "place",
+            "at": 0.75,
+            "caption": "再看编辑给朋友的一句建议。这次没有回到过去。",
+            "lines": [
+              "替朋友设想 · 此刻"
+            ]
+          },
+          {
+            "id": "were",
+            "at": 6.354,
+            "caption": "",
+            "lines": [
+              "Were I in your place, I would wait."
+            ]
+          },
+          {
+            "id": "wereZh",
+            "at": 9.82,
+            "caption": "换作是我，我会等一等。把系动词放回主语后面，就能认出这个设想。",
+            "lines": [
+              "Were I in your place, I would wait."
+            ]
+          },
+          {
+            "id": "later",
+            "at": 17.098,
+            "caption": "",
+            "lines": [
+              "Were the date to change, we would let you know."
+            ]
+          },
+          {
+            "id": "laterZh",
+            "at": 20.876,
+            "caption": "如果日期有变，我们会通知你。假设将来发生变化，还能用这个系动词配不定式。还原时，后面的不定式要留着。",
+            "lines": [
+              "*Were the date to change*, we would let you know."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          6.354,
+          9.82,
+          17.098,
+          20.876
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M06/chapter-3.mp3",
+        "seconds": 45.936,
+        "cues": [
+          {
+            "id": "mail",
+            "at": 0.75,
+            "caption": "最后看邮件里常见的一种开头。",
+            "lines": [
+              "邮件末尾 · 联系方式"
+            ]
+          },
+          {
+            "id": "should",
+            "at": 4.578,
+            "caption": "",
+            "lines": [
+              "Should you need help, please call us."
+            ]
+          },
+          {
+            "id": "shouldZh",
+            "at": 7.876,
+            "caption": "如果需要帮助，请给我们打电话。这里的开头让语气更客气，可以理解成万一有需要。它给出条件，并没有催你现在就打。",
+            "lines": [
+              "*Should you need help*, please call us."
+            ]
+          },
+          {
+            "id": "keep",
+            "at": 20.57,
+            "caption": "把表示如果的词补回来，原来的助动词放回主语后，后面还是动词原形。",
+            "lines": [
+              "Should you need help, …"
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 28.308,
+            "caption": "换一封邮件。要保留原来的助动词和语气，怎样补回条件？",
+            "lines": [
+              "Should a seat become available, we'll contact you.",
+              "If a seat ___ available, we'll contact you."
+            ]
+          },
+          {
+            "id": "seat",
+            "at": 34.974,
+            "caption": "",
+            "lines": [
+              "If a seat should become available, we'll contact you."
+            ]
+          },
+          {
+            "id": "seatZh",
+            "at": 38.608,
+            "caption": "要是有空位，我们会联系你。收到这封邮件，不等于已经订到了座位。",
+            "lines": [
+              "If a seat *should become* available, we'll contact you."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "还原通知",
+            "review": 20.57,
+            "openAt": 28.308,
+            "at": 33.574,
+            "resume": 34.824
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          4.578,
+          7.876,
+          20.57,
+          28.308,
+          34.974,
+          38.608
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentyfirst/M06/explain-1.mp3",
+        "seconds": 9.862,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M06/explain-2.mp3",
+        "seconds": 10.342,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M06/explain-3.mp3",
+        "seconds": 12.166,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.638
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M06/explain-4.mp3",
+        "seconds": 10.822,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.806
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M06/explain-5.mp3",
+        "seconds": 11.782,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.046
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:pastZh": [
+        2.98
+      ],
+      "0:questionZh": [
+        5.18
+      ],
+      "0:shipZh": [
+        3.3
+      ],
+      "1:laterZh": [
+        3.06,
+        7.31
+      ],
+      "2:shouldZh": [
+        8.16
+      ]
+    },
+    "captions": {
+      "0:pastZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:questionZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:shipZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:laterZh": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "2:shouldZh": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "M07": {
+    "phases": [
+      "从一句话里挑出重点",
+      "还原普通语序",
+      "与形式主语的区别"
+    ],
+    "checks": {
+      "1": {
+        "kind": "span",
+        "prompt": "换一句。请圈出说话人特意强调的部分，介词也一起圈上。",
+        "sentence": "It was on Friday that Jo paid the bill.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@2-3",
+        "hint": "先把谁付账这件事拿开。说话人还特意补了哪段时间？",
+        "gloss": "pay the bill 付账 · Friday 周五"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "同事两次提到了中午。哪一句是在特意强调打电话的时间？",
+        "sentence": "A  It was odd that Lee called at noon.\nB  It was at noon that Lee called.",
+        "pieces": [
+          "A",
+          "B"
+        ],
+        "answer": "B",
+        "hint": "都有中午。试着还原，哪一句的中午需要放回后半句？",
+        "gloss": "odd 奇怪的 · noon 中午 · call 打电话"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentyfirst/M07/chapter-1.mp3",
+        "seconds": 73.928,
+        "cues": [
+          {
+            "id": "intro",
+            "at": 1.35,
+            "caption": "前台正在核对预订。你记得，米娅订了小会议室。同事却把预订人记成了本。先看原记录。",
+            "lines": [
+              "预订记录 · 小会议室"
+            ]
+          },
+          {
+            "id": "record",
+            "at": 11.826,
+            "caption": "",
+            "lines": [
+              "Mia booked the small room."
+            ]
+          },
+          {
+            "id": "recordZh",
+            "at": 14.332,
+            "caption": "米娅订了小会议室。房间记得没错，需要纠正的是谁订的。",
+            "lines": [
+              "*Mia* booked the small room."
+            ]
+          },
+          {
+            "id": "focus",
+            "at": 20.666,
+            "caption": "",
+            "lines": [
+              "It was Mia who booked the small room."
+            ]
+          },
+          {
+            "id": "focusZh",
+            "at": 24.3,
+            "caption": "订小会议室的是米娅。把要纠正的人放进这个位置，后面保留发生了什么。",
+            "lines": [
+              "It was *Mia* who booked the small room."
+            ]
+          },
+          {
+            "id": "place",
+            "at": 32.278,
+            "caption": "",
+            "lines": [
+              "It was the small room that Mia booked."
+            ]
+          },
+          {
+            "id": "placeZh",
+            "at": 35.504,
+            "caption": "这次说，米娅订的是小会议室。还是同一件事，强调的位置换成了她订的房间。",
+            "lines": [
+              "It was *the small room* that Mia booked."
+            ]
+          },
+          {
+            "id": "how",
+            "at": 44.472,
+            "caption": "读这种强调句，先找夹在中间的那一块。强调人，后面可以用表示人的关系词，也可以用这个通用的连接词。",
+            "lines": [
+              "It was Mia *who* booked the small room.",
+              "It was Mia *that* booked the small room."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 55.288,
+            "caption": "换一句。请圈出说话人特意强调的部分，介词也一起圈上。",
+            "lines": [
+              "It was on Friday that Jo paid the bill."
+            ]
+          },
+          {
+            "id": "pay",
+            "at": 62.194,
+            "caption": "",
+            "lines": [
+              "It was on Friday that Jo paid the bill."
+            ]
+          },
+          {
+            "id": "payZh",
+            "at": 65.012,
+            "caption": "乔是在周五付的账。就算你知道付钱的是乔，还得听出，说话人想让你记住的是哪一天。",
+            "lines": [
+              "It was *on Friday* that Jo paid the bill."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "找到被纠正的信息",
+            "review": 35.504,
+            "openAt": 55.288,
+            "at": 60.794,
+            "resume": 62.044
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          11.826,
+          14.332,
+          20.666,
+          24.3,
+          32.278,
+          35.504,
+          44.472,
+          55.288,
+          62.194,
+          65.012
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M07/chapter-2.mp3",
+        "seconds": 27.198,
+        "cues": [
+          {
+            "id": "strip",
+            "at": 0.75,
+            "caption": "回到订房记录。先让开头和连接词退到背景里。",
+            "lines": [
+              "~It was~ the small room ~that~ Mia booked."
+            ]
+          },
+          {
+            "id": "read",
+            "at": 6.564,
+            "caption": "是谁做了什么？米娅订了房间。原来夹在中间的内容，是订的对象，放回动词后面。",
+            "lines": [
+              "~It was~ *the small room* ~that~ Mia booked."
+            ]
+          },
+          {
+            "id": "whole",
+            "at": 15.948,
+            "caption": "",
+            "lines": [
+              "Mia booked the small room."
+            ]
+          },
+          {
+            "id": "wholeZh",
+            "at": 18.454,
+            "caption": "这样就回到了原记录。还原以后意思完整，而且能看出中间那部分在原句里做什么。",
+            "lines": [
+              "Mia booked *the small room*."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          6.564,
+          15.948,
+          18.454
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M07/chapter-3.mp3",
+        "seconds": 48.378,
+        "cues": [
+          {
+            "id": "other",
+            "at": 0.75,
+            "caption": "可是，长得像这副样子，也可能是另一种结构。",
+            "lines": [
+              "前台的另一条评价"
+            ]
+          },
+          {
+            "id": "odd",
+            "at": 6.018,
+            "caption": "",
+            "lines": [
+              "It was surprising that Mia booked the small room."
+            ]
+          },
+          {
+            "id": "oddZh",
+            "at": 9.724,
+            "caption": "米娅订了小会议室，这让人意外。后面已经是一件完整的事。前面的形容词，是对整件事的评价。",
+            "lines": [
+              "It was *surprising* that Mia booked the small room."
+            ]
+          },
+          {
+            "id": "check",
+            "at": 19.31,
+            "caption": "把整件事放到最前面，评价仍然留在后面。原来占着主语位置的词，叫形式主语。",
+            "lines": [
+              "That Mia booked the small room *was surprising*."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 29.394,
+            "caption": "同事两次提到了中午。哪一句是在特意强调打电话的时间？",
+            "lines": [
+              "A  It was odd that Lee called at noon.",
+              "B  It was at noon that Lee called."
+            ]
+          },
+          {
+            "id": "time",
+            "at": 36.468,
+            "caption": "",
+            "lines": [
+              "It was at noon that Lee called."
+            ]
+          },
+          {
+            "id": "timeZh",
+            "at": 38.902,
+            "caption": "李是在中午打的电话。中午放回去，就是李中午打了电话。另一句还多一层评价，说这件事很奇怪。",
+            "lines": [
+              "It was *at noon* that Lee called.",
+              "It was *odd* that Lee called at noon."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "辨别作用",
+            "review": 9.724,
+            "openAt": 29.394,
+            "at": 35.068,
+            "resume": 36.318
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.018,
+          9.724,
+          19.31,
+          29.394,
+          36.468,
+          38.902
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentyfirst/M07/explain-1.mp3",
+        "seconds": 8.902,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M07/explain-2.mp3",
+        "seconds": 9.382,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M07/explain-3.mp3",
+        "seconds": 9.622,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M07/explain-4.mp3",
+        "seconds": 11.926,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.398
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M07/explain-5.mp3",
+        "seconds": 12.262,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:intro": [
+        5.06
+      ],
+      "0:placeZh": [
+        3.43
+      ],
+      "0:how": [
+        3.83
+      ],
+      "0:payZh": [
+        1.84
+      ],
+      "1:read": [
+        3.26
+      ],
+      "1:wholeZh": [
+        2.1
+      ],
+      "2:oddZh": [
+        5.1
+      ],
+      "2:check": [
+        4.67
+      ],
+      "2:timeZh": [
+        4.77
+      ]
+    },
+    "captions": {
+      "0:intro": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:placeZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:how": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:payZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:read": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:wholeZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:oddZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:check": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:timeZh": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "M05": {
+    "phases": [
+      "从地点读到主语",
+      "名词和人称代词的位置"
+    ],
+    "checks": {
+      "1": {
+        "kind": "span",
+        "prompt": "现在走过一座桥。请圈出完整的主语，看迎面来的是谁。",
+        "sentence": "Across the bridge came two young musicians.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@4-6",
+        "hint": "先拿开表示路线的词。什么人从那里走来？保留人数和修饰语。",
+        "gloss": "across 穿过 · bridge 桥 · musician 乐手"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "等的人已经出现在门口。你用「她」提醒同伴，该怎么说？",
+        "sentence": "Here ___!",
+        "pieces": [
+          "comes she",
+          "she comes"
+        ],
+        "answer": "she comes",
+        "hint": "听话人知道你说的是谁。想想人称代词通常在哪一边。",
+        "gloss": "here 这里 · she 她"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentyfirst/M05/chapter-1.mp3",
+        "seconds": 65.162,
+        "cues": [
+          {
+            "id": "intro",
+            "at": 1.35,
+            "caption": "想象你在跟着镜头散步。镜头先停在街道尽头，随后才看清那里有什么。",
+            "lines": [
+              "散步 · 街道尽头"
+            ]
+          },
+          {
+            "id": "place",
+            "at": 9.426,
+            "caption": "",
+            "lines": [
+              "At the end of the street stood a small theater."
+            ]
+          },
+          {
+            "id": "placeZh",
+            "at": 12.484,
+            "caption": "街道尽头，坐落着一家小剧院。开头这组词先把目光带到一个地方。",
+            "lines": [
+              "*At the end of the street* stood a small theater."
+            ]
+          },
+          {
+            "id": "subject",
+            "at": 20.6,
+            "caption": "什么坐落在那里？是小剧院。主语在整个动词的后面，这种语序叫完全倒装。",
+            "lines": [
+              "At the end of the street stood *a small theater*."
+            ]
+          },
+          {
+            "id": "regular",
+            "at": 29.546,
+            "caption": "",
+            "lines": [
+              "A small theater stood at the end of the street."
+            ]
+          },
+          {
+            "id": "regularZh",
+            "at": 33.012,
+            "caption": "一家小剧院坐落在街道尽头。这样说也对。两句的景物没变，带你看过去的顺序换了。",
+            "lines": [
+              "*A small theater* stood at the end of the street."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 42.93,
+            "caption": "现在走过一座桥。请圈出完整的主语，看迎面来的是谁。",
+            "lines": [
+              "Across the bridge came two young musicians."
+            ]
+          },
+          {
+            "id": "players",
+            "at": 50.724,
+            "caption": "",
+            "lines": [
+              "Across the bridge came two young musicians."
+            ]
+          },
+          {
+            "id": "playersZh",
+            "at": 55.318,
+            "caption": "两位年轻乐手从桥那头走来。这回提前的是方向。真正走过来的，是动词后面的两位乐手。",
+            "lines": [
+              "Across the bridge came *two young musicians*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "找出出现的事物",
+            "review": 20.6,
+            "openAt": 42.93,
+            "at": 49.324,
+            "resume": 50.574
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.426,
+          12.484,
+          20.6,
+          29.546,
+          33.012,
+          42.93,
+          50.724,
+          55.318
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M05/chapter-2.mp3",
+        "seconds": 51.064,
+        "cues": [
+          {
+            "id": "bus",
+            "at": 0.75,
+            "caption": "你们在等公交车，车来了。朋友提醒你。",
+            "lines": [
+              "站台上 · 车来了"
+            ]
+          },
+          {
+            "id": "name",
+            "at": 5.538,
+            "caption": "",
+            "lines": [
+              "Here comes the bus!"
+            ]
+          },
+          {
+            "id": "nameZh",
+            "at": 7.636,
+            "caption": "公交车来了！直接用名词说出什么来了，可以把名词主语放在动词后面。",
+            "lines": [
+              "Here comes *the bus*!"
+            ]
+          },
+          {
+            "id": "it",
+            "at": 15.024,
+            "caption": "",
+            "lines": [
+              "Here it comes!"
+            ]
+          },
+          {
+            "id": "itZh",
+            "at": 16.642,
+            "caption": "它来了！我们都知道说的是那辆车，换成人称代词时，通常把代词放在动词前面。",
+            "lines": [
+              "Here *it* comes!"
+            ]
+          },
+          {
+            "id": "contrast",
+            "at": 25.058,
+            "caption": "对照着读。先看名词在动词后面，再看代词回到了动词前面。",
+            "lines": [
+              "Here comes *the bus*!",
+              "Here *it* comes!"
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 32.502,
+            "caption": "等的人已经出现在门口。你用「她」提醒同伴，该怎么说？",
+            "lines": [
+              "Here ___!"
+            ]
+          },
+          {
+            "id": "she",
+            "at": 38.52,
+            "caption": "",
+            "lines": [
+              "Here she comes!"
+            ]
+          },
+          {
+            "id": "close",
+            "at": 40.546,
+            "caption": "她来了！这类说法常用来让人留意某个事物的出现。一般的地点放在句首，也完全可以保留正常语序。",
+            "lines": [
+              "Here *she comes*!",
+              "At the station, we waited.::在车站，我们等了一会儿。"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "换成代词",
+            "review": 25.058,
+            "openAt": 32.502,
+            "at": 37.12,
+            "resume": 38.37
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.538,
+          7.636,
+          15.024,
+          16.642,
+          25.058,
+          32.502,
+          38.52,
+          40.546
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentyfirst/M05/explain-1.mp3",
+        "seconds": 10.486,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M05/explain-2.mp3",
+        "seconds": 8.902,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M05/explain-3.mp3",
+        "seconds": 8.182,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 1.886
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M05/explain-4.mp3",
+        "seconds": 11.062,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:regularZh": [
+        4.78
+      ],
+      "0:playersZh": [
+        4.88
+      ],
+      "1:close": [
+        4.76
+      ]
+    },
+    "captions": {
+      "0:regularZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:playersZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:close": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "M08": {
+    "phases": [
+      "把已知的问题放在前面",
+      "焦点也可以是一项行动"
+    ],
+    "checks": {
+      "1": {
+        "kind": "span",
+        "prompt": "朋友又问，录音里最烦人的是什么？圈出回答中点明干扰来源的完整名词组。",
+        "sentence": "What bothers me most is the noise outside.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@5-7",
+        "hint": "前半段是已经知道的问题。保留说明噪声来自哪里的词。",
+        "gloss": "bother 困扰 · noise 噪声 · outside 外面"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentyfirst/M08/chapter-1.mp3",
+        "seconds": 66.854,
+        "cues": [
+          {
+            "id": "intro",
+            "at": 1.35,
+            "caption": "你和朋友要录一段访谈。朋友送来一支新话筒，你却一直摇头。听听你们的对话。",
+            "lines": [
+              "准备录制访谈"
+            ]
+          },
+          {
+            "id": "ask",
+            "at": 9.114,
+            "caption": "",
+            "lines": [
+              "What do we need?"
+            ]
+          },
+          {
+            "id": "askZh",
+            "at": 10.9,
+            "caption": "我们需要什么？这是朋友的问题。你想让他先听清楚，自己缺的究竟是什么。",
+            "lines": [
+              "What *do we need*?"
+            ]
+          },
+          {
+            "id": "reply",
+            "at": 18.394,
+            "caption": "",
+            "lines": [
+              "What we need is a quiet room."
+            ]
+          },
+          {
+            "id": "replyZh",
+            "at": 21.14,
+            "caption": "我们需要的是一间安静的屋子。先别急着看答案。开头这部分，合起来表示我们需要的东西。",
+            "lines": [
+              "*What we need* is a quiet room."
+            ]
+          },
+          {
+            "id": "order",
+            "at": 30.298,
+            "caption": "它在这里整体作主语，内部用陈述语序。和刚才的直接提问对照一下。",
+            "lines": [
+              "*What we need* is a quiet room.",
+              "What *do we need*?"
+            ]
+          },
+          {
+            "id": "answer",
+            "at": 38.002,
+            "caption": "系动词把问题和答案接起来。听到后面的安静屋子，朋友才知道，新话筒解决不了问题。",
+            "lines": [
+              "What we need is *a quiet room*."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 47.096,
+            "caption": "朋友又问，录音里最烦人的是什么？圈出回答中点明干扰来源的完整名词组。",
+            "lines": [
+              "What bothers me most is the noise outside."
+            ]
+          },
+          {
+            "id": "noise",
+            "at": 55.442,
+            "caption": "",
+            "lines": [
+              "What bothers me most is the noise outside."
+            ]
+          },
+          {
+            "id": "noiseZh",
+            "at": 58.98,
+            "caption": "最烦人的是外面的噪声。这里，外面两个字把干扰的来源也交代清楚了。",
+            "lines": [
+              "What bothers me most is *the noise outside*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "找出新信息",
+            "review": 38.002,
+            "openAt": 47.096,
+            "at": 54.042,
+            "resume": 55.292
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.114,
+          10.9,
+          18.394,
+          21.14,
+          30.298,
+          38.002,
+          47.096,
+          55.442,
+          58.98
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M08/chapter-2.mp3",
+        "seconds": 39.692,
+        "cues": [
+          {
+            "id": "change",
+            "at": 0.75,
+            "caption": "有人提议，一直等到街上安静。你们没等，后来是怎么解决的呢？",
+            "lines": [
+              "街上很吵 · 后来的做法"
+            ]
+          },
+          {
+            "id": "act",
+            "at": 6.978,
+            "caption": "",
+            "lines": [
+              "What we did was move upstairs."
+            ]
+          },
+          {
+            "id": "actZh",
+            "at": 10.132,
+            "caption": "我们做的，是搬到楼上去。开头先说我们做的事，后面揭晓具体做法。",
+            "lines": [
+              "*What we did* was move upstairs."
+            ]
+          },
+          {
+            "id": "explain",
+            "at": 17.616,
+            "caption": "前面已经用做这个动词占了位置，后面可以直接用动词原形说出行动。你也会见到带不定式标记的说法。",
+            "lines": [
+              "What we did was *move upstairs*.::也可说 was to move upstairs"
+            ]
+          },
+          {
+            "id": "plain",
+            "at": 27.102,
+            "caption": "",
+            "lines": [
+              "We moved upstairs."
+            ]
+          },
+          {
+            "id": "end",
+            "at": 29.296,
+            "caption": "我们搬到了楼上。普通陈述说清了事情，原来的分裂句把这件事分成两块，专门回答我们做了什么。",
+            "lines": [
+              "We *moved upstairs*.",
+              "What we did was *move upstairs*."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          6.978,
+          10.132,
+          17.616,
+          27.102,
+          29.296
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentyfirst/M08/explain-1.mp3",
+        "seconds": 10.246,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M08/explain-2.mp3",
+        "seconds": 10.51,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M08/explain-3.mp3",
+        "seconds": 11.47,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M08/explain-4.mp3",
+        "seconds": 11.23,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:intro": [
+        2.23
+      ],
+      "0:replyZh": [
+        4.63
+      ],
+      "0:answer": [
+        2.87
+      ],
+      "1:explain": [
+        5.47
+      ],
+      "1:end": [
+        1.62
+      ]
+    },
+    "captions": {
+      "0:intro": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:replyZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:answer": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:explain": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:end": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "M10": {
+    "phases": [
+      "形容词提前的让步",
+      "名词提前和语境判断"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "登山队在记录这段路时，想让读者注意什么？",
+        "sentence": "Steep as the path was, everyone reached the top.",
+        "pieces": [
+          "路很陡，所以大家没上去",
+          "路很陡，大家却都登顶了",
+          "路不陡，大家轻松登顶"
+        ],
+        "answer": "路很陡，大家却都登顶了",
+        "hint": "前半承认路很陡，后半交代实际结果。这个结果符合原先的预想吗？",
+        "gloss": "steep 陡峭的 · path 小路 · top 顶端"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentyfirst/M10/chapter-1.mp3",
+        "seconds": 65.666,
+        "cues": [
+          {
+            "id": "walk",
+            "at": 1.35,
+            "caption": "登山队就快到营地了。领队已经累得快走不动了。猜猜她接下来会做什么。",
+            "lines": [
+              "离营地还差一英里"
+            ]
+          },
+          {
+            "id": "line",
+            "at": 8.226,
+            "caption": "",
+            "lines": [
+              "Tired as she was, she kept walking."
+            ]
+          },
+          {
+            "id": "lineZh",
+            "at": 11.38,
+            "caption": "她虽然很累，还是继续往前走。累了，本来容易想到停下来休息。后面偏偏说她还在走。",
+            "lines": [
+              "Tired as she was, she *kept walking*."
+            ]
+          },
+          {
+            "id": "state",
+            "at": 21.148,
+            "caption": "先看逗号前。她处在什么状态？把开头的形容词放回系动词后面，意思就清楚了。",
+            "lines": [
+              "*Tired* as she was, she kept walking.",
+              "She was *tired*."
+            ]
+          },
+          {
+            "id": "restore",
+            "at": 29.672,
+            "caption": "前后有反差，这里就可以用虽然把两件事接起来。注意，主语和系动词的顺序一直没变。",
+            "lines": [
+              "Although she was *tired*, she kept walking."
+            ]
+          },
+          {
+            "id": "plain",
+            "at": 39.826,
+            "caption": "",
+            "lines": [
+              "Although she was tired, she kept walking."
+            ]
+          },
+          {
+            "id": "other",
+            "at": 43.364,
+            "caption": "再看营地的另一条记录。",
+            "lines": [
+              "营地日记 · 新的一页"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 46.568,
+            "caption": "登山队在记录这段路时，想让读者注意什么？",
+            "lines": [
+              "Steep as the path was, everyone reached the top."
+            ]
+          },
+          {
+            "id": "steep",
+            "at": 51.866,
+            "caption": "",
+            "lines": [
+              "Steep as the path was, everyone reached the top."
+            ]
+          },
+          {
+            "id": "steepZh",
+            "at": 55.26,
+            "caption": "路虽然陡，大家却都登顶了。开头的形容词交代了困难，后半句告诉我们，困难没有挡住大家。",
+            "lines": [
+              "*Steep* as the path was, everyone reached the top."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "看前后关系",
+            "review": 29.672,
+            "openAt": 46.568,
+            "at": 50.466,
+            "resume": 51.716
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.226,
+          11.38,
+          21.148,
+          29.672,
+          39.826,
+          43.364,
+          46.568,
+          51.866,
+          55.26
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M10/chapter-2.mp3",
+        "seconds": 53.894,
+        "cues": [
+          {
+            "id": "kid",
+            "at": 0.75,
+            "caption": "回到营地，大家在地图上找不到刚才走过的小路。一位小队员倒是一下就找到了。",
+            "lines": [
+              "营地 · 核对路线"
+            ]
+          },
+          {
+            "id": "child",
+            "at": 9.786,
+            "caption": "",
+            "lines": [
+              "Child as he was, he found the path on the map."
+            ]
+          },
+          {
+            "id": "childZh",
+            "at": 13.66,
+            "caption": "他虽然还是个孩子，却在地图上找到了那条小路。这回提前的是一个表示身份的名词。",
+            "lines": [
+              "*Child* as he was, he found the path on the map."
+            ]
+          },
+          {
+            "id": "article",
+            "at": 22.316,
+            "caption": "在这种比较书面的让步说法里，单数身份名词前通常不带冠词。换回普通说法，记得把冠词也放回来。",
+            "lines": [
+              "*Child* as he was, …",
+              "Although he was *a child*, …"
+            ]
+          },
+          {
+            "id": "cause",
+            "at": 32.984,
+            "caption": "现在听一听，还是那位领队，换个结尾意思有什么变化。",
+            "lines": [
+              "领队到达营地之后"
+            ]
+          },
+          {
+            "id": "bed",
+            "at": 38.972,
+            "caption": "",
+            "lines": [
+              "As she was tired, she went straight to bed."
+            ]
+          },
+          {
+            "id": "bedZh",
+            "at": 43.638,
+            "caption": "她因为累了，就直接去睡了。这个结果顺理成章。读到同一个连接词，先看两件事是什么关系。",
+            "lines": [
+              "As she was tired, she *went straight to bed*."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          9.786,
+          13.66,
+          22.316,
+          32.984,
+          38.972,
+          43.638
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentyfirst/M10/explain-1.mp3",
+        "seconds": 11.398,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.214
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M10/explain-2.mp3",
+        "seconds": 10.99,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M10/explain-3.mp3",
+        "seconds": 11.878,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/M10/explain-4.mp3",
+        "seconds": 12.598,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.734
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:lineZh": [
+        3.09
+      ],
+      "0:state": [
+        3.21
+      ],
+      "0:restore": [
+        5.24
+      ],
+      "0:steepZh": [
+        3.26
+      ],
+      "1:kid": [
+        5.09
+      ],
+      "1:childZh": [
+        4.46
+      ],
+      "1:article": [
+        5.74
+      ],
+      "1:bedZh": [
+        4.97
+      ]
+    },
+    "captions": {
+      "0:lineZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:state": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:restore": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:steepZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:kid": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:childZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:article": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:bedZh": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "V08": {
+    "phases": [
+      "对话中的肯定附和",
+      "否定附和与确认"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "你也会骑车。选一句能马上接上去的回答。",
+        "sentence": "I can ride a bike.",
+        "pieces": [
+          "So do I.",
+          "So can I.",
+          "So am I."
+        ],
+        "answer": "So can I.",
+        "hint": "前一句里已经有一个表示能力的词，还需要借别的助动词吗？",
+        "gloss": "ride a bike 骑自行车"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentyfirst/V08/chapter-1.mp3",
+        "seconds": 72.136,
+        "cues": [
+          {
+            "id": "intro",
+            "at": 1.35,
+            "caption": "从图书馆出来，两个人发现彼此是邻居。听听他们是怎么发现的。",
+            "lines": [
+              "图书馆门口 · 遇到同学"
+            ]
+          },
+          {
+            "id": "live",
+            "at": 7.434,
+            "caption": "",
+            "lines": [
+              "I live on Park Road."
+            ]
+          },
+          {
+            "id": "agree",
+            "at": 9.7,
+            "caption": "",
+            "lines": [
+              "So do I."
+            ]
+          },
+          {
+            "id": "zh",
+            "at": 11.558,
+            "caption": "我住在公园路。我也是。第二个人换成了自己，却没有再重复住在公园路这件事。",
+            "lines": [
+              "I live on Park Road.",
+              "So do *I*."
+            ]
+          },
+          {
+            "id": "how",
+            "at": 20.336,
+            "caption": "上一句是肯定的，接话时先表示情况相同。再用一个助动词，接上新主语。",
+            "lines": [
+              "I live on Park Road.",
+              "*So do I.*"
+            ]
+          },
+          {
+            "id": "sister",
+            "at": 29.22,
+            "caption": "",
+            "lines": [
+              "So does my sister."
+            ]
+          },
+          {
+            "id": "sisterZh",
+            "at": 31.414,
+            "caption": "我妹妹也住在那儿。这里仍然是一般现在时，可主语换成了妹妹，助动词也要跟着她变。",
+            "lines": [
+              "So *do* I.",
+              "So *does* my sister."
+            ]
+          },
+          {
+            "id": "switch",
+            "at": 39.772,
+            "caption": "听到下面这句话，你也有同样的本领。",
+            "lines": [
+              "路上 · 聊到骑车"
+            ]
+          },
+          {
+            "id": "ride",
+            "at": 44.488,
+            "caption": "",
+            "lines": [
+              "I can ride a bike."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 46.442,
+            "caption": "你也会骑车。选一句能马上接上去的回答。",
+            "lines": [
+              "I can ride a bike."
+            ]
+          },
+          {
+            "id": "echo",
+            "at": 51.596,
+            "caption": "",
+            "lines": [
+              "So can I."
+            ]
+          },
+          {
+            "id": "echoZh",
+            "at": 53.382,
+            "caption": "我也会。原句里已经有表示能力的情态动词，接话时就把它留下来。系动词也可以这样用。",
+            "lines": [
+              "I *can* ride a bike.",
+              "So *can* I."
+            ]
+          },
+          {
+            "id": "be",
+            "at": 63.07,
+            "caption": "",
+            "lines": [
+              "I'm hungry. So am I."
+            ]
+          },
+          {
+            "id": "beZh",
+            "at": 66.608,
+            "caption": "我饿了。我也是。这次接过来的是系动词。",
+            "lines": [
+              "I'm hungry.",
+              "So *am* I."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "跟着前一句接话",
+            "review": 20.336,
+            "openAt": 46.442,
+            "at": 50.196,
+            "resume": 51.446
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          7.434,
+          9.7,
+          11.558,
+          20.336,
+          29.22,
+          31.414,
+          39.772,
+          44.488,
+          46.442,
+          51.596,
+          53.382,
+          63.07,
+          66.608
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/V08/chapter-2.mp3",
+        "seconds": 53.458,
+        "cues": [
+          {
+            "id": "late",
+            "at": 0.75,
+            "caption": "两个人走到一家店门口，才发现今天都没带钱。",
+            "lines": [
+              "路过面包店"
+            ]
+          },
+          {
+            "id": "past",
+            "at": 6.018,
+            "caption": "",
+            "lines": [
+              "I didn't bring any money."
+            ]
+          },
+          {
+            "id": "neither",
+            "at": 8.116,
+            "caption": "",
+            "lines": [
+              "Neither did I."
+            ]
+          },
+          {
+            "id": "neitherZh",
+            "at": 10.142,
+            "caption": "我没带钱。我也没带。听到上一句是否定的，就用这个词接住否定。它本身已经有否定的意思。",
+            "lines": [
+              "I didn't bring any money.",
+              "*Neither* did I."
+            ]
+          },
+          {
+            "id": "once",
+            "at": 20.02,
+            "caption": "带钱是出门时的事，接话保留过去的形式。这里不用再否定一次。",
+            "lines": [
+              "I *didn't* bring any money.",
+              "Neither *did* I."
+            ]
+          },
+          {
+            "id": "different",
+            "at": 26.964,
+            "caption": "刚要走开，朋友指了指你的外套。",
+            "lines": [
+              "朋友发现了什么？"
+            ]
+          },
+          {
+            "id": "pocket",
+            "at": 30.96,
+            "caption": "",
+            "lines": [
+              "You have a coin in your pocket."
+            ]
+          },
+          {
+            "id": "sure",
+            "at": 33.298,
+            "caption": "",
+            "lines": [
+              "So I do!"
+            ]
+          },
+          {
+            "id": "sureZh",
+            "at": 35.564,
+            "caption": "你口袋里有枚硬币。还真有！这次说的还是同一个人。主语在助动词前，表示你发现朋友说得对。",
+            "lines": [
+              "You have a coin in your pocket.",
+              "So *I do*!"
+            ]
+          },
+          {
+            "id": "end",
+            "at": 45.582,
+            "caption": "把两句放在一起看。上面换了人，下面是在确认别人刚指出的事实。",
+            "lines": [
+              "So *do I*.   我也是。",
+              "So *I do*!   还真是！"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          6.018,
+          8.116,
+          10.142,
+          20.02,
+          26.964,
+          30.96,
+          33.298,
+          35.564,
+          45.582
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentyfirst/V08/explain-1.mp3",
+        "seconds": 11.638,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/V08/explain-2.mp3",
+        "seconds": 10.342,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 1.886
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/V08/explain-3.mp3",
+        "seconds": 9.622,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.126
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/V08/explain-4.mp3",
+        "seconds": 12.262,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:zh": [
+        2.77
+      ],
+      "0:sisterZh": [
+        1.65
+      ],
+      "0:echoZh": [
+        6.43
+      ],
+      "1:neitherZh": [
+        6.41
+      ],
+      "1:sureZh": [
+        4.98
+      ]
+    },
+    "captions": {
+      "0:zh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:sisterZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:echoZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:neitherZh": [
+        [
+          1,
+          3
+        ]
+      ],
+      "1:sureZh": [
+        [
+          1,
+          3
+        ]
+      ]
+    }
+  },
+  "V09": {
+    "phases": [
+      "先说宾语，引出话题",
+      "提前表语，突出一项评价"
+    ],
+    "checks": {
+      "1": {
+        "kind": "span",
+        "prompt": "你们又谈起两幅肖像画。另一幅是谁画的？圈出指明这位画家的完整词组。",
+        "sentence": "This one I painted myself. That one my uncle painted.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@7-8",
+        "hint": "从最后一个动词往前找。另一幅画是画家，还是作品？",
+        "gloss": "paint 画 · myself 亲自 · uncle 叔叔"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentyfirst/V09/chapter-1.mp3",
+        "seconds": 68.384,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "朋友在画展上挑了两幅画，想听听你的意见。你指着左边这幅说。",
+            "lines": [
+              "画展 · 两幅画"
+            ]
+          },
+          {
+            "id": "normal",
+            "at": 8.946,
+            "caption": "",
+            "lines": [
+              "I like this painting."
+            ]
+          },
+          {
+            "id": "zh",
+            "at": 11.14,
+            "caption": "我喜欢这幅画。先说我，再说喜欢的对象，这是平常的顺序。",
+            "lines": [
+              "I like *this painting*."
+            ]
+          },
+          {
+            "id": "contrast",
+            "at": 18.838,
+            "caption": "",
+            "lines": [
+              "This painting I like. The other one I don't."
+            ]
+          },
+          {
+            "id": "contrastZh",
+            "at": 21.992,
+            "caption": "这幅画我喜欢。另一幅嘛，我就不喜欢了。先把两幅画分开来说，对比的味道就出来了。",
+            "lines": [
+              "*This painting* I like.",
+              "*The other one* I don't."
+            ]
+          },
+          {
+            "id": "find",
+            "at": 31.586,
+            "caption": "是谁喜欢？还是我。把提前的宾语放回喜欢的后面，事情本身没有变。",
+            "lines": [
+              "*This painting* I like.",
+              "I like *this painting*."
+            ]
+          },
+          {
+            "id": "subject",
+            "at": 40.354,
+            "caption": "这里提前的是谈论的对象，后面仍然先说主语，再说动词。",
+            "lines": [
+              "This painting *I like*."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 47.01,
+            "caption": "你们又谈起两幅肖像画。另一幅是谁画的？圈出指明这位画家的完整词组。",
+            "lines": [
+              "This one I painted myself. That one my uncle painted."
+            ]
+          },
+          {
+            "id": "buy",
+            "at": 55.116,
+            "caption": "",
+            "lines": [
+              "This one I painted myself. That one my uncle painted."
+            ]
+          },
+          {
+            "id": "buyZh",
+            "at": 58.75,
+            "caption": "这幅是我自己画的，那幅是我叔叔画的。两次先说的都是画，动词前面的主语却换了人。",
+            "lines": [
+              "This one *I* painted myself.",
+              "That one *my uncle* painted."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "找出真正的主语",
+            "review": 40.354,
+            "openAt": 47.01,
+            "at": 53.716,
+            "resume": 54.966
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.946,
+          11.14,
+          18.838,
+          21.992,
+          31.586,
+          40.354,
+          47.01,
+          55.116,
+          58.75
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/V09/chapter-2.mp3",
+        "seconds": 42.576,
+        "cues": [
+          {
+            "id": "cost",
+            "at": 0.75,
+            "caption": "回到最初那两幅画，朋友还是舍不得左边那幅，只是觉得有点贵。听听他怎样替自己的选择辩护。",
+            "lines": [
+              "画展 · 价格和喜好"
+            ]
+          },
+          {
+            "id": "price",
+            "at": 10.026,
+            "caption": "",
+            "lines": [
+              "Expensive it may be, but I love it."
+            ]
+          },
+          {
+            "id": "priceZh",
+            "at": 13.252,
+            "caption": "这画贵是贵，可我很喜欢。贵说的是画的特点，是对价格的评价。",
+            "lines": [
+              "*Expensive* it may be, but I love it."
+            ]
+          },
+          {
+            "id": "back",
+            "at": 21.398,
+            "caption": "把这个评价放回系动词后面，它就是表语。前面先承认价格高，后面再说自己有多喜欢。",
+            "lines": [
+              "*Expensive* it may be, but I love it.",
+              "It may be *expensive*, but I love it."
+            ]
+          },
+          {
+            "id": "read",
+            "at": 30.976,
+            "caption": "",
+            "lines": [
+              "It may be expensive, but I love it."
+            ]
+          },
+          {
+            "id": "close",
+            "at": 33.962,
+            "caption": "在有对比的语境里，提前可以让态度更鲜明。平常只想说明情况，用下面的顺序就很自然。",
+            "lines": [
+              "Expensive it may be, but I love it.",
+              "*It may be expensive*, but I love it."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          10.026,
+          13.252,
+          21.398,
+          30.976,
+          33.962
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentyfirst/V09/explain-1.mp3",
+        "seconds": 9.454,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/V09/explain-2.mp3",
+        "seconds": 9.622,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/V09/explain-3.mp3",
+        "seconds": 12.43,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentyfirst/V09/explain-4.mp3",
+        "seconds": 11.71,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.286
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:contrastZh": [
+        4.37
+      ],
+      "0:buyZh": [
+        3.91
+      ],
+      "1:cost": [
+        5.68
+      ],
+      "1:back": [
+        4.16
+      ],
+      "1:close": [
+        3.49
+      ]
+    },
+    "captions": {
+      "0:contrastZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:buyZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:cost": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:back": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:close": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,4915 @@
+{
+  "T01": {
+    "phases": [
+      "正在发生的动作",
+      "主语与 am、is、are",
+      "动词的 -ing 拼写",
+      "这段时间在做的事",
+      "看情境说完整句"
+    ],
+    "checks": {
+      "1": {
+        "kind": "span",
+        "prompt": "本正在外面等。请圈出表示正在等的部分。",
+        "sentence": "Ben is waiting outside.",
+        "selection": {},
+        "answer": "@1-2",
+        "rangeFeedback": "bounds",
+        "gloss": "outside 在外面",
+        "hint": "找出表示等待的动作，再想想，靠它自己能说出正在等吗？",
+        "wordHints": {
+          "@2": "动作找对了。前面还有一个帮忙的词。",
+          "@0-2": "本是等车的人。把人名留在外面。",
+          "@1-3": "最后的词告诉我们在哪儿等。只要正在等的部分。"
+        }
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "原来朋友也在等车。你对她说，你也在等呀。空格里该填哪个词呢？",
+        "sentence": "You ___ waiting too.",
+        "pieces": [
+          "am",
+          "are",
+          "is"
+        ],
+        "answer": "are",
+        "hint": "先把 waiting 遮住，想想熟悉的 You ___ ready. 里会用哪个词。",
+        "wordHints": {
+          "is": "这里虽然只对一个人说话，you 也要跟 we、they 用同一个形式。",
+          "am": "am 跟说话人自己搭配。现在主语是 you。"
+        }
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "用表示坐的这个词，补全他正坐在窗边这句话。只填空格里的单词。",
+        "sentence": "Ben is ___ by the window.",
+        "pieces": [
+          "sitting",
+          "siting",
+          "sit"
+        ],
+        "answer": "sitting",
+        "hint": "sit 只读一拍，和 run 一样是短元音。先想最后一个字母要不要再写一次。",
+        "wordHints": {
+          "siting": "sit 里的 i 读短音，后面只有一个 t。先把 t 再写一次。",
+          "sit": "动作词还少了词尾。想想刚才的 running。"
+        }
+      },
+      "4": {
+        "kind": "choice",
+        "prompt": "米娅最近在学法语。只听这句话，能确定她此刻就在上课吗？",
+        "sentence": "Mia is learning French.",
+        "pieces": [
+          "一定在上课",
+          "不能确定"
+        ],
+        "answer": "不能确定",
+        "hint": "一个人最近在学法语，吃饭、睡觉时，这件事还算在进行吗？"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fourth/T01/chapter-1.mp3",
+        "seconds": 73.53,
+        "cues": [
+          {
+            "id": "call",
+            "at": 1.35,
+            "caption": "你在站台等车。朋友打来电话，问你，车来了吗？",
+            "lines": [
+              "车来了吗？"
+            ]
+          },
+          {
+            "id": "near",
+            "at": 6.308,
+            "caption": "你往左一看，车正朝这边开呢。用英语可以这样说。",
+            "lines": [
+              "车正朝这边开。"
+            ]
+          },
+          {
+            "id": "bus",
+            "at": 11.854,
+            "caption": "",
+            "lines": [
+              "The bus is coming."
+            ]
+          },
+          {
+            "id": "now",
+            "at": 14.254,
+            "caption": "公交车正开过来。看看下面这条线，中间这一点，就是你接电话的这一刻。",
+            "lines": [
+              "The bus is coming."
+            ]
+          },
+          {
+            "id": "across",
+            "at": 21.142,
+            "caption": "车刚才就在往这边开。接电话的时候，车还在路上。我们看到的，是这个动作进行中的一小段。",
+            "lines": [
+              "The bus is coming."
+            ]
+          },
+          {
+            "id": "form",
+            "at": 30.43,
+            "caption": "再听一遍，留意说到车以后，后面连着读了哪两个词。",
+            "lines": [
+              "The bus is coming."
+            ]
+          },
+          {
+            "id": "hear",
+            "at": 35.534,
+            "caption": "",
+            "lines": [
+              "The bus is coming."
+            ]
+          },
+          {
+            "id": "join",
+            "at": 37.934,
+            "caption": "先看后面，表示来。再往前看，还有个帮忙的词。两部分合起来，表示车正开过来。这就是现在进行时。",
+            "lines": [
+              "The bus is coming."
+            ]
+          },
+          {
+            "id": "listen",
+            "at": 50.73,
+            "caption": "站台上还有个男孩。听听他在做什么。",
+            "lines": [
+              "Ben"
+            ]
+          },
+          {
+            "id": "ben",
+            "at": 54.766,
+            "caption": "",
+            "lines": [
+              "Ben is waiting outside."
+            ]
+          },
+          {
+            "id": "pick",
+            "at": 57.328,
+            "caption": "本正在外面等。请圈出表示正在等的部分。",
+            "lines": [
+              "Ben is waiting outside."
+            ]
+          },
+          {
+            "id": "joined",
+            "at": 62.554,
+            "caption": "对照着读。前面帮忙的词没变，后面的动作从开过来，换成了等待。最后这个词，只交代在哪儿等。",
+            "lines": [
+              "The bus is coming.",
+              "Ben is waiting outside."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "圈出正在等的部分",
+            "review": 35.534,
+            "openAt": 57.328,
+            "at": 61.154,
+            "resume": 62.404
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          6.308,
+          11.854,
+          14.254,
+          21.142,
+          30.43,
+          35.534,
+          37.934,
+          50.73,
+          54.766,
+          57.328,
+          62.554
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T01/chapter-2.mp3",
+        "seconds": 73.479,
+        "cues": [
+          {
+            "id": "person",
+            "at": 0.75,
+            "caption": "换个说话的人试试。米娅也在等车，先说她一个人。",
+            "lines": [
+              "Mia is waiting."
+            ]
+          },
+          {
+            "id": "mia",
+            "at": 6.048,
+            "caption": "",
+            "lines": [
+              "Mia is waiting."
+            ]
+          },
+          {
+            "id": "one",
+            "at": 8.312,
+            "caption": "米娅在等。一个人名后面，用的是中间这个词。现在，把本也算上。",
+            "lines": [
+              "Mia is waiting.",
+              "Mia and Ben are waiting."
+            ]
+          },
+          {
+            "id": "both",
+            "at": 15.596,
+            "caption": "",
+            "lines": [
+              "Mia and Ben are waiting."
+            ]
+          },
+          {
+            "id": "several",
+            "at": 18.58,
+            "caption": "米娅和本都在等。说两个人，就跟说他们一样。看，变的是中间这个词，表示等的部分没动。",
+            "lines": [
+              "Mia is waiting.",
+              "Mia and Ben are waiting."
+            ]
+          },
+          {
+            "id": "self",
+            "at": 28.536,
+            "caption": "轮到你接电话了。说，我在等。",
+            "lines": [
+              "Mia is waiting.",
+              "Mia and Ben are waiting.",
+              "I am waiting."
+            ]
+          },
+          {
+            "id": "me",
+            "at": 32.144,
+            "caption": "",
+            "lines": [
+              "I’m waiting."
+            ]
+          },
+          {
+            "id": "expand",
+            "at": 34.169,
+            "caption": "刚才听到的第一个词，其实是两个词缩在了一起。把它展开，就能看出，我，跟哪个词搭配。",
+            "lines": [
+              "I’m waiting.",
+              "I am waiting."
+            ]
+          },
+          {
+            "id": "map",
+            "at": 44.197,
+            "caption": "说我在等，单独记住最下面这一组。要是说她在等，就看第一行，和米娅一样。说我们、他们，和说两个人时一样。",
+            "lines": [
+              "Mia is waiting.",
+              "Mia and Ben are waiting.",
+              "I am waiting."
+            ]
+          },
+          {
+            "id": "you",
+            "at": 56.301,
+            "caption": "原来朋友也在等车。你对她说，你也在等呀。空格里该填哪个词呢？",
+            "lines": [
+              "You ___ waiting too."
+            ]
+          },
+          {
+            "id": "answer",
+            "at": 64.647,
+            "caption": "",
+            "lines": [
+              "You are waiting too."
+            ]
+          },
+          {
+            "id": "youZh",
+            "at": 66.815,
+            "caption": "你也在等。记住，就算只对一个人说话，这里的搭配也不变。",
+            "lines": [
+              "You are waiting too."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "为 you 选词",
+            "review": 44.197,
+            "openAt": 56.301,
+            "at": 63.247,
+            "resume": 64.497
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.048,
+          8.312,
+          15.596,
+          18.58,
+          28.536,
+          32.144,
+          34.169,
+          44.197,
+          56.301,
+          64.647,
+          66.815
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T01/chapter-3.mp3",
+        "seconds": 79.974,
+        "cues": [
+          {
+            "id": "stem",
+            "at": 0.75,
+            "caption": "刚才一直在换前面的词。现在把目光移到后面，看看动作词怎么变。",
+            "lines": [
+              "Ben is waiting."
+            ]
+          },
+          {
+            "id": "add",
+            "at": 8.028,
+            "caption": "像等这个词，直接在后面加上这三个字母。变好以后，这个形式也叫现在分词。把它放回句子里。",
+            "lines": [
+              "wait",
+              "waiting",
+              "Ben is waiting."
+            ]
+          },
+          {
+            "id": "look",
+            "at": 18.486,
+            "caption": "再看看开头那辆车。表示来的这个词，原来结尾还有一个字母。",
+            "lines": [
+              "come",
+              "The bus is coming."
+            ]
+          },
+          {
+            "id": "drop",
+            "at": 25.164,
+            "caption": "最后这个字母不发音。像这样的词，通常先去掉它，再接上新的词尾。",
+            "lines": [
+              "come",
+              "coming",
+              "The bus is coming."
+            ]
+          },
+          {
+            "id": "run",
+            "at": 32.348,
+            "caption": "有人跑过来赶车了。听听这个表示跑的词。",
+            "lines": [
+              "run"
+            ]
+          },
+          {
+            "id": "sound",
+            "at": 35.984,
+            "caption": "",
+            "lines": [
+              "run"
+            ]
+          },
+          {
+            "id": "short",
+            "at": 37.288,
+            "caption": "这个词只有一个音节。末尾是一个元音字母，读短音，后面只跟了一个辅音字母。",
+            "lines": [
+              "run"
+            ]
+          },
+          {
+            "id": "twice",
+            "at": 45.456,
+            "caption": "碰到这样的词，通常要把最后的辅音字母再写一次，然后才接词尾。放回句子里听听。",
+            "lines": [
+              "run",
+              "running",
+              "Ben is running."
+            ]
+          },
+          {
+            "id": "running",
+            "at": 53.462,
+            "caption": "",
+            "lines": [
+              "Ben is running."
+            ]
+          },
+          {
+            "id": "seat",
+            "at": 55.446,
+            "caption": "本在跑。等他上车，找了个位子坐下。轮到你来拼了。",
+            "lines": [
+              "sit",
+              "Ben is ___ by the window."
+            ]
+          },
+          {
+            "id": "spell",
+            "at": 62.434,
+            "caption": "用表示坐的这个词，补全他正坐在窗边这句话。只填空格里的单词。",
+            "lines": [
+              "Ben is ___ by the window."
+            ]
+          },
+          {
+            "id": "sitting",
+            "at": 70.132,
+            "caption": "",
+            "lines": [
+              "Ben is sitting by the window."
+            ]
+          },
+          {
+            "id": "double",
+            "at": 72.718,
+            "caption": "他正坐在窗边。跟刚才表示跑的词一样，先双写，再接词尾。",
+            "lines": [
+              "sit",
+              "sitting",
+              "Ben is sitting by the window."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "自己拼写动词",
+            "review": 32.348,
+            "openAt": 62.434,
+            "at": 68.732,
+            "resume": 69.982
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.028,
+          18.486,
+          25.164,
+          32.348,
+          35.984,
+          37.288,
+          45.456,
+          53.462,
+          55.446,
+          62.434,
+          70.132,
+          72.718
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T01/chapter-4.mp3",
+        "seconds": 54.086,
+        "cues": [
+          {
+            "id": "novel",
+            "at": 0.75,
+            "caption": "车上，本翻开一本小说。读到一半，他合上书，下了车。",
+            "lines": [
+              "一本还没读完的小说"
+            ]
+          },
+          {
+            "id": "week",
+            "at": 7.344,
+            "caption": "晚上聊起最近在读什么，哪怕书还放在书包里，你也能这样介绍他。",
+            "lines": [
+              "最近在读什么？"
+            ]
+          },
+          {
+            "id": "book",
+            "at": 12.928,
+            "caption": "",
+            "lines": [
+              "Ben is reading a novel."
+            ]
+          },
+          {
+            "id": "window",
+            "at": 15.336,
+            "caption": "本最近在读一本小说。把时间线拉远一点看看。昨天读了一段，今天又读了一段。",
+            "lines": [
+              "Ben is reading a novel."
+            ]
+          },
+          {
+            "id": "break",
+            "at": 22.88,
+            "caption": "聊天的这一刻，他没在翻书。可读这本书这件事，这段时间还在进行。现在进行时，也能这样用。",
+            "lines": [
+              "Ben is reading a novel."
+            ]
+          },
+          {
+            "id": "lesson",
+            "at": 32.816,
+            "caption": "再听一句。",
+            "lines": [
+              "Mia is learning French."
+            ]
+          },
+          {
+            "id": "french",
+            "at": 34.404,
+            "caption": "",
+            "lines": [
+              "Mia is learning French."
+            ]
+          },
+          {
+            "id": "moment",
+            "at": 36.74,
+            "caption": "米娅最近在学法语。只听这句话，能确定她此刻就在上课吗？",
+            "lines": [
+              "Mia is learning French."
+            ]
+          },
+          {
+            "id": "range",
+            "at": 43.958,
+            "caption": "我们知道她这段时间在学法语。至于她现在坐在教室里，还是在回家的路上，这句话没有告诉我们。",
+            "lines": [
+              "Mia is learning French."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 4,
+            "label": "判断时间范围",
+            "review": 12.928,
+            "openAt": 36.74,
+            "at": 42.558,
+            "resume": 43.808
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.344,
+          12.928,
+          15.336,
+          22.88,
+          32.816,
+          34.404,
+          36.74,
+          43.958
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T01/chapter-5.mp3",
+        "seconds": 47.663,
+        "cues": [
+          {
+            "id": "recall",
+            "at": 0.75,
+            "caption": "回到站台，这次你看见两辆车正开过来。用下面的词，自己说一句。",
+            "lines": [
+              "two buses",
+              "come"
+            ]
+          },
+          {
+            "id": "pair",
+            "at": 10.854,
+            "caption": "",
+            "lines": [
+              "Two buses are coming."
+            ]
+          },
+          {
+            "id": "why",
+            "at": 13.097,
+            "caption": "两辆公交车正开过来。先看主语，选好前面的词。再把表示来的词，变成后面这个形式。",
+            "lines": [
+              "Two buses are coming."
+            ]
+          },
+          {
+            "id": "switch",
+            "at": 22.025,
+            "caption": "上车以后，有人问你在做什么。说，我正在看书。",
+            "lines": [
+              "I",
+              "read"
+            ]
+          },
+          {
+            "id": "reading",
+            "at": 31.131,
+            "caption": "",
+            "lines": [
+              "I’m reading."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 33.106,
+            "caption": "我正在看书。说眼前，或者这段时间正在做的事，记得把两部分说全。前面跟着主语选，后面用刚才拼过的这种形式，也就是现在分词。",
+            "lines": [
+              "Two buses are coming.",
+              "I am reading."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          10.854,
+          13.097,
+          22.025,
+          31.131,
+          33.106
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fourth/T01/explain-1.mp3",
+        "seconds": 12.118,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T01/explain-2.mp3",
+        "seconds": 11.614,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T01/explain-3.mp3",
+        "seconds": 13.702,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T01/explain-4.mp3",
+        "seconds": 11.374,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T01/explain-5.mp3",
+        "seconds": 12.262,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T01/explain-6.mp3",
+        "seconds": 12.886,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      }
+    ]
+  },
+  "T02": {
+    "phases": [
+      "日常习惯与眼前的动作",
+      "临时安排与日常习惯",
+      "动词表示状态还是动作",
+      "换个问题，换种说法"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "山姆也在这所学校读书。新同学想知道，他平常怎么去上学。你选哪一句？",
+        "sentence": "Sam walks to school.\nSam is walking to school.",
+        "pieces": [
+          "Sam walks to school.",
+          "Sam is walking to school."
+        ],
+        "answer": "Sam walks to school.",
+        "hint": "想想刚才的时间线。朋友关心好多天里一贯的做法，还是眼前这一次？"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "图书馆这周关门维修。你暂时在家学习。哪句更能让朋友听出这是临时的？",
+        "sentence": "I study at home.\nI’m studying at home.",
+        "pieces": [
+          "I study at home.",
+          "I’m studying at home."
+        ],
+        "answer": "I’m studying at home.",
+        "hint": "两句都通。想突出这几天和往常不同，哪一句把这段变化说出来了？"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "看看这句话。朋友说，他有一只小狗。用哪个形式，能说清这种拥有关系？",
+        "sentence": "He ___ a dog.",
+        "pieces": [
+          "is having",
+          "has",
+          "have"
+        ],
+        "answer": "has",
+        "hint": "他是小狗的主人。表示拥有，通常怎么说？还要留意主语是 he。",
+        "wordHints": {
+          "have": "表示拥有，方向对了。再看看，跟 he 搭配的形式是什么？",
+          "is having": "这里在说谁拥有这只狗。想想米娅和自行车的关系。"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fourth/T02/chapter-1.mp3",
+        "seconds": 76.506,
+        "cues": [
+          {
+            "id": "question",
+            "at": 1.35,
+            "caption": "还是这个车站。新同学想知道，米娅平常怎么上学？",
+            "lines": [
+              "平常怎么上学？"
+            ]
+          },
+          {
+            "id": "habit",
+            "at": 6.754,
+            "caption": "",
+            "lines": [
+              "Mia takes the bus to school."
+            ]
+          },
+          {
+            "id": "dots",
+            "at": 9.391,
+            "caption": "米娅坐公交车上学。看下面，每个点，代表一次坐车。放在一起看，就能看出她平常的习惯。",
+            "lines": [
+              "Mia takes the bus to school."
+            ]
+          },
+          {
+            "id": "simple",
+            "at": 19.057,
+            "caption": "介绍习惯，用一般现在时。主语是米娅，所以，动词还带着个小尾巴。",
+            "lines": [
+              "Mia takes the bus to school."
+            ]
+          },
+          {
+            "id": "zoom",
+            "at": 27.043,
+            "caption": "换个问题。今天你在车上碰见她，有人问，米娅这会儿在干什么？把今天这一次放大看看。",
+            "lines": [
+              "Mia takes the bus to school.",
+              "这会儿在干什么？"
+            ]
+          },
+          {
+            "id": "trip",
+            "at": 36.089,
+            "caption": "",
+            "lines": [
+              "Mia takes the bus to school.",
+              "Mia is taking the bus to school."
+            ]
+          },
+          {
+            "id": "detail",
+            "at": 38.977,
+            "caption": "她正坐公交车去学校。现在看的是这一次，车还在路上，所以用了现在进行时。",
+            "lines": [
+              "Mia takes the bus to school.",
+              "Mia is taking the bus to school."
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 47.515,
+            "caption": "两句话可以同时成立。上面说她通常怎么上学，下面说她这会儿正在做什么。",
+            "lines": [
+              "Mia takes the bus to school.",
+              "Mia is taking the bus to school."
+            ]
+          },
+          {
+            "id": "walk",
+            "at": 54.739,
+            "caption": "山姆也在这所学校读书。新同学想知道，他平常怎么去上学。你选哪一句？",
+            "lines": [
+              "Sam walks to school.",
+              "Sam is walking to school."
+            ]
+          },
+          {
+            "id": "walkLine",
+            "at": 63.085,
+            "caption": "",
+            "lines": [
+              "Sam walks to school."
+            ]
+          },
+          {
+            "id": "walkZh",
+            "at": 65.382,
+            "caption": "山姆走路上学。句子里没有写平常，可新同学问的就是习惯。听清了问题，就知道为什么这样回答了。",
+            "lines": [
+              "Sam walks to school."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "根据问题选回答",
+            "review": 6.754,
+            "openAt": 54.739,
+            "at": 61.685,
+            "resume": 62.935
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          6.754,
+          9.391,
+          19.057,
+          27.043,
+          36.089,
+          38.977,
+          47.515,
+          54.739,
+          63.085,
+          65.382
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T02/chapter-2.mp3",
+        "seconds": 62.994,
+        "cues": [
+          {
+            "id": "change",
+            "at": 0.75,
+            "caption": "现在说说你自己。你平常骑车上学，可这周，自行车送去修了。",
+            "lines": [
+              "平常骑车",
+              "这周修车"
+            ]
+          },
+          {
+            "id": "ride",
+            "at": 8.838,
+            "caption": "",
+            "lines": [
+              "I ride my bike to school."
+            ]
+          },
+          {
+            "id": "usual",
+            "at": 11.394,
+            "caption": "我骑车上学。这是平常的做法。要是想补一句，这周我每天都坐公交车呢？",
+            "lines": [
+              "I ride my bike to school."
+            ]
+          },
+          {
+            "id": "week",
+            "at": 18.89,
+            "caption": "",
+            "lines": [
+              "I ride my bike to school.",
+              "I’m taking the bus every day this week."
+            ]
+          },
+          {
+            "id": "limit",
+            "at": 22.252,
+            "caption": "这周，我每天都坐公交车。先看每天，这件事确实重复了。可再往后看，重复的这几次，都在这一周里。",
+            "lines": [
+              "I ride my bike to school.",
+              "I’m taking the bus every day this week."
+            ]
+          },
+          {
+            "id": "temporary",
+            "at": 32.836,
+            "caption": "等车修好，就又骑车了。这里用现在进行时，是想让你听出，坐公交车只是暂时的。",
+            "lines": [
+              "I ride my bike to school.",
+              "I’m taking the bus every day this week."
+            ]
+          },
+          {
+            "id": "stay",
+            "at": 41.924,
+            "caption": "图书馆这周关门维修。你暂时在家学习。哪句更能让朋友听出这是临时的？",
+            "lines": [
+              "I study at home.",
+              "I’m studying at home."
+            ]
+          },
+          {
+            "id": "home",
+            "at": 49.79,
+            "caption": "",
+            "lines": [
+              "I’m studying at home."
+            ]
+          },
+          {
+            "id": "scope",
+            "at": 52.366,
+            "caption": "我这阵子在家学习。就算这几天每天都在家学，也可以用进行时。关键是，你想强调这段临时的变化。",
+            "lines": [
+              "I’m studying at home."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "听出临时安排",
+            "review": 18.89,
+            "openAt": 41.924,
+            "at": 48.39,
+            "resume": 49.64
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.838,
+          11.394,
+          18.89,
+          22.252,
+          32.836,
+          41.924,
+          49.79,
+          52.366
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T02/chapter-3.mp3",
+        "seconds": 79.456,
+        "cues": [
+          {
+            "id": "back",
+            "at": 0.75,
+            "caption": "那说现在的事，就一定用进行时吗？听听下面两句，都在说米娅。",
+            "lines": [
+              "同一个动词，两种意思"
+            ]
+          },
+          {
+            "id": "bike",
+            "at": 6.998,
+            "caption": "",
+            "lines": [
+              "Mia has a bike."
+            ]
+          },
+          {
+            "id": "owns",
+            "at": 9.406,
+            "caption": "米娅有一辆自行车。这里的有，说的是拥有。哪怕车在修理店，这辆车依然是她的。",
+            "lines": [
+              "Mia has a bike."
+            ]
+          },
+          {
+            "id": "state",
+            "at": 17.654,
+            "caption": "这里说的是一种状态。像这样表示拥有，通常用一般现在时。",
+            "lines": [
+              "Mia has a bike."
+            ]
+          },
+          {
+            "id": "lunch",
+            "at": 24.77,
+            "caption": "",
+            "lines": [
+              "Mia has a bike.",
+              "Mia is having lunch."
+            ]
+          },
+          {
+            "id": "eating",
+            "at": 27.514,
+            "caption": "米娅正在吃午饭。这儿还是刚才那个动词。跟午饭搭在一起，意思变成了吃。",
+            "lines": [
+              "Mia has a bike.",
+              "Mia is having lunch."
+            ]
+          },
+          {
+            "id": "action",
+            "at": 35.118,
+            "caption": "吃饭是个动作。想说她这会儿正吃着，就可以用现在进行时。",
+            "lines": [
+              "Mia has a bike.",
+              "Mia is having lunch."
+            ]
+          },
+          {
+            "id": "knowing",
+            "at": 42.336,
+            "caption": "还有一种常见的状态。题目想通了，你说，我现在明白了。",
+            "lines": [
+              "我现在明白了。"
+            ]
+          },
+          {
+            "id": "get",
+            "at": 48.28,
+            "caption": "",
+            "lines": [
+              "I understand now."
+            ]
+          },
+          {
+            "id": "now",
+            "at": 50.376,
+            "caption": "明白，说的是现在的理解状态。哪怕后面明明写着现在，动词通常也用一般现在时。知道答案，也是这个道理。",
+            "lines": [
+              "I understand now."
+            ]
+          },
+          {
+            "id": "meaning",
+            "at": 61.744,
+            "caption": "看看这句话。朋友说，他有一只小狗。用哪个形式，能说清这种拥有关系？",
+            "lines": [
+              "He ___ a dog."
+            ]
+          },
+          {
+            "id": "dog",
+            "at": 70.642,
+            "caption": "",
+            "lines": [
+              "He has a dog."
+            ]
+          },
+          {
+            "id": "dogZh",
+            "at": 72.81,
+            "caption": "他有一只小狗。先看这个词在句子里是什么意思，再决定怎么变。",
+            "lines": [
+              "He has a dog."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "根据动词的意思选形式",
+            "review": 6.998,
+            "openAt": 61.744,
+            "at": 69.242,
+            "resume": 70.492
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.998,
+          9.406,
+          17.654,
+          24.77,
+          27.514,
+          35.118,
+          42.336,
+          48.28,
+          50.376,
+          61.744,
+          70.642,
+          72.81
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T02/chapter-4.mp3",
+        "seconds": 61.343,
+        "cues": [
+          {
+            "id": "phone",
+            "at": 0.75,
+            "caption": "最后，接两通电话。电话那头看不到你。听完问题，先自己回答，再听听示范。",
+            "lines": [
+              "walk to school"
+            ]
+          },
+          {
+            "id": "one",
+            "at": 10.216,
+            "caption": "同学问，你平常怎么上学？告诉他，你走路去。",
+            "lines": [
+              "你平常怎么上学？",
+              "walk to school"
+            ]
+          },
+          {
+            "id": "first",
+            "at": 19.192,
+            "caption": "",
+            "lines": [
+              "I walk to school."
+            ]
+          },
+          {
+            "id": "firstZh",
+            "at": 21.459,
+            "caption": "我走路上学。刚才说的是习惯。",
+            "lines": [
+              "I walk to school."
+            ]
+          },
+          {
+            "id": "two",
+            "at": 25.133,
+            "caption": "又一通电话。你正走在去学校的路上。朋友问你在做什么。这次，怎么说？",
+            "lines": [
+              "你现在在做什么？",
+              "walk to school"
+            ]
+          },
+          {
+            "id": "second",
+            "at": 36.627,
+            "caption": "",
+            "lines": [
+              "I’m walking to school."
+            ]
+          },
+          {
+            "id": "secondZh",
+            "at": 39.131,
+            "caption": "我正在走路去学校。这次你说的是眼前这个动作。",
+            "lines": [
+              "I’m walking to school."
+            ]
+          },
+          {
+            "id": "method",
+            "at": 44.415,
+            "caption": "下次开口前，先想清楚，想介绍平常的习惯，还是想让人看到眼前、或者最近在做的事？如果说的是拥有、知道这样的状态，通常用一般现在时。",
+            "lines": [
+              "I walk to school.",
+              "I’m walking to school.",
+              "I understand now."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          10.216,
+          19.192,
+          21.459,
+          25.133,
+          36.627,
+          39.131,
+          44.415
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fourth/T02/explain-1.mp3",
+        "seconds": 11.782,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.054
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T02/explain-2.mp3",
+        "seconds": 13.087,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.263
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T02/explain-3.mp3",
+        "seconds": 12.43,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T02/explain-4.mp3",
+        "seconds": 18.229,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.973
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T02/explain-5.mp3",
+        "seconds": 13.87,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.294
+          }
+        ]
+      }
+    ]
+  },
+  "T03": {
+    "phases": [
+      "过去的时间背景",
+      "be 的过去式",
+      "规则动词的过去式",
+      "不规则过去式与查表",
+      "用过去式讲一段经历"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "你只对一位朋友说，你当时也在车站。选哪一个？",
+        "sentence": "You ___ at the station too.",
+        "pieces": [
+          "was",
+          "are",
+          "were"
+        ],
+        "answer": "were",
+        "hint": "先想现在说「你在这里」时，you 后面用什么，再换成对应的过去式。",
+        "wordHints": {
+          "was": "对面只有一个人，但 you 和 we 的搭配相同。",
+          "are": "和 you 的搭配找对了。再看时间，说的是昨晚。"
+        }
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "换成玩这个词。最后一个字母前面，现在是元音字母了。你觉得要怎么写？",
+        "sentence": "play",
+        "pieces": [
+          "plaied",
+          "played"
+        ],
+        "answer": "played",
+        "hint": "这次 y 前面是 a。前面是辅音字母的时候，才需要把 y 换成 i。"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "我们计划了一次旅行。试着自己写出计划这个词的过去式。",
+        "sentence": "We ___ a trip.",
+        "pieces": [
+          "planned",
+          "planed",
+          "planning"
+        ],
+        "answer": "planned",
+        "hint": "plan 最后一个元音字母读短音，它后面只有 n。想想要不要再加一个 n。",
+        "wordHints": {
+          "planed": "这里说的是计划。双写最后的 n，才是 plan 的过去式。",
+          "planning": "双写对了。这次说过去，换个词尾。"
+        }
+      },
+      "4": {
+        "kind": "choice",
+        "prompt": "现在说，我们回家了。表示去的这个词，该从表里挑哪一个？",
+        "sentence": "We ___ home.",
+        "pieces": [
+          "gone",
+          "went",
+          "go"
+        ],
+        "answer": "went",
+        "gloss": "go 去 · home 家",
+        "hint": "从 go 那一行找过去式。先看每一列上面的名称。",
+        "wordHints": {
+          "gone": "这是过去分词，回到表的中间一格。"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fourth/T03/chapter-1.mp3",
+        "seconds": 40.794,
+        "cues": [
+          {
+            "id": "call",
+            "at": 1.35,
+            "caption": "还记得在车站接的那通电话吗？今天，朋友问起另一件事。昨晚，你们是怎么回家的？",
+            "lines": [
+              "昨晚怎么回家？"
+            ]
+          },
+          {
+            "id": "anchor",
+            "at": 10.076,
+            "caption": "先把时间放回昨晚。听两句，看看你当时在哪里，后来又发生了什么。",
+            "lines": [
+              "昨晚"
+            ]
+          },
+          {
+            "id": "me",
+            "at": 17.43,
+            "caption": "",
+            "lines": [
+              "I was at the station."
+            ]
+          },
+          {
+            "id": "where",
+            "at": 19.598,
+            "caption": "我那时在车站。先交代自己当时在哪儿。",
+            "lines": [
+              "I was at the station."
+            ]
+          },
+          {
+            "id": "miss",
+            "at": 23.634,
+            "caption": "",
+            "lines": [
+              "I was at the station.",
+              "We missed the train."
+            ]
+          },
+          {
+            "id": "event",
+            "at": 25.802,
+            "caption": "我们没赶上火车。这一句，说的是当时发生的事。",
+            "lines": [
+              "I was at the station.",
+              "We missed the train."
+            ]
+          },
+          {
+            "id": "past",
+            "at": 30.998,
+            "caption": "两件事都放在昨晚说。虽然没在每一句里重复昨晚，动词却都带着过去的时间。这就是一般过去时。",
+            "lines": [
+              "I was at the station.",
+              "We missed the train."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          10.076,
+          17.43,
+          19.598,
+          23.634,
+          25.802,
+          30.998
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T03/chapter-2.mp3",
+        "seconds": 54.682,
+        "cues": [
+          {
+            "id": "here",
+            "at": 0.75,
+            "caption": "假如你现在就在车站，会这样说。",
+            "lines": [
+              "I am at the station."
+            ]
+          },
+          {
+            "id": "present",
+            "at": 4.578,
+            "caption": "",
+            "lines": [
+              "I am at the station."
+            ]
+          },
+          {
+            "id": "back",
+            "at": 6.674,
+            "caption": "我在车站。要说昨晚我也在车站，地点没动，只换中间的词。",
+            "lines": [
+              "I am at the station.",
+              "I was at the station."
+            ]
+          },
+          {
+            "id": "was",
+            "at": 12.898,
+            "caption": "",
+            "lines": [
+              "I was at the station."
+            ]
+          },
+          {
+            "id": "singular",
+            "at": 15.066,
+            "caption": "刚才这个词，就是第一行中间那个词的过去式。换成她，或者一个人名，过去式也一样。",
+            "lines": [
+              "I was at the station.",
+              "She was at the station."
+            ]
+          },
+          {
+            "id": "join",
+            "at": 24.374,
+            "caption": "你的朋友们也在。说几个人，听听有什么变化。",
+            "lines": [
+              "I was at the station."
+            ]
+          },
+          {
+            "id": "friends",
+            "at": 28.818,
+            "caption": "",
+            "lines": [
+              "I was at the station.",
+              "My friends were there too."
+            ]
+          },
+          {
+            "id": "were",
+            "at": 31.154,
+            "caption": "我的朋友们当时也在那儿。我们、他们，还有你，不管是一个你，还是你们，都用下面这一组。",
+            "lines": [
+              "am / is → was",
+              "are → were"
+            ]
+          },
+          {
+            "id": "you",
+            "at": 39.752,
+            "caption": "你只对一位朋友说，你当时也在车站。选哪一个？",
+            "lines": [
+              "You ___ at the station too."
+            ]
+          },
+          {
+            "id": "answer",
+            "at": 45.698,
+            "caption": "",
+            "lines": [
+              "You were at the station too."
+            ]
+          },
+          {
+            "id": "reply",
+            "at": 48.034,
+            "caption": "你那时也在车站。先看主语跟哪个词搭配，再换成过去式。",
+            "lines": [
+              "You were at the station too."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "换成对面的一位朋友",
+            "review": 31.154,
+            "openAt": 39.752,
+            "at": 44.298,
+            "resume": 45.548
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          4.578,
+          6.674,
+          12.898,
+          15.066,
+          24.374,
+          28.818,
+          31.154,
+          39.752,
+          45.698,
+          48.034
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T03/chapter-3.mp3",
+        "seconds": 114.293,
+        "cues": [
+          {
+            "id": "train",
+            "at": 0.75,
+            "caption": "再回到没赶上火车这句。中间这个词，原形是错过。先看它的结尾。",
+            "lines": [
+              "We missed the train.",
+              "miss"
+            ]
+          },
+          {
+            "id": "ed",
+            "at": 8.148,
+            "caption": "多数动词变过去式，直接加这两个字母。把它放回去，听听最后的声音。",
+            "lines": [
+              "miss",
+              "missed",
+              "We missed the train."
+            ]
+          },
+          {
+            "id": "missed",
+            "at": 14.712,
+            "caption": "",
+            "lines": [
+              "We missed the train."
+            ]
+          },
+          {
+            "id": "voice",
+            "at": 16.88,
+            "caption": "我们没赶上火车。刚才的词尾读得很轻。换成等，听听看。",
+            "lines": [
+              "missed",
+              "waited"
+            ]
+          },
+          {
+            "id": "wait",
+            "at": 22.564,
+            "caption": "",
+            "lines": [
+              "We waited."
+            ]
+          },
+          {
+            "id": "sound",
+            "at": 24.368,
+            "caption": "我们等了一会儿。这次多读了一拍。拼写加的是同一个词尾，读音却不一定相同。",
+            "lines": [
+              "missed",
+              "waited"
+            ]
+          },
+          {
+            "id": "arrive",
+            "at": 32.956,
+            "caption": "有几种结尾，写的时候要多看一眼。表示到达的词，最后已经有这个字母了，所以只添一个。",
+            "lines": [
+              "arrive",
+              "arrived"
+            ]
+          },
+          {
+            "id": "arrival",
+            "at": 42.89,
+            "caption": "",
+            "lines": [
+              "We arrived late."
+            ]
+          },
+          {
+            "id": "try",
+            "at": 44.958,
+            "caption": "我们到晚了。再看表示尝试的词。最后一个字母前面，是个辅音字母。先把末尾换成这个字母，再加刚才的词尾。",
+            "lines": [
+              "try",
+              "tried"
+            ]
+          },
+          {
+            "id": "play",
+            "at": 56.202,
+            "caption": "换成玩这个词。最后一个字母前面，现在是元音字母了。你觉得要怎么写？",
+            "lines": [
+              "play"
+            ]
+          },
+          {
+            "id": "keep",
+            "at": 65.1,
+            "caption": "这次保留原来的结尾，直接加。把这两个词放在一起，比一比倒数第二个字母。",
+            "lines": [
+              "try → tried",
+              "play → played"
+            ]
+          },
+          {
+            "id": "stop",
+            "at": 74.188,
+            "caption": "还记得拼写跑这个词时的双写吗？看这个表示停下的词。一个音节，末尾一个元音字母读短音，后面只有一个辅音字母。",
+            "lines": [
+              "stop"
+            ]
+          },
+          {
+            "id": "double",
+            "at": 85.502,
+            "caption": "这种情况，通常先双写最后的辅音字母，再加过去式词尾。",
+            "lines": [
+              "stop",
+              "stopped"
+            ]
+          },
+          {
+            "id": "hearPlan",
+            "at": 93.266,
+            "caption": "再听一个词，意思是计划。留意它的读音和拼写。",
+            "lines": [
+              "plan"
+            ]
+          },
+          {
+            "id": "planSound",
+            "at": 98.45,
+            "caption": "",
+            "lines": [
+              "plan"
+            ]
+          },
+          {
+            "id": "plan",
+            "at": 100.554,
+            "caption": "我们计划了一次旅行。试着自己写出计划这个词的过去式。",
+            "lines": [
+              "We ___ a trip."
+            ]
+          },
+          {
+            "id": "planned",
+            "at": 107.22,
+            "caption": "",
+            "lines": [
+              "We planned a trip."
+            ]
+          },
+          {
+            "id": "planZh",
+            "at": 109.239,
+            "caption": "我们计划了一次旅行。先双写，再加词尾。",
+            "lines": [
+              "We planned a trip."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "判断词尾要不要换",
+            "review": 44.958,
+            "openAt": 56.202,
+            "at": 63.7,
+            "resume": 64.95
+          },
+          {
+            "step": 3,
+            "label": "独立拼写过去式",
+            "review": 93.266,
+            "openAt": 100.554,
+            "at": 105.82,
+            "resume": 107.07
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.148,
+          14.712,
+          16.88,
+          22.564,
+          24.368,
+          32.956,
+          42.89,
+          44.958,
+          56.202,
+          65.1,
+          74.188,
+          85.502,
+          93.266,
+          98.45,
+          100.554,
+          107.22,
+          109.239
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T03/chapter-4.mp3",
+        "seconds": 56.494,
+        "cues": [
+          {
+            "id": "instead",
+            "at": 0.75,
+            "caption": "火车没赶上，那后来呢？我们坐了公交车。说乘车时，用到的这个动词，过去式得查一查。",
+            "lines": [
+              "take"
+            ]
+          },
+          {
+            "id": "lookup",
+            "at": 11.624,
+            "caption": "看同一行。左边是原形，中间才是过去式。右边的过去分词，这里先不用。",
+            "lines": [
+              "take · took · taken"
+            ]
+          },
+          {
+            "id": "insert",
+            "at": 19.35,
+            "caption": "把中间这一格，放到我们后面。",
+            "lines": [
+              "We took a bus."
+            ]
+          },
+          {
+            "id": "bus",
+            "at": 22.874,
+            "caption": "",
+            "lines": [
+              "We took a bus."
+            ]
+          },
+          {
+            "id": "travel",
+            "at": 24.97,
+            "caption": "我们坐了公交车。这样的词，变化不规则。再看表示去，还有离开，这两个词。",
+            "lines": [
+              "go · went · gone",
+              "leave · left · left"
+            ]
+          },
+          {
+            "id": "same",
+            "at": 33.774,
+            "caption": "有时后两格长得一样，有时不一样。要说过去发生的事，还是找过去式这一格。",
+            "lines": [
+              "go · went · gone",
+              "leave · left · left"
+            ]
+          },
+          {
+            "id": "went",
+            "at": 41.478,
+            "caption": "现在说，我们回家了。表示去的这个词，该从表里挑哪一个？",
+            "lines": [
+              "We ___ home."
+            ]
+          },
+          {
+            "id": "home",
+            "at": 48.792,
+            "caption": "",
+            "lines": [
+              "We went home."
+            ]
+          },
+          {
+            "id": "homeZh",
+            "at": 50.74,
+            "caption": "我们回家了。别给这个词再添表示过去的词尾。",
+            "lines": [
+              "We went home."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 4,
+            "label": "查到过去式再补句",
+            "review": 22.874,
+            "openAt": 41.478,
+            "at": 47.392,
+            "resume": 48.642
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          11.624,
+          19.35,
+          22.874,
+          24.97,
+          33.774,
+          41.478,
+          48.792,
+          50.74
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T03/chapter-5.mp3",
+        "seconds": 44.794,
+        "cues": [
+          {
+            "id": "prompt",
+            "at": 0.75,
+            "caption": "现在，朋友又问你昨晚的事。看着这几个提示，先说你在车站，再说你们没赶上火车，最后坐了公交车。",
+            "lines": [
+              "I · be at the station",
+              "we · miss the train",
+              "we · take a bus"
+            ]
+          },
+          {
+            "id": "start",
+            "at": 18.214,
+            "caption": "",
+            "lines": [
+              "I was at the station."
+            ]
+          },
+          {
+            "id": "next",
+            "at": 20.382,
+            "caption": "",
+            "lines": [
+              "I was at the station.",
+              "We missed the train."
+            ]
+          },
+          {
+            "id": "last",
+            "at": 22.55,
+            "caption": "",
+            "lines": [
+              "I was at the station.",
+              "We missed the train.",
+              "We took a bus."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 24.646,
+            "caption": "我当时在车站。我们没赶上火车，就坐了公交车。讲过去的经历，先确定时间。说当时在哪儿，根据主语选词。说发生了什么，规则动词要注意词尾的拼写。不规则动词，可以查表找到它的过去式。",
+            "lines": [
+              "I was at the station.",
+              "We missed the train.",
+              "We took a bus."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          18.214,
+          20.382,
+          22.55,
+          24.646
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fourth/T03/explain-1.mp3",
+        "seconds": 12.502,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T03/explain-2.mp3",
+        "seconds": 11.23,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T03/explain-3.mp3",
+        "seconds": 12.886,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T03/explain-4.mp3",
+        "seconds": 20.11,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.494
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T03/explain-5.mp3",
+        "seconds": 12.094,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T03/explain-6.mp3",
+        "seconds": 11.782,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      }
+    ]
+  },
+  "T04": {
+    "phases": [
+      "be 动词的过去时提问",
+      "实义动词的过去时提问",
+      "过去时的两种否定",
+      "问一句，答一句"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "你来问，他们迟到了吗？问句开头应该放什么？",
+        "sentence": "___ they late?",
+        "pieces": [
+          "Did",
+          "Was",
+          "Were"
+        ],
+        "answer": "Were",
+        "hint": "先想他们迟到了怎么说。主语是 they，应该把哪个词移到最前面？",
+        "wordHints": {
+          "Did": "late 说明当时的状态。原句里已经有一个词能自己提问。",
+          "Was": "提问方法对了。再看看这次是说一个人还是他们。"
+        }
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "先选放在句首的帮手。",
+        "sentence": "She went to the park.\n___ she ___ to the park?",
+        "keepLines": true,
+        "pieces": [
+          "Was",
+          "Did",
+          "Does"
+        ],
+        "answer": "Did",
+        "hint": "去是普通动词，时间在昨天。先确定要借哪个过去的帮手。",
+        "wordHints": {
+          "Was": "原句用的是 went。回想一下，问她有没有坐公交车时，请了谁来帮忙？",
+          "Does": "找对了帮手的种类。再看 went，说的是现在还是过去？"
+        }
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "开头已经说清了时间。表示去的动词，选哪个形式？",
+        "sentence": "She went to the park.\nDid she ___ to the park?",
+        "keepLines": true,
+        "pieces": [
+          "went",
+          "gone",
+          "go"
+        ],
+        "answer": "go",
+        "hint": "跟在 Did 后面，找 go 这一行的原形。",
+        "wordHints": {
+          "went": "过去说了两次。前面留着，后面还原。",
+          "gone": "这是过去分词。这里需要原形。"
+        }
+      },
+      "4": {
+        "kind": "choice",
+        "prompt": "再改一条消息。他们没提前走。想清楚哪一部分已经表示过去，再选。",
+        "sentence": "They ___ early.",
+        "pieces": [
+          "didn’t left",
+          "weren’t leave",
+          "didn’t leave"
+        ],
+        "answer": "didn’t leave",
+        "hint": "leave 是普通动词。否定要借助动词，后面还原。",
+        "wordHints": {
+          "didn’t left": "第一步对了。left 已经是过去式，后面还要还原。"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fourth/T04/chapter-1.mp3",
+        "seconds": 59.922,
+        "cues": [
+          {
+            "id": "rumour",
+            "at": 1.35,
+            "caption": "昨天，米娅也坐了公交车。有人说，她迟到了，没赶上火车。可这真是她坐公交车的原因吗？",
+            "lines": [
+              "她迟到了？",
+              "她没赶上火车？"
+            ]
+          },
+          {
+            "id": "start",
+            "at": 10.706,
+            "caption": "先核实第一件事。听听这句陈述。",
+            "lines": [
+              "She was late."
+            ]
+          },
+          {
+            "id": "late",
+            "at": 14.552,
+            "caption": "",
+            "lines": [
+              "She was late."
+            ]
+          },
+          {
+            "id": "front",
+            "at": 16.496,
+            "caption": "她迟到了。想问，她迟到了吗？中间这个词自己就能提问。把它移到最前面。",
+            "lines": [
+              "She was late.",
+              "Was she late?"
+            ]
+          },
+          {
+            "id": "was",
+            "at": 24.734,
+            "caption": "",
+            "lines": [
+              "She was late.",
+              "Was she late?"
+            ]
+          },
+          {
+            "id": "short",
+            "at": 26.758,
+            "caption": "她迟到了吗？她的朋友说，没有。回答时，沿用开头的词，加上否定，把两个词缩在一起。",
+            "lines": [
+              "Was she late?",
+              "No, she wasn’t."
+            ]
+          },
+          {
+            "id": "no",
+            "at": 35.946,
+            "caption": "",
+            "lines": [
+              "Was she late?",
+              "No, she wasn’t."
+            ]
+          },
+          {
+            "id": "plural",
+            "at": 38.706,
+            "caption": "她没迟到。那她的朋友们呢？把她换成他们，记得先把搭配换好。",
+            "lines": [
+              "They were late."
+            ]
+          },
+          {
+            "id": "they",
+            "at": 45.574,
+            "caption": "你来问，他们迟到了吗？问句开头应该放什么？",
+            "lines": [
+              "___ they late?"
+            ]
+          },
+          {
+            "id": "theyLine",
+            "at": 52,
+            "caption": "",
+            "lines": [
+              "Were they late?"
+            ]
+          },
+          {
+            "id": "theyZh",
+            "at": 54.024,
+            "caption": "他们迟到了吗？开头的词虽然换了位置，还是要跟主语搭配。",
+            "lines": [
+              "Were they late?"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "换主语再提问",
+            "review": 16.496,
+            "openAt": 45.574,
+            "at": 50.6,
+            "resume": 51.85
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          10.706,
+          14.552,
+          16.496,
+          24.734,
+          26.758,
+          35.946,
+          38.706,
+          45.574,
+          52,
+          54.024
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T04/chapter-2.mp3",
+        "seconds": 74.818,
+        "cues": [
+          {
+            "id": "fact",
+            "at": 0.75,
+            "caption": "现在，换个问题。想核实她到底有没有坐公交车。先听陈述。",
+            "lines": [
+              "She took the bus."
+            ]
+          },
+          {
+            "id": "ride",
+            "at": 7.098,
+            "caption": "",
+            "lines": [
+              "She took the bus."
+            ]
+          },
+          {
+            "id": "check",
+            "at": 9.434,
+            "caption": "她坐了公交车。这里的动词自己表示乘车，是个普通动词。它不能像刚才那样直接跑到句首提问。",
+            "lines": [
+              "She took the bus."
+            ]
+          },
+          {
+            "id": "help",
+            "at": 19.31,
+            "caption": "请一个助动词，放在句首。看，它已经把过去的时间带走了。后面表示乘车的词，就回到原形。",
+            "lines": [
+              "She took the bus.",
+              "Did she take the bus?"
+            ]
+          },
+          {
+            "id": "did",
+            "at": 28.688,
+            "caption": "",
+            "lines": [
+              "She took the bus.",
+              "Did she take the bus?"
+            ]
+          },
+          {
+            "id": "listen",
+            "at": 30.952,
+            "caption": "她坐公交车了吗？过去只交代一次。开头有了这个帮手，后面就别再用过去式。",
+            "lines": [
+              "She took the bus.",
+              "Did she take the bus?"
+            ]
+          },
+          {
+            "id": "affirm",
+            "at": 38.58,
+            "caption": "朋友说，坐了。简短回答的时候，留下刚才那个帮手就够了。",
+            "lines": [
+              "Did she take the bus?"
+            ]
+          },
+          {
+            "id": "yes",
+            "at": 44.974,
+            "caption": "",
+            "lines": [
+              "Did she take the bus?",
+              "Yes, she did."
+            ]
+          },
+          {
+            "id": "another",
+            "at": 46.998,
+            "caption": "是的，她坐了。再换一件事。要问她昨天去公园了吗，试着自己补出问句。",
+            "lines": [
+              "She went to the park."
+            ]
+          },
+          {
+            "id": "first",
+            "at": 55.096,
+            "caption": "先选放在句首的帮手。",
+            "lines": [
+              "She went to the park.",
+              "___ she ___ to the park?"
+            ]
+          },
+          {
+            "id": "second",
+            "at": 58.642,
+            "caption": "开头已经说清了时间。表示去的动词，选哪个形式？",
+            "lines": [
+              "She went to the park.",
+              "Did she ___ to the park?"
+            ]
+          },
+          {
+            "id": "park",
+            "at": 65.14,
+            "caption": "",
+            "lines": [
+              "She went to the park.",
+              "Did she go to the park?"
+            ]
+          },
+          {
+            "id": "parkZh",
+            "at": 67.672,
+            "caption": "她去公园了吗？把这两个地方一起看，开头表示过去，后面用原形。",
+            "lines": [
+              "She went to the park.",
+              "Did she go to the park?"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "选出问句开头",
+            "continues": true,
+            "review": 19.31,
+            "openAt": 55.096,
+            "at": 57.242,
+            "resume": 58.642
+          },
+          {
+            "step": 3,
+            "label": "补上表示去的动词",
+            "review": 28.688,
+            "openAt": 58.642,
+            "at": 63.74,
+            "resume": 64.99
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.098,
+          9.434,
+          19.31,
+          28.688,
+          30.952,
+          38.58,
+          44.974,
+          46.998,
+          55.096,
+          58.642,
+          65.14,
+          67.672
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T04/chapter-3.mp3",
+        "seconds": 66.125,
+        "cues": [
+          {
+            "id": "truth",
+            "at": 0.75,
+            "caption": "现在来核实第二条消息。先问她有没有错过火车。听朋友怎么答。",
+            "lines": [
+              "她没赶上火车？"
+            ]
+          },
+          {
+            "id": "miss",
+            "at": 7.254,
+            "caption": "",
+            "lines": [
+              "Did she miss the train?"
+            ]
+          },
+          {
+            "id": "reply",
+            "at": 9.518,
+            "caption": "",
+            "lines": [
+              "Did she miss the train?",
+              "No, she didn’t."
+            ]
+          },
+          {
+            "id": "noMiss",
+            "at": 11.782,
+            "caption": "她错过火车了吗？没有。原来她一开始就打算坐公交车。那两条消息，都得改一改。",
+            "lines": [
+              "She was late.",
+              "She missed the train."
+            ]
+          },
+          {
+            "id": "wasNot",
+            "at": 21.306,
+            "caption": "第一句，她没迟到。在原来的词后面加上否定，再缩起来。",
+            "lines": [
+              "She was late.",
+              "She wasn’t late."
+            ]
+          },
+          {
+            "id": "onTime",
+            "at": 27.604,
+            "caption": "",
+            "lines": [
+              "She wasn’t late."
+            ]
+          },
+          {
+            "id": "didNot",
+            "at": 29.532,
+            "caption": "第二句，她没有错过火车。普通动词前面，放进刚才简答里那一组。后面的动作，还是回到原形。",
+            "lines": [
+              "She missed the train.",
+              "She didn’t miss the train."
+            ]
+          },
+          {
+            "id": "correct",
+            "at": 38.996,
+            "caption": "",
+            "lines": [
+              "She didn’t miss the train."
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 41.332,
+            "caption": "她没错过火车。上下对照一下。上面原来的词能直接加否定，下面要借助动词。",
+            "lines": [
+              "She wasn’t late.",
+              "She didn’t miss the train."
+            ]
+          },
+          {
+            "id": "leave",
+            "at": 50.558,
+            "caption": "再改一条消息。他们没提前走。想清楚哪一部分已经表示过去，再选。",
+            "lines": [
+              "They ___ early."
+            ]
+          },
+          {
+            "id": "early",
+            "at": 58.664,
+            "caption": "",
+            "lines": [
+              "They didn’t leave early."
+            ]
+          },
+          {
+            "id": "earlyZh",
+            "at": 60.887,
+            "caption": "他们没有提前走。过去的时间，放在前面就够了。",
+            "lines": [
+              "They didn’t leave early."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 4,
+            "label": "改正否定句",
+            "review": 29.532,
+            "openAt": 50.558,
+            "at": 57.264,
+            "resume": 58.514
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.254,
+          9.518,
+          11.782,
+          21.306,
+          27.604,
+          29.532,
+          38.996,
+          41.332,
+          50.558,
+          58.664,
+          60.887
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T04/chapter-4.mp3",
+        "seconds": 42.556,
+        "cues": [
+          {
+            "id": "visit",
+            "at": 0.75,
+            "caption": "朋友昨天去了市中心。你想问他去博物馆了吗？先自己问一句。",
+            "lines": [
+              "you · go to the museum · yesterday"
+            ]
+          },
+          {
+            "id": "museum",
+            "at": 11.088,
+            "caption": "",
+            "lines": [
+              "Did you go to the museum yesterday?"
+            ]
+          },
+          {
+            "id": "turn",
+            "at": 14.216,
+            "caption": "你昨天去博物馆了吗？换你回答。如果你去了，怎么简短地说？",
+            "lines": [
+              "Did you go to the museum yesterday?"
+            ]
+          },
+          {
+            "id": "answer",
+            "at": 23.412,
+            "caption": "",
+            "lines": [
+              "Did you go to the museum yesterday?",
+              "Yes, I did."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 25.34,
+            "caption": "是的，我去了。提问或者否定，先找原句里负责说过去的词。上面这个可以自己提问。下面是普通动词，借来帮手后，记得还原。简短回答，跟着问句开头走。",
+            "lines": [
+              "Was she late?",
+              "No, she wasn’t.",
+              "Did she take the bus?",
+              "Yes, she did."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          11.088,
+          14.216,
+          23.412,
+          25.34
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fourth/T04/explain-1.mp3",
+        "seconds": 11.542,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T04/explain-2.mp3",
+        "seconds": 11.854,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.398
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T04/explain-3.mp3",
+        "seconds": 10.342,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T04/explain-4.mp3",
+        "seconds": 11.95,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T04/explain-5.mp3",
+        "seconds": 12.574,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.806
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T04/explain-6.mp3",
+        "seconds": 11.062,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.294
+          }
+        ]
+      }
+    ]
+  },
+  "D01": {
+    "phases": [
+      "现在的规律与过去的习惯",
+      "一次事件和过去的常态",
+      "跨句寻找时间背景",
+      "按时间核对报道"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "新同学想知道现在的常规安排。你会告诉他几点开门？",
+        "sentence": "The library opens at nine.\nIt opened at ten every day last winter.",
+        "pieces": [
+          "十点",
+          "九点",
+          "每天都不一样"
+        ],
+        "answer": "九点",
+        "hint": "先找出哪份记录只说去年冬天。现在的指南应该参考另一份。"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "如果只剩去年冬天那一条记录，能确定图书馆今天已经改了开门时间吗？",
+        "sentence": "It opened at ten every day last winter.",
+        "pieces": [
+          "能确定改过了",
+          "能确定一直没变",
+          "两种都有可能"
+        ],
+        "answer": "两种都有可能",
+        "hint": "记录写到什么时候为止？今天的情况也写进去了吗？"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "去年班车停在这里。现在要介绍现行站点，第二句里表示停靠的词怎么写？",
+        "sentence": "Last year, the bus stopped here.\nNow it ___ at the gate.",
+        "pieces": [
+          "stopped",
+          "stop",
+          "stops"
+        ],
+        "answer": "stops",
+        "hint": "第二句说现在的路线。it 指的是一辆车。",
+        "wordHints": {
+          "stop": "时态方向对了。主语换成 it，动词末尾还缺点什么？",
+          "stopped": "去年那件事已经说完了。第二句说现在的规则。"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fourth/D01/chapter-1.mp3",
+        "seconds": 70.053,
+        "cues": [
+          {
+            "id": "notice",
+            "at": 1.35,
+            "caption": "你在帮学校更新一份新生指南。手里有两张通知，图书馆到底是九点开门，还是十点开门？",
+            "lines": [
+              "新生指南",
+              "图书馆几点开门？"
+            ]
+          },
+          {
+            "id": "first",
+            "at": 10.476,
+            "caption": "先看现在还在用的这张通知。",
+            "lines": [
+              "现行通知"
+            ]
+          },
+          {
+            "id": "now",
+            "at": 13.654,
+            "caption": "",
+            "lines": [
+              "The library opens at nine."
+            ]
+          },
+          {
+            "id": "usual",
+            "at": 16.638,
+            "caption": "图书馆九点开门。表示开门的词在这里带着一个小尾巴。用一般现在时，介绍现在的常规安排。",
+            "lines": [
+              "The library opens at nine."
+            ]
+          },
+          {
+            "id": "file",
+            "at": 25.804,
+            "caption": "再翻出去年冬天的记录。这里的它，还是指图书馆。",
+            "lines": [
+              "The library opens at nine."
+            ]
+          },
+          {
+            "id": "last",
+            "at": 30.4,
+            "caption": "",
+            "lines": [
+              "The library opens at nine.",
+              "It opened at ten every day last winter."
+            ]
+          },
+          {
+            "id": "repeat",
+            "at": 33.731,
+            "caption": "去年冬天，图书馆每天十点开门。看到每天，先别急着判断。这一排点，说明那件事反复发生。",
+            "lines": [
+              "The library opens at nine.",
+              "It opened at ten every day last winter."
+            ]
+          },
+          {
+            "id": "window",
+            "at": 44.387,
+            "caption": "可这些天，全都在去年冬天。回头说那段时间的习惯，用一般过去时。看，开门这个词也换了词尾。",
+            "lines": [
+              "The library opens at nine.",
+              "It opened at ten every day last winter."
+            ]
+          },
+          {
+            "id": "time",
+            "at": 55.781,
+            "caption": "新同学想知道现在的常规安排。你会告诉他几点开门？",
+            "lines": [
+              "The library opens at nine.",
+              "It opened at ten every day last winter."
+            ]
+          },
+          {
+            "id": "nine",
+            "at": 62.279,
+            "caption": "填九点。两份通知都讲规律，区别是这条规律适用于哪段时间。",
+            "lines": [
+              "The library opens at nine.",
+              "It opened at ten every day last winter."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "根据用途选通知",
+            "review": 44.387,
+            "openAt": 55.781,
+            "at": 60.879,
+            "resume": 62.129
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          10.476,
+          13.654,
+          16.638,
+          25.804,
+          30.4,
+          33.731,
+          44.387,
+          55.781,
+          62.279
+        ]
+      },
+      {
+        "file": "/grammar/fourth/D01/chapter-2.mp3",
+        "seconds": 45.31,
+        "cues": [
+          {
+            "id": "delay",
+            "at": 0.75,
+            "caption": "上周五，管理员迟到了。那天的记录只有这么一句。",
+            "lines": [
+              "上周五"
+            ]
+          },
+          {
+            "id": "doors",
+            "at": 6.496,
+            "caption": "",
+            "lines": [
+              "The doors opened late."
+            ]
+          },
+          {
+            "id": "single",
+            "at": 8.664,
+            "caption": "那天开门晚了。这里说的是上周五那一次。把刚才冬天那排点也放回来。",
+            "lines": [
+              "It opened at ten every day last winter.",
+              "The doors opened late."
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 17.372,
+            "caption": "两句都用了相同的过去式。上面讲那段时间每天的事，下面只讲周五那一次。单看动词，分不出有几次。",
+            "lines": [
+              "It opened at ten every day last winter.",
+              "The doors opened late."
+            ]
+          },
+          {
+            "id": "fact",
+            "at": 28.69,
+            "caption": "如果只剩去年冬天那一条记录，能确定图书馆今天已经改了开门时间吗？",
+            "lines": [
+              "It opened at ten every day last winter."
+            ]
+          },
+          {
+            "id": "limit",
+            "at": 36.244,
+            "caption": "两种都有可能。过去式把事情放在过去。到今天变没变，还得看有没有新的消息。",
+            "lines": [
+              "It opened at ten every day last winter."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "判断过去的记录能说明什么",
+            "review": 17.372,
+            "openAt": 28.69,
+            "at": 34.844,
+            "resume": 36.094
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.496,
+          8.664,
+          17.372,
+          28.69,
+          36.244
+        ]
+      },
+      {
+        "file": "/grammar/fourth/D01/chapter-3.mp3",
+        "seconds": 41.707,
+        "cues": [
+          {
+            "id": "interview",
+            "at": 0.75,
+            "caption": "有时候，时间要到上一句去找。来听一小段采访。",
+            "lines": [
+              "校报记者采访管理员"
+            ]
+          },
+          {
+            "id": "ask",
+            "at": 5.516,
+            "caption": "",
+            "lines": [
+              "What happened on Friday?"
+            ]
+          },
+          {
+            "id": "reply",
+            "at": 7.721,
+            "caption": "",
+            "lines": [
+              "What happened on Friday?",
+              "The doors opened late."
+            ]
+          },
+          {
+            "id": "translate",
+            "at": 9.889,
+            "caption": "周五发生了什么？开门晚了。回答里没写日期，怎么知道说的是哪天？",
+            "lines": [
+              "What happened on Friday?",
+              "The doors opened late."
+            ]
+          },
+          {
+            "id": "linked",
+            "at": 17.215,
+            "caption": "回到问句，找到了周五。把这个时间带进答句，开门晚了，说的就是过去那一天的事。",
+            "lines": [
+              "What happened on Friday?",
+              "The doors opened late."
+            ]
+          },
+          {
+            "id": "reset",
+            "at": 25.983,
+            "caption": "接着，记者问起现在的规定。听，时间换回来了。",
+            "lines": [
+              "The doors opened late."
+            ]
+          },
+          {
+            "id": "again",
+            "at": 30.759,
+            "caption": "",
+            "lines": [
+              "The doors opened late.",
+              "We open at nine now."
+            ]
+          },
+          {
+            "id": "resume",
+            "at": 33.023,
+            "caption": "我们现在九点开门。上一句的时间能接着用。可说到现行规定时，得跟着新的时间走。",
+            "lines": [
+              "The doors opened late.",
+              "We open at nine now."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          5.516,
+          7.721,
+          9.889,
+          17.215,
+          25.983,
+          30.759,
+          33.023
+        ]
+      },
+      {
+        "file": "/grammar/fourth/D01/chapter-4.mp3",
+        "seconds": 52.77,
+        "cues": [
+          {
+            "id": "article",
+            "at": 0.75,
+            "caption": "轮到你改一条班车消息。去年，车停在这里。现在，停在校门口。先读第一句。",
+            "lines": [
+              "去年 · 这里",
+              "现在 · 校门口"
+            ]
+          },
+          {
+            "id": "before",
+            "at": 9.454,
+            "caption": "",
+            "lines": [
+              "Last year, the bus stopped here."
+            ]
+          },
+          {
+            "id": "stop",
+            "at": 12.202,
+            "caption": "去年班车停在这里。现在要介绍现行站点，第二句里表示停靠的词怎么写？",
+            "lines": [
+              "Last year, the bus stopped here.",
+              "Now it ___ at the gate."
+            ]
+          },
+          {
+            "id": "today",
+            "at": 20.236,
+            "caption": "",
+            "lines": [
+              "Last year, the bus stopped here.",
+              "Now it stops at the gate."
+            ]
+          },
+          {
+            "id": "write",
+            "at": 22.596,
+            "caption": "现在车停在校门口。看看这两行信息，合上原稿，自己说一遍变化。",
+            "lines": [
+              "去年 · 这里",
+              "现在 · 校门口"
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 34.702,
+            "caption": "核对时间，先找每句话说的是哪一段。现在的常规，用一般现在时。说过去，发生一次也好，反复发生也好，都可以用一般过去时。时间藏在上文里，也要带下来读。",
+            "lines": [
+              "Last year, the bus stopped here.",
+              "Now it stops at the gate."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "切回现行安排",
+            "review": 0.75,
+            "openAt": 12.202,
+            "at": 18.836,
+            "resume": 20.086
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          9.454,
+          12.202,
+          20.236,
+          22.596,
+          34.702
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fourth/D01/explain-1.mp3",
+        "seconds": 12.502,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/D01/explain-2.mp3",
+        "seconds": 14.35,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.734
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/D01/explain-3.mp3",
+        "seconds": 10.582,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/D01/explain-4.mp3",
+        "seconds": 12.118,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.494
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/D01/explain-5.mp3",
+        "seconds": 16.966,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.358
+          }
+        ]
+      }
+    ]
+  },
+  "T05": {
+    "phases": [
+      "过去某一刻正在做的事",
+      "背景动作与新发生的事",
+      "两个同时进行的动作",
+      "还原停电时的画面"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "如果当时你们两个人都在看书，说我们正在看书，中间换成哪个词？",
+        "sentence": "We ___ reading.",
+        "pieces": [
+          "are",
+          "were",
+          "was"
+        ],
+        "answer": "were",
+        "hint": "跟 we 搭配的词，还要把时间放回昨晚。",
+        "wordHints": {
+          "are": "说我们，搭配找对了。再把它换成过去式。",
+          "was": "你选的是过去。再想想，两个人一起呢？"
+        }
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "你能从这句话里确定，铃响之后我就没再看书了吗？",
+        "sentence": "I was reading when the phone rang.",
+        "pieces": [
+          "能确定",
+          "不能确定"
+        ],
+        "answer": "不能确定",
+        "hint": "句子说了铃响时的画面。有交代接下来发生了什么吗？"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "利奥在洗碗的时候，我在做饭。只因为先说了利奥，能确定他先开始吗？",
+        "sentence": "While Leo was washing the dishes, I was cooking.",
+        "pieces": [
+          "利奥先开始",
+          "两人一定同时开始",
+          "看不出谁先开始"
+        ],
+        "answer": "看不出谁先开始",
+        "hint": "把两句话上下换个位置，重合的那一段变了吗？"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fourth/T05/chapter-1.mp3",
+        "seconds": 62.022,
+        "cues": [
+          {
+            "id": "ring",
+            "at": 1.35,
+            "caption": "昨晚八点，你接到一个电话。朋友后来问，电话响的时候，你在做什么？先别急着回答，看看手上这本书。",
+            "lines": [
+              "昨晚八点"
+            ]
+          },
+          {
+            "id": "present",
+            "at": 11.766,
+            "caption": "假如你现在正在看书，可以这样说。",
+            "lines": [
+              "现在"
+            ]
+          },
+          {
+            "id": "now",
+            "at": 15.51,
+            "caption": "",
+            "lines": [
+              "I’m reading."
+            ]
+          },
+          {
+            "id": "shift",
+            "at": 17.485,
+            "caption": "我正在看书。把时间往回拨，停在昨晚八点。看的动作没变，还是进行到一半。",
+            "lines": [
+              "I am reading.",
+              "昨晚八点"
+            ]
+          },
+          {
+            "id": "change",
+            "at": 25.703,
+            "caption": "现在只把前面帮忙的词，换成它的过去式。",
+            "lines": [
+              "I am reading.",
+              "I was reading."
+            ]
+          },
+          {
+            "id": "then",
+            "at": 30.017,
+            "caption": "",
+            "lines": [
+              "I was reading."
+            ]
+          },
+          {
+            "id": "during",
+            "at": 32.046,
+            "caption": "我当时正在看书。从过去的某一刻，往一个正在进行的动作里看，这就是过去进行时。",
+            "lines": [
+              "I was reading."
+            ]
+          },
+          {
+            "id": "we",
+            "at": 40.34,
+            "caption": "如果当时你们两个人都在看书，说我们正在看书，中间换成哪个词？",
+            "lines": [
+              "We ___ reading."
+            ]
+          },
+          {
+            "id": "together",
+            "at": 47.486,
+            "caption": "",
+            "lines": [
+              "We were reading."
+            ]
+          },
+          {
+            "id": "match",
+            "at": 49.504,
+            "caption": "我们那时正在看书。前面根据主语选过去式，后面仍然用现在分词。这个名称里虽然有现在，整句说的却是过去。",
+            "lines": [
+              "I was reading.",
+              "We were reading."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "选择过去进行时的形式",
+            "review": 17.485,
+            "openAt": 40.34,
+            "at": 46.086,
+            "resume": 47.336
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          11.766,
+          15.51,
+          17.485,
+          25.703,
+          30.017,
+          32.046,
+          40.34,
+          47.486,
+          49.504
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T05/chapter-2.mp3",
+        "seconds": 49.797,
+        "cues": [
+          {
+            "id": "sound",
+            "at": 0.75,
+            "caption": "再回到电话响的那一刻。",
+            "lines": [
+              "昨晚"
+            ]
+          },
+          {
+            "id": "rang",
+            "at": 3.366,
+            "caption": "",
+            "lines": [
+              "The phone rang."
+            ]
+          },
+          {
+            "id": "point",
+            "at": 5.43,
+            "caption": "电话响了。把响起来这件事，标成一个点。再把看书的时间放回来。",
+            "lines": [
+              "I was reading.",
+              "The phone rang."
+            ]
+          },
+          {
+            "id": "connect",
+            "at": 13.274,
+            "caption": "把两件事接起来。中间这个词，告诉你是在什么事情发生的时候。",
+            "lines": [
+              "I was reading when the phone rang."
+            ]
+          },
+          {
+            "id": "full",
+            "at": 19.752,
+            "caption": "",
+            "lines": [
+              "I was reading when the phone rang."
+            ]
+          },
+          {
+            "id": "scene",
+            "at": 22.623,
+            "caption": "电话响的时候，我正在看书。顺着这条线看，读书是当时的背景。中间这个点，是新发生的事，用一般过去时。",
+            "lines": [
+              "I was reading when the phone rang."
+            ]
+          },
+          {
+            "id": "unknown",
+            "at": 34.139,
+            "caption": "你能从这句话里确定，铃响之后我就没再看书了吗？",
+            "lines": [
+              "I was reading when the phone rang."
+            ]
+          },
+          {
+            "id": "open",
+            "at": 40.253,
+            "caption": "说不准。可能放下了书，也可能只看了一眼来电，接着读。这个点，只告诉我们从哪一刻看。",
+            "lines": [
+              "I was reading when the phone rang."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "判断铃响以后的事",
+            "review": 22.623,
+            "openAt": 34.139,
+            "at": 38.853,
+            "resume": 40.103
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          3.366,
+          5.43,
+          13.274,
+          19.752,
+          22.623,
+          34.139,
+          40.253
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T05/chapter-3.mp3",
+        "seconds": 65.566,
+        "cues": [
+          {
+            "id": "kitchen",
+            "at": 0.75,
+            "caption": "再往前一个小时，厨房里有两个人在忙。先听我在干什么。",
+            "lines": [
+              "昨晚七点 · 厨房"
+            ]
+          },
+          {
+            "id": "cook",
+            "at": 6.654,
+            "caption": "",
+            "lines": [
+              "I was cooking."
+            ]
+          },
+          {
+            "id": "other",
+            "at": 8.918,
+            "caption": "我在做饭。这段时间里，利奥也在忙。",
+            "lines": [
+              "I was cooking."
+            ]
+          },
+          {
+            "id": "wash",
+            "at": 12.882,
+            "caption": "",
+            "lines": [
+              "I was cooking.",
+              "Leo was washing the dishes."
+            ]
+          },
+          {
+            "id": "two",
+            "at": 15.698,
+            "caption": "利奥在洗碗。看，两条线有一段重合。要说这两件事同时进行，可以用中间这个词把它们连起来。",
+            "lines": [
+              "I was cooking while Leo was washing the dishes."
+            ]
+          },
+          {
+            "id": "both",
+            "at": 25.862,
+            "caption": "",
+            "lines": [
+              "I was cooking while Leo was washing the dishes."
+            ]
+          },
+          {
+            "id": "overlap",
+            "at": 29.661,
+            "caption": "我在做饭，利奥同时在洗碗。这里两边都在讲当时的过程。两条线有重合，不代表我们同时开始，或者同时结束。",
+            "lines": [
+              "I was cooking while Leo was washing the dishes."
+            ]
+          },
+          {
+            "id": "reverse",
+            "at": 40.907,
+            "caption": "现在，把利奥那半句放到前面读。",
+            "lines": [
+              "While Leo was washing the dishes, I was cooking."
+            ]
+          },
+          {
+            "id": "reversed",
+            "at": 44.863,
+            "caption": "",
+            "lines": [
+              "While Leo was washing the dishes, I was cooking."
+            ]
+          },
+          {
+            "id": "order",
+            "at": 48.636,
+            "caption": "利奥在洗碗的时候，我在做饭。只因为先说了利奥，能确定他先开始吗？",
+            "lines": [
+              "While Leo was washing the dishes, I was cooking."
+            ]
+          },
+          {
+            "id": "why",
+            "at": 56.19,
+            "caption": "看不出谁先开始。先说谁，就把注意力先放在谁身上。两件事的时间关系并没有变。",
+            "lines": [
+              "I was cooking while Leo was washing the dishes."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "分清语序和时间顺序",
+            "review": 40.907,
+            "openAt": 48.636,
+            "at": 54.79,
+            "resume": 56.04
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.654,
+          8.918,
+          12.882,
+          15.698,
+          25.862,
+          29.661,
+          40.907,
+          44.863,
+          48.636,
+          56.19
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T05/chapter-4.mp3",
+        "seconds": 52.383,
+        "cues": [
+          {
+            "id": "cut",
+            "at": 0.75,
+            "caption": "后来，车站突然停电了。先听这一句。",
+            "lines": [
+              "昨晚 · 车站"
+            ]
+          },
+          {
+            "id": "dark",
+            "at": 4.626,
+            "caption": "",
+            "lines": [
+              "The lights went out."
+            ]
+          },
+          {
+            "id": "ask",
+            "at": 6.693,
+            "caption": "灯灭了。你和朋友那时正在等公交车。请用我们开头，说出当时正在做的事。",
+            "lines": [
+              "we · wait for the bus"
+            ]
+          },
+          {
+            "id": "at",
+            "at": 18.501,
+            "caption": "",
+            "lines": [
+              "We were waiting for the bus."
+            ]
+          },
+          {
+            "id": "together",
+            "at": 20.966,
+            "caption": "我们当时正在等公交车。现在，听这两件事怎样放在一句话里。",
+            "lines": [
+              "We were waiting for the bus.",
+              "The lights went out."
+            ]
+          },
+          {
+            "id": "message",
+            "at": 28.264,
+            "caption": "",
+            "lines": [
+              "When the lights went out, we were waiting for the bus."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 31.737,
+            "caption": "灯灭的时候，我们正在等公交车。先找到过去的那一刻，再看当时有什么正在进行。新发生的事可以用一般过去时。正在进行的背景，用过去进行时。要是两个过程同时展开，两边都能用进行时。",
+            "lines": [
+              "When the lights went out,",
+              "we were waiting for the bus."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          4.626,
+          6.693,
+          18.501,
+          20.966,
+          28.264,
+          31.737
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fourth/T05/explain-1.mp3",
+        "seconds": 14.422,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T05/explain-2.mp3",
+        "seconds": 12.43,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T05/explain-3.mp3",
+        "seconds": 13.93,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.441
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T05/explain-4.mp3",
+        "seconds": 14.351,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.255
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T05/explain-5.mp3",
+        "seconds": 14.014,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.398
+          }
+        ]
+      }
+    ]
+  },
+  "D02": {
+    "phases": [
+      "完整记录与途中画面",
+      "过程能不能说明结果",
+      "根据问题选择说法"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "同一次跑步，上面这两句话，有可能都是真的吗？",
+        "sentence": "Leo ran five kilometres.\nLeo was running when I saw him.",
+        "pieces": [
+          "可以同时成立",
+          "只能有一句是真的"
+        ],
+        "answer": "可以同时成立",
+        "hint": "你在途中看见他，计时员后来拿到记录。这两句话说的是同一个细节吗？"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "只凭这句话，他最后跑够五公里了吗？",
+        "sentence": "Leo was running when I saw him.",
+        "pieces": [
+          "跑够了",
+          "没跑够",
+          "信息不够"
+        ],
+        "answer": "信息不够",
+        "hint": "这句只说你看到他的时候。目标和最后跑过的距离一样吗？",
+        "wordHints": {
+          "跑够了": "五公里是目标。现在手里还有那张成绩记录吗？",
+          "没跑够": "当时还在跑，能说明后来没跑够吗？"
+        }
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "现在要给晚间记录补一句。哪句明确说她写成了一封信？",
+        "sentence": "Anna was writing a letter.\nAnna wrote a letter.",
+        "pieces": [
+          "Anna was writing a letter.",
+          "Anna wrote a letter."
+        ],
+        "answer": "Anna wrote a letter.",
+        "hint": "在写的时候，还不知道最后能不能写好。哪一句把一封信作为成果交代出来了？"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fourth/D02/chapter-1.mp3",
+        "seconds": 61.717,
+        "cues": [
+          {
+            "id": "report",
+            "at": 1.35,
+            "caption": "运动会结束了。你准备给利奥写一段报道。手里有一张跑步记录，还有一张途中拍的照片。它们能告诉你同样的事吗？",
+            "lines": [
+              "运动会 · 利奥"
+            ]
+          },
+          {
+            "id": "total",
+            "at": 13.078,
+            "caption": "先把跑步记录读出来。",
+            "lines": [
+              "5 km"
+            ]
+          },
+          {
+            "id": "record",
+            "at": 15.352,
+            "caption": "",
+            "lines": [
+              "Leo ran five kilometres."
+            ]
+          },
+          {
+            "id": "whole",
+            "at": 18.72,
+            "caption": "利奥跑了五公里。这句话把这次跑步当成一件完整的事，明确说出了距离。",
+            "lines": [
+              "Leo ran five kilometres."
+            ]
+          },
+          {
+            "id": "photo",
+            "at": 26.136,
+            "caption": "现在回到途中。你在路边看见利奥的那一刻，他还在跑。",
+            "lines": [
+              "途中"
+            ]
+          },
+          {
+            "id": "picture",
+            "at": 31.914,
+            "caption": "",
+            "lines": [
+              "Leo ran five kilometres.",
+              "Leo was running when I saw him."
+            ]
+          },
+          {
+            "id": "inside",
+            "at": 34.873,
+            "caption": "我看见他的时候，利奥正在跑步。镜头落在动作里面。这样的看法，语法里叫进行体。这里说过去，所以用过去进行时。",
+            "lines": [
+              "Leo ran five kilometres.",
+              "Leo was running when I saw him."
+            ]
+          },
+          {
+            "id": "both",
+            "at": 47.289,
+            "caption": "同一次跑步，上面这两句话，有可能都是真的吗？",
+            "lines": [
+              "Leo ran five kilometres.",
+              "Leo was running when I saw him."
+            ]
+          },
+          {
+            "id": "why",
+            "at": 53.403,
+            "caption": "可以。你看到了其中一刻，记录交代了跑过的距离。说的是同一次跑步，给的信息不同。",
+            "lines": [
+              "Leo ran five kilometres.",
+              "Leo was running when I saw him."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "比较两种讲法",
+            "review": 18.72,
+            "openAt": 47.289,
+            "at": 52.003,
+            "resume": 53.253
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          13.078,
+          15.352,
+          18.72,
+          26.136,
+          31.914,
+          34.873,
+          47.289,
+          53.403
+        ]
+      },
+      {
+        "file": "/grammar/fourth/D02/chapter-2.mp3",
+        "seconds": 44.292,
+        "cues": [
+          {
+            "id": "hide",
+            "at": 0.75,
+            "caption": "现在收起记录。只留下你在路边看到的这一幕。利奥原本想跑五公里。",
+            "lines": [
+              "Leo was running when I saw him."
+            ]
+          },
+          {
+            "id": "goal",
+            "at": 8.756,
+            "caption": "只凭这句话，他最后跑够五公里了吗？",
+            "lines": [
+              "Leo was running when I saw him."
+            ]
+          },
+          {
+            "id": "paths",
+            "at": 13.574,
+            "caption": "信息还不够。他可能跑完了五公里，也可能只跑了三公里就离开了。只看途中这一幕，两种结果都有可能。",
+            "lines": [
+              "可能跑完",
+              "也可能提前停下"
+            ]
+          },
+          {
+            "id": "minutes",
+            "at": 24.65,
+            "caption": "那换成一般过去时，就一定能知道他跑了多远吗？听这一句。",
+            "lines": [
+              "训练记录"
+            ]
+          },
+          {
+            "id": "time",
+            "at": 30.386,
+            "caption": "",
+            "lines": [
+              "Leo ran for half an hour."
+            ]
+          },
+          {
+            "id": "howFar",
+            "at": 33.034,
+            "caption": "利奥跑了半个小时。我们知道跑了多久，却还是不知道跑了多远。能不能判断结果，得看整句话究竟交代了什么。",
+            "lines": [
+              "Leo ran for half an hour."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "分清目标和已知结果",
+            "review": 0.75,
+            "openAt": 8.756,
+            "at": 12.174,
+            "resume": 13.424
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.756,
+          13.574,
+          24.65,
+          30.386,
+          33.034
+        ]
+      },
+      {
+        "file": "/grammar/fourth/D02/chapter-3.mp3",
+        "seconds": 51.571,
+        "cues": [
+          {
+            "id": "letter",
+            "at": 0.75,
+            "caption": "换到另一个场景。你进门时，安娜在写一封信。晚饭前，她把信写好了。",
+            "lines": [
+              "进门 · 正在写信",
+              "晚饭前 · 写好了"
+            ]
+          },
+          {
+            "id": "moment",
+            "at": 8.736,
+            "caption": "有人问，你进门的时候，安娜在干什么？先自己说一说。",
+            "lines": [
+              "Anna · write a letter"
+            ]
+          },
+          {
+            "id": "writing",
+            "at": 17.914,
+            "caption": "",
+            "lines": [
+              "Anna was writing a letter when I came in."
+            ]
+          },
+          {
+            "id": "translate",
+            "at": 21.196,
+            "caption": "我进门的时候，安娜正在写信。后来信写完了，刚才这句话依然成立。",
+            "lines": [
+              "Anna was writing a letter when I came in."
+            ]
+          },
+          {
+            "id": "finished",
+            "at": 28.032,
+            "caption": "现在要给晚间记录补一句。哪句明确说她写成了一封信？",
+            "lines": [
+              "Anna was writing a letter.",
+              "Anna wrote a letter."
+            ]
+          },
+          {
+            "id": "letterDone",
+            "at": 35.826,
+            "caption": "",
+            "lines": [
+              "Anna wrote a letter."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 38.037,
+            "caption": "安娜写了一封信。问当时的画面，可以从过程里讲。要交代做成了什么，把事情和结果说完整。看到进行时，别替故事补上结局。",
+            "lines": [
+              "Anna was writing a letter when I came in.",
+              "Anna wrote a letter."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "为晚间记录挑一句话",
+            "review": 0.75,
+            "openAt": 28.032,
+            "at": 34.426,
+            "resume": 35.676
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.736,
+          17.914,
+          21.196,
+          28.032,
+          35.826,
+          38.037
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fourth/D02/explain-1.mp3",
+        "seconds": 12.982,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.494
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/D02/explain-2.mp3",
+        "seconds": 12.886,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.198
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/D02/explain-3.mp3",
+        "seconds": 10.754,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.778
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/D02/explain-4.mp3",
+        "seconds": 12.022,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      }
+    ]
+  },
+  "T06": {
+    "phases": [
+      "当场决定与原有打算",
+      "be going to 与主语",
+      "说出预测与依据",
+      "用将来的说法回应朋友"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "朋友还拿着两件外套。你说，我来拿。空格里的动词，用哪种形式？",
+        "sentence": "I’ll ___ them.",
+        "pieces": [
+          "carried",
+          "carry",
+          "carrying"
+        ],
+        "answer": "carry",
+        "hint": "展开 I’ll，刚才跟在 will 后面的动词是什么形式？",
+        "gloss": "carry　拿、提　·　them　它们"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "现在，你们两人一起处理。换成我们打算给酒店打电话，补哪个词？",
+        "sentence": "We ___ going to call the hotel.",
+        "pieces": [
+          "is",
+          "will",
+          "are"
+        ],
+        "answer": "are",
+        "hint": "主语是 we。想想说我们正在等车时，跟在 we 后面的词。",
+        "wordHints": {
+          "will": "这里已经有 going to 了。先给它配上合适的 be 动词。"
+        }
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "哪一次，你是在根据眼前的迹象作预测？",
+        "sentence": "Ben is going to leave.\n本亲口告诉你，他准备走了\n你看见本穿好外套，拎起包",
+        "pieces": [
+          "第一种",
+          "第二种"
+        ],
+        "answer": "第二种",
+        "hint": "哪一次，本没有亲口说出他的打算？",
+        "wordHints": {
+          "第一种": "他已经直接告诉你了。哪一次需要从他的动作来推断？"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fourth/T06/chapter-1.mp3",
+        "seconds": 87.153,
+        "cues": [
+          {
+            "id": "station",
+            "at": 1.35,
+            "caption": "周末要出发去旅行。朋友拎着一个大包走过来。听，她在说什么？",
+            "lines": [
+              "出发前"
+            ]
+          },
+          {
+            "id": "case",
+            "at": 7.388,
+            "caption": "",
+            "lines": [
+              "This bag is heavy."
+            ]
+          },
+          {
+            "id": "weight",
+            "at": 9.652,
+            "caption": "这个包好重啊。你一听，马上伸手帮忙。用英语可以这么回应。",
+            "lines": [
+              "This bag is heavy."
+            ]
+          },
+          {
+            "id": "help",
+            "at": 16.16,
+            "caption": "",
+            "lines": [
+              "I’ll help you."
+            ]
+          },
+          {
+            "id": "offer",
+            "at": 18.096,
+            "caption": "我来帮你。刚听到她的话，你就做了决定。把开头的缩写展开。看这个词，我们常用它来表达刚作出的决定。",
+            "lines": [
+              "I’ll help you.",
+              "I will help you."
+            ]
+          },
+          {
+            "id": "root",
+            "at": 29.112,
+            "caption": "看它后面。表示帮忙的动词，用原形。换一个人，前面这个词也不用变。",
+            "lines": [
+              "I will help you.",
+              "Sam will help you."
+            ]
+          },
+          {
+            "id": "carry",
+            "at": 38.016,
+            "caption": "朋友还拿着两件外套。你说，我来拿。空格里的动词，用哪种形式？",
+            "lines": [
+              "I’ll ___ them."
+            ]
+          },
+          {
+            "id": "carryLine",
+            "at": 45.954,
+            "caption": "",
+            "lines": [
+              "I’ll carry them."
+            ]
+          },
+          {
+            "id": "carryZh",
+            "at": 48.112,
+            "caption": "我来拿吧。回答的时候，刚刚作出的决定，就能这样说。",
+            "lines": [
+              "I’ll carry them."
+            ]
+          },
+          {
+            "id": "earlier",
+            "at": 54.728,
+            "caption": "换个时间。早在昨天，你就想好了今晚要收行李。听听你会怎么说。",
+            "lines": [
+              "昨天已想好",
+              "今晚收行李"
+            ]
+          },
+          {
+            "id": "pack",
+            "at": 62.422,
+            "caption": "",
+            "lines": [
+              "I’m going to pack tonight."
+            ]
+          },
+          {
+            "id": "plan",
+            "at": 65.213,
+            "caption": "我打算今晚收行李。先有了打算，现在把它告诉朋友。看前面这一组，后面接的也是动词原形。",
+            "lines": [
+              "I’m going to pack tonight."
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 74.767,
+            "caption": "上面是刚听完就决定帮忙。下面是把早就有的打算说出来。都是说接下来做的事，差别在说话时你想表达什么。",
+            "lines": [
+              "I’ll help you.",
+              "I’m going to pack tonight."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "补出当场的回应",
+            "review": 29.112,
+            "openAt": 38.016,
+            "at": 44.554,
+            "resume": 45.804
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          7.388,
+          9.652,
+          16.16,
+          18.096,
+          29.112,
+          38.016,
+          45.954,
+          48.112,
+          54.728,
+          62.422,
+          65.213,
+          74.767
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T06/chapter-2.mp3",
+        "seconds": 50.338,
+        "cues": [
+          {
+            "id": "hotel",
+            "at": 0.75,
+            "caption": "还有件事没办。你打算给酒店打个电话。",
+            "lines": [
+              "给酒店打电话"
+            ]
+          },
+          {
+            "id": "call",
+            "at": 4.204,
+            "caption": "",
+            "lines": [
+              "I’m going to call the hotel."
+            ]
+          },
+          {
+            "id": "form",
+            "at": 6.852,
+            "caption": "我打算给酒店打电话。先展开开头。前面帮忙的这个词要跟主语搭配，后面的打算和动作可以先放着不动。",
+            "lines": [
+              "I’m going to call the hotel.",
+              "I am going to call the hotel."
+            ]
+          },
+          {
+            "id": "we",
+            "at": 17.2,
+            "caption": "现在，你们两人一起处理。换成我们打算给酒店打电话，补哪个词？",
+            "lines": [
+              "We ___ going to call the hotel."
+            ]
+          },
+          {
+            "id": "ours",
+            "at": 24.826,
+            "caption": "",
+            "lines": [
+              "We are going to call the hotel."
+            ]
+          },
+          {
+            "id": "switch",
+            "at": 28.362,
+            "caption": "我们打算给酒店打电话。对照一下，跟着人变的只有前面这部分。后面说打电话，依然用原形。",
+            "lines": [
+              "I am going to call the hotel.",
+              "We are going to call the hotel."
+            ]
+          },
+          {
+            "id": "she",
+            "at": 39.08,
+            "caption": "换成一个人名，再听一句。",
+            "lines": [
+              "Mia"
+            ]
+          },
+          {
+            "id": "mia",
+            "at": 41.834,
+            "caption": "",
+            "lines": [
+              "Mia is going to call the hotel."
+            ]
+          },
+          {
+            "id": "miaZh",
+            "at": 44.722,
+            "caption": "米娅打算给酒店打电话。先找到是谁，再把开头配好。",
+            "lines": [
+              "Mia is going to call the hotel."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "从我换成我们",
+            "review": 6.852,
+            "openAt": 17.2,
+            "at": 23.426,
+            "resume": 24.676
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          4.204,
+          6.852,
+          17.2,
+          24.826,
+          28.362,
+          39.08,
+          41.834,
+          44.722
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T06/chapter-3.mp3",
+        "seconds": 76.108,
+        "cues": [
+          {
+            "id": "weather",
+            "at": 0.75,
+            "caption": "出门要不要带伞？你想了想，说出自己的判断。",
+            "lines": [
+              "带伞吗？"
+            ]
+          },
+          {
+            "id": "feel",
+            "at": 5.548,
+            "caption": "",
+            "lines": [
+              "I think it’ll rain."
+            ]
+          },
+          {
+            "id": "think",
+            "at": 7.764,
+            "caption": "我想会下雨。这里说的是预测。把中间的缩写展开，后面表示下雨的词，也用原形。",
+            "lines": [
+              "I think it’ll rain.",
+              "I think it will rain."
+            ]
+          },
+          {
+            "id": "look",
+            "at": 17.062,
+            "caption": "现在，抬头看一眼。大片乌云正往这边来。",
+            "lines": [
+              "看看天"
+            ]
+          },
+          {
+            "id": "cloud",
+            "at": 22.078,
+            "caption": "",
+            "lines": [
+              "It’s going to rain."
+            ]
+          },
+          {
+            "id": "sign",
+            "at": 24.325,
+            "caption": "要下雨了。你看到了眼前的迹象，才这么预测。这里虽然用了刚才说打算的那组词，可天气并没有在做计划。",
+            "lines": [
+              "It’s going to rain."
+            ]
+          },
+          {
+            "id": "both",
+            "at": 34.719,
+            "caption": "这两种说法都能预测天气。光看用了哪一组词，还不能确定说话人的依据。",
+            "lines": [
+              "I think it’ll rain.",
+              "It’s going to rain."
+            ]
+          },
+          {
+            "id": "change",
+            "at": 43.413,
+            "caption": "现在听听本要走了这句话。换两个情境，英文可以完全一样。",
+            "lines": [
+              "本要走了"
+            ]
+          },
+          {
+            "id": "leave",
+            "at": 49.321,
+            "caption": "",
+            "lines": [
+              "Ben is going to leave."
+            ]
+          },
+          {
+            "id": "told",
+            "at": 52.048,
+            "caption": "第一种，本亲口告诉你，他准备走了。",
+            "lines": [
+              "Ben is going to leave.",
+              "本亲口告诉你，他准备走了"
+            ]
+          },
+          {
+            "id": "seen",
+            "at": 56.232,
+            "caption": "第二种，他什么都没说。你看见他穿好外套，拎起包。",
+            "lines": [
+              "Ben is going to leave.",
+              "本亲口告诉你，他准备走了",
+              "你看见本穿好外套，拎起包"
+            ]
+          },
+          {
+            "id": "basis",
+            "at": 61.68,
+            "caption": "哪一次，你是在根据眼前的迹象作预测？",
+            "lines": [
+              "Ben is going to leave.",
+              "本亲口告诉你，他准备走了",
+              "你看见本穿好外套，拎起包"
+            ]
+          },
+          {
+            "id": "reason",
+            "at": 67.074,
+            "caption": "看到他穿外套、拎包，你推测他要走了。要是他亲口告诉你，你转述的就是他的打算。",
+            "lines": [
+              "Ben is going to leave.",
+              "本亲口告诉你，他准备走了",
+              "你看见本穿好外套，拎起包"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "分清打算和预测",
+            "review": 43.413,
+            "openAt": 61.68,
+            "at": 65.674,
+            "resume": 66.924
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.548,
+          7.764,
+          17.062,
+          22.078,
+          24.325,
+          34.719,
+          43.413,
+          49.321,
+          52.048,
+          56.232,
+          61.68,
+          67.074
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T06/chapter-4.mp3",
+        "seconds": 45.121,
+        "cues": [
+          {
+            "id": "ask",
+            "at": 0.75,
+            "caption": "出发前，朋友说手里的东西太多了。你临时决定帮她开门。试着接一句。",
+            "lines": [
+              "I · open the door"
+            ]
+          },
+          {
+            "id": "door",
+            "at": 11.688,
+            "caption": "",
+            "lines": [
+              "I’ll open the door."
+            ]
+          },
+          {
+            "id": "arrange",
+            "at": 13.773,
+            "caption": "我来开门。换个意思。你早就打算今晚买车票了。用刚才说打算的那组词，告诉她。",
+            "lines": [
+              "I · buy the tickets tonight"
+            ]
+          },
+          {
+            "id": "buy",
+            "at": 26.861,
+            "caption": "",
+            "lines": [
+              "I’m going to buy the tickets tonight."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 29.605,
+            "caption": "我打算今晚买票。开口时，先想是在当场回应，还是已经有了打算。再检查后面的动作，两种说法都接原形。说预测时，再听听说话人给了什么依据。",
+            "lines": [
+              "I’ll open the door.",
+              "I’m going to buy the tickets tonight."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          11.688,
+          13.773,
+          26.861,
+          29.605
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fourth/T06/explain-1.mp3",
+        "seconds": 12.413,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 1.965
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T06/explain-2.mp3",
+        "seconds": 12.673,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.777
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T06/explain-3.mp3",
+        "seconds": 11.062,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T06/explain-4.mp3",
+        "seconds": 14.456,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.32
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T06/explain-5.mp3",
+        "seconds": 12.598,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/T06/explain-6.mp3",
+        "seconds": 14.928,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.624
+          }
+        ]
+      }
+    ]
+  },
+  "D06": {
+    "phases": [
+      "班次表与个人约定",
+      "已有打算和当场回应",
+      "同一行程的不同说法"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "假如只收到这一条，能确定火车几点发车吗？",
+        "sentence": "We’re meeting at eight.",
+        "pieces": [
+          "能确定",
+          "还不能确定"
+        ],
+        "answer": "还不能确定",
+        "hint": "这条消息里，八点要做什么？",
+        "wordHints": {
+          "能确定": "八点是你们见面的时间。只凭这件事，能知道火车什么时候开吗？"
+        }
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "如果你们已经约好了，第一句就一定说错了吗？",
+        "sentence": "I’m going to meet Sam tomorrow.\nI’m meeting Sam tomorrow.",
+        "pieces": [
+          "一定说错了",
+          "第一句也可以"
+        ],
+        "answer": "第一句也可以",
+        "hint": "有了具体安排，还能不能告诉别人你打算做什么？"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fourth/D06/chapter-1.mp3",
+        "seconds": 64.951,
+        "cues": [
+          {
+            "id": "note",
+            "at": 1.35,
+            "caption": "周六要去旅行，朋友发来两条消息。一个时间是八点，另一个是九点。去晚了，可就麻烦了。",
+            "lines": [
+              "周六 · 出发"
+            ]
+          },
+          {
+            "id": "ticket",
+            "at": 9.758,
+            "caption": "先听车站公布的时间。",
+            "lines": [
+              "周六 · 列车时刻表"
+            ]
+          },
+          {
+            "id": "train",
+            "at": 12.126,
+            "caption": "",
+            "lines": [
+              "The train leaves at nine."
+            ]
+          },
+          {
+            "id": "fixed",
+            "at": 14.702,
+            "caption": "火车九点发车。看动词，用的是一般现在时。因为你在读一张定好的时刻表，哪怕说的是还没到的周六，也能这样写。",
+            "lines": [
+              "The train leaves at nine."
+            ]
+          },
+          {
+            "id": "chat",
+            "at": 26.768,
+            "caption": "你和朋友订好了碰头的时间。再听这一条。",
+            "lines": [
+              "The train leaves at nine."
+            ]
+          },
+          {
+            "id": "meet",
+            "at": 30.564,
+            "caption": "",
+            "lines": [
+              "The train leaves at nine.",
+              "We’re meeting at eight."
+            ]
+          },
+          {
+            "id": "date",
+            "at": 32.647,
+            "caption": "我们八点见面。还是说周六。这里用了现在进行时，把已经约好的见面安排说出来。",
+            "lines": [
+              "The train leaves at nine.",
+              "We’re meeting at eight."
+            ]
+          },
+          {
+            "id": "when",
+            "at": 41.295,
+            "caption": "假如只收到这一条，能确定火车几点发车吗？",
+            "lines": [
+              "We’re meeting at eight."
+            ]
+          },
+          {
+            "id": "proof",
+            "at": 46.761,
+            "caption": "这条只约了见面的时间。想知道几点发车，还得看车站那条消息。",
+            "lines": [
+              "We’re meeting at eight."
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 53.535,
+            "caption": "八点碰头，九点发车。上面说公开的班次，下面说个人的约定。看动词的同时，也要读出这两条消息共同的日期。",
+            "lines": [
+              "The train leaves at nine.",
+              "We’re meeting at eight."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "核对发车时间",
+            "review": 26.768,
+            "openAt": 41.295,
+            "at": 45.361,
+            "resume": 46.611
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.758,
+          12.126,
+          14.702,
+          26.768,
+          30.564,
+          32.647,
+          41.295,
+          46.761,
+          53.535
+        ]
+      },
+      {
+        "file": "/grammar/fourth/D06/chapter-2.mp3",
+        "seconds": 52.52,
+        "cues": [
+          {
+            "id": "town",
+            "at": 0.75,
+            "caption": "到了那座城市，想先去哪里？你早就想去博物馆，不过还没订票。",
+            "lines": [
+              "周六 · 到站以后"
+            ]
+          },
+          {
+            "id": "plan",
+            "at": 6.654,
+            "caption": "",
+            "lines": [
+              "I’m going to visit the museum."
+            ]
+          },
+          {
+            "id": "intend",
+            "at": 9.501,
+            "caption": "我打算去博物馆。这句话让人知道你的打算。至于订没订票，单靠这句话还听不出来。",
+            "lines": [
+              "I’m going to visit the museum."
+            ]
+          },
+          {
+            "id": "map",
+            "at": 18.205,
+            "caption": "这时，朋友想起一件事。",
+            "lines": [
+              "旅行前的对话"
+            ]
+          },
+          {
+            "id": "need",
+            "at": 21.251,
+            "caption": "",
+            "lines": [
+              "We need a map."
+            ]
+          },
+          {
+            "id": "turn",
+            "at": 23.278,
+            "caption": "我们得带张地图。你这才想起家里有一张，马上答应，自己来带。试着接一句。",
+            "lines": [
+              "We need a map.",
+              "bring · 带来"
+            ]
+          },
+          {
+            "id": "offer",
+            "at": 33.976,
+            "caption": "",
+            "lines": [
+              "We need a map.",
+              "I’ll bring one."
+            ]
+          },
+          {
+            "id": "respond",
+            "at": 35.996,
+            "caption": "我来带一张。最后这个词，指的就是一张地图。前面的缩写，帮你当场把事情揽下来。",
+            "lines": [
+              "We need a map.",
+              "I’ll bring one."
+            ]
+          },
+          {
+            "id": "past",
+            "at": 44.992,
+            "caption": "带地图，是听到朋友的话才决定的。去博物馆，却是出门前就有的打算。",
+            "lines": [
+              "I’m going to visit the museum.",
+              "We need a map. — I’ll bring one."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          6.654,
+          9.501,
+          18.205,
+          21.251,
+          23.278,
+          33.976,
+          35.996,
+          44.992
+        ]
+      },
+      {
+        "file": "/grammar/fourth/D06/chapter-3.mp3",
+        "seconds": 55.058,
+        "cues": [
+          {
+            "id": "sam",
+            "at": 0.75,
+            "caption": "再看一件事。你明天要见山姆。先听两种说法。",
+            "lines": [
+              "明天见山姆"
+            ]
+          },
+          {
+            "id": "one",
+            "at": 5.996,
+            "caption": "",
+            "lines": [
+              "I’m going to meet Sam tomorrow."
+            ]
+          },
+          {
+            "id": "zh",
+            "at": 8.98,
+            "caption": "我打算明天见山姆。",
+            "lines": [
+              "I’m going to meet Sam tomorrow."
+            ]
+          },
+          {
+            "id": "two",
+            "at": 11.146,
+            "caption": "",
+            "lines": [
+              "I’m going to meet Sam tomorrow.",
+              "I’m meeting Sam tomorrow."
+            ]
+          },
+          {
+            "id": "emphasis",
+            "at": 13.722,
+            "caption": "我和山姆明天见面。第二句通常让人感觉，这件事已经安排好了。第一句更侧重说自己的打算。",
+            "lines": [
+              "I’m going to meet Sam tomorrow.",
+              "I’m meeting Sam tomorrow."
+            ]
+          },
+          {
+            "id": "can",
+            "at": 23.446,
+            "caption": "如果你们已经约好了，第一句就一定说错了吗？",
+            "lines": [
+              "I’m going to meet Sam tomorrow.",
+              "I’m meeting Sam tomorrow."
+            ]
+          },
+          {
+            "id": "fine",
+            "at": 28.84,
+            "caption": "第一句也可以。已经约好的人，也能讲自己的打算。你想突出约好的时间和地点，才会更愿意用第二种说法。",
+            "lines": [
+              "I’m going to meet Sam tomorrow.",
+              "I’m meeting Sam tomorrow."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 38.884,
+            "caption": "读一条将来的消息，先把时间找准，再看它在交代什么。班次，约定，打算，还是刚刚作的决定。知道对方为什么这样说，比只盯着明天这个词更有用。",
+            "lines": [
+              "The train leaves at nine.",
+              "We’re meeting at eight.",
+              "I’m going to visit the museum.",
+              "We need a map. — I’ll bring one."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "判断能否推断已约好",
+            "review": 13.722,
+            "openAt": 23.446,
+            "at": 27.44,
+            "resume": 28.69
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.996,
+          8.98,
+          11.146,
+          13.722,
+          23.446,
+          28.84,
+          38.884
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fourth/D06/explain-1.mp3",
+        "seconds": 12.334,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/D06/explain-2.mp3",
+        "seconds": 12.886,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/D06/explain-3.mp3",
+        "seconds": 10.636,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.108
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourth/D06/explain-4.mp3",
+        "seconds": 13.222,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.566
+          }
+        ]
+      }
+    ]
+  }
+}

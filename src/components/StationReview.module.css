@@ -1,0 +1,42 @@
+.intro {margin:clamp(14px,4vh,38px) auto 22px}
+.intro h2 {font-size:clamp(21px,2vw,27px);font-weight:650;letter-spacing:-.02em}
+.intro p,.task p,.hint,.meaning {font:400 14px/1.75 var(--font-ui);color:var(--quiet);margin-top:7px}
+.listen,.gloss {display:inline-flex;align-items:center;gap:6px;min-height:32px;font-size:13px;color:var(--green)}
+.gloss+.gloss {margin-inline-start:20px}
+.original {overflow:hidden;font:clamp(18px,1.6vw,22px)/1.55 var(--font-reading);color:var(--quiet)}
+.original p {margin:0}
+.original p:first-child {padding-top:8px}
+.original p:last-child {padding-bottom:6px}
+.gloss[aria-expanded=true] svg {transform:rotate(90deg)}
+.task {margin-top:24px;text-align:center}
+.task h3 {outline:none;font:550 17px/1.65 var(--font-ui)}
+.task p {margin-bottom:20px}
+.task button[lang=zh] {font:500 15px/1.45 var(--font-ui)}
+.task button[data-tried=true]:hover {border-color:#c4915c;box-shadow:var(--shadow-sm)}
+.hint {min-height:24px;color:#945421}
+.hint[data-correct=true] {color:var(--green)}
+.hint svg {display:inline;vertical-align:-2px;margin-right:5px}
+.hint+button {margin-top:5px;color:var(--green)}
+@media(prefers-reduced-motion:no-preference) {
+  .gloss svg {transition:transform .25s}
+  .listen,.gloss {transition:color .2s}
+}
+
+.tick {display:inline;vertical-align:-3px;margin-right:6px;color:var(--green)}
+.task button[lang=zh][data-tried=true] {border-color:#c4915c;color:#86501d}
+@media(max-width:560px){
+  .task button[lang=zh] {width:100%}
+}
+
+.sample {display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin:10px auto}
+.sample span[lang=en] {font:clamp(21px,2.1vw,29px)/1.5 var(--font-reading)}
+
+.relay {display:flex;align-items:center;justify-content:center;gap:14px;margin:-5px auto 14px;
+  font:500 14px/1.5 var(--font-ui);color:var(--quiet)}
+.relay b {color:var(--green);font-weight:600}
+.relay i {width:clamp(28px,5vw,72px);height:1px;background:currentColor;position:relative;opacity:.72}
+.relay i::after {content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;
+  border:1px solid currentColor;border-width:1px 1px 0 0;transform:rotate(45deg)}
+.translation {margin:14px 0;font:450 15px/1.75 var(--font-ui);color:var(--ink-secondary)}
+.translation summary {cursor:pointer;color:var(--green);font-weight:550}
+.translation[open] summary {margin-bottom:6px}

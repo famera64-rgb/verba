@@ -1,0 +1,6 @@
+.group [data-to] [lang=zh],.first [lang=zh] {margin-left:-.25em}
+.group [data-from] [lang=zh],.last [lang=zh] {margin-left:.25em}
+@media(max-width:760px){
+  .first [lang=zh],.group [data-to] [lang=zh] {margin-left:-.55em}
+  .last [lang=zh],.group [data-from] [lang=zh] {margin-left:.55em}
+}

@@ -1,0 +1,102 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verba · 对话动效</title><link rel="icon" href="FAV">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#141c19;font:15px Arial,"Microsoft YaHei",sans-serif;background:#fff}body,button,input,textarea{font-family:Arial,"Microsoft YaHei",sans-serif}button{font-size:14px;color:inherit;border:0;background:none;padding:9px 15px;border-radius:24px;cursor:pointer;transition:background .2s}button:disabled{opacity:.5;cursor:default}button:hover{background:#f0f6f3}button:focus-visible{outline:2px solid #069b63}button[aria-pressed=true]{background:#103b2d;color:white}header,nav,footer,.actions,.prompts,.brand,.tools{display:flex;align-items:center}header,footer{justify-content:space-between;padding:0 4vw}header{height:76px;border-bottom:1px solid #edf0ee}header svg{width:112px;height:auto}nav{gap:4px;border-radius:30px;padding:4px;background:#f5f7f6}#again{width:112px;color:#336454}main{display:grid;place-items:center;min-height:calc(100svh - 142px);padding:24px 0}section{width:min(700px,90vw);text-align:center;padding-bottom:5vh}h1{font-size:clamp(25px,3vw,32px);letter-spacing:-1px;margin:8px 0 31px}#mark{position:relative;padding:0;width:208px;height:144px;background:radial-gradient(ellipse closest-side,#e3fbf0,transparent);display:block;margin:auto;cursor:pointer}#mark svg{width:100%;height:100%;overflow:visible}form{border:1px solid #dce3df;border-radius:24px;box-shadow:0 4px 20px #173c290a,0 2px 6px #173c2906;padding:18px 17px 13px 21px;text-align:left}form:focus-within{border-color:#65bb91;box-shadow:0 0 0 3px #45c78913}textarea{width:100%;resize:none;border:none;outline:none;font-size:16px;line-height:1.6;color:#121b17;height:52px;background:transparent}textarea::placeholder{color:#858e89}.actions{justify-content:space-between;gap:10px}.actions small,footer{color:#6a7972;font-size:12px}.send{background:#00e065;width:39px;height:39px;display:grid;place-items:center;padding:0;color:#05391f}.send:hover{background:#00cc5c}.send:disabled{background:#eff2f0;color:#97a09a;cursor:default}.prompts{gap:10px;justify-content:center;flex-wrap:wrap;margin:19px auto}.prompts button{border:1px solid #e4eae6;display:flex;gap:8px;align-items:center;font-size:13px}.prompts svg{stroke:#247d58;width:17px;height:17px}.enter{animation:show .45s both}.prompts.enter{animation-delay:.14s}@keyframes show{from{opacity:0;transform:translateY(7px)}}footer{height:66px;border-top:1px solid #edf0ee;gap:12px}label{white-space:nowrap;display:flex;align-items:center;gap:4px}input{accent-color:#07553b}.user{width:fit-content;max-width:86%;margin:0 0 48px auto;background:#f3f6f4;white-space:pre-wrap;overflow-wrap:anywhere;padding:15px 20px;border-radius:20px 20px 5px;text-align:left;line-height:1.65}.answer{text-align:left;min-height:172px}.brand{gap:10px;height:26px}.brand svg{width:20px;height:21px;overflow:visible}.wait path:first-child{animation:soft 1.45s ease-in-out infinite alternate}.wait path:last-child{animation:soft 1.45s -.72s ease-in-out infinite alternate}@keyframes soft{0%{fill:#005739}100%{fill:#17d489}}.shimmer{background:linear-gradient(100deg,#65736c 28%,#009f65 50%,#65736c 72%);background-size:270%;background-clip:text;color:transparent;animation:scan 2.1s linear infinite}@keyframes scan{from{background-position:115%}to{background-position:-10%}}.copy{line-height:1.9;margin:14px 0}.copy p{margin:4px 0}.copy em{font:italic 21px Georgia;color:#046646}.tools{justify-content:center;gap:7px;flex-wrap:wrap}.tools button{border:1px solid #dee8e2}.tools .main{background:#073e2d;color:white}.speak{max-width:580px;margin:auto}.speak svg{display:block;width:100%}#line{font:italic 23px/1.5 Georgia;color:#28453b;min-height:76px;margin:12px auto 24px}#status{font-size:20px;letter-spacing:0;margin:0}.still *{animation:none!important;transition:none!important}.still .shimmer{color:#52665b}.still .wait path{fill:#08754d}.tag{font-size:12px;color:#546c62;margin:20px 0 0}.brand small{font-weight:400;color:#6a7972}
+@media(max-width:650px){header{height:112px;flex-wrap:wrap;padding:12px 5vw}nav{order:3;justify-content:center;width:100%;margin-top:12px}header svg{width:92px}button{padding:8px 12px}main{min-height:calc(100svh - 178px);padding:12px 0}section{padding-bottom:0}.prompts{max-width:320px}.tools{gap:5px}.tools button{font-size:13px;padding:8px 11px}#line{font-size:19px}footer{font-size:11px}#again{width:auto}}
+</style>
+<header>WORD<nav><button data-n="0">问答欢迎</button><button data-n="1">等待回复</button><button data-n="2">Live 口语</button></nav><button id="again">↻　重播</button></header>
+<main><section id="stage"></section></main><footer><span>离线演示 · 示例回复与模拟声纹，不上传输入内容，不使用麦克风。</span><label><input type="checkbox" id="reduce">减少动态效果</label></footer>
+<script>ENGINE
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+const examples=[
+['词汇辨析','affect 和 effect 有什么区别？','想说“影响某件事”，通常用动词 affect。想说“产生的影响”，通常用名词 effect。','How does sleep affect your mood?','M4 18 L9 5 L14 18 M6 14 H12 M16 9 H21 V18 Q16 21 16 16 Q16 13 21 13'],
+['语法解析','为什么 I wish I knew 用的是过去式？','这里的过去式表示愿望和现在的事实有距离。说话人现在并不知道答案。','I wish I knew the answer.','M4 7V4H20V7 M12 4V20 M8 20H16'],
+['写作润色','帮我把 I think this is good 改得更具体。','可以直接点出你认可的优点，比如这个方案能给大家省时间。','This plan saves everyone time.','M4 16L16 4Q18 2 20 4Q22 6 20 8L8 20L3 21Z M14 6L18 10'],
+['中英翻译','“我还在斟酌怎么说”怎么翻译更自然？','口语里可以用 how to put it 表示“该怎么措辞”。','I’m still thinking about how to put it.','M2 6H15M8 3V6M4 10Q7 15 12 16M12 7Q11 13 3 17M12 21L17 9L22 21M14 17H20']]
+let practice=null;const media=matchMedia('(prefers-reduced-motion: reduce)'),reduce=$('#reduce'),stage=$('#stage')
+reduce.checked=media.matches
+let mode=0,raf,t=0,last=0,hit=-9,ptr=null,draft='',tasks=[],live=-1,blend=0,prev=null,asleep=false
+const after=(ms,fn)=>tasks.push(setTimeout(fn,ms))
+function reset(){
+ tasks.forEach(clearTimeout);tasks=[];cancelAnimationFrame(raf);t=last=0;ptr=null;hit=-9;asleep=false
+ document.getAnimations().forEach(a=>a.cancel())
+}
+function tick(ms){
+ if(document.hidden||mode===1)return
+ const rest=reduce.checked||mode===0&&draft.length>0
+ if(!rest)raf=requestAnimationFrame(tick)
+ if(last&&ms-last<15&&!rest)return
+ t+=last?Math.min(ms-last,64)/1000:0;last=ms
+ if(mode===0){
+ if(ptr){ptr.a=Math.max(0,1-(t-ptr.t)*1.4);if(!ptr.a)ptr=null}
+ const idle=!rest&&!ptr&&t-hit>1.3&&t>2.7
+ if(idle&&asleep)return
+ asleep=idle
+ const clock=rest?4:Math.min(t*1.18,3.5)
+ let s=frame(clock,t-hit,ptr,rest)
+ if(!rest&&t<1.05)for(let i=0;i<6;i++){
+ const p=Math.max(0,Math.min(1,(t-.04*i)/.8)),q=1-(1-p)**2,dir=i%2?1:-1
+ const x=48+dir*((1-q)*(68+i*3)+q*(19+i*2)),y=86-q*(48+i*3)-18*Math.sin(p*Math.PI)
+ s+='<text x="'+x+'" y="'+y+'" font-family="Georgia" font-size="'+(10-5*q)+'" fill="#007953" opacity="'+(.67*Math.sin(p*Math.PI))+'">'+['ə','a','V','æ','e','r'][i]+'</text>'
+ }
+ $('#art').innerHTML=s
+ }else{
+ const k=live===-1?pick(t):live,u=Math.min(1,(t-blend)/.45),a=u*u*(3-2*u)
+ const ws=weights(t,live).map((x,i)=>prev?prev[i]*(1-a)+x*a:x)
+ $('#sound').innerHTML=paint(t,ws,rest)
+ if($('#status').textContent!==titles[k]){
+ $('#status').textContent=titles[k]
+ $('#line').textContent=[practice?'“'+practice+'”':'“I’m trying to find the right words.”','','“'+(practice?'Let’s try it together. '+practice:'Take your time. What happened next?')+'”',''][k]
+ $('#interrupt').textContent=k===2?'打断，换我说':'听示例回答'
+ }
+ }
+}
+function start(){cancelAnimationFrame(raf);last=0;asleep=false;tick(performance.now())}
+function show(n,question){
+ const before=mode===0&&question?$('#art')?.getBoundingClientRect():null
+ reset();mode=n;$('#again').disabled=false
+ all('[data-n]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n))
+ if(n===0){
+ stage.innerHTML='<button id="mark" aria-label="触发光波"><svg id="art" viewBox="-42 -12 180 124" aria-hidden="true"></svg></button><h1 class="enter">今天想学点什么？</h1><form class="enter"><textarea rows="2" placeholder="输入问题，或粘贴一段英文…" aria-label="英语问题"></textarea><div class="actions"><small>Enter 发送　·　Shift + Enter 换行</small><button class="send" aria-label="发送" disabled><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M12 20V4M5 11L12 4L19 11"/></svg></button></div></form><div class="prompts enter"></div>'
+ const input=$('textarea');$('#again').disabled=!!draft
+ examples.forEach(([name,q,,,d])=>{let b=document.createElement('button');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'+name;b.onclick=()=>{input.value=q;input.oninput();input.focus()};$('.prompts').append(b)})
+ input.value=draft;$('.send').disabled=!draft.trim()
+ input.oninput=()=>{draft=input.value;$('#again').disabled=!!draft;$('.send').disabled=!draft.trim();t=3;hit=-9;ptr=null;start()}
+ input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(draft.trim())$('form').requestSubmit()}}
+ $('form').onsubmit=e=>{e.preventDefault();if(draft.trim())show(1,draft.trim())}
+ $('#mark').onpointermove=e=>{const r=$('#art').getBoundingClientRect();ptr={x:180*(e.clientX-r.left)/r.width-42,y:124*(e.clientY-r.top)/r.height-12,t,a:1}}
+ $('#mark').onclick=()=>{if(!draft&&!reduce.checked){t=Math.max(1.3,t);hit=t}}
+ }else if(n===1){
+ const q=question||draft.trim()||examples[0][1],example=examples.find(d=>d[1]===q)
+ stage.innerHTML='<div class="user enter"></div><div class="answer"><div class="brand"><svg viewBox="0 0 96 100" fill="#08754d">'+shape.split(" Z M").map((d,i)=>'<path d="'+(i?'M'+d:d+'Z')+'"/>').join('')+'</svg><span role="status"></span></div><div class="copy" aria-live="polite"></div></div><div class="tools"><button id="back">返回提问</button><button id="next" class="main">查看示例回答</button></div>'
+ $('.user').textContent=q
+ const mark=$('.brand svg'),status=$('[role=status]')
+ if(before&&!reduce.checked){
+ const r=mark.getBoundingClientRect(),dx=before.left+before.width/2-r.left-r.width/2,dy=before.top+before.height/2-r.top-r.height/2
+ mark.animate([{transform:'translate('+dx+'px,'+dy+'px) scale(5.5)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.23,.8,.25,1)'})
+ }
+ function answer(){
+ tasks.forEach(clearTimeout);tasks=[]
+ $('.brand').classList.remove('wait');status.className='';status.innerHTML='<b>Verba</b>　<small>示例回复</small>'
+ $('.copy').innerHTML=example?'<p class="enter">'+example[2]+'</p><p class="enter" style="animation-delay:.13s"><em>'+example[3]+'</em></p>':'<p>当前是离线动效预览，没有调用 AI。选择欢迎页的快捷问题可以体验示例回答。</p>'
+ $('#next').textContent=example?'用口语练习':'试试快捷问题'
+ $('#next').onclick=()=>{practice=example?.[3]||null;draft='';show(example?2:0)}
+ }
+ after(180,()=>{$('.brand').classList.add('wait');status.textContent='正在构思回答…';status.className='shimmer'})
+ $('#back').onclick=()=>show(0);$('#next').onclick=answer
+ if(question)after(2650,answer)
+ }else{
+ live=-1;prev=null;blend=0
+ stage.innerHTML='<div class="speak"><svg id="sound" viewBox="0 0 440 226"></svg></div><h1 id="status"></h1><div id="line"></div><div class="tools">'+['自动','聆听','思考','回答','停顿'].map((s,i)=>'<button data-live="'+(i-1)+'">'+s+'</button>').join('')+'</div><button id="interrupt" class="tag"></button>'
+ function select(k){prev=weights(t,live);blend=t;live=k;all('[data-live]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.live===k));start()}
+ all('[data-live]').forEach(b=>b.onclick=()=>select(+b.dataset.live));$('#interrupt').onclick=()=>select((live<0?pick(t):live)===2?0:2)
+ select(-1)
+ }
+ start()
+}
+$('#again').onclick=()=>{show(mode)}
+all('[data-n]').forEach(b=>b.onclick=()=>show(+b.dataset.n))
+function still(){document.body.classList.toggle('still',reduce.checked);start()}
+media.onchange=()=>{reduce.checked=media.matches;still()};reduce.onchange=still
+document.addEventListener('visibilitychange',start)
+show(0);still()
+</script></html>

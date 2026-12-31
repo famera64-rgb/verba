@@ -1,6 +1,6 @@
 .page{max-width:1060px;margin:auto;padding-bottom:48px;--ink:#145f40;--quiet:#627069;--rule:1px solid var(--border-default)}
-.page header,.intro,.layout,.lead,.point,.chapter>button,.lesson,.preview,.search,.layout nav button,.point small,.long span:last-child,.preview button{display:flex;align-items:center;gap:12px}
-.page header,.preview,.lead{justify-content:space-between}
+.page header,.intro,.layout,.lead,.point,.chapter>button,.lesson,.search,.layout nav button,.point small,.long span:last-child{display:flex;align-items:center;gap:12px}
+.page header,.lead{justify-content:space-between}
 .page h1:focus,.directory:focus{outline:none}
 .page button:focus-visible{outline:3px solid var(--accent-ring);outline-offset:-3px}
 .intro,.list{background:var(--bg-surface);border:var(--rule);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);overflow:hidden}
@@ -17,10 +17,10 @@
 .entries{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:22px}
 .entries button+button{color:var(--ink);font-size:14px;padding-inline:10px}
 .long{width:31%;min-width:243px;text-align:left;border-left:var(--rule);background:linear-gradient(110deg,#fafcfb,#f1f8f3)}
-.long span:last-child,.preview button{color:var(--ink);font-weight:600;gap:7px;font-size:14px}
+.long span:last-child{color:var(--ink);font-weight:600;gap:7px;font-size:14px}
 .long span:last-child{margin-top:28px}
-.long:hover{background-color:#edf9f2}
-.preview{padding:18px 24px 0;color:var(--quiet);font-size:14px;flex-wrap:wrap}
+.long:enabled:hover{background-color:#edf9f2}
+.long:enabled:is(:hover,:focus-visible) span:last-child svg{transform:translateX(3px)}
 .paper{font:clamp(20px,1.75vw,26px)/1.5 var(--font-reading);letter-spacing:-.01em;text-align:center;margin:0 auto}
 .paper span,.paper em{position:relative;isolation:isolate;color:var(--ink)}
 .paper span{border-bottom:1.5px solid #2e9960}
@@ -42,6 +42,7 @@
 .list{flex:1;min-width:0}
 .chapter+.chapter,.entry+.entry,.lesson+.chapter{border-top:var(--rule)}
 .point,.lesson,.chapter>button{width:100%;text-align:left;min-height:58px;padding:12px 24px;font-size:16px;font-weight:600}
+.elective{display:inline-block;vertical-align:1px;margin-left:8px;padding:1px 6px;border-radius:5px;background:#edf2ef;color:#53685e;font-size:12px;line-height:1.5;white-space:nowrap}
 .point{min-height:46px;font-size:14px;font-weight:500}
 .chapter .entry{margin-left:30px}
 .point small,.chapter small,.lesson small{margin-left:auto;font-size:12px;color:var(--quiet);font-weight:450;white-space:nowrap;gap:3px}
@@ -55,7 +56,7 @@
 .expand{display:grid;grid-template-rows:0fr;opacity:0}
 .expand>div{overflow:hidden;min-height:0}
 .expand[aria-hidden=false]{grid-template-rows:1fr;opacity:1}
-.list [aria-expanded=true]>svg,.long[aria-expanded=true] span:last-child svg{transform:rotate(180deg)}
+.list [aria-expanded=true]>svg{transform:rotate(180deg)}
 @media(max-width:1020px){.paper{display:none}.layout nav{width:185px}.layout{gap:14px}}
 @media(max-width:1080px){.lead progress{display:none}}
 @media(max-width:760px){

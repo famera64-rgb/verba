@@ -1,0 +1,22 @@
+.bags,.double,.week,.rate {display:flex;align-items:flex-end;justify-content:center;gap:1.2em}
+.bags svg {height:min(11vh,81px)}
+.small svg {height:min(8.3vh,62px)}
+.bags [data-keep=false] {opacity:.25}
+.key,.hook {color:var(--muted);font:550 var(--cue)/1.5 var(--font-ui)}
+.hook {position:absolute;align-self:center;color:inherit;font-size:1.2em;translate:0 1.4em}
+.order,.double,.rate {font:var(--size)/1.45 var(--font-reading);text-align:center}
+.cut {display:inline-block;max-width:1.1em}
+.cut[data-delete=true] {text-decoration:line-through;text-decoration-color:var(--green)}
+.ending {display:inline-block;color:var(--green)}
+.week {gap:clamp(14px,2vw,30px);margin-bottom:1.15em}
+.week>div {display:grid;gap:.35em;justify-items:center;color:var(--muted)}
+.week>div:nth-child(n+1):not(:nth-child(3)) svg {color:var(--green)}
+.week svg {height:1.85em;width:1.85em}
+.rate {gap:.95em;font-size:calc(var(--size)*.86);flex-wrap:wrap}
+@media(prefers-reduced-motion:no-preference) {
+  .bags [data-keep] {transition:opacity .39s}
+  .hook,.bags,.week,.rate {animation:enter .43s ease-out both}
+  @keyframes enter {from{opacity:0;transform:translateY(4px)}}
+}
+
+.name {display:block;margin-top:.4em;font-size:.88em;color:var(--muted);text-align:center}

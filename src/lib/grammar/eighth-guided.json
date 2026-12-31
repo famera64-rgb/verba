@@ -1,0 +1,3110 @@
+{
+  "S06": {
+    "phases": [
+      "月份、日期和时刻",
+      "一天中的时段和特定的一天",
+      "持续时长和截止时刻",
+      "从动作判断时间关系"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "下次活动在星期六。你会怎么通知朋友？",
+        "sentence": "The next meeting is ___ Saturday.",
+        "pieces": [
+          "at",
+          "on",
+          "in"
+        ],
+        "answer": "on",
+        "hint": "星期六表示具体的一天。回想圈出十二号的时候。",
+        "gloss": "next 下一次的"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "你五点半发完名单，马上就离开了。这样做，符合哪条要求？",
+        "keepLines": true,
+        "sentence": "Please send the list by six.\nPlease stay here until six.\n17:30　发完名单后离开",
+        "pieces": [
+          "只符合第一条",
+          "只符合第二条",
+          "两条都符合"
+        ],
+        "answer": "只符合第一条",
+        "hint": "哪件事可以提前办完？哪件事要一直做下去？",
+        "gloss": "send the list 发出名单 · stay here 留在这里",
+        "wordHints": {
+          "只符合第二条": "五点半名单已经发出。再看看，离开时到六点了吗？",
+          "两条都符合": "名单已经发出。再看第二条，五点半离开，最后半小时还在岗吗？"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/eighth/S06/chapter-1.mp3",
+        "seconds": 63.43,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "英语社团要办一场读书会。先听第一条消息，你能在日历上圈到哪一步？",
+            "lines": [
+              "读书会　·　时间待定"
+            ]
+          },
+          {
+            "id": "month",
+            "at": 8.656,
+            "caption": "",
+            "lines": [
+              "The meeting is in May."
+            ]
+          },
+          {
+            "id": "monthZh",
+            "at": 10.92,
+            "caption": "活动在五月。只知道月份，还不能圈出哪一天。年份、月份这类时间范围常用这个介词。",
+            "lines": [
+              "The meeting is *in* May."
+            ]
+          },
+          {
+            "id": "day",
+            "at": 22.068,
+            "caption": "",
+            "lines": [
+              "It’s on May twelfth."
+            ]
+          },
+          {
+            "id": "dayZh",
+            "at": 24.332,
+            "caption": "五月十二日。现在能在日历上圈出具体的一天了。说星期几或某一天的日期，通常这样说。",
+            "lines": [
+              "It’s *on* May twelfth."
+            ]
+          },
+          {
+            "id": "hour",
+            "at": 33.16,
+            "caption": "",
+            "lines": [
+              "It starts at ten."
+            ]
+          },
+          {
+            "id": "hourZh",
+            "at": 35.736,
+            "caption": "十点开始。说到钟面上的具体时刻，就换用这个介词。",
+            "lines": [
+              "It starts *at* ten."
+            ]
+          },
+          {
+            "id": "line",
+            "at": 42.074,
+            "caption": "把三条消息放在一起。月份给出范围，日期选出一天，钟点落在一天里面。",
+            "lines": [
+              "in May　·　on May twelfth　·　at ten"
+            ]
+          },
+          {
+            "id": "daypick",
+            "at": 50.63,
+            "caption": "下次活动在星期六。你会怎么通知朋友？",
+            "lines": [
+              "The next meeting is ___ Saturday."
+            ]
+          },
+          {
+            "id": "sat",
+            "at": 55.616,
+            "caption": "",
+            "lines": [
+              "The next meeting is on Saturday."
+            ]
+          },
+          {
+            "id": "satZh",
+            "at": 57.952,
+            "caption": "下次活动在星期六。那如果再具体到星期六上午呢？",
+            "lines": [
+              "The next meeting is *on Saturday*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "记下新的日期",
+            "review": 22.068,
+            "openAt": 50.63,
+            "at": 54.216,
+            "resume": 55.466
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.656,
+          10.92,
+          22.068,
+          24.332,
+          33.16,
+          35.736,
+          42.074,
+          50.63,
+          55.616,
+          57.952
+        ]
+      },
+      {
+        "file": "/grammar/eighth/S06/chapter-2.mp3",
+        "seconds": 42.568,
+        "cues": [
+          {
+            "id": "morning",
+            "at": 0.75,
+            "caption": "",
+            "lines": [
+              "I usually read in the morning."
+            ]
+          },
+          {
+            "id": "ordinary",
+            "at": 3.326,
+            "caption": "我平时早上看书。泛指上午、下午或傍晚，常用这种说法。",
+            "lines": [
+              "I usually read *in the morning*."
+            ]
+          },
+          {
+            "id": "special",
+            "at": 9.972,
+            "caption": "",
+            "lines": [
+              "I usually read in the morning.",
+              "We’ll meet on Saturday morning."
+            ]
+          },
+          {
+            "id": "specialZh",
+            "at": 12.716,
+            "caption": "我们星期六上午见。还是上午，这次说的是特定一天的上午，就跟说那一天一样。",
+            "lines": [
+              "I usually read in the morning.",
+              "We’ll meet *on Saturday morning*."
+            ]
+          },
+          {
+            "id": "night",
+            "at": 21.702,
+            "caption": "也别硬按范围的大小来套。泛指夜间有常用的固定说法。",
+            "lines": [
+              "at night"
+            ]
+          },
+          {
+            "id": "n",
+            "at": 27.56,
+            "caption": "",
+            "lines": [
+              "I work at night."
+            ]
+          },
+          {
+            "id": "nZh",
+            "at": 29.416,
+            "caption": "我上夜班。还有些时间说法自己就够了，比如明天、下周。",
+            "lines": [
+              "I work *at night*."
+            ]
+          },
+          {
+            "id": "next",
+            "at": 35.844,
+            "caption": "",
+            "lines": [
+              "See you next week!"
+            ]
+          },
+          {
+            "id": "nextZh",
+            "at": 38.012,
+            "caption": "下周见。前面不用再加时间介词。",
+            "lines": [
+              "See you *next week*!"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          3.326,
+          9.972,
+          12.716,
+          21.702,
+          27.56,
+          29.416,
+          35.844,
+          38.012
+        ]
+      },
+      {
+        "file": "/grammar/eighth/S06/chapter-3.mp3",
+        "seconds": 69.816,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "社团的报名处下午四点开，六点关。听听两小时和六点分别怎么说。",
+            "lines": [
+              "报名处　16:00 — 18:00"
+            ]
+          },
+          {
+            "id": "for",
+            "at": 8.174,
+            "caption": "",
+            "lines": [
+              "It’s open for two hours."
+            ]
+          },
+          {
+            "id": "forZh",
+            "at": 10.75,
+            "caption": "开放两小时。从四点到六点，量的是这一整段有多长。",
+            "lines": [
+              "It’s open *for two hours*."
+            ]
+          },
+          {
+            "id": "until",
+            "at": 18.084,
+            "caption": "",
+            "lines": [
+              "It’s open until six."
+            ]
+          },
+          {
+            "id": "untilZh",
+            "at": 20.492,
+            "caption": "一直开放到六点。开放的状态持续下去，说的是它到什么时候结束。",
+            "lines": [
+              "It’s open *until six*."
+            ]
+          },
+          {
+            "id": "by",
+            "at": 28.316,
+            "caption": "",
+            "lines": [
+              "Please sign up by six."
+            ]
+          },
+          {
+            "id": "byZh",
+            "at": 30.724,
+            "caption": "请最迟六点报好名。报名是要办完的一件事，提前办完也符合要求。",
+            "lines": [
+              "Please sign up *by six*."
+            ]
+          },
+          {
+            "id": "shift",
+            "at": 38.77,
+            "caption": "现在换你在报名处值班。负责人给你留了两句话。",
+            "lines": [
+              "报名处　·　值班留言"
+            ]
+          },
+          {
+            "id": "send",
+            "at": 43.564,
+            "caption": "",
+            "lines": [
+              "Please send the list by six."
+            ]
+          },
+          {
+            "id": "stay",
+            "at": 46.138,
+            "caption": "",
+            "lines": [
+              "Please send the list by six.",
+              "Please stay here until six."
+            ]
+          },
+          {
+            "id": "deadline",
+            "at": 49.236,
+            "caption": "你五点半发完名单，马上就离开了。这样做，符合哪条要求？",
+            "lines": [
+              "Please send the list by six.",
+              "Please stay here until six.",
+              "17:30　发完名单后离开"
+            ]
+          },
+          {
+            "id": "sent",
+            "at": 57.27,
+            "caption": "第一条，最迟六点发出名单。五点半就发了，来得及。",
+            "lines": [
+              "Please send the list *by six*.",
+              "Please stay here until six."
+            ]
+          },
+          {
+            "id": "done",
+            "at": 62.908,
+            "caption": "第二条，请一直留到六点。你五点半就走了，还差半个小时。",
+            "lines": [
+              "Please send the list by six.",
+              "Please stay here *until six*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "核对两条值班要求",
+            "review": 18.084,
+            "openAt": 49.236,
+            "at": 55.87,
+            "resume": 57.12
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.174,
+          10.75,
+          18.084,
+          20.492,
+          28.316,
+          30.724,
+          38.77,
+          43.564,
+          46.138,
+          49.236,
+          57.27,
+          62.908
+        ]
+      },
+      {
+        "file": "/grammar/eighth/S06/chapter-4.mp3",
+        "seconds": 28.658,
+        "cues": [
+          {
+            "id": "hold",
+            "at": 0.75,
+            "caption": "换成借书。图书馆开到八点，你得最迟八点把书还回去。先想两个空各填什么。",
+            "lines": [
+              "The library is open ___ eight.",
+              "Please return the book ___ eight."
+            ]
+          },
+          {
+            "id": "open",
+            "at": 12.464,
+            "caption": "",
+            "lines": [
+              "The library is open until eight.",
+              "Please return the book ___ eight."
+            ]
+          },
+          {
+            "id": "return",
+            "at": 15.592,
+            "caption": "",
+            "lines": [
+              "The library is open until eight.",
+              "Please return the book by eight."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 18.32,
+            "caption": "图书馆一直开到八点。还书最晚是八点。判断时要看，是状态一直持续，还是事情要办完。",
+            "lines": [
+              "The library is open *until* eight.",
+              "Please return the book by eight."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          12.464,
+          15.592,
+          18.32
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/eighth/S06/explain-1.mp3",
+        "seconds": 11.552,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          },
+          {
+            "at": 4.704
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighth/S06/explain-2.mp3",
+        "seconds": 8.278,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighth/S06/explain-3.mp3",
+        "seconds": 7.462,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighth/S06/explain-4.mp3",
+        "seconds": 8.11,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighth/S06/explain-5.mp3",
+        "seconds": 8.422,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighth/S06/explain-6.mp3",
+        "seconds": 7.87,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      }
+    ]
+  },
+  "S07": {
+    "phases": [
+      "位置与观察角度",
+      "目的地和进入",
+      "横过和穿行",
+      "在路线里辨认关系"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "朋友只发来这句话。能确定他已经进了车站吗？",
+        "sentence": "I’m at the station.",
+        "pieces": [
+          "一定在站外",
+          "一定在站内",
+          "还不能确定"
+        ],
+        "answer": "还不能确定",
+        "hint": "车站在这里只是见面的地点。能读出在里面还是外面吗？",
+        "gloss": "station 车站"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "请客人走进房间。哪个词能明确说出从外到内？",
+        "sentence": "Please walk ___ the room.",
+        "pieces": [
+          "into",
+          "to",
+          "at"
+        ],
+        "answer": "into",
+        "hint": "找一个明确说出跨过门口这一步的词。",
+        "gloss": "room 房间",
+        "wordHints": {
+          "to": "只指定目的地，没把跨过门口的过程说出来。"
+        }
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "换个地方。哪条路线符合这句指令？",
+        "sentence": "Walk through the building.",
+        "pieces": [
+          "甲",
+          "乙",
+          "丙"
+        ],
+        "answer": "乙",
+        "hint": "从一边进入建筑内部，再从另一边出来。哪条线经过了里面？",
+        "gloss": "building 建筑物"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/eighth/S07/chapter-1.mp3",
+        "seconds": 51.388,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "书还没还，朋友发来一条消息。听听这句话能不能确定她已经进了图书馆。",
+            "lines": [
+              "在图书馆碰面"
+            ]
+          },
+          {
+            "id": "at",
+            "at": 8.784,
+            "caption": "",
+            "lines": [
+              "I’m at the library."
+            ]
+          },
+          {
+            "id": "atZh",
+            "at": 11.12,
+            "caption": "我到图书馆这儿了。把图书馆当作一个地点，可能在门口，也可能已经在里面。",
+            "lines": [
+              "I’m *at* the library."
+            ]
+          },
+          {
+            "id": "in",
+            "at": 18.998,
+            "caption": "",
+            "lines": [
+              "I’m in the library."
+            ]
+          },
+          {
+            "id": "inZh",
+            "at": 21.406,
+            "caption": "我在图书馆里面。这回说得更具体，位置落在建筑的内部。",
+            "lines": [
+              "I’m *in* the library."
+            ]
+          },
+          {
+            "id": "on",
+            "at": 27.974,
+            "caption": "",
+            "lines": [
+              "Your book is on the table."
+            ]
+          },
+          {
+            "id": "onZh",
+            "at": 30.31,
+            "caption": "你的书在桌上。说物品接触着一个表面，常用这个词。墙上的画也是这样。",
+            "lines": [
+              "Your book is *on* the table."
+            ]
+          },
+          {
+            "id": "find",
+            "at": 39.878,
+            "caption": "朋友只发来这句话。能确定他已经进了车站吗？",
+            "lines": [
+              "I’m at the station."
+            ]
+          },
+          {
+            "id": "correct",
+            "at": 45.752,
+            "caption": "我们只知道他在车站那儿。想让他进站，还得再说一个动作。",
+            "lines": [
+              "I’m *at* the station."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "按消息找人",
+            "review": 8.784,
+            "openAt": 39.878,
+            "at": 44.352,
+            "resume": 45.602
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.784,
+          11.12,
+          18.998,
+          21.406,
+          27.974,
+          30.31,
+          39.878,
+          45.752
+        ]
+      },
+      {
+        "file": "/grammar/eighth/S07/chapter-2.mp3",
+        "seconds": 42.324,
+        "cues": [
+          {
+            "id": "to",
+            "at": 0.75,
+            "caption": "",
+            "lines": [
+              "Walk to the library."
+            ]
+          },
+          {
+            "id": "toZh",
+            "at": 3.014,
+            "caption": "走到图书馆。这里指明目的地，没有交代进不进去。",
+            "lines": [
+              "Walk *to* the library."
+            ]
+          },
+          {
+            "id": "into",
+            "at": 9.27,
+            "caption": "",
+            "lines": [
+              "Walk into the library."
+            ]
+          },
+          {
+            "id": "intoZh",
+            "at": 11.774,
+            "caption": "走进图书馆。留意门口那条边界，从外到内的变化也说出来了。",
+            "lines": [
+              "Walk *into* the library."
+            ]
+          },
+          {
+            "id": "inside",
+            "at": 18.618,
+            "caption": "",
+            "lines": [
+              "Now you’re in the library."
+            ]
+          },
+          {
+            "id": "insideZh",
+            "at": 21.194,
+            "caption": "你现在在图书馆里。一个说走进去，一个说人在哪里。",
+            "lines": [
+              "walk into the library",
+              "be in the library"
+            ]
+          },
+          {
+            "id": "room",
+            "at": 27.8,
+            "caption": "请客人走进房间。哪个词能明确说出从外到内？",
+            "lines": [
+              "Please walk ___ the room."
+            ]
+          },
+          {
+            "id": "roomEn",
+            "at": 33.818,
+            "caption": "",
+            "lines": [
+              "Please walk into the room."
+            ]
+          },
+          {
+            "id": "roomZh",
+            "at": 36.466,
+            "caption": "请走进房间。这句话把进门的动作说清楚了。",
+            "lines": [
+              "Please walk *into* the room."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "从门外到门里",
+            "review": 9.27,
+            "openAt": 27.8,
+            "at": 32.418,
+            "resume": 33.668
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          3.014,
+          9.27,
+          11.774,
+          18.618,
+          21.194,
+          27.8,
+          33.818,
+          36.466
+        ]
+      },
+      {
+        "file": "/grammar/eighth/S07/chapter-3.mp3",
+        "seconds": 46.97,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "来图书馆的路上要过马路，再穿过一条隧道。留意两段路有什么不同。",
+            "lines": [
+              "到图书馆的路"
+            ]
+          },
+          {
+            "id": "across",
+            "at": 8.618,
+            "caption": "",
+            "lines": [
+              "Walk across the road."
+            ]
+          },
+          {
+            "id": "acrossZh",
+            "at": 10.954,
+            "caption": "横过马路。把路看作一个平面，从一侧走到另一侧。",
+            "lines": [
+              "Walk *across* the road."
+            ]
+          },
+          {
+            "id": "through",
+            "at": 17.262,
+            "caption": "",
+            "lines": [
+              "Then walk through the tunnel."
+            ]
+          },
+          {
+            "id": "throughZh",
+            "at": 19.358,
+            "caption": "再从隧道里穿过去。路径经过内部，一头进去，另一头出来。",
+            "lines": [
+              "Then walk *through* the tunnel."
+            ]
+          },
+          {
+            "id": "edge",
+            "at": 26.372,
+            "caption": "公园两种说法都可能。可以强调从这头到那头，也可以强调沿着里面的小路穿行。",
+            "lines": [
+              "across the park",
+              "through the park"
+            ]
+          },
+          {
+            "id": "route",
+            "at": 35.008,
+            "caption": "换个地方。哪条路线符合这句指令？",
+            "lines": [
+              "Walk through the building."
+            ]
+          },
+          {
+            "id": "trace",
+            "at": 39.826,
+            "caption": "这条路穿过了大楼。只到门口，或者沿外墙绕过去，都和指令不同。",
+            "lines": [
+              "Walk *through* the building."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "按指令选路线",
+            "review": 17.262,
+            "openAt": 35.008,
+            "at": 38.426,
+            "resume": 39.676
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.618,
+          10.954,
+          17.262,
+          19.358,
+          26.372,
+          35.008,
+          39.826
+        ]
+      },
+      {
+        "file": "/grammar/eighth/S07/chapter-4.mp3",
+        "seconds": 24.216,
+        "cues": [
+          {
+            "id": "hold",
+            "at": 0.75,
+            "caption": "最后给新同学指路。先横过广场，再走进大厅。想想两段路该怎么说。",
+            "lines": [
+              "Walk ___ the square.",
+              "Then go ___ the hall."
+            ]
+          },
+          {
+            "id": "square",
+            "at": 10.584,
+            "caption": "",
+            "lines": [
+              "Walk across the square.",
+              "Then go ___ the hall."
+            ]
+          },
+          {
+            "id": "hall",
+            "at": 12.92,
+            "caption": "",
+            "lines": [
+              "Walk across the square.",
+              "Then go into the hall."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 15.388,
+            "caption": "先横过广场。再从外面进入大厅。看路径经过哪里，也看终点有没有跨进里面。",
+            "lines": [
+              "Walk across the square.",
+              "Then go into the hall."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          10.584,
+          12.92,
+          15.388
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/eighth/S07/explain-1.mp3",
+        "seconds": 8.998,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighth/S07/explain-2.mp3",
+        "seconds": 6.502,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.198
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighth/S07/explain-3.mp3",
+        "seconds": 8.422,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighth/S07/explain-4.mp3",
+        "seconds": 6.406,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.198
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighth/S07/explain-5.mp3",
+        "seconds": 11.168,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.126
+          },
+          {
+            "at": 4.224
+          }
+        ]
+      }
+    ]
+  },
+  "S08": {
+    "phases": [
+      "动作所用的工具",
+      "方式和交通工具",
+      "作品的作者和动作的执行者",
+      "根据前后文判断意思"
+    ],
+    "checks": {
+      "1": {
+        "kind": "word",
+        "prompt": "哪样东西帮她把纸剪开？只点表示工具的名词。",
+        "sentence": "She cut the paper with scissors.",
+        "answer": "scissors",
+        "hint": "纸是被剪的东西。动手剪的时候，手里拿着什么？",
+        "gloss": "cut 剪 · paper 纸 · scissors 剪刀"
+      },
+      "2": {
+        "kind": "word",
+        "prompt": "展板上有一张照片。说明里写了两个人名，点出按下快门的那个人。",
+        "sentence": "This photo of Mia was taken by Ben.",
+        "selection": {},
+        "answer": "@7",
+        "gloss": "photo 照片 · was taken 被拍下",
+        "hint": "照片里的人和拍照的人不一样。看看两个人名前分别用了哪个介词。",
+        "wordHints": {
+          "@3": "米娅是照片里的人。谁做了拍照这个动作？",
+          "@6": "这个词领出了拍照的人。再点出那个人的名字。"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/eighth/S08/chapter-1.mp3",
+        "seconds": 43.818,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "社团门口多了一张海报。你来帮忙介绍一下，先听是谁画的，用了什么。",
+            "lines": [
+              "社团海报"
+            ]
+          },
+          {
+            "id": "pen",
+            "at": 8.938,
+            "caption": "",
+            "lines": [
+              "Mia drew the poster with a pen."
+            ]
+          },
+          {
+            "id": "penZh",
+            "at": 11.922,
+            "caption": "这张海报是米娅用笔画的。笔是她拿在手里画画的工具。引出工具，常用这个介词。",
+            "lines": [
+              "Mia drew the poster *with a pen*."
+            ]
+          },
+          {
+            "id": "tape",
+            "at": 21.45,
+            "caption": "",
+            "lines": [
+              "We put it up with tape."
+            ]
+          },
+          {
+            "id": "tapeZh",
+            "at": 23.714,
+            "caption": "我们用胶带把它贴起来。除了工具，做事用的材料也可以这样引出来。",
+            "lines": [
+              "We put it up *with tape*."
+            ]
+          },
+          {
+            "id": "word",
+            "at": 30.458,
+            "caption": "哪样东西帮她把纸剪开？只点表示工具的名词。",
+            "lines": [
+              "She cut the paper with scissors."
+            ]
+          },
+          {
+            "id": "done",
+            "at": 36.332,
+            "caption": "她用剪刀剪纸。同一个动作里，纸是被剪的东西，剪刀是用来剪的。",
+            "lines": [
+              "She cut the paper with *scissors*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "找到工具",
+            "review": 8.938,
+            "openAt": 30.458,
+            "at": 34.932,
+            "resume": 36.182
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.938,
+          11.922,
+          21.45,
+          23.714,
+          30.458,
+          36.332
+        ]
+      },
+      {
+        "file": "/grammar/eighth/S08/chapter-2.mp3",
+        "seconds": 51.922,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "换个问题。朋友想要这张海报的照片。听听米娅打算怎么发给她。",
+            "lines": [
+              "一张照片"
+            ]
+          },
+          {
+            "id": "mail",
+            "at": 7.768,
+            "caption": "",
+            "lines": [
+              "I’ll send it by email."
+            ]
+          },
+          {
+            "id": "mailZh",
+            "at": 9.936,
+            "caption": "我会用电子邮件发给你。说采取哪种方式，常用这个介词。",
+            "lines": [
+              "I’ll send it *by email*."
+            ]
+          },
+          {
+            "id": "bus",
+            "at": 16.06,
+            "caption": "",
+            "lines": [
+              "We went there by bus."
+            ]
+          },
+          {
+            "id": "busZh",
+            "at": 18.324,
+            "caption": "我们坐公交去的。说交通方式时，这样的交通工具名前通常不加冠词。",
+            "lines": [
+              "We went there *by bus*."
+            ]
+          },
+          {
+            "id": "on",
+            "at": 25.52,
+            "caption": "",
+            "lines": [
+              "I left my phone on the bus."
+            ]
+          },
+          {
+            "id": "onZh",
+            "at": 28.264,
+            "caption": "我把手机落在公交车上了。这里说的是东西在哪辆车上，跟怎么去是两个问题。",
+            "lines": [
+              "I left my phone *on the bus*."
+            ]
+          },
+          {
+            "id": "edge",
+            "at": 36.228,
+            "caption": "步行有自己的固定说法。记的时候，把这两个词连起来。",
+            "lines": [
+              "on foot"
+            ]
+          },
+          {
+            "id": "foot",
+            "at": 41.842,
+            "caption": "",
+            "lines": [
+              "We went there on foot."
+            ]
+          },
+          {
+            "id": "footZh",
+            "at": 43.938,
+            "caption": "我们走着去的。交通方式也有例外，别把每一种都套进同一个结构。",
+            "lines": [
+              "We went there *on foot*."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          7.768,
+          9.936,
+          16.06,
+          18.324,
+          25.52,
+          28.264,
+          36.228,
+          41.842,
+          43.938
+        ]
+      },
+      {
+        "file": "/grammar/eighth/S08/chapter-3.mp3",
+        "seconds": 57.142,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "回到那张海报。署名栏里也有刚才表示方式的那个词。这次后面是一位同学。",
+            "lines": [
+              "A poster by Mia"
+            ]
+          },
+          {
+            "id": "name",
+            "at": 8.598,
+            "caption": "",
+            "lines": [
+              "Here’s a poster by Mia."
+            ]
+          },
+          {
+            "id": "nameZh",
+            "at": 11.174,
+            "caption": "这是米娅画的海报。跟在作品后面，署名告诉我们作者是谁。",
+            "lines": [
+              "Here’s a poster *by Mia*."
+            ]
+          },
+          {
+            "id": "both",
+            "at": 18.602,
+            "caption": "",
+            "lines": [
+              "It was drawn by Mia with a pen."
+            ]
+          },
+          {
+            "id": "bothZh",
+            "at": 21.586,
+            "caption": "这张海报是米娅用笔画的。句子先说海报。真正动手的人仍然是米娅。",
+            "lines": [
+              "It was drawn *by Mia* with a pen."
+            ]
+          },
+          {
+            "id": "tool",
+            "at": 29.374,
+            "caption": "做事的人和她使用的工具都能说出来。语法里，把动作的执行者叫作施事。",
+            "lines": [
+              "It was drawn by Mia *with a pen*."
+            ]
+          },
+          {
+            "id": "who",
+            "at": 37.132,
+            "caption": "展板上有一张照片。说明里写了两个人名，点出按下快门的那个人。",
+            "lines": [
+              "This photo of Mia was taken by Ben."
+            ]
+          },
+          {
+            "id": "caption",
+            "at": 44.686,
+            "caption": "",
+            "lines": [
+              "This photo of Mia was taken by Ben."
+            ]
+          },
+          {
+            "id": "photo",
+            "at": 48.024,
+            "caption": "这张米娅的照片，是本拍的。前一组告诉你照片里是谁，后一组才说出谁按了快门。",
+            "lines": [
+              "This photo of Mia was taken by Ben."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "分清拍照的人和照片里的人",
+            "review": 18.602,
+            "openAt": 37.132,
+            "at": 43.286,
+            "resume": 44.536
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.598,
+          11.174,
+          18.602,
+          21.586,
+          29.374,
+          37.132,
+          44.686,
+          48.024
+        ]
+      },
+      {
+        "file": "/grammar/eighth/S08/chapter-4.mp3",
+        "seconds": 23.498,
+        "cues": [
+          {
+            "id": "hold",
+            "at": 0.75,
+            "caption": "最后一个小挑战。同一个介词，前面换个动作，后面换个人。这里还表示工具吗？",
+            "lines": [
+              "I went to the show with Mia."
+            ]
+          },
+          {
+            "id": "friend",
+            "at": 11.708,
+            "caption": "",
+            "lines": [
+              "I went to the show with Mia."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 14.044,
+            "caption": "我和米娅一起去看了演出。这里说的是同伴。读到介词时，把动作和后面的对象一起看。",
+            "lines": [
+              "I went to the show *with Mia*."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          11.708,
+          14.044
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/eighth/S08/explain-1.mp3",
+        "seconds": 6.814,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighth/S08/explain-2.mp3",
+        "seconds": 12.152,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          },
+          {
+            "at": 4.728
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighth/S08/explain-3.mp3",
+        "seconds": 7.294,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.198
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighth/S08/explain-4.mp3",
+        "seconds": 10.246,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.398
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighth/S08/explain-5.mp3",
+        "seconds": 10.246,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.198
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighth/S08/explain-6.mp3",
+        "seconds": 6.838,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      }
+    ]
+  },
+  "S09": {
+    "phases": [
+      "把动词和介词一起记",
+      "同一个动词，不同的意思",
+      "形容词和名词后面的介词",
+      "先辨意思，再补对象"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "钥匙不见了，你正在找。怎么说？",
+        "sentence": "I’m looking ___ my keys.",
+        "pieces": [
+          "at",
+          "to",
+          "for"
+        ],
+        "answer": "for",
+        "hint": "想想地图已经在眼前，和还没找到，有什么不同。",
+        "gloss": "keys 钥匙",
+        "wordHints": {
+          "at": "这样表示你正在看钥匙，可钥匙还没有找到。"
+        }
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "这是做出改变的原因。请补上介词。",
+        "sentence": "This is the reason ___ the change.",
+        "pieces": [
+          "for",
+          "to",
+          "at"
+        ],
+        "answer": "for",
+        "hint": "先认出空格前的名词。想想刚才怎么问延误的原因。",
+        "wordHints": {
+          "to": "这个介词可以跟在 answer 后面。现在说的是原因。"
+        },
+        "gloss": "change 改变"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/eighth/S09/chapter-1.mp3",
+        "seconds": 55.866,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "同学还没来，你想说，我在等你。先听这句话，留意等和你之间多了什么。",
+            "lines": [
+              "我在等你。"
+            ]
+          },
+          {
+            "id": "wait",
+            "at": 9.538,
+            "caption": "",
+            "lines": [
+              "I’m waiting for you."
+            ]
+          },
+          {
+            "id": "waitZh",
+            "at": 11.634,
+            "caption": "我在等你。说等某个人或某样东西，英语里常把等和后面这个介词一起用。",
+            "lines": [
+              "I’m *waiting for* you."
+            ]
+          },
+          {
+            "id": "bus",
+            "at": 19.8,
+            "caption": "",
+            "lines": [
+              "I’m waiting for the bus."
+            ]
+          },
+          {
+            "id": "busZh",
+            "at": 22.376,
+            "caption": "我在等公交车。换掉等的对象，前面的这一组照样用。",
+            "lines": [
+              "I’m *waiting for* the bus."
+            ]
+          },
+          {
+            "id": "listen",
+            "at": 28.5,
+            "caption": "",
+            "lines": [
+              "Listen to this song."
+            ]
+          },
+          {
+            "id": "listenZh",
+            "at": 30.764,
+            "caption": "听听这首歌。中文接着说一首歌，英语里听某个内容时，这个动词后面要有连接。",
+            "lines": [
+              "*Listen to* this song."
+            ]
+          },
+          {
+            "id": "music",
+            "at": 39.098,
+            "caption": "歌放完了，该听老师讲了。留意刚才那两个词是怎么连着读的。",
+            "lines": [
+              "Listen to this song."
+            ]
+          },
+          {
+            "id": "teacher",
+            "at": 45.034,
+            "caption": "",
+            "lines": [
+              "Please listen to the teacher."
+            ]
+          },
+          {
+            "id": "teacherZh",
+            "at": 47.778,
+            "caption": "请听老师讲。把动词、介词和听的对象连起来练，下次就不用临时猜。",
+            "lines": [
+              "Please *listen to* the teacher."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          9.538,
+          11.634,
+          19.8,
+          22.376,
+          28.5,
+          30.764,
+          39.098,
+          45.034,
+          47.778
+        ]
+      },
+      {
+        "file": "/grammar/eighth/S09/chapter-2.mp3",
+        "seconds": 31.462,
+        "cues": [
+          {
+            "id": "at",
+            "at": 0.75,
+            "caption": "",
+            "lines": [
+              "Look at the map."
+            ]
+          },
+          {
+            "id": "atZh",
+            "at": 2.774,
+            "caption": "看看地图。地图就在手里，把目光放在它上面。",
+            "lines": [
+              "Look *at* the map."
+            ]
+          },
+          {
+            "id": "for",
+            "at": 8.67,
+            "caption": "",
+            "lines": [
+              "Look at the map.",
+              "Look for the map."
+            ]
+          },
+          {
+            "id": "forZh",
+            "at": 10.358,
+            "caption": "找找地图。这回地图还没找到。动词没变，介词一换，意思就变了。",
+            "lines": [
+              "Look at the map.",
+              "Look *for* the map."
+            ]
+          },
+          {
+            "id": "look",
+            "at": 18.284,
+            "caption": "钥匙不见了，你正在找。怎么说？",
+            "lines": [
+              "I’m looking ___ my keys."
+            ]
+          },
+          {
+            "id": "keys",
+            "at": 22.718,
+            "caption": "",
+            "lines": [
+              "I’m looking for my keys."
+            ]
+          },
+          {
+            "id": "keysZh",
+            "at": 25.294,
+            "caption": "我在找钥匙。记一个搭配的时候，也要记清它表达哪个意思。",
+            "lines": [
+              "I’m *looking for* my keys."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "按情境补搭配",
+            "review": 8.67,
+            "openAt": 18.284,
+            "at": 21.318,
+            "resume": 22.568
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          2.774,
+          8.67,
+          10.358,
+          18.284,
+          22.718,
+          25.294
+        ]
+      },
+      {
+        "file": "/grammar/eighth/S09/chapter-3.mp3",
+        "seconds": 72.166,
+        "cues": [
+          {
+            "id": "good",
+            "at": 0.75,
+            "caption": "",
+            "lines": [
+              "Leo is good at drawing."
+            ]
+          },
+          {
+            "id": "goodZh",
+            "at": 3.398,
+            "caption": "利奥擅长画画。说擅长，形容词和后面的介词要连起来记。",
+            "lines": [
+              "Leo is *good at* drawing."
+            ]
+          },
+          {
+            "id": "into",
+            "at": 9.944,
+            "caption": "",
+            "lines": [
+              "I’m interested in drawing."
+            ]
+          },
+          {
+            "id": "intoZh",
+            "at": 12.208,
+            "caption": "我对画画感兴趣。还记得上一章说自己的感受吗？同样是画画，两种搭配不一样。",
+            "lines": [
+              "Leo is good at drawing.",
+              "I’m *interested in* drawing."
+            ]
+          },
+          {
+            "id": "form",
+            "at": 20.852,
+            "caption": "介词后可以接名词。如果要说画画这件事，就给画这个动词加上屏幕上的三个字母。",
+            "lines": [
+              "good at art　·　good at draw*ing*",
+              "interested in music"
+            ]
+          },
+          {
+            "id": "drop",
+            "at": 29.378,
+            "caption": "拿跳舞来说。这个词结尾有一个不发音的字母，把它去掉，再接刚才的词尾。",
+            "lines": [
+              "dance　→　dancing"
+            ]
+          },
+          {
+            "id": "reason",
+            "at": 37.262,
+            "caption": "",
+            "lines": [
+              "What’s the reason for the delay?"
+            ]
+          },
+          {
+            "id": "reasonZh",
+            "at": 39.67,
+            "caption": "延误的原因是什么？说到某件事的原因，把原因和后面这个介词一起记。",
+            "lines": [
+              "What’s the *reason for* the delay?"
+            ]
+          },
+          {
+            "id": "answer",
+            "at": 47.454,
+            "caption": "",
+            "lines": [
+              "I know the answer to the question."
+            ]
+          },
+          {
+            "id": "answerZh",
+            "at": 50.198,
+            "caption": "我知道这个问题的答案。这次换成答案，后面接问题，搭配的介词也变了。",
+            "lines": [
+              "I know the *answer to* the question."
+            ]
+          },
+          {
+            "id": "reasonTry",
+            "at": 57.776,
+            "caption": "这是做出改变的原因。请补上介词。",
+            "lines": [
+              "This is the reason ___ the change."
+            ]
+          },
+          {
+            "id": "change",
+            "at": 62.354,
+            "caption": "",
+            "lines": [
+              "This is the reason for the change."
+            ]
+          },
+          {
+            "id": "changeZh",
+            "at": 65.002,
+            "caption": "这是改变的原因。把整个搭配带到下一句，会比孤立地背介词容易。",
+            "lines": [
+              "This is the *reason for* the change."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "提取完整搭配",
+            "review": 37.262,
+            "openAt": 57.776,
+            "at": 60.954,
+            "resume": 62.204
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          3.398,
+          9.944,
+          12.208,
+          20.852,
+          29.378,
+          37.262,
+          39.67,
+          47.454,
+          50.198,
+          57.776,
+          62.354,
+          65.002
+        ]
+      },
+      {
+        "file": "/grammar/eighth/S09/chapter-4.mp3",
+        "seconds": 26.622,
+        "cues": [
+          {
+            "id": "hold",
+            "at": 0.75,
+            "caption": "最后想一想。想说很擅长游泳，又想说对游泳感兴趣。同一项活动，分别怎么接？",
+            "lines": [
+              "She’s good ___ swimming.",
+              "She’s interested ___ swimming."
+            ]
+          },
+          {
+            "id": "swim",
+            "at": 12.668,
+            "caption": "",
+            "lines": [
+              "She’s good at swimming.",
+              "She’s interested ___ swimming."
+            ]
+          },
+          {
+            "id": "likes",
+            "at": 15.316,
+            "caption": "",
+            "lines": [
+              "She’s good at swimming.",
+              "She’s interested in swimming."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 18.044,
+            "caption": "她擅长游泳。她对游泳感兴趣。先想要说的意思，再连着前面的词一起找搭配。",
+            "lines": [
+              "She’s good at swimming.",
+              "She’s interested in swimming."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          12.668,
+          15.316,
+          18.044
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/eighth/S09/explain-1.mp3",
+        "seconds": 7.702,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighth/S09/explain-2.mp3",
+        "seconds": 12.848,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.054
+          },
+          {
+            "at": 3.672
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighth/S09/explain-3.mp3",
+        "seconds": 10.75,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.126
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighth/S09/explain-4.mp3",
+        "seconds": 8.59,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighth/S09/explain-5.mp3",
+        "seconds": 9.31,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      }
+    ]
+  },
+  "C07": {
+    "phases": [
+      "从中心名词往前分组",
+      "同一串词里的两种分组",
+      "确定信息与保留歧义"
+    ],
+    "checks": {
+      "1": {
+        "kind": "word",
+        "prompt": "看看这组词。哪一个名词是整组的中心？点一下。",
+        "sentence": "a new tennis court",
+        "answer": "court",
+        "hint": "拿掉新旧和运动种类，留下的是什么？",
+        "wordHints": {
+          "tennis": "网球说明运动的种类。再找说出场地的那个名词。",
+          "new": "这个词只说新旧。什么东西是新的？"
+        },
+        "gloss": "new 新的 · tennis 网球 · court 球场"
+      },
+      "2": {
+        "kind": "word",
+        "prompt": "工厂很大，玩具都能装进口袋。按这个背景，小和哪个词先组成一组？",
+        "sentence": "a small toy factory",
+        "answer": "toy",
+        "hint": "厂区很大。先想想它生产的东西有什么特点。",
+        "gloss": "toy 玩具 · factory 工厂",
+        "wordHints": {
+          "factory": "如果小的是工厂，厂区很大的背景就说不通了。"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/eighth/C07/chapter-1.mp3",
+        "seconds": 50.772,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "有时好几个词挤在名词前面。别急着从左往右翻译，先听这是个人，还是一辆车。",
+            "lines": [
+              "放学时间"
+            ]
+          },
+          {
+            "id": "bus",
+            "at": 10.054,
+            "caption": "",
+            "lines": [
+              "I met a school bus driver."
+            ]
+          },
+          {
+            "id": "busZh",
+            "at": 12.462,
+            "caption": "我遇到了一位校车司机。整组说的是司机，这就是中心名词。",
+            "lines": [
+              "I met a school bus *driver*."
+            ]
+          },
+          {
+            "id": "group",
+            "at": 19.47,
+            "caption": "开什么车呢？把前面这两个词放在一起，先读出校车，再跟司机连起来。",
+            "lines": [
+              "I met a *school bus* driver."
+            ]
+          },
+          {
+            "id": "red",
+            "at": 27.006,
+            "caption": "",
+            "lines": [
+              "I saw a red school bus."
+            ]
+          },
+          {
+            "id": "redZh",
+            "at": 29.174,
+            "caption": "我看到一辆红色校车。现在整组说的是车。先认出校车，再补上颜色。",
+            "lines": [
+              "I saw a red *school bus*."
+            ]
+          },
+          {
+            "id": "head",
+            "at": 36.788,
+            "caption": "看看这组词。哪一个名词是整组的中心？点一下。",
+            "lines": [
+              "a new tennis court"
+            ]
+          },
+          {
+            "id": "headZh",
+            "at": 43.046,
+            "caption": "一座新的网球场。前面是运动的种类，最后这个名词才说明它是一块场地。",
+            "lines": [
+              "a new tennis *court*"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "辨别整组说的事物",
+            "review": 19.47,
+            "openAt": 36.788,
+            "at": 41.646,
+            "resume": 42.896
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          10.054,
+          12.462,
+          19.47,
+          27.006,
+          29.174,
+          36.788,
+          43.046
+        ]
+      },
+      {
+        "file": "/grammar/eighth/C07/chapter-2.mp3",
+        "seconds": 61.504,
+        "cues": [
+          {
+            "id": "cars",
+            "at": 0.75,
+            "caption": "",
+            "lines": [
+              "It’s a small car factory."
+            ]
+          },
+          {
+            "id": "first",
+            "at": 3.638,
+            "caption": "假设你在参观工厂。厂区只占一小块地，可里面什么车型都做。这时小的是谁？",
+            "lines": [
+              "a small car factory"
+            ]
+          },
+          {
+            "id": "place",
+            "at": 14.662,
+            "caption": "是一家规模小的汽车工厂。先把汽车和工厂读成一组，小修饰这整组。",
+            "lines": [
+              "a small *car factory*"
+            ]
+          },
+          {
+            "id": "other",
+            "at": 22.438,
+            "caption": "现在换个情况。厂区非常大，专门生产小型汽车。还是刚才那几个词。",
+            "lines": [
+              "a small car factory"
+            ]
+          },
+          {
+            "id": "product",
+            "at": 30.562,
+            "caption": "这次小和汽车先合在一起，说的是一家生产小型汽车的工厂。",
+            "lines": [
+              "a *small car* factory"
+            ]
+          },
+          {
+            "id": "limit",
+            "at": 37.42,
+            "caption": "两次的中心都是工厂。只给这一组词，可能有比较自然的读法，却未必能排除另一种。",
+            "lines": [
+              "a small car factory"
+            ]
+          },
+          {
+            "id": "context",
+            "at": 45.974,
+            "caption": "工厂很大，玩具都能装进口袋。按这个背景，小和哪个词先组成一组？",
+            "lines": [
+              "a small toy factory"
+            ]
+          },
+          {
+            "id": "toy",
+            "at": 54.968,
+            "caption": "小型玩具先组成一组。整个短语仍然指一座工厂。",
+            "lines": [
+              "a *small toy* factory"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "用背景确定分组",
+            "review": 22.438,
+            "openAt": 45.974,
+            "at": 53.568,
+            "resume": 54.818
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          3.638,
+          14.662,
+          22.438,
+          30.562,
+          37.42,
+          45.974,
+          54.968
+        ]
+      },
+      {
+        "file": "/grammar/eighth/C07/chapter-3.mp3",
+        "seconds": 23.418,
+        "cues": [
+          {
+            "id": "hold",
+            "at": 0.75,
+            "caption": "换成一家卖旧家具的店。店昨天才开张，旧这个词更适合跟谁放在一起？",
+            "lines": [
+              "an old furniture shop"
+            ]
+          },
+          {
+            "id": "shop",
+            "at": 10.786,
+            "caption": "",
+            "lines": [
+              "It’s an old furniture shop."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 13.362,
+            "caption": "这里卖的是旧家具。先找到中心，再按意思把修饰词分组。上下文不够时，可以保留两种理解。",
+            "lines": [
+              "an *old furniture* shop"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          10.786,
+          13.362
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/eighth/C07/explain-1.mp3",
+        "seconds": 9.958,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighth/C07/explain-2.mp3",
+        "seconds": 8.518,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.294
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighth/C07/explain-3.mp3",
+        "seconds": 10.006,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighth/C07/explain-4.mp3",
+        "seconds": 10.102,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      }
+    ]
+  },
+  "C08": {
+    "phases": [
+      "放在名词后面的线索",
+      "确定修饰的范围",
+      "修饰名词还是交代动作",
+      "有两种读法时找线索"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "现在轮到你了。按这句话，选出要取的东西。",
+        "sentence": "Bring me the book on the chair.",
+        "pieces": [
+          "书桌上的书",
+          "椅子上的书",
+          "椅子上的文件夹"
+        ],
+        "answer": "椅子上的书",
+        "hint": "先找书，再用书后面的那几个词确定位置。",
+        "gloss": "bring me 给我拿来 · chair 椅子"
+      },
+      "2": {
+        "kind": "span",
+        "prompt": "从介词开始，点首尾两个词，圈出说明是哪位男孩的整段话。",
+        "sentence": "The boy in the blue shirt is Leo.",
+        "answer": "in the blue shirt",
+        "hint": "从表示穿着的介词开始，蓝色后面还要说是哪件衣服。",
+        "gloss": "shirt 衬衫 · Leo 利奥",
+        "rangeFeedback": "bounds"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "这句话里，最后的小短语在交代什么？",
+        "sentence": "The children played in the garden.",
+        "pieces": [
+          "哪一群孩子",
+          "在哪儿玩",
+          "什么时候玩"
+        ],
+        "answer": "在哪儿玩",
+        "hint": "先读出孩子们在玩，再问花园提供了什么信息。",
+        "gloss": "garden 花园 · play 玩"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/eighth/C08/chapter-1.mp3",
+        "seconds": 54.842,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "图书馆有两个一模一样的文件夹。朋友让你帮忙取一个，你得听到哪儿才知道拿哪个？",
+            "lines": [
+              "帮朋友取材料"
+            ]
+          },
+          {
+            "id": "both",
+            "at": 9.508,
+            "caption": "",
+            "lines": [
+              "I need the folder on the desk."
+            ]
+          },
+          {
+            "id": "which",
+            "at": 12.012,
+            "caption": "我要书桌上的文件夹。听到文件夹，还分不清。听到在书桌上，才知道是哪一个。",
+            "lines": [
+              "I need the folder *on the desk*."
+            ]
+          },
+          {
+            "id": "inside",
+            "at": 20.476,
+            "caption": "这几个词从介词开始，带上后面的名词，合成介词短语。",
+            "lines": [
+              "I need the folder *on the desk*.::介词短语"
+            ]
+          },
+          {
+            "id": "name",
+            "at": 26.902,
+            "caption": "它跟在名词后面，回过头限定文件夹。这就是后置修饰。",
+            "lines": [
+              "I need the *folder* on the desk."
+            ]
+          },
+          {
+            "id": "shelf",
+            "at": 33.758,
+            "caption": "",
+            "lines": [
+              "I need the folder on the shelf."
+            ]
+          },
+          {
+            "id": "shelfZh",
+            "at": 36.982,
+            "caption": "我要架子上的文件夹。只换最后的地点，你拿的东西就换了。",
+            "lines": [
+              "I need the folder *on the shelf*."
+            ]
+          },
+          {
+            "id": "pick",
+            "at": 43.748,
+            "caption": "现在轮到你了。按这句话，选出要取的东西。",
+            "lines": [
+              "Bring me the book on the chair."
+            ]
+          },
+          {
+            "id": "pickZh",
+            "at": 49.286,
+            "caption": "帮我拿椅子上的书。物品和后面的线索要一起对上。",
+            "lines": [
+              "Bring me *the book on the chair*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "根据描述取物品",
+            "review": 9.508,
+            "openAt": 43.748,
+            "at": 47.886,
+            "resume": 49.136
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.508,
+          12.012,
+          20.476,
+          26.902,
+          33.758,
+          36.982,
+          43.748,
+          49.286
+        ]
+      },
+      {
+        "file": "/grammar/eighth/C08/chapter-2.mp3",
+        "seconds": 38.356,
+        "cues": [
+          {
+            "id": "girl",
+            "at": 0.75,
+            "caption": "",
+            "lines": [
+              "The girl with a red hat is my sister."
+            ]
+          },
+          {
+            "id": "girlZh",
+            "at": 4.214,
+            "caption": "戴红帽子的女孩是我妹妹。英语先说女孩，再用帽子帮你认出她。",
+            "lines": [
+              "The *girl* with a red hat is my sister."
+            ]
+          },
+          {
+            "id": "edge",
+            "at": 10.828,
+            "caption": "从介词开始，读到一顶红帽子。到这里，描述就完整了。后面才说她是我妹妹。",
+            "lines": [
+              "The girl *with a red hat* is my sister."
+            ]
+          },
+          {
+            "id": "phrase",
+            "at": 19.792,
+            "caption": "从介词开始，点首尾两个词，圈出说明是哪位男孩的整段话。",
+            "lines": [
+              "The boy in the blue shirt is Leo."
+            ]
+          },
+          {
+            "id": "boy",
+            "at": 26.866,
+            "caption": "",
+            "lines": [
+              "The boy in the blue shirt is Leo."
+            ]
+          },
+          {
+            "id": "boyZh",
+            "at": 30.162,
+            "caption": "穿蓝色衬衫的男孩叫利奥。蓝色和衬衫要一起留下，名字不在描述里。",
+            "lines": [
+              "The boy *in the blue shirt* is Leo."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "圈出描述的完整范围",
+            "review": 10.828,
+            "openAt": 19.792,
+            "at": 25.466,
+            "resume": 26.716
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          4.214,
+          10.828,
+          19.792,
+          26.866,
+          30.162
+        ]
+      },
+      {
+        "file": "/grammar/eighth/C08/chapter-3.mp3",
+        "seconds": 38.32,
+        "cues": [
+          {
+            "id": "map",
+            "at": 0.75,
+            "caption": "",
+            "lines": [
+              "The map in the hall is new."
+            ]
+          },
+          {
+            "id": "mapZh",
+            "at": 3.734,
+            "caption": "大厅里的地图是新的。问哪张地图，在大厅里给出答案。",
+            "lines": [
+              "The map *in the hall* is new."
+            ]
+          },
+          {
+            "id": "met",
+            "at": 10.02,
+            "caption": "",
+            "lines": [
+              "The map in the hall is new.",
+              "We met in the hall."
+            ]
+          },
+          {
+            "id": "metZh",
+            "at": 11.948,
+            "caption": "我们在大厅里碰面。还是同一个地点短语，现在回答的是在哪儿碰面。",
+            "lines": [
+              "The map in the hall is new.",
+              "We met *in the hall*."
+            ]
+          },
+          {
+            "id": "guide",
+            "at": 18.744,
+            "caption": "别只找离它最近的词。试着问，是在认出哪个人或哪件东西，还是在说明动作怎么发生？",
+            "lines": [
+              "Which map?",
+              "Where did we meet?"
+            ]
+          },
+          {
+            "id": "test",
+            "at": 28.198,
+            "caption": "这句话里，最后的小短语在交代什么？",
+            "lines": [
+              "The children played in the garden."
+            ]
+          },
+          {
+            "id": "testZh",
+            "at": 33.016,
+            "caption": "孩子们在花园里玩。这里交代玩耍的地点。",
+            "lines": [
+              "The children played *in the garden*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "判断信息的作用",
+            "review": 10.02,
+            "openAt": 28.198,
+            "at": 31.616,
+            "resume": 32.866
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          3.734,
+          10.02,
+          11.948,
+          18.744,
+          28.198,
+          33.016
+        ]
+      },
+      {
+        "file": "/grammar/eighth/C08/chapter-4.mp3",
+        "seconds": 47.1,
+        "cues": [
+          {
+            "id": "glass",
+            "at": 0.75,
+            "caption": "",
+            "lines": [
+              "I saw the man with binoculars."
+            ]
+          },
+          {
+            "id": "case",
+            "at": 3.566,
+            "caption": "这句话可以有两幅画面。望远镜在谁手里？先别急着选。",
+            "lines": [
+              "I saw the man with binoculars."
+            ]
+          },
+          {
+            "id": "man",
+            "at": 10.48,
+            "caption": "如果那个人拿着望远镜，后面这段就在帮你认出他。",
+            "lines": [
+              "I saw *the man with binoculars*."
+            ]
+          },
+          {
+            "id": "me",
+            "at": 16.016,
+            "caption": "如果是我举起望远镜，它交代的就是我怎么看到那个人。没有更多背景，两种都说得通。",
+            "lines": [
+              "I saw the man *with binoculars*."
+            ]
+          },
+          {
+            "id": "hold",
+            "at": 24.5,
+            "caption": "回到图书馆。材料装在一个盒子里。找一找，句子里哪段话帮你认出了盒子？",
+            "lines": [
+              "The box by the window is yours."
+            ]
+          },
+          {
+            "id": "box",
+            "at": 34.508,
+            "caption": "",
+            "lines": [
+              "The box by the window is yours."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 37.084,
+            "caption": "窗边的盒子是你的。先圈出完整的介词短语，再看它回答什么问题。这里回答的是哪个盒子。",
+            "lines": [
+              "The box *by the window* is yours."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          3.566,
+          10.48,
+          16.016,
+          24.5,
+          34.508,
+          37.084
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/eighth/C08/explain-1.mp3",
+        "seconds": 8.11,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighth/C08/explain-2.mp3",
+        "seconds": 9.382,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.494
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighth/C08/explain-3.mp3",
+        "seconds": 7.798,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighth/C08/explain-4.mp3",
+        "seconds": 8.11,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighth/C08/explain-5.mp3",
+        "seconds": 9.382,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      }
+    ]
+  },
+  "B09": {
+    "phases": [
+      "主语中心与主句动词",
+      "同一批东西，换个主语",
+      "长主语里的连续修饰",
+      "留住修饰，读通主干"
+    ],
+    "checks": {
+      "1": {
+        "kind": "word",
+        "prompt": "现在把书装进袋子里。请点出作主语中心的那个名词。",
+        "sentence": "The bag of books is heavy.",
+        "answer": "bag",
+        "hint": "先把说明里面装了什么的那一段读轻一点。什么东西很重？",
+        "gloss": "bag 袋子 · books 书 · heavy 重的",
+        "wordHints": {
+          "books": "书说明袋子里装了什么。再往前看，称重的是整袋东西。"
+        }
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "有人在整理教室。读完这句话，哪样东西是新的？",
+        "sentence": "The maps near the door are new.",
+        "pieces": [
+          "教室的门",
+          "门边的地图"
+        ],
+        "answer": "门边的地图",
+        "hint": "先把表示位置的短语读轻一点。谁和句末的 new 连在一起？",
+        "gloss": "maps 地图 · near 在……附近 · door 门",
+        "wordHints": {
+          "教室的门": "门前面还有一个 near。把这组位置说明暂时拿开，再读一遍。"
+        }
+      },
+      "3": {
+        "kind": "span",
+        "prompt": "换你来读。先找出谁做了什么。哪两段只交代位置？把它们一起圈起来。",
+        "sentence": "The children in the room near the stairs laughed.",
+        "answer": "@2-7",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "gloss": "room 房间 · stairs 楼梯 · laugh 笑",
+        "hint": "一段说在哪个房间里，另一段说房间在哪儿。把孩子们和他们做的动作留在外面。",
+        "wordHints": {
+          "@2-4": "找到了在房间里。还有哪一段能帮你认出是哪个房间？",
+          "@5-7": "找到了楼梯旁边。前面还有一段，说孩子们在哪儿。",
+          "@2-8": "最后一个词说的是动作，主干需要它。"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/eighth/B09/chapter-1.mp3",
+        "seconds": 62.88,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "图书馆的材料还没找齐。听这条消息，少的是一整箱，还是箱子里的几张图？",
+            "lines": [
+              "清点材料"
+            ]
+          },
+          {
+            "id": "box",
+            "at": 9.906,
+            "caption": "",
+            "lines": [
+              "The box of maps is missing."
+            ]
+          },
+          {
+            "id": "translate",
+            "at": 12.554,
+            "caption": "那箱地图不见了。这里把一整箱当作找不到的东西。",
+            "lines": [
+              "The box of maps is missing."
+            ]
+          },
+          {
+            "id": "full",
+            "at": 18.122,
+            "caption": "先回答，什么不见了？这一整组是主语。主语有时候不止一个词。",
+            "lines": [
+              "*The box of maps* is missing."
+            ]
+          },
+          {
+            "id": "inside",
+            "at": 25.61,
+            "caption": "地图说的是箱子里装了什么。暂时把这段读轻一点，看看剩下什么。",
+            "lines": [
+              "The box *of maps* is missing."
+            ]
+          },
+          {
+            "id": "short",
+            "at": 32.458,
+            "caption": "",
+            "lines": [
+              "The box is missing."
+            ]
+          },
+          {
+            "id": "pair",
+            "at": 34.626,
+            "caption": "箱子不见了。现在看得出，主语的中心是箱子。后面的系动词跟它相连。",
+            "lines": [
+              "The *box* is missing."
+            ]
+          },
+          {
+            "id": "back",
+            "at": 43.434,
+            "caption": "再把地图放回来。句子说得具体了，箱子跟动词的关系没变。",
+            "lines": [
+              "The box of maps is missing."
+            ]
+          },
+          {
+            "id": "head",
+            "at": 50.458,
+            "caption": "现在把书装进袋子里。请点出作主语中心的那个名词。",
+            "lines": [
+              "The bag of books is heavy."
+            ]
+          },
+          {
+            "id": "bag",
+            "at": 57.364,
+            "caption": "这袋书很重。整组作主语，中心在袋子。",
+            "lines": [
+              "The *bag* of books is heavy."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "认出一整组的中心",
+            "review": 34.626,
+            "openAt": 50.458,
+            "at": 55.964,
+            "resume": 57.214
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.906,
+          12.554,
+          18.122,
+          25.61,
+          32.458,
+          34.626,
+          43.434,
+          50.458,
+          57.364
+        ]
+      },
+      {
+        "file": "/grammar/eighth/B09/chapter-2.mp3",
+        "seconds": 35.759,
+        "cues": [
+          {
+            "id": "maps",
+            "at": 0.75,
+            "caption": "",
+            "lines": [
+              "The maps in the box are old."
+            ]
+          },
+          {
+            "id": "mapZh",
+            "at": 3.638,
+            "caption": "箱子里的地图都很旧。这回说的是地图，箱子只交代位置。",
+            "lines": [
+              "The *maps* in the box are old."
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 11.062,
+            "caption": "还是箱子和地图。看句子从谁说起，别让靠近动词的名词抢走了主角。",
+            "lines": [
+              "The box of maps is missing.",
+              "The maps in the box are old."
+            ]
+          },
+          {
+            "id": "verb",
+            "at": 18.566,
+            "caption": "有人在整理教室。读完这句话，哪样东西是新的？",
+            "lines": [
+              "The maps near the door are new."
+            ]
+          },
+          {
+            "id": "newMaps",
+            "at": 24.92,
+            "caption": "",
+            "lines": [
+              "The maps near the door are new."
+            ]
+          },
+          {
+            "id": "door",
+            "at": 27.805,
+            "caption": "门边的地图是新的。门只交代位置。说到新旧，还是在说前面的地图。",
+            "lines": [
+              "The maps near the door are new."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "判断在描述什么",
+            "review": 11.062,
+            "openAt": 18.566,
+            "at": 23.52,
+            "resume": 24.77
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          3.638,
+          11.062,
+          18.566,
+          24.92,
+          27.805
+        ]
+      },
+      {
+        "file": "/grammar/eighth/B09/chapter-3.mp3",
+        "seconds": 71.496,
+        "cues": [
+          {
+            "id": "list",
+            "at": 0.75,
+            "caption": "",
+            "lines": [
+              "The list of books on my desk looks familiar."
+            ]
+          },
+          {
+            "id": "listZh",
+            "at": 4.286,
+            "caption": "我书桌上的那份书单看起来很眼熟。设想书都在架子上，桌上只有一张书单。",
+            "lines": [
+              "The list of books on my desk looks familiar."
+            ]
+          },
+          {
+            "id": "of",
+            "at": 12.364,
+            "caption": "先认出是一份清单。列的什么？书。",
+            "lines": [
+              "The list *of books* on my desk looks familiar."
+            ]
+          },
+          {
+            "id": "on",
+            "at": 17.272,
+            "caption": "清单在哪儿？在我的书桌上。两个短语都给清单补了信息。",
+            "lines": [
+              "The list of books *on my desk* looks familiar."
+            ]
+          },
+          {
+            "id": "read",
+            "at": 24.018,
+            "caption": "把这两段说明一起放轻。主语中心跟后面的动词就接上了。",
+            "lines": [
+              "The list of books on my desk looks familiar."
+            ]
+          },
+          {
+            "id": "s",
+            "at": 31.024,
+            "caption": "",
+            "lines": [
+              "The list looks familiar."
+            ]
+          },
+          {
+            "id": "sZh",
+            "at": 33.36,
+            "caption": "这份清单看起来很眼熟。读懂了主干，再带上原来的细节。",
+            "lines": [
+              "The list of books on my desk looks familiar."
+            ]
+          },
+          {
+            "id": "action",
+            "at": 39.498,
+            "caption": "换你来读。先找出谁做了什么。哪两段只交代位置？把它们一起圈起来。",
+            "lines": [
+              "The children in the room near the stairs laughed."
+            ]
+          },
+          {
+            "id": "fold",
+            "at": 47.676,
+            "caption": "在房间里，房间又在楼梯旁边。这两段先放到下面。听听还剩下什么。",
+            "lines": [
+              "The children in the room near the stairs laughed."
+            ]
+          },
+          {
+            "id": "laughShort",
+            "at": 54.632,
+            "caption": "",
+            "lines": [
+              "The children laughed."
+            ]
+          },
+          {
+            "id": "laughZh",
+            "at": 57.04,
+            "caption": "孩子们笑了。把刚才的描述放回去，就知道是哪一群孩子了。",
+            "lines": [
+              "The children in the room near the stairs laughed."
+            ]
+          },
+          {
+            "id": "laugh",
+            "at": 63.474,
+            "caption": "",
+            "lines": [
+              "The children in the room near the stairs laughed."
+            ]
+          },
+          {
+            "id": "full",
+            "at": 67.418,
+            "caption": "楼梯旁那个房间里的孩子们笑了。",
+            "lines": [
+              "The children in the room near the stairs laughed."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "圈出可以暂时收起的描述",
+            "review": 24.018,
+            "openAt": 39.498,
+            "at": 46.276,
+            "resume": 47.526
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          4.286,
+          12.364,
+          17.272,
+          24.018,
+          31.024,
+          33.36,
+          39.498,
+          47.676,
+          54.632,
+          57.04,
+          63.474,
+          67.418
+        ]
+      },
+      {
+        "file": "/grammar/eighth/B09/chapter-4.mp3",
+        "seconds": 23.554,
+        "cues": [
+          {
+            "id": "hold",
+            "at": 0.75,
+            "caption": "最后自己连一次。先读整句话，找出主语的中心，再找跟它配对的动词。",
+            "lines": [
+              "The keys to this room open both doors."
+            ]
+          },
+          {
+            "id": "keys",
+            "at": 11.046,
+            "caption": "",
+            "lines": [
+              "The keys to this room open both doors."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 14.51,
+            "caption": "这间房的钥匙能开两扇门。先把钥匙和打开连起来。再加上房间的信息，意思才完整。",
+            "lines": [
+              "The keys to this room open both doors."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          11.046,
+          14.51
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/eighth/B09/explain-1.mp3",
+        "seconds": 8.494,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighth/B09/explain-2.mp3",
+        "seconds": 9.046,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighth/B09/explain-3.mp3",
+        "seconds": 9.046,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.398
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighth/B09/explain-4.mp3",
+        "seconds": 14.494,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.23
+          }
+        ]
+      },
+      {
+        "file": "/grammar/eighth/B09/explain-5.mp3",
+        "seconds": 9.718,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      }
+    ]
+  }
+}

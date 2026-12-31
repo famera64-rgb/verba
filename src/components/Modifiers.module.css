@@ -1,0 +1,33 @@
+.phrase {font:var(--size)/1.5 var(--font-reading);margin-bottom:1em}
+.box {display:inline-grid;vertical-align:baseline;position:relative;grid-template-columns:auto auto auto;column-gap:.23em}
+.word,.bracket {grid-row:1}
+.one {grid-column:1}
+.two {grid-column:2}
+.three {grid-column:3}
+.bracket {grid-column:2/4;position:relative;align-self:end;translate:0 .13em;height:.29em;border:solid var(--green);border-width:0 1.8px 1.8px;border-radius:0 0 .14em .14em;transform-origin:left}
+.bracket[data-where=none] {opacity:0;transform:scaleX(0)}
+.bracket[data-where=left] {grid-column:1/3}
+.bracket[data-where=head] {grid-column:3}
+.bracket span {position:absolute;top:calc(100% + .52em);left:50%;translate:-50%;white-space:nowrap;font:550 var(--cue)/1.3 var(--font-ui);color:var(--green)}
+.factory,.locate,.options {display:flex;align-items:flex-end;justify-content:center;gap:.77em}
+.factory svg {width:min(51px,6.6vh);height:auto;transform-origin:center bottom;color:#396c92;stroke-width:1.45}
+.factory svg:first-child {width:min(91px,11.8vh);color:var(--green);margin-right:.85em}
+.locate {gap:3.6em}
+.object {display:grid;justify-items:center;align-items:center;gap:.25em;color:var(--muted)}
+.object svg {height:min(5vh,37px);width:auto;stroke-width:1.47}
+.object svg:first-child {color:var(--green);fill:var(--accent-soft);height:min(4.7vh,35px)}
+.object small {font-size:14px}
+.task {display:grid;justify-items:center;align-content:center;gap:clamp(18px,3.6vh,34px)}
+.task p {font:clamp(22px,2.23vw,31px)/1.48 var(--font-reading);margin:0}
+.options {font:500 15px/1.5 var(--font-ui);align-items:stretch}
+.options button {align-content:center;gap:7px;min-width:9em;text-align:center;padding:.86em .9em;border-radius:14px;border:1px solid color-mix(in srgb,var(--muted) 22%,transparent)}
+.options button:enabled:hover,.options button[aria-pressed=true] {color:var(--green);border-color:currentColor;background:var(--accent-soft)}
+.options button:enabled[aria-pressed=true] {border-color:#be7b35;background-color:color-mix(in srgb,#dca14c 13%,transparent)}
+.role {color:var(--muted);font-size:var(--cue)}
+@media(prefers-reduced-motion:no-preference) {
+ .locate,.task {animation:enter .4s ease-out both}
+ .bracket {transition:opacity .32s,transform .62s var(--ease)}
+ .object {transition:background-color .32s,border-color .35s,color .32s}
+ .options button:enabled:active {transform:translateY(1.5px)}
+ @keyframes enter {from{opacity:0;transform:translateY(5px)}}
+}

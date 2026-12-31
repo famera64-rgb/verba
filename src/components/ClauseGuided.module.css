@@ -96,6 +96,9 @@
 .pick small,.sheet small {bottom:calc(100% + 16px);color:var(--amber)}
 .pick>div:first-of-type {min-height:0}
 .aids {position:absolute;top:calc(100% + 8px);width:100%;letter-spacing:normal}
+.inFlow .aids {position:static}
+.inFlow .pick [lang=en] {font-size:clamp(21px,1.98vw,29px)}
+.inFlow .pick .aids summary {font-size:14px}
 .longTask {min-width:0;align-self:stretch;display:grid}
 .longTask .pick {display:grid;grid-template-rows:1fr auto 1fr}
 .longTask .pick>div:first-child {grid-row:2}

@@ -18,6 +18,7 @@
   .examples[data-dialogue=true] [data-to=true] {color:var(--green)}
 }
 .example p {letter-spacing:-.015em}
+.fragment,.edit {display:inline-block;max-width:100%;white-space:pre-wrap;vertical-align:baseline}
 .example [data-from],.emphasis {display:inline-block;position:relative}
 .emphasis {isolation:isolate;color:var(--green)}
 .emphasis::before {
@@ -29,6 +30,7 @@
 }
 .note {display:block;color:var(--muted);font:500 clamp(14px,1.2vw,17px)/1.65 var(--font-ui)}
 @media(prefers-reduced-motion:no-preference) {
+  .edit {animation:rise .46s var(--ease-out-expo) both}
   .note {animation:rise .38s var(--ease-out-expo) both}
   .emphasis::before {animation:paint .44s var(--ease-out-expo) both}
   @keyframes paint {from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}

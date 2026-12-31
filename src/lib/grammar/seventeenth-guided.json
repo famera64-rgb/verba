@@ -1,0 +1,5572 @@
+{
+  "G01": {
+    "phases": [
+      "不定式标记后接原形",
+      "介词后面可以放一项活动",
+      "用前面的搭配判断"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "你想说期待见到新队员。怎么补全这封回信？",
+        "sentence": "I look forward to ___ the new members.",
+        "pieces": [
+          "meet",
+          "meeting",
+          "to meet"
+        ],
+        "answer": "meeting",
+        "hint": "试试后面能不能换成这次见面这个名词短语。期待这个搭配里的小词是介词。",
+        "gloss": "member 成员 · meet 见面"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "同一个改期要求，一方反对，一方同意。两个空按顺序怎么填？",
+        "sentence": "Jo objected to ___ the date.\nBen agreed to ___ the date.",
+        "pieces": [
+          "change · changing",
+          "changing · changing",
+          "changing · change"
+        ],
+        "answer": "changing · change",
+        "hint": "先认前面的反对和同意。哪个搭配里的小词是介词？",
+        "gloss": "object 反对 · agree 同意 · change 改变 · date 日期"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/seventeenth/G01/chapter-1.mp3",
+        "seconds": 29.764,
+        "cues": [
+          {
+            "id": "open",
+            "at": 1.35,
+            "caption": "乐队要去外地演出。我们听两个人谈这趟旅行。先听负责人说的计划。",
+            "lines": [
+              "乐队出行 · 计划"
+            ]
+          },
+          {
+            "id": "plan",
+            "at": 8.466,
+            "caption": "",
+            "lines": [
+              "We plan to travel in June."
+            ]
+          },
+          {
+            "id": "planZh",
+            "at": 11.284,
+            "caption": "我们计划六月去旅行。计划做什么？这里用不定式来回答。旅行这个动词，放在标记后面，用原形。",
+            "lines": [
+              "We plan *to travel* in June."
+            ]
+          },
+          {
+            "id": "mark",
+            "at": 21.818,
+            "caption": "先把计划和旅行连起来记。这个小词在这里给动词带路，叫不定式标记。",
+            "lines": [
+              "We *plan to travel* in June."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          8.466,
+          11.284,
+          21.818
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G01/chapter-2.mp3",
+        "seconds": 59.558,
+        "cues": [
+          {
+            "id": "next",
+            "at": 0.75,
+            "caption": "再听乐手本人。他已经开始期待这趟旅程。",
+            "lines": [
+              "乐队出行 · 期待"
+            ]
+          },
+          {
+            "id": "trip",
+            "at": 5.946,
+            "caption": "",
+            "lines": [
+              "I look forward to the trip."
+            ]
+          },
+          {
+            "id": "tripZh",
+            "at": 8.14,
+            "caption": "我很期待这趟旅行。看最后两部分。前面表示期待的搭配，末尾已经带了一个介词。后面直接接这趟旅行这个名词短语。",
+            "lines": [
+              "I *look forward to* the trip."
+            ]
+          },
+          {
+            "id": "travelling",
+            "at": 20.206,
+            "caption": "",
+            "lines": [
+              "I look forward to travelling with you."
+            ]
+          },
+          {
+            "id": "travellingZh",
+            "at": 22.784,
+            "caption": "我期待和你一起旅行。把旅行这项活动放到介词后面，就用动名词。和前一句对比，期待这个搭配没有变。",
+            "lines": [
+              "I look forward to ~the trip~.",
+              "I look forward to *travelling with you*."
+            ]
+          },
+          {
+            "id": "spell",
+            "at": 33.552,
+            "caption": "这里用英式拼写，词尾的字母要再写一次。美式拼写通常只写一个，两种写法都可以。",
+            "lines": [
+              "travelling · 英式　　traveling · 美式"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 43.12,
+            "caption": "你想说期待见到新队员。怎么补全这封回信？",
+            "lines": [
+              "I look forward to ___ the new members."
+            ]
+          },
+          {
+            "id": "meet",
+            "at": 48.826,
+            "caption": "",
+            "lines": [
+              "I look forward to meeting the new members."
+            ]
+          },
+          {
+            "id": "meetZh",
+            "at": 51.644,
+            "caption": "我期待见到新队员。见面是一项活动，保留前面的介词，再接动名词。",
+            "lines": [
+              "I look forward to *meeting* the new members."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "挑一条回复",
+            "review": 22.784,
+            "openAt": 43.12,
+            "at": 47.426,
+            "resume": 48.676
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.946,
+          8.14,
+          20.206,
+          22.784,
+          33.552,
+          43.12,
+          48.826,
+          51.644
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G01/chapter-3.mp3",
+        "seconds": 64.936,
+        "cues": [
+          {
+            "id": "compare",
+            "at": 0.75,
+            "caption": "现在谈行程调整。有人同意提前出发，有人反对。先学会这两种说法，再看新留言。",
+            "lines": [
+              "行程讨论 · 同意和反对"
+            ]
+          },
+          {
+            "id": "agree",
+            "at": 11.154,
+            "caption": "",
+            "lines": [
+              "We agreed to leave early."
+            ]
+          },
+          {
+            "id": "agreeZh",
+            "at": 13.972,
+            "caption": "我们同意早走。这里是同意去做，后面用不定式。先认同意这个动词，再找要做的事。",
+            "lines": [
+              "We *agreed to leave* early."
+            ]
+          },
+          {
+            "id": "object",
+            "at": 22.836,
+            "caption": "",
+            "lines": [
+              "We objected to leaving early."
+            ]
+          },
+          {
+            "id": "objectZh",
+            "at": 25.51,
+            "caption": "我们反对早走。反对这件事的搭配里，最后这个词是介词。后面说活动，用动名词，先去掉不发音的词尾，再加新的结尾。",
+            "lines": [
+              "We *objected to* leaving early."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 39.494,
+            "caption": "同一个改期要求，一方反对，一方同意。两个空按顺序怎么填？",
+            "lines": [
+              "Jo objected to ___ the date.",
+              "Ben agreed to ___ the date."
+            ]
+          },
+          {
+            "id": "jo",
+            "at": 47.12,
+            "caption": "",
+            "lines": [
+              "Jo objected to changing the date."
+            ]
+          },
+          {
+            "id": "ben",
+            "at": 49.866,
+            "caption": "",
+            "lines": [
+              "Jo objected to changing the date.",
+              "Ben agreed to change the date."
+            ]
+          },
+          {
+            "id": "pair",
+            "at": 52.3,
+            "caption": "乔反对改日期，本同意改。前面搭配不同，即便后面说同一个动作，形式也会变。遇到新动词，可以连同搭配一起查。",
+            "lines": [
+              "Jo objected to *changing* the date.",
+              "Ben agreed to *change* the date."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "比较两条留言",
+            "review": 25.51,
+            "openAt": 39.494,
+            "at": 45.72,
+            "resume": 46.97
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          11.154,
+          13.972,
+          22.836,
+          25.51,
+          39.494,
+          47.12,
+          49.866,
+          52.3
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/seventeenth/G01/explain-1.mp3",
+        "seconds": 8.014,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G01/explain-2.mp3",
+        "seconds": 9.382,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G01/explain-3.mp3",
+        "seconds": 8.734,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G01/explain-4.mp3",
+        "seconds": 9.694,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G01/explain-5.mp3",
+        "seconds": 9.214,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:planZh": [
+        5.77
+      ],
+      "1:tripZh": [
+        3.53,
+        7.6
+      ],
+      "1:travellingZh": [
+        6.44
+      ],
+      "1:spell": [
+        4.19
+      ],
+      "2:compare": [
+        5.6
+      ],
+      "2:agreeZh": [
+        4.51
+      ],
+      "2:objectZh": [
+        6.01
+      ],
+      "2:pair": [
+        8.05
+      ]
+    },
+    "captions": {
+      "0:planZh": [
+        [
+          1,
+          3
+        ]
+      ],
+      "1:tripZh": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "1:travellingZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:spell": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:compare": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:agreeZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:objectZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:pair": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "G02": {
+    "phases": [
+      "用不定式说清决定",
+      "主语同时负责后面的动作",
+      "决定和实现要分开"
+    ],
+    "checks": {
+      "1": {
+        "kind": "span",
+        "prompt": "负责订票的同伴说了这句话。圈出决定的具体内容，包括出发时间。",
+        "sentence": "We decided to take the first train tomorrow.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@2-7",
+        "hint": "先留下我们作了决定。后面从小词开始，把乘什么车、哪天乘都带上。",
+        "gloss": "take the first train 乘首班车 · tomorrow 明天"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "两位同学把计划写在一起。谁准备在门口接待来宾？",
+        "sentence": "Sam hopes to meet the guests. Mia plans to call Sam.",
+        "pieces": [
+          "米娅",
+          "来宾",
+          "萨姆"
+        ],
+        "answer": "萨姆",
+        "hint": "把见面和打电话分成两行。米娅计划做的是哪一个动作？",
+        "gloss": "meet 迎接 · guest 来宾 · call 打电话"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/seventeenth/G02/chapter-1.mp3",
+        "seconds": 70.428,
+        "cues": [
+          {
+            "id": "trip",
+            "at": 1.35,
+            "caption": "乐队排练结束，两个人在商量怎么回家。你只听到同事说，我们决定了。你大概还想听下去。",
+            "lines": [
+              "We decided.::作了决定"
+            ]
+          },
+          {
+            "id": "full",
+            "at": 11.658,
+            "caption": "",
+            "lines": [
+              "We decided to leave early."
+            ]
+          },
+          {
+            "id": "fullZh",
+            "at": 14.404,
+            "caption": "我们决定早点走。前面说作了决定，后面补上决定做什么。合起来，你才知道这项决定的内容。",
+            "lines": [
+              "We decided *to leave early*."
+            ]
+          },
+          {
+            "id": "tense",
+            "at": 23.692,
+            "caption": "这里有两个动作。要知道决定是什么时候作的，先看前一个动词。它用过去式，后面的不定式里还是原形。",
+            "lines": [
+              "We decide*d* to leave early."
+            ]
+          },
+          {
+            "id": "now",
+            "at": 34.43,
+            "caption": "",
+            "lines": [
+              "We plan to leave early."
+            ]
+          },
+          {
+            "id": "nowZh",
+            "at": 36.528,
+            "caption": "我们打算早点走。前面换成现在的计划，后面准备做的事没变。这类跟在动词后补充内容的结构，叫动词补足语。",
+            "lines": [
+              "We *plan* to leave early."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 50.324,
+            "caption": "负责订票的同伴说了这句话。圈出决定的具体内容，包括出发时间。",
+            "lines": [
+              "We decided to take the first train tomorrow."
+            ]
+          },
+          {
+            "id": "train",
+            "at": 58.838,
+            "caption": "",
+            "lines": [
+              "We decided to take the first train tomorrow."
+            ]
+          },
+          {
+            "id": "trainZh",
+            "at": 62.064,
+            "caption": "我们决定明天坐首班车。明天说的是乘车时间，作决定却已经发生了。",
+            "lines": [
+              "We *decided* to take the first train tomorrow."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "读行程",
+            "review": 14.404,
+            "openAt": 50.324,
+            "at": 57.438,
+            "resume": 58.688
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          11.658,
+          14.404,
+          23.692,
+          34.43,
+          36.528,
+          50.324,
+          58.838,
+          62.064
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G02/chapter-2.mp3",
+        "seconds": 53.918,
+        "cues": [
+          {
+            "id": "plans",
+            "at": 0.75,
+            "caption": "再看看分工表。不要急着把两个动作都算给写表的人。",
+            "lines": [
+              "演出前 · 两份计划"
+            ]
+          },
+          {
+            "id": "jo",
+            "at": 6.738,
+            "caption": "",
+            "lines": [
+              "Jo plans to print the tickets."
+            ]
+          },
+          {
+            "id": "joZh",
+            "at": 9.556,
+            "caption": "乔打算把票打印出来。谁打算？乔。谁准备打印？还是乔。这里只写了一次人名。",
+            "lines": [
+              "*Jo* plans to print the tickets."
+            ]
+          },
+          {
+            "id": "ben",
+            "at": 19.002,
+            "caption": "",
+            "lines": [
+              "Ben hopes to help Jo."
+            ]
+          },
+          {
+            "id": "benZh",
+            "at": 21.436,
+            "caption": "本希望能帮乔。这次做出帮助动作的人是本，乔是接受帮助的人。这两类说法里，先看谁有计划或愿望。",
+            "lines": [
+              "*Ben* hopes to help Jo."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 33.114,
+            "caption": "两位同学把计划写在一起。谁准备在门口接待来宾？",
+            "lines": [
+              "Sam hopes to meet the guests. Mia plans to call Sam."
+            ]
+          },
+          {
+            "id": "sam",
+            "at": 39.06,
+            "caption": "",
+            "lines": [
+              "Sam hopes to meet the guests. Mia plans to call Sam."
+            ]
+          },
+          {
+            "id": "samZh",
+            "at": 42.934,
+            "caption": "萨姆希望去迎接来宾。米娅打算给萨姆打电话。接待是萨姆的愿望，这里还看不出最后是否由他接待。",
+            "lines": [
+              "*Sam* hopes to meet the guests. Mia plans to call Sam."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "认领任务",
+            "review": 21.436,
+            "openAt": 33.114,
+            "at": 37.66,
+            "resume": 38.91
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.738,
+          9.556,
+          19.002,
+          21.436,
+          33.114,
+          39.06,
+          42.934
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G02/chapter-3.mp3",
+        "seconds": 29.156,
+        "cues": [
+          {
+            "id": "did",
+            "at": 0.75,
+            "caption": "还有一条出行记录，后半句听起来会不会和开头矛盾呢？",
+            "lines": [
+              "出行记录 · 清晨"
+            ]
+          },
+          {
+            "id": "miss",
+            "at": 6.834,
+            "caption": "",
+            "lines": [
+              "We decided to take the first train, but we missed it."
+            ]
+          },
+          {
+            "id": "missZh",
+            "at": 10.852,
+            "caption": "我们决定坐首班车，可是没赶上。前面的决定确实作了，坐车这个打算却没实现。",
+            "lines": [
+              "We decided to take the first train, but *we missed it*."
+            ]
+          },
+          {
+            "id": "rule",
+            "at": 19.66,
+            "caption": "看计划、决定和愿望时，把打算做的事读清楚。要想标成已完成，还得有行动的证据。",
+            "lines": [
+              "decide to do　　plan to do　　hope to do"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          6.834,
+          10.852,
+          19.66
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/seventeenth/G02/explain-1.mp3",
+        "seconds": 9.79,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G02/explain-2.mp3",
+        "seconds": 9.934,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.566
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G02/explain-3.mp3",
+        "seconds": 8.494,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G02/explain-4.mp3",
+        "seconds": 8.086,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G02/explain-5.mp3",
+        "seconds": 9.046,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.198
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:trip": [
+        4.26
+      ],
+      "0:fullZh": [
+        5.06
+      ],
+      "0:tense": [
+        5.75
+      ],
+      "0:nowZh": [
+        6.29
+      ],
+      "1:joZh": [
+        3.41
+      ],
+      "1:benZh": [
+        6.35
+      ],
+      "1:samZh": [
+        4.51
+      ],
+      "2:missZh": [
+        3.16
+      ],
+      "2:rule": [
+        4.54
+      ]
+    },
+    "captions": {
+      "0:trip": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:fullZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:tense": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:nowZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:joZh": [
+        [
+          1,
+          3
+        ]
+      ],
+      "1:benZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:samZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:missZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:rule": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "G03": {
+    "phases": [
+      "动词后的活动作宾语",
+      "介词后的活动",
+      "不同动词各有搭配"
+    ],
+    "checks": {
+      "1": {
+        "kind": "span",
+        "prompt": "记者问摄影师喜欢什么。圈出表示整项活动的宾语，保留拍摄对象。",
+        "sentence": "I enjoy taking photos of birds.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@2-5",
+        "hint": "喜欢的是做一件事。把动作、照片和照片里拍的对象一起读进去。",
+        "gloss": "take photos of 拍摄 · bird 鸟"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "给队友写一句介绍，说他擅长做蛋糕。这里要用哪一种形式？",
+        "sentence": "He's good at ___ cakes.",
+        "pieces": [
+          "make",
+          "making",
+          "to make"
+        ],
+        "answer": "making",
+        "hint": "先找到表示擅长的搭配，再把做蛋糕放在介词后。回忆创作音乐时词尾怎样变化。",
+        "gloss": "cake 蛋糕 · make 制作"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/seventeenth/G03/chapter-1.mp3",
+        "seconds": 73.086,
+        "cues": [
+          {
+            "id": "open",
+            "at": 1.35,
+            "caption": "演出结束，记者问你喜欢什么。可以先说一样东西，再换成你喜欢做的一件事。",
+            "lines": [
+              "采访 · 音乐爱好"
+            ]
+          },
+          {
+            "id": "thing",
+            "at": 9.978,
+            "caption": "",
+            "lines": [
+              "I enjoy music."
+            ]
+          },
+          {
+            "id": "meaning",
+            "at": 11.836,
+            "caption": "我喜欢音乐。问喜欢什么，音乐这个名词就能回答，放在这里作宾语。",
+            "lines": [
+              "I enjoy *music*."
+            ]
+          },
+          {
+            "id": "action",
+            "at": 18.854,
+            "caption": "",
+            "lines": [
+              "I enjoy making music."
+            ]
+          },
+          {
+            "id": "actionZh",
+            "at": 21.048,
+            "caption": "我喜欢创作音乐。现在喜欢的，是创作音乐这项活动。把创作变成动名词，再把创作的对象一起带上。",
+            "lines": [
+              "I enjoy *making music*."
+            ]
+          },
+          {
+            "id": "spell",
+            "at": 32.292,
+            "caption": "这个动词结尾有一个不发音的字母。把它去掉，再加上新的结尾。",
+            "lines": [
+              "I enjoy *making* music."
+            ]
+          },
+          {
+            "id": "obj",
+            "at": 40.37,
+            "caption": "外面，整项活动作喜欢的宾语。里面，音乐还是创作的对象。动名词既能表示一件事，也保留了动词的用法。",
+            "lines": [
+              "I enjoy *making music*."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 52.026,
+            "caption": "记者问摄影师喜欢什么。圈出表示整项活动的宾语，保留拍摄对象。",
+            "lines": [
+              "I enjoy taking photos of birds."
+            ]
+          },
+          {
+            "id": "birds",
+            "at": 60.132,
+            "caption": "",
+            "lines": [
+              "I enjoy taking photos of birds."
+            ]
+          },
+          {
+            "id": "birdsZh",
+            "at": 63.91,
+            "caption": "我喜欢拍鸟的照片。只选鸟，会漏掉拍照这件事。只选拍摄，又没说清拍的是什么。",
+            "lines": [
+              "I enjoy *taking photos of birds*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "还原活动",
+            "review": 40.37,
+            "openAt": 52.026,
+            "at": 58.732,
+            "resume": 59.982
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.978,
+          11.836,
+          18.854,
+          21.048,
+          32.292,
+          40.37,
+          52.026,
+          60.132,
+          63.91
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G03/chapter-2.mp3",
+        "seconds": 44.236,
+        "cues": [
+          {
+            "id": "after",
+            "at": 0.75,
+            "caption": "",
+            "lines": [
+              "After taking photos, I go home."
+            ]
+          },
+          {
+            "id": "afterZh",
+            "at": 3.568,
+            "caption": "拍完照，我就回家。这里开头表示在某件事之后，是个介词。后面也可以放拍照这项活动。",
+            "lines": [
+              "After *taking photos*, I go home."
+            ]
+          },
+          {
+            "id": "prep",
+            "at": 13.664,
+            "caption": "",
+            "lines": [
+              "Jo is good at telling stories."
+            ]
+          },
+          {
+            "id": "prepZh",
+            "at": 16.41,
+            "caption": "乔擅长讲故事。擅长这个搭配末尾也有介词。后面接讲故事这项活动，讲这个词直接加上结尾。",
+            "lines": [
+              "Jo is good *at telling stories*."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 27.086,
+            "caption": "给队友写一句介绍，说他擅长做蛋糕。这里要用哪一种形式？",
+            "lines": [
+              "He's good at ___ cakes."
+            ]
+          },
+          {
+            "id": "make",
+            "at": 33.752,
+            "caption": "",
+            "lines": [
+              "He's good at making cakes."
+            ]
+          },
+          {
+            "id": "makeZh",
+            "at": 36.018,
+            "caption": "他擅长做蛋糕。介词后面放动名词。拼写这一步，处理好词尾就行。",
+            "lines": [
+              "He's good at *making cakes*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "补全介绍",
+            "review": 16.41,
+            "openAt": 27.086,
+            "at": 32.352,
+            "resume": 33.602
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          3.568,
+          13.664,
+          16.41,
+          27.086,
+          33.752,
+          36.018
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G03/chapter-3.mp3",
+        "seconds": 31.79,
+        "cues": [
+          {
+            "id": "care",
+            "at": 0.75,
+            "caption": "排练室里怕吵到别人，我们还会说尽量避免做某事。",
+            "lines": [
+              "排练室 · 夜间规定"
+            ]
+          },
+          {
+            "id": "avoid",
+            "at": 7.074,
+            "caption": "",
+            "lines": [
+              "We avoid playing loud music at night."
+            ]
+          },
+          {
+            "id": "avoidZh",
+            "at": 10.06,
+            "caption": "我们避免在晚上播放很响的音乐。表示避免时，后面的活动和喜欢一样，常用动名词。",
+            "lines": [
+              "We *avoid playing* loud music at night."
+            ]
+          },
+          {
+            "id": "want",
+            "at": 18.996,
+            "caption": "",
+            "lines": [
+              "We plan to play outside."
+            ]
+          },
+          {
+            "id": "wantZh",
+            "at": 21.742,
+            "caption": "我们计划去户外演奏。这里换成计划，就接不定式。不能把一个动词的习惯套在所有动词上。",
+            "lines": [
+              "We *plan to play* outside."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          7.074,
+          10.06,
+          18.996,
+          21.742
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/seventeenth/G03/explain-1.mp3",
+        "seconds": 10.342,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G03/explain-2.mp3",
+        "seconds": 8.734,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G03/explain-3.mp3",
+        "seconds": 8.182,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G03/explain-4.mp3",
+        "seconds": 12.704,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          },
+          {
+            "at": 4.8
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G03/explain-5.mp3",
+        "seconds": 9.934,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.398
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:open": [
+        3.63
+      ],
+      "0:actionZh": [
+        5.41
+      ],
+      "0:obj": [
+        6.38
+      ],
+      "0:birdsZh": [
+        5.08
+      ],
+      "1:afterZh": [
+        6.19
+      ],
+      "1:prepZh": [
+        4.75
+      ],
+      "2:avoidZh": [
+        3.11
+      ],
+      "2:wantZh": [
+        5.16
+      ]
+    },
+    "captions": {
+      "0:open": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:actionZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:obj": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:birdsZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:afterZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:prepZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:avoidZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:wantZh": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "G04": {
+    "phases": [
+      "停止的是哪一个动作",
+      "记得去做和记得做过",
+      "提醒和完成报告"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "骑车去车站，半路口渴了。我想停下车喝点水。哪句适合写进日记？",
+        "sentence": "I stopped ___ some water.",
+        "pieces": [
+          "drinking",
+          "to drink"
+        ],
+        "answer": "to drink",
+        "hint": "停下的是骑车还是喝水？想想在停下之后你才要做什么。",
+        "gloss": "drink 喝 · water 水"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "这位同事说起寄信的事。她是在提醒对方，还是在回想一个细节？",
+        "sentence": "I remember putting the letter in the box.",
+        "pieces": [
+          "提醒下次寄信",
+          "打算找信箱",
+          "回忆把信放进去"
+        ],
+        "answer": "回忆把信放进去",
+        "hint": "说话人想到的是一个画面，还是请人接下来做一件事？",
+        "gloss": "put 放 · letter 信 · box 箱子"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "负责人要把订房标成已办。哪条消息明确说这件事没忘，已经办了？",
+        "sentence": "A  I remembered to book a room.\nB  Remember to book a room.",
+        "pieces": [
+          "A",
+          "B"
+        ],
+        "answer": "A",
+        "hint": "先判断谁在汇报过去的行动，谁还在发出提醒。",
+        "gloss": "book a room 订房"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/seventeenth/G04/chapter-1.mp3",
+        "seconds": 68.928,
+        "cues": [
+          {
+            "id": "walk",
+            "at": 1.35,
+            "caption": "想象我们正在沿河散步。迎面遇见老朋友，于是脚步停了下来。听听看，我们接着做了什么。",
+            "lines": [
+              "河边 · 原来正在走路"
+            ]
+          },
+          {
+            "id": "stop",
+            "at": 10.218,
+            "caption": "",
+            "lines": [
+              "We stopped to talk."
+            ]
+          },
+          {
+            "id": "stopZh",
+            "at": 12.172,
+            "caption": "我们停下来聊了聊。停下来的是脚步，聊天是停下来的目的。看这条线，先走路，停住，再聊天。",
+            "lines": [
+              "We stopped *to talk*."
+            ]
+          },
+          {
+            "id": "noise",
+            "at": 22.606,
+            "caption": "换到音乐厅。我们本来正聊着，灯光暗下来，指挥走上台。",
+            "lines": [
+              "音乐厅 · 原来正在聊天"
+            ]
+          },
+          {
+            "id": "talk",
+            "at": 28.93,
+            "caption": "",
+            "lines": [
+              "We stopped talking."
+            ]
+          },
+          {
+            "id": "talkZh",
+            "at": 30.884,
+            "caption": "我们不说话了。刚才聊天在停下之后，这次，聊天放在停下之前。在这里，结束的活动就是聊天本身。",
+            "lines": [
+              "We stopped *talking*."
+            ]
+          },
+          {
+            "id": "two",
+            "at": 41.672,
+            "caption": "所以，一个说停下来要做什么，一个说刚刚停止做什么。要先问，停之前到底在做什么。",
+            "lines": [
+              "We stopped *to talk*.::停下来，去聊天",
+              "We stopped *talking*.::停止聊天"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 51.668,
+            "caption": "骑车去车站，半路口渴了。我想停下车喝点水。哪句适合写进日记？",
+            "lines": [
+              "I stopped ___ some water."
+            ]
+          },
+          {
+            "id": "drink",
+            "at": 59.774,
+            "caption": "",
+            "lines": [
+              "I stopped to drink some water."
+            ]
+          },
+          {
+            "id": "drinkZh",
+            "at": 62.28,
+            "caption": "我停下来喝了点水。骑行暂停，喝水是接下来想做的事。",
+            "lines": [
+              "I stopped *to drink* some water."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "路边一刻",
+            "review": 12.172,
+            "openAt": 51.668,
+            "at": 58.374,
+            "resume": 59.624
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          10.218,
+          12.172,
+          22.606,
+          28.93,
+          30.884,
+          41.672,
+          51.668,
+          59.774,
+          62.28
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G04/chapter-2.mp3",
+        "seconds": 56.062,
+        "cues": [
+          {
+            "id": "leave",
+            "at": 0.75,
+            "caption": "现在你要离开车站的储物区。同伴看你正要走，赶紧提醒。",
+            "lines": [
+              "储物柜 · 临走前"
+            ]
+          },
+          {
+            "id": "remind",
+            "at": 7.074,
+            "caption": "",
+            "lines": [
+              "Remember to lock the door."
+            ]
+          },
+          {
+            "id": "remindZh",
+            "at": 9.412,
+            "caption": "记得去锁门。先有这声提醒，锁门还在后头。光有提醒，不能保证门已经锁好。",
+            "lines": [
+              "Remember *to lock* the door."
+            ]
+          },
+          {
+            "id": "recall",
+            "at": 18.66,
+            "caption": "走出一段路，我有点不放心。你闭上眼睛，脑海里浮现出刚才转动钥匙的画面。",
+            "lines": [
+              "离开以后 · 回想刚才"
+            ]
+          },
+          {
+            "id": "memory",
+            "at": 26.424,
+            "caption": "",
+            "lines": [
+              "I remember locking the door."
+            ]
+          },
+          {
+            "id": "memoryZh",
+            "at": 28.858,
+            "caption": "我记得锁过门。先有锁门的经历，现在才回想起来。这次，正在做的是回忆。",
+            "lines": [
+              "I remember *locking* the door."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 37.322,
+            "caption": "这位同事说起寄信的事。她是在提醒对方，还是在回想一个细节？",
+            "lines": [
+              "I remember putting the letter in the box."
+            ]
+          },
+          {
+            "id": "letter",
+            "at": 44.54,
+            "caption": "",
+            "lines": [
+              "I remember putting the letter in the box."
+            ]
+          },
+          {
+            "id": "letterZh",
+            "at": 47.598,
+            "caption": "我记得把信放进了箱子里。放信在前，回想在后。至于对方有没有收到，句子没说。",
+            "lines": [
+              "I remember *putting* the letter in the box."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "核对留言",
+            "review": 28.858,
+            "openAt": 37.322,
+            "at": 43.14,
+            "resume": 44.39
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.074,
+          9.412,
+          18.66,
+          26.424,
+          28.858,
+          37.322,
+          44.54,
+          47.598
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G04/chapter-3.mp3",
+        "seconds": 43.152,
+        "cues": [
+          {
+            "id": "diff",
+            "at": 0.75,
+            "caption": "把刚才的提醒改成一条事后回复。后面仍然是不定式，可整句话已经变了。",
+            "lines": [
+              "Remember to lock the door.::提醒"
+            ]
+          },
+          {
+            "id": "done",
+            "at": 8.586,
+            "caption": "",
+            "lines": [
+              "I remembered to lock the door."
+            ]
+          },
+          {
+            "id": "doneZh",
+            "at": 11.02,
+            "caption": "我没忘了锁门，已经锁了。这次说的是当时记得去做，并且做了。看看前面，提醒已经变成了对过去的报告。",
+            "lines": [
+              "I *remembered* to lock the door."
+            ]
+          },
+          {
+            "id": "check3",
+            "at": 22.196,
+            "caption": "负责人要把订房标成已办。哪条消息明确说这件事没忘，已经办了？",
+            "lines": [
+              "A  I remembered to book a room.",
+              "B  Remember to book a room."
+            ]
+          },
+          {
+            "id": "booked",
+            "at": 30.062,
+            "caption": "",
+            "lines": [
+              "I remembered to book a room."
+            ]
+          },
+          {
+            "id": "bookedZh",
+            "at": 32.568,
+            "caption": "我记得去订房了。另一条只是提醒。先看前面的动词和句子在做什么，再把后面的形式放进去理解。",
+            "lines": [
+              "I *remembered* to book a room."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "完成了吗",
+            "review": 11.02,
+            "openAt": 22.196,
+            "at": 28.662,
+            "resume": 29.912
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.586,
+          11.02,
+          22.196,
+          30.062,
+          32.568
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/seventeenth/G04/explain-1.mp3",
+        "seconds": 9.454,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.878
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G04/explain-2.mp3",
+        "seconds": 8.494,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G04/explain-3.mp3",
+        "seconds": 8.902,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G04/explain-4.mp3",
+        "seconds": 8.182,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G04/explain-5.mp3",
+        "seconds": 9.454,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:walk": [
+        5.69
+      ],
+      "0:stopZh": [
+        5.46
+      ],
+      "0:talkZh": [
+        6.17
+      ],
+      "0:two": [
+        5.35
+      ],
+      "1:remindZh": [
+        4.87
+      ],
+      "1:recall": [
+        2.67
+      ],
+      "1:letterZh": [
+        4.4
+      ],
+      "2:doneZh": [
+        6.04
+      ],
+      "2:bookedZh": [
+        3.85
+      ]
+    },
+    "captions": {
+      "0:walk": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:stopZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:talkZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:two": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:remindZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:recall": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:letterZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:doneZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:bookedZh": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "G05": {
+    "phases": [
+      "答应做和请别人做",
+      "位置相同，动作方向会变",
+      "把分工写回行动表"
+    ],
+    "checks": {
+      "1": {
+        "kind": "word",
+        "prompt": "如果大家都照安排做，谁要开车把客人送回家？请点人名。",
+        "sentence": "Jo asked Mia to drive Ben home.",
+        "selection": {},
+        "answer": "@2",
+        "hint": "乔提出了请求。先找她把这项任务交给了谁，别选被送回家的人。",
+        "gloss": "drive someone home 开车送某人回家"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "同事要求有人到机场去接一位歌手。哪条留言把米娅安排成被接的人？",
+        "sentence": "A  I want Mia to meet Jo at the airport.\nB  I want Mia to be met at the airport.",
+        "pieces": [
+          "A",
+          "B"
+        ],
+        "answer": "B",
+        "hint": "两处人名位置完全一样。找不定式里面表示被动的两个词。",
+        "gloss": "airport 机场 · meet 迎接 · met 是 meet 的过去分词"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "谁开车，谁坐车？只填原话能确定的安排。",
+        "sentence": "Ben wants Jo to be driven home.",
+        "pieces": [
+          "本开车，乔坐车",
+          "乔开车，本坐车",
+          "司机没说，乔坐车"
+        ],
+        "answer": "司机没说，乔坐车",
+        "hint": "本说的是自己的愿望。乔和送回家之间是主动还是被动？",
+        "gloss": "drive 开车送 · driven 是 drive 的过去分词"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/seventeenth/G05/chapter-1.mp3",
+        "seconds": 58.884,
+        "cues": [
+          {
+            "id": "open",
+            "at": 1.35,
+            "caption": "乐队要派人去车站接乔。你在安排车辆，先听两种说法。注意该给谁留车。",
+            "lines": [
+              "车站接人 · 乔等在车站"
+            ]
+          },
+          {
+            "id": "promise",
+            "at": 8.706,
+            "caption": "",
+            "lines": [
+              "I promised to pick Jo up."
+            ]
+          },
+          {
+            "id": "promiseZh",
+            "at": 10.972,
+            "caption": "我答应去接乔。谁作了承诺？我。去接乔也是我答应要做的事。",
+            "lines": [
+              "*I* promised to pick Jo up."
+            ]
+          },
+          {
+            "id": "ask",
+            "at": 18.396,
+            "caption": "",
+            "lines": [
+              "I asked Ben to pick Jo up."
+            ]
+          },
+          {
+            "id": "askZh",
+            "at": 20.83,
+            "caption": "我请本去接乔。开口请求的人还是我。谁被请去做这件事？这次是本。",
+            "lines": [
+              "I asked *Ben* to pick Jo up."
+            ]
+          },
+          {
+            "id": "name",
+            "at": 28.806,
+            "caption": "在接人这个动作里，本就相当于它的主语。语法书把这样的角色叫作不定式的逻辑主语。先看谁请了谁，再把动作接上去。",
+            "lines": [
+              "I asked Ben *to pick Jo up*."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 41.214,
+            "caption": "如果大家都照安排做，谁要开车把客人送回家？请点人名。",
+            "lines": [
+              "Jo asked Mia to drive Ben home."
+            ]
+          },
+          {
+            "id": "task",
+            "at": 47.952,
+            "caption": "",
+            "lines": [
+              "Jo asked Mia to drive Ben home."
+            ]
+          },
+          {
+            "id": "taskZh",
+            "at": 50.866,
+            "caption": "乔请米娅开车送本回家。乔提出要求，米娅负责开车，本坐车。",
+            "lines": [
+              "Jo asked *Mia* to drive Ben home."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "接站分工",
+            "review": 20.83,
+            "openAt": 41.214,
+            "at": 46.552,
+            "resume": 47.802
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.706,
+          10.972,
+          18.396,
+          20.83,
+          28.806,
+          41.214,
+          47.952,
+          50.866
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G05/chapter-2.mp3",
+        "seconds": 60.404,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "负责人又提了两个要求。这次，两句里紧跟在希望后面的都是本。",
+            "lines": [
+              "接送表 · 负责人提出要求"
+            ]
+          },
+          {
+            "id": "active",
+            "at": 7.866,
+            "caption": "",
+            "lines": [
+              "I want Ben to meet Jo at the station."
+            ]
+          },
+          {
+            "id": "activeZh",
+            "at": 11.092,
+            "caption": "我希望本去车站接乔。后面是主动的接人动作。本是这个小动作的主语，也是去接人的人。",
+            "lines": [
+              "I want Ben *to meet* Jo at the station."
+            ]
+          },
+          {
+            "id": "passive",
+            "at": 19.968,
+            "caption": "",
+            "lines": [
+              "I want Ben to be met at the station."
+            ]
+          },
+          {
+            "id": "passiveZh",
+            "at": 22.954,
+            "caption": "我希望有人到车站接本。注意多出来的被动结构。这次本仍是后面这个动作的逻辑主语，可他是被接的。",
+            "lines": [
+              "I want Ben *to be met* at the station."
+            ]
+          },
+          {
+            "id": "unknown",
+            "at": 33.912,
+            "caption": "负责人只提出要有人接本，没说派谁。现在给车队填表，接人的那一栏就要先留空。",
+            "lines": [
+              "I want Ben to be met at the station."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 42.848,
+            "caption": "同事要求有人到机场去接一位歌手。哪条留言把米娅安排成被接的人？",
+            "lines": [
+              "A  I want Mia to meet Jo at the airport.",
+              "B  I want Mia to be met at the airport."
+            ]
+          },
+          {
+            "id": "airport",
+            "at": 50.642,
+            "caption": "",
+            "lines": [
+              "I want Mia to be met at the airport."
+            ]
+          },
+          {
+            "id": "airportZh",
+            "at": 53.316,
+            "caption": "我希望有人去机场接米娅。米娅等着被接。第一句才是让她去接乔。",
+            "lines": [
+              "I want Mia *to be met* at the airport."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "动作方向",
+            "review": 22.954,
+            "openAt": 42.848,
+            "at": 49.242,
+            "resume": 50.492
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.866,
+          11.092,
+          19.968,
+          22.954,
+          33.912,
+          42.848,
+          50.642,
+          53.316
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G05/chapter-3.mp3",
+        "seconds": 35.99,
+        "cues": [
+          {
+            "id": "check",
+            "at": 0.75,
+            "caption": "最后核对一张送站安排单。先看是谁提出了希望，再看谁和车上的动作有关。",
+            "lines": [
+              "排练后 · 晚间送站"
+            ]
+          },
+          {
+            "id": "list",
+            "at": 9.138,
+            "caption": "如果强调谁被送回家，就给乘客留一栏。没有写出司机的名字，先别猜。",
+            "lines": [
+              "司机　　乘客"
+            ]
+          },
+          {
+            "id": "check3",
+            "at": 16.462,
+            "caption": "谁开车，谁坐车？只填原话能确定的安排。",
+            "lines": [
+              "Ben wants Jo to be driven home."
+            ]
+          },
+          {
+            "id": "home",
+            "at": 22.576,
+            "caption": "",
+            "lines": [
+              "Ben wants Jo to be driven home."
+            ]
+          },
+          {
+            "id": "homeZh",
+            "at": 25.634,
+            "caption": "本希望有人开车送乔回家。本是提出愿望的人，乔是乘客。不能因为句子里还有本，就自动把驾驶任务给他。",
+            "lines": [
+              "Ben wants *Jo* to be driven home."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "填行动表",
+            "review": 0.75,
+            "openAt": 16.462,
+            "at": 21.176,
+            "resume": 22.426
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          9.138,
+          16.462,
+          22.576,
+          25.634
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/seventeenth/G05/explain-1.mp3",
+        "seconds": 8.59,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G05/explain-2.mp3",
+        "seconds": 8.758,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G05/explain-3.mp3",
+        "seconds": 9.286,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G05/explain-4.mp3",
+        "seconds": 9.142,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G05/explain-5.mp3",
+        "seconds": 9.622,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:name": [
+        3.74,
+        7.87
+      ],
+      "1:activeZh": [
+        4.4
+      ],
+      "1:passiveZh": [
+        4.96
+      ],
+      "1:unknown": [
+        3.77
+      ],
+      "2:homeZh": [
+        5.06
+      ]
+    },
+    "captions": {
+      "0:name": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "1:activeZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:passiveZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:unknown": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:homeZh": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "G06": {
+    "phases": [
+      "从宾语到主语",
+      "穿过长主语找谓语",
+      "句首的活动和背景"
+    ],
+    "checks": {
+      "1": {
+        "kind": "span",
+        "prompt": "先不管这项活动需要什么。把摄影师说的这项活动完整圈出来。",
+        "sentence": "Taking photos of birds takes patience.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@0-3",
+        "hint": "照片里拍的是什么也属于这项活动。把表示需要的动词留在后面。",
+        "gloss": "take photos 拍照 · bird 鸟 · patience 耐心"
+      },
+      "2": {
+        "kind": "word",
+        "prompt": "现在选出主句里真正表示需要的那个动词。",
+        "sentence": "Taking photos of birds takes patience.",
+        "selection": {},
+        "answer": "@4",
+        "hint": "前面的词和照片搭配，说拍照。找一找和耐心连用的那个动词。",
+        "gloss": "patience 耐心"
+      },
+      "3": {
+        "kind": "word",
+        "prompt": "这句话里，谁做出了听见这个动作？请点主句主语。",
+        "sentence": "Walking to school, Ben heard a bell.",
+        "selection": {},
+        "answer": "@3",
+        "hint": "先找到听见，再问是谁听见。走路是当时的背景。",
+        "gloss": "hear 听见 · bell 铃声"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/seventeenth/G06/chapter-1.mp3",
+        "seconds": 50.212,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "还记得把做音乐这项活动放在喜欢后面吗？现在让活动走到句首，说说做这件事需要什么。",
+            "lines": [
+              "I enjoy making music.::我喜欢创作音乐"
+            ]
+          },
+          {
+            "id": "line",
+            "at": 10.074,
+            "caption": "",
+            "lines": [
+              "Making music takes time."
+            ]
+          },
+          {
+            "id": "translate",
+            "at": 12.82,
+            "caption": "创作音乐需要时间。需要时间的是音乐本身，还是创作这件事？把前面两个词合起来，才说清主语。",
+            "lines": [
+              "*Making music* takes time."
+            ]
+          },
+          {
+            "id": "one",
+            "at": 24.196,
+            "caption": "这整个活动可以换成一件事。说一项活动需要时间，后面的动词按单数来用。",
+            "lines": [
+              "Making music takes time."
+            ]
+          },
+          {
+            "id": "detail",
+            "at": 32.254,
+            "caption": "",
+            "lines": [
+              "Making short films takes time."
+            ]
+          },
+          {
+            "id": "detailZh",
+            "at": 35.168,
+            "caption": "制作短片也需要时间。短片是复数，可它只是制作的对象。整个主语仍然是一项活动。",
+            "lines": [
+              "*Making short films* takes time."
+            ]
+          },
+          {
+            "id": "verb",
+            "at": 43.916,
+            "caption": "看主句的动词，表示需要的词仍然带着单数变化。",
+            "lines": [
+              "Making short films *takes* time."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          10.074,
+          12.82,
+          24.196,
+          32.254,
+          35.168,
+          43.916
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G06/chapter-2.mp3",
+        "seconds": 45.032,
+        "cues": [
+          {
+            "id": "ready",
+            "at": 0.75,
+            "caption": "来读一句摄影师的心得。有两个长得很像的词。先把活动和它带着的内容放在一起，再往后找主句动词。",
+            "lines": [
+              "摄影课 · 拍鸟的心得"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 11.538,
+            "caption": "先不管这项活动需要什么。把摄影师说的这项活动完整圈出来。",
+            "lines": [
+              "Taking photos of birds takes patience."
+            ]
+          },
+          {
+            "id": "bird",
+            "at": 18.276,
+            "caption": "",
+            "lines": [
+              "Taking photos of birds takes patience."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 22.222,
+            "caption": "现在选出主句里真正表示需要的那个动词。",
+            "lines": [
+              "Taking photos of birds takes patience."
+            ]
+          },
+          {
+            "id": "inside",
+            "at": 27.688,
+            "caption": "拍鸟需要耐心。第一个词留在主语里面，说拍照。它带着拍的对象和照片内容。",
+            "lines": [
+              "*Taking photos of birds* takes patience."
+            ]
+          },
+          {
+            "id": "outside",
+            "at": 36.224,
+            "caption": "第二个才是主句动词，说这项活动需要什么。换成这件事需要耐心，主干就很清楚了。",
+            "lines": [
+              "Taking photos of birds *takes* patience."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "抓完整活动",
+            "review": 0.75,
+            "openAt": 11.538,
+            "at": 16.876,
+            "resume": 18.126
+          },
+          {
+            "step": 2,
+            "label": "定位谓语",
+            "review": 18.276,
+            "openAt": 22.222,
+            "at": 26.288,
+            "resume": 27.538
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          11.538,
+          18.276,
+          22.222,
+          27.688,
+          36.224
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G06/chapter-3.mp3",
+        "seconds": 51.226,
+        "cues": [
+          {
+            "id": "contrast",
+            "at": 0.75,
+            "caption": "再听一句。开头还是拍照，可这次，后面有一个人自己在做动作。",
+            "lines": [
+              "摄影课 · 另一段经历"
+            ]
+          },
+          {
+            "id": "photographer",
+            "at": 7.794,
+            "caption": "",
+            "lines": [
+              "Taking photos by the river, Mia spotted a fox."
+            ]
+          },
+          {
+            "id": "photoZh",
+            "at": 12.148,
+            "caption": "米娅在河边拍照时，发现了一只狐狸。谁发现的？米娅。开头的拍照说的是她当时在做什么。",
+            "lines": [
+              "~Taking photos by the river,~ *Mia* spotted a fox."
+            ]
+          },
+          {
+            "id": "remove",
+            "at": 22.292,
+            "caption": "把拍照这段轻轻读过，米娅发现一只狐狸，主干还在。以后读句首的分词短语，还会用到这个办法。",
+            "lines": [
+              "~Taking photos by the river,~ *Mia spotted a fox.*"
+            ]
+          },
+          {
+            "id": "check3",
+            "at": 32.396,
+            "caption": "这句话里，谁做出了听见这个动作？请点主句主语。",
+            "lines": [
+              "Walking to school, Ben heard a bell."
+            ]
+          },
+          {
+            "id": "heard",
+            "at": 38.582,
+            "caption": "",
+            "lines": [
+              "Walking to school, Ben heard a bell."
+            ]
+          },
+          {
+            "id": "heardZh",
+            "at": 41.808,
+            "caption": "本走路去学校时，听见了铃声。后面有自己的主语本，走路这段就不用抢着当主语了。",
+            "lines": [
+              "~Walking to school,~ *Ben* heard a bell."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "谁是主语",
+            "review": 12.148,
+            "openAt": 32.396,
+            "at": 37.182,
+            "resume": 38.432
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.794,
+          12.148,
+          22.292,
+          32.396,
+          38.582,
+          41.808
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/seventeenth/G06/explain-1.mp3",
+        "seconds": 7.942,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G06/explain-2.mp3",
+        "seconds": 10.102,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G06/explain-3.mp3",
+        "seconds": 10.198,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.734
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G06/explain-4.mp3",
+        "seconds": 12.608,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          },
+          {
+            "at": 6
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G06/explain-5.mp3",
+        "seconds": 10.966,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.878
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:start": [
+        3.34
+      ],
+      "0:translate": [
+        6.27
+      ],
+      "0:detailZh": [
+        5.28
+      ],
+      "1:ready": [
+        4.96
+      ],
+      "1:inside": [
+        4.36
+      ],
+      "1:outside": [
+        4.02
+      ],
+      "2:photoZh": [
+        4.94
+      ],
+      "2:remove": [
+        4.97
+      ],
+      "2:heardZh": [
+        3.14
+      ]
+    },
+    "captions": {
+      "0:start": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:translate": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:detailZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:ready": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:inside": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:outside": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:photoZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:remove": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:heardZh": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "G07": {
+    "phases": [
+      "先把行动当成讨论对象",
+      "日常表达中把长主语放后面"
+    ],
+    "checks": {
+      "1": {
+        "kind": "span",
+        "prompt": "旅行提示里，谁或者什么可能是危险的？请圈出整个主语。",
+        "sentence": "To drive in this fog would be dangerous.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@0-4",
+        "hint": "是雾本身，还是在这种雾里开车这件事？把开车的环境也带上。",
+        "gloss": "fog 雾 · dangerous 危险的"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "车站要求大家保管好票。哪句既保留原意，又把具体行动放到了后面？",
+        "sentence": "To keep your ticket is important.",
+        "pieces": [
+          "Your ticket is cheap.",
+          "It is important to keep your ticket.",
+          "It is easy to keep your ticket."
+        ],
+        "answer": "It is important to keep your ticket.",
+        "hint": "保留原来的评价“重要”，也要留下保管票这个动作。",
+        "gloss": "keep 保留 · ticket 票 · important 重要的"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/seventeenth/G07/chapter-1.mp3",
+        "seconds": 66.686,
+        "cues": [
+          {
+            "id": "station",
+            "at": 1.35,
+            "caption": "晚高峰，有人提议让所有人等下一班车。调度员不同意。我们先听他把哪件事摆到句首。",
+            "lines": [
+              "车站 · 调度员的顾虑"
+            ]
+          },
+          {
+            "id": "wait",
+            "at": 10.146,
+            "caption": "",
+            "lines": [
+              "To wait another hour would be unfair."
+            ]
+          },
+          {
+            "id": "waitZh",
+            "at": 13.372,
+            "caption": "再等一个小时，对大家不公平。前面的不定式短语，把要讨论的行动摆了出来。什么不公平？再等一个小时。",
+            "lines": [
+              "*To wait another hour* would be unfair."
+            ]
+          },
+          {
+            "id": "verb",
+            "at": 24.62,
+            "caption": "把整件事换成这个做法，后面仍能读出评价。所以这整段作主语，真正的谓语在后面。",
+            "lines": [
+              "To wait another hour *would be* unfair."
+            ]
+          },
+          {
+            "id": "principle",
+            "at": 33.326,
+            "caption": "",
+            "lines": [
+              "To teach is to learn."
+            ]
+          },
+          {
+            "id": "principleZh",
+            "at": 35.592,
+            "caption": "教学相长。字面上说，教也是学。第一个不定式作主语，第二个放在系动词后面，说明教这件事意味着什么。",
+            "lines": [
+              "*To teach* is to learn."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 48.02,
+            "caption": "旅行提示里，谁或者什么可能是危险的？请圈出整个主语。",
+            "lines": [
+              "To drive in this fog would be dangerous."
+            ]
+          },
+          {
+            "id": "fog",
+            "at": 55.166,
+            "caption": "",
+            "lines": [
+              "To drive in this fog would be dangerous."
+            ]
+          },
+          {
+            "id": "fogZh",
+            "at": 58.32,
+            "caption": "在这种大雾里开车会很危险。前面连同在雾里这个细节，共同组成了被评价的行动。",
+            "lines": [
+              "*To drive in this fog* would be dangerous."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "读出主语",
+            "review": 13.372,
+            "openAt": 48.02,
+            "at": 53.766,
+            "resume": 55.016
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          10.146,
+          13.372,
+          24.62,
+          33.326,
+          35.592,
+          48.02,
+          55.166,
+          58.32
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G07/chapter-2.mp3",
+        "seconds": 47.222,
+        "cues": [
+          {
+            "id": "alt",
+            "at": 0.75,
+            "caption": "同一条安全提醒，跟朋友说话时，通常会先给出评价，再说具体做什么。",
+            "lines": [
+              "To drive in this fog would be dangerous."
+            ]
+          },
+          {
+            "id": "easy",
+            "at": 9.714,
+            "caption": "",
+            "lines": [
+              "It would be dangerous to drive in this fog."
+            ]
+          },
+          {
+            "id": "easyZh",
+            "at": 13.108,
+            "caption": "在这种雾里开车会很危险。开头的形式主语先占位置，原来的行动整体放在后面，危险的程度和判断都没变。",
+            "lines": [
+              "To drive in this fog would be dangerous."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 23.942,
+            "caption": "车站要求大家保管好票。哪句既保留原意，又把具体行动放到了后面？",
+            "lines": [
+              "To keep your ticket is important."
+            ]
+          },
+          {
+            "id": "ticket",
+            "at": 32.528,
+            "caption": "",
+            "lines": [
+              "It is important to keep your ticket."
+            ]
+          },
+          {
+            "id": "ticketZh",
+            "at": 35.106,
+            "caption": "保管好票很重要。现在评价放到前面。像教也是学这种把两件事直接联系起来的表达，就不必照这个办法硬改了。",
+            "lines": [
+              "It is *important* to keep your ticket."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "保留原意",
+            "review": 13.108,
+            "openAt": 23.942,
+            "at": 31.128,
+            "resume": 32.378
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          9.714,
+          13.108,
+          23.942,
+          32.528,
+          35.106
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/seventeenth/G07/explain-1.mp3",
+        "seconds": 8.422,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G07/explain-2.mp3",
+        "seconds": 9.454,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G07/explain-3.mp3",
+        "seconds": 11.206,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.398
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G07/explain-4.mp3",
+        "seconds": 11.134,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:station": [
+        3.89
+      ],
+      "0:waitZh": [
+        2.94
+      ],
+      "0:verb": [
+        3.92
+      ],
+      "0:principleZh": [
+        2.99
+      ],
+      "0:fogZh": [
+        2.56
+      ],
+      "1:easyZh": [
+        2.55
+      ],
+      "1:ticketZh": [
+        4.27
+      ]
+    },
+    "captions": {
+      "0:station": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:waitZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:verb": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:principleZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:fogZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:easyZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:ticketZh": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "G08": {
+    "phases": [
+      "把过街看作一个完整事件",
+      "只描述看到的片段",
+      "从看见换到听见"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "录像只拍到中途几秒。哪句最贴合镜头里正在发生的事？",
+        "sentence": "I saw Ben ___ across the field.",
+        "pieces": [
+          "run",
+          "running",
+          "to run"
+        ],
+        "answer": "running",
+        "hint": "只看到了途中的片段。哪个形式把焦点放在进行中？",
+        "gloss": "run across 跑过 · field 场地"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "你经过排练室时，只听到了几句。要突出当时她正在唱，哪一句更贴切？",
+        "sentence": "A  I heard Mia singing the song.\nB  I heard Mia sing the song.",
+        "pieces": [
+          "A",
+          "B"
+        ],
+        "answer": "A",
+        "hint": "把刚才车上看到的一小段换成经过门口时听到的一小段。",
+        "gloss": "hear 听见 · sing 唱"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/seventeenth/G08/chapter-1.mp3",
+        "seconds": 32.738,
+        "cues": [
+          {
+            "id": "street",
+            "at": 1.35,
+            "caption": "你站在路口，朋友乔正要从你身旁出发。你一直看着她走到了对面。",
+            "lines": [
+              "路口 · 从迈出第一步到走到对面"
+            ]
+          },
+          {
+            "id": "all",
+            "at": 8.466,
+            "caption": "",
+            "lines": [
+              "I saw Jo cross the street."
+            ]
+          },
+          {
+            "id": "allZh",
+            "at": 10.804,
+            "caption": "我看见乔穿过了马路。顺着绿色的线，从这头看到对面。说话人把过街当作一个完整事件来讲。",
+            "lines": [
+              "I saw Jo *cross* the street."
+            ]
+          },
+          {
+            "id": "shape",
+            "at": 21.72,
+            "caption": "看见谁？乔。她做了什么？穿过马路。这个搭配里，人物后面直接用动词原形，前面不用加不定式标记。",
+            "lines": [
+              "I saw *Jo cross* the street."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          8.466,
+          10.804,
+          21.72
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G08/chapter-2.mp3",
+        "seconds": 49.582,
+        "cues": [
+          {
+            "id": "turn",
+            "at": 0.75,
+            "caption": "现在把镜头换到车上的乘客。车开过路口时，他正好看到乔走在马路中间。",
+            "lines": [
+              "公交车经过路口"
+            ]
+          },
+          {
+            "id": "some",
+            "at": 8.418,
+            "caption": "",
+            "lines": [
+              "I saw Jo crossing the street."
+            ]
+          },
+          {
+            "id": "part",
+            "at": 11.236,
+            "caption": "我看见乔正在过马路。这次只把正在进行的一段放进画面里。看到的是她在过街，没交代是否看到了终点。",
+            "lines": [
+              "I saw Jo *crossing* the street."
+            ]
+          },
+          {
+            "id": "limit",
+            "at": 22.57,
+            "caption": "句子没讲到终点，不等于乔一定没走到对面。两种形式改变的是讲述的角度。",
+            "lines": [
+              "I saw Jo cross the street.",
+              "I saw Jo *crossing* the street."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 30.586,
+            "caption": "录像只拍到中途几秒。哪句最贴合镜头里正在发生的事？",
+            "lines": [
+              "I saw Ben ___ across the field."
+            ]
+          },
+          {
+            "id": "run",
+            "at": 37.18,
+            "caption": "",
+            "lines": [
+              "I saw Ben running across the field."
+            ]
+          },
+          {
+            "id": "runZh",
+            "at": 40.094,
+            "caption": "我看见本正跑过场地。这里只呈现片段。跑这个词在变形时，最后的辅音字母要再写一次。",
+            "lines": [
+              "I saw Ben *running* across the field."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "证据范围",
+            "review": 11.236,
+            "openAt": 30.586,
+            "at": 35.78,
+            "resume": 37.03
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.418,
+          11.236,
+          22.57,
+          30.586,
+          37.18,
+          40.094
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G08/chapter-3.mp3",
+        "seconds": 38.914,
+        "cues": [
+          {
+            "id": "music",
+            "at": 0.75,
+            "caption": "换到排练室。耳朵也可以像眼睛一样，把一个动作当成整体，或者只抓住其中一段。",
+            "lines": [
+              "排练室 · 门外传来的歌声"
+            ]
+          },
+          {
+            "id": "whole",
+            "at": 9.546,
+            "caption": "",
+            "lines": [
+              "I heard Mia sing the song."
+            ]
+          },
+          {
+            "id": "wholeZh",
+            "at": 12.052,
+            "caption": "我听到米娅唱了那首歌。这里把唱这首歌当作一个事件来讲。",
+            "lines": [
+              "I heard Mia *sing* the song."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 18.61,
+            "caption": "你经过排练室时，只听到了几句。要突出当时她正在唱，哪一句更贴切？",
+            "lines": [
+              "A  I heard Mia singing the song.",
+              "B  I heard Mia sing the song."
+            ]
+          },
+          {
+            "id": "heard",
+            "at": 27.028,
+            "caption": "",
+            "lines": [
+              "I heard Mia singing the song."
+            ]
+          },
+          {
+            "id": "heardZh",
+            "at": 29.846,
+            "caption": "我听见米娅正在唱那首歌。强调听见时正在唱，至于她有没有唱完，这一句不作保证。",
+            "lines": [
+              "I heard Mia *singing* the song."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "听到哪段",
+            "review": 12.052,
+            "openAt": 18.61,
+            "at": 25.628,
+            "resume": 26.878
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          9.546,
+          12.052,
+          18.61,
+          27.028,
+          29.846
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/seventeenth/G08/explain-1.mp3",
+        "seconds": 8.758,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G08/explain-2.mp3",
+        "seconds": 8.734,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G08/explain-3.mp3",
+        "seconds": 8.35,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G08/explain-4.mp3",
+        "seconds": 8.518,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:allZh": [
+        6.35
+      ],
+      "0:shape": [
+        4.31
+      ],
+      "1:part": [
+        5.84
+      ],
+      "1:runZh": [
+        3.9
+      ],
+      "2:heardZh": [
+        2.41
+      ]
+    },
+    "captions": {
+      "0:allZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:shape": [
+        [
+          1,
+          4
+        ]
+      ],
+      "1:part": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:runZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:heardZh": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "U16": {
+    "phases": [
+      "三种安排，动作都用原形",
+      "被要求做时出现 to"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "训练结束后，是队员们主动想留下加练。教练同意了，哪句最能表达允许？",
+        "sentence": "A  The coach made us stay.\nB  The coach let us stay.",
+        "pieces": [
+          "A",
+          "B"
+        ],
+        "answer": "B",
+        "hint": "是教练要求大家不能走，还是队员得到同意？",
+        "gloss": "coach 教练 · stay 留下"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "老师要求大家再试一次。从大家的角度转述，选好后半句。",
+        "sentence": "The teacher made us try again.\nWe were made ___ again.",
+        "pieces": [
+          "to try",
+          "try",
+          "trying"
+        ],
+        "answer": "to try",
+        "hint": "我们到了句首。遇到被要求做的搭配，原形前要补回什么？",
+        "gloss": "try 尝试 · again 再一次"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/seventeenth/U16/chapter-1.mp3",
+        "seconds": 68.878,
+        "cues": [
+          {
+            "id": "intro",
+            "at": 1.35,
+            "caption": "排练室的门关了。房间里有位老师和几个学生。听三句话，看看谁在做事，谁在作安排。",
+            "lines": [
+              "排练现场 · 重新唱一遍"
+            ]
+          },
+          {
+            "id": "make",
+            "at": 11.346,
+            "caption": "",
+            "lines": [
+              "The teacher made us sing again."
+            ]
+          },
+          {
+            "id": "makeZh",
+            "at": 14.26,
+            "caption": "老师让我们又唱了一遍。这里带有要求的意思。老师提出要求，我们唱。人放在中间，唱这个动词直接用原形。",
+            "lines": [
+              "The teacher made *us sing* again."
+            ]
+          },
+          {
+            "id": "let",
+            "at": 25.284,
+            "caption": "",
+            "lines": [
+              "The teacher let us sing again."
+            ]
+          },
+          {
+            "id": "letZh",
+            "at": 27.862,
+            "caption": "老师允许我们再唱一遍。刚才是要求，这次是给许可。不管态度怎样变，唱歌的人还是我们。",
+            "lines": [
+              "The teacher *let* us sing again."
+            ]
+          },
+          {
+            "id": "have",
+            "at": 38.02,
+            "caption": "",
+            "lines": [
+              "The teacher had Ben start the music."
+            ]
+          },
+          {
+            "id": "haveZh",
+            "at": 41.078,
+            "caption": "老师安排本播放音乐。这里是交代某人做事。后面仍然是人加动词原形，不能照搬请某人去做的那种结构。",
+            "lines": [
+              "The teacher *had Ben start* the music."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 51.842,
+            "caption": "训练结束后，是队员们主动想留下加练。教练同意了，哪句最能表达允许？",
+            "lines": [
+              "A  The coach made us stay.",
+              "B  The coach let us stay."
+            ]
+          },
+          {
+            "id": "stay",
+            "at": 61.076,
+            "caption": "",
+            "lines": [
+              "The coach let us stay."
+            ]
+          },
+          {
+            "id": "stayZh",
+            "at": 63.27,
+            "caption": "教练允许我们留下。得到许可，不表示被迫。",
+            "lines": [
+              "The coach *let* us stay."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "读出许可",
+            "review": 27.862,
+            "openAt": 51.842,
+            "at": 59.676,
+            "resume": 60.926
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          11.346,
+          14.26,
+          25.284,
+          27.862,
+          38.02,
+          41.078,
+          51.842,
+          61.076,
+          63.27
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/U16/chapter-2.mp3",
+        "seconds": 67.09,
+        "cues": [
+          {
+            "id": "track",
+            "at": 0.75,
+            "caption": "接着看一条训练记录。换个说话角度，从被要求的人说起。",
+            "lines": [
+              "训练记录 · 跑步"
+            ]
+          },
+          {
+            "id": "run",
+            "at": 6.834,
+            "caption": "",
+            "lines": [
+              "The coach made us run."
+            ]
+          },
+          {
+            "id": "runZh",
+            "at": 9.028,
+            "caption": "教练要求我们跑步。主动句里，要求之后是我们，再接跑的原形。",
+            "lines": [
+              "The coach made *us run*."
+            ]
+          },
+          {
+            "id": "who",
+            "at": 16.764,
+            "caption": "把我们移到主语的位置，换成我们被要求。跑步的人没变，动词前面会多出一个小词。",
+            "lines": [
+              "The coach made us run."
+            ]
+          },
+          {
+            "id": "passive",
+            "at": 26.042,
+            "caption": "",
+            "lines": [
+              "We were made to run."
+            ]
+          },
+          {
+            "id": "passiveZh",
+            "at": 28.236,
+            "caption": "我们被要求跑步。记住这一组主动和被动。表示被允许时，日常英语常常会换一个动词。",
+            "lines": [
+              "We were made *to run*."
+            ]
+          },
+          {
+            "id": "allow",
+            "at": 37.914,
+            "caption": "",
+            "lines": [
+              "We were allowed to rest."
+            ]
+          },
+          {
+            "id": "allowZh",
+            "at": 40.252,
+            "caption": "我们获准休息。讲许可，记住这个常用说法，不要把前面的变化原样套在每个动词上。",
+            "lines": [
+              "We were *allowed to rest*."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 49.438,
+            "caption": "老师要求大家再试一次。从大家的角度转述，选好后半句。",
+            "lines": [
+              "The teacher made us try again.",
+              "We were made ___ again."
+            ]
+          },
+          {
+            "id": "again",
+            "at": 56.272,
+            "caption": "",
+            "lines": [
+              "We were made to try again."
+            ]
+          },
+          {
+            "id": "againZh",
+            "at": 58.706,
+            "caption": "我们被要求再试一次。主语换成我们，前面用被动，后面的动作补上不定式标记。",
+            "lines": [
+              "We were made *to try* again."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "转述要求",
+            "review": 28.236,
+            "openAt": 49.438,
+            "at": 54.872,
+            "resume": 56.122
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.834,
+          9.028,
+          16.764,
+          26.042,
+          28.236,
+          37.914,
+          40.252,
+          49.438,
+          56.272,
+          58.706
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/seventeenth/U16/explain-1.mp3",
+        "seconds": 13.15,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/U16/explain-2.mp3",
+        "seconds": 10.174,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/U16/explain-3.mp3",
+        "seconds": 9.478,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/U16/explain-4.mp3",
+        "seconds": 8.494,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.198
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:intro": [
+        5.17
+      ],
+      "0:makeZh": [
+        3.65
+      ],
+      "0:letZh": [
+        5.59
+      ],
+      "0:haveZh": [
+        4.26
+      ],
+      "1:who": [
+        3.7
+      ],
+      "1:passiveZh": [
+        4.22
+      ],
+      "1:againZh": [
+        1.99
+      ]
+    },
+    "captions": {
+      "0:intro": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:makeZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:letZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:haveZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:who": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:passiveZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:againZh": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "G09": {
+    "phases": [
+      "计划里谁修，谁被修",
+      "动名词也能表达被动",
+      "说了谁做才填谁"
+    ],
+    "checks": {
+      "1": {
+        "kind": "word",
+        "prompt": "编辑转来一条要求。请点原文里的名词，表示等待检查的东西。",
+        "sentence": "Jo wants the report to be checked today.",
+        "selection": {},
+        "answer": "@3",
+        "hint": "别选提出要求的人。后面是被检查，什么东西要接受检查？",
+        "gloss": "report 报告 · check 检查"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "志愿者想表达「我不喜欢被打断」。怎样补全才能保留这个意思？",
+        "sentence": "I dislike ___.",
+        "pieces": [
+          "interrupting people",
+          "being interrupted",
+          "to interrupt"
+        ],
+        "answer": "being interrupted",
+        "hint": "是别人打断我。需要一项活动，还要表示我承受动作。",
+        "gloss": "interrupt 打断 · interrupted 过去分词"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/seventeenth/G09/chapter-1.mp3",
+        "seconds": 62.29,
+        "cues": [
+          {
+            "id": "intro",
+            "at": 1.35,
+            "caption": "车队发来一张维修单。你要从里面分出维修人员和要修的东西。先读负责人的要求。",
+            "lines": [
+              "维修单 · 自行车"
+            ]
+          },
+          {
+            "id": "repair",
+            "at": 9.018,
+            "caption": "",
+            "lines": [
+              "I want Ben to repair the bike."
+            ]
+          },
+          {
+            "id": "actor",
+            "at": 11.596,
+            "caption": "我希望本来修车。本在修理这个动作里是执行者，车是他要修的东西。",
+            "lines": [
+              "I want Ben *to repair* the bike."
+            ]
+          },
+          {
+            "id": "new",
+            "at": 19.072,
+            "caption": "",
+            "lines": [
+              "I want the bike to be repaired."
+            ]
+          },
+          {
+            "id": "receiver",
+            "at": 21.41,
+            "caption": "我希望自行车得到修理。车到了前面，仍然是被修的东西。看修理这个词前后多了什么。",
+            "lines": [
+              "I want the bike *to be repaired*."
+            ]
+          },
+          {
+            "id": "build",
+            "at": 31.138,
+            "caption": "在不定式标记后面加上表示被动的助动词原形，再接修理的过去分词，就把被动关系说清了。这里的过去分词并不表示已经修好。",
+            "lines": [
+              "to repair",
+              "to *be repaired*::被修理"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 42.922,
+            "caption": "编辑转来一条要求。请点原文里的名词，表示等待检查的东西。",
+            "lines": [
+              "Jo wants the report to be checked today."
+            ]
+          },
+          {
+            "id": "report",
+            "at": 50.068,
+            "caption": "",
+            "lines": [
+              "Jo wants the report to be checked today."
+            ]
+          },
+          {
+            "id": "reportZh",
+            "at": 53.294,
+            "caption": "乔希望报告今天接受检查。知道要检查什么，谁检查却没写，不能顺手填上乔。",
+            "lines": [
+              "Jo wants *the report* to be checked today."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "审阅对象",
+            "review": 21.41,
+            "openAt": 42.922,
+            "at": 48.668,
+            "resume": 49.918
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.018,
+          11.596,
+          19.072,
+          21.41,
+          31.138,
+          42.922,
+          50.068,
+          53.294
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G09/chapter-2.mp3",
+        "seconds": 56.218,
+        "cues": [
+          {
+            "id": "change",
+            "at": 0.75,
+            "caption": "把维修单翻过去，看看顾客反馈。有人喜欢拍别人，有人却不喜欢被拍。",
+            "lines": [
+              "活动反馈 · 拍照"
+            ]
+          },
+          {
+            "id": "take",
+            "at": 8.346,
+            "caption": "",
+            "lines": [
+              "Ben enjoys photographing people."
+            ]
+          },
+          {
+            "id": "takeZh",
+            "at": 10.852,
+            "caption": "本喜欢给人拍照。享受这项活动的人，也在做拍照的动作。",
+            "lines": [
+              "Ben enjoys *photographing people*."
+            ]
+          },
+          {
+            "id": "taken",
+            "at": 17.42,
+            "caption": "",
+            "lines": [
+              "Ben dislikes being photographed."
+            ]
+          },
+          {
+            "id": "takenZh",
+            "at": 19.998,
+            "caption": "本不喜欢被拍照。在不喜欢后面要说一项活动。现在本是被拍的人，就用动名词的被动形式。",
+            "lines": [
+              "Ben dislikes *being photographed*."
+            ]
+          },
+          {
+            "id": "structure",
+            "at": 30.466,
+            "caption": "前面那个词变成动名词形式，后面仍然跟过去分词。两个词合起来，表示被拍。",
+            "lines": [
+              "*being* photographed::被拍照"
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 39.204,
+            "caption": "志愿者想表达「我不喜欢被打断」。怎样补全才能保留这个意思？",
+            "lines": [
+              "I dislike ___."
+            ]
+          },
+          {
+            "id": "interrupt",
+            "at": 46.998,
+            "caption": "",
+            "lines": [
+              "I dislike being interrupted."
+            ]
+          },
+          {
+            "id": "interruptZh",
+            "at": 49.744,
+            "caption": "我不喜欢被人打断。要是说打断别人，动作的方向就反过来了。",
+            "lines": [
+              "I dislike *being interrupted*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "说出感受",
+            "review": 19.998,
+            "openAt": 39.204,
+            "at": 45.598,
+            "resume": 46.848
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.346,
+          10.852,
+          17.42,
+          19.998,
+          30.466,
+          39.204,
+          46.998,
+          49.744
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G09/chapter-3.mp3",
+        "seconds": 22.948,
+        "cues": [
+          {
+            "id": "last",
+            "at": 0.75,
+            "caption": "被动关系里也可以明说让谁来做。重新打开那份报告的审阅要求。",
+            "lines": [
+              "审阅要求 · 增补一条"
+            ]
+          },
+          {
+            "id": "by",
+            "at": 7.866,
+            "caption": "",
+            "lines": [
+              "Jo wants the report to be checked by Mia."
+            ]
+          },
+          {
+            "id": "byZh",
+            "at": 11.644,
+            "caption": "乔希望报告由米娅检查。这回最后写出了检查人。乔提出要求，米娅负责检查，报告接受检查。",
+            "lines": [
+              "Jo wants the report to be checked *by Mia*."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          7.866,
+          11.644
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/seventeenth/G09/explain-1.mp3",
+        "seconds": 8.662,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G09/explain-2.mp3",
+        "seconds": 9.238,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G09/explain-3.mp3",
+        "seconds": 10.654,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G09/explain-4.mp3",
+        "seconds": 8.974,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G09/explain-5.mp3",
+        "seconds": 10.51,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.326
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:intro": [
+        1.91
+      ],
+      "0:receiver": [
+        5.66
+      ],
+      "0:build": [
+        7.48
+      ],
+      "0:reportZh": [
+        2.84
+      ],
+      "1:takenZh": [
+        5.27
+      ],
+      "1:structure": [
+        4.97
+      ],
+      "2:byZh": [
+        5.05
+      ]
+    },
+    "captions": {
+      "0:intro": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:receiver": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:build": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:reportZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:takenZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:structure": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:byZh": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "G10": {
+    "phases": [
+      "从判断时刻往前看",
+      "参照点也可以在过去",
+      "回想较早做过的事"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "你正在读赛后报道。哪一项排对了时间？",
+        "sentence": "Mia seemed to have left the stadium.",
+        "pieces": [
+          "先作出判断，再离场",
+          "先离场，再作出判断",
+          "两个动作一定同时"
+        ],
+        "answer": "先离场，再作出判断",
+        "hint": "主句说当时看起来怎样。里面的完成形式要从哪个时间向前看？",
+        "gloss": "seem 似乎 · leave 离开 · stadium 体育场"
+      },
+      "2": {
+        "kind": "span",
+        "prompt": "队员承认之前犯过一个错误。请圈出他承认的整件事，带上表示完成的部分。",
+        "sentence": "He admitted having made a mistake.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@2-5",
+        "hint": "承认是后来的动作。把先前做的事从表示完成的词开始读。",
+        "gloss": "admit 承认 · make a mistake 犯错"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/seventeenth/G10/chapter-1.mp3",
+        "seconds": 43.368,
+        "cues": [
+          {
+            "id": "live",
+            "at": 1.35,
+            "caption": "我们在听赛后报道。有人看到本拿着奖杯，就作了一个判断。先听这个判断是现在作的，还是过去作的。",
+            "lines": [
+              "比赛结束 · 看到奖杯"
+            ]
+          },
+          {
+            "id": "now",
+            "at": 10.938,
+            "caption": "",
+            "lines": [
+              "Ben seems to have won the race."
+            ]
+          },
+          {
+            "id": "think",
+            "at": 13.756,
+            "caption": "本好像赢了比赛。先抓主句动词，好像。说话人现在这样判断，至于赢比赛，发生在判断之前。",
+            "lines": [
+              "Ben *seems* to have won the race."
+            ]
+          },
+          {
+            "id": "form",
+            "at": 23.774,
+            "caption": "看不定式标记后面，先是表示完成的助动词，再是赢的过去分词。这种完成形式，把目光带回较早的事。",
+            "lines": [
+              "Ben seems *to have won* the race.::to have + 过去分词"
+            ]
+          },
+          {
+            "id": "time",
+            "at": 35.39,
+            "caption": "听到好像，还要留一点余地。这里说的是一个推测，正式结果得看成绩单。",
+            "lines": [
+              "Ben *seems* to have won the race."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          10.938,
+          13.756,
+          23.774,
+          35.39
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G10/chapter-2.mp3",
+        "seconds": 48.832,
+        "cues": [
+          {
+            "id": "past",
+            "at": 0.75,
+            "caption": "回到昨天的采访现场。记者回忆自己当时的判断。",
+            "lines": [
+              "昨天的采访 · 今天回想"
+            ]
+          },
+          {
+            "id": "then",
+            "at": 6.354,
+            "caption": "",
+            "lines": [
+              "Ben seemed to have won the race."
+            ]
+          },
+          {
+            "id": "thenZh",
+            "at": 9.268,
+            "caption": "本当时好像赢了比赛。作判断的时间也退到了过去。无论站在今天还是昨天，比赛都在那个判断之前。",
+            "lines": [
+              "Ben *seemed* to have won the race."
+            ]
+          },
+          {
+            "id": "pair",
+            "at": 19.664,
+            "caption": "现在看这里，两句的不定式完全一样。判断的时间跟着主句走，前面发生的事也跟着它找位置。",
+            "lines": [
+              "Ben *seems* to have won the race.",
+              "Ben *seemed* to have won the race."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 29.64,
+            "caption": "你正在读赛后报道。哪一项排对了时间？",
+            "lines": [
+              "Mia seemed to have left the stadium."
+            ]
+          },
+          {
+            "id": "left",
+            "at": 34.938,
+            "caption": "",
+            "lines": [
+              "Mia seemed to have left the stadium."
+            ]
+          },
+          {
+            "id": "leftZh",
+            "at": 37.756,
+            "caption": "米娅当时好像已经离开体育场了。离开在前，作出判断在后。至于她是否真的离开，这句话还没说死。",
+            "lines": [
+              "Mia seemed *to have left* the stadium."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "排出时间",
+            "review": 9.268,
+            "openAt": 29.64,
+            "at": 33.538,
+            "resume": 34.788
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.354,
+          9.268,
+          19.664,
+          29.64,
+          34.938,
+          37.756
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G10/chapter-3.mp3",
+        "seconds": 59.686,
+        "cues": [
+          {
+            "id": "recall",
+            "at": 0.75,
+            "caption": "采访中，队员特别提到一次训练。前面是记得，后面是他记得的那件事。",
+            "lines": [
+              "队员访谈 · 训练回忆"
+            ]
+          },
+          {
+            "id": "training",
+            "at": 8.826,
+            "caption": "",
+            "lines": [
+              "I remember having trained here before."
+            ]
+          },
+          {
+            "id": "trainedZh",
+            "at": 11.812,
+            "caption": "我记得以前在这里训练过。跟在记得后面，前一个助动词换成动名词的形式，后面仍接过去分词。",
+            "lines": [
+              "I remember *having trained* here before.::having + 过去分词"
+            ]
+          },
+          {
+            "id": "usual",
+            "at": 22.196,
+            "caption": "",
+            "lines": [
+              "I remember training here."
+            ]
+          },
+          {
+            "id": "usualZh",
+            "at": 24.774,
+            "caption": "我记得在这儿训练过。记得本身已经有回想的意思，所以日常这么说也很自然。完成形式能把先后关系标得更明确。",
+            "lines": [
+              "I remember *training* here.",
+              "I remember *having trained* here before."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 36.962,
+            "caption": "队员承认之前犯过一个错误。请圈出他承认的整件事，带上表示完成的部分。",
+            "lines": [
+              "He admitted having made a mistake."
+            ]
+          },
+          {
+            "id": "mistake",
+            "at": 45.38,
+            "caption": "",
+            "lines": [
+              "He admitted having made a mistake."
+            ]
+          },
+          {
+            "id": "end",
+            "at": 48.198,
+            "caption": "他承认自己犯过一个错误。犯错在先，承认在后。看见非谓语的完成形式，先找它相对于哪件事来说更早。",
+            "lines": [
+              "He admitted *having made a mistake*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "先做了什么",
+            "review": 11.812,
+            "openAt": 36.962,
+            "at": 43.98,
+            "resume": 45.23
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.826,
+          11.812,
+          22.196,
+          24.774,
+          36.962,
+          45.38,
+          48.198
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/seventeenth/G10/explain-1.mp3",
+        "seconds": 9.79,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G10/explain-2.mp3",
+        "seconds": 8.734,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G10/explain-3.mp3",
+        "seconds": 6.982,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/G10/explain-4.mp3",
+        "seconds": 8.83,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:live": [
+        5.3
+      ],
+      "0:think": [
+        3.7
+      ],
+      "0:form": [
+        6.23
+      ],
+      "1:thenZh": [
+        4.75
+      ],
+      "1:pair": [
+        3.94
+      ],
+      "1:leftZh": [
+        6.19
+      ],
+      "2:trainedZh": [
+        2.57
+      ],
+      "2:usualZh": [
+        7.42
+      ],
+      "2:end": [
+        5.16
+      ]
+    },
+    "captions": {
+      "0:live": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:think": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:form": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:thenZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:pair": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:leftZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:trainedZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:usualZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:end": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "U12": {
+    "phases": [
+      "没有写出的主语",
+      "要解决的究竟是哪类问题"
+    ],
+    "checks": {
+      "1": {
+        "kind": "word",
+        "prompt": "教练给米娅讲操作方法。按这个场景，谁要使用相机？",
+        "sentence": "The coach showed Mia how to use the camera.",
+        "selection": {},
+        "answer": "@3",
+        "hint": "教练在示范。谁得到了操作指导，准备自己用？",
+        "gloss": "show 演示 · use 使用 · camera 相机"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "你准备登车，朋友发来这条消息。哪条回复最有帮助？",
+        "sentence": "I don't know how to open the door.",
+        "pieces": [
+          "At six.",
+          "Press the green button.",
+          "At the station."
+        ],
+        "answer": "Press the green button.",
+        "hint": "要补的是地点、时间，还是操作方法？",
+        "gloss": "open 打开 · press 按 · button 按钮"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/seventeenth/U12/chapter-1.mp3",
+        "seconds": 59.24,
+        "cues": [
+          {
+            "id": "message",
+            "at": 1.35,
+            "caption": "乐队明天出发。我把箱子打开，发现有个问题还没弄清楚。",
+            "lines": [
+              "行李箱 · 还没收拾好"
+            ]
+          },
+          {
+            "id": "pack",
+            "at": 7.674,
+            "caption": "",
+            "lines": [
+              "I don't know what to bring."
+            ]
+          },
+          {
+            "id": "packZh",
+            "at": 9.7,
+            "caption": "我不知道该带什么。后面没有再写我，可要带东西的是我。把里面的意思展开听听。",
+            "lines": [
+              "I don't know *what to bring*."
+            ]
+          },
+          {
+            "id": "full",
+            "at": 17.488,
+            "caption": "",
+            "lines": [
+              "I don't know what I should bring."
+            ]
+          },
+          {
+            "id": "fullZh",
+            "at": 20.162,
+            "caption": "我不知道自己应该带什么。开头的疑问词，指的就是要带的东西。短一点的说法保留了这个问题。",
+            "lines": [
+              "what to bring",
+              "what *I should* bring"
+            ]
+          },
+          {
+            "id": "other",
+            "at": 29.746,
+            "caption": "",
+            "lines": [
+              "The guide told us where to meet."
+            ]
+          },
+          {
+            "id": "otherZh",
+            "at": 32.252,
+            "caption": "向导告诉我们在哪里集合。这里得到集合指示的是我们。谁要做后面的事，跟前面谁给谁指示有关。",
+            "lines": [
+              "The guide told *us* where to meet."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 41.99,
+            "caption": "教练给米娅讲操作方法。按这个场景，谁要使用相机？",
+            "lines": [
+              "The coach showed Mia how to use the camera."
+            ]
+          },
+          {
+            "id": "use",
+            "at": 48.488,
+            "caption": "",
+            "lines": [
+              "The coach showed Mia how to use the camera."
+            ]
+          },
+          {
+            "id": "useZh",
+            "at": 51.642,
+            "caption": "教练给米娅示范怎么用相机。把意思说全，就是米娅应该怎样操作。",
+            "lines": [
+              "The coach showed *Mia* how to use the camera."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "还原人物",
+            "review": 32.252,
+            "openAt": 41.99,
+            "at": 47.088,
+            "resume": 48.338
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          7.674,
+          9.7,
+          17.488,
+          20.162,
+          29.746,
+          32.252,
+          41.99,
+          48.488,
+          51.642
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/U12/chapter-2.mp3",
+        "seconds": 48.13,
+        "cues": [
+          {
+            "id": "location",
+            "at": 0.75,
+            "caption": "到车站后，大家都知道该带什么了，可还有一条消息没等到。",
+            "lines": [
+              "车站 · 等集合通知"
+            ]
+          },
+          {
+            "id": "where",
+            "at": 7.218,
+            "caption": "",
+            "lines": [
+              "We haven't decided where to meet."
+            ]
+          },
+          {
+            "id": "whereZh",
+            "at": 9.556,
+            "caption": "我们还没决定在哪里集合。疑问词换了，现在要补的是地点。",
+            "lines": [
+              "We haven't decided *where* to meet."
+            ]
+          },
+          {
+            "id": "when",
+            "at": 16.292,
+            "caption": "",
+            "lines": [
+              "We don't know when to leave."
+            ]
+          },
+          {
+            "id": "whenZh",
+            "at": 18.486,
+            "caption": "我们不知道该什么时候走。后面仍然是不定式，可开头问的是时间。先看疑问词，再看要做的动作。",
+            "lines": [
+              "We don't know *when* to leave."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 28.29,
+            "caption": "你准备登车，朋友发来这条消息。哪条回复最有帮助？",
+            "lines": [
+              "I don't know how to open the door."
+            ]
+          },
+          {
+            "id": "open",
+            "at": 34.476,
+            "caption": "",
+            "lines": [
+              "Press the green button."
+            ]
+          },
+          {
+            "id": "close",
+            "at": 36.574,
+            "caption": "按绿色按钮。对方问怎么开门，回复给出做法。并非所有问题都能缩短，普通的事实询问先保留完整小句。",
+            "lines": [
+              "how to open the door::怎么开门",
+              "Press the green button."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "找缺失信息",
+            "review": 9.556,
+            "openAt": 28.29,
+            "at": 33.076,
+            "resume": 34.326
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.218,
+          9.556,
+          16.292,
+          18.486,
+          28.29,
+          34.476,
+          36.574
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/seventeenth/U12/explain-1.mp3",
+        "seconds": 7.798,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/U12/explain-2.mp3",
+        "seconds": 7.846,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/U12/explain-3.mp3",
+        "seconds": 8.326,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/U12/explain-4.mp3",
+        "seconds": 8.59,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:packZh": [
+        4.61
+      ],
+      "0:fullZh": [
+        5.49
+      ],
+      "0:otherZh": [
+        4.63
+      ],
+      "1:whenZh": [
+        5.52
+      ],
+      "1:close": [
+        4.57
+      ]
+    },
+    "captions": {
+      "0:packZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:fullZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:otherZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:whenZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:close": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "U13": {
+    "phases": [
+      "过去常做的事",
+      "已经习惯和正在适应"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "两位护士聊起夜班。哪一位在回忆自己以前常上夜班？",
+        "sentence": "A  I used to work nights.\nB  I am used to working nights.",
+        "pieces": [
+          "A",
+          "B"
+        ],
+        "answer": "A",
+        "hint": "看前面有没有系动词，再比较表示工作的那个词用了什么形式。",
+        "gloss": "work 工作 · nights 在夜间"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "换一位刚入职的护士。她第一周上夜班很难熬，最近在慢慢适应。怎么突出这个过程？",
+        "sentence": "I ___ working nights.",
+        "pieces": [
+          "am getting used to",
+          "used to",
+          "am used to"
+        ],
+        "answer": "am getting used to",
+        "hint": "日程没变，改变的是我的感受。是已经习惯的状态，还是逐渐习惯的过程？",
+        "gloss": "working nights 上夜班"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/seventeenth/U13/chapter-1.mp3",
+        "seconds": 32.948,
+        "cues": [
+          {
+            "id": "old",
+            "at": 1.35,
+            "caption": "你在看一张旧照片。照片上的米娅每天骑车去上班，可她搬家以后，已经改乘地铁了。",
+            "lines": [
+              "搬家以前 · 自行车通勤"
+            ]
+          },
+          {
+            "id": "cycle",
+            "at": 9.498,
+            "caption": "",
+            "lines": [
+              "Mia used to cycle to work."
+            ]
+          },
+          {
+            "id": "cycleZh",
+            "at": 11.932,
+            "caption": "米娅以前常骑车上班。这里说的是过去的习惯，后面的动作直接用原形。通常也暗示现在情况变了。",
+            "lines": [
+              "Mia *used to cycle* to work."
+            ]
+          },
+          {
+            "id": "state",
+            "at": 22.726,
+            "caption": "",
+            "lines": [
+              "She used to live near the station."
+            ]
+          },
+          {
+            "id": "stateZh",
+            "at": 25.16,
+            "caption": "她过去住在车站附近。除了反复发生的动作，以前持续的状态也可以这样说。",
+            "lines": [
+              "She *used to live* near the station."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          9.498,
+          11.932,
+          22.726,
+          25.16
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/U13/chapter-2.mp3",
+        "seconds": 83.422,
+        "cues": [
+          {
+            "id": "new",
+            "at": 0.75,
+            "caption": "现在换到另一位每天骑车上班的人。对他来说，骑车这件事已经很平常了。",
+            "lines": [
+              "现在 · 骑车不费劲"
+            ]
+          },
+          {
+            "id": "ready",
+            "at": 8.658,
+            "caption": "",
+            "lines": [
+              "Ben is used to cycling to work."
+            ]
+          },
+          {
+            "id": "readyZh",
+            "at": 11.404,
+            "caption": "本已经习惯骑车上班。前面多了一个系动词，整组词表示习惯于。这里的最后一个小词是介词。",
+            "lines": [
+              "Ben *is used to* cycling to work."
+            ]
+          },
+          {
+            "id": "noun",
+            "at": 22.3,
+            "caption": "",
+            "lines": [
+              "Ben is used to the traffic."
+            ]
+          },
+          {
+            "id": "nounZh",
+            "at": 24.806,
+            "caption": "本已经习惯了路上的车流。后面能直接接名词，换成骑车这项活动时，就接动名词。",
+            "lines": [
+              "Ben is used to *the traffic*.",
+              "Ben is used to *cycling* to work."
+            ]
+          },
+          {
+            "id": "change",
+            "at": 34.344,
+            "caption": "",
+            "lines": [
+              "Ben is getting used to cycling to work."
+            ]
+          },
+          {
+            "id": "changeZh",
+            "at": 37.162,
+            "caption": "本正在逐渐适应骑车上班。这次说的是变化的过程，不能断定他已经完全习惯。",
+            "lines": [
+              "Ben *is getting used to* cycling to work."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 45.73,
+            "caption": "两位护士聊起夜班。哪一位在回忆自己以前常上夜班？",
+            "lines": [
+              "A  I used to work nights.",
+              "B  I am used to working nights."
+            ]
+          },
+          {
+            "id": "night",
+            "at": 51.916,
+            "caption": "",
+            "lines": [
+              "I used to work nights."
+            ]
+          },
+          {
+            "id": "nightZh",
+            "at": 54.254,
+            "caption": "第一位在回忆以前的班次。第二位多了一个系动词，说的是自己已经习惯了上夜班。",
+            "lines": [
+              "I *used to work* nights.",
+              "I *am used to working* nights."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 62.97,
+            "caption": "换一位刚入职的护士。她第一周上夜班很难熬，最近在慢慢适应。怎么突出这个过程？",
+            "lines": [
+              "I ___ working nights."
+            ]
+          },
+          {
+            "id": "inProgress",
+            "at": 72.828,
+            "caption": "",
+            "lines": [
+              "I'm getting used to working nights."
+            ]
+          },
+          {
+            "id": "end",
+            "at": 75.334,
+            "caption": "我正在适应上夜班。这里的介词后面，还是用动名词说出正在适应的那件事。",
+            "lines": [
+              "I'm getting used to *working* nights."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "辨认过去的习惯",
+            "review": 37.162,
+            "openAt": 45.73,
+            "at": 50.516,
+            "resume": 51.766
+          },
+          {
+            "step": 2,
+            "label": "适应过程",
+            "review": 37.162,
+            "openAt": 62.97,
+            "at": 71.428,
+            "resume": 72.678
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.658,
+          11.404,
+          22.3,
+          24.806,
+          34.344,
+          37.162,
+          45.73,
+          51.916,
+          54.254,
+          62.97,
+          72.828,
+          75.334
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/seventeenth/U13/explain-1.mp3",
+        "seconds": 7.606,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/U13/explain-2.mp3",
+        "seconds": 11.302,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/U13/explain-3.mp3",
+        "seconds": 9.694,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/U13/explain-4.mp3",
+        "seconds": 17.336,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.294
+          },
+          {
+            "at": 4.872
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:old": [
+        1.91
+      ],
+      "0:cycleZh": [
+        7
+      ],
+      "1:readyZh": [
+        6.93
+      ],
+      "1:nounZh": [
+        2.34
+      ],
+      "1:changeZh": [
+        2.66
+      ],
+      "1:nightZh": [
+        2.62
+      ],
+      "1:check2": [
+        2.45
+      ]
+    },
+    "captions": {
+      "0:old": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:cycleZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:readyZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:nounZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:changeZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:nightZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:check2": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "U14": {
+    "phases": [
+      "看决定是否发生",
+      "请求别人不要做",
+      "把一项活动整体否定"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "报名表可以写成明确不报名吗？只按这条回复判断。",
+        "sentence": "I haven't decided to sign up.",
+        "pieces": [
+          "可以，明确拒绝",
+          "不可以，已明确报名",
+          "不可以，没有说决定不报"
+        ],
+        "answer": "不可以，没有说决定不报",
+        "hint": "先找否定的是作出报名决定，还是报名这个动作本身。",
+        "gloss": "sign up 报名 · decide 决定"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "你明确嘱咐本别开门。请选择放好否定词的留言。",
+        "sentence": "A  I didn't ask Ben to open the door.\nB  I asked Ben not to open the door.",
+        "pieces": [
+          "A",
+          "B"
+        ],
+        "answer": "B",
+        "hint": "先留住我提出了请求这一层。你让本不要做什么？",
+        "gloss": "open the door 开门"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/seventeenth/U14/chapter-1.mp3",
+        "seconds": 73.79,
+        "cues": [
+          {
+            "id": "opening",
+            "at": 1.35,
+            "caption": "活动前一天，负责人要统计人数。有人没有给出肯定答复。先别急着把他填进不参加的名单。",
+            "lines": [
+              "活动报名 · 确定人数"
+            ]
+          },
+          {
+            "id": "first",
+            "at": 10.626,
+            "caption": "",
+            "lines": [
+              "I haven't decided to go."
+            ]
+          },
+          {
+            "id": "firstZh",
+            "at": 12.892,
+            "caption": "我还没有决定要去。这里否定的是决定去这件事。光凭这句话，还不能说我已经决定不去。",
+            "lines": [
+              "I *haven't decided* to go."
+            ]
+          },
+          {
+            "id": "second",
+            "at": 22.148,
+            "caption": "",
+            "lines": [
+              "I have decided not to go."
+            ]
+          },
+          {
+            "id": "secondZh",
+            "at": 24.894,
+            "caption": "我已经决定不去了。决定确实作了，后面的不定式前面多了否定。决定的内容是，不去。",
+            "lines": [
+              "I have decided *not to go*."
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 34.798,
+            "caption": "看这个词停在哪里。留在前面的动词里，还是放到后面那个行动之前，记录就会不一样。",
+            "lines": [
+              "I have *not* decided to go.",
+              "I have decided *not* to go."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 44.346,
+            "caption": "报名表可以写成明确不报名吗？只按这条回复判断。",
+            "lines": [
+              "I haven't decided to sign up."
+            ]
+          },
+          {
+            "id": "answer",
+            "at": 50.604,
+            "caption": "",
+            "lines": [
+              "I haven't decided to sign up."
+            ]
+          },
+          {
+            "id": "answerZh",
+            "at": 53.11,
+            "caption": "我还没有决定报名。不能替他写成决定不报名。想把不确定讲得更明确，还可以直接说没决定是否报名。",
+            "lines": [
+              "I *haven't decided* to sign up."
+            ]
+          },
+          {
+            "id": "unsure",
+            "at": 63.496,
+            "caption": "",
+            "lines": [
+              "I haven't decided whether to sign up."
+            ]
+          },
+          {
+            "id": "unsureZh",
+            "at": 66.002,
+            "caption": "还没决定是否报名。我们把是否放进去，就把两个选项都留给了说话人。",
+            "lines": [
+              "I haven't decided *whether to sign up*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "确认状态",
+            "review": 12.892,
+            "openAt": 44.346,
+            "at": 49.204,
+            "resume": 50.454
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          10.626,
+          12.892,
+          22.148,
+          24.894,
+          34.798,
+          44.346,
+          50.604,
+          53.11,
+          63.496,
+          66.002
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/U14/chapter-2.mp3",
+        "seconds": 48.536,
+        "cues": [
+          {
+            "id": "ask",
+            "at": 0.75,
+            "caption": "现在要请一位队员先别发布名单。请求确实发出了，别做的是发布。",
+            "lines": [
+              "名单暂缓发布"
+            ]
+          },
+          {
+            "id": "say",
+            "at": 8.274,
+            "caption": "",
+            "lines": [
+              "I asked Jo not to post the list."
+            ]
+          },
+          {
+            "id": "sayZh",
+            "at": 11.02,
+            "caption": "我请乔不要发布名单。先读到我请乔。否定放在后面的动作前，告诉她不要做什么。",
+            "lines": [
+              "I asked Jo *not to post the list*."
+            ]
+          },
+          {
+            "id": "other",
+            "at": 20.676,
+            "caption": "",
+            "lines": [
+              "I didn't ask Jo to post the list."
+            ]
+          },
+          {
+            "id": "otherZh",
+            "at": 23.11,
+            "caption": "我没请乔发布名单。这里否定我提出过这项请求。没有请她做，和请她不要做，两者不同。",
+            "lines": [
+              "I *didn't ask* Jo to post the list."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 32.464,
+            "caption": "你明确嘱咐本别开门。请选择放好否定词的留言。",
+            "lines": [
+              "A  I didn't ask Ben to open the door.",
+              "B  I asked Ben not to open the door."
+            ]
+          },
+          {
+            "id": "door",
+            "at": 38.242,
+            "caption": "",
+            "lines": [
+              "I asked Ben not to open the door."
+            ]
+          },
+          {
+            "id": "doorZh",
+            "at": 40.748,
+            "caption": "我请本不要开门。请求已经说出口，但本后来照做没有，还得另外确认。",
+            "lines": [
+              "I asked Ben *not to open* the door."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "摆好否定",
+            "review": 11.02,
+            "openAt": 32.464,
+            "at": 36.842,
+            "resume": 38.092
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.274,
+          11.02,
+          20.676,
+          23.11,
+          32.464,
+          38.242,
+          40.748
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/U14/chapter-3.mp3",
+        "seconds": 32.028,
+        "cues": [
+          {
+            "id": "ing",
+            "at": 0.75,
+            "caption": "如果一件事本身没有发生，也可以把否定和动名词放在一起。比如给朋友道歉。",
+            "lines": [
+              "迟到的回复"
+            ]
+          },
+          {
+            "id": "sorry",
+            "at": 8.658,
+            "caption": "",
+            "lines": [
+              "I'm sorry for not calling you."
+            ]
+          },
+          {
+            "id": "sorryZh",
+            "at": 11.236,
+            "caption": "抱歉没给你打电话。我确实在道歉，原因在后面。给你打电话这件事没有做，就在动名词前面加否定。",
+            "lines": [
+              "I'm sorry for *not calling you*."
+            ]
+          },
+          {
+            "id": "rule",
+            "at": 21.464,
+            "caption": "读到否定，先找它管的是哪一个动作。写的时候也一样，先确定你要保留什么，再把否定放到合适的位置。",
+            "lines": [
+              "not to go　　not calling"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          8.658,
+          11.236,
+          21.464
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/seventeenth/U14/explain-1.mp3",
+        "seconds": 9.55,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/U14/explain-2.mp3",
+        "seconds": 9.55,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/U14/explain-3.mp3",
+        "seconds": 9.478,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.294
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/U14/explain-4.mp3",
+        "seconds": 7.87,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/seventeenth/U14/explain-5.mp3",
+        "seconds": 10.438,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:opening": [
+        3.13
+      ],
+      "0:firstZh": [
+        4.55
+      ],
+      "0:secondZh": [
+        6.41
+      ],
+      "0:compare": [
+        2.34
+      ],
+      "0:answerZh": [
+        4.27
+      ],
+      "1:sayZh": [
+        4.37
+      ],
+      "1:otherZh": [
+        4.35
+      ],
+      "2:sorryZh": [
+        4.62
+      ],
+      "2:rule": [
+        3.51
+      ]
+    },
+    "captions": {
+      "0:opening": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:firstZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:secondZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:compare": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:answerZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:sayZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:otherZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:sorryZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:rule": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  }
+}

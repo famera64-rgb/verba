@@ -3,6 +3,7 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { LayoutGroup, MotionConfig, motion } from "framer-motion";
 import { ArrowRight, Check, Lightbulb, RotateCcw, Volume2, VolumeX, X } from "lucide-react";
+import {isReadingStep} from "@/lib/grammar/reading-workshop";
 import { interactions, policy, policyParts, ticketSentence, type Interaction, type Scene } from "@/lib/grammar/relative";
 import { validateClassroom, type Classroom, type Card } from "./grammarClassrooms";
 import {tenseChecks,ReadingTimeline} from "./TenseBoard";
@@ -60,9 +61,12 @@ function Feedback({title,children,tone="note",split=false}:{title:string;childre
 }
 
 type InputProps={
+  neutralOrder?:boolean;
   speakers?:string[];
+  keepLines?:boolean;
+  aside?:string;
   selection?:WordTask;
-  basicRange?:boolean;
+  basicRange?:boolean;embedded?:boolean;
   stationary?:boolean;scope?:string;guided?:boolean;remove?:boolean;gloss?:string;
   kind:Interaction;sentence:string;pieces:string[];locked:boolean;value:string;
   onPick:(v:string)=>void;mistake?:boolean;correct?:boolean;
@@ -102,16 +106,22 @@ const policyGroups=policyParts.map((part,i)=>({
   part,offset:policyParts.slice(0,i).reduce((n,p)=>n+p.split(" ").length,0)
 }));
 
-export function WordSelection({selection,stationary,scope,guided,remove,gloss,kind,sentence,locked,value,onPick,mistake,correct,basicRange}:InputProps){
+function Aside({children}:{children:ReactNode}){
+  return <span role="group" aria-label="已标出的从句" className={s.aside}>{children}</span>;
+}
+
+export function WordSelection({selection,embedded,stationary,scope,guided,remove,gloss,aside,kind,sentence,locked,value,onPick,mistake,correct,basicRange}:InputProps){
   const [anchor,begin]=useState<number|null>(null);
   const [hover,preview]=useState<number|null>(null);
   const drag=useRef<number|null>(null);
   const dragged=useRef(false);
-  const {words,key,locate,inside,retained}=wordTask(sentence,selection,scope);
+  const {words,ordinals,key,locate,inside,retained}=wordTask(sentence,selection,scope);
+  // An annotation is context, never a restriction on which words the student may select.
+  const marked=aside&&wordTask(sentence).locate(aside);
   const range=kind==="span";
   const bounds=locate(value);
   const first=anchor??bounds?.[0]??-1;
-  const last=anchor!==null?(hover??anchor):bounds?.[1]??-1;
+  const last=anchor!==null?(hover!==null&&key(anchor,hover)?hover:anchor):bounds?.[1]??-1;
   const start=Math.min(first,last),end=Math.max(first,last);
   const keep=selection?.extend;
   const join=keep&&correct&&(first===keep[0]-1||first===keep[1]+1);
@@ -120,7 +130,9 @@ export function WordSelection({selection,stationary,scope,guided,remove,gloss,ki
   const link=correct&&selection?.linkFrom!==undefined&&first>=0&&first!==selection.linkFrom;
   const marking=basicRange&&range&&anchor!==null;
   const select=(a:number,b:number)=>{
-    onPick(key(a,b));
+    const value=key(a,b);
+    if(!value&&selection?.retain){begin(b);preview(null);return;}
+    onPick(value);
     begin(null);preview(null);
   };
   function pick(i:number){
@@ -129,13 +141,14 @@ export function WordSelection({selection,stationary,scope,guided,remove,gloss,ki
     else{begin(i);preview(null);onPick("");}
   }
   function token(word:string,i:number){
+    if(!ordinals[i])return <span key={i} className={s.punctuation}>{word}</span>;
     const on=i>=start&&i<=end;
     const deleting=remove&&locked&&on;
     const inScope=selection?.scope||scope?inside(i):undefined;
     const disabled=locked||inScope===false||retained(i);
     return <motion.button key={i} layout={stationary?false:"position"} layoutId={stationary?undefined:"w"+i} className={deleting?g.deleting:undefined} aria-hidden={deleting}
       disabled={disabled} data-scope={inScope} aria-pressed={on||retained(i)}
-      aria-label={selection?word+"（第 "+(i+1)+" 个词）":undefined}
+      aria-label={selection?word+"（第 "+ordinals[i]+" 个词）":undefined}
       data-from={link&&i===selection?.linkFrom} data-to={link&&i===first}
       data-ink={i>=inkStart&&i<=inkEnd} data-kept={retained(i)} data-anchor={marking&&i===anchor}
       onPointerDown={e=>{
@@ -159,13 +172,21 @@ export function WordSelection({selection,stationary,scope,guided,remove,gloss,ki
       onClick={e=>{if(!disabled&&(!dragged.current||e.detail===0))pick(i);}}
     >{word}{i===words.length-1?sentence.match(/[.?!]$/)?.[0]:""}</motion.button>;
   }
-  return <div className={guided?g.pick:s.board} data-correct={correct} data-mistake={mistake}>
+  const wrap=selection?.wrapBefore;
+  const group=(from:number,to=words.length)=><span className={s.wordGroup}>
+    {words.slice(from,to).map((word,i)=>token(word,i+from))}
+  </span>;
+  return <div className={embedded?s.embedded:guided?g.pick:s.board} data-correct={correct} data-mistake={mistake}>
     {remove&&!locked&&<small>待修改</small>}
     <div className={s.diagram} data-mistake={mistake} data-extending={!!keep} onPointerLeave={()=>{drag.current=null;preview(null);}}>
-      <div className={s.words} lang="en" data-positioned={!!selection}>
+      <div className={s.words} lang="en" data-positioned={!!selection} data-separate={selection?.retain?true:undefined}>
         {inkStart>=0&&!(remove&&locked)&&!(marking&&start===end)&&<SelectionInk key={!keep&&correct?"answer":"selection"} start={inkStart} end={inkEnd}/>}
         {link&&<Relation key={sentence+":"+selection.linkFrom+":"+first} wrapped/>}
-        {guided&&sentence===policy?policyGroups.map(({part,offset})=>
+        {marked?<>{words.slice(0,marked[0]).map(token)}
+          <Aside>{words.slice(marked[0],marked[1]+1).map((word,i)=>token(word,i+marked[0]))}</Aside>
+          {marked[1]+1<words.length&&group(marked[1]+1)}</>:
+        wrap!==undefined?<>{group(0,wrap)}{group(wrap)}</>:
+        guided&&sentence===policy?policyGroups.map(({part,offset})=>
           <span key={part} className={g.chunk}>{part.split(" ").map((_,j)=>token(words[offset+j],offset+j))}</span>
         ):words.map((word,i)=>selection?.breakBefore===i?
           [<span key="break" aria-hidden="true" className={s.sentenceBreak}/>,token(word,i)]:token(word,i))}
@@ -185,30 +206,51 @@ export function WordSelection({selection,stationary,scope,guided,remove,gloss,ki
 function SentenceInput(props:InputProps){
   const {kind,sentence,pieces,locked,value,onPick,mistake}=props;
   const [order,sort]=useState<string[]>(()=>value?pieces.filter(p=>value.includes(p)).sort((a,b)=>value.indexOf(a)-value.indexOf(b)):[]);
+  // Hide sentence-start clues only for familiar openers. Names, dates and
+  // acronyms retain their spelling. The stored answer uses the original pieces.
+  const pieceLabel=(part:string)=>props.neutralOrder?part.replace(/[.?!]$/,"")
+    .replace(/^(Although|An?|Could|Do|Have|He|If|It|Only|She|So|The|They|To|Two|We|What)\b/,word=>word.toLowerCase()):part;
   if(kind==="order")return <>
     <p className={s.small}>{sentence}</p>
     <div className={s.builder} data-correct={props.correct} data-mistake={mistake}>{order.map((part,i)=><motion.button key={part} layoutId={part} disabled={locked}
-      onClick={()=>{sort(order.filter((_,j)=>j!==i));onPick("");}}>{part}</motion.button>)}
+      onClick={()=>{sort(order.filter((_,j)=>j!==i));onPick("");}}>{pieceLabel(part)}</motion.button>)}
       {!order.length&&<span>按顺序点选下方词组</span>}</div>
     <div className={s.bank}>{pieces.map(part=>order.includes(part)?null:<motion.button key={part} layoutId={part} disabled={locked}
-      onClick={()=>{const next=[...order,part];sort(next);onPick(next.length===pieces.length?next.join(" "):"");}}>{part}</motion.button>)}</div>
+      onClick={()=>{const next=[...order,part];sort(next);onPick(next.length===pieces.length?next.join(" "):"");}}>{pieceLabel(part)}</motion.button>)}</div>
   </>;
-  if(kind==="choice")return <>
-    {sentence.split("\n").map((line,i)=>{
+  if(kind==="choice"){
+    const lines=sentence.split("\n");
+    // When every sentence is already an option, make the original lines the buttons.
+    // Keep the prompt for dialogue, marked clauses, blanks and labels such as “第二句”.
+    const wholeLines=!props.speakers&&!props.aside&&!sentence.includes("___")&&lines.length>1&&
+      lines.length===pieces.length&&lines.every((line,i)=>line===pieces[i]);
+    const choices=<div className={s.bank} data-lines={wholeLines||undefined} data-correct={props.correct} data-mistake={mistake}>
+      {pieces.map(item=><button key={item} lang={wholeLines?"en":undefined} disabled={locked}
+        aria-pressed={value===item} onClick={()=>onPick(item)}>{item}</button>)}
+    </div>;
+    const glossary=props.gloss&&<details className={s.gloss}><summary>查看词义</summary>{props.gloss}</details>;
+    if(wholeLines)return props.guided?<div className={g.pick}>{choices}<div className={g.aids}>{glossary}</div></div>:<>{choices}{glossary}</>;
+    const passage=props.guided&&!props.speakers&&lines.length>1;
+    const keep=passage&&props.keepLines;
+    const promptLines=lines.map((line,i)=>{
       const slot=line.indexOf("___");
       const fill=props.guided&&locked&&slot>=0;
+      const mark=props.aside?line.indexOf(props.aside):-1;
       if(props.speakers?.[i])return <div key={i} className={s.message}><Speaker label={props.speakers[i]}/><p lang="en">{line}</p></div>;
+      if(keep&&slot<0&&mark<0&&/[a-z]{3}/i.test(line))return <motion.p key={line} lang="en"
+        layout="position" layoutId={"passage-"+i+"-"+line} className={s.line}>{line}</motion.p>;
       return <p key={line} className={/[a-z]{3}/i.test(line)||slot>=0?s.line:s.small}>
-        {fill?<span>{line.slice(0,slot)}<span className={s.ink}>{value}</span>{line.slice(slot+3)}</span>:line}
+        {fill?<span>{line.slice(0,slot)}<span className={s.ink}>{value}</span>{line.slice(slot+3)}</span>:
+          props.aside&&mark>=0?<span>{line.slice(0,mark)}<Aside>{props.aside}</Aside>{line.slice(mark+props.aside.length)}</span>:line}
       </p>;
-    })}
-    <div className={s.bank} data-correct={props.correct} data-mistake={mistake}>{pieces.map(item=><button key={item} disabled={locked} aria-pressed={value===item} onClick={()=>onPick(item)}>{item}</button>)}</div>
-  </>;
+    });
+    return <>{passage?<div className={s.passage} data-keep-lines={keep}>{promptLines}</div>:promptLines}{choices}{glossary}</>;
+  }
   return <WordSelection {...props}/>;
 }
 
 function correction(scene:Scene,picked:string){
-  if(scene.wordHints?.[picked])return scene.wordHints[picked];
+  if(scene.wordHints&&Object.hasOwn(scene.wordHints,picked))return scene.wordHints[picked];
   if(scene.kind!=="span")return scene.hint;
   const {answer,sentence}=scene;
   if(scene.selection){
@@ -241,7 +283,10 @@ function Insertion({value,locked,pick}:{value:string;locked:boolean;pick:(v:stri
   </div>;
 }
 
-function GuidedQuestion({scene:initialScene,accent,done,replay,finishPrompt,continues}:{scene:Scene & {scope?:string;followUp?:Scene};accent:Accent;done:()=>void;replay:()=>void;finishPrompt:()=>void;continues?:boolean}){
+export function GuidedQuestion({scene:initialScene,accent,done,replay,finishPrompt,continues,frame,renderInput,muted=false}:{
+  muted?:boolean;
+  renderInput?:(value:string,choose:(v:string)=>void,locked:boolean)=>ReactNode;
+  frame?:(input:ReactNode)=>ReactNode;scene:Scene & {scope?:string;followUp?:Scene};accent?:Accent;done:()=>void;replay:()=>void;finishPrompt:()=>void;continues?:boolean}){
   const [second,setSecond]=useState(false);
   const scene=second&&initialScene.followUp?initialScene.followUp:initialScene;
   const [picked,pick]=useState("");
@@ -266,6 +311,10 @@ function GuidedQuestion({scene:initialScene,accent,done,replay,finishPrompt,cont
     pick(v);helped(false);
   };
   const prompt=wrong?correction(scene,picked):help?scene.hint:scene.prompt;
+  const listening=scene.listening;
+  const sentence=listening?.word&&locked?"___ "+listening.word:scene.sentence;
+  const input=renderInput?.(value,choose,locked)??(scene.kind==="insert"?null:<SentenceInput key={demo?"demo":second?"verb":"student"} guided selection={scene.selection} basicRange={scene.rangeFeedback==="bounds"} scope={initialScene.scope} gloss={scene.gloss} remove={remove} kind={scene.kind} sentence={sentence}
+    aside={scene.aside} speakers={scene.speakers} keepLines={scene.keepLines} pieces={scene.pieces??[]} value={value} onPick={choose} locked={locked} correct={locked} mistake={wrong}/>);
   return <>
     <div className={opening.board}>
       <div className={scene.gloss?g.longTask:undefined}>
@@ -273,8 +322,10 @@ function GuidedQuestion({scene:initialScene,accent,done,replay,finishPrompt,cont
           scene.sentence===ticketSentence?<TicketBoard frame="question" selection={{value,choose,locked}}/>:
           scene.kind==="insert"?<Insertion value={value} pick={choose} locked={locked}/>:
           <>{scene===tenseChecks[2]&&<ReadingTimeline/>}
-          <SentenceInput key={demo?"demo":second?"verb":"student"} guided selection={scene.selection} basicRange={scene.rangeFeedback==="bounds"} scope={initialScene.scope} gloss={scene.gloss} remove={remove} kind={scene.kind} sentence={scene.sentence}
-            speakers={scene.speakers} pieces={scene.pieces??[]} value={value} onPick={choose} locked={locked} correct={locked} mistake={wrong}/></>}
+          {frame?frame(input):input}
+          {listening&&!locked&&<details className={s.gloss} open={muted}>
+            <summary>读音提示</summary>{listening.cue}
+          </details>}</>}
       </div>
     </div>
     <div className={opening.subtitle+" "+g.prompt} aria-live="polite">
@@ -282,8 +333,8 @@ function GuidedQuestion({scene:initialScene,accent,done,replay,finishPrompt,cont
         <p key={prompt} data-hint={wrong||help}>{prompt}</p>}
     </div>
     <div className={g.tools} data-locked={locked}>
-      {!locked&&!remove&&<ReadExample sentence={scene.sentence} accent={accent}/>}
-      <button disabled={locked} onClick={replay}><RotateCcw size={14}/>回看讲解</button>
+      {accent&&!locked&&!remove&&!listening&&<ReadExample sentence={scene.sentence} accent={accent}/>}
+      <button disabled={locked} onClick={replay}><RotateCcw size={14}/>{listening&&!muted?"重听单词":"回看讲解"}</button>
       {wrong||help?<button disabled={locked} onClick={()=>{finishPrompt();show(true);}}>看示范</button>:
         <button disabled={locked} onClick={()=>{finishPrompt();helped(true);}}><Lightbulb size={14}/>给我提示</button>}
     </div>
@@ -328,7 +379,8 @@ function CompletedSentence({sentence,answer}:{sentence:string;answer:string}){
 function PairSentence({line,first,second}:{line:string;first?:string;second?:string}){
   const [before,middle,after]=line.split("___");
   return <p className={s.line} lang="en" aria-live="polite"><span style={{whiteSpace:"pre-line"}}>
-    {before}{first?<span className={second?undefined:s.ink}>{first}</span>:"___"}{middle}{second?<span className={s.ink}>{second}</span>:"___"}{after}
+    {before}{first?<span className={s.ink} data-prior={!!second}>{first}</span>:"___"}
+    {middle}{second?<span className={s.ink}>{second}</span>:"___"}{after}
   </span></p>;
 }
 
@@ -347,6 +399,14 @@ function Practice({course,lesson,busy,send,sound,muted,firstDone,rememberFirst}:
   const passed=firstDone||q.first!==null;
   const ready=pair&&passed;
   const part=ready?pair.correct:attempt;
+  // An assisted question stays assisted for scoring. Each blank still gets
+  // its own chance before showing a hint, without requesting another write.
+  const [secondHint,showSecondHint]=useState(false);
+  const showHelp=!!q.hint&&(!ready||q.first!==null||secondHint);
+  function requestHint(){
+    if(ready)showSecondHint(true);
+    if(!q.hint)void send("hint");
+  }
   const style=course.practice?.style;
   const special=course.practice?.special?.[idx];
   const relative=style==="relative",questions=style==="questions",subject=style==="subject",tense=style==="tense";
@@ -366,7 +426,9 @@ function Practice({course,lesson,busy,send,sound,muted,firstDone,rememberFirst}:
   }
   const help=wrongAux?(auxiliary==="Is"?"原句用 walks 表示步行。里面有可以直接移到句首的 be 动词吗？":"Emma 可以换成 she。和 she 搭配的是 do 还是 does？"):
     q.first!==null?questionErrors[idx]?.[q.first]:transform&&verb?"句首已经有 Does，后面的动词用什么形式？":q.hint;
-  const customHint=pair&&!ready?pair.hint:course.practice?.hint?.(idx,q.first===null?"":q.options[q.first],q.hint);
+  const aid=course.practice?.aids?.[idx];
+  const firstChoice=q.first===null?"":q.options[q.first];
+  const customHint=pair&&!ready?pair.hint:aid?.wordHints?.[firstChoice]??course.practice?.hint?.(idx,firstChoice,q.hint);
   const explanation=relative?exerciseNotes[idx+1]:undefined;
   const chosen=q.options.indexOf(value);
   const selection=course.practice?.selection?.[idx];
@@ -385,6 +447,8 @@ function Practice({course,lesson,busy,send,sound,muted,firstDone,rememberFirst}:
   return <>
     <h1>{q.prompt}</h1>
     {idx===0&&!result&&<p className={s.prompt}>共 {lesson.practiceCount} 题，可跳过再回来。需要时可以看提示。</p>}
+    {aid?.aside&&!result&&<p className={s.prompt}>上方有灰线的部分是从句。</p>}
+    {aid?.gloss&&!result&&<details className={s.gloss}><summary>查看词义</summary>{aid.gloss}</details>}
     {subject&&!result&&<details className={s.gloss}><summary>查看词义</summary>{subjectGloss[idx]}</details>}
     {paired&&!result&&<p className={s.small}>{selecting?"第一步 · 圈出完整主语":"第二步 · 点击圈内的中心词"}</p>}
     {questions&&!result&&<details className={s.gloss}><summary>查看词义</summary>{questionGloss[idx]}</details>}
@@ -432,14 +496,14 @@ function Practice({course,lesson,busy,send,sound,muted,firstDone,rememberFirst}:
     result&&q.kind==="order"?<p className={s.line} lang="en">{correctAnswer}</p>:
     special==="remove"&&result&&openedWithResult?<p className={s.line} lang="en">{q.sentence.replace(" "+correctAnswer+" "," ")}</p>:
     <SentenceInput selection={selection} stationary={subject} basicRange={course.practice?.markRange} scope={paired?boysSubject:undefined} kind={q.kind} sentence={q.sentence} pieces={q.kind==="choice"?q.options:q.pieces} remove={special==="remove"&&!!result}
-      locked={busy||!!result} correct={result?true:undefined}
+      aside={aid?.aside} neutralOrder={special==="neutralOrder"} locked={busy||!!result} correct={result?true:undefined}
       mistake={!result&&chosen===q.first} value={result?answerKey:value}
       onPick={next=>{if(chosen===q.first)sound.stop();pick(next);}}/>}
     <Reveal>
       {result?<Feedback tone={missed?"hint":"right"} split={missed}
         title={result.independent?"回答正确":missed?(special==="remove"?"重复的宾语是 ":"正确答案是 ")+correctAnswer:"在提示下答对了"}>
         {missed&&<span className={s.previous}>你的答案 · {submitted}</span>}
-        {result.explanation}</Feedback>:(q.hint||wrongAux)&&<Feedback tone="hint" title={q.first!==null||wrongAux||rangeError||(pair&&part&&!ready)?"再试一次":"给你一个线索"}>{customHint??(subject?subjectHelp:questions?help:relative?practiceHint(idx,q.first===null?"":q.options[q.first],q.hint??""):tense&&q.first!==null?tenseCorrection(idx,q.options[q.first]):q.hint)}</Feedback>}
+        {result.explanation}</Feedback>:(showHelp||wrongAux)&&<Feedback tone="hint" title={q.first!==null||wrongAux||rangeError||(pair&&part&&!ready)?"再试一次":"给你一个线索"}>{customHint??(subject?subjectHelp:questions?help:relative?practiceHint(idx,q.first===null?"":q.options[q.first],q.hint??""):tense&&q.first!==null?tenseCorrection(idx,q.options[q.first]):q.hint)}</Feedback>}
       {result&&unit&&<QuestionAudio index={idx} muted={muted} unit={`first/${unit}`}/>}
       {result&&course.practice?.recording&&<QuestionAudio index={idx} muted={muted} unit={course.practice.recording}/>}
       {result&&(questions||subject)&&<QuestionAudio index={idx} muted={muted} unit={subject?"subject":"questions"}/>}
@@ -448,10 +512,11 @@ function Practice({course,lesson,busy,send,sound,muted,firstDone,rememberFirst}:
     <div className={s.controls} key={result?"done":"answer"} data-result={result?"done":undefined}>
       {result?<button className="btn btn-accent" disabled={busy} onClick={()=>send("next")}>
         {lesson.complete?"课堂回顾":"下一题"}{nextIcon}</button>:<>
-        {!q.hint&&<button className="btn btn-ghost" disabled={busy} onClick={()=>send("hint")}><Lightbulb size={16}/>给我提示</button>}
+        {!showHelp&&<button className="btn btn-ghost" disabled={busy} onClick={requestHint}><Lightbulb size={16}/>给我提示</button>}
         {selecting?<button className="btn btn-accent" disabled={busy||!value||attempt===value}
           onClick={()=>checkFirst(value,boysSubject)}>确认范围 <Check size={16}/></button>:(!pair||ready)&&(!transform||verb)&&<button className="btn btn-accent" disabled={busy||chosen<0||chosen===q.first} onClick={submit}>提交答案 <Check size={16}/></button>}</>}
     </div>
+    {course.practice?.Reference&&<course.practice.Reference/>}
     {!result&&lesson.items.filter(a=>!a.done).length>1&&<button className={s.back} disabled={busy} onClick={()=>send("next")}>跳过这题 {nextIcon}</button>}
   </>;
 }
@@ -462,11 +527,18 @@ export function rehearsalView(saved:LessonView,run:Rehearsal):LessonView{
   const intro=saved.total-saved.practiceCount;
   const items=run.answers.map((a,i)=>({done:a.selected!==null,visited:a.first!==null||a.hint,helped:a.hint,
     wrong:a.selected!==null&&a.first!==saved.review[i].feedback!.answer}));
-  const a=run.answers[run.cursor];
-  const q=saved.review[run.cursor];
-  const question=q?{...q,first:a.first,selected:a.selected,hint:a.hint?q.hint:null,
-    feedback:a.selected===null?null:{...q.feedback!,independent:!a.hint}}:null;
-  return {...saved,items,question,step:intro+run.cursor,complete:items.every(a=>a.done),
+  const complete=items.every(a=>a.done);
+  // A preview starts with a blank answer key. A private retry starts with a
+  // completed lesson. Both summaries must show the choices from this pass.
+  function questionAt(i:number){
+    const q=saved.review[i],a=run.answers[i];
+    return {...q,first:a.first,selected:a.selected,
+      feedback:a.selected===null?null:{...q.feedback!,independent:!a.hint}};
+  }
+  const current=saved.review[run.cursor];
+  const question=current?{...questionAt(run.cursor),hint:run.answers[run.cursor].hint?current.hint:null}:null;
+  const review=complete&&run.cursor===saved.practiceCount?items.map((_,i)=>questionAt(i)):[];
+  return {...saved,items,question,review,step:intro+run.cursor,complete,
     helpedSteps:items.flatMap((a,i)=>a.done&&a.helped?[i]:[])};
 }
 
@@ -507,8 +579,8 @@ function CardBoard({card,accent,next,label}:{card:Card;accent:Accent;next:()=>vo
   </>;
 }
 
-function SkillReview({skills,lesson,run,jump,replay}:{
-  skills:Classroom["skills"];lesson:LessonView;run:Rehearsal|null;jump:(i:number)=>void;replay:(step:number,index:number)=>void;
+function SkillReview({skills,lesson,jump,replay}:{
+  skills:Classroom["skills"];lesson:LessonView;jump:(i:number)=>void;replay:(step:number,index:number)=>void;
 }){
   return <div className={s.skills}>{skills.map(({title,topics})=>{
     const needs=topics.filter(([i])=>lesson.items[i].helped);
@@ -516,8 +588,7 @@ function SkillReview({skills,lesson,run,jump,replay}:{
       <div className={s.skillTitle}>{title}{!needs.length&&<small>本次独立答对</small>}</div>
       {needs.map(([i,topic,step])=>{
         const saved=lesson.review[i];
-        const selected=run?run.answers[i].selected:saved.selected;
-        const missed=selected!==saved.feedback!.answer;
+        const missed=saved.selected!==saved.feedback!.answer;
         return <div className={s.focusRow} key={i}>
           <div><small data-review={missed}>{missed?"两次未答对":"提示后答对"}</small>{topic}</div>
           <div>
@@ -678,7 +749,8 @@ function ClassroomPlayer(props:Props){
         </button>;
       })}</nav>
       {retry}
-      {course.changed&&l.updatedEdition&&phase===practice&&<p className={s.disclaimer}>课程已更新，已保留可沿用的进度。第 {course.changed} 题已换题，请重新作答。</p>}
+      {course.editionNote&&l.updatedEdition&&<p className={s.disclaimer}>{course.editionNote}</p>}
+      {l.updatedEdition&&phase===practice&&(l.replacedQuestion||course.changed)&&<p className={s.disclaimer}>第 {l.replacedQuestion??course.changed} 题已更新，其他题的作答已保留。</p>}
       {busy&&<span className={s.saving} role="status">正在同步…</span>}
       <div className={s.main} data-practice={phase===practice}>
       <div className={s.body} tabIndex={-1} ref={heading}>
@@ -688,18 +760,34 @@ function ClassroomPlayer(props:Props){
           <div className={s.stage} key={surface} data-stationary={subject&&phase===practice} data-tense-question={tense&&phase===practice?index-intro+1:undefined}>
             {presentation.kind==="cards"&&inLesson?<CardBoard card={presentation.cards[phase]} accent={props.accent}
               next={next} label={phase===practice-1?"开始练习":phases[phase+1]}/>:
-            presentation.kind==="guided"&&inLesson?<ClauseGuided {...controls} track={presentation.tracks[phase]} initial={reviewAt} cover={phase===0&&reviewAt===0} next={next}
+            presentation.kind==="guided"&&inLesson?<ClauseGuided {...controls} section={{index:phase,title:phases[phase]}} track={presentation.tracks[phase]} initial={reviewAt} cover={phase===0&&reviewAt===0} next={next}
               goal={presentation.goal} overview={presentation.overview}
               autoNext={phase<practice-1} nextLabel={phase===practice-1?"开始练习":phases[phase+1]}
-              board={time=><presentation.Board phase={phase} time={time}/>}
-              question={(step,done,replay,finishPrompt)=><GuidedQuestion scene={presentation.checks[Number(step)]}
-                continues={presentation.tracks[phase].checkpoints.find(c=>c.step===step)?.continues}
-                accent={props.accent} done={done} replay={replay} finishPrompt={finishPrompt}/>}/>:
+              board={(time,playing,pause)=><presentation.Board phase={phase} time={time} playing={playing} pause={pause}/>}
+              question={(step,done,replay,finishPrompt)=>{
+                const scene=presentation.checks[Number(step)];
+                const track=presentation.tracks[phase];
+                if(isReadingStep(scene)){
+                  const Reading=presentation.Reading;
+                  if(!Reading)throw Error("缺少阅读互动");
+                  const clip=scene.listen?track.file.replace(/[^/]+$/,"listen-"+step+".mp3"):undefined;
+                  return <Reading scene={scene} clip={clip} muted={muted} done={done}
+                    replay={()=>replay()} finishPrompt={finishPrompt}/>;
+                }
+                // Muted learners can revisit the explanation instead of replaying an inaudible word.
+                const reviewCue=muted&&scene.listening?.mutedReview;
+                return <GuidedQuestion muted={muted} scene={scene}
+                  frame={presentation.questionFrame?.bind(null,phase)}
+                  renderInput={presentation.questionInput?.bind(null,phase,Number(step))}
+                  continues={track.checkpoints.find(c=>c.step===step)?.continues}
+                  accent={props.accent} done={done} finishPrompt={finishPrompt}
+                  replay={()=>replay(reviewCue?track.cues.find(c=>c.id===reviewCue)?.at:undefined)}/>;
+              }}/>:
             index===0?<ClauseOpening {...controls} next={next} title={phases[0]} relation={<Relation/>} practiceCount={l.practiceCount}/>:
-            inLesson?<ClauseGuided {...controls} track={chapter} initial={resumeAt[index]}
+            inLesson?<ClauseGuided {...controls} section={{index:phase,title:phases[phase]}} track={chapter} initial={resumeAt[index]}
               next={next} autoNext={phase<4} nextLabel={phase===4?"开始练习":phases[phase+1]}
               board={time=><ClauseBoard phase={phase} {...(chapter.cues.findLast(c=>c.at<=time+.01)??chapter.cues[0])}/>}
-              question={(step,done,replay,finishPrompt)=><GuidedQuestion scene={interactions[step]} accent={props.accent} done={done} replay={replay} finishPrompt={finishPrompt}/>}/>:
+              question={(step,done,replay,finishPrompt)=><GuidedQuestion scene={interactions[step]} accent={props.accent} done={done} replay={()=>replay()} finishPrompt={finishPrompt}/>}/>:
             l.question?<Practice sound={sound} muted={muted} {...props} lesson={l} send={act}
               firstDone={firstSteps.includes(l.step)} rememberFirst={()=>setFirstSteps(done=>[...done,l.step])}/>:<>
               <h1>{run?"重练完成":title+" · 课堂回顾"}</h1>
@@ -715,7 +803,7 @@ function ClassroomPlayer(props:Props){
                     </div>)}
                   </section>)}
                 {presentation.kind==="relative"&&<ExplanationAudio name="recap" auto={recap&&!run} muted={muted}/>}
-                <SkillReview skills={skills} lesson={l} run={run} jump={jump} replay={reviewExample}/>
+                <SkillReview skills={skills} lesson={l} jump={jump} replay={reviewExample}/>
               </div>
               <div className={s.controls}>
                 <button className="btn btn-ghost" disabled={busy} onClick={()=>jump(0)}>查看答案</button>

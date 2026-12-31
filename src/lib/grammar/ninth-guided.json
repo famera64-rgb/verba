@@ -1,0 +1,3208 @@
+{
+  "S10": {
+    "phases": [
+      "动词直接带的宾语",
+      "动词怎样带出对象",
+      "近义动词的不同接法",
+      "在新句里判断用法"
+    ],
+    "checks": {
+      "1": {
+        "kind": "word",
+        "prompt": "米娅开始了排练。动词直接带的对象是什么？点出那个名词。",
+        "sentence": "Mia started the rehearsal.",
+        "answer": "rehearsal",
+        "hint": "谁发起了这件事？再看她开始的是哪件事。",
+        "gloss": "rehearsal 排练 · start 开始",
+        "wordHints": {
+          "Mia": "米娅是发起人。她开始了什么？",
+          "started": "这是动作。再找动作直接带的对象。"
+        }
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "大家都在听老师讲。表示老师的这组词，在这里作谁的宾语？",
+        "sentence": "We listened to the teacher.",
+        "pieces": [
+          "动词 listened 的宾语",
+          "介词 to 的宾语"
+        ],
+        "answer": "介词 to 的宾语",
+        "hint": "试着把表示老师的词和前面的词分成一组。中间哪个词不能丢？",
+        "gloss": "listen 听 · teacher 老师",
+        "wordHints": {
+          "动词 listened 的宾语": "中文可以直接说听老师讲。英文这里，老师跟动词之间还隔着什么？"
+        }
+      },
+      "3": {
+        "kind": "word",
+        "prompt": "同伴想发消息说，我们到车站了。他多写了一个词，点一下，把它去掉。",
+        "sentence": "We reached at the station.",
+        "selection": {},
+        "remove": true,
+        "answer": "@2",
+        "hint": "想想刚才说到达剧场时，哪个动词可以直接带地点？",
+        "gloss": "reach 到达 · station 车站",
+        "wordHints": {
+          "@3": "说的是大家都知道的那个车站，先保留 the。看看它前面。",
+          "@1": "到达这个意思要保留。看看动词后面需要直接接什么。"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/ninth/S10/chapter-1.mp3",
+        "seconds": 62.326,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "彩排的时候，音乐突然停了。只知道这件事，你会怎么告诉同伴？先听一句。",
+            "lines": [
+              "彩排现场"
+            ]
+          },
+          {
+            "id": "auto",
+            "at": 9.398,
+            "caption": "",
+            "lines": [
+              "The music stopped."
+            ]
+          },
+          {
+            "id": "self",
+            "at": 11.494,
+            "caption": "音乐停了。这句话说的是音乐。读到停了，意思就完整了。",
+            "lines": [
+              "*The music* stopped."
+            ]
+          },
+          {
+            "id": "alone",
+            "at": 18.342,
+            "caption": "这里，动词不带宾语。我们叫它不及物用法。",
+            "lines": [
+              "The music *stopped*.::不及物用法"
+            ]
+          },
+          {
+            "id": "more",
+            "at": 23.68,
+            "caption": "再看清楚一点。原来是本按了暂停键。这回先说是谁按的。",
+            "lines": [
+              "The music stopped."
+            ]
+          },
+          {
+            "id": "ben",
+            "at": 30.048,
+            "caption": "",
+            "lines": [
+              "The music stopped.",
+              "Ben stopped the music."
+            ]
+          },
+          {
+            "id": "what",
+            "at": 32.144,
+            "caption": "本把音乐停了。停了什么？刚才在句首的音乐，现在直接跟在动词后面。",
+            "lines": [
+              "The music stopped.",
+              "Ben stopped *the music*."
+            ]
+          },
+          {
+            "id": "direct",
+            "at": 39.472,
+            "caption": "音乐成了宾语。同一个动词，这次直接带宾语，叫及物用法。",
+            "lines": [
+              "The music stopped.",
+              "Ben *stopped* the music.::及物用法"
+            ]
+          },
+          {
+            "id": "change",
+            "at": 46.716,
+            "caption": "米娅开始了排练。动词直接带的对象是什么？点出那个名词。",
+            "lines": [
+              "Mia started the rehearsal."
+            ]
+          },
+          {
+            "id": "show",
+            "at": 53.862,
+            "caption": "",
+            "lines": [
+              "The rehearsal started."
+            ]
+          },
+          {
+            "id": "reverse",
+            "at": 56.03,
+            "caption": "排练开始了。要是只报告这件事，排练又回到主语的位置。",
+            "lines": [
+              "*The rehearsal* started."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "判断排练的角色",
+            "review": 23.68,
+            "openAt": 46.716,
+            "at": 52.462,
+            "resume": 53.712
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.398,
+          11.494,
+          18.342,
+          23.68,
+          30.048,
+          32.144,
+          39.472,
+          46.716,
+          53.862,
+          56.03
+        ]
+      },
+      {
+        "file": "/grammar/ninth/S10/chapter-2.mp3",
+        "seconds": 43.752,
+        "cues": [
+          {
+            "id": "look",
+            "at": 0.75,
+            "caption": "听到动词后面有名词，先别急着叫它宾语。看看中间有没有别的词。",
+            "lines": [
+              "候场区"
+            ]
+          },
+          {
+            "id": "wait",
+            "at": 7.358,
+            "caption": "",
+            "lines": [
+              "We waited for Mia."
+            ]
+          },
+          {
+            "id": "waitZh",
+            "at": 9.622,
+            "caption": "我们等了米娅。听出来了吗？动词和人名之间还有个介词。",
+            "lines": [
+              "We waited *for* Mia.::介词"
+            ]
+          },
+          {
+            "id": "obj",
+            "at": 15.366,
+            "caption": "米娅是这个介词的宾语。动词本身在这儿用作不及物动词。",
+            "lines": [
+              "We waited *for Mia*.::介词短语"
+            ]
+          },
+          {
+            "id": "call",
+            "at": 21.52,
+            "caption": "",
+            "lines": [
+              "We waited for Mia.",
+              "We called Mia."
+            ]
+          },
+          {
+            "id": "callZh",
+            "at": 23.448,
+            "caption": "我们给米娅打了电话。这回人名直接跟在动词后面，才是动词的宾语。",
+            "lines": [
+              "We waited for Mia.",
+              "We called *Mia*.::动词的宾语"
+            ]
+          },
+          {
+            "id": "hear",
+            "at": 30.142,
+            "caption": "大家都在听老师讲。表示老师的这组词，在这里作谁的宾语？",
+            "lines": [
+              "We listened to the teacher."
+            ]
+          },
+          {
+            "id": "group",
+            "at": 37.048,
+            "caption": "老师是介词的宾语。中文说听老师讲就行，英文这里要保留介词。",
+            "lines": [
+              "We listened *to the teacher*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "分辨两种宾语",
+            "review": 7.358,
+            "openAt": 30.142,
+            "at": 35.648,
+            "resume": 36.898
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.358,
+          9.622,
+          15.366,
+          21.52,
+          23.448,
+          30.142,
+          37.048
+        ]
+      },
+      {
+        "file": "/grammar/ninth/S10/chapter-3.mp3",
+        "seconds": 62.936,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "那怎么知道中间要不要加词呢？说到达同一个地方，听两个动词的用法。",
+            "lines": [
+              "到达剧场"
+            ]
+          },
+          {
+            "id": "get",
+            "at": 7.598,
+            "caption": "",
+            "lines": [
+              "We reached the theater."
+            ]
+          },
+          {
+            "id": "getZh",
+            "at": 10.174,
+            "caption": "我们到了剧场。这个表示到达的动词直接带地点，后面不用再加介词。",
+            "lines": [
+              "We *reached the theater*."
+            ]
+          },
+          {
+            "id": "arrive",
+            "at": 17.598,
+            "caption": "",
+            "lines": [
+              "We reached the theater.",
+              "We arrived at the theater."
+            ]
+          },
+          {
+            "id": "arrZh",
+            "at": 20.102,
+            "caption": "意思差不多。换了动词，说到剧场这个地点，通常要用介词连起来。",
+            "lines": [
+              "We reached the theater.",
+              "We arrived *at* the theater."
+            ]
+          },
+          {
+            "id": "dict",
+            "at": 26.878,
+            "caption": "碰到生词，查你要用的那个意思。看词典的用法标记，再读它后面的例句。",
+            "lines": [
+              "reach　vt.　→　reach the theater",
+              "arrive　vi.　→　arrive at the theater"
+            ]
+          },
+          {
+            "id": "stage",
+            "at": 35.016,
+            "caption": "同伴想发消息说，我们到车站了。他多写了一个词，点一下，把它去掉。",
+            "lines": [
+              "We reached at the station."
+            ]
+          },
+          {
+            "id": "station",
+            "at": 42.81,
+            "caption": "",
+            "lines": [
+              "We reached the station."
+            ]
+          },
+          {
+            "id": "explain",
+            "at": 45.074,
+            "caption": "我们到车站了。这个动词可以直接接地点。要保留刚才去掉的介词，就换一个动词。",
+            "lines": [
+              "We reached the station.",
+              "We arrived at the station."
+            ]
+          },
+          {
+            "id": "arrival",
+            "at": 53.038,
+            "caption": "",
+            "lines": [
+              "We reached the station.",
+              "We arrived at the station."
+            ]
+          },
+          {
+            "id": "pair",
+            "at": 55.658,
+            "caption": "两句都能给同伴报个平安。学动词时，把后面怎么接也一起记下来。",
+            "lines": [
+              "We *reached* the station.",
+              "We *arrived at* the station."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "帮同伴改一句话",
+            "review": 7.598,
+            "openAt": 35.016,
+            "at": 41.41,
+            "resume": 42.66
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.598,
+          10.174,
+          17.598,
+          20.102,
+          26.878,
+          35.016,
+          42.81,
+          45.074,
+          53.038,
+          55.658
+        ]
+      },
+      {
+        "file": "/grammar/ninth/S10/chapter-4.mp3",
+        "seconds": 21.922,
+        "cues": [
+          {
+            "id": "hold",
+            "at": 0.75,
+            "caption": "最后听两句。想一想，哪一句明确说出了是谁摇的铃？",
+            "lines": [
+              "The bell rang.",
+              "The teacher rang the bell."
+            ]
+          },
+          {
+            "id": "bell",
+            "at": 7.916,
+            "caption": "",
+            "lines": [
+              "The bell rang.",
+              "The teacher rang the bell."
+            ]
+          },
+          {
+            "id": "teacher",
+            "at": 9.94,
+            "caption": "",
+            "lines": [
+              "The bell rang.",
+              "The teacher rang the bell."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 12.856,
+            "caption": "第一句说铃响了。第二句说老师摇了铃。辨别用法，就看这个动词有没有直接带宾语。",
+            "lines": [
+              "The bell rang.",
+              "The teacher rang *the bell*."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          7.916,
+          9.94,
+          12.856
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/ninth/S10/explain-1.mp3",
+        "seconds": 8.168,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 1.872
+          }
+        ]
+      },
+      {
+        "file": "/grammar/ninth/S10/explain-2.mp3",
+        "seconds": 9.55,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/ninth/S10/explain-3.mp3",
+        "seconds": 7.87,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.126
+          }
+        ]
+      },
+      {
+        "file": "/grammar/ninth/S10/explain-4.mp3",
+        "seconds": 13.664,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.294
+          },
+          {
+            "at": 4.488
+          }
+        ]
+      },
+      {
+        "file": "/grammar/ninth/S10/explain-5.mp3",
+        "seconds": 11.576,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          },
+          {
+            "at": 4.632
+          }
+        ]
+      }
+    ]
+  },
+  "S11": {
+    "phases": [
+      "可分的短语动词",
+      "短语动词与代词的位置",
+      "两类组合的区别",
+      "从词典例句判断位置"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "请把表示它们的代词，放进这条指令里。",
+        "sentence": "Turn off",
+        "pieces": [
+          "中间",
+          "末尾"
+        ],
+        "answer": "中间",
+        "hint": "想想刚才让同伴打开麦克风时，代词夹在哪两个词中间。",
+        "gloss": "them 它们"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "这次要照看两只狗。用代词说，请照看一下它们。",
+        "sentence": "邻居家的两只狗\nPlease ___.",
+        "pieces": [
+          "look them after",
+          "look after it",
+          "look after them"
+        ],
+        "answer": "look after them",
+        "hint": "两只狗要用复数代词。表示照看的两个词能分开吗？",
+        "gloss": "look after 照看 · after 是介词",
+        "wordHints": {
+          "look after it": "位置正确。再看数量，是两只狗。",
+          "look them after": "代词选对了。照看这个组合要连在一起。"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/ninth/S11/chapter-1.mp3",
+        "seconds": 32.882,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "试音前，请同伴打开麦克风。先听两个说法。注意麦克风出现的位置。",
+            "lines": [
+              "试音准备"
+            ]
+          },
+          {
+            "id": "after",
+            "at": 8.774,
+            "caption": "",
+            "lines": [
+              "Turn on the microphone."
+            ]
+          },
+          {
+            "id": "afterZh",
+            "at": 10.942,
+            "caption": "把麦克风打开。前两个词合起来才有打开的意思。麦克风放在它们后面。",
+            "lines": [
+              "*Turn on* the microphone."
+            ]
+          },
+          {
+            "id": "middle",
+            "at": 17.958,
+            "caption": "",
+            "lines": [
+              "Turn on the microphone.",
+              "Turn the microphone on."
+            ]
+          },
+          {
+            "id": "middleZh",
+            "at": 20.222,
+            "caption": "还是把麦克风打开。把东西的名称放到两个词中间，也很自然。",
+            "lines": [
+              "Turn on the microphone.",
+              "Turn *the microphone* on."
+            ]
+          },
+          {
+            "id": "define",
+            "at": 26.446,
+            "caption": "这种能把宾语放在中间的组合，叫可分的短语动词。",
+            "lines": [
+              "Turn on the microphone.",
+              "Turn the microphone on."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          8.774,
+          10.942,
+          17.958,
+          20.222,
+          26.446
+        ]
+      },
+      {
+        "file": "/grammar/ninth/S11/chapter-2.mp3",
+        "seconds": 49.89,
+        "cues": [
+          {
+            "id": "repeat",
+            "at": 0.75,
+            "caption": "同伴指着麦克风问，是这个吗？你点点头。再提它，可以短一点。",
+            "lines": [
+              "Turn the microphone on."
+            ]
+          },
+          {
+            "id": "shrink",
+            "at": 7.694,
+            "caption": "用一个代词替换麦克风。看，它留在两个词的中间。",
+            "lines": [
+              "Turn *it* on."
+            ]
+          },
+          {
+            "id": "short",
+            "at": 13.03,
+            "caption": "",
+            "lines": [
+              "Turn it on."
+            ]
+          },
+          {
+            "id": "rule",
+            "at": 15.054,
+            "caption": "把它打开。这样的短语动词，用普通的人称代词作宾语时，要把代词放在中间。",
+            "lines": [
+              "Turn *it* on.::代词放中间"
+            ]
+          },
+          {
+            "id": "off",
+            "at": 23.792,
+            "caption": "反过来，关掉也可以这样说。两盏灯，代词也要跟着换。",
+            "lines": [
+              "Turn off the lights."
+            ]
+          },
+          {
+            "id": "lights",
+            "at": 29.776,
+            "caption": "",
+            "lines": [
+              "Turn off the lights."
+            ]
+          },
+          {
+            "id": "lightsZh",
+            "at": 31.8,
+            "caption": "关灯。现在你知道是哪几盏灯了。用它们来替换。",
+            "lines": [
+              "Turn off *the lights*."
+            ]
+          },
+          {
+            "id": "insert",
+            "at": 37.544,
+            "caption": "请把表示它们的代词，放进这条指令里。",
+            "lines": [
+              "Turn off"
+            ]
+          },
+          {
+            "id": "them",
+            "at": 42.77,
+            "caption": "",
+            "lines": [
+              "Turn them off."
+            ]
+          },
+          {
+            "id": "done",
+            "at": 44.554,
+            "caption": "把它们关掉。代词虽然变了，位置跟刚才一样。",
+            "lines": [
+              "Turn *them* off."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "给代词找位置",
+            "review": 7.694,
+            "openAt": 37.544,
+            "at": 41.37,
+            "resume": 42.62
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.694,
+          13.03,
+          15.054,
+          23.792,
+          29.776,
+          31.8,
+          37.544,
+          42.77,
+          44.554
+        ]
+      },
+      {
+        "file": "/grammar/ninth/S11/chapter-3.mp3",
+        "seconds": 52.83,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "现在要找一根线。也用了两个词。代词还放在中间吗？先听完整的说法。",
+            "lines": [
+              "音响接线"
+            ]
+          },
+          {
+            "id": "cable",
+            "at": 8.726,
+            "caption": "",
+            "lines": [
+              "Look for the cable."
+            ]
+          },
+          {
+            "id": "cableZh",
+            "at": 10.654,
+            "caption": "找找那根线。这里表示寻找，第二个词是介词。",
+            "lines": [
+              "Look *for* the cable.::介词"
+            ]
+          },
+          {
+            "id": "find",
+            "at": 15.678,
+            "caption": "",
+            "lines": [
+              "Look for it."
+            ]
+          },
+          {
+            "id": "findZh",
+            "at": 17.294,
+            "caption": "找找它。代词是介词的宾语，跟在介词后面。这种组合不能照刚才那样拆开。",
+            "lines": [
+              "Look for *it*."
+            ]
+          },
+          {
+            "id": "next",
+            "at": 25.51,
+            "caption": "再听一组。这里说的是照看。",
+            "lines": [
+              "look after　·　照看"
+            ]
+          },
+          {
+            "id": "cats",
+            "at": 28.854,
+            "caption": "",
+            "lines": [
+              "Please look after the cats."
+            ]
+          },
+          {
+            "id": "catsZh",
+            "at": 31.67,
+            "caption": "请照看一下这些猫。",
+            "lines": [
+              "Please look *after* the cats.::介词"
+            ]
+          },
+          {
+            "id": "care",
+            "at": 35.19,
+            "caption": "这次要照看两只狗。用代词说，请照看一下它们。",
+            "lines": [
+              "邻居家的两只狗",
+              "Please ___."
+            ]
+          },
+          {
+            "id": "keep",
+            "at": 41.376,
+            "caption": "",
+            "lines": [
+              "Please look after them."
+            ]
+          },
+          {
+            "id": "keepZh",
+            "at": 43.472,
+            "caption": "请照看一下它们。这个组合也不能拆开。",
+            "lines": [
+              "Please *look after* them."
+            ]
+          },
+          {
+            "id": "contrast",
+            "at": 47.81,
+            "caption": "先看是哪种组合，再决定代词放哪儿。",
+            "lines": [
+              "Please look after them.",
+              "Turn them off."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "说出要照看的对象",
+            "review": 8.726,
+            "openAt": 35.19,
+            "at": 39.976,
+            "resume": 41.226
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.726,
+          10.654,
+          15.678,
+          17.294,
+          25.51,
+          28.854,
+          31.67,
+          35.19,
+          41.376,
+          43.472,
+          47.81
+        ]
+      },
+      {
+        "file": "/grammar/ninth/S11/chapter-4.mp3",
+        "seconds": 31.694,
+        "cues": [
+          {
+            "id": "dict",
+            "at": 0.75,
+            "caption": "第一次碰到新组合，先查你要用的意思。留意词典例句里，宾语放在哪儿。",
+            "lines": [
+              "捡起地上的东西"
+            ]
+          },
+          {
+            "id": "pick",
+            "at": 8.174,
+            "caption": "",
+            "lines": [
+              "Pick the keys up."
+            ]
+          },
+          {
+            "id": "pickZh",
+            "at": 10.102,
+            "caption": "把钥匙捡起来。例句里，钥匙可以放在中间。这就给了我们一个线索。",
+            "lines": [
+              "Pick *the keys* up."
+            ]
+          },
+          {
+            "id": "hold",
+            "at": 16.806,
+            "caption": "换成代词，自己先说一遍。",
+            "lines": [
+              "Pick the keys up."
+            ]
+          },
+          {
+            "id": "try",
+            "at": 21.654,
+            "caption": "",
+            "lines": [
+              "Pick them up."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 23.236,
+            "caption": "把它们捡起来。能分开的，代词放中间。碰到不能分开的组合，代词就跟在后面。",
+            "lines": [
+              "Pick them up.",
+              "Look for them."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          8.174,
+          10.102,
+          16.806,
+          21.654,
+          23.236
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/ninth/S11/explain-1.mp3",
+        "seconds": 11.816,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          },
+          {
+            "at": 4.872
+          }
+        ]
+      },
+      {
+        "file": "/grammar/ninth/S11/explain-2.mp3",
+        "seconds": 7.078,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 1.814
+          }
+        ]
+      },
+      {
+        "file": "/grammar/ninth/S11/explain-3.mp3",
+        "seconds": 10.198,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.294
+          }
+        ]
+      },
+      {
+        "file": "/grammar/ninth/S11/explain-4.mp3",
+        "seconds": 13.16,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          },
+          {
+            "at": 4.392
+          }
+        ]
+      },
+      {
+        "file": "/grammar/ninth/S11/explain-5.mp3",
+        "seconds": 10.28,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 1.958
+          },
+          {
+            "at": 3.912
+          }
+        ]
+      }
+    ]
+  },
+  "S12": {
+    "phases": [
+      "感官系动词和表语",
+      "描述人和描述动作",
+      "状态和进入新状态",
+      "从状态回到动作"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "闭上眼，听吉他的声音，觉得它很柔和。哪个词能说清判断的依据？",
+        "sentence": "The guitar ___ soft.",
+        "pieces": [
+          "feels",
+          "sounds",
+          "looks"
+        ],
+        "answer": "sounds",
+        "hint": "是看见了、摸到了，还是听到了？",
+        "gloss": "guitar 吉他 · soft 柔和的"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "灯亮了，米娅朝我们笑了笑。要说她紧张地笑，怎么补？",
+        "sentence": "Mia smiled ___ at us.",
+        "pieces": [
+          "nervous",
+          "nervously"
+        ],
+        "answer": "nervously",
+        "hint": "这里的笑是动作。你要说明的是笑的方式。",
+        "gloss": "smile 微笑 · at us 朝我们"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "灯坏了，大厅暗了下来。哪个词能把变化本身说出来？",
+        "sentence": "The hall ___ dark.",
+        "pieces": [
+          "was",
+          "looked",
+          "got"
+        ],
+        "answer": "got",
+        "hint": "要说从亮到暗。只说当时的样子还不够。",
+        "gloss": "hall 大厅 · dark 暗的",
+        "wordHints": {
+          "was": "这句能说明当时很暗。还需要说明从亮变暗。",
+          "looked": "看起来暗，未必真的发生了变化。"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/ninth/S12/chapter-1.mp3",
+        "seconds": 64.856,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "离上台还有一分钟。朋友只听见米娅的声音。她能从声音里听出什么呢？",
+            "lines": [
+              "舞台侧面　·　候场"
+            ]
+          },
+          {
+            "id": "voice",
+            "at": 9.254,
+            "caption": "",
+            "lines": [
+              "Mia sounds nervous."
+            ]
+          },
+          {
+            "id": "voiceZh",
+            "at": 11.902,
+            "caption": "米娅听起来很紧张。紧张说的是米娅的状态。我们是从声音里判断的。",
+            "lines": [
+              "Mia sounds *nervous*.::紧张的"
+            ]
+          },
+          {
+            "id": "link",
+            "at": 18.846,
+            "caption": "中间的系动词，把米娅和她的状态连起来。表示状态的形容词，在这里作表语。",
+            "lines": [
+              "Mia *sounds* nervous.::听起来"
+            ]
+          },
+          {
+            "id": "look",
+            "at": 27.784,
+            "caption": "",
+            "lines": [
+              "Mia sounds nervous.",
+              "Mia looks nervous."
+            ]
+          },
+          {
+            "id": "lookZh",
+            "at": 30.36,
+            "caption": "米娅看起来很紧张。这次是从神态看出来的。判断的依据变了，描述的还是米娅。",
+            "lines": [
+              "Mia sounds nervous.",
+              "Mia *looks* nervous."
+            ]
+          },
+          {
+            "id": "feel",
+            "at": 38.408,
+            "caption": "",
+            "lines": [
+              "Mia feels nervous."
+            ]
+          },
+          {
+            "id": "feelZh",
+            "at": 40.984,
+            "caption": "米娅自己感到紧张。三个系动词，后面都可以接同一个形容词。",
+            "lines": [
+              "Mia feels *nervous*."
+            ]
+          },
+          {
+            "id": "guitar",
+            "at": 48.358,
+            "caption": "闭上眼，听吉他的声音，觉得它很柔和。哪个词能说清判断的依据？",
+            "lines": [
+              "The guitar ___ soft."
+            ]
+          },
+          {
+            "id": "soft",
+            "at": 57.184,
+            "caption": "",
+            "lines": [
+              "The guitar sounds soft."
+            ]
+          },
+          {
+            "id": "softZh",
+            "at": 59.52,
+            "caption": "吉他听起来很柔和。柔和说的是吉他的音色。",
+            "lines": [
+              "The guitar sounds *soft*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "从声音判断特点",
+            "review": 9.254,
+            "openAt": 48.358,
+            "at": 55.784,
+            "resume": 57.034
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.254,
+          11.902,
+          18.846,
+          27.784,
+          30.36,
+          38.408,
+          40.984,
+          48.358,
+          57.184,
+          59.52
+        ]
+      },
+      {
+        "file": "/grammar/ninth/S12/chapter-2.mp3",
+        "seconds": 51.664,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "再看米娅。她现在做了一个动作。",
+            "lines": [
+              "Mia looks nervous."
+            ]
+          },
+          {
+            "id": "audience",
+            "at": 4.574,
+            "caption": "",
+            "lines": [
+              "Mia looks at the audience."
+            ]
+          },
+          {
+            "id": "atZh",
+            "at": 7.078,
+            "caption": "米娅看向观众。这儿真有一个看的动作，观众是她看的对象。",
+            "lines": [
+              "Mia *looks at* the audience."
+            ]
+          },
+          {
+            "id": "how",
+            "at": 13.134,
+            "caption": "如果想说她怎么看向观众，就给动作补上方式。把形容词变成副词。",
+            "lines": [
+              "nervous　→　nervously"
+            ]
+          },
+          {
+            "id": "manner",
+            "at": 20.558,
+            "caption": "",
+            "lines": [
+              "Mia looks nervously at the audience."
+            ]
+          },
+          {
+            "id": "mannerZh",
+            "at": 23.446,
+            "caption": "米娅紧张地看向观众。这个副词说明她怎么看。",
+            "lines": [
+              "Mia looks *nervously* at the audience.::动作的方式"
+            ]
+          },
+          {
+            "id": "two",
+            "at": 28.614,
+            "caption": "两句都有同一个动词。第一句说人怎么样。第二句说她做这个动作时是什么样子。",
+            "lines": [
+              "Mia looks nervous.",
+              "Mia looks nervously at the audience."
+            ]
+          },
+          {
+            "id": "smile",
+            "at": 37.158,
+            "caption": "灯亮了，米娅朝我们笑了笑。要说她紧张地笑，怎么补？",
+            "lines": [
+              "Mia smiled ___ at us."
+            ]
+          },
+          {
+            "id": "smiled",
+            "at": 44.232,
+            "caption": "",
+            "lines": [
+              "Mia smiled nervously at us."
+            ]
+          },
+          {
+            "id": "smiledZh",
+            "at": 46.808,
+            "caption": "米娅紧张地朝我们笑了笑。这里的副词跟着动作走。",
+            "lines": [
+              "Mia smiled *nervously* at us."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "按意思选词",
+            "review": 7.078,
+            "openAt": 37.158,
+            "at": 42.832,
+            "resume": 44.082
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          4.574,
+          7.078,
+          13.134,
+          20.558,
+          23.446,
+          28.614,
+          37.158,
+          44.232,
+          46.808
+        ]
+      },
+      {
+        "file": "/grammar/ninth/S12/chapter-3.mp3",
+        "seconds": 50.808,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "再听听观众席。看这两句里的安静，是在说当时的状态，还是在说变化？",
+            "lines": [
+              "舞台灯亮起"
+            ]
+          },
+          {
+            "id": "was",
+            "at": 8.078,
+            "caption": "",
+            "lines": [
+              "The room was quiet."
+            ]
+          },
+          {
+            "id": "wasZh",
+            "at": 10.102,
+            "caption": "房间里很安静。我们只知道当时的状态，之前吵不吵，这句话没说。",
+            "lines": [
+              "The room *was* quiet."
+            ]
+          },
+          {
+            "id": "got",
+            "at": 17.118,
+            "caption": "",
+            "lines": [
+              "The room got quiet."
+            ]
+          },
+          {
+            "id": "gotZh",
+            "at": 19.382,
+            "caption": "房间里安静了下来。这里的系动词，让你听出了前后的变化。",
+            "lines": [
+              "The room *got* quiet.::变得"
+            ]
+          },
+          {
+            "id": "became",
+            "at": 25.198,
+            "caption": "",
+            "lines": [
+              "The room became quiet."
+            ]
+          },
+          {
+            "id": "becameZh",
+            "at": 27.366,
+            "caption": "也可以这样说，房间里安静了下来。说变化，后面仍然可以用形容词表示新的状态。",
+            "lines": [
+              "The room *became* quiet."
+            ]
+          },
+          {
+            "id": "cold",
+            "at": 35.654,
+            "caption": "灯坏了，大厅暗了下来。哪个词能把变化本身说出来？",
+            "lines": [
+              "The hall ___ dark."
+            ]
+          },
+          {
+            "id": "dark",
+            "at": 42.56,
+            "caption": "",
+            "lines": [
+              "The hall got dark."
+            ]
+          },
+          {
+            "id": "darkZh",
+            "at": 44.584,
+            "caption": "大厅暗了下来。原来的状态到新的状态，中间发生了变化。",
+            "lines": [
+              "The hall *got* dark."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "把变化说出来",
+            "review": 8.078,
+            "openAt": 35.654,
+            "at": 41.16,
+            "resume": 42.41
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.078,
+          10.102,
+          17.118,
+          19.382,
+          25.198,
+          27.366,
+          35.654,
+          42.56,
+          44.584
+        ]
+      },
+      {
+        "file": "/grammar/ninth/S12/chapter-4.mp3",
+        "seconds": 24.32,
+        "cues": [
+          {
+            "id": "hold",
+            "at": 0.75,
+            "caption": "演出结束了。你想说她看起来自信，还是想说她唱得自信？先在心里补好这两句。",
+            "lines": [
+              "Mia looked ___.",
+              "Mia sang ___.",
+              "confident　·　confidently"
+            ]
+          },
+          {
+            "id": "sure",
+            "at": 10.154,
+            "caption": "",
+            "lines": [
+              "Mia looked confident.",
+              "Mia sang ___."
+            ]
+          },
+          {
+            "id": "sing",
+            "at": 12.178,
+            "caption": "",
+            "lines": [
+              "Mia looked confident.",
+              "Mia sang confidently."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 14.682,
+            "caption": "她看起来很自信。她唱得很自信。讲人的状态，用形容词。讲唱歌的方式，这里用副词。",
+            "lines": [
+              "Mia looked confident.",
+              "Mia sang confidently."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          10.154,
+          12.178,
+          14.682
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/ninth/S12/explain-1.mp3",
+        "seconds": 8.83,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/ninth/S12/explain-2.mp3",
+        "seconds": 12.464,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          },
+          {
+            "at": 4.8
+          }
+        ]
+      },
+      {
+        "file": "/grammar/ninth/S12/explain-3.mp3",
+        "seconds": 9.934,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/ninth/S12/explain-4.mp3",
+        "seconds": 7.609,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.105
+          }
+        ]
+      },
+      {
+        "file": "/grammar/ninth/S12/explain-5.mp3",
+        "seconds": 9.046,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      }
+    ]
+  },
+  "D09": {
+    "phases": [
+      "主语的人称、数和 be",
+      "隔着修饰语找主语中心",
+      "一般现在时的动词变化",
+      "换时间再找会变化的部分",
+      "把主语和动作配起来"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "这次替米娅一个人报到。选出缺的动词。",
+        "sentence": "Mia ___ ready.",
+        "pieces": [
+          "are",
+          "am",
+          "is"
+        ],
+        "answer": "is",
+        "hint": "把米娅换成表示她的代词。",
+        "gloss": "ready 准备好的"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "换个情况，这回少的是箱子里的电线。该用哪一个词？",
+        "sentence": "The cables in the box ___ missing.",
+        "pieces": [
+          "are",
+          "is"
+        ],
+        "answer": "are",
+        "hint": "箱子只说明是哪几根电线。少的究竟是什么？",
+        "gloss": "cable 电线 · missing 不见的"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "灯没换，检查的人换了。这里的动词，你会怎么写？",
+        "sentence": "Two students ___ one light every day.",
+        "pieces": [
+          "check"
+        ],
+        "answer": "check",
+        "hint": "先找做检查的人。是一个人，还是两个人？",
+        "wordHints": {
+          "checks": "一盏灯是被检查的。谁在检查？再看句子开头的两位同学。",
+          "checked": "这里说的是每天的安排。先确定时态，再看是谁在检查。",
+          "checking": "这里缺一个能独立作谓语的动词。先看谁在做检查。"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/ninth/D09/chapter-1.mp3",
+        "seconds": 54.33,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "演出前，我们在对讲机里轮流报到。听三次准备好了，谁在报到？",
+            "lines": [
+              "舞台　·　准备情况"
+            ]
+          },
+          {
+            "id": "i",
+            "at": 8.606,
+            "caption": "",
+            "lines": [
+              "I am ready."
+            ]
+          },
+          {
+            "id": "own",
+            "at": 10.737,
+            "caption": "我准备好了。说我，用这一种形式。",
+            "lines": [
+              "I *am* ready."
+            ]
+          },
+          {
+            "id": "team",
+            "at": 15.041,
+            "caption": "",
+            "lines": [
+              "I am ready.",
+              "We are ready."
+            ]
+          },
+          {
+            "id": "plural",
+            "at": 17.137,
+            "caption": "我们准备好了。换成我们，动词也跟着换。",
+            "lines": [
+              "I am ready.",
+              "We *are* ready."
+            ]
+          },
+          {
+            "id": "she",
+            "at": 21.513,
+            "caption": "",
+            "lines": [
+              "I am ready.",
+              "We are ready.",
+              "She is ready."
+            ]
+          },
+          {
+            "id": "person",
+            "at": 23.681,
+            "caption": "她准备好了。主语的人称和单复数会影响动词的形式，这就是主谓一致。",
+            "lines": [
+              "I am ready.",
+              "We are ready.",
+              "She *is* ready."
+            ]
+          },
+          {
+            "id": "key",
+            "at": 30.865,
+            "caption": "说你和你们，用的是同一种形式。说一个人或一件东西，再看第三人称单数这一组。",
+            "lines": [
+              "I　·　am",
+              "you, we, they　·　are",
+              "he, she, it　·　is"
+            ]
+          },
+          {
+            "id": "name",
+            "at": 39.771,
+            "caption": "这次替米娅一个人报到。选出缺的动词。",
+            "lines": [
+              "Mia ___ ready."
+            ]
+          },
+          {
+            "id": "mia",
+            "at": 46.029,
+            "caption": "",
+            "lines": [
+              "Mia is ready."
+            ]
+          },
+          {
+            "id": "done",
+            "at": 48.826,
+            "caption": "米娅准备好了。换成一个人的名字，跟说她一样。",
+            "lines": [
+              "*Mia is* ready."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "替同伴报到",
+            "review": 15.041,
+            "openAt": 39.771,
+            "at": 44.629,
+            "resume": 45.879
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.606,
+          10.737,
+          15.041,
+          17.137,
+          21.513,
+          23.681,
+          30.865,
+          39.771,
+          46.029,
+          48.826
+        ]
+      },
+      {
+        "file": "/grammar/ninth/D09/chapter-2.mp3",
+        "seconds": 57.444,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "现在清点设备。先数一数，少了几箱？",
+            "lines": [
+              "器材清单"
+            ]
+          },
+          {
+            "id": "box",
+            "at": 5.606,
+            "caption": "",
+            "lines": [
+              "The box of cables is missing."
+            ]
+          },
+          {
+            "id": "one",
+            "at": 8.59,
+            "caption": "装电线的那个箱子不见了。整组是主语，中心是一个箱子。",
+            "lines": [
+              "The *box* of cables is missing."
+            ]
+          },
+          {
+            "id": "pair",
+            "at": 15.534,
+            "caption": "电线再多，也只是告诉我们箱子里装的是什么。单数的箱子，配单数形式。",
+            "lines": [
+              "The box of cables *is* missing."
+            ]
+          },
+          {
+            "id": "double",
+            "at": 22.862,
+            "caption": "再少一箱。电线这个词没动，箱子变成了复数。留意后面哪个词也变了。",
+            "lines": [
+              "The boxes of cables are missing."
+            ]
+          },
+          {
+            "id": "boxes",
+            "at": 30.358,
+            "caption": "",
+            "lines": [
+              "The boxes of cables are missing."
+            ]
+          },
+          {
+            "id": "pair2",
+            "at": 33.582,
+            "caption": "那几箱电线不见了。看准主语中心，别让离动词最近的名词替你做决定。",
+            "lines": [
+              "The boxes of cables *are* missing."
+            ]
+          },
+          {
+            "id": "front",
+            "at": 40.466,
+            "caption": "换个情况，这回少的是箱子里的电线。该用哪一个词？",
+            "lines": [
+              "The cables in the box ___ missing."
+            ]
+          },
+          {
+            "id": "change",
+            "at": 47.372,
+            "caption": "",
+            "lines": [
+              "The cables in the box are missing."
+            ]
+          },
+          {
+            "id": "why",
+            "at": 50.02,
+            "caption": "箱子里的电线不见了。开头说的是多根电线，所以动词用复数形式。",
+            "lines": [
+              "The *cables* in the box are missing."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "换一种位置关系",
+            "review": 8.59,
+            "openAt": 40.466,
+            "at": 45.972,
+            "resume": 47.222
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.606,
+          8.59,
+          15.534,
+          22.862,
+          30.358,
+          33.582,
+          40.466,
+          47.372,
+          50.02
+        ]
+      },
+      {
+        "file": "/grammar/ninth/D09/chapter-3.mp3",
+        "seconds": 93.85,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "现在来试灯。先说一盏灯，再说好几盏。留意动词结尾的变化。",
+            "lines": [
+              "灯光测试"
+            ]
+          },
+          {
+            "id": "light",
+            "at": 7.934,
+            "caption": "",
+            "lines": [
+              "The light works."
+            ]
+          },
+          {
+            "id": "lightZh",
+            "at": 9.862,
+            "caption": "这盏灯能用。主语是第三人称单数。一般现在时肯定句里，动词就要用这个带词尾的形式。",
+            "lines": [
+              "The light *works*."
+            ]
+          },
+          {
+            "id": "lights",
+            "at": 19.206,
+            "caption": "",
+            "lines": [
+              "The lights work."
+            ]
+          },
+          {
+            "id": "cross",
+            "at": 20.99,
+            "caption": "这些灯都能用。灯这个名词加上了复数词尾，动词反而回到了原形。",
+            "lines": [
+              "The light works.",
+              "The lights work."
+            ]
+          },
+          {
+            "id": "rest",
+            "at": 28.748,
+            "caption": "我和你作主语，普通动词也用原形。第三人称单数才用刚才的变化形式。",
+            "lines": [
+              "I work.　·　You work.",
+              "She works."
+            ]
+          },
+          {
+            "id": "try",
+            "at": 36.556,
+            "caption": "",
+            "lines": [
+              "Mia checks the lights."
+            ]
+          },
+          {
+            "id": "tryZh",
+            "at": 38.724,
+            "caption": "米娅检查这些灯。如果只剩一盏要检查呢？",
+            "lines": [
+              "Mia checks the lights."
+            ]
+          },
+          {
+            "id": "single",
+            "at": 43.812,
+            "caption": "",
+            "lines": [
+              "Mia checks one light."
+            ]
+          },
+          {
+            "id": "singleZh",
+            "at": 46.388,
+            "caption": "米娅检查一盏灯。灯少了，检查的人还是米娅，动词没变。",
+            "lines": [
+              "Mia *checks* one light."
+            ]
+          },
+          {
+            "id": "duty",
+            "at": 53.056,
+            "caption": "这盏灯，以后每天由两位同学一起检查。",
+            "lines": [
+              "Two students ___ one light every day."
+            ]
+          },
+          {
+            "id": "write",
+            "at": 57.764,
+            "caption": "灯没换，检查的人换了。这里的动词，你会怎么写？",
+            "lines": [
+              "Two students ___ one light every day."
+            ]
+          },
+          {
+            "id": "result",
+            "at": 63.782,
+            "caption": "",
+            "lines": [
+              "Two students check one light every day."
+            ]
+          },
+          {
+            "id": "resultZh",
+            "at": 67.15,
+            "caption": "两位同学每天检查一盏灯。动词跟着做检查的人变。主语是两位同学，所以用原形。",
+            "lines": [
+              "Two students *check* one light every day."
+            ]
+          },
+          {
+            "id": "watch",
+            "at": 76.418,
+            "caption": "还记得动词的拼写吗？大多数直接加一个字母。像观看这个词，结尾要多写一个字母。",
+            "lines": [
+              "check　→　checks",
+              "watch　→　watches"
+            ]
+          },
+          {
+            "id": "spell",
+            "at": 85.274,
+            "caption": "还有试一试。词尾是辅音字母加这个字母时，先换掉它，再加上这两个字母。",
+            "lines": [
+              "try　→　tries"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "换人检查同一盏灯",
+            "review": 36.556,
+            "openAt": 57.764,
+            "at": 62.382,
+            "resume": 63.632
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.934,
+          9.862,
+          19.206,
+          20.99,
+          28.748,
+          36.556,
+          38.724,
+          43.812,
+          46.388,
+          53.056,
+          57.764,
+          63.782,
+          67.15,
+          76.418,
+          85.274
+        ]
+      },
+      {
+        "file": "/grammar/ninth/D09/chapter-4.mp3",
+        "seconds": 33.994,
+        "cues": [
+          {
+            "id": "past",
+            "at": 0.75,
+            "caption": "",
+            "lines": [
+              "The light worked yesterday."
+            ]
+          },
+          {
+            "id": "pastZh",
+            "at": 3.014,
+            "caption": "昨天这盏灯还好好的。换成一般过去时，普通动词就没有刚才那组单复数变化了。",
+            "lines": [
+              "The light *worked* yesterday."
+            ]
+          },
+          {
+            "id": "many",
+            "at": 11.302,
+            "caption": "",
+            "lines": [
+              "The light worked yesterday.",
+              "The lights worked yesterday."
+            ]
+          },
+          {
+            "id": "same",
+            "at": 13.638,
+            "caption": "这些灯昨天都能用。两句的动词形式一样。要是说当时亮着呢？",
+            "lines": [
+              "The light worked yesterday.",
+              "The lights *worked* yesterday."
+            ]
+          },
+          {
+            "id": "was",
+            "at": 20.894,
+            "caption": "",
+            "lines": [
+              "The light was on."
+            ]
+          },
+          {
+            "id": "were",
+            "at": 22.918,
+            "caption": "",
+            "lines": [
+              "The light was on.",
+              "The lights were on."
+            ]
+          },
+          {
+            "id": "be",
+            "at": 25.086,
+            "caption": "一盏灯亮着。几盏灯亮着。这里也是过去时，描述状态的动词还要分单复数。",
+            "lines": [
+              "The light *was* on.",
+              "The lights *were* on."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          3.014,
+          11.302,
+          13.638,
+          20.894,
+          22.918,
+          25.086
+        ]
+      },
+      {
+        "file": "/grammar/ninth/D09/chapter-5.mp3",
+        "seconds": 23.306,
+        "cues": [
+          {
+            "id": "hold",
+            "at": 0.75,
+            "caption": "回到设备清单。这里说的是平时的情况。先找主语中心，在心里把动词补好。",
+            "lines": [
+              "The lights above the stage ___ well.",
+              "work　·　works"
+            ]
+          },
+          {
+            "id": "end",
+            "at": 10.826,
+            "caption": "",
+            "lines": [
+              "The lights above the stage work well."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 13.81,
+            "caption": "舞台上方的灯运转正常。位置放在一边，主语中心是复数。一般现在时，这里用原形。",
+            "lines": [
+              "The lights above the stage *work* well."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          10.826,
+          13.81
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/ninth/D09/explain-1.mp3",
+        "seconds": 10.821,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.013
+          }
+        ]
+      },
+      {
+        "file": "/grammar/ninth/D09/explain-2.mp3",
+        "seconds": 10.102,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/ninth/D09/explain-3.mp3",
+        "seconds": 14.528,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          },
+          {
+            "at": 6
+          }
+        ]
+      },
+      {
+        "file": "/grammar/ninth/D09/explain-4.mp3",
+        "seconds": 8.902,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/ninth/D09/explain-5.mp3",
+        "seconds": 10.726,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/ninth/D09/explain-6.mp3",
+        "seconds": 11.374,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      }
+    ]
+  },
+  "D10": {
+    "phases": [
+      "比例词和它所指的整体",
+      "分数和百分数的一致",
+      "若干人和一个总数",
+      "从数量回到句意"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "现在用掉的是一半的纸。这里的纸指材料。动词该怎么选？",
+        "sentence": "Half of the paper ___ gone.",
+        "pieces": [
+          "are",
+          "is"
+        ],
+        "answer": "is",
+        "hint": "这里说的是纸这种材料，还是几张单独的纸？",
+        "gloss": "paper 纸 · gone 没了"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "换成百分之八十的票，照样先找这个比例对应的整体。请补全句子。",
+        "sentence": "Eighty percent of the tickets ___ free.",
+        "pieces": [
+          "are",
+          "is"
+        ],
+        "answer": "are",
+        "hint": "这次对应的是票。看看票这个词用了什么形式。",
+        "gloss": "ticket 票 · free 免费的"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "负责人在填表，只要歌手的总人数。选出能报出这个数字的句子。",
+        "sentence": "singers",
+        "pieces": [
+          "A number of singers are here.",
+          "A number of singers is six.",
+          "The number of singers is six."
+        ],
+        "answer": "The number of singers is six.",
+        "hint": "这一次要说的是人数，要说清楚是一个确定的数。",
+        "gloss": "singer 歌手",
+        "wordHints": {
+          "A number of singers are here.": "这句说有几位歌手到了，还不知道一共几位。"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/ninth/D10/chapter-1.mp3",
+        "seconds": 57.08,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "后台只剩一半了。一半的什么呢？先看水，再看水瓶。",
+            "lines": [
+              "后台　·　补给台"
+            ]
+          },
+          {
+            "id": "water",
+            "at": 7.334,
+            "caption": "",
+            "lines": [
+              "Half of the water is gone."
+            ]
+          },
+          {
+            "id": "waterZh",
+            "at": 10.078,
+            "caption": "水用掉了一半。开头表示一半，后面告诉我们，说的是水的一半。",
+            "lines": [
+              "*Half of* the water is gone.::一半"
+            ]
+          },
+          {
+            "id": "mass",
+            "at": 16.782,
+            "caption": "这里说水这种物质，水不可数。说其中一部分，动词用单数。",
+            "lines": [
+              "Half of the *water* is gone."
+            ]
+          },
+          {
+            "id": "bottles",
+            "at": 23.966,
+            "caption": "",
+            "lines": [
+              "Half of the bottles are gone."
+            ]
+          },
+          {
+            "id": "bottlesZh",
+            "at": 26.47,
+            "caption": "一半瓶子被拿走了。这回数的是好几个瓶子。动词也就换成了复数。",
+            "lines": [
+              "Half of the *bottles* are gone."
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 33.798,
+            "caption": "前面都是一半。要判断动词，得往后看，这一半是从什么里面取出来的。",
+            "lines": [
+              "Half of the water is gone.",
+              "Half of the bottles are gone."
+            ]
+          },
+          {
+            "id": "one",
+            "at": 41.374,
+            "caption": "现在用掉的是一半的纸。这里的纸指材料。动词该怎么选？",
+            "lines": [
+              "Half of the paper ___ gone."
+            ]
+          },
+          {
+            "id": "paper",
+            "at": 48.592,
+            "caption": "",
+            "lines": [
+              "Half of the paper is gone."
+            ]
+          },
+          {
+            "id": "paperZh",
+            "at": 51.096,
+            "caption": "纸已经用掉了一半。跟水一样，这里说的是不可数的材料。",
+            "lines": [
+              "Half of the paper *is* gone."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "同一个比例换材料",
+            "review": 16.782,
+            "openAt": 41.374,
+            "at": 47.192,
+            "resume": 48.442
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          7.334,
+          10.078,
+          16.782,
+          23.966,
+          26.47,
+          33.798,
+          41.374,
+          48.592,
+          51.096
+        ]
+      },
+      {
+        "file": "/grammar/ninth/D10/chapter-2.mp3",
+        "seconds": 66.868,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "再看观众席。四个相等的部分，坐满了其中三个。听听这个分数怎么念。",
+            "lines": [
+              "观众席　·　四等份"
+            ]
+          },
+          {
+            "id": "fraction",
+            "at": 8.078,
+            "caption": "",
+            "lines": [
+              "Three quarters of the seats are full."
+            ]
+          },
+          {
+            "id": "fracZh",
+            "at": 10.966,
+            "caption": "四分之三的座位坐满了。先说有三份，再说每份是四分之一。这里有三份，别忘了复数。",
+            "lines": [
+              "*Three quarters* of the seats are full."
+            ]
+          },
+          {
+            "id": "equal",
+            "at": 19.902,
+            "caption": "换成百分数，就是百分之七十五。数字换一种说法，座位还是那些座位。",
+            "lines": [
+              "¾　=　75%"
+            ]
+          },
+          {
+            "id": "pct",
+            "at": 27.95,
+            "caption": "",
+            "lines": [
+              "Seventy-five percent of the seats are full."
+            ]
+          },
+          {
+            "id": "percZh",
+            "at": 31.174,
+            "caption": "百分之七十五的座位都有人坐。两个说法都在数座位，动词都用复数。",
+            "lines": [
+              "Seventy-five percent of the seats *are* full."
+            ]
+          },
+          {
+            "id": "floor",
+            "at": 39.798,
+            "caption": "",
+            "lines": [
+              "Seventy-five percent of the floor is wet."
+            ]
+          },
+          {
+            "id": "floorZh",
+            "at": 43.094,
+            "caption": "地板有百分之七十五是湿的。这里说一整块地板的一部分，动词用单数。",
+            "lines": [
+              "Seventy-five percent of the floor *is* wet."
+            ]
+          },
+          {
+            "id": "tickets",
+            "at": 50.538,
+            "caption": "换成百分之八十的票，照样先找这个比例对应的整体。请补全句子。",
+            "lines": [
+              "Eighty percent of the tickets ___ free."
+            ]
+          },
+          {
+            "id": "free",
+            "at": 57.924,
+            "caption": "",
+            "lines": [
+              "Eighty percent of the tickets are free."
+            ]
+          },
+          {
+            "id": "freeZh",
+            "at": 60.74,
+            "caption": "百分之八十的票是免费的。对应的是多张票，所以动词用复数。",
+            "lines": [
+              "Eighty percent of the tickets *are* free."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "用百分数判断主语",
+            "review": 27.95,
+            "openAt": 50.538,
+            "at": 56.524,
+            "resume": 57.774
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.078,
+          10.966,
+          19.902,
+          27.95,
+          31.174,
+          39.798,
+          43.094,
+          50.538,
+          57.924,
+          60.74
+        ]
+      },
+      {
+        "file": "/grammar/ninth/D10/chapter-3.mp3",
+        "seconds": 52.618,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "剧场门口排起队了。有人想知道有谁来了，有人只想知道一共多少人。听开头。",
+            "lines": [
+              "入口　·　志愿者签到"
+            ]
+          },
+          {
+            "id": "some",
+            "at": 8.894,
+            "caption": "",
+            "lines": [
+              "A number of volunteers are here."
+            ]
+          },
+          {
+            "id": "someZh",
+            "at": 11.542,
+            "caption": "有好几位志愿者到了。开头这一组表示若干，句子说的是这些人，动词用复数。",
+            "lines": [
+              "*A number of* volunteers are here.::若干"
+            ]
+          },
+          {
+            "id": "total",
+            "at": 19.278,
+            "caption": "",
+            "lines": [
+              "The number of volunteers is twelve."
+            ]
+          },
+          {
+            "id": "totalZh",
+            "at": 21.782,
+            "caption": "志愿者的人数是十二。这回说的是人数，一个总数，动词用单数。",
+            "lines": [
+              "*The number of* volunteers is twelve.::总数"
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 28.87,
+            "caption": "记得前面判断一箱电线的方法吗？先弄清整个短语的意思，才能知道这次数的是什么。",
+            "lines": [
+              "A number of volunteers are here.",
+              "The number of volunteers is twelve."
+            ]
+          },
+          {
+            "id": "singers",
+            "at": 37.248,
+            "caption": "负责人在填表，只要歌手的总人数。选出能报出这个数字的句子。",
+            "lines": [
+              "singers"
+            ]
+          },
+          {
+            "id": "six",
+            "at": 44.634,
+            "caption": "",
+            "lines": [
+              "The number of singers is six."
+            ]
+          },
+          {
+            "id": "sixZh",
+            "at": 47.282,
+            "caption": "歌手一共六位。说一个总数，用单数动词。",
+            "lines": [
+              "The *number* of singers is six."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "报告参演人数",
+            "review": 8.894,
+            "openAt": 37.248,
+            "at": 43.234,
+            "resume": 44.484
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.894,
+          11.542,
+          19.278,
+          21.782,
+          28.87,
+          37.248,
+          44.634,
+          47.282
+        ]
+      },
+      {
+        "file": "/grammar/ninth/D10/chapter-4.mp3",
+        "seconds": 24.502,
+        "cues": [
+          {
+            "id": "hold",
+            "at": 0.75,
+            "caption": "最后，同样是箱子。先说总数，再说一半。在心里选好两个动词。",
+            "lines": [
+              "The number of boxes ___ ten.",
+              "Half of the boxes ___ open.",
+              "is　·　are"
+            ]
+          },
+          {
+            "id": "first",
+            "at": 9.264,
+            "caption": "",
+            "lines": [
+              "The number of boxes is ten.",
+              "Half of the boxes ___ open."
+            ]
+          },
+          {
+            "id": "next",
+            "at": 12.32,
+            "caption": "",
+            "lines": [
+              "The number of boxes is ten.",
+              "Half of the boxes are open."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 14.824,
+            "caption": "一共十个箱子，说的是一个数。其中一半开着，说的是好几个箱子。先看意思，再定单复数。",
+            "lines": [
+              "The number of boxes is ten.",
+              "Half of the boxes are open."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          9.264,
+          12.32,
+          14.824
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/ninth/D10/explain-1.mp3",
+        "seconds": 13.16,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          },
+          {
+            "at": 5.112
+          }
+        ]
+      },
+      {
+        "file": "/grammar/ninth/D10/explain-2.mp3",
+        "seconds": 10.006,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/ninth/D10/explain-3.mp3",
+        "seconds": 9.718,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      },
+      {
+        "file": "/grammar/ninth/D10/explain-4.mp3",
+        "seconds": 9.694,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/ninth/D10/explain-5.mp3",
+        "seconds": 8.662,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      }
+    ]
+  },
+  "S13": {
+    "phases": [
+      "不定代词作主语",
+      "每一个和全体的谓语",
+      "集合名词的两种视角",
+      "按表达意图选主语"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "有三十人在场。要说每个人都准备好了，这里怎么填？",
+        "sentence": "Everyone ___ ready.",
+        "pieces": [
+          "are",
+          "is",
+          "am"
+        ],
+        "answer": "is",
+        "hint": "现在看谁作主语。换成三十个人到场，也没换掉这个不定代词。",
+        "gloss": "ready 准备好的"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "每位舞者都有一把钥匙。写出表示有的动词。",
+        "sentence": "Each of the dancers ___ a key.",
+        "pieces": [
+          "has"
+        ],
+        "answer": "has",
+        "hint": "逐个说每位舞者。回想刚才每位歌手都有麦克风的例子。",
+        "gloss": "dancer 舞者 · key 钥匙",
+        "wordHints": {
+          "have": "人群是复数，主语中心却是每一个。回想麦克风的例子。",
+          "haves": "思路对了。这个词不用直接加词尾，去掉最后两个字母再加 s。"
+        }
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "英国朋友说，队员正在系各自的鞋带。这里把队伍看成什么？",
+        "sentence": "The team are tying their shoes.",
+        "pieces": [
+          "多支不同的队伍",
+          "一支队伍里的各位成员",
+          "一个比赛名次"
+        ],
+        "answer": "一支队伍里的各位成员",
+        "hint": "是多支队伍，还是几个人在各自做一件事？",
+        "gloss": "team 队伍 · tie 系紧 · shoes 鞋"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/ninth/S13/chapter-1.mp3",
+        "seconds": 62.424,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "上台之前，三位歌手都到了。用不同的说法报个到，留意动词。",
+            "lines": [
+              "演出签到"
+            ]
+          },
+          {
+            "id": "all",
+            "at": 7.646,
+            "caption": "",
+            "lines": [
+              "All the singers are here."
+            ]
+          },
+          {
+            "id": "allZh",
+            "at": 10.15,
+            "caption": "歌手们都到了。这里说的是几位歌手，名词和动词都用复数。",
+            "lines": [
+              "All the *singers are* here."
+            ]
+          },
+          {
+            "id": "every",
+            "at": 16.614,
+            "caption": "",
+            "lines": [
+              "Everyone is here."
+            ]
+          },
+          {
+            "id": "everyZh",
+            "at": 18.71,
+            "caption": "每个人都到了。人还是这些人。可这个词把范围里的人一个个算进去，语法上用单数。",
+            "lines": [
+              "*Everyone is* here."
+            ]
+          },
+          {
+            "id": "other",
+            "at": 28.126,
+            "caption": "像这样，不直接说出具体是谁或什么的词，叫不定代词。下面两个也接单数动词。",
+            "lines": [
+              "someone　·　有人",
+              "nothing　·　没有什么"
+            ]
+          },
+          {
+            "id": "someone",
+            "at": 36.822,
+            "caption": "",
+            "lines": [
+              "Someone is at the door."
+            ]
+          },
+          {
+            "id": "someoneZh",
+            "at": 38.918,
+            "caption": "门口有人。我们还不知道是谁。",
+            "lines": [
+              "*Someone is* at the door."
+            ]
+          },
+          {
+            "id": "nothing",
+            "at": 42.166,
+            "caption": "",
+            "lines": [
+              "Nothing is missing."
+            ]
+          },
+          {
+            "id": "nothingZh",
+            "at": 44.43,
+            "caption": "什么也没少。没有一个东西不见了，这里也用单数。",
+            "lines": [
+              "*Nothing is* missing."
+            ]
+          },
+          {
+            "id": "one",
+            "at": 49.838,
+            "caption": "有三十人在场。要说每个人都准备好了，这里怎么填？",
+            "lines": [
+              "Everyone ___ ready."
+            ]
+          },
+          {
+            "id": "ready",
+            "at": 55.616,
+            "caption": "",
+            "lines": [
+              "Everyone is ready."
+            ]
+          },
+          {
+            "id": "ok",
+            "at": 57.64,
+            "caption": "每个人都准备好了。别按在场的人数选动词。",
+            "lines": [
+              "*Everyone is* ready."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "人数和语法形式",
+            "review": 16.614,
+            "openAt": 49.838,
+            "at": 54.216,
+            "resume": 55.466
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          7.646,
+          10.15,
+          16.614,
+          18.71,
+          28.126,
+          36.822,
+          38.918,
+          42.166,
+          44.43,
+          49.838,
+          55.616,
+          57.64
+        ]
+      },
+      {
+        "file": "/grammar/ninth/S13/chapter-2.mp3",
+        "seconds": 50.32,
+        "cues": [
+          {
+            "id": "have",
+            "at": 0.75,
+            "caption": "",
+            "lines": [
+              "Each of the singers has a microphone."
+            ]
+          },
+          {
+            "id": "haveZh",
+            "at": 4.046,
+            "caption": "每位歌手都有一支麦克风。先说每一个，再交代是哪些人里的每一个。",
+            "lines": [
+              "*Each* of the singers has a microphone."
+            ]
+          },
+          {
+            "id": "has",
+            "at": 11.062,
+            "caption": "说有，这个动词的第三人称单数形式比较特别。看后半截怎么变。",
+            "lines": [
+              "have　→　has"
+            ]
+          },
+          {
+            "id": "many",
+            "at": 17.526,
+            "caption": "",
+            "lines": [
+              "All the singers have microphones."
+            ]
+          },
+          {
+            "id": "manyZh",
+            "at": 20.582,
+            "caption": "歌手们都有麦克风。这里是复数名词作中心，所以动词用原形。",
+            "lines": [
+              "All the *singers have* microphones."
+            ]
+          },
+          {
+            "id": "their",
+            "at": 27.286,
+            "caption": "",
+            "lines": [
+              "Everyone has their ticket."
+            ]
+          },
+          {
+            "id": "theirZh",
+            "at": 29.446,
+            "caption": "每个人都拿着自己的票。票前面的这个词可以指各人自己的，前面的动词还是单数。",
+            "lines": [
+              "Everyone has *their* ticket.::各自的"
+            ]
+          },
+          {
+            "id": "each",
+            "at": 37.11,
+            "caption": "每位舞者都有一把钥匙。写出表示有的动词。",
+            "lines": [
+              "Each of the dancers ___ a key."
+            ]
+          },
+          {
+            "id": "key",
+            "at": 42.168,
+            "caption": "",
+            "lines": [
+              "Each of the dancers has a key."
+            ]
+          },
+          {
+            "id": "keyZh",
+            "at": 44.816,
+            "caption": "每位舞者都有一把钥匙。人有好几位，我们逐个来说。",
+            "lines": [
+              "Each of the dancers *has* a key."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "看清逐个指人",
+            "review": 0.75,
+            "openAt": 37.11,
+            "at": 40.768,
+            "resume": 42.018
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          4.046,
+          11.062,
+          17.526,
+          20.582,
+          27.286,
+          29.446,
+          37.11,
+          42.168,
+          44.816
+        ]
+      },
+      {
+        "file": "/grammar/ninth/S13/chapter-3.mp3",
+        "seconds": 79.7,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "换成乐队。这个名词本身就代表一群人，叫集合名词。先把整支乐队看成一个单位。",
+            "lines": [
+              "the band"
+            ]
+          },
+          {
+            "id": "unit",
+            "at": 9.446,
+            "caption": "",
+            "lines": [
+              "The band is ten years old."
+            ]
+          },
+          {
+            "id": "unitZh",
+            "at": 11.782,
+            "caption": "乐队成立十年了。这里说的是整个乐队的年龄，用单数很自然。",
+            "lines": [
+              "The *band is* ten years old."
+            ]
+          },
+          {
+            "id": "shift",
+            "at": 18.798,
+            "caption": "现在，吉他手在调弦，其他人也在调自己的乐器。留意英式英语里的一种说法。",
+            "lines": [
+              "the band"
+            ]
+          },
+          {
+            "id": "members",
+            "at": 27.086,
+            "caption": "",
+            "lines": [
+              "The band are tuning their instruments."
+            ]
+          },
+          {
+            "id": "membersZh",
+            "at": 29.734,
+            "caption": "乐队成员正在给各自的乐器调音。说话的人想到的是这些成员，所以用了复数。",
+            "lines": [
+              "The *band are* tuning their instruments."
+            ]
+          },
+          {
+            "id": "region",
+            "at": 37.398,
+            "caption": "英式英语里，两种形式都能见到。美式英语说一支乐队，动词更常用单数。",
+            "lines": [
+              "The band is …",
+              "The band are …"
+            ]
+          },
+          {
+            "id": "say",
+            "at": 46.334,
+            "caption": "想明确说成员，两边都能直接把成员这个词说出来。",
+            "lines": [
+              "the band members"
+            ]
+          },
+          {
+            "id": "plain",
+            "at": 51.742,
+            "caption": "",
+            "lines": [
+              "The band members are tuning their instruments."
+            ]
+          },
+          {
+            "id": "plainZh",
+            "at": 54.558,
+            "caption": "乐队成员们正在调音。现在主语中心明确是复数，不用再猜说话人的视角。",
+            "lines": [
+              "The band *members are* tuning their instruments."
+            ]
+          },
+          {
+            "id": "group",
+            "at": 63.034,
+            "caption": "英国朋友说，队员正在系各自的鞋带。这里把队伍看成什么？",
+            "lines": [
+              "The team are tying their shoes."
+            ]
+          },
+          {
+            "id": "shoes",
+            "at": 70.012,
+            "caption": "",
+            "lines": [
+              "The team are tying their shoes."
+            ]
+          },
+          {
+            "id": "shoeZh",
+            "at": 72.756,
+            "caption": "队员们正在系鞋带。还是同一支队伍，复数动词让我们注意到一个个成员。",
+            "lines": [
+              "The *team are* tying their shoes."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "听懂集合名词的侧重",
+            "review": 18.798,
+            "openAt": 63.034,
+            "at": 68.612,
+            "resume": 69.862
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          9.446,
+          11.782,
+          18.798,
+          27.086,
+          29.734,
+          37.398,
+          46.334,
+          51.742,
+          54.558,
+          63.034,
+          70.012,
+          72.756
+        ]
+      },
+      {
+        "file": "/grammar/ninth/S13/chapter-4.mp3",
+        "seconds": 25.774,
+        "cues": [
+          {
+            "id": "hold",
+            "at": 0.75,
+            "caption": "最后换你报到。说每个人都到了，再明确说乐队成员都到了。在心里把两句补好。",
+            "lines": [
+              "Everyone ___ here.",
+              "The band members ___ here."
+            ]
+          },
+          {
+            "id": "one",
+            "at": 9.954,
+            "caption": "",
+            "lines": [
+              "Everyone is here.",
+              "The band members ___ here."
+            ]
+          },
+          {
+            "id": "all",
+            "at": 12.05,
+            "caption": "",
+            "lines": [
+              "Everyone is here.",
+              "The band members are here."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 14.458,
+            "caption": "说每个人，用单数。说成员们，用复数。遇到集合名词，还要听出说话人看的是整体还是成员。",
+            "lines": [
+              "Everyone is here.",
+              "The band members are here."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          9.954,
+          12.05,
+          14.458
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/ninth/S13/explain-1.mp3",
+        "seconds": 8.662,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      },
+      {
+        "file": "/grammar/ninth/S13/explain-2.mp3",
+        "seconds": 13.328,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          },
+          {
+            "at": 4.704
+          }
+        ]
+      },
+      {
+        "file": "/grammar/ninth/S13/explain-3.mp3",
+        "seconds": 9.622,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/ninth/S13/explain-4.mp3",
+        "seconds": 9.526,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/ninth/S13/explain-5.mp3",
+        "seconds": 10.966,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.638
+          }
+        ]
+      },
+      {
+        "file": "/grammar/ninth/S13/explain-6.mp3",
+        "seconds": 9.862,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      }
+    ]
+  }
+}

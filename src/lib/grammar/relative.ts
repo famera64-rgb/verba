@@ -17,16 +17,20 @@ export function selections(kind:Interaction, sentence:string, pieces:string[]=[]
 // Existing v2 practice attempts start at 25. Chapters can change without renumbering answers.
 export const introSteps=25;
 export const phaseStarts=[0,1,8,10,21, introSteps];
-export const phases=["看懂定语从句","把从句放进句中","读出主句","关系词的去留","拆解一个长句","课后练习","课堂回顾"];
+export const phases=["定语从句修饰的名词","定语从句在句中的位置","从长句中找出主句","关系代词的省略条件","拆读含定语从句的长句","课后练习","课堂回顾"];
 export const policyParts=["The measures","that the government introduced last year","have significantly reduced pollution."] as const;
 export const policy=policyParts.join(" ");
 export const policyGloss="measures 措施 · introduced 推出 · significantly 显著地 · reduced 减少 · pollution 污染";
 export const ticketSentence="The price of the tickets that we bought went up.";
 export type Scene={
+  // Supply word only when the spelling stays hidden until the answer (e.g. hour).
+  listening?:{word?:string;cue:string;mutedReview?:string};
   speakers?:string[];
+  keepLines?:boolean;
   selection?:import("./selection").WordTask;
   kind:Interaction|"insert";prompt:string;sentence:string;answer:string;hint:string;
   rangeFeedback?:"bounds";
+  aside?:string;
   pieces?:string[];shortHint?:string;longHint?:string;wordHints?:Record<string,string>;remove?:boolean;gloss?:string;
 };
 // Named checks belong to the lesson, not the historical numbered progress slots.

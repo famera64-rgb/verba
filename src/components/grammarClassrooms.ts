@@ -1,9 +1,24 @@
+import {isReadingStep,checkReadingStep,type ReadingStep} from "@/lib/grammar/reading-workshop";
 import {firstClassrooms} from "./FirstBoard";
 import {secondClassrooms} from "./SecondBoard";
+import {thirdClassrooms,type ThirdUnit} from "./ThirdBoard";
+import {tenthClassrooms} from "./TenthBoard";
+import type {TenthUnit} from "@/lib/grammar/tenth";
+import {ninthClassrooms} from "./NinthBoard";
+import type {NinthUnit} from "@/lib/grammar/ninth";
+import {eighthClassrooms} from "./EighthBoard";
+import type {EighthUnit} from "@/lib/grammar/eighth";
+import {seventhClassrooms} from "./SeventhBoard";
+import type {SeventhUnit} from "@/lib/grammar/seventh";
+import {sixthClassrooms} from "./SixthBoard";
+import type {SixthUnit} from "@/lib/grammar/sixth";
+import {fifthClassrooms} from "./FifthBoard";
+import type {FifthUnit} from "@/lib/grammar/fifth";
+import {fourthClassrooms,type FourthUnit} from "./FourthBoard";
 import type {FirstUnit} from "@/lib/grammar/first";
 import type {PairStep} from "@/lib/grammar/practice";
 import {wordTask,type WordTask} from "@/lib/grammar/selection";
-import type { ComponentProps, ComponentType } from "react";
+import type { ComponentProps, ComponentType, ReactNode } from "react";
 import type ClauseGuided from "./ClauseGuided";
 import { phases as relativePhases, phaseStarts as relativeStarts, unitId, type Scene } from "@/lib/grammar/relative";
 import { tenseId, tenseStarts, tenseTitle, tensePhases } from "@/lib/grammar/tense";
@@ -14,11 +29,19 @@ import {SubjectBoard,subjectTracks,subjectOverview} from "./SubjectBoard";
 import {subjectId,subjectTitle,subjectPhases,subjectStarts,subjectSkills,subjectReview,subjectChecks} from "@/lib/grammar/subject";
 
 type Track=ComponentProps<typeof ClauseGuided>["track"] & {cues:{id:string;at:number}[]};
+export type PracticeAudio=`${import("@/lib/grammar/advanced-index").AdvancedName}/${string}`|`second/${import("@/lib/grammar/second-tasks").SecondUnit}`|`third/${ThirdUnit}`|`fourth/${FourthUnit}`|`fifth/${FifthUnit}`|`sixth/${SixthUnit}`|`seventh/${SeventhUnit}`|`eighth/${EighthUnit}`|`ninth/${NinthUnit}`|`tenth/${TenthUnit}`;
+export type ReadingProps={
+  scene:ReadingStep;clip?:string;muted:boolean;
+  done:()=>void;finishPrompt:()=>void;replay:()=>void;
+};
 type Guided={
   kind:"guided";
-  Board:ComponentType<{phase:number;time:number}>;
+  Board:ComponentType<{phase:number;time:number;playing?:boolean;pause?:()=>void}>;
+  questionInput?:(phase:number,step:number,value:string,choose:(v:string)=>void,locked:boolean)=>ReactNode;
+  questionFrame?:(phase:number,input:ReactNode)=>ReactNode;
   tracks:Track[];
-  checks:Record<number,Scene & {scope?:string;followUp?:Scene}>;
+  checks:Record<number,(Scene & {scope?:string;followUp?:Scene})|ReadingStep>;
+  Reading?:ComponentType<ReadingProps>;
   goal:string;
   overview:string;
   review:string[];
@@ -35,10 +58,13 @@ export type Classroom={
   summary:(string|{heading:string;term?:string;rule:string;examples?:readonly (readonly [string,string])[]})[];
   skills:readonly {title:string;topics:readonly (readonly [number,string,number])[]}[];
   changed?:string;
+  editionNote?:string;
   practice?:{
-    recording?:`second/${import("@/lib/grammar/second-tasks").SecondUnit}`;
+    Reference?:ComponentType;
+    recording?:PracticeAudio;
+    aids?:Record<number,Pick<Scene,"gloss"|"aside"|"wordHints">>;
     style?:"subject"|"questions"|"tense"|"relative";
-    special?:Record<number,"rangeHead"|"transform"|"dialogue"|"double"|"remove"|"gloss">;
+    special?:Record<number,"rangeHead"|"transform"|"dialogue"|"double"|"remove"|"gloss"|"neutralOrder">;
     pairs?:Record<number,PairStep>;
     markRange?:boolean;
     selection?:Record<number,WordTask>;
@@ -86,13 +112,20 @@ export function validateClassroom(course:Classroom, count:number, intro:number){
   if(p.kind==="relative")return;
   if(starts.some((v,i)=>v!==i)||(p.kind==="guided"?p.tracks:p.cards).length!==intro)fail("缺少教学段落");
   if(p.kind==="guided"){
-    for(const scene of Object.values(p.checks))for(const check of [scene,scene.followUp]){
-      if(!check?.selection)continue;
-      const target=wordTask(check.sentence,check.selection).locate(check.answer);
-      const kept=check.selection.extend;
-      if(!target||!["word","span"].includes(check.kind)||(check.kind==="word"&&target[0]!==target[1])||
-        (kept&&(check.kind!=="word"||![kept[0]-1,kept[1]+1].includes(target[0]))))
-        fail("无法选择指定答案 "+check.prompt);
+    for(const scene of Object.values(p.checks)){
+      if(isReadingStep(scene)){
+        if(!p.Reading)fail("缺少阅读互动");
+        checkReadingStep(scene);
+        continue;
+      }
+      for(const check of [scene,scene.followUp]){
+        if(!check?.selection)continue;
+        const target=wordTask(check.sentence,check.selection).locate(check.answer);
+        const kept=check.selection.extend;
+        if(!target||!["word","span"].includes(check.kind)||(check.kind==="word"&&target[0]!==target[1])||
+          (kept&&(check.kind!=="word"||![kept[0]-1,kept[1]+1].includes(target[0]))))
+          fail("无法选择指定答案 "+check.prompt);
+      }
     }
     for(const track of p.tracks)for(const stop of track.checkpoints)
       if(!p.checks[Number(stop.step)])fail("缺少随堂互动 "+stop.step);
@@ -104,6 +137,14 @@ export function validateClassroom(course:Classroom, count:number, intro:number){
 const courses:Classroom[]=[
   ...firstClassrooms,
   ...secondClassrooms,
+  ...thirdClassrooms,
+  ...fourthClassrooms,
+  ...fifthClassrooms,
+  ...sixthClassrooms,
+  ...seventhClassrooms,
+  ...eighthClassrooms,
+  ...ninthClassrooms,
+  ...tenthClassrooms,
   {id:unitId,chapter:14,title:"定语从句",phases:relativePhases,starts:relativeStarts,
     presentation:{kind:"relative"},skills:reviewSkills,changed:"3",
     practice:{style:"relative",special:{5:"remove",9:"gloss"}},
@@ -129,7 +170,12 @@ const courses:Classroom[]=[
     presentation:{kind:"guided",Board:SubjectBoard,tracks:subjectTracks,checks:subjectChecks,
       goal:"从一句简单的话开始，学会圈出完整主语，找到中心词。",overview:subjectOverview,review:subjectReview},
     skills:subjectSkills,changed:"5",practice:{style:"subject",special:{4:"rangeHead"}},
-    summary:["先想这句话说的是谁或什么。The boy by the window likes music. 完整主语到 window 结束，中心词是 boy。","再看从哪里开始介绍它的情况。The book is on the desk. 这里是在说书在哪里，主语只有 The book。"]}
+    summary:[
+      {heading:"完整主语要读到哪里",rule:"在本课的陈述句里，先看开头说的是谁或什么。说明是哪一个、什么样的词也要一起读。读到开始介绍它的动作或情况，主语就结束了。",
+        examples:[["*The girl in red* sings.","穿红衣服的女孩唱歌。in red 说明是哪一个女孩。"],["*The girl* is in red.","那个女孩穿着红衣服。这里介绍她的穿着。"]]},
+      {heading:"中心词是这组词里最核心的名词",rule:"圈出完整主语，再想这一整组说的到底是什么。把说明细节的部分暂时遮住读一读，可以帮你核对。",
+        examples:[["The *key* to these rooms is missing.","这些房间的钥匙不见了。不见的是钥匙，rooms 只说明它能开哪些房间。"]]}
+    ]}
 ];
 for(const course of courses){
   if(classrooms.has(course.id))throw Error("重复的互动课堂 "+course.id);

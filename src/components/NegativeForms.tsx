@@ -4,13 +4,20 @@ import s from "./VerbForms.module.css";
 // Seconds within the Q05 narration. Keep intact examples visible during listening.
 const changes=formTiming({
   "0:c4":[1.6,3.15], "0:c11":[3.6],
-  "1:c2":[1.4], "1:c6":[1.9],
+  "1:c2":[1.4], "1:c6":[1.9], "1:c7":[8.34],
   "2:c2":[1.35,3.2], "2:c4":[2.7], "2:c6":[7.9,10.3],
-  "3:c4":[1.45], "3:c9":[1.6], "3:c18":[1.25], "3:c19":[1.55], "3:c20":[2.5],
+  "3:c4":[1.45], "3:c9":[1.6], "3:c10":[1.06], "3:c13":[1.55],
+  "3:c16":[1.25], "3:c17":[1.55], "3:c18":[2.5],
   "4:c7":[3.2,4.45,6.15],
   "5:c6":[1.9,5.6,8.5,10.25,12.2],
 });
-export const negativeBeats=changes.beats;
+// Clear both the spoken rule and its table as the new source sentence appears.
+export const negativeBoard={
+  beats:changes.beats,
+  frame:negativeFrame,
+  caption:(phase:number,id:string,elapsed:number,text:string)=>
+    phase===1&&id==="c7"&&changes.beat(phase,id,elapsed)>0?"":text
+};
 
 function BePair({who,be,rest,show,focus}:{who:string;be:string;rest:string;show:boolean;focus?:"be"|"not"}){
   return <>
@@ -55,7 +62,7 @@ function Recall({n,beat}:{n:number;beat:number}){
   </>;
 }
 
-export function negativeFrame(phase:number,id:string,elapsed:number){
+function negativeFrame(phase:number,id:string,elapsed:number){
   const n=Number(id.slice(1));
   const beat=changes.beat(phase,id,elapsed);
   if(phase===0){
@@ -68,6 +75,10 @@ export function negativeFrame(phase:number,id:string,elapsed:number){
   if(phase===1&&n<=6)return <>
     <Line>We <Focus on={n===2&&beat>0||n===6&&beat>0}>like</Focus> tea.</Line>
     <Line hidden={n<3}>We <Focus on={n===3||n===4}>do not</Focus> <Focus on={n===6&&beat>0}>like</Focus> tea.</Line>
+  </>;
+  if(phase===1&&(n>=8||n===7&&beat>0))return <>
+    <Line>You drink coffee.</Line>
+    <Line hidden={n===7}>You <Focus on={n===10}>{n===8?"___":"do not"}</Focus> drink coffee.</Line>
   </>;
   if(phase===2){
     if(n<=6){
@@ -92,19 +103,28 @@ export function negativeFrame(phase:number,id:string,elapsed:number){
       <Line>He <Focus on={beat>0}>has</Focus> a bike.</Line>
       <Line hidden={n<8}>He does not <Focus on={beat>0}>have</Focus> a bike.</Line>
     </>;
-    if(n>=18){
-      const thinking=n===18||n===19&&!beat;
-      const helper=!thinking&&(n===19||n===20&&!beat);
-      const verb=n===20&&beat>0;
+    if(n<16){
+      // The learner supplies just the verb. The teacher adds the helper while naming the change.
+      const french=n<13;
+      const stage=n-(french?10:13);
+      const rest=french?"French.":"a ball.";
       return <>
-        <Line>Mia <Focus on={helper}>does not</Focus> <Focus on={verb}>have</Focus> a ball.</Line>
-        <Line hidden={n===18&&!beat}><Focus on={thinking}>They</Focus>{" "}
-          {thinking?<span className={s.pending}>…</span>:<>
-            <Focus on={helper}>do not</Focus>{" "}
-            <Reveal word="have" show={verb||n===21} focus={verb}/> a ball.
-          </>}</Line>
+        <Line>Mia {french?"studies":"has"} {rest}</Line>
+        <Line hidden={stage===0&&!beat}>Mia <Focus on={stage===0}>does not</Focus>{" "}
+          {stage===2?<Focus on>{french?"study":"have"}</Focus>:<span className={s.pending}>…</span>} {rest}</Line>
       </>;
     }
+    const thinking=n===16||n===17&&!beat;
+    const helper=!thinking&&(n===17||n===18&&!beat);
+    const verb=n===18&&beat>0;
+    return <>
+      <Line>Mia <Focus on={helper}>does not</Focus> <Focus on={verb}>have</Focus> a ball.</Line>
+      <Line hidden={n===16&&!beat}><Focus on={thinking}>They</Focus>{" "}
+        {thinking?<span className={s.pending}>…</span>:<>
+          <Focus on={helper}>do not</Focus>{" "}
+          <Reveal word="have" show={verb||n===19} focus={verb}/> a ball.
+        </>}</Line>
+    </>;
   }
   if(phase===4){
     if(n===6||n===7)return <>

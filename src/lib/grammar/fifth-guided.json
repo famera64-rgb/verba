@@ -1,0 +1,5594 @@
+{
+  "C01": {
+    "phases": [
+      "可数名词与单复数",
+      "不可数名词的用法",
+      "同一个词的不同含义",
+      "用词义判断单复数"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "换成梨。你带了两个，怎么写？",
+        "sentence": "I packed two ___.",
+        "pieces": [
+          "pear",
+          "pears"
+        ],
+        "answer": "pears",
+        "gloss": "pear 梨",
+        "hint": "梨也可以一只一只数。两个梨，名词该用单数还是复数？"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "只想再要点米饭，不说几碗。你会选哪一个？",
+        "sentence": "Can I have some ___?",
+        "pieces": [
+          "rices",
+          "rice"
+        ],
+        "answer": "rice",
+        "gloss": "rice 米饭",
+        "hint": "这里没有在数品种或份数。想想刚才往杯里添水的时候，哪个词没有变化。"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "要给两位客人一人摆一个玻璃杯。补好这句话。",
+        "sentence": "We need two ___.",
+        "pieces": [
+          "glasses",
+          "glass"
+        ],
+        "answer": "glasses",
+        "gloss": "glass 玻璃或玻璃杯",
+        "hint": "客人要用的是一件一件的东西，还是做杯子的材料？选表示多个杯子的形式。"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fifth/C01/chapter-1.mp3",
+        "seconds": 54.252,
+        "cues": [
+          {
+            "id": "lunch",
+            "at": 1.35,
+            "caption": "明天全班去野餐。收拾午餐的时候，你往包里放了一个苹果。听听你会怎么说。",
+            "lines": [
+              "准备午餐"
+            ]
+          },
+          {
+            "id": "one",
+            "at": 8.326,
+            "caption": "",
+            "lines": [
+              "I packed one apple."
+            ]
+          },
+          {
+            "id": "more",
+            "at": 10.902,
+            "caption": "我装了一个苹果。又临时加了一个。听听，除了数字，后面还有哪里变了？",
+            "lines": [
+              "I packed one apple."
+            ]
+          },
+          {
+            "id": "two",
+            "at": 18.56,
+            "caption": "",
+            "lines": [
+              "I packed one apple.",
+              "I packed two apples."
+            ]
+          },
+          {
+            "id": "count",
+            "at": 20.968,
+            "caption": "我装了两个苹果。苹果可以一个一个地数。一个用单数，两个就用复数。你看，第二行的词尾多了一个字母。",
+            "lines": [
+              "I packed one apple.",
+              "I packed two apples."
+            ]
+          },
+          {
+            "id": "name",
+            "at": 32.532,
+            "caption": "在英语里，像这样可以直接和数字搭配，表示一个、两个的名词，叫可数名词。",
+            "lines": [
+              "I packed one apple.",
+              "I packed two apples."
+            ]
+          },
+          {
+            "id": "pear",
+            "at": 41.266,
+            "caption": "换成梨。你带了两个，怎么写？",
+            "lines": [
+              "I packed two ___."
+            ]
+          },
+          {
+            "id": "pears",
+            "at": 45.94,
+            "caption": "",
+            "lines": [
+              "I packed two pears."
+            ]
+          },
+          {
+            "id": "plural",
+            "at": 48.204,
+            "caption": "我装了两个梨。数字说了有几个，名词也要跟着变。",
+            "lines": [
+              "I packed two pears."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "把一个换成两个",
+            "review": 20.968,
+            "openAt": 41.266,
+            "at": 44.54,
+            "resume": 45.79
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.326,
+          10.902,
+          18.56,
+          20.968,
+          32.532,
+          41.266,
+          45.94,
+          48.204
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C01/chapter-2.mp3",
+        "seconds": 61.912,
+        "cues": [
+          {
+            "id": "pour",
+            "at": 0.75,
+            "caption": "再给水杯加点水。先倒一点，又添了一点。看，水多了。能说杯子里有两个水吗？",
+            "lines": [
+              "往杯里加水"
+            ]
+          },
+          {
+            "id": "drink",
+            "at": 10.446,
+            "caption": "",
+            "lines": [
+              "I need some water."
+            ]
+          },
+          {
+            "id": "amount",
+            "at": 12.542,
+            "caption": "我需要一些水。这里说的是水这种东西，英语里通常把它当作一个整体。再多添一点，这个词也不用变成复数。",
+            "lines": [
+              "I need some water."
+            ]
+          },
+          {
+            "id": "mass",
+            "at": 23.29,
+            "caption": "这样的用法叫不可数。真要说两份，可以数装水的瓶子。要数的东西换了，水这个词还是原样。",
+            "lines": [
+              "water",
+              "two bottles of water"
+            ]
+          },
+          {
+            "id": "bottles",
+            "at": 33.078,
+            "caption": "",
+            "lines": [
+              "I packed two bottles of water."
+            ]
+          },
+          {
+            "id": "zh",
+            "at": 35.654,
+            "caption": "我装了两瓶水。再想想米饭。我们盛饭的时候，英语里通常也把米饭当作一个整体。",
+            "lines": [
+              "rice"
+            ]
+          },
+          {
+            "id": "rice",
+            "at": 45.272,
+            "caption": "只想再要点米饭，不说几碗。你会选哪一个？",
+            "lines": [
+              "Can I have some ___?"
+            ]
+          },
+          {
+            "id": "riceLine",
+            "at": 50.978,
+            "caption": "",
+            "lines": [
+              "Can I have some rice?"
+            ]
+          },
+          {
+            "id": "grains",
+            "at": 53.314,
+            "caption": "我能要些米饭吗？你当然能数米粒。只是说到米饭，英语里通常不用这个词直接数。",
+            "lines": [
+              "Can I have some rice?"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "选一份用餐请求",
+            "review": 35.654,
+            "openAt": 45.272,
+            "at": 49.578,
+            "resume": 50.828
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          10.446,
+          12.542,
+          23.29,
+          33.078,
+          35.654,
+          45.272,
+          50.978,
+          53.314
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C01/chapter-3.mp3",
+        "seconds": 54.136,
+        "cues": [
+          {
+            "id": "recycle",
+            "at": 0.75,
+            "caption": "午餐准备好了。把空瓶子拿去回收。看看回收箱上的字。",
+            "lines": [
+              "回收箱"
+            ]
+          },
+          {
+            "id": "material",
+            "at": 5.974,
+            "caption": "",
+            "lines": [
+              "We recycle glass."
+            ]
+          },
+          {
+            "id": "made",
+            "at": 8.382,
+            "caption": "我们回收玻璃。这里说的是材料。再听一句，这回你要找个东西喝水。",
+            "lines": [
+              "We recycle glass."
+            ]
+          },
+          {
+            "id": "cup",
+            "at": 15.586,
+            "caption": "",
+            "lines": [
+              "We recycle glass.",
+              "I need a glass."
+            ]
+          },
+          {
+            "id": "object",
+            "at": 17.514,
+            "caption": "我需要一个玻璃杯。同一个词，刚才是做瓶子的玻璃，现在是手里能拿的杯子。这时候，就能数了。",
+            "lines": [
+              "We recycle glass.",
+              "I need a glass."
+            ]
+          },
+          {
+            "id": "table",
+            "at": 27.278,
+            "caption": "要给两位客人一人摆一个玻璃杯。补好这句话。",
+            "lines": [
+              "We need two ___."
+            ]
+          },
+          {
+            "id": "tableLine",
+            "at": 32.576,
+            "caption": "",
+            "lines": [
+              "We need two glasses."
+            ]
+          },
+          {
+            "id": "confirm",
+            "at": 34.912,
+            "caption": "我们需要两个玻璃杯。这个复数多了两个字母。下一课我们再仔细看它是怎么变的。",
+            "lines": [
+              "glass",
+              "two glasses"
+            ]
+          },
+          {
+            "id": "dictionary",
+            "at": 42.228,
+            "caption": "换个例子。英语里，说写字用的纸，通常按材料说。说一份试卷，就能按份数了。拿不准的时候，查词典里你要用的那个意思。",
+            "lines": [
+              "paper　纸",
+              "a paper　一份试卷"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "根据说话场景换词义",
+            "review": 15.586,
+            "openAt": 27.278,
+            "at": 31.176,
+            "resume": 32.426
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.974,
+          8.382,
+          15.586,
+          17.514,
+          27.278,
+          32.576,
+          34.912,
+          42.228
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C01/chapter-4.mp3",
+        "seconds": 32.98,
+        "cues": [
+          {
+            "id": "prompt",
+            "at": 0.75,
+            "caption": "现在回到午餐包。你带了两个苹果，还需要一些水。看着提示，自己说说这两句话。",
+            "lines": [
+              "I packed two ___.",
+              "I need some ___."
+            ]
+          },
+          {
+            "id": "fruit",
+            "at": 14.138,
+            "caption": "",
+            "lines": [
+              "I packed two apples."
+            ]
+          },
+          {
+            "id": "water",
+            "at": 16.546,
+            "caption": "",
+            "lines": [
+              "I packed two apples.",
+              "I need some water."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 18.642,
+            "caption": "我装了两个苹果，还需要一些水。先看名词在这句话里的意思。能直接数的，注意单复数。说水这样的东西，量多了，名词也不用跟着变。",
+            "lines": [
+              "I packed two apples.",
+              "I need some water."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          14.138,
+          16.546,
+          18.642
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fifth/C01/explain-1.mp3",
+        "seconds": 8.35,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C01/explain-2.mp3",
+        "seconds": 9.31,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C01/explain-3.mp3",
+        "seconds": 9.766,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C01/explain-4.mp3",
+        "seconds": 9.862,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C01/explain-5.mp3",
+        "seconds": 12.19,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      }
+    ]
+  },
+  "R01": {
+    "phases": [
+      "常见复数词尾",
+      "以 y 结尾的两种变化",
+      "不规则复数和单复数同形",
+      "从单数写到复数"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "装水果的盘子也要两个。怎么写？",
+        "sentence": "We need two ___.",
+        "gloss": "dish 盘子",
+        "pieces": [
+          "dishs",
+          "dishes",
+          "dish"
+        ],
+        "answer": "dishes",
+        "hint": "看 dish 最后的两个字母，和刚才表里的哪一组一样？",
+        "wordHints": {
+          "dishs": "你已经想到要变复数了。这个结尾还要先添一个 e。",
+          "dish": "两个盘子需要用复数。看看 sh 后面通常怎么加。"
+        }
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "换成婴儿这个词。说两个婴儿都睡着了，自己写出复数。",
+        "sentence": "Two ___ are asleep.",
+        "gloss": "baby 婴儿",
+        "pieces": [
+          "babies",
+          "babys",
+          "babyes"
+        ],
+        "answer": "babies",
+        "hint": "看 baby 的 y 前面是哪一个字母，试着照 berry 的方法写。",
+        "wordHints": {
+          "babys": "b 是辅音字母，要先把 y 换掉。",
+          "babyes": "想到了 es。前面的 y 也要换成 i。"
+        }
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "看看这句里的动词。说的是一只羊，还是不止一只？",
+        "sentence": "The sheep are eating.",
+        "pieces": [
+          "一只",
+          "不止一只",
+          "无法判断"
+        ],
+        "answer": "不止一只",
+        "gloss": "eat 吃东西",
+        "hint": "回想一下，一只羊可以用 it 来说，好几只可以用 they 来说。哪个跟 are 搭配？"
+      },
+      "4": {
+        "kind": "choice",
+        "prompt": "说两个孩子在玩，自己写出孩子的复数。",
+        "sentence": "Two ___ are playing.",
+        "pieces": [
+          "children",
+          "childs",
+          "childrens"
+        ],
+        "answer": "children",
+        "gloss": "child 孩子",
+        "hint": "回想那三个来帮忙的孩子。这个词的复数不靠加 s。",
+        "wordHints": {
+          "childs": "这是不规则复数，试着想起另一种写法。",
+          "childrens": "前面的 children 已经是复数了，最后不用再加 s。"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fifth/R01/chapter-1.mp3",
+        "seconds": 69.908,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "今天你负责装水果。先拿一个袋子，再多拿一个。听听袋子这个词有什么变化。",
+            "lines": [
+              "bag"
+            ]
+          },
+          {
+            "id": "bag",
+            "at": 9.434,
+            "caption": "",
+            "lines": [
+              "One bag."
+            ]
+          },
+          {
+            "id": "bags",
+            "at": 11.29,
+            "caption": "",
+            "lines": [
+              "one bag",
+              "two bags"
+            ]
+          },
+          {
+            "id": "normal",
+            "at": 13.314,
+            "caption": "一个袋子，两个袋子。多数可数名词变复数，直接在后面加 s。",
+            "lines": [
+              "bag",
+              "bags"
+            ]
+          },
+          {
+            "id": "box",
+            "at": 20.652,
+            "caption": "可袋子容易压坏水果。换成盒子呢？先别急着加，听听词尾。",
+            "lines": [
+              "box"
+            ]
+          },
+          {
+            "id": "boxes",
+            "at": 27.27,
+            "caption": "",
+            "lines": [
+              "We need two boxes."
+            ]
+          },
+          {
+            "id": "extra",
+            "at": 29.534,
+            "caption": "我们需要两个盒子。你听，盒子这个词到了复数，末尾多了一拍。写的时候，加的是 e 和 s。",
+            "lines": [
+              "box",
+              "boxes"
+            ]
+          },
+          {
+            "id": "like",
+            "at": 39.802,
+            "caption": "再看一眼这几种结尾。碰到它们，通常和盒子一样，加上右边这两个字母。",
+            "lines": [
+              "s · x · sh · ch",
+              "box → boxes",
+              "glass → glasses"
+            ]
+          },
+          {
+            "id": "match",
+            "at": 47.438,
+            "caption": "还记得上次的两个玻璃杯吗？杯子这个词末尾已经有两个一样的字母了。原来的都留着，接着往后加。",
+            "lines": [
+              "glass",
+              "glasses"
+            ]
+          },
+          {
+            "id": "dish",
+            "at": 57.692,
+            "caption": "装水果的盘子也要两个。怎么写？",
+            "lines": [
+              "We need two ___."
+            ]
+          },
+          {
+            "id": "dishes",
+            "at": 62.366,
+            "caption": "",
+            "lines": [
+              "We need two dishes."
+            ]
+          },
+          {
+            "id": "dishZh",
+            "at": 65.014,
+            "caption": "我们需要两个盘子。这里也是多读一拍。",
+            "lines": [
+              "dish",
+              "dishes"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "给盘子加词尾",
+            "review": 39.802,
+            "openAt": 57.692,
+            "at": 60.966,
+            "resume": 62.216
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.434,
+          11.29,
+          13.314,
+          20.652,
+          27.27,
+          29.534,
+          39.802,
+          47.438,
+          57.692,
+          62.366,
+          65.014
+        ]
+      },
+      {
+        "file": "/grammar/fifth/R01/chapter-2.mp3",
+        "seconds": 54.422,
+        "cues": [
+          {
+            "id": "fruit",
+            "at": 0.75,
+            "caption": "再看看盒子里的莓果。先留意这个词最后的字母，再往前看一位。",
+            "lines": [
+              "berry"
+            ]
+          },
+          {
+            "id": "consonant",
+            "at": 7.368,
+            "caption": "这里，尾巴上的 y 前面是辅音字母。变复数的时候，先把 y 换成 i，再加 e 和 s。",
+            "lines": [
+              "berry",
+              "berries"
+            ]
+          },
+          {
+            "id": "berries",
+            "at": 17.814,
+            "caption": "",
+            "lines": [
+              "The berries are fresh."
+            ]
+          },
+          {
+            "id": "fruitZh",
+            "at": 20.318,
+            "caption": "这些莓果很新鲜。要是只记得换掉最后一个字母，遇到这个表示玩具的词，就容易写错。",
+            "lines": [
+              "berry",
+              "toy"
+            ]
+          },
+          {
+            "id": "vowel",
+            "at": 28.346,
+            "caption": "你看，玩具这个词，y 前面是元音字母。这次就保留 y，直接加 s。",
+            "lines": [
+              "berry → berries",
+              "toy → toys"
+            ]
+          },
+          {
+            "id": "baby",
+            "at": 36.762,
+            "caption": "换成婴儿这个词。说两个婴儿都睡着了，自己写出复数。",
+            "lines": [
+              "Two ___ are asleep."
+            ]
+          },
+          {
+            "id": "babyLine",
+            "at": 43.908,
+            "caption": "",
+            "lines": [
+              "Two babies are asleep."
+            ]
+          },
+          {
+            "id": "answer",
+            "at": 47.078,
+            "caption": "两个婴儿都睡着了。最后一个字母前面是辅音字母，这里和莓果的变法一样。",
+            "lines": [
+              "baby",
+              "babies"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "试写一个新的复数",
+            "review": 7.368,
+            "openAt": 36.762,
+            "at": 42.508,
+            "resume": 43.758
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.368,
+          17.814,
+          20.318,
+          28.346,
+          36.762,
+          43.908,
+          47.078
+        ]
+      },
+      {
+        "file": "/grammar/fifth/R01/chapter-3.mp3",
+        "seconds": 54.938,
+        "cues": [
+          {
+            "id": "arrivals",
+            "at": 0.75,
+            "caption": "来帮忙的孩子到了。把一个孩子和三个孩子放在一起听。",
+            "lines": [
+              "child"
+            ]
+          },
+          {
+            "id": "one",
+            "at": 5.818,
+            "caption": "",
+            "lines": [
+              "One child."
+            ]
+          },
+          {
+            "id": "three",
+            "at": 7.746,
+            "caption": "",
+            "lines": [
+              "one child",
+              "Three children are here."
+            ]
+          },
+          {
+            "id": "irregular",
+            "at": 10.04,
+            "caption": "三个孩子到了。孩子这个词没有按前面的规则变。碰到这种不规则复数，可以在词典里查复数形式，跟单数放在一起记。",
+            "lines": [
+              "child",
+              "children"
+            ]
+          },
+          {
+            "id": "sheep",
+            "at": 22.204,
+            "caption": "再听听农场里的羊。注意，我有没有给它加词尾。",
+            "lines": [
+              "sheep"
+            ]
+          },
+          {
+            "id": "flock",
+            "at": 27.192,
+            "caption": "",
+            "lines": [
+              "one sheep"
+            ]
+          },
+          {
+            "id": "flockMore",
+            "at": 28.9,
+            "caption": "",
+            "lines": [
+              "one sheep",
+              "three sheep"
+            ]
+          },
+          {
+            "id": "same",
+            "at": 30.924,
+            "caption": "一只羊，三只羊。这个词单数和复数写法一样，读音也一样。那没说几只的时候呢？",
+            "lines": [
+              "one sheep",
+              "three sheep"
+            ]
+          },
+          {
+            "id": "are",
+            "at": 40.182,
+            "caption": "看看这句里的动词。说的是一只羊，还是不止一只？",
+            "lines": [
+              "The sheep are eating."
+            ]
+          },
+          {
+            "id": "areLine",
+            "at": 46.056,
+            "caption": "",
+            "lines": [
+              "The sheep are eating."
+            ]
+          },
+          {
+            "id": "why",
+            "at": 48.152,
+            "caption": "这些羊正在吃东西。名词看不出来，我们还可以从后面帮忙的动词判断。",
+            "lines": [
+              "The sheep are eating."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "从句子里判断数量",
+            "review": 27.192,
+            "openAt": 40.182,
+            "at": 44.656,
+            "resume": 45.906
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.818,
+          7.746,
+          10.04,
+          22.204,
+          27.192,
+          28.9,
+          30.924,
+          40.182,
+          46.056,
+          48.152
+        ]
+      },
+      {
+        "file": "/grammar/fifth/R01/chapter-4.mp3",
+        "seconds": 51.688,
+        "cues": [
+          {
+            "id": "recallStart",
+            "at": 0.75,
+            "caption": "合上刚才的小表。试试看，你还记得这个词的另一种写法吗？",
+            "lines": [
+              "child"
+            ]
+          },
+          {
+            "id": "recall",
+            "at": 6.938,
+            "caption": "说两个孩子在玩，自己写出孩子的复数。",
+            "lines": [
+              "Two ___ are playing."
+            ]
+          },
+          {
+            "id": "play",
+            "at": 12.236,
+            "caption": "",
+            "lines": [
+              "Two children are playing."
+            ]
+          },
+          {
+            "id": "recallZh",
+            "at": 15.292,
+            "caption": "两个孩子在玩。这个词已经是复数了，不用再添字母。",
+            "lines": [
+              "child",
+              "children"
+            ]
+          },
+          {
+            "id": "prompt",
+            "at": 21.596,
+            "caption": "最后看看这三个词。说两个盒子，两件玩具，两只羊。先在心里把它们拼出来。",
+            "lines": [
+              "box",
+              "toy",
+              "sheep"
+            ]
+          },
+          {
+            "id": "list",
+            "at": 33.9,
+            "caption": "",
+            "lines": [
+              "two boxes",
+              "two toys",
+              "two sheep"
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 38.444,
+            "caption": "写复数，先看结尾。遇到结尾的 y，还要往前看一位。不按规则变的词，单复数一起记。拼写没变的时候，记得回到句子里找线索。",
+            "lines": [
+              "box → boxes",
+              "toy → toys",
+              "one sheep → two sheep"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 4,
+            "label": "凭记忆写不规则复数",
+            "review": 0.75,
+            "openAt": 6.938,
+            "at": 10.836,
+            "resume": 12.086
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.938,
+          12.236,
+          15.292,
+          21.596,
+          33.9,
+          38.444
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fifth/R01/explain-1.mp3",
+        "seconds": 8.518,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.294
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/R01/explain-2.mp3",
+        "seconds": 10.582,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/R01/explain-3.mp3",
+        "seconds": 13.054,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/R01/explain-4.mp3",
+        "seconds": 10.438,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/R01/explain-5.mp3",
+        "seconds": 11.47,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.566
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/R01/explain-6.mp3",
+        "seconds": 10.102,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      }
+    ]
+  },
+  "R02": {
+    "phases": [
+      "从水量到杯数",
+      "单位和内容的搭配",
+      "接着上文补说数量",
+      "用单位表达数量"
+    ],
+    "checks": {
+      "1": {
+        "kind": "word",
+        "prompt": "换成三瓶水。点一下，哪个词用复数来表示有三瓶？",
+        "sentence": "We have three bottles of water.",
+        "answer": "bottles",
+        "gloss": "bottle 瓶子",
+        "hint": "把三瓶换成一瓶，除了数字，还有哪个词的拼写要跟着变？",
+        "wordHints": {
+          "water": "这是瓶子里装的东西。我们直接数的是哪个词？",
+          "three": "这个数字说有几个，后面哪个名词和它搭配？",
+          "of": "这个小词把两边连起来。看看它前面的名词。"
+        }
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "想要两片面包做三明治。把话补完整。",
+        "sentence": "I need two ___ of bread.",
+        "pieces": [
+          "slice",
+          "slices",
+          "bottles"
+        ],
+        "answer": "slices",
+        "gloss": "slice 片 · bottle 瓶",
+        "hint": "先选和面包搭配的单位，再看要的是几片。",
+        "wordHints": {
+          "slice": "单位选对了。两片的时候，再给它加上复数词尾。",
+          "bottles": "有复数了。不过，切下来的面包，习惯用什么来数？"
+        }
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "你这次请朋友再给你什么？",
+        "sentence": "You have two slices of bread.\nCan I have one more?",
+        "pieces": [
+          "再来两片",
+          "再来一整个面包",
+          "再来一片"
+        ],
+        "answer": "再来一片",
+        "gloss": "more 再多",
+        "hint": "前一句用什么单位来数？后一句的 one 说的是还要增加多少。"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fifth/R02/chapter-1.mp3",
+        "seconds": 66.703,
+        "cues": [
+          {
+            "id": "hot",
+            "at": 1.35,
+            "caption": "野餐那天有点热，朋友想喝水。先听听，她说清楚要多少了吗？",
+            "lines": [
+              "野餐时"
+            ]
+          },
+          {
+            "id": "some",
+            "at": 7.434,
+            "caption": "",
+            "lines": [
+              "I’d like some water."
+            ]
+          },
+          {
+            "id": "howMuch",
+            "at": 9.53,
+            "caption": "我想喝点水。你只知道她想喝水，还不知道要倒几杯。咱们先倒一杯。",
+            "lines": [
+              "water"
+            ]
+          },
+          {
+            "id": "glass",
+            "at": 17.474,
+            "caption": "",
+            "lines": [
+              "a glass of water"
+            ]
+          },
+          {
+            "id": "unit",
+            "at": 19.738,
+            "caption": "一杯水。把它分开看。前面是一只杯子，中间这个小词把杯子和里面的水接起来。连起来，就能用杯子量水了。",
+            "lines": [
+              "a glass of water"
+            ]
+          },
+          {
+            "id": "another",
+            "at": 31.742,
+            "caption": "又来一个朋友，再加一杯。现在要两杯了。你听，变的是哪一部分？",
+            "lines": [
+              "a glass of water"
+            ]
+          },
+          {
+            "id": "double",
+            "at": 38.838,
+            "caption": "",
+            "lines": [
+              "a glass of water",
+              "I need two glasses of water."
+            ]
+          },
+          {
+            "id": "change",
+            "at": 41.879,
+            "caption": "两杯水。数的是杯子，所以变复数的是杯子。后面说装的是什么，水还是原来的写法。",
+            "lines": [
+              "a glass of water",
+              "two glasses of water"
+            ]
+          },
+          {
+            "id": "locate",
+            "at": 51.845,
+            "caption": "换成三瓶水。点一下，哪个词用复数来表示有三瓶？",
+            "lines": [
+              "We have three bottles of water."
+            ]
+          },
+          {
+            "id": "three",
+            "at": 58.511,
+            "caption": "",
+            "lines": [
+              "We have three bottles of water."
+            ]
+          },
+          {
+            "id": "counted",
+            "at": 61.159,
+            "caption": "我们有三瓶水。用瓶子作单位，变复数的就是瓶子。",
+            "lines": [
+              "We have three bottles of water."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "找出数量变化的位置",
+            "review": 31.742,
+            "openAt": 51.845,
+            "at": 57.111,
+            "resume": 58.361
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          7.434,
+          9.53,
+          17.474,
+          19.738,
+          31.742,
+          38.838,
+          41.879,
+          51.845,
+          58.511,
+          61.159
+        ]
+      },
+      {
+        "file": "/grammar/fifth/R02/chapter-2.mp3",
+        "seconds": 59.796,
+        "cues": [
+          {
+            "id": "bread",
+            "at": 0.75,
+            "caption": "午餐还有面包。先想想，你要的是整个面包，还是从上面切下来的一片？",
+            "lines": [
+              "bread"
+            ]
+          },
+          {
+            "id": "slice",
+            "at": 7.354,
+            "caption": "",
+            "lines": [
+              "a slice of bread"
+            ]
+          },
+          {
+            "id": "piece",
+            "at": 9.522,
+            "caption": "一片面包。面包通常按不可数来用。切出一片，这一片就可以数了。",
+            "lines": [
+              "a slice of bread"
+            ]
+          },
+          {
+            "id": "twoSlices",
+            "at": 17.01,
+            "caption": "想要两片面包做三明治。把话补完整。",
+            "lines": [
+              "I need two ___ of bread."
+            ]
+          },
+          {
+            "id": "breadLine",
+            "at": 22.308,
+            "caption": "",
+            "lines": [
+              "I need two slices of bread."
+            ]
+          },
+          {
+            "id": "breadZh",
+            "at": 25.196,
+            "caption": "我需要两片面包。换一个摸不着的东西，办法也一样。比如，出发前，老师给了我一条建议。",
+            "lines": [
+              "I need two slices of bread.",
+              "advice"
+            ]
+          },
+          {
+            "id": "tip",
+            "at": 33.984,
+            "caption": "",
+            "lines": [
+              "My teacher gave me a piece of advice."
+            ]
+          },
+          {
+            "id": "advice",
+            "at": 37.28,
+            "caption": "英语里的建议，通常也按不可数来用。说一条，就把前面这一组加上去。两条呢？自己试着改一下。",
+            "lines": [
+              "a piece of advice"
+            ]
+          },
+          {
+            "id": "tips",
+            "at": 49.894,
+            "caption": "",
+            "lines": [
+              "a piece of advice",
+              "two pieces of advice"
+            ]
+          },
+          {
+            "id": "tipsZh",
+            "at": 52.398,
+            "caption": "两条建议。你看，哪怕没有真的容器，也能用一个合适的单位来说数量。",
+            "lines": [
+              "a piece of advice",
+              "two pieces of advice"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "给两片面包选单位",
+            "review": 7.354,
+            "openAt": 17.01,
+            "at": 20.908,
+            "resume": 22.158
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.354,
+          9.522,
+          17.01,
+          22.308,
+          25.196,
+          33.984,
+          37.28,
+          49.894,
+          52.398
+        ]
+      },
+      {
+        "file": "/grammar/fifth/R02/chapter-3.mp3",
+        "seconds": 41.738,
+        "cues": [
+          {
+            "id": "snacks",
+            "at": 0.75,
+            "caption": "回到午餐桌。朋友在分面包，你想再要一点。听听你们的对话。",
+            "lines": [
+              "再来一点"
+            ]
+          },
+          {
+            "id": "have",
+            "at": 6.144,
+            "caption": "",
+            "lines": [
+              "You have two slices of bread."
+            ]
+          },
+          {
+            "id": "haveZh",
+            "at": 8.72,
+            "caption": "你已经有两片面包了。接下来这句，说要再来多少？",
+            "lines": [
+              "You have two slices of bread."
+            ]
+          },
+          {
+            "id": "extra",
+            "at": 13.684,
+            "caption": "",
+            "lines": [
+              "You have two slices of bread.",
+              "Can I have one more?"
+            ]
+          },
+          {
+            "id": "which",
+            "at": 15.78,
+            "caption": "你这次请朋友再给你什么？",
+            "lines": [
+              "You have two slices of bread.",
+              "Can I have one more?"
+            ]
+          },
+          {
+            "id": "back",
+            "at": 19.326,
+            "caption": "我能再要一片吗？两个人都清楚在分什么，所以后一句只说再来一个单位。顺着上文，把省下的那部分补回来。",
+            "lines": [
+              "one more",
+              "one more slice of bread"
+            ]
+          },
+          {
+            "id": "full",
+            "at": 30.514,
+            "caption": "",
+            "lines": [
+              "Can I have one more slice of bread?"
+            ]
+          },
+          {
+            "id": "new",
+            "at": 34.122,
+            "caption": "这里说的是多要一片。已经有的两片，不用算进再要的数量里。",
+            "lines": [
+              "two slices of bread",
+              "one more slice of bread"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "听出省去的单位",
+            "review": 6.144,
+            "openAt": 15.78,
+            "at": 17.926,
+            "resume": 19.176
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.144,
+          8.72,
+          13.684,
+          15.78,
+          19.326,
+          30.514,
+          34.122
+        ]
+      },
+      {
+        "file": "/grammar/fifth/R02/chapter-4.mp3",
+        "seconds": 28.665,
+        "cues": [
+          {
+            "id": "prompt",
+            "at": 0.75,
+            "caption": "现在轮到你招呼朋友了。告诉他，你需要两杯水。先自己用英语说一遍。",
+            "lines": [
+              "I need ___.",
+              "glass · water"
+            ]
+          },
+          {
+            "id": "line",
+            "at": 11.526,
+            "caption": "",
+            "lines": [
+              "I need two glasses of water."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 14.567,
+            "caption": "我需要两杯水。先想用什么来量，再看要几份，把数量的变化写在单位上。后面接着说装的是什么。听到再来几份，就回到上文找单位。",
+            "lines": [
+              "I need two glasses of water."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          11.526,
+          14.567
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fifth/R02/explain-1.mp3",
+        "seconds": 10.198,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/R02/explain-2.mp3",
+        "seconds": 12.43,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.806
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/R02/explain-3.mp3",
+        "seconds": 11.686,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/R02/explain-4.mp3",
+        "seconds": 10.438,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/R02/explain-5.mp3",
+        "seconds": 14.768,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          },
+          {
+            "at": 4.392
+          }
+        ]
+      }
+    ]
+  },
+  "C02": {
+    "phases": [
+      "不定冠词与单数名词",
+      "a 和 an 看紧邻的首音",
+      "名词前加了修饰语",
+      "选不定冠词的两步判断"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "借支笔，哪支都行。哪一组能把数量也说清楚？",
+        "sentence": "Can I borrow ___?",
+        "pieces": [
+          "pen",
+          "a pen",
+          "pens"
+        ],
+        "answer": "a pen",
+        "gloss": "borrow 借用 · pen 笔",
+        "hint": "要的是一支，没有指定哪一支。看哪一组把这两层意思都说清了。",
+        "wordHints": {
+          "pens": "复数可以说好几支，这里只想借一支。",
+          "pen": "这个意思的笔能一支支数。英语里说一支，通常不能只放一个单数名词。"
+        }
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "说一小时，前面用哪一个？",
+        "sentence": "一小时",
+        "listening": {
+          "word": "hour",
+          "cue": "开头像 out 的 /aʊ/，嘴巴张开直接发元音。"
+        },
+        "pieces": [
+          "a",
+          "an"
+        ],
+        "answer": "an",
+        "hint": "这个词开头和 out 很像。听到元音开头，想想苹果前面用的是哪一种。"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "这一次呢？",
+        "sentence": "一所大学",
+        "listening": {
+          "word": "university",
+          "cue": "开头像 you 的 /j/，先发出一个很轻的辅音。"
+        },
+        "pieces": [
+          "a",
+          "an"
+        ],
+        "answer": "a",
+        "hint": "注意 you 开头的那个辅音。前面要用和 bag 一样的形式。"
+      },
+      "4": {
+        "kind": "choice",
+        "prompt": "换成一个青苹果。先读空格后面的词，再选。",
+        "sentence": "I’d like ___ green apple.",
+        "pieces": [
+          "an",
+          "a"
+        ],
+        "answer": "a",
+        "gloss": "green 绿色的，开头是 /ɡ/ · apple 苹果",
+        "hint": "冠词和 apple 中间多了 green。先听 green 开头的辅音。"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fifth/C02/chapter-1.mp3",
+        "seconds": 63.614,
+        "cues": [
+          {
+            "id": "ask",
+            "at": 1.35,
+            "caption": "去超市买东西，手里拿不下了。你想跟店员要个袋子。大一点小一点都行，你会怎么说？",
+            "lines": [
+              "在收银台"
+            ]
+          },
+          {
+            "id": "bag",
+            "at": 10.664,
+            "caption": "",
+            "lines": [
+              "I need a bag."
+            ]
+          },
+          {
+            "id": "open",
+            "at": 12.592,
+            "caption": "我需要一个袋子。你只说了要一个，没指定货架上的哪一个。这里，名词前面放了一个小词。",
+            "lines": [
+              "I need a bag."
+            ]
+          },
+          {
+            "id": "article",
+            "at": 21.74,
+            "caption": "这就是不定冠词。它常放在单数可数名词前，表示某一个。碰到这种普通名词，单数时，通常不能光把名词放在这里。",
+            "lines": [
+              "I need a bag."
+            ]
+          },
+          {
+            "id": "plural",
+            "at": 33.628,
+            "caption": "朋友也要装东西。要是开口说两个袋子，前面就有数字了。",
+            "lines": [
+              "I need two bags."
+            ]
+          },
+          {
+            "id": "bags",
+            "at": 39.436,
+            "caption": "",
+            "lines": [
+              "I need two bags."
+            ]
+          },
+          {
+            "id": "zh",
+            "at": 41.532,
+            "caption": "我需要两个袋子。已经说明是两个，不再用刚才那个表示一个的小词。",
+            "lines": [
+              "I need a bag.",
+              "I need two bags."
+            ]
+          },
+          {
+            "id": "pen",
+            "at": 48.32,
+            "caption": "借支笔，哪支都行。哪一组能把数量也说清楚？",
+            "lines": [
+              "Can I borrow ___?"
+            ]
+          },
+          {
+            "id": "borrow",
+            "at": 54.818,
+            "caption": "",
+            "lines": [
+              "Can I borrow a pen?"
+            ]
+          },
+          {
+            "id": "penZh",
+            "at": 56.986,
+            "caption": "我能借支笔吗？说一支笔和说一个袋子，用的是同一个小词。",
+            "lines": [
+              "Can I borrow a pen?"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "给单数名词找搭配",
+            "review": 12.592,
+            "openAt": 48.32,
+            "at": 53.418,
+            "resume": 54.668
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          10.664,
+          12.592,
+          21.74,
+          33.628,
+          39.436,
+          41.532,
+          48.32,
+          54.818,
+          56.986
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C02/chapter-2.mp3",
+        "seconds": 97.385,
+        "cues": [
+          {
+            "id": "listen",
+            "at": 0.75,
+            "caption": "可同样是说一个，有时候，你还会听到另一种读法。听听这两句话。",
+            "lines": [
+              "I need a bag."
+            ]
+          },
+          {
+            "id": "first",
+            "at": 7.898,
+            "caption": "",
+            "lines": [
+              "I need a bag."
+            ]
+          },
+          {
+            "id": "second",
+            "at": 9.826,
+            "caption": "",
+            "lines": [
+              "I need a bag.",
+              "I’d like an apple."
+            ]
+          },
+          {
+            "id": "hear",
+            "at": 11.734,
+            "caption": "我需要一个袋子。我想要个苹果。第二句，苹果前面多了一个字母。为什么呢？",
+            "lines": [
+              "I need a bag.",
+              "I’d like an apple."
+            ]
+          },
+          {
+            "id": "rule",
+            "at": 19.558,
+            "caption": "把这两个名词慢慢读出来。听开头的声音。",
+            "lines": [
+              "I need a bag.",
+              "I’d like an apple."
+            ]
+          },
+          {
+            "id": "words",
+            "at": 24.072,
+            "caption": "",
+            "lines": [
+              "bag"
+            ]
+          },
+          {
+            "id": "appleWord",
+            "at": 26.049,
+            "caption": "",
+            "lines": [
+              "bag",
+              "apple"
+            ]
+          },
+          {
+            "id": "sounds",
+            "at": 27.665,
+            "caption": "袋子这个词以辅音开头，前面用 a。苹果这个词以元音开头，前面用 an。连起来听一遍。",
+            "lines": [
+              "a bag",
+              "an apple"
+            ]
+          },
+          {
+            "id": "aBag",
+            "at": 36.829,
+            "caption": "",
+            "lines": [
+              "a bag",
+              "an apple"
+            ]
+          },
+          {
+            "id": "both",
+            "at": 38.273,
+            "caption": "",
+            "lines": [
+              "a bag",
+              "an apple"
+            ]
+          },
+          {
+            "id": "blind",
+            "at": 40.057,
+            "caption": "现在先把英文藏起来。听听表示小时的这个词。如果不方便听，可以看读音提示。",
+            "lines": [
+              "一小时"
+            ]
+          },
+          {
+            "id": "hour",
+            "at": 48.343,
+            "caption": "",
+            "lines": [
+              "一小时"
+            ]
+          },
+          {
+            "id": "hearHour",
+            "at": 50.361,
+            "caption": "说一小时，前面用哪一个？",
+            "lines": [
+              "一小时"
+            ]
+          },
+          {
+            "id": "anHour",
+            "at": 54.699,
+            "caption": "",
+            "lines": [
+              "an hour"
+            ]
+          },
+          {
+            "id": "silent",
+            "at": 56.723,
+            "caption": "一小时。现在看拼写。排在最前面的字母没发音，真正听到的第一个音是元音。所以，跟苹果一样。",
+            "lines": [
+              "an hour"
+            ]
+          },
+          {
+            "id": "campus",
+            "at": 67.811,
+            "caption": "再换个词。说一所大学，先听。",
+            "lines": [
+              "一所大学"
+            ]
+          },
+          {
+            "id": "university",
+            "at": 71.415,
+            "caption": "",
+            "lines": [
+              "一所大学"
+            ]
+          },
+          {
+            "id": "hearUni",
+            "at": 73.679,
+            "caption": "这一次呢？",
+            "lines": [
+              "一所大学"
+            ]
+          },
+          {
+            "id": "aUni",
+            "at": 76.337,
+            "caption": "",
+            "lines": [
+              "a university"
+            ]
+          },
+          {
+            "id": "glide",
+            "at": 78.361,
+            "caption": "一所大学。它开头虽然写的是元音字母，读起来却跟英语里说你的时候一样。你听。",
+            "lines": [
+              "you",
+              "university"
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 86.379,
+            "caption": "",
+            "lines": [
+              "you",
+              "university"
+            ]
+          },
+          {
+            "id": "campusWord",
+            "at": 87.895,
+            "caption": "",
+            "lines": [
+              "you",
+              "university"
+            ]
+          },
+          {
+            "id": "listenFirst",
+            "at": 89.919,
+            "caption": "两个词开头，都能听到一个很轻的辅音。选冠词的时候，耳朵比眼睛更可靠。",
+            "lines": [
+              "you",
+              "a university"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "听一个词的开头",
+            "review": 48.343,
+            "openAt": 50.361,
+            "at": 53.299,
+            "resume": 54.549
+          },
+          {
+            "step": 3,
+            "label": "再听另一种开头",
+            "review": 71.415,
+            "openAt": 73.679,
+            "at": 74.937,
+            "resume": 76.187
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.898,
+          9.826,
+          11.734,
+          19.558,
+          24.072,
+          26.049,
+          27.665,
+          36.829,
+          38.273,
+          40.057,
+          48.343,
+          50.361,
+          54.699,
+          56.723,
+          67.811,
+          71.415,
+          73.679,
+          76.337,
+          78.361,
+          86.379,
+          87.895,
+          89.919
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C02/chapter-3.mp3",
+        "seconds": 52.968,
+        "cues": [
+          {
+            "id": "book",
+            "at": 0.75,
+            "caption": "回家路上，你捡到一本书。先听一句。",
+            "lines": [
+              "捡到一本书"
+            ]
+          },
+          {
+            "id": "found",
+            "at": 4.806,
+            "caption": "",
+            "lines": [
+              "I found a book."
+            ]
+          },
+          {
+            "id": "old",
+            "at": 6.83,
+            "caption": "我捡到一本书。现在多说一点，这是一本旧书。看，表示旧的词，挤到了冠词和书之间。",
+            "lines": [
+              "a book",
+              "an old book"
+            ]
+          },
+          {
+            "id": "next",
+            "at": 15.898,
+            "caption": "紧跟在冠词后面的词换了。听听这个新邻居开头的声音。",
+            "lines": [
+              "old book"
+            ]
+          },
+          {
+            "id": "adj",
+            "at": 21.066,
+            "caption": "",
+            "lines": [
+              "old book"
+            ]
+          },
+          {
+            "id": "vowel",
+            "at": 22.754,
+            "caption": "这个词读出来，是元音开头。冠词也要跟着换。",
+            "lines": [
+              "a book",
+              "an old book"
+            ]
+          },
+          {
+            "id": "complete",
+            "at": 28.14,
+            "caption": "",
+            "lines": [
+              "I found an old book."
+            ]
+          },
+          {
+            "id": "meaning",
+            "at": 30.164,
+            "caption": "我捡到一本旧书。还是同一本书，我们听的却是离冠词最近的那个音。",
+            "lines": [
+              "I found an old book."
+            ]
+          },
+          {
+            "id": "green",
+            "at": 37.09,
+            "caption": "换成一个青苹果。先读空格后面的词，再选。",
+            "lines": [
+              "I’d like ___ green apple."
+            ]
+          },
+          {
+            "id": "greenLine",
+            "at": 42.868,
+            "caption": "",
+            "lines": [
+              "I’d like a green apple."
+            ]
+          },
+          {
+            "id": "greenZh",
+            "at": 45.204,
+            "caption": "我想要一个青苹果。表示绿色的词是辅音开头，所以冠词又回到了短的那一种。",
+            "lines": [
+              "an apple",
+              "a green apple"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 4,
+            "label": "修饰语改变了首音",
+            "review": 15.898,
+            "openAt": 37.09,
+            "at": 41.468,
+            "resume": 42.718
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          4.806,
+          6.83,
+          15.898,
+          21.066,
+          22.754,
+          28.14,
+          30.164,
+          37.09,
+          42.868,
+          45.204
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C02/chapter-4.mp3",
+        "seconds": 30.574,
+        "cues": [
+          {
+            "id": "prompt",
+            "at": 0.75,
+            "caption": "现在请你说，我想要一个苹果。再加上颜色，说我想要一个青苹果。",
+            "lines": [
+              "I’d like ___ apple.",
+              "I’d like ___ green apple."
+            ]
+          },
+          {
+            "id": "plain",
+            "at": 12.694,
+            "caption": "",
+            "lines": [
+              "I’d like an apple."
+            ]
+          },
+          {
+            "id": "green",
+            "at": 14.602,
+            "caption": "",
+            "lines": [
+              "I’d like an apple.",
+              "I’d like a green apple."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 16.938,
+            "caption": "你要的是一个，没指定哪一个。先确定这里能用不定冠词。再听紧挨着它的那个词。辅音开头用 a，元音开头用 an。",
+            "lines": [
+              "I’d like an apple.",
+              "I’d like a green apple."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          12.694,
+          14.602,
+          16.938
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fifth/C02/explain-1.mp3",
+        "seconds": 12.598,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.054
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C02/explain-2.mp3",
+        "seconds": 9.382,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.294
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C02/explain-3.mp3",
+        "seconds": 10.51,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C02/explain-4.mp3",
+        "seconds": 13.294,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C02/explain-5.mp3",
+        "seconds": 11.062,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      }
+    ]
+  },
+  "C03": {
+    "phases": [
+      "再次提到同一对象",
+      "共同情境里的定冠词",
+      "泛指和特指的区别",
+      "用单数代表一类",
+      "从听者的角度选冠词"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "朋友买了一张车票。接着说，刚买的那张票很贵。用哪个词？",
+        "sentence": "I bought a ticket.\n___ ticket was expensive.",
+        "pieces": [
+          "A",
+          "The"
+        ],
+        "answer": "The",
+        "gloss": "ticket 票 · expensive 贵的",
+        "hint": "听的人能不能从上一句知道，你说的是刚买的哪张票？"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "教室里只有一扇窗。你和同学都在里面，请他把窗户打开。选哪一句？",
+        "sentence": "Please open a window.\nPlease open the window.",
+        "pieces": [
+          "Please open a window.",
+          "Please open the window."
+        ],
+        "answer": "Please open the window.",
+        "hint": "你们面对的是同一扇窗。需要让他从好几扇里随便选一扇吗？"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "你要说这杯里的水很凉。把句子开头补完整。",
+        "sentence": "___ in this glass is cold.",
+        "pieces": [
+          "A water",
+          "The water",
+          "Waters"
+        ],
+        "answer": "The water",
+        "gloss": "glass 杯子 · cold 凉的",
+        "hint": "这次不是点一份饮料。说的是哪一杯里的水，对方能确定吗？"
+      },
+      "4": {
+        "kind": "choice",
+        "prompt": "哪一句说的是孩子们普遍的需要？",
+        "sentence": "A child needs sleep.\nA child is waiting outside.",
+        "pieces": [
+          "第一句",
+          "第二句"
+        ],
+        "answer": "第一句",
+        "gloss": "sleep 睡眠 · wait 等候 · outside 在外面",
+        "hint": "想一想，哪一句像是在讲常识？",
+        "wordHints": {
+          "第二句": "外面等着的，是眼前的一个孩子，还是所有孩子？"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fifth/C03/chapter-1.mp3",
+        "seconds": 58.864,
+        "cues": [
+          {
+            "id": "counter",
+            "at": 1.35,
+            "caption": "还记得结账时要的袋子吗？现在，店员把几个袋子放在你面前。你拿起了一个。",
+            "lines": [
+              "收银台上"
+            ]
+          },
+          {
+            "id": "bag",
+            "at": 8.774,
+            "caption": "",
+            "lines": [
+              "I picked up a bag."
+            ]
+          },
+          {
+            "id": "one",
+            "at": 10.702,
+            "caption": "我拿起了一个袋子。刚开始讲这件事，听的人还不知道我拿的是哪一个。接着往下听。",
+            "lines": [
+              "I picked up a bag."
+            ]
+          },
+          {
+            "id": "heavy",
+            "at": 17.898,
+            "caption": "",
+            "lines": [
+              "I picked up a bag.",
+              "The bag was heavy."
+            ]
+          },
+          {
+            "id": "identify",
+            "at": 20.354,
+            "caption": "那个袋子很重。你一下就明白，我接着说的是刚拿起来的那一个。英语里，袋子前面的小词也跟着变了。",
+            "lines": [
+              "I picked up a bag.",
+              "The bag was heavy."
+            ]
+          },
+          {
+            "id": "the",
+            "at": 32.592,
+            "caption": "后一句用的是定冠词。它提醒听的人，你可以认出我说的是哪一个。",
+            "lines": [
+              "I picked up a bag.",
+              "The bag was heavy."
+            ]
+          },
+          {
+            "id": "ticket",
+            "at": 39.318,
+            "caption": "朋友买了一张车票。接着说，刚买的那张票很贵。用哪个词？",
+            "lines": [
+              "I bought a ticket.",
+              "___ ticket was expensive."
+            ]
+          },
+          {
+            "id": "ticketLine",
+            "at": 47.184,
+            "caption": "",
+            "lines": [
+              "I bought a ticket.",
+              "The ticket was expensive."
+            ]
+          },
+          {
+            "id": "ticketZh",
+            "at": 51.2,
+            "caption": "我买了张票。那张票很贵。前一句引出一张票，后一句接着说它。",
+            "lines": [
+              "I bought a ticket.",
+              "The ticket was expensive."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "接着说刚买到的东西",
+            "review": 17.898,
+            "openAt": 39.318,
+            "at": 45.784,
+            "resume": 47.034
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.774,
+          10.702,
+          17.898,
+          20.354,
+          32.592,
+          39.318,
+          47.184,
+          51.2
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C03/chapter-2.mp3",
+        "seconds": 55.972,
+        "cues": [
+          {
+            "id": "room",
+            "at": 0.75,
+            "caption": "换个地方。你和朋友都在一个只有一扇门的小房间里。风有点大，你们还没说过那扇门。",
+            "lines": [
+              "有点冷"
+            ]
+          },
+          {
+            "id": "door",
+            "at": 9.398,
+            "caption": "",
+            "lines": [
+              "Could you close the door?"
+            ]
+          },
+          {
+            "id": "shared",
+            "at": 11.566,
+            "caption": "能把门关上吗？明明是第一次说到门，为什么也能用定冠词？",
+            "lines": [
+              "Could you close the door?"
+            ]
+          },
+          {
+            "id": "answer",
+            "at": 18.884,
+            "caption": "因为你们都看得见，房间里就这一扇。能不能认出来，比这是第几次提到更重要。",
+            "lines": [
+              "Could you close the door?"
+            ]
+          },
+          {
+            "id": "window",
+            "at": 26.602,
+            "caption": "教室里只有一扇窗。你和同学都在里面，请他把窗户打开。选哪一句？",
+            "lines": [
+              "Please open a window.",
+              "Please open the window."
+            ]
+          },
+          {
+            "id": "windowLine",
+            "at": 34.636,
+            "caption": "",
+            "lines": [
+              "Please open the window."
+            ]
+          },
+          {
+            "id": "windowZh",
+            "at": 36.717,
+            "caption": "请打开窗户。只要对方知道是哪一扇，就可以这样说。如果有好几扇，随便开一扇也行，就可以换个说法。",
+            "lines": [
+              "Please open the window."
+            ]
+          },
+          {
+            "id": "any",
+            "at": 46.443,
+            "caption": "",
+            "lines": [
+              "Please open the window.",
+              "Please open a window."
+            ]
+          },
+          {
+            "id": "anyZh",
+            "at": 48.718,
+            "caption": "请随便开一扇窗。房间里的情况不一样，想表达的意思也就变了。",
+            "lines": [
+              "Please open the window.",
+              "Please open a window."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "第一次提到也能认出吗",
+            "review": 9.398,
+            "openAt": 26.602,
+            "at": 33.236,
+            "resume": 34.486
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          9.398,
+          11.566,
+          18.884,
+          26.602,
+          34.636,
+          36.717,
+          46.443,
+          48.718
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C03/chapter-3.mp3",
+        "seconds": 65.162,
+        "cues": [
+          {
+            "id": "garden",
+            "at": 0.75,
+            "caption": "说到院子里那几只狗，和说狗这种动物，也有这样的区别。先听一句。",
+            "lines": [
+              "院子里的狗"
+            ]
+          },
+          {
+            "id": "park",
+            "at": 7.546,
+            "caption": "",
+            "lines": [
+              "The dogs in our garden are asleep."
+            ]
+          },
+          {
+            "id": "group",
+            "at": 9.954,
+            "caption": "我们院子里的那几只狗睡着了。朋友知道你在说哪一群，所以复数名词前也能用定冠词。",
+            "lines": [
+              "The dogs in our garden are asleep."
+            ]
+          },
+          {
+            "id": "all",
+            "at": 18.158,
+            "caption": "把地点拿走。现在我们谈的是养狗的一般常识。",
+            "lines": [
+              "狗这种动物"
+            ]
+          },
+          {
+            "id": "dogs",
+            "at": 22.686,
+            "caption": "",
+            "lines": [
+              "Dogs need exercise."
+            ]
+          },
+          {
+            "id": "zero",
+            "at": 25.19,
+            "caption": "狗需要运动。说狗这一类，可以直接用复数。这里名词前没有冠词，也叫零冠词。",
+            "lines": [
+              "Dogs need exercise."
+            ]
+          },
+          {
+            "id": "water",
+            "at": 35.388,
+            "caption": "再看水。说水这种东西，通常也不用加冠词。",
+            "lines": [
+              "Water is important."
+            ]
+          },
+          {
+            "id": "general",
+            "at": 40.704,
+            "caption": "",
+            "lines": [
+              "Water is important."
+            ]
+          },
+          {
+            "id": "waterZh",
+            "at": 42.8,
+            "caption": "水很重要。要是只说你我面前这杯里的水呢？",
+            "lines": [
+              "Water is important."
+            ]
+          },
+          {
+            "id": "cup",
+            "at": 48.048,
+            "caption": "你要说这杯里的水很凉。把句子开头补完整。",
+            "lines": [
+              "___ in this glass is cold."
+            ]
+          },
+          {
+            "id": "cupLine",
+            "at": 53.514,
+            "caption": "",
+            "lines": [
+              "The water in this glass is cold."
+            ]
+          },
+          {
+            "id": "specific",
+            "at": 56.018,
+            "caption": "这杯里的水很凉。水这个词没有变成可数名词。加上定冠词，是因为我们都知道在说哪一份水。",
+            "lines": [
+              "Water is important.",
+              "The water in this glass is cold."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "说眼前的这一份",
+            "review": 35.388,
+            "openAt": 48.048,
+            "at": 52.114,
+            "resume": 53.364
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.546,
+          9.954,
+          18.158,
+          22.686,
+          25.19,
+          35.388,
+          40.704,
+          42.8,
+          48.048,
+          53.514,
+          56.018
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C03/chapter-4.mp3",
+        "seconds": 46.96,
+        "cues": [
+          {
+            "id": "single",
+            "at": 0.75,
+            "caption": "回到狗需要运动这件事。英语里，还可以拿一只普通的狗来代表这一类。",
+            "lines": [
+              "Dogs need exercise."
+            ]
+          },
+          {
+            "id": "typical",
+            "at": 7.754,
+            "caption": "",
+            "lines": [
+              "Dogs need exercise.",
+              "A dog needs exercise."
+            ]
+          },
+          {
+            "id": "generic",
+            "at": 10.738,
+            "caption": "一只狗需要运动。这也是在说一般规律。单数前有不定冠词，一样能说一类。",
+            "lines": [
+              "Dogs need exercise.",
+              "A dog needs exercise."
+            ]
+          },
+          {
+            "id": "pair",
+            "at": 18.726,
+            "caption": "再听两句。开头一样，可说的是同一种情况吗？",
+            "lines": [
+              "同样的开头"
+            ]
+          },
+          {
+            "id": "child",
+            "at": 23.742,
+            "caption": "",
+            "lines": [
+              "A child needs sleep."
+            ]
+          },
+          {
+            "id": "waiting",
+            "at": 26.078,
+            "caption": "",
+            "lines": [
+              "A child needs sleep.",
+              "A child is waiting outside."
+            ]
+          },
+          {
+            "id": "class",
+            "at": 29.154,
+            "caption": "哪一句说的是孩子们普遍的需要？",
+            "lines": [
+              "A child needs sleep.",
+              "A child is waiting outside."
+            ]
+          },
+          {
+            "id": "contrast",
+            "at": 33.588,
+            "caption": "外面有个孩子在等。第二句说的是眼前的一个孩子。",
+            "lines": [
+              "A child needs sleep.",
+              "A child is waiting outside."
+            ]
+          },
+          {
+            "id": "classZh",
+            "at": 38.932,
+            "caption": "第一句，孩子需要睡眠。这里用一个孩子代表这一类。换成复数，意思也一样。",
+            "lines": [
+              "A child needs sleep.",
+              "Children need sleep."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 4,
+            "label": "说一类还是说一个",
+            "review": 18.726,
+            "openAt": 29.154,
+            "at": 32.188,
+            "resume": 33.438
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.754,
+          10.738,
+          18.726,
+          23.742,
+          26.078,
+          29.154,
+          33.588,
+          38.932
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C03/chapter-5.mp3",
+        "seconds": 34.75,
+        "cues": [
+          {
+            "id": "prompt",
+            "at": 0.75,
+            "caption": "回想一下。先说你拿起了一个袋子，再说那个袋子很重。把两句话连起来说说看。",
+            "lines": [
+              "I picked up ___ bag.",
+              "___ bag was heavy."
+            ]
+          },
+          {
+            "id": "pick",
+            "at": 13.638,
+            "caption": "",
+            "lines": [
+              "I picked up a bag."
+            ]
+          },
+          {
+            "id": "weight",
+            "at": 15.566,
+            "caption": "",
+            "lines": [
+              "I picked up a bag.",
+              "The bag was heavy."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 18.022,
+            "caption": "我拿起了一个袋子。那个袋子很重。先想，听的人能认出是哪一个吗？能认出来，就可以用定冠词。要说一类，常用复数或者不可数名词，前面不加冠词。",
+            "lines": [
+              "I picked up a bag.",
+              "The bag was heavy.",
+              "Dogs need exercise."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          13.638,
+          15.566,
+          18.022
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fifth/C03/explain-1.mp3",
+        "seconds": 11.95,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.046
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C03/explain-2.mp3",
+        "seconds": 11.926,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C03/explain-3.mp3",
+        "seconds": 11.23,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C03/explain-4.mp3",
+        "seconds": 11.878,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C03/explain-5.mp3",
+        "seconds": 12.982,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C03/explain-6.mp3",
+        "seconds": 10.198,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      }
+    ]
+  },
+  "C04": {
+    "phases": [
+      "问水量和瓶数",
+      "单位改变问法",
+      "日常陈述里的大量和不多",
+      "区分数量和单位"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "现在要数盘子。我们需要多少个盘子？",
+        "sentence": "How ___ plates do we need?",
+        "pieces": [
+          "much",
+          "many"
+        ],
+        "answer": "many",
+        "gloss": "plate 盘子",
+        "hint": "想想盘子能不能一个一个地数。你看到的是单数，还是复数？"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "同样是买牛奶，要问拿几瓶。选哪一组？",
+        "sentence": "How ___ of milk do we need?",
+        "pieces": [
+          "much bottles",
+          "many bottle",
+          "many bottles"
+        ],
+        "answer": "many bottles",
+        "gloss": "bottle 瓶子 · milk 牛奶",
+        "hint": "先决定问瓶数用什么，再看单位需要哪一种形式。",
+        "wordHints": {
+          "much bottles": "最后的 milk 是不可数的。可这次空格里还要放能数的瓶子。",
+          "many bottle": "问几个的词选对了。它后面的单位要用复数。"
+        }
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "这次要说我们没带几个盘子。把句子补完整。",
+        "sentence": "We don’t have ___ plates.",
+        "pieces": [
+          "many",
+          "much"
+        ],
+        "answer": "many",
+        "gloss": "plate 盘子",
+        "hint": "盘子能一个个数。想想刚才问多少个盘子的问法。"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fifth/C04/chapter-1.mp3",
+        "seconds": 56.572,
+        "cues": [
+          {
+            "id": "pack",
+            "at": 1.35,
+            "caption": "同学请你去买水。你最想问的问题，可能是要买多少。可要是对方让你数一数空瓶子呢？",
+            "lines": [
+              "野餐前的采购"
+            ]
+          },
+          {
+            "id": "howMuch",
+            "at": 9.998,
+            "caption": "",
+            "lines": [
+              "How much water do we need?"
+            ]
+          },
+          {
+            "id": "what",
+            "at": 12.502,
+            "caption": "我们需要多少水？这里想知道水的量。回答可以是两升，也可以是一整桶。",
+            "lines": [
+              "How much water do we need?"
+            ]
+          },
+          {
+            "id": "howMany",
+            "at": 19.916,
+            "caption": "",
+            "lines": [
+              "How much water do we need?",
+              "How many bottles do we need?"
+            ]
+          },
+          {
+            "id": "switch",
+            "at": 22.42,
+            "caption": "那我们需要多少个瓶子？名词换成了瓶子，前面问多少的那个词，也跟着变了。",
+            "lines": [
+              "How much water do we need?",
+              "How many bottles do we need?"
+            ]
+          },
+          {
+            "id": "choose",
+            "at": 30.376,
+            "caption": "水，按不可数的用法来问，用 much。瓶子，可以一个一个数，用 many。再看后面的名词，问有多少个，瓶子要用复数。",
+            "lines": [
+              "How much water do we need?",
+              "How many bottles do we need?"
+            ]
+          },
+          {
+            "id": "plates",
+            "at": 42.974,
+            "caption": "现在要数盘子。我们需要多少个盘子？",
+            "lines": [
+              "How ___ plates do we need?"
+            ]
+          },
+          {
+            "id": "plateLine",
+            "at": 48.128,
+            "caption": "",
+            "lines": [
+              "How many plates do we need?"
+            ]
+          },
+          {
+            "id": "plateZh",
+            "at": 50.704,
+            "caption": "我们需要多少个盘子？盘子和瓶子一样，都是在问有几个。",
+            "lines": [
+              "How many plates do we need?"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "根据名词补问句",
+            "review": 19.916,
+            "openAt": 42.974,
+            "at": 46.728,
+            "resume": 47.978
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.998,
+          12.502,
+          19.916,
+          22.42,
+          30.376,
+          42.974,
+          48.128,
+          50.704
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C04/chapter-2.mp3",
+        "seconds": 51.064,
+        "cues": [
+          {
+            "id": "milk",
+            "at": 0.75,
+            "caption": "还有牛奶。先问问大家，我们需要多少牛奶。",
+            "lines": [
+              "milk"
+            ]
+          },
+          {
+            "id": "amount",
+            "at": 5.118,
+            "caption": "",
+            "lines": [
+              "How much milk do we need?"
+            ]
+          },
+          {
+            "id": "milkZh",
+            "at": 7.622,
+            "caption": "我们需要多少牛奶？刚才问的是牛奶的量。现在超市里只有一种大小的瓶装奶。你只想知道拿几瓶。",
+            "lines": [
+              "How much milk do we need?"
+            ]
+          },
+          {
+            "id": "bottle",
+            "at": 17.286,
+            "caption": "同样是买牛奶，要问拿几瓶。选哪一组？",
+            "lines": [
+              "How ___ of milk do we need?"
+            ]
+          },
+          {
+            "id": "quantity",
+            "at": 22.104,
+            "caption": "",
+            "lines": [
+              "How many bottles of milk do we need?"
+            ]
+          },
+          {
+            "id": "unit",
+            "at": 25.64,
+            "caption": "我们需要几瓶牛奶？你看，牛奶这个词没变。我们改问有几个单位，前面就用另一种问法。",
+            "lines": [
+              "How much milk do we need?",
+              "How many bottles of milk do we need?"
+            ]
+          },
+          {
+            "id": "reply",
+            "at": 35.274,
+            "caption": "同学伸出三根手指。你已经知道说的是瓶子了，回答可以很短。",
+            "lines": [
+              "How many bottles of milk do we need?"
+            ]
+          },
+          {
+            "id": "three",
+            "at": 41.552,
+            "caption": "",
+            "lines": [
+              "Three bottles."
+            ]
+          },
+          {
+            "id": "short",
+            "at": 43.576,
+            "caption": "三瓶。听到别人问数量，先弄清单位，再报数字，双方就不容易听岔了。",
+            "lines": [
+              "Three bottles."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "看清这次在数什么",
+            "review": 5.118,
+            "openAt": 17.286,
+            "at": 20.704,
+            "resume": 21.954
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.118,
+          7.622,
+          17.286,
+          22.104,
+          25.64,
+          35.274,
+          41.552,
+          43.576
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C04/chapter-3.mp3",
+        "seconds": 64.392,
+        "cues": [
+          {
+            "id": "check",
+            "at": 0.75,
+            "caption": "到了野餐的地方，朋友问，带的东西够吗？先看看吃的。",
+            "lines": [
+              "food"
+            ]
+          },
+          {
+            "id": "food",
+            "at": 5.944,
+            "caption": "",
+            "lines": [
+              "We have a lot of food."
+            ]
+          },
+          {
+            "id": "foodZh",
+            "at": 8.112,
+            "caption": "我们有很多吃的。中间这三个词连在一起，表示很多。换成能一个个数的杯子呢？",
+            "lines": [
+              "We have a lot of food."
+            ]
+          },
+          {
+            "id": "cups",
+            "at": 15.69,
+            "caption": "",
+            "lines": [
+              "We have a lot of food.",
+              "We have a lot of cups."
+            ]
+          },
+          {
+            "id": "both",
+            "at": 17.954,
+            "caption": "我们有很多杯子。不可数的食物，可数的杯子，都能跟在这三个词后面。聊天时要说很多，这是一种很常用的说法。",
+            "lines": [
+              "We have a lot of food.",
+              "We have a lot of cups."
+            ]
+          },
+          {
+            "id": "less",
+            "at": 30.622,
+            "caption": "可要是想说带的水不多呢？听听这句。",
+            "lines": [
+              "water"
+            ]
+          },
+          {
+            "id": "little",
+            "at": 34.26,
+            "caption": "",
+            "lines": [
+              "We don’t have much water."
+            ]
+          },
+          {
+            "id": "negative",
+            "at": 36.524,
+            "caption": "我们没带多少水。说不多，跟刚才提问一样，也要看后面说的是量还是个数。",
+            "lines": [
+              "We don’t have much water."
+            ]
+          },
+          {
+            "id": "few",
+            "at": 45.09,
+            "caption": "这次要说我们没带几个盘子。把句子补完整。",
+            "lines": [
+              "We don’t have ___ plates."
+            ]
+          },
+          {
+            "id": "fewLine",
+            "at": 50.868,
+            "caption": "",
+            "lines": [
+              "We don’t have many plates."
+            ]
+          },
+          {
+            "id": "fewZh",
+            "at": 53.444,
+            "caption": "我们没带几个盘子。问多少，或者说不多，常用这两种表达。日常聊天说有很多，用刚才那组三个词就很自然。",
+            "lines": [
+              "We don’t have much water.",
+              "We don’t have many plates.",
+              "We have a lot of cups."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "换名词说不多",
+            "review": 34.26,
+            "openAt": 45.09,
+            "at": 49.468,
+            "resume": 50.718
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.944,
+          8.112,
+          15.69,
+          17.954,
+          30.622,
+          34.26,
+          36.524,
+          45.09,
+          50.868,
+          53.444
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C04/chapter-4.mp3",
+        "seconds": 35.066,
+        "cues": [
+          {
+            "id": "prompt",
+            "at": 0.75,
+            "caption": "你现在要去买水。先问，我们需要多少水？再问，我们需要多少个瓶子？自己说说看。",
+            "lines": [
+              "water",
+              "bottles"
+            ]
+          },
+          {
+            "id": "water",
+            "at": 14.694,
+            "caption": "",
+            "lines": [
+              "How much water do we need?"
+            ]
+          },
+          {
+            "id": "containers",
+            "at": 17.198,
+            "caption": "",
+            "lines": [
+              "How much water do we need?",
+              "How many bottles do we need?"
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 19.702,
+            "caption": "问多少，先看你想知道什么。问水的量，用 much。问几个瓶子，用 many 加复数。要说有很多，两类名词前面都能放这三个词。",
+            "lines": [
+              "How much water do we need?",
+              "How many bottles do we need?",
+              "a lot of water · a lot of bottles"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          14.694,
+          17.198,
+          19.702
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fifth/C04/explain-1.mp3",
+        "seconds": 8.734,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C04/explain-2.mp3",
+        "seconds": 7.366,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.198
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C04/explain-3.mp3",
+        "seconds": 11.398,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C04/explain-4.mp3",
+        "seconds": 11.614,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.198
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C04/explain-5.mp3",
+        "seconds": 11.878,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C04/explain-6.mp3",
+        "seconds": 10.102,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      }
+    ]
+  },
+  "C05": {
+    "phases": [
+      "同样的余量，不同的语气",
+      "不可数名词前的少量",
+      "少量能不能说明够用"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "朋友找不到笔，你想安慰他，说我们还有几支铅笔。选哪一组？",
+        "sentence": "We have ___ pencils left.",
+        "pieces": [
+          "few",
+          "a few"
+        ],
+        "answer": "a few",
+        "gloss": "pencil 铅笔 · left 剩下的",
+        "hint": "两种说法都能表示数量小。你是想让朋友放心，还有一些，还是在提醒他太少了？"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "水快用完了，你想强调所剩无几，提醒大家省着点。怎么说？",
+        "sentence": "We have ___ water left.",
+        "pieces": [
+          "little",
+          "a few",
+          "a little"
+        ],
+        "answer": "little",
+        "gloss": "water 水",
+        "hint": "水不能直接数。再看你想强调，水还有一点，还是已经很少了？",
+        "wordHints": {
+          "a few": "水没有按瓶数，先选和时间搭配的那一组。",
+          "a little": "这会让人注意到还有一点水。现在你想强调剩得很少。"
+        }
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "明明不够，第一句这样说有问题吗？",
+        "sentence": "We have a few cups left.\nWe need ten.",
+        "pieces": [
+          "有问题，第一句保证够用",
+          "没问题，第一句只说还有几个"
+        ],
+        "answer": "没问题，第一句只说还有几个",
+        "hint": "先只读第一句。它有没有把剩下的个数和需要的个数作比较？"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fifth/C05/chapter-1.mp3",
+        "seconds": 73.924,
+        "cues": [
+          {
+            "id": "last",
+            "at": 1.35,
+            "caption": "饮料分完了，桌上还剩三个杯子。朋友问，还有没有？你瞧，正好还剩几个。",
+            "lines": [
+              "还剩三个杯子"
+            ]
+          },
+          {
+            "id": "some",
+            "at": 9.176,
+            "caption": "",
+            "lines": [
+              "We have a few cups left."
+            ]
+          },
+          {
+            "id": "yes",
+            "at": 11.584,
+            "caption": "我们还剩几个杯子。说这句话的人，想让朋友知道，还有一些。",
+            "lines": [
+              "We have a few cups left."
+            ]
+          },
+          {
+            "id": "crowd",
+            "at": 17.73,
+            "caption": "这时，一大群同学过来了。你再看桌子，还是那三个杯子。可你想提醒大家，杯子所剩无几了。",
+            "lines": [
+              "We have a few cups left."
+            ]
+          },
+          {
+            "id": "few",
+            "at": 27.794,
+            "caption": "",
+            "lines": [
+              "We have a few cups left.",
+              "We have few cups left."
+            ]
+          },
+          {
+            "id": "notice",
+            "at": 30.058,
+            "caption": "我们没剩几个杯子了。这种说法稍微正式一些。两句话只差一个小词。桌上的杯子一个也没动，为什么说法变了？",
+            "lines": [
+              "We have a few cups left.",
+              "We have few cups left."
+            ]
+          },
+          {
+            "id": "point",
+            "at": 41.834,
+            "caption": "带上它，强调还有几个。拿掉它，强调剩得很少。这里的少，是跟心里的期待比。英语里的这两种说法，都没规定到底是几个。",
+            "lines": [
+              "We have a few cups left.",
+              "We have few cups left."
+            ]
+          },
+          {
+            "id": "pencils",
+            "at": 56.42,
+            "caption": "朋友找不到笔，你想安慰他，说我们还有几支铅笔。选哪一组？",
+            "lines": [
+              "We have ___ pencils left."
+            ]
+          },
+          {
+            "id": "answer",
+            "at": 63.566,
+            "caption": "",
+            "lines": [
+              "We have a few pencils left."
+            ]
+          },
+          {
+            "id": "comfort",
+            "at": 65.95,
+            "caption": "我们还剩几支铅笔。朋友听到的是，还有得用。至于够不够全班用，这句话可没说。",
+            "lines": [
+              "We have a few pencils left."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "看说话人想强调什么",
+            "review": 41.834,
+            "openAt": 56.42,
+            "at": 62.166,
+            "resume": 63.416
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.176,
+          11.584,
+          17.73,
+          27.794,
+          30.058,
+          41.834,
+          56.42,
+          63.566,
+          65.95
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C05/chapter-2.mp3",
+        "seconds": 65.737,
+        "cues": [
+          {
+            "id": "clock",
+            "at": 0.75,
+            "caption": "换成时间看看。离出发还有五分钟。朋友想拍张合照，你觉得可以。",
+            "lines": [
+              "还有五分钟"
+            ]
+          },
+          {
+            "id": "time",
+            "at": 7.944,
+            "caption": "",
+            "lines": [
+              "We have a little time left."
+            ]
+          },
+          {
+            "id": "photo",
+            "at": 10.239,
+            "caption": "我们还有一点时间。表示一点儿的时候，把刚才说几个的词换掉。前面的小词还在，强调还剩一点。",
+            "lines": [
+              "We have a little time left."
+            ]
+          },
+          {
+            "id": "hurry",
+            "at": 19.923,
+            "caption": "还是这五分钟。要是大家连包都还没收好，你会怎么催一催？",
+            "lines": [
+              "We have a little time left."
+            ]
+          },
+          {
+            "id": "rush",
+            "at": 26.559,
+            "caption": "",
+            "lines": [
+              "We have a little time left.",
+              "We have little time left."
+            ]
+          },
+          {
+            "id": "late",
+            "at": 29.543,
+            "caption": "我们没剩多少时间了。前面少了一个小词，语气就变了。这里的时间按不可数来用，跟数杯子用的那一组不同。",
+            "lines": [
+              "We have a little time left.",
+              "We have little time left."
+            ]
+          },
+          {
+            "id": "water",
+            "at": 40.447,
+            "caption": "水快用完了，你想强调所剩无几，提醒大家省着点。怎么说？",
+            "lines": [
+              "We have ___ water left."
+            ]
+          },
+          {
+            "id": "waterLine",
+            "at": 47.905,
+            "caption": "",
+            "lines": [
+              "We have little water left."
+            ]
+          },
+          {
+            "id": "care",
+            "at": 50.409,
+            "caption": "我们没剩多少水了。这样的说法有点正式，聊天时，也常用上一课学过的那句话。",
+            "lines": [
+              "We have little water left."
+            ]
+          },
+          {
+            "id": "casual",
+            "at": 57.737,
+            "caption": "",
+            "lines": [
+              "We have little water left.",
+              "We don’t have much water."
+            ]
+          },
+          {
+            "id": "same",
+            "at": 60.001,
+            "caption": "我们没有多少水。换了一种说法，要提醒大家的事没变。",
+            "lines": [
+              "We have little water left.",
+              "We don’t have much water."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "换一种不可数的东西",
+            "review": 26.559,
+            "openAt": 40.447,
+            "at": 46.505,
+            "resume": 47.755
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.944,
+          10.239,
+          19.923,
+          26.559,
+          29.543,
+          40.447,
+          47.905,
+          50.409,
+          57.737,
+          60.001
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C05/chapter-3.mp3",
+        "seconds": 66.641,
+        "cues": [
+          {
+            "id": "look",
+            "at": 0.75,
+            "caption": "回到那三个杯子。这次听完两句话，再看看你能确定什么。",
+            "lines": [
+              "还剩三个杯子"
+            ]
+          },
+          {
+            "id": "pair",
+            "at": 6.436,
+            "caption": "",
+            "lines": [
+              "We have a few cups left."
+            ]
+          },
+          {
+            "id": "need",
+            "at": 8.844,
+            "caption": "",
+            "lines": [
+              "We have a few cups left.",
+              "We need ten."
+            ]
+          },
+          {
+            "id": "pairZh",
+            "at": 10.868,
+            "caption": "我们还剩几个杯子。我们需要十个。你听到的第一句，还能成立吗？",
+            "lines": [
+              "We have a few cups left.",
+              "We need ten."
+            ]
+          },
+          {
+            "id": "enough",
+            "at": 17.346,
+            "caption": "明明不够，第一句这样说有问题吗？",
+            "lines": [
+              "We have a few cups left.",
+              "We need ten."
+            ]
+          },
+          {
+            "id": "bound",
+            "at": 22.164,
+            "caption": "没问题。还有几个，说的是有。够不够用，要看需要多少。反过来，说没剩几个，也不能直接理解成一个都没有。",
+            "lines": [
+              "We have a few cups left.",
+              "We have few cups left."
+            ]
+          },
+          {
+            "id": "prompt",
+            "at": 34.36,
+            "caption": "现在是你来提醒朋友。先说，杯子没剩几个了。再安慰他，我们还有一点时间。",
+            "lines": [
+              "cups · 所剩无几",
+              "time · 还有一点"
+            ]
+          },
+          {
+            "id": "warn",
+            "at": 47.904,
+            "caption": "",
+            "lines": [
+              "We have few cups left."
+            ]
+          },
+          {
+            "id": "hope",
+            "at": 50.168,
+            "caption": "",
+            "lines": [
+              "We have few cups left.",
+              "We have a little time left."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 52.463,
+            "caption": "杯子没剩几个了。我们还有一点时间。先看名词能不能直接数，再看说话的用意。强调还有一点，前面带上这个小词。强调少，就拿掉它。",
+            "lines": [
+              "We have few cups left.",
+              "We have a little time left."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "区分还有和够用",
+            "review": 6.436,
+            "openAt": 17.346,
+            "at": 20.764,
+            "resume": 22.014
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.436,
+          8.844,
+          10.868,
+          17.346,
+          22.164,
+          34.36,
+          47.904,
+          50.168,
+          52.463
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fifth/C05/explain-1.mp3",
+        "seconds": 9.214,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C05/explain-2.mp3",
+        "seconds": 10.51,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C05/explain-3.mp3",
+        "seconds": 10.51,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C05/explain-4.mp3",
+        "seconds": 13.054,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C05/explain-5.mp3",
+        "seconds": 9.694,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.198
+          }
+        ]
+      }
+    ]
+  },
+  "C06": {
+    "phases": [
+      "单数名词的所有格",
+      "复数名词的撇号",
+      "不以 s 结尾的复数",
+      "用 of 说部分和整体",
+      "从所属关系读回原句"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "你想说这个男孩的帽子。选出合适的写法。",
+        "sentence": "This is the ___ hat.",
+        "pieces": [
+          "boys’",
+          "boy’s",
+          "boys"
+        ],
+        "answer": "boy’s",
+        "gloss": "boy 男孩 · hat 帽子",
+        "hint": "只有一个男孩。先写下单数名词，想想在哪儿加撇号。",
+        "wordHints": {
+          "boys’": "你先写了几个男孩。这里只说一个。",
+          "boys": "这样写是男孩的复数，没写出所属关系。"
+        }
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "几个男孩共用一顶帐篷。哪一种写法说清楚了？",
+        "sentence": "一顶帐篷，几个男孩共用",
+        "pieces": [
+          "the boy’s tent",
+          "the boys’ tent"
+        ],
+        "answer": "the boys’ tent",
+        "gloss": "tent 帐篷",
+        "hint": "两项都是一顶帐篷。先写出男孩的复数，再想撇号放在哪儿。",
+        "wordHints": {
+          "the boy’s tent": "这个撇号前面还是一个男孩。要表示几个男孩，先写复数。"
+        }
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "这些是几位男士的外套。空格里怎么写？",
+        "sentence": "These are the ___ coats.",
+        "pieces": [
+          "man’s",
+          "men’",
+          "men’s"
+        ],
+        "answer": "men’s",
+        "gloss": "men 男士们 · coat 外套",
+        "hint": "先写出几位男士，再看这个复数末尾有没有 s。",
+        "wordHints": {
+          "man’s": "这是一个人的。这里有几位男士。",
+          "men’": "复数已经写对了。看看最后一个字母，和 children 的结尾一样吗？"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fifth/C06/chapter-1.mp3",
+        "seconds": 58.65,
+        "cues": [
+          {
+            "id": "lost",
+            "at": 1.35,
+            "caption": "野餐结束，长椅上还放着一个包。朋友问，这是谁的？你认出了包上的名字。",
+            "lines": [
+              "是谁的包？"
+            ]
+          },
+          {
+            "id": "mia",
+            "at": 8.888,
+            "caption": "",
+            "lines": [
+              "This is Mia’s bag."
+            ]
+          },
+          {
+            "id": "belong",
+            "at": 11.056,
+            "caption": "这是米娅的包。先说米娅的名字，在名字后面加一个撇号，再加字母 s。最后说她的东西。",
+            "lines": [
+              "This is Mia’s bag."
+            ]
+          },
+          {
+            "id": "possessive",
+            "at": 20.702,
+            "caption": "这种写法叫名词所有格。把它放在另一个名词前面，能告诉我们东西属于谁。",
+            "lines": [
+              "Mia’s bag"
+            ]
+          },
+          {
+            "id": "one",
+            "at": 29.126,
+            "caption": "如果只知道包属于一个女孩，也能用同样的办法。",
+            "lines": [
+              "the girl’s bag"
+            ]
+          },
+          {
+            "id": "girl",
+            "at": 33.61,
+            "caption": "",
+            "lines": [
+              "the girl’s bag"
+            ]
+          },
+          {
+            "id": "girlZh",
+            "at": 35.466,
+            "caption": "这个女孩的包。先找到表示一个女孩的词。写完这个词，再加撇号和字母。",
+            "lines": [
+              "the girl’s bag"
+            ]
+          },
+          {
+            "id": "boy",
+            "at": 43.242,
+            "caption": "你想说这个男孩的帽子。选出合适的写法。",
+            "lines": [
+              "This is the ___ hat."
+            ]
+          },
+          {
+            "id": "hat",
+            "at": 49.26,
+            "caption": "",
+            "lines": [
+              "This is the boy’s hat."
+            ]
+          },
+          {
+            "id": "hatZh",
+            "at": 51.356,
+            "caption": "这是这个男孩的帽子。撇号紧跟在男孩的单数形式后面。",
+            "lines": [
+              "This is the boy’s hat."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "写出一个人的所属关系",
+            "review": 33.61,
+            "openAt": 43.242,
+            "at": 47.86,
+            "resume": 49.11
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.888,
+          11.056,
+          20.702,
+          29.126,
+          33.61,
+          35.466,
+          43.242,
+          49.26,
+          51.356
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C06/chapter-2.mp3",
+        "seconds": 73.292,
+        "cues": [
+          {
+            "id": "change",
+            "at": 0.75,
+            "caption": "再看刚才那个包。包还是这一个。假如它是几个女孩共用的，表示女孩的词要先怎么变？",
+            "lines": [
+              "the girl’s bag"
+            ]
+          },
+          {
+            "id": "plural",
+            "at": 10.838,
+            "caption": "先写出女孩的复数。这个复数末尾，已经有 s 了。要表示她们的，就在末尾加一个撇号。",
+            "lines": [
+              "girl → girls",
+              "the girls’ bag"
+            ]
+          },
+          {
+            "id": "girls",
+            "at": 19.674,
+            "caption": "",
+            "lines": [
+              "the girls’ bag"
+            ]
+          },
+          {
+            "id": "same",
+            "at": 21.53,
+            "caption": "这几个女孩共用的包。这两种写法，通常读起来一模一样。光听声音分不出来，要看上下文。写的时候，先认清主人有几个。",
+            "lines": [
+              "the girl’s bag",
+              "the girls’ bag"
+            ]
+          },
+          {
+            "id": "bags",
+            "at": 35.166,
+            "caption": "反过来。主人只有一个女孩，可她带了两个包。变成复数的，又是哪个词？",
+            "lines": [
+              "the girl’s bag"
+            ]
+          },
+          {
+            "id": "two",
+            "at": 43.37,
+            "caption": "",
+            "lines": [
+              "the girl’s bags"
+            ]
+          },
+          {
+            "id": "owned",
+            "at": 45.634,
+            "caption": "这个女孩的几个包。现在变成复数的是后面的包。女孩还是一个，撇号也留在原位。",
+            "lines": [
+              "the girl’s bag",
+              "the girl’s bags"
+            ]
+          },
+          {
+            "id": "boys",
+            "at": 54.918,
+            "caption": "几个男孩共用一顶帐篷。哪一种写法说清楚了？",
+            "lines": [
+              "一顶帐篷，几个男孩共用"
+            ]
+          },
+          {
+            "id": "tent",
+            "at": 61.176,
+            "caption": "",
+            "lines": [
+              "the boys’ tent"
+            ]
+          },
+          {
+            "id": "tentZh",
+            "at": 63.344,
+            "caption": "这几个男孩的帐篷。表示男孩的词用复数，撇号放在复数词尾的后面。帐篷只有一顶。",
+            "lines": [
+              "the boys’ tent"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "区分几个主人和几件东西",
+            "review": 21.53,
+            "openAt": 54.918,
+            "at": 59.776,
+            "resume": 61.026
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          10.838,
+          19.674,
+          21.53,
+          35.166,
+          43.37,
+          45.634,
+          54.918,
+          61.176,
+          63.344
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C06/chapter-3.mp3",
+        "seconds": 70.652,
+        "cues": [
+          {
+            "id": "children",
+            "at": 0.75,
+            "caption": "那孩子们的玩具怎么说？先想一下，孩子这个词，复数怎么写？",
+            "lines": [
+              "child"
+            ]
+          },
+          {
+            "id": "irregular",
+            "at": 8.548,
+            "caption": "孩子们，已经是复数了。可你看，最后一个字母，和刚才女孩那个复数的结尾不一样。",
+            "lines": [
+              "child → children",
+              "girl → girls"
+            ]
+          },
+          {
+            "id": "add",
+            "at": 18.032,
+            "caption": "这种复数，末尾没有字母 s。要说孩子们的，跟单数一样，加撇号和 s。",
+            "lines": [
+              "children",
+              "children’s toys"
+            ]
+          },
+          {
+            "id": "toys",
+            "at": 26.98,
+            "caption": "",
+            "lines": [
+              "These are the children’s toys."
+            ]
+          },
+          {
+            "id": "toysZh",
+            "at": 29.628,
+            "caption": "这些是孩子们的玩具。先把名词本身写完整，再看结尾，就知道撇号后面要不要加字母了。",
+            "lines": [
+              "These are the children’s toys."
+            ]
+          },
+          {
+            "id": "men",
+            "at": 38.532,
+            "caption": "再看一个不规则复数。一个男士，和几位男士，听听中间的元音。",
+            "lines": [
+              "man",
+              "men"
+            ]
+          },
+          {
+            "id": "menRead",
+            "at": 44.368,
+            "caption": "",
+            "lines": [
+              "man",
+              "men"
+            ]
+          },
+          {
+            "id": "coats",
+            "at": 47.614,
+            "caption": "现在要把外套还给这几位男士。",
+            "lines": [
+              "man · 一位男士",
+              "men · 多位男士"
+            ]
+          },
+          {
+            "id": "owners",
+            "at": 52.178,
+            "caption": "这些是几位男士的外套。空格里怎么写？",
+            "lines": [
+              "These are the ___ coats."
+            ]
+          },
+          {
+            "id": "coatsLine",
+            "at": 57.572,
+            "caption": "",
+            "lines": [
+              "These are the men’s coats."
+            ]
+          },
+          {
+            "id": "coatsZh",
+            "at": 60.314,
+            "caption": "这些是男士们的外套。男士们这个词，已经是复数，结尾却没有字母 s。所以，要加上撇号和 s。",
+            "lines": [
+              "These are the men’s coats."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "不规则复数的所有格",
+            "review": 38.532,
+            "openAt": 52.178,
+            "at": 56.172,
+            "resume": 57.422
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.548,
+          18.032,
+          26.98,
+          29.628,
+          38.532,
+          44.368,
+          47.614,
+          52.178,
+          57.572,
+          60.314
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C06/chapter-4.mp3",
+        "seconds": 53.02,
+        "cues": [
+          {
+            "id": "pocket",
+            "at": 0.75,
+            "caption": "收拾的时候，你发现一把钥匙。它卡在包的最底下。我们来看英语怎么说这个位置。",
+            "lines": [
+              "包的底部"
+            ]
+          },
+          {
+            "id": "bottom",
+            "at": 7.766,
+            "caption": "",
+            "lines": [
+              "The key is at the bottom of the bag."
+            ]
+          },
+          {
+            "id": "part",
+            "at": 10.582,
+            "caption": "钥匙在包底。中文先说包，再说底。英语这个说法，先指出底部，再用中间的小词，接上整个包。",
+            "lines": [
+              "the bottom of the bag"
+            ]
+          },
+          {
+            "id": "relation",
+            "at": 21.47,
+            "caption": "我们说的关系，也不一定是谁拥有一件东西。比如，学校的名字。",
+            "lines": [
+              "the name of the school"
+            ]
+          },
+          {
+            "id": "school",
+            "at": 27.838,
+            "caption": "",
+            "lines": [
+              "What’s the name of the school?"
+            ]
+          },
+          {
+            "id": "link",
+            "at": 30.102,
+            "caption": "学校叫什么名字？这里说的是名称和学校的关系。换种说法，学校也可以用所有格。",
+            "lines": [
+              "the name of the school",
+              "the school’s name"
+            ]
+          },
+          {
+            "id": "also",
+            "at": 39.728,
+            "caption": "",
+            "lines": [
+              "What’s the school’s name?"
+            ]
+          },
+          {
+            "id": "boundary",
+            "at": 42.136,
+            "caption": "还是在问校名。所以别把人和东西硬分开。看到这两种结构，先弄清楚，哪两样东西有什么关系。",
+            "lines": [
+              "the name of the school",
+              "the school’s name"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          7.766,
+          10.582,
+          21.47,
+          27.838,
+          30.102,
+          39.728,
+          42.136
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C06/chapter-5.mp3",
+        "seconds": 41.146,
+        "cues": [
+          {
+            "id": "prompt",
+            "at": 0.75,
+            "caption": "最后请你在心里拼一拼。一个女孩的包，几个女孩共用的包。两个说法听起来一样，撇号分别放在哪儿？",
+            "lines": [
+              "一个女孩 · 一个包",
+              "几个女孩 · 一个包"
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 15.414,
+            "caption": "一个女孩，先写单数，再加撇号和字母。几个女孩，先写复数，再把撇号放在最后。",
+            "lines": [
+              "the girl’s bag",
+              "the girls’ bag"
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 24.482,
+            "caption": "先写清楚是谁的，再看这个词的结尾。复数已经有了词尾的 s，只加撇号。孩子们这样的复数，撇号后还要加 s。说一个整体的哪一部分，也可以把部分放到前面。",
+            "lines": [
+              "the girls’ bag",
+              "the children’s toys",
+              "the bottom of the bag"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          15.414,
+          24.482
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fifth/C06/explain-1.mp3",
+        "seconds": 10.654,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.126
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C06/explain-2.mp3",
+        "seconds": 12.022,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C06/explain-3.mp3",
+        "seconds": 10.174,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C06/explain-4.mp3",
+        "seconds": 14.11,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C06/explain-5.mp3",
+        "seconds": 10.966,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/C06/explain-6.mp3",
+        "seconds": 10.03,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.126
+          }
+        ]
+      }
+    ]
+  },
+  "R03": {
+    "phases": [
+      "基数词和序数词",
+      "序数词的构成和缩写",
+      "日期里的序数词",
+      "数量、位置和日期的区别"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "按他的话，你会怎么拿？",
+        "sentence": "Take the third bag.",
+        "pieces": [
+          "拿走三个包",
+          "只拿第三个包"
+        ],
+        "answer": "只拿第三个包",
+        "gloss": "take 拿 · bag 包",
+        "hint": "看看最后一个词。对方要的是一个包，还是好几个？",
+        "wordHints": {
+          "拿走三个包": "如果要三个包，末尾会用复数 bags。再看他实际说了什么。"
+        }
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "票上写着第十二排。哪一种缩写合适？",
+        "sentence": "the ___ row",
+        "gloss": "row 排",
+        "pieces": [
+          "12nd",
+          "12th",
+          "12st"
+        ],
+        "answer": "12th",
+        "hint": "先读整个数。十二和二十二，属于刚才表里的同一行吗？",
+        "wordHints": {
+          "12nd": "2nd 和 22nd 都用 nd。12 要和 11、13 放在一起看。"
+        }
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "改到五月二号见面。沿用刚才的读法，二号用哪个序数词？",
+        "sentence": "Let’s meet on May ___.",
+        "gloss": "May 2",
+        "pieces": [
+          "second",
+          "two",
+          "two days"
+        ],
+        "answer": "second",
+        "hint": "这是五月里的第几天？想一想刚才给三个包排的位置。",
+        "wordHints": {
+          "two": "这个词回答有几个。这里要说在五月排第几天。",
+          "two days": "这个说法表示两天。这里要说见面的日子。"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fifth/R03/chapter-1.mp3",
+        "seconds": 58.454,
+        "cues": [
+          {
+            "id": "arrive",
+            "at": 1.35,
+            "caption": "桌上有一排包。同学打来电话，先问咱们一共有几个包。你数一数。",
+            "lines": [
+              "一共有几个包"
+            ]
+          },
+          {
+            "id": "three",
+            "at": 8.266,
+            "caption": "",
+            "lines": [
+              "We have three bags."
+            ]
+          },
+          {
+            "id": "count",
+            "at": 10.77,
+            "caption": "我们有三个包。这里的三说的是数量。英语里，用来回答有几个的，叫基数词。",
+            "lines": [
+              "three bags"
+            ]
+          },
+          {
+            "id": "one",
+            "at": 18.646,
+            "caption": "同学接着请你帮忙拿包。你们约好从左往右数。听的时候，留意他说的包，是单数还是复数。",
+            "lines": [
+              "从左往右数"
+            ]
+          },
+          {
+            "id": "third",
+            "at": 27.744,
+            "caption": "",
+            "lines": [
+              "Take the third bag."
+            ]
+          },
+          {
+            "id": "choose",
+            "at": 30.368,
+            "caption": "按他的话，你会怎么拿？",
+            "lines": [
+              "Take the third bag."
+            ]
+          },
+          {
+            "id": "place",
+            "at": 33.914,
+            "caption": "拿第三个包。刚才数的是整排，现在说的是其中一个的位置。表示排第几的，叫序数词。",
+            "lines": [
+              "three bags",
+              "the third bag"
+            ]
+          },
+          {
+            "id": "single",
+            "at": 43.182,
+            "caption": "两种说法里都有三。说三个，包用复数。说从左数的第三个，就只拿一个包。这里加上定冠词，指出我们说的是哪一个。",
+            "lines": [
+              "three bags",
+              "the third bag"
+            ]
+          },
+          {
+            "id": "right",
+            "at": 55.86,
+            "caption": "",
+            "lines": [
+              "Take the third bag."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "分清个数和位置",
+            "review": 18.646,
+            "openAt": 30.368,
+            "at": 32.514,
+            "resume": 33.764
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.266,
+          10.77,
+          18.646,
+          27.744,
+          30.368,
+          33.914,
+          43.182,
+          55.86
+        ]
+      },
+      {
+        "file": "/grammar/fifth/R03/chapter-2.mp3",
+        "seconds": 92.036,
+        "cues": [
+          {
+            "id": "line",
+            "at": 0.75,
+            "caption": "把包放回去。这次我们用英语，从左到右，给每个位置起个名字。",
+            "lines": [
+              "从左往右数"
+            ]
+          },
+          {
+            "id": "first",
+            "at": 6.974,
+            "caption": "",
+            "lines": [
+              "first"
+            ]
+          },
+          {
+            "id": "second",
+            "at": 8.632,
+            "caption": "",
+            "lines": [
+              "first",
+              "second"
+            ]
+          },
+          {
+            "id": "third",
+            "at": 10.218,
+            "caption": "",
+            "lines": [
+              "first",
+              "second",
+              "third"
+            ]
+          },
+          {
+            "id": "three",
+            "at": 11.653,
+            "caption": "第一，第二，第三。这三个词的写法得单独记。写成缩写时，在数字右边加上对应单词的最后两个字母。",
+            "lines": [
+              "first · 1st",
+              "second · 2nd",
+              "third · 3rd"
+            ]
+          },
+          {
+            "id": "more",
+            "at": 23.321,
+            "caption": "第四个包也到了。大多数基数词变成序数词，可以在词尾加这两个字母。听听四和第四。",
+            "lines": [
+              "four",
+              "fourth"
+            ]
+          },
+          {
+            "id": "four",
+            "at": 32.237,
+            "caption": "",
+            "lines": [
+              "four"
+            ]
+          },
+          {
+            "id": "fourth",
+            "at": 33.653,
+            "caption": "",
+            "lines": [
+              "four",
+              "fourth"
+            ]
+          },
+          {
+            "id": "notice",
+            "at": 35.537,
+            "caption": "你看，第四的缩写也用了最后两个字母。有些词加上这个结尾时，前面的拼写还要变，比如第五。",
+            "lines": [
+              "four → fourth · 4th",
+              "five → fifth · 5th"
+            ]
+          },
+          {
+            "id": "fifth",
+            "at": 46.261,
+            "caption": "把五最后的两个字母换成一个 f，再加刚才的词尾。",
+            "lines": [
+              "five → fifth"
+            ]
+          },
+          {
+            "id": "fifthWord",
+            "at": 51.989,
+            "caption": "",
+            "lines": [
+              "fifth · 5th"
+            ]
+          },
+          {
+            "id": "ticket",
+            "at": 53.67,
+            "caption": "号码到了二十一，读成第二十一时，只把最后的一变成第一。缩写也跟第一用同样的结尾。",
+            "lines": [
+              "twenty-one",
+              "twenty-first · 21st"
+            ]
+          },
+          {
+            "id": "twenty",
+            "at": 61.428,
+            "caption": "",
+            "lines": [
+              "twenty-first · 21st"
+            ]
+          },
+          {
+            "id": "teens",
+            "at": 63.284,
+            "caption": "不过，不能只看个位。末两位从十一到十三，缩写的结尾都和第四一样。看看十一和十三，再和下面一行比一比。",
+            "lines": [
+              "11th · 12… · 13th",
+              "21st · 22nd · 23rd"
+            ]
+          },
+          {
+            "id": "row",
+            "at": 75.258,
+            "caption": "票上写着第十二排。哪一种缩写合适？",
+            "lines": [
+              "the ___ row"
+            ]
+          },
+          {
+            "id": "twelfth",
+            "at": 80.652,
+            "caption": "",
+            "lines": [
+              "The twelfth row."
+            ]
+          },
+          {
+            "id": "rowZh",
+            "at": 82.748,
+            "caption": "第十二排。十二和十一、十三一样，用这个结尾。二十二才跟第二用一样的结尾。",
+            "lines": [
+              "twelfth · 12th"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "选对序号的结尾",
+            "review": 63.284,
+            "openAt": 75.258,
+            "at": 79.252,
+            "resume": 80.502
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.974,
+          8.632,
+          10.218,
+          11.653,
+          23.321,
+          32.237,
+          33.653,
+          35.537,
+          46.261,
+          51.989,
+          53.67,
+          61.428,
+          63.284,
+          75.258,
+          80.652,
+          82.748
+        ]
+      },
+      {
+        "file": "/grammar/fifth/R03/chapter-3.mp3",
+        "seconds": 56.91,
+        "cues": [
+          {
+            "id": "plan",
+            "at": 0.75,
+            "caption": "朋友在日历上圈了一天。月份写在前面，后面的三，是说三天，还是说三号？听一遍。",
+            "lines": [
+              "May 3"
+            ]
+          },
+          {
+            "id": "picnic",
+            "at": 9.346,
+            "caption": "",
+            "lines": [
+              "May 3",
+              "Our picnic is on May third."
+            ]
+          },
+          {
+            "id": "day",
+            "at": 12.57,
+            "caption": "我们五月三号去野餐。三号就是这个月的第三天。日期上可以只写数字，读的时候，这里用序数词。",
+            "lines": [
+              "May 3",
+              "May third"
+            ]
+          },
+          {
+            "id": "howLong",
+            "at": 22.674,
+            "caption": "要是说野餐前还有三天呢？这次我们数的是一共还有几天。",
+            "lines": [
+              "three days"
+            ]
+          },
+          {
+            "id": "left",
+            "at": 28.958,
+            "caption": "",
+            "lines": [
+              "We have three days left."
+            ]
+          },
+          {
+            "id": "days",
+            "at": 31.366,
+            "caption": "还剩三天。说天数用基数词，指日历上那一天用序数词。这是月份在前的一种常见读法。",
+            "lines": [
+              "three days",
+              "May third"
+            ]
+          },
+          {
+            "id": "date",
+            "at": 41.302,
+            "caption": "改到五月二号见面。沿用刚才的读法，二号用哪个序数词？",
+            "lines": [
+              "Let’s meet on May ___."
+            ]
+          },
+          {
+            "id": "meet",
+            "at": 48.28,
+            "caption": "",
+            "lines": [
+              "Let’s meet on May second."
+            ]
+          },
+          {
+            "id": "meetZh",
+            "at": 50.856,
+            "caption": "五月二号见。日历上的数字没加字母，也能读出第二的意思。",
+            "lines": [
+              "May 2",
+              "May second"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "读出日历上的日期",
+            "review": 12.57,
+            "openAt": 41.302,
+            "at": 46.88,
+            "resume": 48.13
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          9.346,
+          12.57,
+          22.674,
+          28.958,
+          31.366,
+          41.302,
+          48.28,
+          50.856
+        ]
+      },
+      {
+        "file": "/grammar/fifth/R03/chapter-4.mp3",
+        "seconds": 33.006,
+        "cues": [
+          {
+            "id": "prompt",
+            "at": 0.75,
+            "caption": "最后自己说三个短语。三个包，第三个包，五月三号。先想一想，哪一个说的是数量？",
+            "lines": [
+              "三个包",
+              "第三个包",
+              "五月三号"
+            ]
+          },
+          {
+            "id": "count",
+            "at": 14.278,
+            "caption": "",
+            "lines": [
+              "three bags"
+            ]
+          },
+          {
+            "id": "place",
+            "at": 16.226,
+            "caption": "",
+            "lines": [
+              "three bags",
+              "the third bag"
+            ]
+          },
+          {
+            "id": "date",
+            "at": 18.284,
+            "caption": "",
+            "lines": [
+              "three bags",
+              "the third bag",
+              "May third"
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 20.85,
+            "caption": "只有第一个说的是数量，用基数词。后两个都点出了一个位置，用序数词。下次读日期，想想那是这个月的第几天。",
+            "lines": [
+              "three bags",
+              "the third bag",
+              "May third"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          14.278,
+          16.226,
+          18.284,
+          20.85
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fifth/R03/explain-1.mp3",
+        "seconds": 10.102,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/R03/explain-2.mp3",
+        "seconds": 11.826,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.818
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/R03/explain-3.mp3",
+        "seconds": 13.395,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.779
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/R03/explain-4.mp3",
+        "seconds": 10.102,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/R03/explain-5.mp3",
+        "seconds": 12.982,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/R03/explain-6.mp3",
+        "seconds": 11.47,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      }
+    ]
+  },
+  "R04": {
+    "phases": [
+      "分数的读法",
+      "小数和百分数",
+      "比例所指的整体",
+      "同一比例的三种表达"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "三等份，拿走两份。英语怎么读这个分数？",
+        "sentence": "2/3",
+        "pieces": [
+          "two third",
+          "three thirds",
+          "two thirds"
+        ],
+        "answer": "two thirds",
+        "hint": "先说拿走了几份，再看表示三等份的词。现在需要复数吗？",
+        "wordHints": {
+          "two third": "先读二对了。两份，后面的词也要变复数。",
+          "three thirds": "先看上面那个数。要说的是两份。"
+        }
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "换成这个小数。按刚才的方法，小数点后面怎么读？",
+        "sentence": "0.35",
+        "pieces": [
+          "three five",
+          "thirty-five",
+          "five three"
+        ],
+        "answer": "three five",
+        "hint": "从小数点右边开始，按顺序读出每一位。",
+        "wordHints": {
+          "thirty-five": "这样连起来是三十五。小数点后面，要分开读。",
+          "five three": "分开读对了。先读紧贴小数点的那一位。"
+        }
+      },
+      "3": {
+        "kind": "word",
+        "prompt": "小卖部在盘点。哪一种商品卖掉了百分之五十？点出商品名。",
+        "sentence": "We sold 50% of the drinks and 20% of the cakes.",
+        "selection": {
+          "breakBefore": 6,
+          "linkFrom": 2
+        },
+        "answer": "@5",
+        "gloss": "sold 卖掉 · drinks 饮料 · cakes 蛋糕",
+        "hint": "先找到百分之五十。顺着它后面的 of 读到第一个商品名。",
+        "wordHints": {
+          "@10": "蛋糕前也有一个百分数。它是百分之几？",
+          "@2": "比例找对了。它说的是哪一种商品？",
+          "@7": "还有另一组百分数。你要找的是哪一种商品卖掉了一半。"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fifth/R04/chapter-1.mp3",
+        "seconds": 100.174,
+        "cues": [
+          {
+            "id": "cake",
+            "at": 1.35,
+            "caption": "还记得怎么说第四吗？现在要分蛋糕了。我们把一块蛋糕平均分成四份。大家吃掉三份，盘子里还剩多少？",
+            "lines": [
+              "一块蛋糕"
+            ]
+          },
+          {
+            "id": "quarter",
+            "at": 12.778,
+            "caption": "",
+            "lines": [
+              "One quarter of the cake is left."
+            ]
+          },
+          {
+            "id": "meaning",
+            "at": 15.666,
+            "caption": "还剩四分之一。中文先说分成几份，英语先说有几份。所以先读一，再读表示四分之一的这个词。",
+            "lines": [
+              "1/4",
+              "one quarter"
+            ]
+          },
+          {
+            "id": "one",
+            "at": 26.682,
+            "caption": "",
+            "lines": [
+              "1/4",
+              "one quarter"
+            ]
+          },
+          {
+            "id": "away",
+            "at": 28.538,
+            "caption": "再看刚才吃掉的。还是四等份，这次说其中的三份。听听后面这个词怎么变。",
+            "lines": [
+              "3/4"
+            ]
+          },
+          {
+            "id": "three",
+            "at": 36.634,
+            "caption": "",
+            "lines": [
+              "We ate three quarters of the cake."
+            ]
+          },
+          {
+            "id": "plural",
+            "at": 39.93,
+            "caption": "我们吃掉了四分之三的蛋糕。三份，超过一份，后面表示份的词就用复数。",
+            "lines": [
+              "one quarter",
+              "three quarters"
+            ]
+          },
+          {
+            "id": "usual",
+            "at": 47.926,
+            "caption": "换一块蛋糕，平均分成三份。每一份就是三分之一。还记得排第三的那个词吗？",
+            "lines": [
+              "1/3"
+            ]
+          },
+          {
+            "id": "third",
+            "at": 55.394,
+            "caption": "",
+            "lines": [
+              "1/3",
+              "one third"
+            ]
+          },
+          {
+            "id": "use",
+            "at": 57.08,
+            "caption": "许多分数都可以这样读。上面的分子，用基数词。下面的分母，用序数词。读到两份、三份，别忘了复数。",
+            "lines": [
+              "1/3",
+              "one third"
+            ]
+          },
+          {
+            "id": "thirds",
+            "at": 68.756,
+            "caption": "三等份，拿走两份。英语怎么读这个分数？",
+            "lines": [
+              "2/3"
+            ]
+          },
+          {
+            "id": "two",
+            "at": 75.11,
+            "caption": "",
+            "lines": [
+              "2/3",
+              "two thirds"
+            ]
+          },
+          {
+            "id": "twoZh",
+            "at": 77.206,
+            "caption": "三分之二。先说二，再把表示三分之一的词变成复数。",
+            "lines": [
+              "2/3",
+              "two thirds"
+            ]
+          },
+          {
+            "id": "half",
+            "at": 83.714,
+            "caption": "还有一个很常用的说法。分成相等的两份，取其中一份，就是一半。",
+            "lines": [
+              "1/2"
+            ]
+          },
+          {
+            "id": "halfWord",
+            "at": 90.362,
+            "caption": "",
+            "lines": [
+              "1/2",
+              "one half"
+            ]
+          },
+          {
+            "id": "learn",
+            "at": 92.146,
+            "caption": "一半和四分之一，都有自己常用的词。可以和刚才的三分之一，放在一起记。",
+            "lines": [
+              "one half",
+              "one third",
+              "one quarter"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "读出三份里的两份",
+            "review": 57.08,
+            "openAt": 68.756,
+            "at": 73.71,
+            "resume": 74.96
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          12.778,
+          15.666,
+          26.682,
+          28.538,
+          36.634,
+          39.93,
+          47.926,
+          55.394,
+          57.08,
+          68.756,
+          75.11,
+          77.206,
+          83.714,
+          90.362,
+          92.146
+        ]
+      },
+      {
+        "file": "/grammar/fifth/R04/chapter-2.mp3",
+        "seconds": 66.26,
+        "cues": [
+          {
+            "id": "same",
+            "at": 0.75,
+            "caption": "回到盘子里剩的那一块。不再切了。把它占整个蛋糕的比例，写成小数，听听小数点后面怎么读。",
+            "lines": [
+              "1/4",
+              "0.25"
+            ]
+          },
+          {
+            "id": "decimal",
+            "at": 10.424,
+            "caption": "",
+            "lines": [
+              "0.25",
+              "zero point two five"
+            ]
+          },
+          {
+            "id": "digits",
+            "at": 13.168,
+            "caption": "零点二五。先读零，再读小数点。小数点后的两个数字，要一个一个读，先二，再五。",
+            "lines": [
+              "0.25",
+              "zero point two five"
+            ]
+          },
+          {
+            "id": "share",
+            "at": 22.512,
+            "caption": "假如把整块看成一百份，刚才这一块就占二十五份。现在我们说百分之二十五。",
+            "lines": [
+              "0.25",
+              "25%"
+            ]
+          },
+          {
+            "id": "percent",
+            "at": 29.408,
+            "caption": "",
+            "lines": [
+              "25%",
+              "twenty-five percent"
+            ]
+          },
+          {
+            "id": "read",
+            "at": 31.576,
+            "caption": "这里要把二十五作为一个数读出来，表示百分比的词放在后面。同一块蛋糕，三种说法，说的比例一样。",
+            "lines": [
+              "1/4",
+              "0.25",
+              "25%"
+            ]
+          },
+          {
+            "id": "readIt",
+            "at": 42.29,
+            "caption": "换成这个小数。按刚才的方法，小数点后面怎么读？",
+            "lines": [
+              "0.35"
+            ]
+          },
+          {
+            "id": "new",
+            "at": 48.956,
+            "caption": "",
+            "lines": [
+              "0.35",
+              "zero point three five"
+            ]
+          },
+          {
+            "id": "check",
+            "at": 51.604,
+            "caption": "零点三五。改写成百分数，同样的两个数字，这次连起来读。",
+            "lines": [
+              "0.35",
+              "35%"
+            ]
+          },
+          {
+            "id": "newPercent",
+            "at": 58.1,
+            "caption": "",
+            "lines": [
+              "35%",
+              "thirty-five percent"
+            ]
+          },
+          {
+            "id": "percentZh",
+            "at": 60.124,
+            "caption": "百分之三十五。听到末尾这个词，就知道说的是百分数。",
+            "lines": [
+              "35%",
+              "thirty-five percent"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "分清小数和百分数",
+            "review": 13.168,
+            "openAt": 42.29,
+            "at": 47.556,
+            "resume": 48.806
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          10.424,
+          13.168,
+          22.512,
+          29.408,
+          31.576,
+          42.29,
+          48.956,
+          51.604,
+          58.1,
+          60.124
+        ]
+      },
+      {
+        "file": "/grammar/fifth/R04/chapter-3.mp3",
+        "seconds": 65.575,
+        "cues": [
+          {
+            "id": "basket",
+            "at": 0.75,
+            "caption": "再看两篮苹果。一篮八个，一篮十二个。每篮都拿出四分之一，拿出来的一样多吗？",
+            "lines": [
+              "8 个",
+              "12 个"
+            ]
+          },
+          {
+            "id": "eight",
+            "at": 9.666,
+            "caption": "",
+            "lines": [
+              "one quarter of the eight apples"
+            ]
+          },
+          {
+            "id": "eightZh",
+            "at": 12.41,
+            "caption": "八个苹果的四分之一。要知道这是谁的四分之一，顺着这个小词，往后看。这里的整体是八个苹果。",
+            "lines": [
+              "one quarter of the eight apples"
+            ]
+          },
+          {
+            "id": "show",
+            "at": 22.346,
+            "caption": "八个苹果，平均分成四组，一组是两个。换到第二篮，听听哪里变了。",
+            "lines": [
+              "8 个",
+              "12 个"
+            ]
+          },
+          {
+            "id": "twelve",
+            "at": 29.86,
+            "caption": "",
+            "lines": [
+              "one quarter of the twelve apples"
+            ]
+          },
+          {
+            "id": "diff",
+            "at": 32.268,
+            "caption": "十二个苹果的四分之一。这次一组有三个。分数没有变，后面说的整体变了，实际个数也跟着变了。",
+            "lines": [
+              "one quarter of the eight apples",
+              "one quarter of the twelve apples"
+            ]
+          },
+          {
+            "id": "whole",
+            "at": 42.776,
+            "caption": "小卖部在盘点。哪一种商品卖掉了百分之五十？点出商品名。",
+            "lines": [
+              "We sold 50% of the drinks and 20% of the cakes."
+            ]
+          },
+          {
+            "id": "sold",
+            "at": 49.922,
+            "caption": "",
+            "lines": [
+              "We sold 50% of the drinks and 20% of the cakes."
+            ]
+          },
+          {
+            "id": "soldZh",
+            "at": 54.621,
+            "caption": "饮料卖掉了一半，蛋糕卖掉了百分之二十。每个百分数都有自己的范围。只知道比例，还不能确定卖了几瓶饮料。",
+            "lines": [
+              "We sold 50% of the drinks and 20% of the cakes."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "找出百分数指的整体",
+            "review": 12.41,
+            "openAt": 42.776,
+            "at": 48.522,
+            "resume": 49.772
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          9.666,
+          12.41,
+          22.346,
+          29.86,
+          32.268,
+          42.776,
+          49.922,
+          54.621
+        ]
+      },
+      {
+        "file": "/grammar/fifth/R04/chapter-4.mp3",
+        "seconds": 33.33,
+        "cues": [
+          {
+            "id": "prompt",
+            "at": 0.75,
+            "caption": "最后，请你自己把这三个数读一遍。想想每种说法，要先读什么。",
+            "lines": [
+              "1/4",
+              "0.25",
+              "25%"
+            ]
+          },
+          {
+            "id": "fraction",
+            "at": 12.154,
+            "caption": "",
+            "lines": [
+              "1/4",
+              "one quarter"
+            ]
+          },
+          {
+            "id": "decimal",
+            "at": 14.17,
+            "caption": "",
+            "lines": [
+              "0.25",
+              "zero point two five"
+            ]
+          },
+          {
+            "id": "percent",
+            "at": 17.074,
+            "caption": "",
+            "lines": [
+              "25%",
+              "twenty-five percent"
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 19.442,
+            "caption": "分数先读分子，小数点后逐位读，百分数先读数字，再读百分号。听懂了比例，别忘了问一句，这个比例，说的是哪个整体的一部分？",
+            "lines": [
+              "1/4",
+              "0.25",
+              "25%",
+              "25% of the drinks"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          12.154,
+          14.17,
+          17.074,
+          19.442
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fifth/R04/explain-1.mp3",
+        "seconds": 9.694,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 1.886
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/R04/explain-2.mp3",
+        "seconds": 12.91,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/R04/explain-3.mp3",
+        "seconds": 7.87,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/R04/explain-4.mp3",
+        "seconds": 11.554,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 1.898
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/R04/explain-5.mp3",
+        "seconds": 14.247,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.831
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fifth/R04/explain-6.mp3",
+        "seconds": 18.368,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.494
+          },
+          {
+            "at": 7.44
+          }
+        ]
+      }
+    ]
+  }
+}

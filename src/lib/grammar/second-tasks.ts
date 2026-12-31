@@ -1,9 +1,51 @@
-
-export type SecondUnit="A02"|"A03";
-type Exercise={
-  prompt:string;sentence:string;options?:string[];answer:string;hint:string;why:string;
-};
+import type {Exercise} from "./recorded-lesson";
+export type SecondUnit="A02"|"A03"|"A04"|"A05"|"A06"|"A07"|"A08"|"Q07"|"Q08";
 export const exercises:Record<SecondUnit,Exercise[]>={
+  A08:[
+    {prompt:"点出这句话里的限定动词。",sentence:"The baby is sleeping.",answer:"@2",
+      hint:"宝宝正在睡觉。试着把这件事放到过去，表示睡觉的词要变吗？",
+      why:"宝宝正在睡觉。说睡觉的那个词本身不表示现在还是过去。它前面的助动词承担时态，是限定动词。"},
+    {prompt:"点出这句话里的非限定形式。",sentence:"We are listening.",answer:"@2",
+      hint:"如果说的是我们当时正在听，哪个动词可以保持原样？",
+      why:"我们正在听。最后这个词表示听这个动作，时间由前面的词体现。所以这里表示听的词是非限定形式。"},
+    {prompt:"想用换时间的方法验证 cook 在句中承担时态。该拿哪句话来比较？",sentence:"They cook at home.",
+      options:["We cook at home.","They cooked at home.","They eat at home."],answer:"They cooked at home.",echo:"They cooked at home.",
+      hint:"还是他们，做的事也一样。哪个句子把在家做饭这件事放到了过去？",
+      why:"第一句说他们平时在家做饭。第二句把做饭这件事放到了过去。人和动作都没换，只有动词换成了过去式。可见，原句里这个动词承担时态。"},
+    {prompt:"这里的 play 没有加词尾。它在句中是哪一种？",sentence:"They play football.",
+      options:["非限定形式","限定动词"],answer:"限定动词",
+      hint:"他们踢足球。句子里有没有别的动词来承担时态？",
+      why:"他们踢足球。这个动词独自表示动作，也承担了一般现在时。即使写法跟原形一样，它在这里仍然是限定动词。"},
+    {prompt:"by the door 表示「在门边」。点出这句话里的限定动词。",sentence:"The boys by the door are talking.",answer:"@5",
+      hint:"先把「在门边」这段放在一旁。说男孩们正在交谈的那组词里，哪个词体现时态？",
+      why:"门边的男孩们正在交谈。门边只是说他们在哪儿。最后两个词连起来表示正在交谈，承担时态的是其中的助动词。"}
+  ],
+  Q07:[
+    {prompt:"by the window 在修饰哪个名词？请点出这个词。",sentence:"The girl by the window is drawing.",answer:"@1",
+      hint:"窗边的，帮你认出画画的人。你要找的是人，还是窗户？",why:"窗边的那个女孩在画画。窗边的，说明是哪个女孩，所以这组词修饰女孩，作定语。"},
+    {prompt:"by the window 在这里起什么作用？",sentence:"The girl is drawing by the window.",options:["定语","状语"],answer:"状语",
+      hint:"试着问两个问题。哪个女孩？她在哪儿画画？这几个词在回答哪一个？",why:"那个女孩正在窗边画画。窗边说的是画画的地点，在这里作地点状语。"},
+    {prompt:"In the morning 在这里起什么作用？",sentence:"In the morning, we read together.",options:["定语","状语"],answer:"状语",
+      hint:"想想早晨这段时间和读书有什么关系。",why:"早晨，我们一起读书。早晨交代什么时候读书，即使在句首，也作时间状语。"},
+    {prompt:"quickly 修饰哪个动作？请点一下。",sentence:"The little boy opens the box quickly.",answer:"@3",
+      hint:"男孩很快地做了什么？盒子是动作涉及的东西。",why:"小男孩很快地打开盒子。很快地，补充打开的方式。它修饰的是打开这个动作，尽管中间还隔着盒子。"},
+    {prompt:"选出修饰 boy 的完整定语。glasses 在这里指眼镜。",sentence:"The boy with glasses reads in the library.",
+      options:["glasses","with glasses","in the library"],answer:"with glasses",
+      hint:"哪部分能帮你认出是哪一个男孩？把表示他戴着眼镜的词一起选上。",
+      why:"戴眼镜的男孩在图书馆看书。戴眼镜的，修饰男孩，作定语。在图书馆，说明看书的地点，作状语。"}
+  ],
+  Q08:[
+    {prompt:"点出表语。red 是「红色的」，heavy 是「重的」。",sentence:"The red bag is heavy.",answer:"@4",
+      hint:"先找出是哪一个包，再看包怎么样。",why:"那个红色的包很重。红色帮助我们认出是哪个包。重，说明主语的状态，跟在系动词后面作表语。"},
+    {prompt:"点出宾语补足语。hands 是「双手」，clean 是「干净的」。",sentence:"We keep our hands clean.",answer:"@4",
+      hint:"我们让双手保持什么状态？要找的是状态，不是双手。",why:"我们让双手保持清洁。双手是宾语。干净，说明双手保持的状态，作宾语补足语。"},
+    {prompt:"点出感到开心的人。",sentence:"Anna makes Leo happy.",answer:"@2",
+      hint:"试着把句子读成「安娜让谁开心」。",why:"安娜让利奥很开心。开心的是利奥。他在这句话里作宾语，后面的形容词作宾补。"},
+    {prompt:"这里的 open 作什么成分？",sentence:"Please keep the window open.",options:["宾语补足语","表语"],answer:"宾语补足语",
+      hint:"请你让什么东西保持开着？那件东西在原句中是什么成分？",why:"请让窗户开着。说话的人是在请你帮忙。窗户是宾语。开着说的是窗户的状态，所以作宾补。"},
+    {prompt:"哪一句里的 happy 作表语？",sentence:"The children make Dad happy.\nThe children are happy.",options:["第一句","第二句"],answer:"第二句",
+      hint:"先判断每句说的是谁开心。哪一句在描述主语的心情？",why:"第一句是孩子们让爸爸开心。开心的是爸爸，他是宾语。第二句说孩子们很开心。形容词跟在系动词后面，说明主语的心情，作表语。"}
+  ],
   A02:[
     {prompt:"米娅的声音很清晰。她说话很清楚。",sentence:"Mia has a ___ voice.\nShe speaks ___.",
       options:["clear","clearly"],answer:"clear / clearly",
@@ -28,5 +70,59 @@ export const exercises:Record<SecondUnit,Exercise[]>={
       hint:"谁带着谁去散步？",why:"我父母养了一条狗。他们带狗散步。这里的 They 指我父母，狗是被带出去的。"},
     {prompt:"只看这两句，能确定累的是谁吗？",sentence:"Jack met Ben.\nHe was tired.",options:["Jack","Ben","还不能确定"],answer:"还不能确定",
       hint:"分别把两个名字放回第二句，意思都说得通吗？",why:"杰克遇到了本。其中一个人很累。两个人都有可能，只凭这两句还不能确定。"}
+  ],
+  A04:[
+    {prompt:"点出表示位置关系的介词。",sentence:"A cat sleeps on the sofa.",answer:"on",
+      hint:"沙发是参照物。哪个词告诉你猫在沙发的什么位置？",why:"一只猫睡在沙发上。沙发是参照物，表示在上面的那个词，才是介词。"},
+    {prompt:"只圈出介词 in 的完整宾语。",sentence:"The note is in my red bag.",kind:"span",answer:"@4-6",
+      hint:"哪个包？把表示谁的、什么颜色的词也包括进来。",why:"纸条在我的红色包里。我的、红色的，都在说明是哪个包，所以这三个词一起作介词的宾语。"},
+    {prompt:"圈出表示位置的整个介词短语。",sentence:"A bird sits on the old wall.",kind:"span",answer:"@3-6",
+      hint:"除了哪面墙，还要有一个词说明鸟和墙的位置关系。",why:"一只鸟停在那面旧墙上。那面旧墙是介词的宾语。加上表示在上面的介词，才是完整的介词短语。"},
+    {prompt:"介词 for 的宾语是什么？",sentence:"We wait for her.",options:["We","for her","her"],answer:"her",
+      hint:"我们在等谁？只选等的对象。",why:"我们在等她。我们是等人的一方，她才是等的对象。这里只选代词，不把介词一起选进去。"},
+    {prompt:"只圈出表示「午饭后」的部分。",sentence:"We go for a walk after lunch every day.",kind:"span",answer:"@5-6",
+      hint:"哪部分说的是多久一次？这次不用带上它。",why:"我们每天午饭后去散步。读到午饭，已经说清了是在什么时候之后。每天说的是频率，属于另一组。"}
+  ],
+  A05:[
+    {prompt:"点出这组词的中心词。heavy 是「重的」。",sentence:"three heavy bags",answer:"bags",
+      hint:"先把数量和轻重放在一边。说的是三件什么？",why:"三个很重的包。三个说数量，重说的是特点。这一组说的是包，所以中心词是最后的名词。"},
+    {prompt:"整组说的是什么？请点中心词。",sentence:"a picture of a horse",answer:"@1",
+      hint:"哪一样东西可以挂在墙上？马在这里补充了什么信息？",why:"这是一幅画，画里有一匹马。马是画的内容，整组说的还是画。"},
+    {prompt:"点出这组词的中心词。boat 是「船」。",sentence:"the boat in the photo",answer:"@1",
+      hint:"试着问一句，出现在照片里的是哪样东西？",why:"照片里的那条船。照片告诉我们去哪里找，整组说的却是船。"},
+    {prompt:"在表示要拿的东西的那一组里，点出中心词。",sentence:"Please bring the box of pencils.",answer:"@3",
+      hint:"铅笔是里面装的东西。请人拿来的这一整盒，用哪个词来表示？",why:"请把那盒铅笔拿来。先看是一个什么东西，再看里面装了什么。这里说的是一盒，铅笔说明盒子里装的内容。"},
+    {prompt:"两个名词放在一起，哪一个是中心词？",sentence:"a school bus",answer:"bus",
+      hint:"它是一种学校，还是一种车？",why:"校车是一种车。学校在这里补充说明车的用途，所以车才是中心词。"}
+  ],
+  A06:[
+    {prompt:"查一查，writes 的原形是什么？",sentence:"Mia writes stories.",echo:"Write.",options:["write","wrote","writing"],answer:"write",
+      hint:"先在表里找到 writes，沿着同一行看原形那一栏。",why:"米娅写故事。顺着这一行往左看，原形是第一格里的词。放回这句话，说米娅平时写故事，词尾还要保留。"},
+    {prompt:"点出 write 的 -ing 形式。",sentence:"They are writing notes.",echo:"Writing.",answer:"writing",
+      hint:"哪一个词表示「写」这个动作？注意看它的结尾。",why:"他们正在记笔记。连起来读，中间这两个词表示正在写。前一个表示现在，后一个才是表示写的动词变来的。"},
+    {prompt:"查表找出这个动词的过去分词。",sentence:"write",reading:"Write. Written.",options:["writes","written","wrote"],answer:"written",
+      hint:"从原形出发，看清「过去式」和「过去分词」是哪两栏。",why:"这一行的过去式和过去分词写法不同。看清表头，过去式右边那一格，才是我们要找的过去分词。"},
+    {prompt:"只看这个词，能确定它是过去式还是过去分词吗？",sentence:"cleaned",reading:"Cleaned.",options:["能确定","还不能确定"],answer:"还不能确定",
+      hint:"查一查，在同一行里，这个写法出现了几次？",why:"表示打扫的这个动词，过去式和过去分词的写法相同。只看这个词还不够，要把它放回句子里。"},
+    {prompt:"worked 在这里是哪种形式？for years 表示「多年」。",sentence:"They have worked here for years.",echo:"Have worked.",options:["过去式","过去分词"],answer:"过去分词",
+      hint:"联系前面那个词，想想我们说「以前打过网球」时用的组合。",why:"他们在这儿工作好多年了。这里把表示工作的词和前面的词连起来，说明从过去一直工作到现在。这个组合里，后面用过去分词。"},
+    {prompt:"这里的 are 来自哪个动词？",sentence:"The shops are open.",echo:"Be.",options:["take","play","be"],answer:"be",
+      hint:"回想合照时说「他们准备好了」那一句。哪一行里有三种表示现在的写法？",why:"这些商店都开着门。主语是好几家商店，跟刚才说他们准备好了用的是同一个词。这三个现在时的形式共用一个原形。"},
+    {prompt:"昨天，米娅帮我提了包。carry 是提、拿。选出它的过去式。",sentence:"Mia ___ my bag yesterday.",options:["carryed","carried","carries"],answer:"carried",
+      hint:"看 y 左边的字母。和 study 比一比。",why:"米娅昨天帮我提了包。末尾的字母 Y 前面是辅音字母，先把 Y 换成 I，再加上过去式的词尾。"},
+    {prompt:"我们正在计划旅行。plan 只有一个音节，元音读短音。请补全句子。",sentence:"We are ___ a trip.",options:["planing","planning","planned"],answer:"planning",
+      hint:"先想正在做事用什么形式。再看看最后一个辅音字母前有几个元音字母。",why:"我们正在计划一次旅行。这里用表示正在做的形式。这个词只有一个音节，短元音后面只有一个辅音字母，所以要再写一次末尾的字母。"}
+  ],
+  A07:[
+    {prompt:"这里的 are 起什么作用？",sentence:"The children are quiet.",options:["连接状态","帮助另一个动词"],answer:"连接状态",
+      hint:"quiet 的意思是安静。它说的是孩子们怎么样，还是正在做什么？",why:"孩子们很安静。安静是孩子们的状态。中间的词把孩子们和这个状态连起来，是系动词。"},
+    {prompt:"点出帮助表达「正在」的助动词。",sentence:"The children are reading.",answer:"@2",
+      hint:"读书是主要动作。哪一个词和 reading 一起表达正在读书？",why:"孩子们正在看书。读书是主要动作。和它一起表达正在看书的那个词，就是我们要找的助动词。"},
+    {prompt:"do the dishes 是「洗碗」。这里的 do 起什么作用？",sentence:"We do the dishes.",options:["帮助提问","表达动作"],answer:"表达动作",
+      hint:"试着读出洗碗这组词。哪个词表示做这件事？",why:"我们洗碗。这句话直接在说我们做什么。表示洗碗的这组词里，第一个词是实义动词。"},
+    {prompt:"点出表示主要动作的动词。",sentence:"Does Sam swim?",answer:"@2",
+      hint:"问题里说的是哪项运动？哪个词表示这项运动？",why:"萨姆游泳吗？游泳是我们想问的动作。开头的词帮忙提问，表示游泳的词才是实义动词。"},
+    {prompt:"哪一句里的 has 是助动词？lost 在这里表示「弄丢了」。",sentence:"She has a bike.\nShe has lost her bike.",options:["第一句","第二句"],answer:"第二句",
+      hint:"一句说她有什么，一句说发生了什么。哪句里有另一个动词在表达主要意思？",why:"第一句说她有辆自行车，动词表示拥有。第二句说她把自行车弄丢了。表示弄丢的动词用了过去分词，前面那个词是助动词。"}
   ]
 };

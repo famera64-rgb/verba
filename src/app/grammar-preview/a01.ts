@@ -4,7 +4,7 @@ import { selections } from "@/lib/grammar/relative";
 
 export const course:Classroom={
   id:"A01-preview",point:"A01",chapter:1,title:"名词与动词",
-  phases:["给事物起名","表达感受","同一个词","一起回想","课后练习","课堂回顾"],
+  phases:["名词与动作动词","表示感受的动词","同一个词作名词和动词","在句中判断词类","课后练习","课堂回顾"],
   starts:[0,1,2,3,4],
   presentation:{kind:"cards",cards:[
     {title:"哪个词说的是小狗？",examples:[["Dogs run.","小狗们跑。"]],

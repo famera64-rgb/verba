@@ -1,5 +1,33 @@
 import { firstLessons } from "./first-lessons";
 import { secondLessons } from "./second-lessons";
+import { lessonB02,practiceB02 } from "./b02";
+import { lessonB03,practiceB03 } from "./b03";
+import { lessonB04,practiceB04 } from "./b04";
+import { lessonB05,practiceB05 } from "./b05";
+import { lessonB06,practiceB06 } from "./b06";
+import { lessonB07,practiceB07 } from "./b07";
+import { lessonB08,practiceB08 } from "./b08";
+import {fifthLessons,fifthPractice,type FifthUnit} from "./fifth";
+import * as fifthTasks from "./fifth-tasks";
+import {sixthLessons,sixthPractice,type SixthUnit} from "./sixth";
+import * as sixthTasks from "./sixth-tasks";
+import {seventhLessons,seventhPractice,type SeventhUnit} from "./seventh";
+import {seventhTasks} from "./seventh-tasks";
+import {eighthLessons,eighthPractice,type EighthUnit} from "./eighth";
+import {eighthTasks} from "./eighth-tasks";
+import {ninthLessons,ninthPractice,type NinthUnit} from "./ninth";
+import {ninthTasks} from "./ninth-tasks";
+import {tenthLessons,tenthPractice,type TenthUnit} from "./tenth";
+import {tenthTasks} from "./tenth-tasks";
+import {busLesson,busPairs,busSelection,viewpointLesson,viewpointPairs} from "./fourth";
+import {lessonT03,pairsT03,lessonT04,pairsT04,lessonD01,pairsD01} from "./past-time";
+import {lessonT05,pairsT05,selectionT05,lessonD02} from "./process-time";
+import {lessonT06,pairsT06,lessonD06} from "./future-time";
+import {exercisesT01,exercisesT02,exercisesT03,exercisesT04,exercisesD01,exercisesT05,exercisesD02,exercisesT06,exercisesD06} from "./fourth-tasks";
+import { lessonB10,practiceB10 } from "./b10";
+import { exercisesB02,exercisesB03,exercisesB04,exercisesB05,exercisesB06,exercisesB07,exercisesB08,exercisesB10 } from "./third-tasks";
+import { advancedLessons } from "./advanced-lessons";
+import { recordedLesson } from "./recorded-lesson";
 import { legacyId, introSteps, selections, unitId, type Interaction } from "./relative";
 import { tenseId, tenseTitle, tenseStarts } from "./tense";
 import { questionsId, questionsTitle, questionsStarts } from "./questions";
@@ -60,6 +88,36 @@ export const lessons: Lesson[] = [
       task("word","先圈出完整主语，再点出中心词。","The boys by the door like music.","boys","想想，谁喜欢音乐？","门边的那些男孩喜欢音乐。by the door 说明是哪些男孩，like music 说明他们喜欢什么。完整主语到 door 结束，中心词是 boys。")
     ]
   },
+  recordedLesson("B02",1,lessonB02,exercisesB02,practiceB02),
+  recordedLesson("B03",1,lessonB03,exercisesB03,practiceB03),
+  recordedLesson("B04",1,lessonB04,exercisesB04,practiceB04),
+  recordedLesson("B05",1,lessonB05,exercisesB05,practiceB05),
+  recordedLesson("B06",1,lessonB06,exercisesB06,practiceB06),
+  recordedLesson("B07",1,lessonB07,exercisesB07,practiceB07),
+  recordedLesson("B08",1,lessonB08,exercisesB08,practiceB08),
+  recordedLesson("B10",1,lessonB10,exercisesB10,practiceB10),
+  recordedLesson("T01",1,busLesson,exercisesT01,busSelection,busPairs),
+  recordedLesson("T02",1,viewpointLesson,exercisesT02,undefined,viewpointPairs),
+  recordedLesson("T03",1,lessonT03,exercisesT03,undefined,pairsT03),
+  recordedLesson("T04",1,lessonT04,exercisesT04,undefined,pairsT04),
+  recordedLesson("D01",1,lessonD01,exercisesD01,undefined,pairsD01),
+  recordedLesson("T05",1,lessonT05,exercisesT05,selectionT05,pairsT05),
+  recordedLesson("D02",1,lessonD02,exercisesD02),
+  recordedLesson("T06",1,lessonT06,exercisesT06,undefined,pairsT06),
+  recordedLesson("D06",1,lessonD06,exercisesD06),
+  ...(Object.keys(fifthLessons) as FifthUnit[]).map(id=>recordedLesson(id,id==="R04"?2:1,fifthLessons[id],
+    fifthTasks[`exercises${id}`],undefined,fifthPractice[id].pairs)),
+  ...(Object.keys(sixthLessons) as SixthUnit[]).map(id=>recordedLesson(id,id==="C09"||id==="R09"?2:1,sixthLessons[id],
+    sixthTasks[`exercises${id}`],undefined,sixthPractice[id].pairs)),
+  ...(Object.keys(seventhLessons) as SeventhUnit[]).map(id=>recordedLesson(id,1,seventhLessons[id],
+    seventhTasks[id],seventhPractice[id].selection,seventhPractice[id].pairs)),
+  ...(Object.keys(eighthLessons) as EighthUnit[]).map(id=>recordedLesson(id,id==="B09"?2:1,eighthLessons[id],
+    eighthTasks[id],eighthPractice[id].selection,eighthPractice[id].pairs)),
+  ...(Object.keys(ninthLessons) as NinthUnit[]).map(id=>recordedLesson(id,1,ninthLessons[id],
+    ninthTasks[id],ninthPractice[id].selection,ninthPractice[id].pairs)),
+  ...(Object.keys(tenthLessons) as TenthUnit[]).map(id=>recordedLesson(id,1,tenthLessons[id],
+    tenthTasks[id],tenthPractice[id].selection,tenthPractice[id].pairs)),
+  ...advancedLessons,
   {
     id:questionsId,version:2,unit:"互动课堂",title:questionsTitle,goal:"想问一句“她喜欢茶吗？”，英语怎么说？",
     rule:"",examples:[],intro:questionsStarts.at(-1),practice:5,questions:[
@@ -109,7 +167,7 @@ export const lessons: Lesson[] = [
     ]
   },
   {
-    id:"F03",version:1,unit:"定语从句",title:"动作落在谁身上",goal:"识别作宾语的关系代词",
+    id:"F03",version:2,unit:"定语从句",title:"动作落在谁身上",goal:"识别作宾语的关系代词",
     rule:"先找出从句内部的主语和动词，再问动作涉及谁或什么。若答案是前面的名词，关系代词在这里作动词宾语。还原成独立短句时，把它指代的对象放回动词后。",
     examples:[
       ["The writer [who I called] lives nearby.","我打过电话给的那位作家住在附近。","还原为 I called the writer. 打电话的人是我，作家是宾语。"],
@@ -117,7 +175,7 @@ export const lessons: Lesson[] = [
       ["The artist [whom we met] works here.","我们见过的那位艺术家在这里工作。","whom 是较正式的人称宾格关系词。在这类限定性从句中也可用 who。"]
     ],
     questions:[
-      ["谁读了这本书？","The book that Ella read is on the shelf.",["Ella","the book"],0,"先找 read 的主语。","Ella read the book. Ella 是读者，that 是宾语。"],
+      ["还原从句。Ella read 后面应该补回什么？","The book that Ella read was next to a magazine.",["a magazine","the book"],1,"书和杂志都能读。先找到 that，再看这段话在描述什么。","Ella read the book. that 指代 the book，作 read 的宾语。杂志只用来说明书放在哪里。"],
       ["选择意思相同的还原句","The coach who Dan thanked smiled.",["The coach thanked Dan.","Dan thanked the coach."],1,"谁在 thanked 前面？","Dan 是主语，who 对应被感谢的教练。"],
       ["that 是哪个动词的宾语？","The song that I heard made me cry.",["made","cry","heard"],2,"先确定关系从句的边界。","I heard the song. that 在从句里作 heard 的宾语。"],
       ["谁是 invited 的宾语？","The friend whom Leo invited arrived early.",["whom","Leo"],0,"先找谁发出了邀请。","Leo 发出邀请，whom 代表被邀请的朋友。"],
@@ -196,6 +254,30 @@ export const legacyQuestions:Lesson={
       ["选出否定简答","Is the library open?",["No, it doesn’t.","No, it isn’t."],1,"问句用哪个词表示状态？","用 it 代替图书馆，回答保留 be 的否定形式。"]
     ]
 };
+// Keep the published options (including positional keys) and their order intact.
+// These editions share every other question and the same teaching step count.
+function replacedItem(id:string,version:number,changed:number,original:Question){
+  const current=lessons.find(l=>l.id===id);
+  if(!current||current.version<=version||!current.questions[changed])throw Error("检查旧版练习 "+id);
+  const questions=current.questions.slice();
+  questions[changed]=original;
+  return {lesson:{...current,version,questions},changed};
+}
+export const priorPractice=[
+  replacedItem("Q04-v2",3,0,
+    ["米娅每天走路回家。","Mia ___ home every day.",["is walks","walk","walks"],2,"哪个词已经表示走路？再想想 Mia 可以换成谁。","米娅每天走路回家。这里的动词已经表示走路了，不用再加 is。米娅可以换成她，所以用 walks。","choice"]),
+  replacedItem("R04",1,4,
+    ["老师在清点箱子。点出百分数所指的那一批东西。","We packed 30% of the boxes.",["We","packed","30%","of","the","boxes"],5,"问自己，百分之三十是从什么里取出来的一部分？","我们打包了百分之三十的箱子。箱子是整体。光知道这个比例，还不知道打包了几箱。","word"]),
+  replacedItem("R09",1,3,
+    ["班里恰好有四组。根据消息，有几组交了照片？","All four teams sent photos.",["一组","两组","四组"],2,"注意开头的词，它有没有把任何一组排除在外？","四个小组都发来了照片。这里说的是四组全都交了。","choice"]),
+  replacedItem("C09",1,4,
+    ["你没带铅笔。只要能借到一支就行，没指定哪支。","Can I borrow ___?",["it","one","ones"],1,"是要直接指回某一支，还是同一类东西里的一支？","能借我一支吗？这里替代一支铅笔，没有指定某一支。","choice"]),
+  replacedItem("B09",1,3,
+    ["点出主句里表示动作的动词。","The man in the car by the gate waved.",["@0","@1","@2","@3","@4","@5","@6","@7","@8"],8,"男人在哪里先放一放，找出他做的动作。","门边车里的那个人挥了挥手。跨过两个位置短语，动作在句末。","word"]),
+  replacedItem("F03",1,0,
+    ["谁读了这本书？","The book that Ella read is on the shelf.",["Ella","the book"],0,"先找 read 的主语。","Ella read the book. Ella 是读者，that 是宾语。"]),
+];
+
 // Only used to validate older backups. No new work is assigned from this edition.
 const currentSubject=lessons.find(l=>l.id===subjectId)!;
 export const legacySubject:Lesson={...currentSubject,version:1,questions:[

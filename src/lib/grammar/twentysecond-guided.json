@@ -1,0 +1,3408 @@
+{
+  "N01": {
+    "phases": [
+      "用两组名词说同一个人",
+      "补充说明和具体名称"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "有人写了签到备注。哪一条和这句话相符？",
+        "sentence": "Our drummer, Leo, is here with Ana.",
+        "pieces": [
+          "鼓手是安娜，利奥也到了",
+          "鼓手是利奥，安娜也到了",
+          "鼓手之外，另外来了利奥和安娜"
+        ],
+        "answer": "鼓手是利奥，安娜也到了",
+        "hint": "鼓手后面紧跟着谁的名字？再看后面提到了谁。",
+        "gloss": "drummer 鼓手 · with 和……一起"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentysecond/N01/chapter-1.mp3",
+        "seconds": 71.076,
+        "cues": [
+          {
+            "id": "intro",
+            "at": 1.35,
+            "caption": "今晚有一场音乐会。你在后台帮忙，来试音的每个人都领一瓶水。听清楚了，应该拿几瓶？",
+            "lines": [
+              "音乐会后台 · 签到"
+            ]
+          },
+          {
+            "id": "arrive",
+            "at": 9.594,
+            "caption": "",
+            "lines": [
+              "Mia, our singer, has arrived."
+            ]
+          },
+          {
+            "id": "zh",
+            "at": 12.412,
+            "caption": "米娅，我们的歌手，已经到了。只需要一瓶水。先听到名字，再听到身份，来的还是米娅一个人。",
+            "lines": [
+              "Mia, *our singer*, has arrived."
+            ]
+          },
+          {
+            "id": "name",
+            "at": 22.896,
+            "caption": "两组名词挨在一起，指向同一个人。后面用来说明前面那一组的，就叫同位语。",
+            "lines": [
+              "*Mia*, *our singer*, has arrived."
+            ]
+          },
+          {
+            "id": "one",
+            "at": 31.574,
+            "caption": "只用名字，或者只用身份，都能说清是谁到了。",
+            "lines": [
+              "Mia has arrived.",
+              "Our singer has arrived."
+            ]
+          },
+          {
+            "id": "two",
+            "at": 37.38,
+            "caption": "现在换一个小词，你再听。",
+            "lines": [
+              "同一份签到表 · 换个说法"
+            ]
+          },
+          {
+            "id": "read",
+            "at": 40.656,
+            "caption": "",
+            "lines": [
+              "Mia and our singer have arrived."
+            ]
+          },
+          {
+            "id": "twoZh",
+            "at": 43.474,
+            "caption": "米娅和我们的歌手都到了。加上和，名字和身份就成了并列的两个人，后面的动词也跟着变了。",
+            "lines": [
+              "Mia *and* our singer have arrived."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 52.792,
+            "caption": "有人写了签到备注。哪一条和这句话相符？",
+            "lines": [
+              "Our drummer, Leo, is here with Ana."
+            ]
+          },
+          {
+            "id": "team",
+            "at": 58.426,
+            "caption": "",
+            "lines": [
+              "Our drummer, Leo, is here with Ana."
+            ]
+          },
+          {
+            "id": "teamZh",
+            "at": 61.892,
+            "caption": "我们的鼓手利奥和安娜都在这儿。这次是身份在前，名字紧跟在后，合起来指一个人。",
+            "lines": [
+              "*Our drummer, Leo*, is here with Ana."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "核对到场人数",
+            "review": 22.896,
+            "openAt": 52.792,
+            "at": 57.026,
+            "resume": 58.276
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.594,
+          12.412,
+          22.896,
+          31.574,
+          37.38,
+          40.656,
+          43.474,
+          52.792,
+          58.426,
+          61.892
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N01/chapter-2.mp3",
+        "seconds": 43.794,
+        "cues": [
+          {
+            "id": "next",
+            "at": 0.75,
+            "caption": "同一个人有两种称呼。换成一座建筑，也可以这样介绍吗？",
+            "lines": [
+              "场馆门口 · 听介绍"
+            ]
+          },
+          {
+            "id": "hall",
+            "at": 7.146,
+            "caption": "",
+            "lines": [
+              "The concert hall, a former cinema, seats five hundred."
+            ]
+          },
+          {
+            "id": "hallZh",
+            "at": 11.456,
+            "caption": "这座音乐厅以前是家电影院，能坐五百人。说到建筑，两组名词也可以指同一个地方。",
+            "lines": [
+              "The concert hall, *a former cinema*, seats five hundred."
+            ]
+          },
+          {
+            "id": "named",
+            "at": 21.444,
+            "caption": "",
+            "lines": [
+              "Our violinist Ben is outside."
+            ]
+          },
+          {
+            "id": "namedZh",
+            "at": 24.742,
+            "caption": "我们的小提琴手本在外面。这次先有身份，再用名字说清是哪位小提琴手，两者之间没有逗号。",
+            "lines": [
+              "Our violinist *Ben* is outside."
+            ]
+          },
+          {
+            "id": "end",
+            "at": 34.398,
+            "caption": "看见两个名词挨着，先问它们能不能指同一个对象。逗号可以帮忙找范围，可不能只数逗号。",
+            "lines": [
+              "*Our violinist* Ben is outside.::本就是这位小提琴手"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          7.146,
+          11.456,
+          21.444,
+          24.742,
+          34.398
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentysecond/N01/explain-1.mp3",
+        "seconds": 11.878,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.494
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N01/explain-2.mp3",
+        "seconds": 9.862,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N01/explain-3.mp3",
+        "seconds": 10.102,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N01/explain-4.mp3",
+        "seconds": 12.43,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.734
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:intro": [
+        5.25
+      ],
+      "0:zh": [
+        4.63
+      ],
+      "0:name": [
+        3.8
+      ],
+      "0:twoZh": [
+        2.09
+      ],
+      "0:teamZh": [
+        2.88
+      ],
+      "1:hallZh": [
+        4.47
+      ],
+      "1:namedZh": [
+        2.6
+      ],
+      "1:end": [
+        4.91
+      ]
+    },
+    "captions": {
+      "0:intro": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:zh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:name": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:twoZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:teamZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:hallZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:namedZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:end": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "N02": {
+    "phases": [
+      "暂时移开个人判断",
+      "插入消息来源"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "听到这样的答复，哪一种转告最贴近原意？",
+        "sentence": "The doors, I believe, open at seven.",
+        "pieces": [
+          "对方保证七点开门",
+          "对方认为七点开门",
+          "对方认为七点演出结束"
+        ],
+        "answer": "对方认为七点开门",
+        "hint": "先看什么在七点发生，再想说话人有没有作出保证。",
+        "gloss": "believe 认为 · open 开门"
+      },
+      "2": {
+        "kind": "span",
+        "prompt": "又来了一条消息。圈出插在主语和动词之间、交代消息来源的整组词。",
+        "sentence": "The concert, according to the band, will end at ten.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@2-5",
+        "hint": "从表示「据……说」的词开始，连同给出消息的人一起选。",
+        "gloss": "concert 音乐会 · band 乐队 · end 结束"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentysecond/N02/chapter-1.mp3",
+        "seconds": 62.778,
+        "cues": [
+          {
+            "id": "begin",
+            "at": 1.35,
+            "caption": "你正在帮朋友核对演出时间。有人这样回答。",
+            "lines": [
+              "朋友问 · 演出几点开始"
+            ]
+          },
+          {
+            "id": "read",
+            "at": 6.474,
+            "caption": "",
+            "lines": [
+              "The show, I think, starts at eight."
+            ]
+          },
+          {
+            "id": "zh",
+            "at": 9.052,
+            "caption": "我想，演出八点开始。这里有两个动作，想和开始。哪个才和演出连在一起？",
+            "lines": [
+              "The show, I think, starts at eight."
+            ]
+          },
+          {
+            "id": "lift",
+            "at": 18.248,
+            "caption": "先把说话人的想法轻轻移开。看看剩下的两头能不能接成一句话。",
+            "lines": [
+              "The show, I think, starts at eight.",
+              "The show starts at eight."
+            ]
+          },
+          {
+            "id": "core",
+            "at": 25.684,
+            "caption": "",
+            "lines": [
+              "The show starts at eight."
+            ]
+          },
+          {
+            "id": "coreZh",
+            "at": 27.908,
+            "caption": "演出八点开始。现在一眼就能看出，开始说的是演出。",
+            "lines": [
+              "The show starts at eight."
+            ]
+          },
+          {
+            "id": "back",
+            "at": 34.796,
+            "caption": "再把中间的评论放回来。说话人是在告诉你，这是自己的判断。转告朋友时，这层意思也要带上。",
+            "lines": [
+              "The show, I think, starts at eight."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 44.752,
+            "caption": "听到这样的答复，哪一种转告最贴近原意？",
+            "lines": [
+              "The doors, I believe, open at seven."
+            ]
+          },
+          {
+            "id": "door",
+            "at": 50.29,
+            "caption": "",
+            "lines": [
+              "The doors, I believe, open at seven."
+            ]
+          },
+          {
+            "id": "doorZh",
+            "at": 54.404,
+            "caption": "我认为，七点开门。只说七点开门，听起来就比对方的原话更肯定了。",
+            "lines": [
+              "The doors, *I believe*, open at seven."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "保留把握程度",
+            "review": 34.796,
+            "openAt": 44.752,
+            "at": 48.89,
+            "resume": 50.14
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          6.474,
+          9.052,
+          18.248,
+          25.684,
+          27.908,
+          34.796,
+          44.752,
+          50.29,
+          54.404
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N02/chapter-2.mp3",
+        "seconds": 45.14,
+        "cues": [
+          {
+            "id": "shift",
+            "at": 0.75,
+            "caption": "你想再核实一下，朋友翻出了票上的说明。",
+            "lines": [
+              "票面信息 · 开门时间"
+            ]
+          },
+          {
+            "id": "ticket",
+            "at": 5.634,
+            "caption": "",
+            "lines": [
+              "The doors, according to the ticket, open at six."
+            ]
+          },
+          {
+            "id": "ticketZh",
+            "at": 9.1,
+            "caption": "按票面上写的，六点开门。这里插进来的部分交代消息从哪里来。",
+            "lines": [
+              "The doors, *according to the ticket*, open at six."
+            ]
+          },
+          {
+            "id": "find",
+            "at": 16.316,
+            "caption": "原句说的是门什么时候开。只有把消息来源读回去，才知道六点这个时间是有出处的。",
+            "lines": [
+              "*The doors*,according to the ticket, *open at six*."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 24.58,
+            "caption": "又来了一条消息。圈出插在主语和动词之间、交代消息来源的整组词。",
+            "lines": [
+              "The concert, according to the band, will end at ten."
+            ]
+          },
+          {
+            "id": "news",
+            "at": 32.518,
+            "caption": "",
+            "lines": [
+              "The concert, according to the band, will end at ten."
+            ]
+          },
+          {
+            "id": "newsZh",
+            "at": 36.464,
+            "caption": "据乐队说，音乐会十点结束。乐队是提供消息的一方，十点结束的才是音乐会。",
+            "lines": [
+              "The concert, *according to the band*, will end at ten."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "划出完整来源",
+            "review": 9.1,
+            "openAt": 24.58,
+            "at": 31.118,
+            "resume": 32.368
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.634,
+          9.1,
+          16.316,
+          24.58,
+          32.518,
+          36.464
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentysecond/N02/explain-1.mp3",
+        "seconds": 10.918,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.734
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N02/explain-2.mp3",
+        "seconds": 10.654,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N02/explain-3.mp3",
+        "seconds": 12.67,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.734
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N02/explain-4.mp3",
+        "seconds": 13.63,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 6.134
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N02/explain-5.mp3",
+        "seconds": 10.102,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:back": [
+        5.65
+      ],
+      "1:find": [
+        2.68
+      ],
+      "1:newsZh": [
+        3.02
+      ]
+    },
+    "captions": {
+      "0:back": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:find": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:newsZh": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "N03": {
+    "phases": [
+      "成对破折号和主句接续",
+      "括号的范围和单个破折号"
+    ],
+    "checks": {
+      "1": {
+        "kind": "word",
+        "prompt": "工作人员记录了下一件事。从哪个词开始，句子接着说观众做了什么？点第一个词。",
+        "sentence": "The audience — mostly students — waited in silence.",
+        "selection": {},
+        "answer": "@6",
+        "hint": "先把观众的身份说明搁一下，再看观众有什么反应。",
+        "gloss": "audience 观众 · mostly 大多 · in silence 安静地"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentysecond/N03/chapter-1.mp3",
+        "seconds": 60.126,
+        "cues": [
+          {
+            "id": "intro",
+            "at": 1.35,
+            "caption": "剧场正在彩排。读这段记录的时候，别让中间的数字打断了你。",
+            "lines": [
+              "彩排记录 · 晚上七点"
+            ]
+          },
+          {
+            "id": "out",
+            "at": 8.154,
+            "caption": "",
+            "lines": [
+              "The lights — all six of them — went out."
+            ]
+          },
+          {
+            "id": "zh",
+            "at": 10.9,
+            "caption": "灯，六盏灯全都灭了。两道破折号中间补了一笔，告诉你这排灯一盏也没剩。",
+            "lines": [
+              "The lights — all six of them — went out."
+            ]
+          },
+          {
+            "id": "lift",
+            "at": 19.026,
+            "caption": "先让数量往上挪一挪。往后读，灯怎么了？",
+            "lines": [
+              "The lights — all six of them — went out.",
+              "The lights went out."
+            ]
+          },
+          {
+            "id": "plain",
+            "at": 24.75,
+            "caption": "",
+            "lines": [
+              "The lights went out."
+            ]
+          },
+          {
+            "id": "back",
+            "at": 26.678,
+            "caption": "灯灭了。放回数量，第二道破折号就是接回原句的路标。",
+            "lines": [
+              "The lights — all six of them — went out."
+            ]
+          },
+          {
+            "id": "resume",
+            "at": 34.112,
+            "caption": "从这个词继续，才读到灯出了什么事。",
+            "lines": [
+              "The lights — all six of them — *went* out."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 39.556,
+            "caption": "工作人员记录了下一件事。从哪个词开始，句子接着说观众做了什么？点第一个词。",
+            "lines": [
+              "The audience — mostly students — waited in silence."
+            ]
+          },
+          {
+            "id": "wait",
+            "at": 48.622,
+            "caption": "",
+            "lines": [
+              "The audience — mostly students — waited in silence."
+            ]
+          },
+          {
+            "id": "waitZh",
+            "at": 51.848,
+            "caption": "观众大多是学生，他们静静地等着。从等这个动作开始，句子就接回去了。",
+            "lines": [
+              "The audience — mostly students — *waited* in silence."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "找到接续处",
+            "review": 34.112,
+            "openAt": 39.556,
+            "at": 47.222,
+            "resume": 48.472
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.154,
+          10.9,
+          19.026,
+          24.75,
+          26.678,
+          34.112,
+          39.556,
+          48.622,
+          51.848
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N03/chapter-2.mp3",
+        "seconds": 72.822,
+        "cues": [
+          {
+            "id": "report",
+            "at": 0.75,
+            "caption": "一会儿，检修报告来了。这次，补充的信息放进了括号。",
+            "lines": [
+              "检修报告"
+            ]
+          },
+          {
+            "id": "backup",
+            "at": 6.906,
+            "caption": "",
+            "lines": [
+              "The backup lights (installed last week) came on."
+            ]
+          },
+          {
+            "id": "backupZh",
+            "at": 10.444,
+            "caption": "备用灯亮了。括号里说的是这些灯上周才装好。安装说得很像一个动作，可它在这里补充的是灯的情况。",
+            "lines": [
+              "The backup lights (*installed last week*) came on."
+            ]
+          },
+          {
+            "id": "main",
+            "at": 21.758,
+            "caption": "主句接着说的，是亮了。看清括号在哪儿结束，再找主句的动作。",
+            "lines": [
+              "The backup lights ~(installed last week)~ *came on*."
+            ]
+          },
+          {
+            "id": "more",
+            "at": 29.672,
+            "caption": "要是破折号前已经有动作了呢？看看维修员带来了什么。",
+            "lines": [
+              "维修员到了"
+            ]
+          },
+          {
+            "id": "bring",
+            "at": 36.308,
+            "caption": "",
+            "lines": [
+              "They brought — just in case — a spare lamp."
+            ]
+          },
+          {
+            "id": "bringZh",
+            "at": 40.422,
+            "caption": "他们带来了一盏备用灯，以防万一。带来这个动作已经有了，后面接回来的是带来的东西。",
+            "lines": [
+              "They brought — just in case — *a spare lamp*."
+            ]
+          },
+          {
+            "id": "single",
+            "at": 48.906,
+            "caption": "最后还有一行。",
+            "lines": [
+              "报告末尾"
+            ]
+          },
+          {
+            "id": "last",
+            "at": 51.462,
+            "caption": "",
+            "lines": [
+              "We found the problem — a broken switch."
+            ]
+          },
+          {
+            "id": "lastZh",
+            "at": 54.76,
+            "caption": "我们找到了问题，是一个坏掉的开关。这里只有一道破折号，前面已经说完整了，后面把问题具体说出来。",
+            "lines": [
+              "We found the problem — *a broken switch*."
+            ]
+          },
+          {
+            "id": "end",
+            "at": 64.884,
+            "caption": "所以先看前面的话有没有说完，再决定是回去接着读，还是听后面补了什么。",
+            "lines": [
+              "The lights — all six of them — *went out*.",
+              "We found the problem — *a broken switch*."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          6.906,
+          10.444,
+          21.758,
+          29.672,
+          36.308,
+          40.422,
+          48.906,
+          51.462,
+          54.76,
+          64.884
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentysecond/N03/explain-1.mp3",
+        "seconds": 11.158,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.974
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N03/explain-2.mp3",
+        "seconds": 11.47,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.974
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N03/explain-3.mp3",
+        "seconds": 10.99,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.046
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N03/explain-4.mp3",
+        "seconds": 10.99,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:check1": [
+        2.37
+      ],
+      "1:backupZh": [
+        5.19
+      ],
+      "1:bringZh": [
+        2.84
+      ],
+      "1:lastZh": [
+        3.65
+      ]
+    },
+    "captions": {
+      "0:check1": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:backupZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:bringZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:lastZh": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "N04": {
+    "phases": [
+      "找到名词组的中心",
+      "把事件名词读回动作",
+      "原文交代的角色"
+    ],
+    "checks": {
+      "1": {
+        "kind": "word",
+        "prompt": "现在读一条演出简讯的标题。点出中心名词，整条消息要说的是什么事？",
+        "sentence": "The sudden cancellation of the concert",
+        "selection": {},
+        "answer": "@2",
+        "hint": "想一想，突然的是音乐会本身，还是发生在它身上的一件事？",
+        "gloss": "sudden 突然的 · cancellation 取消 · concert 音乐会"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "根据补充的通报，你能确认是谁取消了音乐会吗？",
+        "sentence": "The cancellation of the concert by the city council",
+        "pieces": [
+          "音乐会的观众",
+          "仍然没有写明",
+          "市议会"
+        ],
+        "answer": "市议会",
+        "hint": "先辨认被取消的活动，再看末尾还补了什么。",
+        "gloss": "city council 市议会 · concert 音乐会"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentysecond/N04/chapter-1.mp3",
+        "seconds": 60.778,
+        "cues": [
+          {
+            "id": "lead",
+            "at": 1.35,
+            "caption": "我们常在新闻标题里，看到一长串名词。想读清楚，先拿一个短的练练手。",
+            "lines": [
+              "从短语读到简讯"
+            ]
+          },
+          {
+            "id": "club",
+            "at": 9.354,
+            "caption": "",
+            "lines": [
+              "A small music club."
+            ]
+          },
+          {
+            "id": "clubZh",
+            "at": 11.788,
+            "caption": "一个小型音乐俱乐部。这一整组说的是什么？是俱乐部。小，说明规模。音乐，说明类型。",
+            "lines": [
+              "a small music *club*"
+            ]
+          },
+          {
+            "id": "head",
+            "at": 21.896,
+            "caption": "俱乐部就是这组词的中心。试试给它接上地点。",
+            "lines": [
+              "a small music *club*"
+            ]
+          },
+          {
+            "id": "london",
+            "at": 26.79,
+            "caption": "",
+            "lines": [
+              "A small music club in London."
+            ]
+          },
+          {
+            "id": "londonZh",
+            "at": 29.464,
+            "caption": "伦敦的一家小型音乐俱乐部。地点虽然排在最后，整组说的还是俱乐部。中心词不一定在末尾。",
+            "lines": [
+              "a small music *club* in London"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 39.508,
+            "caption": "现在读一条演出简讯的标题。点出中心名词，整条消息要说的是什么事？",
+            "lines": [
+              "The sudden cancellation of the concert"
+            ]
+          },
+          {
+            "id": "news",
+            "at": 47.854,
+            "caption": "",
+            "lines": [
+              "the sudden *cancellation* of the concert"
+            ]
+          },
+          {
+            "id": "newsZh",
+            "at": 50.542,
+            "caption": "音乐会突然取消这件事。这里的中心，是表示取消的名词。后面几个词，说明取消的是什么。",
+            "lines": [
+              "the sudden cancellation *of the concert*"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "简讯的主题",
+            "review": 29.464,
+            "openAt": 39.508,
+            "at": 46.454,
+            "resume": 47.704
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.354,
+          11.788,
+          21.896,
+          26.79,
+          29.464,
+          39.508,
+          47.854,
+          50.542
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N04/chapter-2.mp3",
+        "seconds": 42.576,
+        "cues": [
+          {
+            "id": "scene",
+            "at": 0.75,
+            "caption": "报道说，事情发生在昨晚。我们试着把这个标题说成一句完整的话。",
+            "lines": [
+              "the sudden cancellation of the concert"
+            ]
+          },
+          {
+            "id": "patient",
+            "at": 8.064,
+            "caption": "先把音乐会放到下面，作为这句话的主语。",
+            "lines": [
+              "the sudden cancellation of the concert",
+              "The concert"
+            ]
+          },
+          {
+            "id": "verb",
+            "at": 13.23,
+            "caption": "再把取消这件事，说成被取消了。这样，没写是谁做的，我们也能说清经过。",
+            "lines": [
+              "the sudden cancellation of the concert",
+              "The concert was cancelled."
+            ]
+          },
+          {
+            "id": "manner",
+            "at": 21.516,
+            "caption": "别漏了「突然」。原来它形容一件事，现在换成副词，说明事情是怎么发生的。",
+            "lines": [
+              "the sudden cancellation of the concert",
+              "The concert was suddenly cancelled."
+            ]
+          },
+          {
+            "id": "sentence",
+            "at": 30.682,
+            "caption": "",
+            "lines": [
+              "the sudden cancellation of the concert",
+              "The concert was suddenly cancelled."
+            ]
+          },
+          {
+            "id": "sentenceZh",
+            "at": 33.41,
+            "caption": "音乐会突然被取消了。这里，过去的时间是从报道里知道的。光看名词，读不出是哪一天。",
+            "lines": [
+              "The concert was suddenly cancelled.::报道交代了时间 · 昨晚"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          8.064,
+          13.23,
+          21.516,
+          30.682,
+          33.41
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N04/chapter-3.mp3",
+        "seconds": 38.342,
+        "cues": [
+          {
+            "id": "second",
+            "at": 0.75,
+            "caption": "编辑拿到一份更详细的通报。比起刚才的标题，末尾多了一组词。",
+            "lines": [
+              "the cancellation of the concert"
+            ]
+          },
+          {
+            "id": "office",
+            "at": 7.626,
+            "caption": "",
+            "lines": [
+              "The cancellation of the concert by the city council."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 10.78,
+            "caption": "根据补充的通报，你能确认是谁取消了音乐会吗？",
+            "lines": [
+              "The cancellation of the concert by the city council"
+            ]
+          },
+          {
+            "id": "officeZh",
+            "at": 16.246,
+            "caption": "这次写明了，是市议会取消了音乐会。把作决定的人放在前面，就能用主动句了。",
+            "lines": [
+              "the cancellation of the concert *by the city council*"
+            ]
+          },
+          {
+            "id": "active",
+            "at": 24.892,
+            "caption": "",
+            "lines": [
+              "The city council cancelled the concert."
+            ]
+          },
+          {
+            "id": "finish",
+            "at": 27.638,
+            "caption": "市议会取消了音乐会。以后碰到表示事件的名词，试着把动作讲出来，再核对每一个人和物，有没有原文依据。",
+            "lines": [
+              "The city council *cancelled* the concert."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "核对新增信息",
+            "review": 0.75,
+            "openAt": 10.78,
+            "at": 14.846,
+            "resume": 16.096
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.626,
+          10.78,
+          16.246,
+          24.892,
+          27.638
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentysecond/N04/explain-1.mp3",
+        "seconds": 9.622,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.398
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N04/explain-2.mp3",
+        "seconds": 9.79,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N04/explain-3.mp3",
+        "seconds": 10.414,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N04/explain-4.mp3",
+        "seconds": 10.75,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N04/explain-5.mp3",
+        "seconds": 10.678,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.494
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:clubZh": [
+        4.44
+      ],
+      "0:londonZh": [
+        2.69
+      ],
+      "0:newsZh": [
+        5.97
+      ],
+      "1:sentenceZh": [
+        5.25
+      ],
+      "2:officeZh": [
+        3.85
+      ],
+      "2:finish": [
+        2
+      ]
+    },
+    "captions": {
+      "0:clubZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:londonZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:newsZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:sentenceZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:officeZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:finish": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "N05": {
+    "phases": [
+      "给一项研究找出不同角色",
+      "看清一层说明接在哪儿"
+    ],
+    "checks": {
+      "1": {
+        "kind": "span",
+        "prompt": "图书馆收到了另一份报告。请圈出说明「由谁写」的整组词，带上介词。",
+        "sentence": "A report on local parks by two teachers for the school",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@5-7",
+        "hint": "写作者不是报告讨论的地方。找到作者，再带上引出作者的词。",
+        "gloss": "report 报告 · local parks 本地公园 · teacher 教师"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentysecond/N05/chapter-1.mp3",
+        "seconds": 84.344,
+        "cues": [
+          {
+            "id": "open",
+            "at": 1.35,
+            "caption": "市议会想改善学校门口的交通，请学生做了一项调查。你在整理报告，封面上只有一长行字。",
+            "lines": [
+              "市议会委托 · 学生调查"
+            ]
+          },
+          {
+            "id": "title",
+            "at": 10.866,
+            "caption": "",
+            "lines": [
+              "A study of traffic by local students for the city council."
+            ]
+          },
+          {
+            "id": "zh",
+            "at": 15.22,
+            "caption": "这是本地学生为市议会做的一项交通研究。先找中心词，看看整行说的是什么。",
+            "lines": [
+              "A *study* ~of traffic by local students for the city council~"
+            ]
+          },
+          {
+            "id": "topic",
+            "at": 23.998,
+            "caption": "一项研究。关于什么？关于交通。把研究这个名词读成动作，就是有人研究交通。",
+            "lines": [
+              "A study *of traffic* by local students for the city council"
+            ]
+          },
+          {
+            "id": "author",
+            "at": 32.446,
+            "caption": "谁做了这件事？本地学生。原来藏在后面的学生，现在就可以作主语了。",
+            "lines": [
+              "A study of traffic *by local students* for the city council"
+            ]
+          },
+          {
+            "id": "reader",
+            "at": 40.3,
+            "caption": "最后这一组告诉我们，研究是为市议会做的。你看，几组词挨在一起，却各自回答一个问题。",
+            "lines": [
+              "A study of traffic by local students *for the city council*"
+            ]
+          },
+          {
+            "id": "sentence",
+            "at": 50.334,
+            "caption": "",
+            "lines": [
+              "Local students studied traffic for the city council."
+            ]
+          },
+          {
+            "id": "sentenceZh",
+            "at": 54.208,
+            "caption": "本地学生为市议会研究了交通情况。谁研究、研究什么、为谁研究，都放回句子里了。",
+            "lines": [
+              "Local students studied traffic for the city council."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 63.914,
+            "caption": "图书馆收到了另一份报告。请圈出说明「由谁写」的整组词，带上介词。",
+            "lines": [
+              "A report on local parks by two teachers for the school"
+            ]
+          },
+          {
+            "id": "report",
+            "at": 72.26,
+            "caption": "",
+            "lines": [
+              "A report on local parks by two teachers for the school."
+            ]
+          },
+          {
+            "id": "reportZh",
+            "at": 76.278,
+            "caption": "这是两位老师为学校写的报告。报告谈的是本地公园，写报告的才是两位老师。",
+            "lines": [
+              "A report on local parks *by two teachers* for the school"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "给报告署名",
+            "review": 32.446,
+            "openAt": 63.914,
+            "at": 70.86,
+            "resume": 72.11
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          10.866,
+          15.22,
+          23.998,
+          32.446,
+          40.3,
+          50.334,
+          54.208,
+          63.914,
+          72.26,
+          76.278
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N05/chapter-2.mp3",
+        "seconds": 48.308,
+        "cues": [
+          {
+            "id": "new",
+            "at": 0.75,
+            "caption": "下面这个标题也有两组介词短语，可它们没有直接说明同一个词。",
+            "lines": [
+              "市政支出 · 标题"
+            ]
+          },
+          {
+            "id": "repair",
+            "at": 7.314,
+            "caption": "",
+            "lines": [
+              "The cost of repairs to the bridge."
+            ]
+          },
+          {
+            "id": "repairZh",
+            "at": 10.372,
+            "caption": "修桥的费用。最外面讲的是费用。什么费用呢？维修的费用。",
+            "lines": [
+              "The *cost* of repairs to the bridge"
+            ]
+          },
+          {
+            "id": "inner",
+            "at": 18.39,
+            "caption": "再往里看。修什么？修桥。所以桥跟着维修，维修连同修的对象，一起说明费用。",
+            "lines": [
+              "repairs *to the bridge*",
+              "The cost *of repairs to the bridge*"
+            ]
+          },
+          {
+            "id": "check",
+            "at": 27.634,
+            "caption": "一个介词也会有不同的读法。听到下面这个请求，留意最后说的是人物还是地点。",
+            "lines": [
+              "现场勘查 · 碰面"
+            ]
+          },
+          {
+            "id": "river",
+            "at": 35.23,
+            "caption": "",
+            "lines": [
+              "Meet me by the river."
+            ]
+          },
+          {
+            "id": "riverZh",
+            "at": 37.664,
+            "caption": "到河边来找我。刚才介绍作者的介词，这里却表示在旁边。先问整句话在说什么，再决定这组词有什么用。",
+            "lines": [
+              "Meet me *by the river*."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          7.314,
+          10.372,
+          18.39,
+          27.634,
+          35.23,
+          37.664
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentysecond/N05/explain-1.mp3",
+        "seconds": 11.686,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.878
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N05/explain-2.mp3",
+        "seconds": 13.078,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.454
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N05/explain-3.mp3",
+        "seconds": 10.99,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N05/explain-4.mp3",
+        "seconds": 9.142,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N05/explain-5.mp3",
+        "seconds": 14.014,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.638
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:open": [
+        5.22
+      ],
+      "0:zh": [
+        4.1
+      ],
+      "0:topic": [
+        3.2
+      ],
+      "0:reader": [
+        4.34
+      ],
+      "0:sentenceZh": [
+        3.52
+      ],
+      "0:reportZh": [
+        2.67
+      ],
+      "1:inner": [
+        3.14
+      ],
+      "1:check": [
+        2.33
+      ],
+      "1:riverZh": [
+        5.47
+      ]
+    },
+    "captions": {
+      "0:open": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:zh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:topic": [
+        [
+          1,
+          3
+        ]
+      ],
+      "0:reader": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:sentenceZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:reportZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:inner": [
+        [
+          1,
+          3
+        ]
+      ],
+      "1:check": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:riverZh": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "N10": {
+    "phases": [
+      "先确认原文说了什么",
+      "用后文补上确切的角色"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "队友又发来一张截屏。单看这句话，关于谁作决定，能确认到哪一步？",
+        "sentence": "The coach reported the cancellation of practice.",
+        "pieces": [
+          "教练决定取消训练",
+          "训练由泳池方面取消",
+          "只知道教练告知了消息"
+        ],
+        "answer": "只知道教练告知了消息",
+        "hint": "「通知」和「取消」是两件事。哪一件明确写了是谁做的？",
+        "gloss": "coach 教练 · report 告知 · practice 训练"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "这次广播提到的是球赛。是谁作出了推迟比赛的决定？",
+        "sentence": "A reporter broke the news. Both teams decided to delay the game.",
+        "pieces": [
+          "那位记者",
+          "两支球队",
+          "广播电台"
+        ],
+        "answer": "两支球队",
+        "hint": "分别找出发布消息和决定推迟的主语。",
+        "gloss": "break the news 告知消息 · decide 决定 · delay 推迟"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentysecond/N10/chapter-1.mp3",
+        "seconds": 63.724,
+        "cues": [
+          {
+            "id": "open",
+            "at": 1.35,
+            "caption": "游泳队明天有训练。你要把今天的新闻转给队友，先听广播里这句话。",
+            "lines": [
+              "训练群 · 泳池临时关闭"
+            ]
+          },
+          {
+            "id": "news",
+            "at": 8.058,
+            "caption": "",
+            "lines": [
+              "According to a local reporter, the pool was shut down this morning."
+            ]
+          },
+          {
+            "id": "newsZh",
+            "at": 12.892,
+            "caption": "据当地一位记者报道，泳池今天上午关闭了。什么时候关的，我们知道了。是谁关的呢？",
+            "lines": [
+              "According to a local reporter, *the pool was shut down this morning*."
+            ]
+          },
+          {
+            "id": "source",
+            "at": 23.106,
+            "caption": "记者提供消息，未必参与了关门。原句把泳池放在前面，用被动语态说它被关闭，没有交代谁关的。",
+            "lines": [
+              "*According to a local reporter*, the pool was shut down this morning."
+            ]
+          },
+          {
+            "id": "name",
+            "at": 33.682,
+            "caption": "我们把发出动作的一方叫施事。原文没写明，转述时可以先把这件事说清楚。",
+            "lines": [
+              "The pool was shut down this morning.::执行者尚不清楚"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 41.89,
+            "caption": "队友又发来一张截屏。单看这句话，关于谁作决定，能确认到哪一步？",
+            "lines": [
+              "The coach reported the cancellation of practice."
+            ]
+          },
+          {
+            "id": "coach",
+            "at": 50.164,
+            "caption": "",
+            "lines": [
+              "The coach reported the cancellation of practice."
+            ]
+          },
+          {
+            "id": "coachZh",
+            "at": 53.558,
+            "caption": "教练通知大家训练取消了。教练是通知的人，后面的取消却是个名词，没有带出是谁作了决定。",
+            "lines": [
+              "The coach *reported* the cancellation of practice."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "核对第一条消息",
+            "review": 23.106,
+            "openAt": 41.89,
+            "at": 48.764,
+            "resume": 50.014
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.058,
+          12.892,
+          23.106,
+          33.682,
+          41.89,
+          50.164,
+          53.558
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N10/chapter-2.mp3",
+        "seconds": 66.084,
+        "cues": [
+          {
+            "id": "update",
+            "at": 0.75,
+            "caption": "过了一会儿，广播补上了第二句话。这次，你能把消息写得更具体吗？",
+            "lines": [
+              "广播更新 · 同一座泳池"
+            ]
+          },
+          {
+            "id": "manager",
+            "at": 8.106,
+            "caption": "",
+            "lines": [
+              "The pool manager made the decision after a safety check."
+            ]
+          },
+          {
+            "id": "managerZh",
+            "at": 11.572,
+            "caption": "泳池经理在安全检查后作出了这个决定。这里说的决定，接的就是上文关闭泳池的事。",
+            "lines": [
+              "The pool was shut down this morning.",
+              "The pool manager made *the decision* after a safety check."
+            ]
+          },
+          {
+            "id": "limit",
+            "at": 20.758,
+            "caption": "现在可以说经理决定闭馆。至于是谁亲手锁了门，报道仍然没有说。",
+            "lines": [
+              "The pool manager *made the decision*.::决定闭馆 ≠ 亲手锁门"
+            ]
+          },
+          {
+            "id": "agent",
+            "at": 28.402,
+            "caption": "也有把执行者直接写进被动句的。听听后来谁检查了泳池。",
+            "lines": [
+              "下午 · 再次检查"
+            ]
+          },
+          {
+            "id": "engineers",
+            "at": 35.83,
+            "caption": "",
+            "lines": [
+              "The pool was inspected by two engineers."
+            ]
+          },
+          {
+            "id": "engineersZh",
+            "at": 39.368,
+            "caption": "泳池由两位工程师检查过了。这里，动词后面明确说出了做检查的人。",
+            "lines": [
+              "The pool was inspected *by two engineers*."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 47.104,
+            "caption": "这次广播提到的是球赛。是谁作出了推迟比赛的决定？",
+            "lines": [
+              "A reporter broke the news. Both teams decided to delay the game."
+            ]
+          },
+          {
+            "id": "delay",
+            "at": 53.458,
+            "caption": "",
+            "lines": [
+              "Both teams decided to delay the game."
+            ]
+          },
+          {
+            "id": "delayZh",
+            "at": 56.996,
+            "caption": "两队决定推迟比赛。找到每个动作各自的主语，消息来自谁，决定又出自谁，就分清了。",
+            "lines": [
+              "*Both teams* decided to delay the game."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "换一则通告",
+            "review": 20.758,
+            "openAt": 47.104,
+            "at": 52.058,
+            "resume": 53.308
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.106,
+          11.572,
+          20.758,
+          28.402,
+          35.83,
+          39.368,
+          47.104,
+          53.458,
+          56.996
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentysecond/N10/explain-1.mp3",
+        "seconds": 9.934,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.398
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N10/explain-2.mp3",
+        "seconds": 9.55,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N10/explain-3.mp3",
+        "seconds": 11.374,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.398
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N10/explain-4.mp3",
+        "seconds": 12.022,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.214
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N10/explain-5.mp3",
+        "seconds": 15.718,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 5.654
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:newsZh": [
+        4.41
+      ],
+      "0:source": [
+        3.47
+      ],
+      "0:coachZh": [
+        2.72
+      ],
+      "1:managerZh": [
+        3.59
+      ],
+      "1:delayZh": [
+        1.78
+      ]
+    },
+    "captions": {
+      "0:newsZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:source": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:coachZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:managerZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:delayZh": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "N06": {
+    "phases": [
+      "形容词和它指向的对象",
+      "用一个从句补全判断"
+    ],
+    "checks": {
+      "1": {
+        "kind": "span",
+        "prompt": "舞台经理说起明天的演出。圈出说明他担心什么的整个介词短语。",
+        "sentence": "I'm worried about the lights above the stage.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@2-7",
+        "hint": "担心的是哪几盏灯？把限定位置的词连同引出对象的介词一起保留。",
+        "gloss": "lights 灯 · above 在上方 · stage 舞台"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentysecond/N06/chapter-1.mp3",
+        "seconds": 73.642,
+        "cues": [
+          {
+            "id": "begin",
+            "at": 1.35,
+            "caption": "音乐会结束了。校报记者问老师有什么感受，她先给了一个很短的回答。",
+            "lines": [
+              "演出后台 · 接受采访"
+            ]
+          },
+          {
+            "id": "short",
+            "at": 8.634,
+            "caption": "",
+            "lines": [
+              "I'm proud."
+            ]
+          },
+          {
+            "id": "shortZh",
+            "at": 11.068,
+            "caption": "我很自豪。这句已经能说完。记者想多问一句，为谁自豪呢？",
+            "lines": [
+              "I'm *proud*."
+            ]
+          },
+          {
+            "id": "team",
+            "at": 19.174,
+            "caption": "",
+            "lines": [
+              "I'm proud of our young musicians."
+            ]
+          },
+          {
+            "id": "teamZh",
+            "at": 22.328,
+            "caption": "我为我们年轻的乐手们自豪。先找到表达感受的形容词，再从它往后，读到这份自豪指向的人。",
+            "lines": [
+              "I'm proud *of our young musicians*."
+            ]
+          },
+          {
+            "id": "called",
+            "at": 32.322,
+            "caption": "像这样，跟在形容词后面，补出对象或内容的部分，可以叫作形容词的补足成分。",
+            "lines": [
+              "I'm *proud* of our young musicians."
+            ]
+          },
+          {
+            "id": "worry",
+            "at": 40.798,
+            "caption": "",
+            "lines": [
+              "I'm worried about the last song."
+            ]
+          },
+          {
+            "id": "worryZh",
+            "at": 43.376,
+            "caption": "我担心最后那首歌。表达担心，常搭配另一个介词。学的时候，把形容词和常跟它搭配的介词一起记。",
+            "lines": [
+              "~proud of our young musicians~",
+              "worried *about* the last song"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 54.43,
+            "caption": "舞台经理说起明天的演出。圈出说明他担心什么的整个介词短语。",
+            "lines": [
+              "I'm worried about the lights above the stage."
+            ]
+          },
+          {
+            "id": "answer",
+            "at": 61.816,
+            "caption": "",
+            "lines": [
+              "I'm worried about the lights above the stage."
+            ]
+          },
+          {
+            "id": "answerZh",
+            "at": 64.874,
+            "caption": "我担心舞台上方的灯。地点在这里是帮你认清哪几盏灯的，所以也在这组词里面。",
+            "lines": [
+              "I'm worried *about the lights above the stage*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "划出担心的对象",
+            "review": 43.376,
+            "openAt": 54.43,
+            "at": 60.416,
+            "resume": 61.666
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.634,
+          11.068,
+          19.174,
+          22.328,
+          32.322,
+          40.798,
+          43.376,
+          54.43,
+          61.816,
+          64.874
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N06/chapter-2.mp3",
+        "seconds": 42.194,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "记者接着问，大家是不是已经准备好参加下一场演出了。老师说。",
+            "lines": [
+              "下一场演出"
+            ]
+          },
+          {
+            "id": "sure",
+            "at": 8.034,
+            "caption": "",
+            "lines": [
+              "I'm sure that the band is ready."
+            ]
+          },
+          {
+            "id": "sureZh",
+            "at": 10.54,
+            "caption": "我确信乐队准备好了。确信的内容包括谁，也包括他们怎么样，所以用一个从句把整件事说出来。",
+            "lines": [
+              "I'm sure *that the band is ready*."
+            ]
+          },
+          {
+            "id": "show",
+            "at": 20.844,
+            "caption": "在口语里，引出这件事的连接词有时可以省去。后面的小句仍然是一个整体。",
+            "lines": [
+              "I'm sure *that* the band is ready.",
+              "I'm sure *the band is ready*."
+            ]
+          },
+          {
+            "id": "plain",
+            "at": 29.612,
+            "caption": "",
+            "lines": [
+              "I'm sure the band is ready."
+            ]
+          },
+          {
+            "id": "end",
+            "at": 31.95,
+            "caption": "我确信乐队准备好了。读到一个表示态度的形容词，试着追问一句，对谁，或者对哪件事？",
+            "lines": [
+              "I'm sure *the band is ready*."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          8.034,
+          10.54,
+          20.844,
+          29.612,
+          31.95
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentysecond/N06/explain-1.mp3",
+        "seconds": 10.918,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N06/explain-2.mp3",
+        "seconds": 10.582,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N06/explain-3.mp3",
+        "seconds": 11.134,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.638
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N06/explain-4.mp3",
+        "seconds": 10.246,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:teamZh": [
+        2.78
+      ],
+      "0:worryZh": [
+        5.38
+      ],
+      "0:answerZh": [
+        2.2
+      ],
+      "1:sureZh": [
+        2.62
+      ],
+      "1:end": [
+        2.8
+      ]
+    },
+    "captions": {
+      "0:teamZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:worryZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:answerZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:sureZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:end": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "N07": {
+    "phases": [
+      "从意愿读出动作的发出者",
+      "难易评价里的动作对象",
+      "核对动词后的位置"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "记者记下了这句话。哪一种理解更贴近原意？",
+        "sentence": "The singer is difficult to interview.",
+        "pieces": [
+          "歌手觉得采访别人很难",
+          "别人采访这位歌手很难",
+          "歌手非常希望采访别人"
+        ],
+        "answer": "别人采访这位歌手很难",
+        "hint": "困难的是采访这位歌手，还是这位歌手有一个愿望？",
+        "gloss": "singer 歌手 · difficult 困难的 · interview 采访"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "要说「这本书很容易读」。请选择能直接接在后面的部分。",
+        "sentence": "This book is easy ___.",
+        "pieces": [
+          "to read it",
+          "to read",
+          "to reading"
+        ],
+        "answer": "to read",
+        "hint": "先把书放回读的后面，再看它已经在句首时，那个位置还需要代词吗？",
+        "gloss": "book 书 · read 阅读"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentysecond/N07/chapter-1.mp3",
+        "seconds": 41.636,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "米娅周末在音乐学校做两件事。上午，她想开一堂钢琴体验课。听听校长说她怎么样。",
+            "lines": [
+              "上午 · 钢琴课"
+            ]
+          },
+          {
+            "id": "teacher",
+            "at": 10.146,
+            "caption": "",
+            "lines": [
+              "Mia is eager to teach."
+            ]
+          },
+          {
+            "id": "teachZh",
+            "at": 13.132,
+            "caption": "米娅很想教课。谁想？米娅。谁来教？还是米娅。这个形容词说的是她的意愿。",
+            "lines": [
+              "Mia is *eager* to teach."
+            ]
+          },
+          {
+            "id": "add",
+            "at": 22.916,
+            "caption": "不定式里只说教这个动作。要说她教谁，可以再补上初学者。",
+            "lines": [
+              "Mia is eager *to teach beginners*."
+            ]
+          },
+          {
+            "id": "beginners",
+            "at": 29.914,
+            "caption": "",
+            "lines": [
+              "Mia is eager to teach beginners."
+            ]
+          },
+          {
+            "id": "beginZh",
+            "at": 33.068,
+            "caption": "米娅很想教初学者。把后面的动作单独拿出来，米娅站在动作前面。",
+            "lines": [
+              "Mia is eager to teach beginners."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          10.146,
+          13.132,
+          22.916,
+          29.914,
+          33.068
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N07/chapter-2.mp3",
+        "seconds": 64.662,
+        "cues": [
+          {
+            "id": "afternoon",
+            "at": 0.75,
+            "caption": "下午，米娅去学架子鼓。鼓老师也提到了教这个动作，这回和上午的第一句只差一个形容词。",
+            "lines": [
+              "下午 · 架子鼓课"
+            ]
+          },
+          {
+            "id": "student",
+            "at": 10.434,
+            "caption": "",
+            "lines": [
+              "Mia is easy to teach."
+            ]
+          },
+          {
+            "id": "learnZh",
+            "at": 13.252,
+            "caption": "米娅很好教。这次说的是教米娅这件事很容易。米娅成了被教的人。",
+            "lines": [
+              "Mia is *easy* to teach."
+            ]
+          },
+          {
+            "id": "direct",
+            "at": 21.368,
+            "caption": "让老师把这件事完整说出来，听听她的名字放在哪里。",
+            "lines": [
+              "老师说"
+            ]
+          },
+          {
+            "id": "it",
+            "at": 26.972,
+            "caption": "",
+            "lines": [
+              "It's easy to teach Mia."
+            ]
+          },
+          {
+            "id": "itZh",
+            "at": 29.238,
+            "caption": "教米娅很容易。放回动作后面，米娅正好补上了教谁这个位置。",
+            "lines": [
+              "It's easy to teach *Mia*."
+            ]
+          },
+          {
+            "id": "contrast",
+            "at": 37.494,
+            "caption": "上午，她想教别人。下午，别人觉得她好教。开头都是同一个名字，换个形容词，她的角色就换了。",
+            "lines": [
+              "Mia is *eager* to teach.",
+              "Mia is *easy* to teach."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 49.078,
+            "caption": "记者记下了这句话。哪一种理解更贴近原意？",
+            "lines": [
+              "The singer is difficult to interview."
+            ]
+          },
+          {
+            "id": "new",
+            "at": 54.712,
+            "caption": "",
+            "lines": [
+              "It's difficult to interview the singer."
+            ]
+          },
+          {
+            "id": "newZh",
+            "at": 57.698,
+            "caption": "采访这位歌手很难。把歌手放回采访后面，角色就看清楚了。",
+            "lines": [
+              "It's difficult to interview *the singer*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "换个动作再判断",
+            "review": 37.494,
+            "openAt": 49.078,
+            "at": 53.312,
+            "resume": 54.562
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          10.434,
+          13.252,
+          21.368,
+          26.972,
+          29.238,
+          37.494,
+          49.078,
+          54.712,
+          57.698
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N07/chapter-3.mp3",
+        "seconds": 35.372,
+        "cues": [
+          {
+            "id": "final",
+            "at": 0.75,
+            "caption": "有位同学想把刚才的话改回去。他把歌手放到了开头，却在结尾又加了一个代词。",
+            "lines": [
+              "The singer is difficult to interview ~her~.::同学的草稿 · 待修改"
+            ]
+          },
+          {
+            "id": "correct",
+            "at": 9.306,
+            "caption": "采访的对象已经放在了句首。如果结尾这个代词还指同一位歌手，就重复了。",
+            "lines": [
+              "The singer is difficult to interview.::动作对象已在句首"
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 18.082,
+            "caption": "要说「这本书很容易读」。请选择能直接接在后面的部分。",
+            "lines": [
+              "This book is easy ___."
+            ]
+          },
+          {
+            "id": "book",
+            "at": 24.676,
+            "caption": "",
+            "lines": [
+              "This book is easy to read."
+            ]
+          },
+          {
+            "id": "bookZh",
+            "at": 27.484,
+            "caption": "这本书很容易读。读的对象就是这本书，不需要再补一个指它的代词。",
+            "lines": [
+              "This book is easy *to read*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "改好一句推荐语",
+            "review": 9.306,
+            "openAt": 18.082,
+            "at": 23.276,
+            "resume": 24.526
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          9.306,
+          18.082,
+          24.676,
+          27.484
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentysecond/N07/explain-1.mp3",
+        "seconds": 9.862,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.566
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N07/explain-2.mp3",
+        "seconds": 10.486,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.398
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N07/explain-3.mp3",
+        "seconds": 9.478,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N07/explain-4.mp3",
+        "seconds": 10.27,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N07/explain-5.mp3",
+        "seconds": 13.15,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 5.006
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:start": [
+        2.92
+      ],
+      "0:teachZh": [
+        3.86
+      ],
+      "1:afternoon": [
+        2.98
+      ],
+      "1:contrast": [
+        5.09
+      ],
+      "2:final": [
+        2.96
+      ]
+    },
+    "captions": {
+      "0:start": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:teachZh": [
+        [
+          1,
+          4
+        ]
+      ],
+      "1:afternoon": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:contrast": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:final": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "N08": {
+    "phases": [
+      "名词组和关系从句",
+      "接回主句，检查信息有无变化"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "哪条介绍在逗号里用了一整个关系从句？",
+        "sentence": "A  Max, a new member of the band, is here.\nB  Max, who joined in May, is here.",
+        "pieces": [
+          "A",
+          "B"
+        ],
+        "answer": "B",
+        "hint": "找一找，哪一组自己就能说出谁在什么时候加入了？",
+        "gloss": "member 成员 · band 乐队 · join 加入"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentysecond/N08/chapter-1.mp3",
+        "seconds": 72.778,
+        "cues": [
+          {
+            "id": "intro",
+            "at": 1.35,
+            "caption": "音乐会节目单上，只够放一行演奏者介绍。编辑写了两种版本。",
+            "lines": [
+              "节目单 · 介绍乔"
+            ]
+          },
+          {
+            "id": "noun",
+            "at": 8.466,
+            "caption": "",
+            "lines": [
+              "Jo, our pianist, lives in York."
+            ]
+          },
+          {
+            "id": "nounZh",
+            "at": 11.044,
+            "caption": "乔是我们的钢琴师，住在约克。逗号里的这组名词，换了个说法介绍乔。把它单独拿出来，还没有说谁做了什么。",
+            "lines": [
+              "Jo, *our pianist*, lives in York."
+            ]
+          },
+          {
+            "id": "clause",
+            "at": 23.152,
+            "caption": "",
+            "lines": [
+              "Jo, who plays the piano, lives in York."
+            ]
+          },
+          {
+            "id": "clauseZh",
+            "at": 26.378,
+            "caption": "乔弹钢琴，住在约克。这次中间有个自己的小句。开头的关系代词指乔，在里面作主语。",
+            "lines": [
+              "Jo, *who* plays the piano, lives in York."
+            ]
+          },
+          {
+            "id": "verb",
+            "at": 36.342,
+            "caption": "接着的动词说她弹钢琴。这个从句给已经明确的乔补充信息，叫作非限定性定语从句。",
+            "lines": [
+              "Jo, who *plays* the piano, lives in York."
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 45.16,
+            "caption": "看这两条介绍。上面是说明身份的一组名词，下面是有主语、有谓语的从句。两句的主句说的都是乔住在哪里。",
+            "lines": [
+              "Jo, *our pianist*, lives in York.",
+              "Jo, *who plays the piano*, lives in York."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 57.944,
+            "caption": "哪条介绍在逗号里用了一整个关系从句？",
+            "lines": [
+              "A  Max, a new member of the band, is here.",
+              "B  Max, who joined in May, is here."
+            ]
+          },
+          {
+            "id": "member",
+            "at": 62.618,
+            "caption": "",
+            "lines": [
+              "Max, who joined in May, is here."
+            ]
+          },
+          {
+            "id": "memberZh",
+            "at": 65.844,
+            "caption": "五月加入的马克斯到了。中间说他五月加入，外面说他现在到了。",
+            "lines": [
+              "Max, *who joined in May*, is here."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "认出小句",
+            "review": 45.16,
+            "openAt": 57.944,
+            "at": 61.218,
+            "resume": 62.468
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.466,
+          11.044,
+          23.152,
+          26.378,
+          36.342,
+          45.16,
+          57.944,
+          62.618,
+          65.844
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N08/chapter-2.mp3",
+        "seconds": 42.738,
+        "cues": [
+          {
+            "id": "change",
+            "at": 0.75,
+            "caption": "如果想把身份也写成一个小句，加上关系代词和系动词，就可以把原来的身份保留下来。",
+            "lines": [
+              "Jo, *our pianist*, lives in York.",
+              "Jo, *who is our pianist*, lives in York."
+            ]
+          },
+          {
+            "id": "rewrite",
+            "at": 9.134,
+            "caption": "",
+            "lines": [
+              "Jo, who is our pianist, lives in York."
+            ]
+          },
+          {
+            "id": "rewriteZh",
+            "at": 12.432,
+            "caption": "乔是我们的钢琴师，住在约克。注意，前面只说弹钢琴的版本，没有明说她是我们队里的钢琴师。",
+            "lines": [
+              "who plays the piano",
+              "who is *our pianist*"
+            ]
+          },
+          {
+            "id": "counter",
+            "at": 23.046,
+            "caption": "最后看一个容易弄错的逗号。",
+            "lines": [
+              "散场之后"
+            ]
+          },
+          {
+            "id": "line",
+            "at": 26.874,
+            "caption": "",
+            "lines": [
+              "After the concert, our pianist went home."
+            ]
+          },
+          {
+            "id": "last",
+            "at": 30.1,
+            "caption": "音乐会后，我们的钢琴师回家了。逗号前面是时间，后面是回家的人。两者指的不同，钢琴师在这里就是主句的主语。",
+            "lines": [
+              "After the concert, *our pianist* went home."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          9.134,
+          12.432,
+          23.046,
+          26.874,
+          30.1
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentysecond/N08/explain-1.mp3",
+        "seconds": 11.062,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.734
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N08/explain-2.mp3",
+        "seconds": 11.302,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.806
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N08/explain-3.mp3",
+        "seconds": 12.334,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.398
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N08/explain-4.mp3",
+        "seconds": 11.878,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:nounZh": [
+        7.6
+      ],
+      "0:clauseZh": [
+        5.14
+      ],
+      "0:verb": [
+        2.41
+      ],
+      "0:compare": [
+        8.12
+      ],
+      "1:rewriteZh": [
+        3.66
+      ],
+      "1:last": [
+        6.77
+      ]
+    },
+    "captions": {
+      "0:nounZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:clauseZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:verb": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:compare": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:rewriteZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:last": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "N09": {
+    "phases": [
+      "从例子回到类别",
+      "有两组例子的清单"
+    ],
+    "checks": {
+      "1": {
+        "kind": "span",
+        "prompt": "场地安排换了一组例子。圈出羽毛球在这条通知里归入的完整类别，不带举例词。",
+        "sentence": "Try board games such as chess and indoor sports such as badminton.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@7-8",
+        "hint": "先从羽毛球往前找到引出它的那组词。再看哪一种运动是这里的类别。",
+        "gloss": "board game 桌游 · indoor 室内的 · badminton 羽毛球"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentysecond/N09/chapter-1.mp3",
+        "seconds": 54.732,
+        "cues": [
+          {
+            "id": "opening",
+            "at": 1.35,
+            "caption": "社区中心在办儿童活动，向大家募集物品。你有一盒蜡笔，先听第一条通知。",
+            "lines": [
+              "社区活动 · 募集物品"
+            ]
+          },
+          {
+            "id": "listen",
+            "at": 9.594,
+            "caption": "",
+            "lines": [
+              "We need art supplies such as pencils and brushes."
+            ]
+          },
+          {
+            "id": "zh",
+            "at": 13.06,
+            "caption": "我们需要绘画用品，比如铅笔和画笔。先找到这一组，绘画用品，它给了一个大范围。",
+            "lines": [
+              "We need *art supplies* such as pencils and brushes."
+            ]
+          },
+          {
+            "id": "examples",
+            "at": 23.228,
+            "caption": "接着，这两个词带出例子。铅笔和画笔都能放进刚才那一类。",
+            "lines": [
+              "We need art supplies *such as* pencils and brushes."
+            ]
+          },
+          {
+            "id": "ask",
+            "at": 30.844,
+            "caption": "那盒蜡笔呢？它也属于绘画用品。通知没有直接提到它，可也没有说只收这两样。",
+            "lines": [
+              "We need art supplies such as *pencils and brushes*.::列出例子，范围可能更大"
+            ]
+          },
+          {
+            "id": "action",
+            "at": 39.782,
+            "caption": "如果要专程跑一趟，最好先问问工作人员收不收。",
+            "lines": [
+              "Can I bring crayons?"
+            ]
+          },
+          {
+            "id": "question",
+            "at": 44.738,
+            "caption": "",
+            "lines": [
+              "Can I bring crayons?"
+            ]
+          },
+          {
+            "id": "answer",
+            "at": 47.004,
+            "caption": "我能带蜡笔来吗？分清哪些是明说的，哪些需要确认，这就是读懂通知。",
+            "lines": [
+              "Can I bring *crayons*?"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          9.594,
+          13.06,
+          23.228,
+          30.844,
+          39.782,
+          44.738,
+          47.004
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N09/chapter-2.mp3",
+        "seconds": 73.666,
+        "cues": [
+          {
+            "id": "more",
+            "at": 0.75,
+            "caption": "新版通知里，又多了一类需要的东西。这次，给每组例子找对位置。",
+            "lines": [
+              "新版通知 · 两类物品"
+            ]
+          },
+          {
+            "id": "pair",
+            "at": 7.938,
+            "caption": "",
+            "lines": [
+              "We need books such as comics and games such as chess."
+            ]
+          },
+          {
+            "id": "pairZh",
+            "at": 11.812,
+            "caption": "我们需要书，比如漫画书。还需要游戏，比如国际象棋。先找两次引出例子的地方。",
+            "lines": [
+              "We need books *such as* comics and games *such as* chess."
+            ]
+          },
+          {
+            "id": "scope",
+            "at": 21.076,
+            "caption": "先看上面，漫画书是书的一种。再读下面，国际象棋是游戏的一种。两行分别带着自己的例子。",
+            "lines": [
+              "books such as *comics*",
+              "games such as *chess*"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 31.41,
+            "caption": "场地安排换了一组例子。圈出羽毛球在这条通知里归入的完整类别，不带举例词。",
+            "lines": [
+              "Try board games such as chess and indoor sports such as badminton."
+            ]
+          },
+          {
+            "id": "sport",
+            "at": 39.996,
+            "caption": "",
+            "lines": [
+              "Try board games such as chess and indoor sports such as badminton."
+            ]
+          },
+          {
+            "id": "sportZh",
+            "at": 45.694,
+            "caption": "试试国际象棋这样的桌游，还有羽毛球这样的室内运动。这里要保留室内这个范围。",
+            "lines": [
+              "board games such as chess",
+              "*indoor sports* such as badminton"
+            ]
+          },
+          {
+            "id": "other",
+            "at": 53.73,
+            "caption": "现在看一条只有一组例子的通知。",
+            "lines": [
+              "活动结束 · 补充物品"
+            ]
+          },
+          {
+            "id": "snack",
+            "at": 57.726,
+            "caption": "",
+            "lines": [
+              "Please bring snacks and drinks such as tea or juice."
+            ]
+          },
+          {
+            "id": "snackZh",
+            "at": 62.152,
+            "caption": "请带些零食和饮品，比如茶或果汁。茶和果汁都是饮品。别把整张清单上的每个词都当成同一类。",
+            "lines": [
+              "Please bring snacks and *drinks* such as tea or juice."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "找到整组类别",
+            "review": 21.076,
+            "openAt": 31.41,
+            "at": 38.596,
+            "resume": 39.846
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.938,
+          11.812,
+          21.076,
+          31.41,
+          39.996,
+          45.694,
+          53.73,
+          57.726,
+          62.152
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentysecond/N09/explain-1.mp3",
+        "seconds": 12.334,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.046
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N09/explain-2.mp3",
+        "seconds": 13.078,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 5.894
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N09/explain-3.mp3",
+        "seconds": 11.926,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.358
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentysecond/N09/explain-4.mp3",
+        "seconds": 13.054,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.286
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:zh": [
+        3.6
+      ],
+      "0:ask": [
+        3.41
+      ],
+      "1:pairZh": [
+        2.62
+      ],
+      "1:scope": [
+        3.2
+      ],
+      "1:check1": [
+        2.44
+      ],
+      "1:sportZh": [
+        4.44
+      ],
+      "1:snackZh": [
+        6.41
+      ]
+    },
+    "captions": {
+      "0:zh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:ask": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:pairZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:scope": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:check1": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:sportZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:snackZh": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  }
+}

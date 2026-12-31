@@ -3,7 +3,6 @@ import RoleBoard from "./RoleBoard";
 import TicketBoard from "./TicketBoard";
 import PolicyBoard from "./PolicyBoard";
 import {type Frame,type TicketFrame,type RoleFrame,type PolicyFrame,priceCues,roleCues,policyCues} from "@/lib/grammar/relative-guided";
-import {phases} from "@/lib/grammar/relative";
 import o from "./ClauseOpening.module.css";
 import c from "./ClauseClass.module.css";
 import s from "./ClauseGuided.module.css";
@@ -59,10 +58,9 @@ export default function ClauseBoard({frame,text,phase}:{frame:Frame;text:string;
   </>;
   const lines=rows(frame);
   return <>
-    <div className={o.board}>{frame==="cover"?<div className={o.cover}>
-      <em lang="en">Relative clauses</em><h1><span className={o.mark}>{phases[phase]}</span></h1>
-      {phase===3&&<p className={o.goal}>能不能省？先看它在从句里做什么。</p>}
-    </div>:<div className={s.sheet}>
+    <div className={o.board}>{frame==="cover"?<p className={o.invite}>
+      {["","怎样说清是哪一本书？","票价变了，还是票变了？","关系词能不能省？","先读懂长句的主干"][phase]}
+    </p>:<div className={s.sheet}>
       {lines.map(([parts,note],i)=><div className={s.line} key={i}>
         <div className={s.row} lang="en">{parts.map(part=>{
           const {value,style}=typeof part==="string"?{value:part,style:""}:part;

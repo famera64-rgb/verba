@@ -1,0 +1,3128 @@
+{
+  "V05": {
+    "phases": [
+      "每次都适用的规则",
+      "这一次可能发生的事",
+      "保留条件，避免说成定局"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "学校食堂在整理公告。哪一条写的是平时就这样做的事？",
+        "sentence": "A  If we're busy tonight, we'll open another room.\nB  If we're busy, we usually open another room.",
+        "pieces": [
+          "A",
+          "B"
+        ],
+        "answer": "B",
+        "hint": "看看哪一句把时间限定在了今晚。",
+        "gloss": "busy 忙的 · another room 另一个房间"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "朋友只听到这段话。他能确定什么？",
+        "sentence": "If my train arrives early, I'll call you.",
+        "pieces": [
+          "火车一定早到",
+          "不管早晚都会打电话",
+          "如果早到就会打电话"
+        ],
+        "answer": "如果早到就会打电话",
+        "hint": "试着暂时拿掉前半句。承诺的范围变了吗？",
+        "gloss": "arrive early 提前到达 · call 打电话"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentieth/V05/chapter-1.mp3",
+        "seconds": 28.448,
+        "cues": [
+          {
+            "id": "opening",
+            "at": 1.35,
+            "caption": "昨天同事发来两条泳池通知。你要转给队员，哪一条值得长期留在群公告里呢？",
+            "lines": [
+              "游泳队 · 两条通知"
+            ]
+          },
+          {
+            "id": "rule",
+            "at": 9.354,
+            "caption": "",
+            "lines": [
+              "If the alarm rings, everyone leaves the pool."
+            ]
+          },
+          {
+            "id": "ruleZh",
+            "at": 13.132,
+            "caption": "警报一响，所有人就离开泳池。这条规定，每次警报响都适用。",
+            "lines": [
+              "If the alarm rings, everyone *leaves* the pool."
+            ]
+          },
+          {
+            "id": "both",
+            "at": 20.36,
+            "caption": "条件和结果都用一般现在时，能表示这种常规做法。这里没说警报此刻响了。",
+            "lines": [
+              "If the alarm *rings*, everyone *leaves* the pool.::条件和结果都用一般现在时"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          9.354,
+          13.132,
+          20.36
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/V05/chapter-2.mp3",
+        "seconds": 56.378,
+        "cues": [
+          {
+            "id": "once",
+            "at": 0.75,
+            "caption": "再看教练为明天的比赛写的那一条。",
+            "lines": [
+              "明天 · 游泳比赛"
+            ]
+          },
+          {
+            "id": "match",
+            "at": 4.986,
+            "caption": "",
+            "lines": [
+              "If it rains tomorrow, we'll move the race indoors."
+            ]
+          },
+          {
+            "id": "matchZh",
+            "at": 8.524,
+            "caption": "明天下雨的话，我们就把比赛移到室内。比赛怎么安排，要看明天的天气。",
+            "lines": [
+              "If it rains *tomorrow*, we'll move the race indoors."
+            ]
+          },
+          {
+            "id": "tenses",
+            "at": 16.11,
+            "caption": "条件说的是明天会不会下雨，动词却用现在时。主句里，用表示将来的助动词说接下来的安排。",
+            "lines": [
+              "If it *rains* tomorrow, we'll move the race indoors.",
+              "*we'll move* = we will move"
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 26.194,
+            "caption": "回头看第一条，警报一响就得离开。第二条只安排明天这一场。转发给队员时，要把这个区别说清楚。",
+            "lines": [
+              "If the alarm rings, *everyone leaves* the pool.",
+              "If it rains *tomorrow*, we'll move the race indoors."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 36.598,
+            "caption": "学校食堂在整理公告。哪一条写的是平时就这样做的事？",
+            "lines": [
+              "A  If we're busy tonight, we'll open another room.",
+              "B  If we're busy, we usually open another room."
+            ]
+          },
+          {
+            "id": "routine",
+            "at": 43.504,
+            "caption": "",
+            "lines": [
+              "If we're busy, we usually open another room."
+            ]
+          },
+          {
+            "id": "routineZh",
+            "at": 46.97,
+            "caption": "忙的时候，我们通常会再开一间。这里有「通常」这个线索。另一条说的是今晚的预案。",
+            "lines": [
+              "If we're busy, we *usually* open another room."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "为通知归类",
+            "review": 26.194,
+            "openAt": 36.598,
+            "at": 42.104,
+            "resume": 43.354
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          4.986,
+          8.524,
+          16.11,
+          26.194,
+          36.598,
+          43.504,
+          46.97
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/V05/chapter-3.mp3",
+        "seconds": 25.19,
+        "cues": [
+          {
+            "id": "call",
+            "at": 0.75,
+            "caption": "还有一条来自车站的消息。听完再决定要不要让朋友动身。",
+            "lines": [
+              "车站 · 接人"
+            ]
+          },
+          {
+            "id": "text",
+            "at": 6.978,
+            "caption": "",
+            "lines": [
+              "If my train arrives early, I'll call you."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 10.612,
+            "caption": "朋友只听到这段话。他能确定什么？",
+            "lines": [
+              "If my train arrives early, I'll call you."
+            ]
+          },
+          {
+            "id": "answer",
+            "at": 15.286,
+            "caption": "火车要是早到，我就给你打电话。只说了早到时怎么办。要是准点到，他会不会打，就不知道了。",
+            "lines": [
+              "*If my train arrives early*, I'll call you."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "保留前提",
+            "review": 0.75,
+            "openAt": 10.612,
+            "at": 13.886,
+            "resume": 15.136
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.978,
+          10.612,
+          15.286
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentieth/V05/explain-1.mp3",
+        "seconds": 11.542,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.734
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/V05/explain-2.mp3",
+        "seconds": 11.062,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.494
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/V05/explain-3.mp3",
+        "seconds": 12.67,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/V05/explain-4.mp3",
+        "seconds": 11.302,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.494
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:opening": [
+        2.96
+      ],
+      "1:tenses": [
+        4.73
+      ],
+      "1:compare": [
+        5.79
+      ],
+      "1:routineZh": [
+        3.56
+      ],
+      "2:answer": [
+        4.85
+      ]
+    },
+    "captions": {
+      "0:opening": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:tenses": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:compare": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:routineZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:answer": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "L05": {
+    "phases": [
+      "与眼前事实相反的设想",
+      "将来的可能性与说话人的态度"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "房间里现在没有钢琴。这句话里的弹琴，指的是哪个时候？",
+        "sentence": "If we had a piano, I would play something for you now.",
+        "pieces": [
+          "此时此刻",
+          "过去某一天",
+          "明天的演出"
+        ],
+        "answer": "此时此刻",
+        "hint": "看看句末的时间，再想想房间里现在缺了什么。",
+        "gloss": "piano 钢琴 · play 演奏"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "朋友很难请到假。你想把下周一起旅行说成一个希望渺茫的设想，怎么说？",
+        "sentence": "If you ___ next week, we could travel together.",
+        "pieces": [
+          "are free",
+          "were free"
+        ],
+        "answer": "were free",
+        "hint": "下周还没到。想表达的距离，是对这件事有多大把握。",
+        "gloss": "free 有空的 · travel together 一起旅行"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentieth/L05/chapter-1.mp3",
+        "seconds": 69.73,
+        "cues": [
+          {
+            "id": "home",
+            "at": 1.35,
+            "caption": "我住在楼上，没有花园。朋友送了我一包花种，我看了看窗外，忍不住想。",
+            "lines": [
+              "现在 · 家里没有花园"
+            ]
+          },
+          {
+            "id": "garden",
+            "at": 8.706,
+            "caption": "",
+            "lines": [
+              "If I had a garden, I would grow roses."
+            ]
+          },
+          {
+            "id": "gardenZh",
+            "at": 13.372,
+            "caption": "要是我有个花园，我就种玫瑰。这里的过去式没有把我带回从前。它把眼下没有的条件，变成了一个假设。",
+            "lines": [
+              "If I *had* a garden, I would grow roses."
+            ]
+          },
+          {
+            "id": "rule",
+            "at": 23.92,
+            "caption": "像这样设想现在，条件里常用过去式。接着用这个助动词加动词原形，说那样一来自己会做什么。",
+            "lines": [
+              "If I had a garden, I *would grow* roses.::would + 动词原形"
+            ]
+          },
+          {
+            "id": "were",
+            "at": 35.588,
+            "caption": "",
+            "lines": [
+              "If I were you, I'd keep the seeds."
+            ]
+          },
+          {
+            "id": "wereZh",
+            "at": 38.406,
+            "caption": "如果我是你，我会把种子留着。说这种假设，主语就算是我，也可以用这个形式。口语里也会听到另一种说法。",
+            "lines": [
+              "If I *were* you, I'd keep the seeds.::非正式口语中也能听到 was"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 50.784,
+            "caption": "房间里现在没有钢琴。这句话里的弹琴，指的是哪个时候？",
+            "lines": [
+              "If we had a piano, I would play something for you now."
+            ]
+          },
+          {
+            "id": "play",
+            "at": 57.762,
+            "caption": "",
+            "lines": [
+              "If we had a piano, I would play something for you now."
+            ]
+          },
+          {
+            "id": "playZh",
+            "at": 61.636,
+            "caption": "要是有钢琴，我现在就给你弹一曲。看句末的时间，就知道他想的是此刻。",
+            "lines": [
+              "If we had a piano, I would play something for you *now*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "判断在说哪一刻",
+            "review": 23.92,
+            "openAt": 50.784,
+            "at": 56.362,
+            "resume": 57.612
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.706,
+          13.372,
+          23.92,
+          35.588,
+          38.406,
+          50.784,
+          57.762,
+          61.636
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/L05/chapter-2.mp3",
+        "seconds": 62.764,
+        "cues": [
+          {
+            "id": "visit",
+            "at": 0.75,
+            "caption": "再听两位朋友谈明天的行程。先听第一位。",
+            "lines": [
+              "明天 · 一位朋友来访"
+            ]
+          },
+          {
+            "id": "likely",
+            "at": 5.538,
+            "caption": "",
+            "lines": [
+              "If Jo comes tomorrow, we'll go hiking."
+            ]
+          },
+          {
+            "id": "likelyZh",
+            "at": 8.452,
+            "caption": "乔明天要是来，我们就去徒步。说话人把她来访当作一个现实的可能。",
+            "lines": [
+              "If Jo *comes* tomorrow, we'll go hiking."
+            ]
+          },
+          {
+            "id": "remote",
+            "at": 16.728,
+            "caption": "",
+            "lines": [
+              "If Jo came tomorrow, we'd go hiking."
+            ]
+          },
+          {
+            "id": "remoteZh",
+            "at": 22.354,
+            "caption": "要是乔明天能来，我们就去徒步了。这一次，说话人觉得她来的希望不大。两句话说的都是明天。",
+            "lines": [
+              "If Jo *came* tomorrow, we'd go hiking."
+            ]
+          },
+          {
+            "id": "contrast",
+            "at": 32.79,
+            "caption": "第一位在作安排，第二位把它说得更像一种设想。只是把握不同，谁也没有预知明天。",
+            "lines": [
+              "If Jo *comes* tomorrow, we'll go hiking.",
+              "If Jo *came* tomorrow, we'd go hiking."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 41.538,
+            "caption": "朋友很难请到假。你想把下周一起旅行说成一个希望渺茫的设想，怎么说？",
+            "lines": [
+              "If you ___ next week, we could travel together."
+            ]
+          },
+          {
+            "id": "together",
+            "at": 50.052,
+            "caption": "",
+            "lines": [
+              "If you were free next week, we could travel together."
+            ]
+          },
+          {
+            "id": "end",
+            "at": 53.206,
+            "caption": "你下周要是有空，我们就可以一起旅行了。结果里用表示能够的词，强调有了条件，才有这个机会。",
+            "lines": [
+              "If you were free next week, we *could travel* together."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "按态度选表达",
+            "review": 32.79,
+            "openAt": 41.538,
+            "at": 48.652,
+            "resume": 49.902
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.538,
+          8.452,
+          16.728,
+          22.354,
+          32.79,
+          41.538,
+          50.052,
+          53.206
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentieth/L05/explain-1.mp3",
+        "seconds": 11.398,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.214
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/L05/explain-2.mp3",
+        "seconds": 11.926,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.878
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/L05/explain-3.mp3",
+        "seconds": 10.726,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.198
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/L05/explain-4.mp3",
+        "seconds": 11.854,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.398
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:gardenZh": [
+        6.08
+      ],
+      "0:rule": [
+        4.4
+      ],
+      "0:wereZh": [
+        3.65,
+        8.59
+      ],
+      "1:remoteZh": [
+        3.2
+      ],
+      "1:contrast": [
+        4.35
+      ],
+      "1:end": [
+        3.45
+      ]
+    },
+    "captions": {
+      "0:gardenZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:rule": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:wereZh": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "1:remoteZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:contrast": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:end": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "L06": {
+    "phases": [
+      "过去的事实与另一种可能",
+      "条件与结果的动词形式",
+      "结果的把握程度"
+    ],
+    "checks": {
+      "1": {
+        "kind": "span",
+        "prompt": "换一条没接到电话的留言。圈出完整的假想结果，连主语一起圈。",
+        "sentence": "I would have answered if I had heard the phone.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@0-3",
+        "hint": "先找「要是当时听见了」。另一部分才是那样会怎样。",
+        "gloss": "answer 接电话 · hear 听见"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "同事在复盘丢失的文件。哪一句保留了他说话时的把握程度？",
+        "sentence": "If we had made a copy, we might have saved the file.",
+        "pieces": [
+          "有备份就一定保得住",
+          "有备份也许能保住",
+          "已经靠备份保住了"
+        ],
+        "answer": "有备份也许能保住",
+        "hint": "先分清这是不是实际经过，再读结果前的语气。",
+        "gloss": "make a copy 备份 · save the file 保住文件"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentieth/L06/chapter-1.mp3",
+        "seconds": 34.246,
+        "cues": [
+          {
+            "id": "lead",
+            "at": 1.35,
+            "caption": "昨晚我们去赶火车。这是日记里写下的经过。",
+            "lines": [
+              "昨晚 · 去车站"
+            ]
+          },
+          {
+            "id": "diary",
+            "at": 6.474,
+            "caption": "",
+            "lines": [
+              "We left at nine. We missed the train."
+            ]
+          },
+          {
+            "id": "diaryZh",
+            "at": 9.78,
+            "caption": "我们九点出门，没赶上火车。先留着这条记录。再听听朋友是怎么说的。",
+            "lines": [
+              "We left at nine. We missed the train."
+            ]
+          },
+          {
+            "id": "train",
+            "at": 17.174,
+            "caption": "",
+            "lines": [
+              "We left at nine. We missed the train.",
+              "If we had left earlier, we would have caught the train."
+            ]
+          },
+          {
+            "id": "trainZh",
+            "at": 21.482,
+            "caption": "要是当时早点出门，我们就赶上那趟火车了。",
+            "lines": [
+              "We left at nine. We missed the train.",
+              "If we had left earlier, we would have caught the train."
+            ]
+          },
+          {
+            "id": "distinguish",
+            "at": 26.47,
+            "caption": "怎么又赶上了？朋友是在脑子里重来一次。日记里的经过没变。",
+            "lines": [
+              "We left at nine. We missed the train.",
+              "If we had left earlier, we would have caught the train."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          6.474,
+          9.78,
+          17.174,
+          21.482,
+          26.47
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/L06/chapter-2.mp3",
+        "seconds": 55.102,
+        "cues": [
+          {
+            "id": "return",
+            "at": 0.75,
+            "caption": "我们把刚才那句话拆开读。朋友想改掉过去的哪一步？",
+            "lines": [
+              "If we had left earlier, we would have caught the train."
+            ]
+          },
+          {
+            "id": "condition",
+            "at": 6.446,
+            "caption": "他把九点出门，换成了早点出门。说这个没实现的条件，用过去完成时。",
+            "lines": [
+              "If we *had left* earlier, we would have caught the train."
+            ]
+          },
+          {
+            "id": "how",
+            "at": 15.042,
+            "caption": "也就是在过去分词前，加上这个表示过去完成的助动词。",
+            "lines": [
+              "If we *had* left earlier, we would have caught the train."
+            ]
+          },
+          {
+            "id": "result",
+            "at": 21.508,
+            "caption": "那样会怎样呢？朋友认为，我们当时就赶上车了。",
+            "lines": [
+              "If we had left earlier, we *would have caught* the train."
+            ]
+          },
+          {
+            "id": "perfect",
+            "at": 26.892,
+            "caption": "这里用两个助动词，再接过去分词。这样说，就把设想中的结果也放回了过去。",
+            "lines": [
+              "we *would have caught* the train::would + have + 过去分词"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 35.31,
+            "caption": "换一条没接到电话的留言。圈出完整的假想结果，连主语一起圈。",
+            "lines": [
+              "I would have answered if I had heard the phone."
+            ]
+          },
+          {
+            "id": "phone",
+            "at": 43.008,
+            "caption": "",
+            "lines": [
+              "I would have answered if I had heard the phone."
+            ]
+          },
+          {
+            "id": "phoneZh",
+            "at": 45.754,
+            "caption": "要是我当时听见电话响，我就接了。这里先说结果，后补条件。判断时，别只看前后顺序。",
+            "lines": [
+              "*I would have answered* if I had heard the phone."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "读出另一种结果",
+            "review": 21.508,
+            "openAt": 35.31,
+            "at": 41.608,
+            "resume": 42.858
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.446,
+          15.042,
+          21.508,
+          26.892,
+          35.31,
+          43.008,
+          45.754
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/L06/chapter-3.mp3",
+        "seconds": 40.156,
+        "cues": [
+          {
+            "id": "bridge",
+            "at": 0.75,
+            "caption": "朋友又想了一下。就算早走，路上也可能堵车。这次听他怎么改。",
+            "lines": [
+              "如果早走 · 路况仍不确定"
+            ]
+          },
+          {
+            "id": "maybe",
+            "at": 7.866,
+            "caption": "",
+            "lines": [
+              "If we had left earlier, we might have caught the train."
+            ]
+          },
+          {
+            "id": "maybeZh",
+            "at": 11.812,
+            "caption": "要是早点出门，我们也许赶得上。只换一个词，他就把原先的把握，改成了一种可能。",
+            "lines": [
+              "If we had left earlier, we *might* have caught the train."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 20.42,
+            "caption": "同事在复盘丢失的文件。哪一句保留了他说话时的把握程度？",
+            "lines": [
+              "If we had made a copy, we might have saved the file."
+            ]
+          },
+          {
+            "id": "file",
+            "at": 27.254,
+            "caption": "",
+            "lines": [
+              "If we had made a copy, we might have saved the file."
+            ]
+          },
+          {
+            "id": "fileZh",
+            "at": 31.368,
+            "caption": "要是当时做了备份，文件也许就保住了。复盘可以帮我们想办法，但不能把想象写进记录。",
+            "lines": [
+              "we *might have saved* the file"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "校对转述",
+            "review": 11.812,
+            "openAt": 20.42,
+            "at": 25.854,
+            "resume": 27.104
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.866,
+          11.812,
+          20.42,
+          27.254,
+          31.368
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentieth/L06/explain-1.mp3",
+        "seconds": 10.03,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.326
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/L06/explain-2.mp3",
+        "seconds": 11.71,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.494
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/L06/explain-3.mp3",
+        "seconds": 11.542,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.326
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/L06/explain-4.mp3",
+        "seconds": 11.302,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/L06/explain-5.mp3",
+        "seconds": 15.476,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.45
+          },
+          {
+            "at": 5.748
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "1:perfect": [
+        3.36
+      ],
+      "1:phoneZh": [
+        2.83
+      ],
+      "2:maybeZh": [
+        2.87
+      ],
+      "2:fileZh": [
+        3.35
+      ]
+    },
+    "captions": {
+      "1:perfect": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:phoneZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:maybeZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:fileZh": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "L09": {
+    "phases": [
+      "眼下不同就好了",
+      "对过去的决定感到遗憾",
+      "希望情况有所改变"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "同伴的鞋湿了。哪句是在后悔出门时选错了鞋？",
+        "sentence": "A  If only I had worn boots!\nB  If only I had dry shoes!",
+        "pieces": [
+          "A",
+          "B"
+        ],
+        "answer": "A",
+        "hint": "看哪句把穿鞋这件事，放到了已经过去的时间里。",
+        "gloss": "worn 穿的过去分词 · boots 靴子 · dry 干的"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "楼上一直在放很响的音乐。你盼着他们把声音调小，想突出这个改变，怎么说？",
+        "sentence": "I wish they ___ the music down.",
+        "pieces": [
+          "had turned",
+          "would turn"
+        ],
+        "answer": "would turn",
+        "hint": "你在后悔过去的事，还是等着他们接下来做点什么？",
+        "gloss": "turn the music down 把音乐调小"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentieth/L09/chapter-1.mp3",
+        "seconds": 34.138,
+        "cues": [
+          {
+            "id": "opening",
+            "at": 1.35,
+            "caption": "放学了，雨下个不停。我站在门口，两手空空。这时我会怎么说呢？",
+            "lines": [
+              "今天 · 校门口"
+            ]
+          },
+          {
+            "id": "umbrella",
+            "at": 9.258,
+            "caption": "",
+            "lines": [
+              "I wish I had an umbrella."
+            ]
+          },
+          {
+            "id": "umbrellaZh",
+            "at": 11.452,
+            "caption": "要是我有把伞就好了。明明说的是现在，后面却用过去式。它把愿望和眼前的实际情况分开了。",
+            "lines": [
+              "I wish I *had* an umbrella."
+            ]
+          },
+          {
+            "id": "strong",
+            "at": 22.288,
+            "caption": "",
+            "lines": [
+              "If only I had an umbrella!"
+            ]
+          },
+          {
+            "id": "strongZh",
+            "at": 25.034,
+            "caption": "我要是有把伞该多好啊！换这个开头，愿望更强烈。话到这里就可以停，不用再等一个结果。",
+            "lines": [
+              "*If only* I had an umbrella!"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          9.258,
+          11.452,
+          22.288,
+          25.034
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/L09/chapter-2.mp3",
+        "seconds": 46.834,
+        "cues": [
+          {
+            "id": "past",
+            "at": 0.75,
+            "caption": "昨天也是这样的天气。我出门嫌麻烦，把伞留在了家里。回想昨天，试着多听一个词。",
+            "lines": [
+              "昨天 · 出门没带伞"
+            ]
+          },
+          {
+            "id": "miss",
+            "at": 9.546,
+            "caption": "",
+            "lines": [
+              "I wish I had taken my umbrella."
+            ]
+          },
+          {
+            "id": "missZh",
+            "at": 12.124,
+            "caption": "我要是带了伞就好了。这里用过去完成时，说我后悔当时没有做那件事。",
+            "lines": [
+              "I wish I *had taken* my umbrella."
+            ]
+          },
+          {
+            "id": "contrast",
+            "at": 19.4,
+            "caption": "前一句，后面直接跟一把伞，说的是现在没有。后一句，还多了一个过去分词，说的是当时没有带。",
+            "lines": [
+              "I wish I *had an umbrella*.",
+              "I wish I *had taken* my umbrella."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 29.426,
+            "caption": "同伴的鞋湿了。哪句是在后悔出门时选错了鞋？",
+            "lines": [
+              "A  If only I had worn boots!",
+              "B  If only I had dry shoes!"
+            ]
+          },
+          {
+            "id": "boots",
+            "at": 35.204,
+            "caption": "",
+            "lines": [
+              "If only I had worn boots!"
+            ]
+          },
+          {
+            "id": "bootsZh",
+            "at": 38.118,
+            "caption": "早知道我就穿靴子了。这是在后悔过去的选择。后一句只是希望眼下有双干鞋。",
+            "lines": [
+              "If only I *had worn* boots!",
+              "If only I *had dry shoes*!"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "区分两次遗憾",
+            "review": 19.4,
+            "openAt": 29.426,
+            "at": 33.804,
+            "resume": 35.054
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          9.546,
+          12.124,
+          19.4,
+          29.426,
+          35.204,
+          38.118
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/L09/chapter-3.mp3",
+        "seconds": 52.812,
+        "cues": [
+          {
+            "id": "wind",
+            "at": 0.75,
+            "caption": "你已经等了很久，雨还是没停。现在，你盼的是什么变化？",
+            "lines": [
+              "还在下雨 · 等了很久"
+            ]
+          },
+          {
+            "id": "stop",
+            "at": 7.554,
+            "caption": "",
+            "lines": [
+              "I wish it would stop raining."
+            ]
+          },
+          {
+            "id": "stopZh",
+            "at": 9.988,
+            "caption": "这雨要是能停就好了。希望某种行为或情况有所改变，常用这个助动词加动词原形，语气里有时带一点不耐烦。",
+            "lines": [
+              "I wish it *would stop* raining.::would + 动词原形"
+            ]
+          },
+          {
+            "id": "hope",
+            "at": 21.052,
+            "caption": "",
+            "lines": [
+              "I hope it's sunny tomorrow."
+            ]
+          },
+          {
+            "id": "hopeZh",
+            "at": 23.246,
+            "caption": "希望明天是晴天。只是对明天抱有希望，还不知道天气会怎样，用这个开头就很自然。",
+            "lines": [
+              "I *hope* it's sunny tomorrow."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 32.16,
+            "caption": "楼上一直在放很响的音乐。你盼着他们把声音调小，想突出这个改变，怎么说？",
+            "lines": [
+              "I wish they ___ the music down."
+            ]
+          },
+          {
+            "id": "turn",
+            "at": 40.818,
+            "caption": "",
+            "lines": [
+              "I wish they would turn the music down."
+            ]
+          },
+          {
+            "id": "finish",
+            "at": 43.564,
+            "caption": "真希望他们能把音乐调小一点。先想清楚你在遗憾哪一刻，或者，你究竟在等什么改变。",
+            "lines": [
+              "I wish they *would turn* the music down."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "让抱怨落在改变上",
+            "review": 9.988,
+            "openAt": 32.16,
+            "at": 39.418,
+            "resume": 40.668
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.554,
+          9.988,
+          21.052,
+          23.246,
+          32.16,
+          40.818,
+          43.564
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentieth/L09/explain-1.mp3",
+        "seconds": 9.286,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/L09/explain-2.mp3",
+        "seconds": 12.022,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.734
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/L09/explain-3.mp3",
+        "seconds": 9.454,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/L09/explain-4.mp3",
+        "seconds": 10.51,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/L09/explain-5.mp3",
+        "seconds": 8.758,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:umbrellaZh": [
+        6.32
+      ],
+      "0:strongZh": [
+        4.69
+      ],
+      "1:past": [
+        5.3
+      ],
+      "1:contrast": [
+        4.36
+      ],
+      "1:bootsZh": [
+        4.24
+      ],
+      "2:stopZh": [
+        2.18
+      ],
+      "2:check2": [
+        2.53
+      ],
+      "2:finish": [
+        3.15
+      ]
+    },
+    "captions": {
+      "0:umbrellaZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:strongZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:past": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:contrast": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:bootsZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:stopZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:check2": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:finish": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "L10": {
+    "phases": [
+      "介词短语里的假设",
+      "要不是与真的没有"
+    ],
+    "checks": {
+      "1": {
+        "kind": "span",
+        "prompt": "登山队平安过了夜。圈出表示「假如少了哪样东西」的完整短语。",
+        "sentence": "We would have been cold without the blankets.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@5-7",
+        "hint": "找出把什么从当时的情况里拿掉了，介词也要圈上。",
+        "gloss": "blanket 毯子 · cold 冷的"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "看两条旅行日记。哪一条明确写了那次出行确实没有向导？",
+        "sentence": "A  Without a guide, we would have turned back.\nB  We crossed the valley without a guide.",
+        "pieces": [
+          "A",
+          "B"
+        ],
+        "answer": "B",
+        "hint": "看哪一句直接报告走了哪段路，哪一句在推想另一种结果。",
+        "gloss": "guide 向导 · turn back 折返 · valley 山谷"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentieth/L10/chapter-1.mp3",
+        "seconds": 69.396,
+        "cues": [
+          {
+            "id": "intro",
+            "at": 1.35,
+            "caption": "你和朋友在天黑前找到了营地，多亏他带了一张地图。晚上，你对他说。",
+            "lines": [
+              "徒步结束 · 已到营地"
+            ]
+          },
+          {
+            "id": "map",
+            "at": 8.634,
+            "caption": "",
+            "lines": [
+              "Without your map, we would have gotten lost."
+            ]
+          },
+          {
+            "id": "mapZh",
+            "at": 11.788,
+            "caption": "要是没有你的地图，我们就迷路了。开头短短几个词，藏着一个假设。",
+            "lines": [
+              "*Without your map*, we would have gotten lost."
+            ]
+          },
+          {
+            "id": "open",
+            "at": 19.364,
+            "caption": "",
+            "lines": [
+              "If we hadn't had your map, we would have gotten lost."
+            ]
+          },
+          {
+            "id": "openZh",
+            "at": 23.718,
+            "caption": "如果我们当时没有你的地图，就会迷路。把开头展开，才看清，说话人是在想象拿掉地图以后的结果。",
+            "lines": [
+              "*Without your map*, we would have gotten lost.",
+              "*If we hadn't had your map*, we would have gotten lost."
+            ]
+          },
+          {
+            "id": "present",
+            "at": 34.194,
+            "caption": "",
+            "lines": [
+              "Without these glasses, I couldn't read the signs."
+            ]
+          },
+          {
+            "id": "presentZh",
+            "at": 37.9,
+            "caption": "要是没这副眼镜，我就看不清路牌。这里说的是眼前。开头的短语自己没有时态，时间要到结果和上下文里找。",
+            "lines": [
+              "Without these glasses, I *couldn't read* the signs.::此刻正戴着眼镜看路牌"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 49.338,
+            "caption": "登山队平安过了夜。圈出表示「假如少了哪样东西」的完整短语。",
+            "lines": [
+              "We would have been cold without the blankets."
+            ]
+          },
+          {
+            "id": "blanket",
+            "at": 57.132,
+            "caption": "",
+            "lines": [
+              "We would have been cold without the blankets."
+            ]
+          },
+          {
+            "id": "blanketZh",
+            "at": 59.71,
+            "caption": "当时要是没有毯子，我们就要挨冻了。条件藏在后面，仍然可以还原成一个如果开头的句子。",
+            "lines": [
+              "We would have been cold *without the blankets*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "找出隐含前提",
+            "review": 37.9,
+            "openAt": 49.338,
+            "at": 55.732,
+            "resume": 56.982
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.634,
+          11.788,
+          19.364,
+          23.718,
+          34.194,
+          37.9,
+          49.338,
+          57.132,
+          59.71
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/L10/chapter-2.mp3",
+        "seconds": 50.328,
+        "cues": [
+          {
+            "id": "letter",
+            "at": 0.75,
+            "caption": "在感谢信里，还有一种比较正式的说法。",
+            "lines": [
+              "感谢信 · 停电那晚"
+            ]
+          },
+          {
+            "id": "light",
+            "at": 5.226,
+            "caption": "",
+            "lines": [
+              "But for your flashlight, we would have missed the path."
+            ]
+          },
+          {
+            "id": "lightZh",
+            "at": 8.212,
+            "caption": "要不是你的手电筒，我们就找不到那条小路了。开头两个词放在一起，意思就是要不是。",
+            "lines": [
+              "*But for* your flashlight, we would have missed the path."
+            ]
+          },
+          {
+            "id": "fact",
+            "at": 17.65,
+            "caption": "",
+            "lines": [
+              "We walked back without a flashlight."
+            ]
+          },
+          {
+            "id": "factZh",
+            "at": 20.084,
+            "caption": "我们没带手电筒就走回去了。这次说的是实际经过。看见表示没有的词，先别急着补一个如果。",
+            "lines": [
+              "We *walked back* without a flashlight."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 29.49,
+            "caption": "看两条旅行日记。哪一条明确写了那次出行确实没有向导？",
+            "lines": [
+              "A  Without a guide, we would have turned back.",
+              "B  We crossed the valley without a guide."
+            ]
+          },
+          {
+            "id": "valley",
+            "at": 36.396,
+            "caption": "",
+            "lines": [
+              "We crossed the valley without a guide."
+            ]
+          },
+          {
+            "id": "end",
+            "at": 39.214,
+            "caption": "我们没有向导，穿过了山谷。另一条是说，要是没向导，我们早就折返了。决定读法的，是整个句子。",
+            "lines": [
+              "We *crossed* the valley without a guide.",
+              "Without a guide, we *would have turned back*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "分开经历与设想",
+            "review": 20.084,
+            "openAt": 29.49,
+            "at": 34.996,
+            "resume": 36.246
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.226,
+          8.212,
+          17.65,
+          20.084,
+          29.49,
+          36.396,
+          39.214
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentieth/L10/explain-1.mp3",
+        "seconds": 11.542,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.494
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/L10/explain-2.mp3",
+        "seconds": 11.23,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/L10/explain-3.mp3",
+        "seconds": 11.062,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.974
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/L10/explain-4.mp3",
+        "seconds": 15.632,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          },
+          {
+            "at": 5.496
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:openZh": [
+        3.46
+      ],
+      "0:presentZh": [
+        5.11
+      ],
+      "0:blanketZh": [
+        3.58
+      ],
+      "1:lightZh": [
+        4.6
+      ],
+      "1:factZh": [
+        4.41
+      ],
+      "1:end": [
+        2.93
+      ]
+    },
+    "captions": {
+      "0:openZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:presentZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:blanketZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:lightZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:factZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:end": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "L08": {
+    "phases": [
+      "从习惯到建议",
+      "原形与另一种常见写法",
+      "建议与迹象的区别"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "现在写一条正式通知。用不带助动词的原形写法，把要求补完整。",
+        "sentence": "We request that each guest ___ a ticket.",
+        "pieces": [
+          "show",
+          "shows",
+          "showed"
+        ],
+        "answer": "show",
+        "hint": "宾客是单数，但这里写的是要求。想想刚才门的例子。",
+        "gloss": "request 要求 · each guest 每位来宾 · show 出示"
+      },
+      "2": {
+        "kind": "span",
+        "prompt": "换一份会议纪要。只圈出经理建议大家做的事，从执行者开始。",
+        "sentence": "The manager suggested that we open a second door.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@4-8",
+        "hint": "先把提建议的人拿开。谁去做，具体做什么？",
+        "gloss": "manager 经理 · second 第二个"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentieth/L08/chapter-1.mp3",
+        "seconds": 45.834,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "上次演出前，麦克风突然没声音了。复盘会上，大家谈起负责音响的本。先听他的日常工作。",
+            "lines": [
+              "演出复盘 · 检查音响"
+            ]
+          },
+          {
+            "id": "often",
+            "at": 10.554,
+            "caption": "",
+            "lines": [
+              "Ben checks the sound before every show."
+            ]
+          },
+          {
+            "id": "oftenZh",
+            "at": 13.612,
+            "caption": "本每次演出前都检查音响。这是说平时做的事，动词跟着第三人称单数变化。",
+            "lines": [
+              "Ben *checks* the sound before every show."
+            ]
+          },
+          {
+            "id": "plan",
+            "at": 21.17,
+            "caption": "",
+            "lines": [
+              "The director suggested that Ben check the sound again."
+            ]
+          },
+          {
+            "id": "planZh",
+            "at": 24.948,
+            "caption": "导演建议本再检查一次音响。后面说的是建议的内容。注意，同样是本，这回检查这个动词用的是原形。",
+            "lines": [
+              "The director suggested that Ben *check* the sound again."
+            ]
+          },
+          {
+            "id": "learn",
+            "at": 36.126,
+            "caption": "前面的动词告诉我们，建议已经提出来了。后面的检查，到底做了没有，这句话还没交代。",
+            "lines": [
+              "The director *suggested* that Ben check the sound again.::提出建议 ≠ 已经检查"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          10.554,
+          13.612,
+          21.17,
+          24.948,
+          36.126
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/L08/chapter-2.mp3",
+        "seconds": 51.878,
+        "cues": [
+          {
+            "id": "second",
+            "at": 0.75,
+            "caption": "还有一种说法，在英式英语里很常见。",
+            "lines": [
+              "同一项建议"
+            ]
+          },
+          {
+            "id": "should",
+            "at": 5.226,
+            "caption": "",
+            "lines": [
+              "The director suggested that Ben should check the sound again."
+            ]
+          },
+          {
+            "id": "shouldZh",
+            "at": 9.1,
+            "caption": "导演建议本再检查一次。在原形前加上这个助动词，仍然是同一项建议。",
+            "lines": [
+              "The director suggested that Ben *should check* the sound again."
+            ]
+          },
+          {
+            "id": "be",
+            "at": 17.424,
+            "caption": "",
+            "lines": [
+              "The rules require that every door be unlocked."
+            ]
+          },
+          {
+            "id": "beZh",
+            "at": 20.41,
+            "caption": "规定要求每扇门都得开锁。要求后面也能这样用。这里要说门处于什么状态，所以连系动词也保留原形。",
+            "lines": [
+              "The rules require that every door *be* unlocked."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 31.444,
+            "caption": "现在写一条正式通知。用不带助动词的原形写法，把要求补完整。",
+            "lines": [
+              "We request that each guest ___ a ticket."
+            ]
+          },
+          {
+            "id": "ticket",
+            "at": 39.07,
+            "caption": "",
+            "lines": [
+              "We request that each guest show a ticket."
+            ]
+          },
+          {
+            "id": "ticketZh",
+            "at": 41.984,
+            "caption": "请每位来宾出示一张票。这句话也能加上刚才的助动词。两种写法里，出示这个动词都用原形。",
+            "lines": [
+              "We request that each guest *show* a ticket.",
+              "We request that each guest *should show* a ticket."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "按要求完成通知",
+            "review": 20.41,
+            "openAt": 31.444,
+            "at": 37.67,
+            "resume": 38.92
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.226,
+          9.1,
+          17.424,
+          20.41,
+          31.444,
+          39.07,
+          41.984
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/L08/chapter-3.mp3",
+        "seconds": 42.04,
+        "cues": [
+          {
+            "id": "change",
+            "at": 0.75,
+            "caption": "最后再听一句。刚才表示建议的那个词，换了主语，意思也可能变。",
+            "lines": [
+              "散场以后 · 一份记录"
+            ]
+          },
+          {
+            "id": "list",
+            "at": 7.554,
+            "caption": "",
+            "lines": [
+              "The empty seats suggest that sales are slow."
+            ]
+          },
+          {
+            "id": "listZh",
+            "at": 11.02,
+            "caption": "空座位说明，票可能卖得不太好。座位不会提建议。这里是迹象表明某种情况，就按一般的陈述来读。",
+            "lines": [
+              "The empty seats *suggest* that sales are slow."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 21.896,
+            "caption": "换一份会议纪要。只圈出经理建议大家做的事，从执行者开始。",
+            "lines": [
+              "The manager suggested that we open a second door."
+            ]
+          },
+          {
+            "id": "meeting",
+            "at": 28.97,
+            "caption": "",
+            "lines": [
+              "The manager suggested that we open a second door."
+            ]
+          },
+          {
+            "id": "end",
+            "at": 32.676,
+            "caption": "经理建议我们再开一道门。转达时要保留是谁的建议，也别替他加上一句，门已经打开了。",
+            "lines": [
+              "The manager suggested that *we open a second door*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "转达会议内容",
+            "review": 11.02,
+            "openAt": 21.896,
+            "at": 27.57,
+            "resume": 28.82
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.554,
+          11.02,
+          21.896,
+          28.97,
+          32.676
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentieth/L08/explain-1.mp3",
+        "seconds": 9.718,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.494
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/L08/explain-2.mp3",
+        "seconds": 11.542,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.638
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/L08/explain-3.mp3",
+        "seconds": 10.99,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.494
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/L08/explain-4.mp3",
+        "seconds": 11.062,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/L08/explain-5.mp3",
+        "seconds": 14.12,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.526
+          },
+          {
+            "at": 6.864
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:start": [
+        3.13
+      ],
+      "0:planZh": [
+        5.07
+      ],
+      "0:learn": [
+        4.03
+      ],
+      "1:beZh": [
+        4.89
+      ],
+      "1:ticketZh": [
+        4.98
+      ],
+      "2:listZh": [
+        4.86
+      ],
+      "2:end": [
+        2.48
+      ]
+    },
+    "captions": {
+      "0:start": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:planZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:learn": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:beZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:ticketZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:listZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:end": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "L07": {
+    "phases": [
+      "过去的条件，眼前的结果",
+      "长期存在的情况，过去的结果"
+    ],
+    "checks": {
+      "1": {
+        "kind": "span",
+        "prompt": "小林没有接受那份工作。读他的留言，圈出设想中描述眼下生活的整个分句。",
+        "sentence": "I would live in Rome now if I had taken that job.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@0-5",
+        "hint": "分别找接受工作和住在罗马。哪一件事发生在现在这个设想中？",
+        "gloss": "Rome 罗马 · take a job 接受工作"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentieth/L07/chapter-1.mp3",
+        "seconds": 68.082,
+        "cues": [
+          {
+            "id": "lead",
+            "at": 1.35,
+            "caption": "去年我没学开车。今天朋友急着去车站，我才发觉去年的决定，现在还在影响我。",
+            "lines": [
+              "去年 · 没学开车",
+              "今天 · 朋友要赶车"
+            ]
+          },
+          {
+            "id": "car",
+            "at": 9.978,
+            "caption": "",
+            "lines": [
+              "If I had learned to drive last year, I could take you now."
+            ]
+          },
+          {
+            "id": "carZh",
+            "at": 13.924,
+            "caption": "要是我去年学了开车，我现在就能送你了。为什么一句话里，会有两个不同的时间呢？",
+            "lines": [
+              "If I had learned to drive *last year*, I could take you *now*."
+            ]
+          },
+          {
+            "id": "look",
+            "at": 23.848,
+            "caption": "先问，如果能改，想改什么时候的事？是去年。这个没实现的条件用过去完成时。",
+            "lines": [
+              "If I *had learned* to drive last year, I could take you now."
+            ]
+          },
+          {
+            "id": "effect",
+            "at": 33.276,
+            "caption": "再问，什么时候能送朋友？是现在。所以结果里，用表示能够的情态动词，加上动词原形。",
+            "lines": [
+              "If I had learned to drive last year, I *could take* you now."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 44.494,
+            "caption": "小林没有接受那份工作。读他的留言，圈出设想中描述眼下生活的整个分句。",
+            "lines": [
+              "I would live in Rome now if I had taken that job."
+            ]
+          },
+          {
+            "id": "job",
+            "at": 52.672,
+            "caption": "",
+            "lines": [
+              "I would live in Rome now if I had taken that job."
+            ]
+          },
+          {
+            "id": "jobZh",
+            "at": 57.266,
+            "caption": "如果我当时接受了那份工作，现在就住在罗马了。这里结果写在前面，所以要先读到现在，再回头看过去。",
+            "lines": [
+              "*I would live in Rome now* if I had taken that job."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "给两件事定位",
+            "review": 33.276,
+            "openAt": 44.494,
+            "at": 51.272,
+            "resume": 52.522
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.978,
+          13.924,
+          23.848,
+          33.276,
+          44.494,
+          52.672,
+          57.266
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/L07/chapter-2.mp3",
+        "seconds": 39.69,
+        "cues": [
+          {
+            "id": "reverse",
+            "at": 0.75,
+            "caption": "时间也能反过来搭配。米娅一直怕高，昨天和我们一起经过一座塔，她没有上去。",
+            "lines": [
+              "一直怕高 · 昨天没上塔"
+            ]
+          },
+          {
+            "id": "tower",
+            "at": 9.234,
+            "caption": "",
+            "lines": [
+              "If Mia weren't afraid of heights, she would have climbed the tower yesterday."
+            ]
+          },
+          {
+            "id": "towerZh",
+            "at": 13.42,
+            "caption": "米娅要是不怕高，昨天就爬上那座塔了。怕高是一直存在的特点，假设她没有这个特点，用过去式。",
+            "lines": [
+              "If Mia *weren't afraid of heights*,",
+              "she would have climbed the tower yesterday."
+            ]
+          },
+          {
+            "id": "action",
+            "at": 22.908,
+            "caption": "再看爬塔。那是昨天已经错过的事。结果用两个助动词接过去分词，落在昨天。",
+            "lines": [
+              "If Mia weren't afraid of heights,",
+              "she *would have climbed* the tower yesterday."
+            ]
+          },
+          {
+            "id": "end",
+            "at": 32.324,
+            "caption": "两边可以各有各的时间。先把条件和结果分开问，再决定用什么形式。",
+            "lines": [
+              "条件 · 一直存在的特点",
+              "结果 · 昨天的一次行动"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          9.234,
+          13.42,
+          22.908,
+          32.324
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentieth/L07/explain-1.mp3",
+        "seconds": 10.582,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.398
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/L07/explain-2.mp3",
+        "seconds": 14.086,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.358
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/L07/explain-3.mp3",
+        "seconds": 12.502,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.214
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/L07/explain-4.mp3",
+        "seconds": 13.078,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.214
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:carZh": [
+        4.99
+      ],
+      "0:look": [
+        3.62
+      ],
+      "0:effect": [
+        4.49
+      ],
+      "0:jobZh": [
+        4.4
+      ],
+      "1:reverse": [
+        2.63
+      ],
+      "1:towerZh": [
+        3.53
+      ],
+      "1:action": [
+        4.04
+      ]
+    },
+    "captions": {
+      "0:carZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:look": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:effect": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:jobZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:reverse": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:towerZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:action": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "V06": {
+    "phases": [
+      "观察和猜测",
+      "明知不是真的比拟",
+      "比眼前的反应更早"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "我们知道这位球迷根本不认识教练。读完这句，哪条转述更准确？",
+        "sentence": "He talks as if he knew the coach well.",
+        "pieces": [
+          "他在回忆和教练见面",
+          "他说得好像跟教练很熟",
+          "他承认认识教练很多年"
+        ],
+        "answer": "他说得好像跟教练很熟",
+        "hint": "开口说话就在眼前，认识教练是已有事实，还是他说话给人的印象？",
+        "gloss": "know someone well 熟悉某人 · coach 教练"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentieth/V06/chapter-1.mp3",
+        "seconds": 29.496,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "你还没进屋，隔着门听到有人唱生日歌。你会怎么向身边的朋友描述？",
+            "lines": [
+              "门外 · 听见生日歌"
+            ]
+          },
+          {
+            "id": "party",
+            "at": 8.946,
+            "caption": "",
+            "lines": [
+              "It sounds as if they're having a party."
+            ]
+          },
+          {
+            "id": "partyZh",
+            "at": 11.932,
+            "caption": "听起来像是他们在开派对。前面说听起来怎样，后面接上你想到的解释。",
+            "lines": [
+              "It sounds *as if* they're having a party."
+            ]
+          },
+          {
+            "id": "fact",
+            "at": 20.458,
+            "caption": "现在进行时让我们想到屋里可能正在发生的事。门还没开，我们听到了歌，没亲眼看见派对。",
+            "lines": [
+              "It sounds as if *they're having a party*."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          8.946,
+          11.932,
+          20.458
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/V06/chapter-2.mp3",
+        "seconds": 51.754,
+        "cues": [
+          {
+            "id": "member",
+            "at": 0.75,
+            "caption": "门打开了。你第一次带弟弟来，可他熟门熟路，自己拉开抽屉去找杯子。",
+            "lines": [
+              "他是第一次来"
+            ]
+          },
+          {
+            "id": "home",
+            "at": 8.418,
+            "caption": "",
+            "lines": [
+              "He acts as if he owned the place."
+            ]
+          },
+          {
+            "id": "homeZh",
+            "at": 11.236,
+            "caption": "他那架势，简直像这里是他家。我们知道他并不拥有这套房子。这里的过去式，把比拟和现实拉开了距离。",
+            "lines": [
+              "He acts as if he *owned* the place."
+            ]
+          },
+          {
+            "id": "contrast",
+            "at": 23.052,
+            "caption": "所以，读到好像，问问自己，前面已经知道什么？动词形式能给提示，还要同事实对照。",
+            "lines": [
+              "门外听到歌声::派对仍有可能",
+              "明知房子不属于他::只是打个比方"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 33.38,
+            "caption": "我们知道这位球迷根本不认识教练。读完这句，哪条转述更准确？",
+            "lines": [
+              "He talks as if he knew the coach well."
+            ]
+          },
+          {
+            "id": "coach",
+            "at": 40.454,
+            "caption": "",
+            "lines": [
+              "He talks as if he knew the coach well."
+            ]
+          },
+          {
+            "id": "coachZh",
+            "at": 42.96,
+            "caption": "他说得好像很了解教练似的。熟悉教练只是听上去的印象，不能拿来证明两个人认识。",
+            "lines": [
+              "He talks *as if he knew the coach well*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "核对事实",
+            "review": 11.236,
+            "openAt": 33.38,
+            "at": 39.054,
+            "resume": 40.304
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.418,
+          11.236,
+          23.052,
+          33.38,
+          40.454,
+          42.96
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/V06/chapter-3.mp3",
+        "seconds": 28.416,
+        "cues": [
+          {
+            "id": "before",
+            "at": 0.75,
+            "caption": "朋友刚从楼上跑下来，脸色发白。听听接下来的两件事，哪件在前。",
+            "lines": [
+              "刚才 · 朋友跑下楼"
+            ]
+          },
+          {
+            "id": "ghost",
+            "at": 8.178,
+            "caption": "",
+            "lines": [
+              "She looked as if she had seen a ghost."
+            ]
+          },
+          {
+            "id": "ghostZh",
+            "at": 10.756,
+            "caption": "她那副神情，像是见了鬼。先想象她看到了什么，再看她当时的反应。",
+            "lines": [
+              "She looked as if she *had seen* a ghost."
+            ]
+          },
+          {
+            "id": "close",
+            "at": 18.552,
+            "caption": "这里的过去完成时，把想象中的经历放得更早。至于究竟看到了什么，这句话并没交代。",
+            "lines": [
+              "She looked as if she *had seen* a ghost.::先后能读出 · 事实仍待确认"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          8.178,
+          10.756,
+          18.552
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentieth/V06/explain-1.mp3",
+        "seconds": 10.894,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/V06/explain-2.mp3",
+        "seconds": 11.062,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/V06/explain-3.mp3",
+        "seconds": 13.15,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/V06/explain-4.mp3",
+        "seconds": 12.406,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:fact": [
+        4.17
+      ],
+      "1:homeZh": [
+        6.32
+      ],
+      "1:contrast": [
+        4.89
+      ],
+      "1:coachZh": [
+        2.77
+      ],
+      "2:close": [
+        4.39
+      ]
+    },
+    "captions": {
+      "0:fact": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:homeZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:contrast": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:coachZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:close": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "V07": {
+    "phases": [
+      "从过去出发看截止时间",
+      "没有实现的前提",
+      "用后文核实实际结果"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "轮到你来读。哪一句在回顾当时的预测，实际结果还要往后找？",
+        "sentence": "A  With more time, we would have finished by Friday.\nB  We expected we would have finished by Friday.",
+        "pieces": [
+          "A",
+          "B"
+        ],
+        "answer": "B",
+        "hint": "一条给出了不同的条件。另一条有个动词表示当时预计。",
+        "gloss": "finish 完成 · by Friday 到周五为止"
+      },
+      "2": {
+        "kind": "span",
+        "prompt": "哪一段证实她如期完成了？只圈动作和它的对象，不含主语。",
+        "sentence": "At eleven, she finished the report and went home.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@3-5",
+        "hint": "回家本身不能证明写完。找出直接说明完成了什么的几个词。",
+        "gloss": "at eleven 十一点 · report 报告 · go home 回家"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/twentieth/V07/chapter-1.mp3",
+        "seconds": 51.846,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "早上九点，编辑还在赶一份报告。站在那一刻，听她估计中午能做到哪一步。",
+            "lines": [
+              "上午九点 · 报告还没写完"
+            ]
+          },
+          {
+            "id": "noon",
+            "at": 9.354,
+            "caption": "",
+            "lines": [
+              "I'll have finished the report by noon."
+            ]
+          },
+          {
+            "id": "noonZh",
+            "at": 12.748,
+            "caption": "到中午我就写完报告了。她从九点往后看，预计到中午，这件事已经完成。",
+            "lines": [
+              "I'll have finished the report *by noon*."
+            ]
+          },
+          {
+            "id": "later",
+            "at": 20.204,
+            "caption": "下午，同事回忆她早上的判断。注意，时间的出发点还在早上。",
+            "lines": [
+              "下午 · 回看上午的估计"
+            ]
+          },
+          {
+            "id": "report",
+            "at": 27.392,
+            "caption": "",
+            "lines": [
+              "At nine, she thought she would have finished the report by noon."
+            ]
+          },
+          {
+            "id": "reportZh",
+            "at": 30.93,
+            "caption": "九点时，她认为自己到中午就写完报告了。从过去转述当时的预期，表示将来的助动词也跟着往回退了一步。",
+            "lines": [
+              "At nine, she thought she *would have finished* the report by noon."
+            ]
+          },
+          {
+            "id": "unknown",
+            "at": 42.318,
+            "caption": "这份报告到底写完没有，这句话没有回答。想知道预测准不准，还得看后来。",
+            "lines": [
+              "*At nine, she thought* she would have finished the report by noon."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          9.354,
+          12.748,
+          20.204,
+          27.392,
+          30.93,
+          42.318
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/V07/chapter-2.mp3",
+        "seconds": 50.904,
+        "cues": [
+          {
+            "id": "new",
+            "at": 0.75,
+            "caption": "现在换一段经过。早上停电，编辑直到下午还没写完。同事这样替她解释。",
+            "lines": [
+              "停电 · 下午还没写完"
+            ]
+          },
+          {
+            "id": "outage",
+            "at": 9.306,
+            "caption": "",
+            "lines": [
+              "Without the power cut, she would have finished the report by noon."
+            ]
+          },
+          {
+            "id": "outageZh",
+            "at": 13.492,
+            "caption": "要不是停电，她中午前就写完了。这回把停电拿掉，才有那个结果。",
+            "lines": [
+              "*Without the power cut*, she would have finished the report by noon."
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 20.948,
+            "caption": "两句后半段一模一样。从她当时的想法出发，是在往后看。换成要不是停电，就是另作假设。",
+            "lines": [
+              "*At nine, she thought* she would have finished the report by noon.",
+              "*Without the power cut*, she would have finished the report by noon."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 31.314,
+            "caption": "轮到你来读。哪一句在回顾当时的预测，实际结果还要往后找？",
+            "lines": [
+              "A  With more time, we would have finished by Friday.",
+              "B  We expected we would have finished by Friday."
+            ]
+          },
+          {
+            "id": "expect",
+            "at": 38.052,
+            "caption": "",
+            "lines": [
+              "We expected we would have finished by Friday."
+            ]
+          },
+          {
+            "id": "expectZh",
+            "at": 41.206,
+            "caption": "我们本来预计，到周五就能做完。这是在回顾当时的判断。有没有按期完成，单看这一句还不知道。",
+            "lines": [
+              "We *expected* we would have finished by Friday."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "在前文找证据",
+            "review": 20.948,
+            "openAt": 31.314,
+            "at": 36.652,
+            "resume": 37.902
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          9.306,
+          13.492,
+          20.948,
+          31.314,
+          38.052,
+          41.206
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/V07/chapter-3.mp3",
+        "seconds": 32.598,
+        "cues": [
+          {
+            "id": "next",
+            "at": 0.75,
+            "caption": "先收起停电的例子，回到最初的记录。编辑预计中午前能写完。我们刚找到记录的下半段。",
+            "lines": [
+              "上午九点 · 预计中午前写完"
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 9.378,
+            "caption": "哪一段证实她如期完成了？只圈动作和它的对象，不含主语。",
+            "lines": [
+              "At eleven, she finished the report and went home."
+            ]
+          },
+          {
+            "id": "proof",
+            "at": 16.596,
+            "caption": "",
+            "lines": [
+              "At eleven, she finished the report and went home."
+            ]
+          },
+          {
+            "id": "end",
+            "at": 20.47,
+            "caption": "十一点，她写完报告就回家了。这才是完成的记录。先分清预计和假设，再找实际经过，就不会把三件事混在一起。",
+            "lines": [
+              "At eleven, she *finished* the report and went home."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "核对后续证据",
+            "review": 0.75,
+            "openAt": 9.378,
+            "at": 15.196,
+            "resume": 16.446
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          9.378,
+          16.596,
+          20.47
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/twentieth/V07/explain-1.mp3",
+        "seconds": 11.374,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.286
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/V07/explain-2.mp3",
+        "seconds": 10.414,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.566
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/V07/explain-3.mp3",
+        "seconds": 11.71,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/twentieth/V07/explain-4.mp3",
+        "seconds": 12.608,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          },
+          {
+            "at": 5.04
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:reportZh": [
+        3.84
+      ],
+      "1:compare": [
+        5.76
+      ],
+      "1:expectZh": [
+        5
+      ],
+      "2:next": [
+        3.35
+      ],
+      "2:end": [
+        4.88
+      ]
+    },
+    "captions": {
+      "0:reportZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:compare": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:expectZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:next": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:end": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  }
+}

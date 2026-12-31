@@ -14,11 +14,12 @@ export type LessonControls={
   answered:CheckpointId[];remember:(step:CheckpointId)=>void;
 };
 type Props=LessonControls & {
+  section:{index:number;title:string};
   track:Track;initial?:number;cover?:boolean;overview?:string;goal?:string;autoNext?:boolean;nextLabel:string;
-  board:(time:number)=>ReactNode;
-  question:(step:CheckpointId,done:(resumeAt?:number)=>void,replay:()=>void,finishPrompt:()=>void)=>ReactNode;
+  board:(time:number,playing:boolean,pause:()=>void)=>ReactNode;
+  question:(step:CheckpointId,done:(resumeAt?:number)=>void,replay:(from?:number)=>void,finishPrompt:()=>void)=>ReactNode;
 };
-function QuestionSlot({render,step,done,replay,finishPrompt}:{render:Props["question"];step:CheckpointId;done:(at?:number)=>void;replay:()=>void;finishPrompt:()=>void}){
+function QuestionSlot({render,step,done,replay,finishPrompt}:{render:Props["question"];step:CheckpointId;done:(at?:number)=>void;replay:(from?:number)=>void;finishPrompt:()=>void}){
   return <>{render(step,done,replay,finishPrompt)}</>;
 }
 const clock=(n:number)=>Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2,"0");
@@ -78,7 +79,7 @@ export function useQuietControls(started:boolean,playing:boolean,toggle:()=>void
 
 // Each chapter has one recording. Seeking only moves the playhead.
 // Only natural playback and explicit checkpoint buttons open an interaction.
-export default function ClauseGuided({track,initial=0,cover=false,overview,goal,autoNext=false,nextLabel,board,question,
+export default function ClauseGuided({section,track,initial=0,cover=false,overview,goal,autoNext=false,nextLabel,board,question,
   muted,mute,busy,next,answered,remember}:Props){
   const {file,seconds,beats,checkpoints}=track;
   const player=useRecording(file);
@@ -87,6 +88,7 @@ export default function ClauseGuided({track,initial=0,cover=false,overview,goal,
   const [time,update]=useState(initial);
   const [stop,ask]=useState<Stop|null>(null);
   const [review,setReview]=useState<Stop|null>(null);
+  const beforeReview=review&&checkpoints[checkpoints.indexOf(review)-1];
   const [ended,finish]=useState(false);
   const position=useRef(initial);
   const autoResume=useRef(true);
@@ -99,10 +101,10 @@ export default function ClauseGuided({track,initial=0,cover=false,overview,goal,
   });
   useEffect(()=>{begin();},[]);
 
-  function go(at:number,play=player.active){
+  function go(at:number,play=player.active,returnTo:Stop|null=null){
     const target=Math.max(0,Math.min(seconds,Math.round(at*1000)/1000));
     ask(null);
-    setReview(null);
+    setReview(returnTo);
     finish(target>=seconds);
     move(target);
     if(target>=seconds||!play)player.pause();
@@ -122,14 +124,28 @@ export default function ClauseGuided({track,initial=0,cover=false,overview,goal,
     setReview(null);
     ask(item);
   }
+  // During a review, return to the requested blank even if it was previously solved.
+  // Normal playback only pauses on new questions. Scrubbing cancels a review.
+  function shouldAsk(item:Stop){
+    return review?item.step===review.step:!answered.includes(item.step);
+  }
   function onTime(audio:HTMLAudioElement){
     if(ended||audio.error||audio.seeking||audio.ended)return;
     // Browsers round media seeks. Match the millisecond precision of the cue sheet.
     const at=Math.round(audio.currentTime*1000)/1000;
     // The same question stays mounted while its instructions play and after the pause.
     if(!audio.paused){
-      const hit=stop??checkpoints.find(c=>at>=c.openAt&&(position.current<c.at||at<c.at)&&
-        (!answered.includes(c.step)||review===c));
+      // Replaying the second half of a linked question needs the example,
+      // then its own prompt. Jump during the quiet tail before the first prompt.
+      if(!stop&&review&&beforeReview?.continues&&at>=beforeReview.openAt-.32&&at<review.openAt){
+        autoResume.current=true;
+        setReview(null);
+        ask(review);
+        move(review.openAt);
+        player.play(review.openAt);
+        return;
+      }
+      const hit=stop??checkpoints.find(c=>at>=c.openAt&&(position.current<c.at||at<c.at)&&shouldAsk(c));
       if(hit){
         if(!stop){
           autoResume.current=true;
@@ -160,10 +176,9 @@ export default function ClauseGuided({track,initial=0,cover=false,overview,goal,
     }
     go(at??stop.resume,play);
   }
-  function replay(){
+  function replay(from?:number){
     if(!stop)return;
-    go(stop.review,true);
-    setReview(stop);
+    go(from??stop.review,true,stop);
   }
   function toggle(){
     if(stop)return;
@@ -177,9 +192,10 @@ export default function ClauseGuided({track,initial=0,cover=false,overview,goal,
   const label=ended?"重播":failed?"重试音频":player.active?"暂停":"继续播放";
   function step(forward:boolean){
     const at=forward?beats.find(t=>t>time+.05)??seconds:beats.filter(t=>t<time-.35).at(-1)??0;
-    const hit=checkpoints.find(c=>time<c.at&&at>=c.openAt&&!answered.includes(c.step));
-    if(forward&&hit)check(hit,player.active);
-    else go(at);
+    const hit=checkpoints.find(c=>time<c.at&&at>=c.openAt&&shouldAsk(c));
+    if(forward&&review&&beforeReview?.continues&&at>=beforeReview.openAt)check(review,player.active);
+    else if(forward&&hit)check(hit,player.active);
+    else go(at,player.active,review);
   }
   return <div className={s.opening} data-started={started}>
     <audio {...player.events} muted={muted} preload="metadata" onTimeUpdate={e=>onTime(e.currentTarget)}
@@ -188,8 +204,12 @@ export default function ClauseGuided({track,initial=0,cover=false,overview,goal,
         move(seconds);finish(true);
         if(autoNext&&!busy)next();
       }}/>
+    {/* Keep one heading mounted while the example switches to a question and back. */}
+    <h2 className={s.sectionTitle}>
+      <span aria-hidden="true">{String(section.index+1).padStart(2,"0")}</span>{section.title}
+    </h2>
     {stop?<QuestionSlot key={stop.step} render={question} step={stop.step} done={done} replay={replay}
-      finishPrompt={()=>player.finishPrompt(()=>hold(stop))}/>:board(time)}
+      finishPrompt={()=>player.finishPrompt(()=>hold(stop))}/>:board(time,player.active,player.pause)}
     {!started?<div className={s.start}>
       <p className={s.goal}>{goal??"学会找出从句修饰的名词，读懂长句的主干。"}</p>
       <button className="btn btn-accent" onClick={()=>{start(true);go(0,true);}}><Play size={17} fill="currentColor"/>开始上课</button>
@@ -209,7 +229,9 @@ export default function ClauseGuided({track,initial=0,cover=false,overview,goal,
           {checkpoints.map(item=><button key={item.step} className={s.node}
             style={{left:trackPosition(item.at/seconds)}} aria-label={"互动 · "+item.label}
             data-done={answered.includes(item.step)} aria-current={stop===item?"step":undefined}
-            onClick={()=>check(item,stop?autoResume.current:player.active)}><span>{clock(item.at)} · {item.label}</span></button>)}
+            onClick={()=>check(item,stop?autoResume.current:player.active)}>
+              <span style={{transform:`translateX(${-100*item.at/seconds}%)`}}>{clock(item.at)} · {item.label}</span>
+            </button>)}
         </div>
         <span>{clock(seconds)}</span>
       </div>

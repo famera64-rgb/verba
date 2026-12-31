@@ -1,0 +1,22 @@
+.route,.desk,.times {display:flex;justify-content:center;align-items:center;gap:1.1em;color:var(--muted)}
+.route>div {display:grid;justify-items:center;position:relative;width:120px}
+.route svg,.icon,.desk svg {color:var(--green)}
+.route i,.route>div::before {content:"";position:absolute;top:100%;margin-top:4px;height:2px;border-radius:1em}
+.route>div::before {background:var(--rule);width:100%}
+.route i {background:var(--green);left:50%;width:50%;transform-origin:left}
+.desk {gap:.6em;font-weight:550;padding-bottom:.3em}
+.desk>span {display:flex;align-items:center;justify-content:center;gap:.25em;min-width:6em;margin-left:.3em;padding:.25em .6em;border:1px solid var(--rule);border-radius:.5em}
+.desk>span[data-filled=true] {border-color:transparent;background:var(--accent-soft);color:var(--green)}
+.times {font:550 1.25em/1.3 var(--font-reading);font-variant-numeric:tabular-nums}
+.times span {position:relative;display:inline-block}
+.times span::after {content:"";position:absolute;inset:50% -.15em auto;height:2px;background:var(--muted);transform:scaleX(0) rotate(-8deg);transform-origin:left}
+.times[data-decision=neither] span::after {transform:scaleX(1) rotate(-8deg)}
+.times[data-decision=either] span {color:var(--green)}
+.match {color:var(--muted);min-height:2.1em;font-weight:550}
+.match span {display:inline-block}
+.match span[lang=en] {font:1.42em/1.4 var(--font-reading)}
+@media(prefers-reduced-motion:no-preference){
+  .desk,.match>span {animation:arrive .38s var(--fade) both}
+  .desk>span,.times span,.times span::after {transition:color .3s,transform .42s var(--fade),background-color .35s,border-color .35s}
+  @keyframes arrive {from{opacity:0;transform:translateY(4px)}}
+}

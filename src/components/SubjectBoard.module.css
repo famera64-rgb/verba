@@ -1,21 +1,37 @@
 .sheet {min-width:0;text-align:center;display:grid;gap:clamp(14px,2.5vh,26px);padding:16px 0}
-.tag,.legend {display:flex;align-items:center;justify-content:center;gap:14px;font:550 15px/1.6 var(--font-ui);color:var(--green)}
-.tag::before,.tag::after {content:"";height:1px;width:24px;background:#9fc3ae}
 .sheet p {font:clamp(23px,2.55vw,36px)/1.65 var(--font-reading);text-wrap:balance}
 .sheet p[lang=zh] {font:500 clamp(17px,1.7vw,23px)/1.6 var(--font-ui)}
 .sheet b {font-weight:650;color:var(--green)}
 .speaker {display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);font:500 clamp(14px,1.3vw,17px)/1.55 var(--font-ui)}
 .speaker strong {font-weight:650;color:var(--green)}
 .range {background:var(--accent-soft);box-shadow:0 2px 0 #83b599;border-radius:.14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.focus {text-decoration:underline solid #b77e37 .075em;text-underline-offset:.14em;text-decoration-skip-ink:none}
-.fold {display:none}
 .sheet[data-final=true] p {font-size:clamp(20px,2.1vw,30px)}
 .reviewNote {display:block;font:500 clamp(14px,1.1vw,17px)/1.5 var(--font-ui);color:var(--muted);text-wrap:balance}
-.legend {color:var(--muted);gap:22px;font-size:14px}
-.legend span {padding:1px 7px}
+.subject {--row:clamp(38px,4.21vw,59.4px);grid-auto-rows:minmax(var(--row),auto);align-items:center}
+.structure {
+  --rule-ink:var(--green);
+  padding-bottom:.18em;
+  background:linear-gradient(var(--rule-ink),var(--rule-ink)) left bottom / 100% 2px no-repeat;
+  box-decoration-break:slice;-webkit-box-decoration-break:slice;
+}
+.structure[data-quiet=true] {--rule-ink:#a3b9af}
+.focus {color:var(--green);text-shadow:0 0 .02em currentColor}
+.detail {opacity:1}
+.subject[data-dim=true] .detail {opacity:.19}
+.subject:is([data-cue=operate],[data-cue=endpoint]) .focus {
+  text-decoration:underline .07em;text-underline-offset:.18em;text-decoration-skip-ink:none
+}
+.subject[data-cue=select] .structure {background:url("/brand/word-brush.svg") center / 100% 85% no-repeat;padding:0}
+.legend {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 22px;color:var(--muted);font:500 clamp(15px,1.3vw,18px)/1.6 var(--font-ui)}
 @media(prefers-reduced-motion:no-preference){
   .sheet p {animation:appear .3s ease-out both}
-  .fold {display:inline-block;vertical-align:bottom;overflow:hidden;white-space:pre;animation:fold 1.4s ease-in-out both}
+  .legend span {animation:appear .32s ease-out both}
+  .focus {animation:emphasize .32s ease-out both}
+  .subject span {transition:opacity .55s ease,color .28s ease}
+  .structure {animation:draw .55s ease-out both}
+  .subject[data-cue=select] .structure {animation:brush .55s ease-out both}
   @keyframes appear {from{opacity:0}}
-  @keyframes fold {from{max-width:7em;opacity:.65} 40%{opacity:0} to{max-width:0;opacity:0}}
+  @keyframes emphasize {from{color:var(--ink-primary);text-shadow:none}}
+  @keyframes draw {from{background-size:0 2px}}
+  @keyframes brush {from{background-size:0 85%;background-position:left center}to{background-position:left center}}
 }

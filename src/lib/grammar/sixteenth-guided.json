@@ -1,0 +1,4201 @@
+{
+  "J01": {
+    "phases": [
+      "先说的动作和先发生的动作",
+      "从句换位置，先后关系不变",
+      "发生在期间和一直持续到"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "要核对交还钥匙的过程。哪一条时间线排对了？",
+        "sentence": "Jo returned the key after the film ended.",
+        "pieces": [
+          "还钥匙 → 电影结束",
+          "电影结束 → 还钥匙",
+          "两件事同时"
+        ],
+        "answer": "电影结束 → 还钥匙",
+        "hint": "把电影结束放在时间轴中间。还钥匙在它之前还是之后？",
+        "gloss": "return 归还 · end 结束"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "志愿者先锁门再离开。下面两条记录，哪条保留了顺序？",
+        "sentence": "A  Before she left, she locked the door.\nB  After she left, she locked the door.",
+        "pieces": [
+          "A",
+          "B"
+        ],
+        "answer": "A",
+        "hint": "以她离开为参照。锁门这个动作必须落在左边。",
+        "gloss": "lock 锁 · leave 离开"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/sixteenth/J01/chapter-1.mp3",
+        "seconds": 54.172,
+        "cues": [
+          {
+            "id": "open",
+            "at": 1.35,
+            "caption": "电影夜结束，我们来核对离场和还钥匙的时间。听听同事的留言。",
+            "lines": [
+              "电影夜 · 还钥匙"
+            ]
+          },
+          {
+            "id": "line",
+            "at": 9.354,
+            "caption": "",
+            "lines": [
+              "I left before Jo arrived."
+            ]
+          },
+          {
+            "id": "zh",
+            "at": 11.932,
+            "caption": "乔来之前，我就走了。以乔到达为参照，离开发生得更早。",
+            "lines": [
+              "I left *before* Jo arrived."
+            ]
+          },
+          {
+            "id": "flip",
+            "at": 18.906,
+            "caption": "只换中间这个词。听听看，谁先到，谁后走。",
+            "lines": [
+              "I left *after* Jo arrived."
+            ]
+          },
+          {
+            "id": "after",
+            "at": 24.462,
+            "caption": "",
+            "lines": [
+              "I left after Jo arrived."
+            ]
+          },
+          {
+            "id": "later",
+            "at": 27.136,
+            "caption": "这次是乔到了之后我才走。说话还是先说我离开，可时间轴上的离开已经到了右边。",
+            "lines": [
+              "I left *after* Jo arrived."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 35.744,
+            "caption": "要核对交还钥匙的过程。哪一条时间线排对了？",
+            "lines": [
+              "Jo returned the key after the film ended."
+            ]
+          },
+          {
+            "id": "key",
+            "at": 42.098,
+            "caption": "",
+            "lines": [
+              "Jo returned the key after the film ended."
+            ]
+          },
+          {
+            "id": "keyZh",
+            "at": 45.324,
+            "caption": "电影结束后，乔归还了钥匙。虽然先听到归还，排时间却要把电影结束放在前面。",
+            "lines": [
+              "Jo returned the key *after the film ended*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "复原时间",
+            "review": 27.136,
+            "openAt": 35.744,
+            "at": 40.698,
+            "resume": 41.948
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.354,
+          11.932,
+          18.906,
+          24.462,
+          27.136,
+          35.744,
+          42.098,
+          45.324
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J01/chapter-2.mp3",
+        "seconds": 38.518,
+        "cues": [
+          {
+            "id": "start",
+            "at": 0.75,
+            "caption": "",
+            "lines": [
+              "After the film ended, Jo returned the key."
+            ]
+          },
+          {
+            "id": "again",
+            "at": 4.864,
+            "caption": "这次把时间从句移到句首，后面加个逗号。电影依然先结束，钥匙依然是后来还的。",
+            "lines": [
+              "*After the film ended*, Jo returned the key."
+            ]
+          },
+          {
+            "id": "match",
+            "at": 13.73,
+            "caption": "如果从还钥匙这个动作倒回去看，电影是在还钥匙之前结束的。",
+            "lines": [
+              "The film ended *before* Jo returned the key."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 20.598,
+            "caption": "志愿者先锁门再离开。下面两条记录，哪条保留了顺序？",
+            "lines": [
+              "A  Before she left, she locked the door.",
+              "B  After she left, she locked the door."
+            ]
+          },
+          {
+            "id": "lock",
+            "at": 28.152,
+            "caption": "",
+            "lines": [
+              "Before she left, she locked the door."
+            ]
+          },
+          {
+            "id": "lockZh",
+            "at": 30.97,
+            "caption": "她离开前锁了门。先读完整个时间从句，再把主句动作摆到合适的位置。",
+            "lines": [
+              "*Before she left*, she locked the door."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "改写记录",
+            "review": 4.864,
+            "openAt": 20.598,
+            "at": 26.752,
+            "resume": 28.002
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          4.864,
+          13.73,
+          20.598,
+          28.152,
+          30.97
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J01/chapter-3.mp3",
+        "seconds": 34.052,
+        "cues": [
+          {
+            "id": "new",
+            "at": 0.75,
+            "caption": "换个镜头。放映已经开始，门口来了人。",
+            "lines": [
+              "放映厅 · 一段时间"
+            ]
+          },
+          {
+            "id": "during",
+            "at": 6.186,
+            "caption": "",
+            "lines": [
+              "Jo arrived while we were watching the film."
+            ]
+          },
+          {
+            "id": "duringZh",
+            "at": 9.412,
+            "caption": "我们在看电影时，乔来了。看电影是一段时间，到达落在这段时间里面。这里不要求同时开始或结束。",
+            "lines": [
+              "Jo arrived *while* we were watching the film."
+            ]
+          },
+          {
+            "id": "until",
+            "at": 19.796,
+            "caption": "",
+            "lines": [
+              "Jo stayed until the film ended."
+            ]
+          },
+          {
+            "id": "untilZh",
+            "at": 22.854,
+            "caption": "乔一直待到电影结束。这个词给持续的动作划出一个时间边界。要看动作落在期间，还是一直延续到那里。",
+            "lines": [
+              "Jo stayed *until* the film ended."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          6.186,
+          9.412,
+          19.796,
+          22.854
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/sixteenth/J01/explain-1.mp3",
+        "seconds": 7.87,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J01/explain-2.mp3",
+        "seconds": 6.794,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.586
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J01/explain-3.mp3",
+        "seconds": 9.382,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J01/explain-4.mp3",
+        "seconds": 9.454,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J01/explain-5.mp3",
+        "seconds": 8.902,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:later": [
+        2.62
+      ],
+      "0:keyZh": [
+        2.81
+      ],
+      "1:again": [
+        4.1
+      ],
+      "2:duringZh": [
+        6.33
+      ],
+      "2:untilZh": [
+        5.94
+      ]
+    },
+    "captions": {
+      "0:later": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:keyZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:again": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:duringZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:untilZh": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "J02": {
+    "phases": [
+      "行动发生的原因",
+      "判断所依据的线索",
+      "用上下文核实解释对象"
+    ],
+    "checks": {
+      "1": {
+        "kind": "span",
+        "prompt": "值班员在写日志。请选出使他打开窗户的整个原因从句。",
+        "sentence": "He opened the window because the room was hot.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@4-8",
+        "hint": "动作是开窗。圈出回答为什么开窗的部分，连同引出它的词。",
+        "gloss": "open 打开 · hot 热"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "门卫没有进办公室，抬头看见灯亮着。这句话里的理由在解释什么？",
+        "sentence": "I think Ben is still at work because his light is on.",
+        "pieces": [
+          "本加班的原因",
+          "门卫作出判断的依据",
+          "开灯的目的"
+        ],
+        "answer": "门卫作出判断的依据",
+        "hint": "注意门卫能亲眼看到什么，又有哪些情况只是他的推测。",
+        "gloss": "still 仍然 · light 灯 · on 亮着"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/sixteenth/J02/chapter-1.mp3",
+        "seconds": 60.21,
+        "cues": [
+          {
+            "id": "open",
+            "at": 1.35,
+            "caption": "散场后，同事问起乔怎么提前走了。你刚好和她聊过，知道她的理由。",
+            "lines": [
+              "放映厅 · 乔提前走了"
+            ]
+          },
+          {
+            "id": "left",
+            "at": 8.634,
+            "caption": "",
+            "lines": [
+              "Jo left early because she felt ill."
+            ]
+          },
+          {
+            "id": "leftZh",
+            "at": 12.1,
+            "caption": "乔提前离开，因为她身体不舒服。先抓住她做了什么，再问这个动作为什么发生。",
+            "lines": [
+              "Jo *left early* because she felt ill."
+            ]
+          },
+          {
+            "id": "why",
+            "at": 21.038,
+            "caption": "后面那个小句给出了原因。她身体不舒服，这才提前走。",
+            "lines": [
+              "Jo left early *because she felt ill*."
+            ]
+          },
+          {
+            "id": "front",
+            "at": 27.724,
+            "caption": "",
+            "lines": [
+              "Because she felt ill, Jo left early."
+            ]
+          },
+          {
+            "id": "frontZh",
+            "at": 31.358,
+            "caption": "把身体不舒服放到前面，原因还是原因。我们已经知道乔走了，现在解释的是她的行动。",
+            "lines": [
+              "*Because she felt ill*, Jo left early."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 41.642,
+            "caption": "值班员在写日志。请选出使他打开窗户的整个原因从句。",
+            "lines": [
+              "He opened the window because the room was hot."
+            ]
+          },
+          {
+            "id": "temp",
+            "at": 48.308,
+            "caption": "",
+            "lines": [
+              "He opened the window because the room was hot."
+            ]
+          },
+          {
+            "id": "tempZh",
+            "at": 51.702,
+            "caption": "房间里很热，他就把窗户打开了。房间热这件事能解释他为什么这么做。",
+            "lines": [
+              "He opened the window *because the room was hot*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "行动原因",
+            "review": 21.038,
+            "openAt": 41.642,
+            "at": 46.908,
+            "resume": 48.158
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.634,
+          12.1,
+          21.038,
+          27.724,
+          31.358,
+          41.642,
+          48.308,
+          51.702
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J02/chapter-2.mp3",
+        "seconds": 56.098,
+        "cues": [
+          {
+            "id": "second",
+            "at": 0.75,
+            "caption": "现在换一位同事。她没见到乔出门，只发现乔平常放在门边的伞不见了。",
+            "lines": [
+              "门边 · 伞不在了"
+            ]
+          },
+          {
+            "id": "think",
+            "at": 8.898,
+            "caption": "",
+            "lines": [
+              "I think Jo has left because her umbrella is gone."
+            ]
+          },
+          {
+            "id": "clue",
+            "at": 12.604,
+            "caption": "我觉得乔已经走了，因为她的伞不见了。伞不在，是同事看到的线索。",
+            "lines": [
+              "I think Jo has left *because her umbrella is gone*."
+            ]
+          },
+          {
+            "id": "evidence",
+            "at": 20.36,
+            "caption": "把线索连回我觉得。她凭这个猜乔走了，可没人说乔是为了找伞才离开的。",
+            "lines": [
+              "*I think* Jo has left because her umbrella is gone."
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 28.514,
+            "caption": "两句都能用因为来翻译。一句回答她为什么走，另一句回答你凭什么这样想。",
+            "lines": [
+              "为什么走？",
+              "凭什么这样想？"
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 36.642,
+            "caption": "门卫没有进办公室，抬头看见灯亮着。这句话里的理由在解释什么？",
+            "lines": [
+              "I think Ben is still at work because his light is on."
+            ]
+          },
+          {
+            "id": "lit",
+            "at": 44.268,
+            "caption": "",
+            "lines": [
+              "I think Ben is still at work because his light is on."
+            ]
+          },
+          {
+            "id": "litZh",
+            "at": 47.902,
+            "caption": "我觉得本还在工作，因为他的灯亮着。灯光支持判断，但有人忘记关灯也说得通。",
+            "lines": [
+              "*I think* Ben is still at work because his light is on."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "找证据",
+            "review": 20.36,
+            "openAt": 36.642,
+            "at": 42.868,
+            "resume": 44.118
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.898,
+          12.604,
+          20.36,
+          28.514,
+          36.642,
+          44.268,
+          47.902
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J02/chapter-3.mp3",
+        "seconds": 22.698,
+        "cues": [
+          {
+            "id": "dialog",
+            "at": 0.75,
+            "caption": "有时只拿一句话，很难排除另一种解释。把前面的问题补回来就清楚了。",
+            "lines": [
+              "同事说，车还在楼下。"
+            ]
+          },
+          {
+            "id": "know",
+            "at": 8.586,
+            "caption": "",
+            "lines": [
+              "How do you know Mia is here?"
+            ]
+          },
+          {
+            "id": "reply",
+            "at": 11.02,
+            "caption": "",
+            "lines": [
+              "How do you know Mia is here?",
+              "Because her car is outside."
+            ]
+          },
+          {
+            "id": "replyZh",
+            "at": 13.454,
+            "caption": "你怎么知道米娅在这儿？因为她的车在外面。上句问的是怎么知道，下面给的就是依据。",
+            "lines": [
+              "*How do you know* Mia is here?",
+              "*Because* her car is outside."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          8.586,
+          11.02,
+          13.454
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/sixteenth/J02/explain-1.mp3",
+        "seconds": 10.342,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J02/explain-2.mp3",
+        "seconds": 10.414,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.878
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J02/explain-3.mp3",
+        "seconds": 10.342,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.214
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J02/explain-4.mp3",
+        "seconds": 13.078,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.694
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J02/explain-5.mp3",
+        "seconds": 8.734,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:leftZh": [
+        3.58
+      ],
+      "0:frontZh": [
+        4.15
+      ],
+      "1:litZh": [
+        3.19
+      ],
+      "2:replyZh": [
+        4.04
+      ]
+    },
+    "captions": {
+      "0:leftZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:frontZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:litZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:replyZh": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "J03": {
+    "phases": [
+      "先找安排，再找触发条件",
+      "除非引出的例外",
+      "主句里的否定要保留"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "你们和对手的队服都是蓝色。根据通知，哪一项准确？",
+        "sentence": "Wear a white shirt if both teams wear blue.",
+        "pieces": [
+          "改到室内比赛",
+          "换白上衣",
+          "今天必须取消比赛"
+        ],
+        "answer": "换白上衣",
+        "hint": "两队原来的颜色都是蓝色。请找出条件成立时的具体要求。",
+        "gloss": "both 两个都 · wear 穿 · shirt 衬衫"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "周六场馆发来通知。今天没有停电，几点开始？",
+        "sentence": "The game starts at ten unless there is a power cut.",
+        "pieces": [
+          "推迟到十一点",
+          "不能判断",
+          "十点"
+        ],
+        "answer": "十点",
+        "hint": "停电才是例外。今天发生这件事了吗？",
+        "gloss": "power cut 停电 · game 比赛"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/sixteenth/J03/chapter-1.mp3",
+        "seconds": 63.674,
+        "cues": [
+          {
+            "id": "open",
+            "at": 1.35,
+            "caption": "周末有一场比赛。天气预报说可能下雨，大家最关心的就是到哪里集合。",
+            "lines": [
+              "周末比赛 · 场地安排"
+            ]
+          },
+          {
+            "id": "rain",
+            "at": 10.146,
+            "caption": "",
+            "lines": [
+              "If it rains, we'll play indoors."
+            ]
+          },
+          {
+            "id": "rainZh",
+            "at": 13.132,
+            "caption": "如果下雨，我们就去室内打。通知给出一项安排，去室内打。它对应的条件是下雨。",
+            "lines": [
+              "If it rains, *we'll play indoors*."
+            ]
+          },
+          {
+            "id": "cond",
+            "at": 22.36,
+            "caption": "从下雨往后读，就能找出相应的安排。这句话本身没有预报一定会下雨。",
+            "lines": [
+              "*If it rains*, we'll play indoors."
+            ]
+          },
+          {
+            "id": "later",
+            "at": 31.044,
+            "caption": "",
+            "lines": [
+              "We'll play indoors if it rains."
+            ]
+          },
+          {
+            "id": "laterZh",
+            "at": 33.79,
+            "caption": "还是下雨就去室内。条件挪到后面，判断的方向没有变。读通知，先把符合条件的那一行找出来。",
+            "lines": [
+              "We'll play indoors *if it rains*."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 44.428,
+            "caption": "你们和对手的队服都是蓝色。根据通知，哪一项准确？",
+            "lines": [
+              "Wear a white shirt if both teams wear blue."
+            ]
+          },
+          {
+            "id": "shirt",
+            "at": 50.854,
+            "caption": "",
+            "lines": [
+              "Wear a white shirt if both teams wear blue."
+            ]
+          },
+          {
+            "id": "shirtZh",
+            "at": 54.32,
+            "caption": "如果两队都穿蓝色，就换上白色上衣。比赛地点没提到，颜色的条件也只说了两队穿蓝色。",
+            "lines": [
+              "*Wear a white shirt* if both teams wear blue."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "读通知",
+            "review": 22.36,
+            "openAt": 44.428,
+            "at": 49.454,
+            "resume": 50.704
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          10.146,
+          13.132,
+          22.36,
+          31.044,
+          33.79,
+          44.428,
+          50.854,
+          54.32
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J03/chapter-2.mp3",
+        "seconds": 58.914,
+        "cues": [
+          {
+            "id": "normally",
+            "at": 0.75,
+            "caption": "再来听场地管理员的另一条通知。先听通常怎么安排，再听例外。",
+            "lines": [
+              "室外球场 · 默认安排"
+            ]
+          },
+          {
+            "id": "outside",
+            "at": 7.074,
+            "caption": "",
+            "lines": [
+              "We'll play outside unless it rains."
+            ]
+          },
+          {
+            "id": "outZh",
+            "at": 10.06,
+            "caption": "除非下雨，我们就在室外打。只要没下雨，就按原来的安排在室外打。",
+            "lines": [
+              "We'll play outside *unless it rains*."
+            ]
+          },
+          {
+            "id": "negative",
+            "at": 18.138,
+            "caption": "",
+            "lines": [
+              "We'll play outside if it doesn't rain."
+            ]
+          },
+          {
+            "id": "negZh",
+            "at": 21.178,
+            "caption": "如果不下雨，我们就在室外打。比较两句。前面说除非下雨，后面说如果不下雨，适用的天气一样。",
+            "lines": [
+              "We'll play outside *unless it rains*.",
+              "We'll play outside *if it doesn't rain*."
+            ]
+          },
+          {
+            "id": "edge",
+            "at": 32.042,
+            "caption": "单看这条通知，真下雨时怎么办？这就需要再查安排了。例外发生时，原来的话没有给出新方案。",
+            "lines": [
+              "We'll play outside unless it rains."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 41.658,
+            "caption": "周六场馆发来通知。今天没有停电，几点开始？",
+            "lines": [
+              "The game starts at ten unless there is a power cut."
+            ]
+          },
+          {
+            "id": "ten",
+            "at": 47.532,
+            "caption": "",
+            "lines": [
+              "The game starts at ten unless there is a power cut."
+            ]
+          },
+          {
+            "id": "tenZh",
+            "at": 51.406,
+            "caption": "除非停电，比赛十点开始。今天没有停电，就按十点的安排执行。",
+            "lines": [
+              "The game starts *at ten* unless there is a power cut."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "安排是否有效",
+            "review": 32.042,
+            "openAt": 41.658,
+            "at": 46.132,
+            "resume": 47.382
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.074,
+          10.06,
+          18.138,
+          21.178,
+          32.042,
+          41.658,
+          47.532,
+          51.406
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J03/chapter-3.mp3",
+        "seconds": 25.61,
+        "cues": [
+          {
+            "id": "rule",
+            "at": 0.75,
+            "caption": "",
+            "lines": [
+              "The referee won't start the game unless both teams are ready."
+            ]
+          },
+          {
+            "id": "ruleZh",
+            "at": 5.344,
+            "caption": "两队没有都准备好，裁判就不会开始比赛。先保留裁判不会开始这个意思，再看什么情况下不开始。",
+            "lines": [
+              "The referee *won't start the game* unless both teams are ready."
+            ]
+          },
+          {
+            "id": "notBoth",
+            "at": 15.802,
+            "caption": "哪怕有一队还没准备好，就属于没都准备好。换说法时，只改条件里的意思，别顺手把主句也翻过来。",
+            "lines": [
+              "One team isn't ready.::还有一队没准备好"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          5.344,
+          15.802
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/sixteenth/J03/explain-1.mp3",
+        "seconds": 9.55,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.806
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J03/explain-2.mp3",
+        "seconds": 8.758,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.494
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J03/explain-3.mp3",
+        "seconds": 13.4,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.398
+          },
+          {
+            "at": 6.552
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J03/explain-4.mp3",
+        "seconds": 9.214,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J03/explain-5.mp3",
+        "seconds": 10.822,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.566
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:rainZh": [
+        2.53
+      ],
+      "0:laterZh": [
+        6.01
+      ],
+      "0:shirtZh": [
+        3.68
+      ],
+      "1:negZh": [
+        4.67
+      ],
+      "1:edge": [
+        4.91
+      ],
+      "2:ruleZh": [
+        4.14
+      ],
+      "2:notBoth": [
+        3.65
+      ]
+    },
+    "captions": {
+      "0:rainZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:laterZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:shirtZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:negZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:edge": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:ruleZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:notBoth": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "J04": {
+    "phases": [
+      "承认一件事，主张仍然成立",
+      "让步也可以是假设",
+      "让步句里的连接选择"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "编辑评议一篇报道。按她的意见，下一步怎么办？",
+        "sentence": "We should publish the story although it's long.",
+        "pieces": [
+          "不发表",
+          "只知道报道长",
+          "发表这篇报道"
+        ],
+        "answer": "发表这篇报道",
+        "hint": "虽然带出来的是顾虑。前面表达建议的动词后面说了什么？",
+        "gloss": "publish 发表 · story 报道"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "设计师还在等报价。根据这句话，能确认价格上涨了吗？",
+        "sentence": "Even if the price goes up, we'll buy it.",
+        "pieces": [
+          "还不能确认",
+          "已经涨了",
+          "不会涨"
+        ],
+        "answer": "还不能确认",
+        "hint": "把可能发生的事和说话人的决定分开。哪件还只是假设？",
+        "gloss": "price 价格 · go up 上涨 · buy 买"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/sixteenth/J04/chapter-1.mp3",
+        "seconds": 64.534,
+        "cues": [
+          {
+            "id": "open",
+            "at": 1.35,
+            "caption": "周末比赛结束，编辑要选一张照片登在校报上。有一张拍得特别精彩，就是有点暗。",
+            "lines": [
+              "校报 · 选照片"
+            ]
+          },
+          {
+            "id": "photo",
+            "at": 10.698,
+            "caption": "",
+            "lines": [
+              "Although the photo is dark, I want to use it."
+            ]
+          },
+          {
+            "id": "photoZh",
+            "at": 14.956,
+            "caption": "虽然照片有点暗，我还是想用它。照片暗，通常可能让人放弃这张照片。",
+            "lines": [
+              "Although *the photo is dark*, I want to use it."
+            ]
+          },
+          {
+            "id": "still",
+            "at": 23.06,
+            "caption": "可编辑真正想说的是，我想用它。前面承认一个不利情况，后面给出和预期不同的主张。这就叫让步。",
+            "lines": [
+              "Although the photo is dark, *I want to use it*."
+            ]
+          },
+          {
+            "id": "tail",
+            "at": 33.758,
+            "caption": "",
+            "lines": [
+              "I want to use it although the photo is dark."
+            ]
+          },
+          {
+            "id": "tailZh",
+            "at": 37.152,
+            "caption": "顺序换了，编辑的主张依然是想用。找出虽然领着的那一段，看看剩下的主句在说什么。",
+            "lines": [
+              "*I want to use it* although the photo is dark."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 46.558,
+            "caption": "编辑评议一篇报道。按她的意见，下一步怎么办？",
+            "lines": [
+              "We should publish the story although it's long."
+            ]
+          },
+          {
+            "id": "publish",
+            "at": 52.744,
+            "caption": "",
+            "lines": [
+              "We should publish the story although it's long."
+            ]
+          },
+          {
+            "id": "publishZh",
+            "at": 55.898,
+            "caption": "这篇报道虽然长，我们还是应该发表。这里有明确的建议，还没有说已经发表了。",
+            "lines": [
+              "*We should publish the story* although it's long."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "听出主张",
+            "review": 37.152,
+            "openAt": 46.558,
+            "at": 51.344,
+            "resume": 52.594
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          10.698,
+          14.956,
+          23.06,
+          33.758,
+          37.152,
+          46.558,
+          52.744,
+          55.898
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J04/chapter-2.mp3",
+        "seconds": 52.686,
+        "cues": [
+          {
+            "id": "next",
+            "at": 0.75,
+            "caption": "再看第二天的采访。天气预报还不准，记者先把自己的决定告诉大家。",
+            "lines": [
+              "采访前夜 · 天气未知"
+            ]
+          },
+          {
+            "id": "rain",
+            "at": 7.554,
+            "caption": "",
+            "lines": [
+              "Even if it rains, I'll go."
+            ]
+          },
+          {
+            "id": "rainZh",
+            "at": 10.3,
+            "caption": "即使下雨，我也去。他把下雨当作一种可能，提前说明它不会改变决定。",
+            "lines": [
+              "*Even if* it rains, I'll go."
+            ]
+          },
+          {
+            "id": "wet",
+            "at": 18.076,
+            "caption": "现在到了现场，雨真的下起来了。记者在电话里说。",
+            "lines": [
+              "采访当天 · 正在下雨"
+            ]
+          },
+          {
+            "id": "though",
+            "at": 23.92,
+            "caption": "",
+            "lines": [
+              "Although it's raining, I'm here."
+            ]
+          },
+          {
+            "id": "thoughZh",
+            "at": 26.978,
+            "caption": "虽然在下雨，我还是来到了现场。这次，下雨是他承认的事实。",
+            "lines": [
+              "*Although* it's raining, I'm here."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 35.006,
+            "caption": "设计师还在等报价。根据这句话，能确认价格上涨了吗？",
+            "lines": [
+              "Even if the price goes up, we'll buy it."
+            ]
+          },
+          {
+            "id": "price",
+            "at": 41.264,
+            "caption": "",
+            "lines": [
+              "Even if the price goes up, we'll buy it."
+            ]
+          },
+          {
+            "id": "priceZh",
+            "at": 44.418,
+            "caption": "就算价格上涨，我们也会买。确定的是购买意愿，价格到底涨不涨，还没有答案。",
+            "lines": [
+              "*Even if* the price goes up, we'll buy it."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "判断已知事实",
+            "review": 10.3,
+            "openAt": 35.006,
+            "at": 39.864,
+            "resume": 41.114
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.554,
+          10.3,
+          18.076,
+          23.92,
+          26.978,
+          35.006,
+          41.264,
+          44.418
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J04/chapter-3.mp3",
+        "seconds": 24.924,
+        "cues": [
+          {
+            "id": "writing",
+            "at": 0.75,
+            "caption": "写稿的时候，中文常说虽然，可是。英语里直接接主句就够了。也可以换一种连接方式。",
+            "lines": [
+              "Although it's late, we'll continue."
+            ]
+          },
+          {
+            "id": "continue",
+            "at": 11.554,
+            "caption": "",
+            "lines": [
+              "It's late, but we'll continue."
+            ]
+          },
+          {
+            "id": "continueZh",
+            "at": 14.468,
+            "caption": "天晚了，不过我们还会继续。两种写法选一种就好。用虽然领出背景，主句前就不再叠加但是。",
+            "lines": [
+              "*Although* it's late, we'll continue.",
+              "It's late, *but* we'll continue."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          11.554,
+          14.468
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/sixteenth/J04/explain-1.mp3",
+        "seconds": 10.27,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.566
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J04/explain-2.mp3",
+        "seconds": 8.578,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.69
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J04/explain-3.mp3",
+        "seconds": 7.702,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J04/explain-4.mp3",
+        "seconds": 10.102,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.734
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J04/explain-5.mp3",
+        "seconds": 12.67,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.734
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:open": [
+        5.27
+      ],
+      "0:still": [
+        3.57
+      ],
+      "0:tailZh": [
+        3.78
+      ],
+      "0:publishZh": [
+        3.82
+      ],
+      "1:priceZh": [
+        2.83
+      ],
+      "2:writing": [
+        4.49
+      ],
+      "2:continueZh": [
+        5.06
+      ]
+    },
+    "captions": {
+      "0:open": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:still": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:tailZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:publishZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:priceZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:writing": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:continueZh": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "J05": {
+    "phases": [
+      "说出做事的目的",
+      "程度带来的结果",
+      "用后文确认关系"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "你收到一封邮件。哪一件事已经可以打勾？",
+        "sentence": "I sent Jo a copy so that she could check the dates.",
+        "pieces": [
+          "乔已确认日期",
+          "副本已发给乔",
+          "日期已经改好"
+        ],
+        "answer": "副本已发给乔",
+        "hint": "谁采取了行动？检查日期是发副本的目的，还是已经收到的检查结果？",
+        "gloss": "send 发送 · copy 副本 · check 核对"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "哪封回复明确说乔发现了错误，能写进完成记录？",
+        "sentence": "A  Jo checked it slowly so that she could spot mistakes.\nB  Jo checked it so carefully that she found a mistake.",
+        "pieces": [
+          "A",
+          "B"
+        ],
+        "answer": "B",
+        "hint": "一条讲想找到什么，一条说已经找到了什么。注意后面动作的区别。",
+        "gloss": "carefully 仔细地 · spot 发现 · mistake 错误"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/sixteenth/J05/chapter-1.mp3",
+        "seconds": 61.865,
+        "cues": [
+          {
+            "id": "mic",
+            "at": 1.35,
+            "caption": "礼堂后排听不太清。主持人拿起了话筒。先听他为什么这么做。",
+            "lines": [
+              "礼堂 · 后排听不清"
+            ]
+          },
+          {
+            "id": "use",
+            "at": 8.058,
+            "caption": "",
+            "lines": [
+              "I used a microphone so that everyone could hear me."
+            ]
+          },
+          {
+            "id": "useZh",
+            "at": 11.284,
+            "caption": "我用了话筒，为了让大家都能听清我说话。先有这个目标，我才选择用话筒。",
+            "lines": [
+              "I used a microphone *so that everyone could hear me*."
+            ]
+          },
+          {
+            "id": "goal",
+            "at": 19.362,
+            "caption": "这里两个词挨在一起，引出目的。主持人希望大家能听清。最后一排到底听清了没有？还得往下听。",
+            "lines": [
+              "I used a microphone *so that* everyone could hear me."
+            ]
+          },
+          {
+            "id": "more",
+            "at": 29.406,
+            "caption": "",
+            "lines": [
+              "But two people at the back still couldn't hear me."
+            ]
+          },
+          {
+            "id": "moreZh",
+            "at": 33.352,
+            "caption": "可是后排仍有两个人没听见。这句话可以接在刚才的目的后面，打算和实际结果可以不一样。",
+            "lines": [
+              "But two people at the back *still couldn't hear me*."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 43.228,
+            "caption": "你收到一封邮件。哪一件事已经可以打勾？",
+            "lines": [
+              "I sent Jo a copy so that she could check the dates."
+            ]
+          },
+          {
+            "id": "date",
+            "at": 48.454,
+            "caption": "",
+            "lines": [
+              "I sent Jo a copy so that she could check the dates."
+            ]
+          },
+          {
+            "id": "dateZh",
+            "at": 53.001,
+            "caption": "我把副本发给乔，好让她核对日期。发送这一步做完了，日期有没有核对，还要等她回复。",
+            "lines": [
+              "I *sent Jo a copy* so that she could check the dates."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "核实进度",
+            "review": 19.362,
+            "openAt": 43.228,
+            "at": 47.054,
+            "resume": 48.304
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.058,
+          11.284,
+          19.362,
+          29.406,
+          33.352,
+          43.228,
+          48.454,
+          53.001
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J05/chapter-2.mp3",
+        "seconds": 48.082,
+        "cues": [
+          {
+            "id": "new",
+            "at": 0.75,
+            "caption": "回到礼堂，这次主持人把音量调高了。留心刚才挨在一起的两个词中间多了什么。",
+            "lines": [
+              "礼堂 · 音量调高"
+            ]
+          },
+          {
+            "id": "loud",
+            "at": 8.514,
+            "caption": "",
+            "lines": [
+              "I spoke so loudly that everyone heard me."
+            ]
+          },
+          {
+            "id": "loudZh",
+            "at": 11.98,
+            "caption": "我说得那么响，结果大家都听见了。前面说声音响到什么程度，后面接实际产生的结果。",
+            "lines": [
+              "I spoke *so loudly that* everyone heard me."
+            ]
+          },
+          {
+            "id": "fact",
+            "at": 21.668,
+            "caption": "中间放的是说话的音量。再看后面的动作，主持人明确说大家听见了。",
+            "lines": [
+              "I spoke so loudly that *everyone heard me*."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 28.964,
+            "caption": "哪封回复明确说乔发现了错误，能写进完成记录？",
+            "lines": [
+              "A  Jo checked it slowly so that she could spot mistakes.",
+              "B  Jo checked it so carefully that she found a mistake."
+            ]
+          },
+          {
+            "id": "find",
+            "at": 35.222,
+            "caption": "",
+            "lines": [
+              "Jo checked it so carefully that she found a mistake."
+            ]
+          },
+          {
+            "id": "findZh",
+            "at": 39.096,
+            "caption": "乔检查得很仔细，结果发现了一处错误。现在有了核实结果，能写进记录了。",
+            "lines": [
+              "Jo checked it so carefully that *she found a mistake*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "改写结果",
+            "review": 21.668,
+            "openAt": 28.964,
+            "at": 33.822,
+            "resume": 35.072
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.514,
+          11.98,
+          21.668,
+          28.964,
+          35.222,
+          39.096
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J05/chapter-3.mp3",
+        "seconds": 23.948,
+        "cues": [
+          {
+            "id": "short",
+            "at": 0.75,
+            "caption": "还有一种情况，两词挨着也可能在说结果。看这段回忆。",
+            "lines": [
+              "礼堂 · 停电"
+            ]
+          },
+          {
+            "id": "cut",
+            "at": 7.554,
+            "caption": "",
+            "lines": [
+              "The power went out, so that we had to stop."
+            ]
+          },
+          {
+            "id": "cutZh",
+            "at": 11.26,
+            "caption": "停电了，结果我们只好停下来。停电不是谁为了停下而故意安排的。结合场景和后面说的实际结果，才读得准。",
+            "lines": [
+              "The power went out, *so that we had to stop*."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          7.554,
+          11.26
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/sixteenth/J05/explain-1.mp3",
+        "seconds": 9.79,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.494
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J05/explain-2.mp3",
+        "seconds": 10.51,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J05/explain-3.mp3",
+        "seconds": 9.454,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.638
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J05/explain-4.mp3",
+        "seconds": 9.382,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J05/explain-5.mp3",
+        "seconds": 10.654,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.566
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:goal": [
+        5.55
+      ],
+      "0:moreZh": [
+        3.09
+      ],
+      "0:dateZh": [
+        3.17
+      ],
+      "1:new": [
+        3.52
+      ],
+      "1:loudZh": [
+        3.47
+      ],
+      "2:cutZh": [
+        6.65
+      ]
+    },
+    "captions": {
+      "0:goal": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:moreZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:dateZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:new": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:loudZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:cutZh": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "J06": {
+    "phases": [
+      "一段时间里的动作",
+      "两边不同，也可能同时",
+      "先承认一点再提出主张"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "只看到这句话。有人说两人在同时做事，也有人说分工不同。怎样读最稳妥？",
+        "sentence": "Mia cooked while Ben washed the dishes.",
+        "pieces": [
+          "只能说时间",
+          "只能说不同",
+          "可能同时，也能突出分工"
+        ],
+        "answer": "可能同时，也能突出分工",
+        "hint": "能不能想象两人同在厨房忙，又在做不同的事？",
+        "gloss": "cook 做饭 · wash the dishes 洗碗"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "有人问下一步要不要再改稿。看这句话，编辑的决定是什么？",
+        "sentence": "While the title is good, we still need a new ending.",
+        "pieces": [
+          "保留结尾",
+          "修改结尾",
+          "重新拟标题"
+        ],
+        "answer": "修改结尾",
+        "hint": "先把对标题的肯定放到一边，看看仍然需要什么。",
+        "gloss": "title 标题 · ending 结尾"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/sixteenth/J06/chapter-1.mp3",
+        "seconds": 22.216,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "同事在回忆昨天演讲前发生的事。我们先听一段有具体时间的录音。",
+            "lines": [
+              "昨天三点 · 演讲厅"
+            ]
+          },
+          {
+            "id": "ring",
+            "at": 7.986,
+            "caption": "",
+            "lines": [
+              "My phone rang while I was speaking."
+            ]
+          },
+          {
+            "id": "during",
+            "at": 10.66,
+            "caption": "我发言时，手机响了。正在发言是一段背景，手机响正好落在里面。这里要回答的是，什么时候响的。",
+            "lines": [
+              "My phone rang *while* I was speaking."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          7.986,
+          10.66
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J06/chapter-2.mp3",
+        "seconds": 48.664,
+        "cues": [
+          {
+            "id": "switch",
+            "at": 0.75,
+            "caption": "结束后，大家在讨论怎么准备演讲。现在说的是两个人平时的偏好。",
+            "lines": [
+              "各自的准备习惯"
+            ]
+          },
+          {
+            "id": "like",
+            "at": 8.514,
+            "caption": "",
+            "lines": [
+              "I like to plan every word, while Jo prefers to improvise."
+            ]
+          },
+          {
+            "id": "contrast",
+            "at": 12.868,
+            "caption": "我喜欢把每个字都想好，乔却喜欢即兴发挥。这次把两种偏好并列起来，重点是不同，不要求两人同时做事。",
+            "lines": [
+              "I like to plan every word, *while* Jo prefers to improvise."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 25.266,
+            "caption": "只看到这句话。有人说两人在同时做事，也有人说分工不同。怎样读最稳妥？",
+            "lines": [
+              "Mia cooked while Ben washed the dishes."
+            ]
+          },
+          {
+            "id": "cook",
+            "at": 33.924,
+            "caption": "",
+            "lines": [
+              "Mia cooked while Ben washed the dishes."
+            ]
+          },
+          {
+            "id": "cookZh",
+            "at": 37.15,
+            "caption": "米娅做饭，本洗碗。要是上句问当时在忙什么，时间很自然。要是问各自负责什么，分工就更突出。",
+            "lines": [
+              "Mia cooked *while* Ben washed the dishes."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "保留两层",
+            "review": 12.868,
+            "openAt": 25.266,
+            "at": 32.524,
+            "resume": 33.774
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.514,
+          12.868,
+          25.266,
+          33.924,
+          37.15
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J06/chapter-3.mp3",
+        "seconds": 42.728,
+        "cues": [
+          {
+            "id": "shift",
+            "at": 0.75,
+            "caption": "听听一位评委的意见。他先肯定了选手，再说明自己的决定。",
+            "lines": [
+              "评选意见"
+            ]
+          },
+          {
+            "id": "judge",
+            "at": 7.218,
+            "caption": "",
+            "lines": [
+              "While I like her idea, I can't support the plan."
+            ]
+          },
+          {
+            "id": "judgeZh",
+            "at": 11.404,
+            "caption": "我虽然喜欢她的想法，却不能支持这项计划。两边围绕同一个人的态度，前面先承认一点，后面才给结论。",
+            "lines": [
+              "While I like her idea, *I can't support the plan*."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 21.988,
+            "caption": "有人问下一步要不要再改稿。看这句话，编辑的决定是什么？",
+            "lines": [
+              "While the title is good, we still need a new ending."
+            ]
+          },
+          {
+            "id": "edit",
+            "at": 28.582,
+            "caption": "",
+            "lines": [
+              "While the title is good, we still need a new ending."
+            ]
+          },
+          {
+            "id": "editZh",
+            "at": 32.6,
+            "caption": "标题虽然好，我们仍然需要一个新结尾。两件事有反差，这里说成虽然，能把重点落到修改要求上。",
+            "lines": [
+              "While the title is good, *we still need a new ending*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "判断立场",
+            "review": 11.404,
+            "openAt": 21.988,
+            "at": 27.182,
+            "resume": 28.432
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.218,
+          11.404,
+          21.988,
+          28.582,
+          32.6
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/sixteenth/J06/explain-1.mp3",
+        "seconds": 8.182,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J06/explain-2.mp3",
+        "seconds": 11.782,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 5.654
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J06/explain-3.mp3",
+        "seconds": 11.854,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.046
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J06/explain-4.mp3",
+        "seconds": 11.302,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:during": [
+        7.33
+      ],
+      "1:contrast": [
+        4.82
+      ],
+      "1:cookZh": [
+        6.69
+      ],
+      "2:judgeZh": [
+        3.88
+      ],
+      "2:editZh": [
+        3.73
+      ]
+    },
+    "captions": {
+      "0:during": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:contrast": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:cookZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:judgeZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:editZh": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "J07": {
+    "phases": [
+      "同时发生和逐渐变化",
+      "解释原因和说明做法"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "学员刚问这张纸要怎么折。老师的回答要求他做什么？",
+        "sentence": "Fold the paper as I did.",
+        "pieces": [
+          "按照老师的折法",
+          "在老师折的同时折",
+          "因为老师折了才折"
+        ],
+        "answer": "按照老师的折法",
+        "hint": "注意学员问的是操作步骤。老师已经示范过了。",
+        "gloss": "fold 折叠 · paper 纸"
+      },
+      "2": {
+        "kind": "span",
+        "prompt": "志愿者在解释临时闭馆的原因。这句话里的哪一整段回答了为什么？",
+        "sentence": "As the roof was unsafe, we closed the hall.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@0-4",
+        "hint": "先分清闭馆这个决定，和屋顶的情况。圈出引出原因的整个部分。",
+        "gloss": "roof 屋顶 · unsafe 不安全"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/sixteenth/J07/chapter-1.mp3",
+        "seconds": 37.104,
+        "cues": [
+          {
+            "id": "open",
+            "at": 1.35,
+            "caption": "傍晚的露天音乐会开始了。我们先当摄影师，看镜头里哪两件事一起变化。",
+            "lines": [
+              "音乐会 · 傍晚"
+            ]
+          },
+          {
+            "id": "sky",
+            "at": 9.018,
+            "caption": "",
+            "lines": [
+              "As it got darker, the lights grew brighter."
+            ]
+          },
+          {
+            "id": "skyZh",
+            "at": 12.892,
+            "caption": "天色越来越暗，灯光越来越亮。这里可以读成随着。两件事在同一段时间里逐渐变化。",
+            "lines": [
+              "*As* it got darker, the lights grew brighter."
+            ]
+          },
+          {
+            "id": "play",
+            "at": 24.278,
+            "caption": "",
+            "lines": [
+              "As the band played, I took a photo."
+            ]
+          },
+          {
+            "id": "playZh",
+            "at": 27.576,
+            "caption": "乐队演奏的时候，我拍了张照片。一个动作也可以落在一段时间里面，不必两个动作都逐渐变化。",
+            "lines": [
+              "*As the band played*, I took a photo."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          9.018,
+          12.892,
+          24.278,
+          27.576
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J07/chapter-2.mp3",
+        "seconds": 80.713,
+        "cues": [
+          {
+            "id": "why",
+            "at": 0.75,
+            "caption": "有人问我们为什么挪到了后排。",
+            "lines": [
+              "音乐会 · 换座位"
+            ]
+          },
+          {
+            "id": "loud",
+            "at": 4.338,
+            "caption": "",
+            "lines": [
+              "As the music was too loud, we moved back."
+            ]
+          },
+          {
+            "id": "loudZh",
+            "at": 7.252,
+            "caption": "因为音乐太响，我们往后挪了。上句问为什么，前半句在解释换位置的理由。",
+            "lines": [
+              "*As the music was too loud*, we moved back."
+            ]
+          },
+          {
+            "id": "how",
+            "at": 15.566,
+            "caption": "再看拍照。老师先示范了怎么拿相机，然后把相机递给我。",
+            "lines": [
+              "摄影课 · 模仿动作"
+            ]
+          },
+          {
+            "id": "hold",
+            "at": 22.61,
+            "caption": "",
+            "lines": [
+              "Hold the camera as I showed you."
+            ]
+          },
+          {
+            "id": "holdZh",
+            "at": 25.075,
+            "caption": "像我示范的那样拿着相机。现在后半句回答的是怎么做，可以理解成照着某种方式。",
+            "lines": [
+              "Hold the camera *as I showed you*."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 33.959,
+            "caption": "学员刚问这张纸要怎么折。老师的回答要求他做什么？",
+            "lines": [
+              "Fold the paper as I did."
+            ]
+          },
+          {
+            "id": "fold",
+            "at": 40.625,
+            "caption": "",
+            "lines": [
+              "Fold the paper as I did."
+            ]
+          },
+          {
+            "id": "foldZh",
+            "at": 42.963,
+            "caption": "照我的样子把纸折起来。句末的动词替我们省去了重复说折纸的麻烦。",
+            "lines": [
+              "Fold the paper *as I did*."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 50.367,
+            "caption": "志愿者在解释临时闭馆的原因。这句话里的哪一整段回答了为什么？",
+            "lines": [
+              "As the roof was unsafe, we closed the hall."
+            ]
+          },
+          {
+            "id": "close",
+            "at": 57.681,
+            "caption": "",
+            "lines": [
+              "As the roof was unsafe, we closed the hall."
+            ]
+          },
+          {
+            "id": "closeZh",
+            "at": 61.075,
+            "caption": "由于屋顶不安全，我们关闭了礼堂。前面给的是理由。",
+            "lines": [
+              "*As the roof was unsafe*, we closed the hall."
+            ]
+          },
+          {
+            "id": "many",
+            "at": 66.719,
+            "caption": "",
+            "lines": [
+              "As the crowd grew, we opened another gate."
+            ]
+          },
+          {
+            "id": "manyZh",
+            "at": 70.665,
+            "caption": "人越来越多时，我们又开了一道门。也可能正因为人多才开门。没有更多上下文，两层关系都讲得通。",
+            "lines": [
+              "As the crowd grew, we opened another gate."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "理解指令",
+            "review": 25.075,
+            "openAt": 33.959,
+            "at": 39.225,
+            "resume": 40.475
+          },
+          {
+            "step": 2,
+            "label": "判断原因",
+            "review": 7.252,
+            "openAt": 50.367,
+            "at": 56.281,
+            "resume": 57.531
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          4.338,
+          7.252,
+          15.566,
+          22.61,
+          25.075,
+          33.959,
+          40.625,
+          42.963,
+          50.367,
+          57.681,
+          61.075,
+          66.719,
+          70.665
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/sixteenth/J07/explain-1.mp3",
+        "seconds": 13.366,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.638
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J07/explain-2.mp3",
+        "seconds": 8.326,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J07/explain-3.mp3",
+        "seconds": 10.414,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.398
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J07/explain-4.mp3",
+        "seconds": 10.918,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.494
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:skyZh": [
+        5.55
+      ],
+      "0:playZh": [
+        3.04
+      ],
+      "1:holdZh": [
+        2.76
+      ],
+      "1:manyZh": [
+        5.57
+      ]
+    },
+    "captions": {
+      "0:skyZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:playZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:holdZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:manyZh": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "J08": {
+    "phases": [
+      "有了条件，承诺就生效",
+      "少了条件，就不能成立",
+      "从缺少条件的一侧核对"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "一名学生没提前报名。只根据这句话，知道她一定领不到午餐吗？",
+        "sentence": "You'll get lunch if you sign up early.",
+        "pieces": [
+          "一定领不到",
+          "还不能确定",
+          "一定能领到"
+        ],
+        "answer": "还不能确定",
+        "hint": "把承诺读一遍。它只说了提前报名的人，还是也写了其他人？",
+        "gloss": "sign up 报名 · early 提前"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "小安拿着票。只按这条新规定，能保证她一定进得去吗？",
+        "sentence": "We'll let you in only if you have a ticket.",
+        "pieces": [
+          "能保证",
+          "有票反而不能进",
+          "还不能保证"
+        ],
+        "answer": "还不能保证",
+        "hint": "满足一项要求就等于满足了所有要求吗？试着想一个有票却还要等的场景。",
+        "gloss": "let someone in 让某人进来 · ticket 票"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "下面是两条馆内记录。按规定，哪条一定有问题？",
+        "sentence": "You can borrow a laptop only if you show ID.\nA  Showed ID. Didn't borrow a laptop.\nB  Borrowed a laptop. Didn't show ID.",
+        "pieces": [
+          "A",
+          "B"
+        ],
+        "answer": "B",
+        "hint": "先找实际借到电脑的人，再查这个人是否满足必要条件。",
+        "gloss": "borrow 借 · laptop 笔记本电脑 · ID 身份证件"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/sixteenth/J08/chapter-1.mp3",
+        "seconds": 50.998,
+        "cues": [
+          {
+            "id": "open",
+            "at": 1.35,
+            "caption": "场馆有两种通知。先约好，这一课只看写明的承诺，不补上自己熟悉的规定。",
+            "lines": [
+              "场馆 · 只按通知判断"
+            ]
+          },
+          {
+            "id": "promise",
+            "at": 9.498,
+            "caption": "",
+            "lines": [
+              "We'll let you in if you have a ticket."
+            ]
+          },
+          {
+            "id": "permit",
+            "at": 12.076,
+            "caption": "如果你有票，我们就让你进。这条通知承诺，有票就能入场。从有票出发，可以走到允许入场。",
+            "lines": [
+              "We'll let you in *if* you have a ticket."
+            ]
+          },
+          {
+            "id": "enough",
+            "at": 22.292,
+            "caption": "有票已经足够，所以叫充分条件。没有票呢？单凭这句话还不能说一定进不去，也许还有嘉宾通道。",
+            "lines": [
+              "We'll let you in if you have a ticket."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 33.23,
+            "caption": "一名学生没提前报名。只根据这句话，知道她一定领不到午餐吗？",
+            "lines": [
+              "You'll get lunch if you sign up early."
+            ]
+          },
+          {
+            "id": "lunch",
+            "at": 41.168,
+            "caption": "",
+            "lines": [
+              "You'll get lunch if you sign up early."
+            ]
+          },
+          {
+            "id": "lunchZh",
+            "at": 43.842,
+            "caption": "提前报名就能领午餐。没有提前报名的人怎么安排，得再问一句。",
+            "lines": [
+              "You'll get lunch *if* you sign up early."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "读出承诺",
+            "review": 22.292,
+            "openAt": 33.23,
+            "at": 39.768,
+            "resume": 41.018
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.498,
+          12.076,
+          22.292,
+          33.23,
+          41.168,
+          43.842
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J08/chapter-2.mp3",
+        "seconds": 50.92,
+        "cues": [
+          {
+            "id": "next",
+            "at": 0.75,
+            "caption": "换回入口。在刚才那句话里，工作人员只多写了一个词。",
+            "lines": [
+              "We'll let you in if you have a ticket."
+            ]
+          },
+          {
+            "id": "limit",
+            "at": 7.076,
+            "caption": "",
+            "lines": [
+              "We'll let you in only if you have a ticket."
+            ]
+          },
+          {
+            "id": "limitZh",
+            "at": 9.742,
+            "caption": "只有你有票，我们才让你进。这里给入场设了一道门槛。想判断它和刚才有什么不同，先替一位观众想一想。",
+            "lines": [
+              "We'll let you in *only if* you have a ticket."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 20.67,
+            "caption": "小安拿着票。只按这条新规定，能保证她一定进得去吗？",
+            "lines": [
+              "We'll let you in only if you have a ticket."
+            ]
+          },
+          {
+            "id": "full",
+            "at": 27.816,
+            "caption": "她确实有票。可要是场馆已经满员，她可能还得等一等。只说有票才放行，没说有票就保证放行。",
+            "lines": [
+              "We'll let you in *only if* you have a ticket."
+            ]
+          },
+          {
+            "id": "reverse",
+            "at": 39.192,
+            "caption": "这次能确定的方向反过来了。要是已经按这条规定放行，就能推出这个人有票。票不能少，叫必要条件。",
+            "lines": [
+              "We'll let you in only if you have a ticket."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "能否保证",
+            "review": 9.742,
+            "openAt": 20.67,
+            "at": 26.416,
+            "resume": 27.666
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.076,
+          9.742,
+          20.67,
+          27.816,
+          39.192
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J08/chapter-3.mp3",
+        "seconds": 39.312,
+        "cues": [
+          {
+            "id": "list",
+            "at": 0.75,
+            "caption": "再看一个需要提前预约的活动。",
+            "lines": [
+              "工作坊 · 入场须知"
+            ]
+          },
+          {
+            "id": "book",
+            "at": 4.194,
+            "caption": "",
+            "lines": [
+              "You can join only if you book in advance."
+            ]
+          },
+          {
+            "id": "bookZh",
+            "at": 7.348,
+            "caption": "只有事先预约才能参加。想检查自己读对没有，就问，没预约能参加吗？按规定不能。",
+            "lines": [
+              "You can join *only if* you book in advance."
+            ]
+          },
+          {
+            "id": "check3",
+            "at": 17.932,
+            "caption": "下面是两条馆内记录。按规定，哪条一定有问题？",
+            "lines": [
+              "You can borrow a laptop only if you show ID.",
+              "A  Showed ID. Didn't borrow a laptop.",
+              "B  Borrowed a laptop. Didn't show ID."
+            ]
+          },
+          {
+            "id": "loan",
+            "at": 24.118,
+            "caption": "",
+            "lines": [
+              "You can borrow a laptop only if you show ID."
+            ]
+          },
+          {
+            "id": "loanZh",
+            "at": 27.824,
+            "caption": "只有出示证件才能借电脑。第二个人没出示证件却借到了，跟规定冲突。第一位出示了证件，完全可以不借。",
+            "lines": [
+              "Borrowed a laptop. *Didn't show ID.*"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "核实记录",
+            "review": 7.348,
+            "openAt": 17.932,
+            "at": 22.718,
+            "resume": 23.968
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          4.194,
+          7.348,
+          17.932,
+          24.118,
+          27.824
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/sixteenth/J08/explain-1.mp3",
+        "seconds": 10.006,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.638
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J08/explain-2.mp3",
+        "seconds": 9.958,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J08/explain-3.mp3",
+        "seconds": 9.154,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.17
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J08/explain-4.mp3",
+        "seconds": 10.342,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.326
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J08/explain-5.mp3",
+        "seconds": 9.07,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.326
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:permit": [
+        6.08
+      ],
+      "0:enough": [
+        4.95
+      ],
+      "1:limitZh": [
+        5.11
+      ],
+      "1:full": [
+        5.7
+      ],
+      "1:reverse": [
+        2.83
+      ],
+      "2:bookZh": [
+        2.27
+      ],
+      "2:loanZh": [
+        6.89
+      ]
+    },
+    "captions": {
+      "0:permit": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:enough": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:limitZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:full": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:reverse": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:bookZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:loanZh": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "J09": {
+    "phases": [
+      "各种情况下都不变",
+      "同样开头，整段作用不同"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "获奖人可能是新人，也可能是老队员。哪一种情况需要合影？",
+        "sentence": "No matter who wins, we will take a group photo.",
+        "pieces": [
+          "只有新人赢",
+          "只有老队员赢",
+          "两种情况都要"
+        ],
+        "answer": "两种情况都要",
+        "hint": "试着把两个可能的获奖人分别代进去，再听合影的约定变不变。",
+        "gloss": "win 获胜 · group photo 合影"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "下一场要选谁来发言。哪一句把到得早的人直接当成主句的主语？",
+        "sentence": "A  Whoever arrives first will speak.\nB  Whoever arrives first, we'll start at nine.",
+        "pieces": [
+          "A",
+          "B"
+        ],
+        "answer": "A",
+        "hint": "暂时遮住开头那一段，哪句还缺一个说话的人？",
+        "gloss": "arrive first 最先到 · speak 发言"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/sixteenth/J09/chapter-1.mp3",
+        "seconds": 59.1,
+        "cues": [
+          {
+            "id": "open",
+            "at": 1.35,
+            "caption": "我们要为比赛准备一张值班表。晴天、雨天、下雪天，集合地点要填三次。",
+            "lines": [
+              "晴天　　雨天　　下雪天"
+            ]
+          },
+          {
+            "id": "weather",
+            "at": 9.594,
+            "caption": "",
+            "lines": [
+              "No matter what the weather is like, we'll meet inside."
+            ]
+          },
+          {
+            "id": "read",
+            "at": 12.988,
+            "caption": "不管天气怎么样，我们都在室内碰面。先遮住前面的天气，看看后半句要做的事。",
+            "lines": [
+              "~No matter what the weather is like,~ *we'll meet inside*."
+            ]
+          },
+          {
+            "id": "all",
+            "at": 20.966,
+            "caption": "把天气逐个换过去。晴天在室内，雨天也是，下雪天还在室内。变的是天气，没变的是约定。",
+            "lines": [
+              "晴天　　雨天　　下雪天"
+            ]
+          },
+          {
+            "id": "word",
+            "at": 31.81,
+            "caption": "这就是无条件让步。把可能的情况都算进去，主句照样成立。",
+            "lines": [
+              "*No matter what* the weather is like, we'll meet inside."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 39.404,
+            "caption": "获奖人可能是新人，也可能是老队员。哪一种情况需要合影？",
+            "lines": [
+              "No matter who wins, we will take a group photo."
+            ]
+          },
+          {
+            "id": "photo",
+            "at": 46.622,
+            "caption": "",
+            "lines": [
+              "No matter who wins, we will take a group photo."
+            ]
+          },
+          {
+            "id": "photoZh",
+            "at": 50.976,
+            "caption": "不管谁赢，我们都合影。这里没有预测谁会赢，只是在承诺合影这件事。",
+            "lines": [
+              "No matter who wins, *we will take a group photo*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "换人检查",
+            "review": 20.966,
+            "openAt": 39.404,
+            "at": 45.222,
+            "resume": 46.472
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.594,
+          12.988,
+          20.966,
+          31.81,
+          39.404,
+          46.622,
+          50.976
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J09/chapter-2.mp3",
+        "seconds": 50.734,
+        "cues": [
+          {
+            "id": "other",
+            "at": 0.75,
+            "caption": "",
+            "lines": [
+              "Whoever wins, we will take a group photo."
+            ]
+          },
+          {
+            "id": "otherZh",
+            "at": 3.736,
+            "caption": "这里换一个词，也能说不管谁赢。把前面的从句暂时轻轻读过，后面自己就能交代我们会合影。",
+            "lines": [
+              "~Whoever wins,~ we will take a group photo."
+            ]
+          },
+          {
+            "id": "subject",
+            "at": 14.332,
+            "caption": "",
+            "lines": [
+              "Whoever wins gets a medal."
+            ]
+          },
+          {
+            "id": "subjectZh",
+            "at": 17.798,
+            "caption": "这次是获胜的人会拿到奖牌。后面只剩拿奖牌，还得知道谁拿。前面整段就是主语，不能直接换成不管谁。",
+            "lines": [
+              "*Whoever wins* gets a medal."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 28.954,
+            "caption": "下一场要选谁来发言。哪一句把到得早的人直接当成主句的主语？",
+            "lines": [
+              "A  Whoever arrives first will speak.",
+              "B  Whoever arrives first, we'll start at nine."
+            ]
+          },
+          {
+            "id": "first",
+            "at": 36.268,
+            "caption": "",
+            "lines": [
+              "Whoever arrives first will speak."
+            ]
+          },
+          {
+            "id": "firstZh",
+            "at": 39.326,
+            "caption": "谁先到，谁就发言。这里要用最先到的人来回答谁发言。另一句里，我们九点开始，自己就是一句完整的话。",
+            "lines": [
+              "*Whoever arrives first* will speak."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "主语在哪里",
+            "review": 17.798,
+            "openAt": 28.954,
+            "at": 34.868,
+            "resume": 36.118
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          3.736,
+          14.332,
+          17.798,
+          28.954,
+          36.268,
+          39.326
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/sixteenth/J09/explain-1.mp3",
+        "seconds": 8.254,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.398
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J09/explain-2.mp3",
+        "seconds": 9.096,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.04
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J09/explain-3.mp3",
+        "seconds": 8.254,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/J09/explain-4.mp3",
+        "seconds": 11.446,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:read": [
+        3.06
+      ],
+      "0:all": [
+        6.84
+      ],
+      "1:otherZh": [
+        3.46
+      ],
+      "1:subjectZh": [
+        5.97
+      ],
+      "1:firstZh": [
+        5.46
+      ]
+    },
+    "captions": {
+      "0:read": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:all": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:otherZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:subjectZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:firstZh": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "U09": {
+    "phases": [
+      "直接给动作一个地点",
+      "跟在名词后，说明哪一个"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "你刚过第二座桥。接下来的路线指令让你在哪儿停？",
+        "sentence": "Stop where the two paths meet.",
+        "pieces": [
+          "到交会处再停",
+          "就在第二座桥停",
+          "走到任意一条路的终点"
+        ],
+        "answer": "到交会处再停",
+        "hint": "找小路发生的事，别把已经过桥的信息当成停下的指令。",
+        "gloss": "path 小路 · meet 相交 · stop 停下"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "两句话里都有 where。哪一句用从句说明是哪家店？",
+        "sentence": "A  Meet me where we bought lunch.\nB  Please find the shop where we bought lunch.",
+        "pieces": [
+          "A",
+          "B"
+        ],
+        "answer": "B",
+        "hint": "找写出来的地点名词，再试着问后面在说明店还是见面地点。",
+        "gloss": "find 找到 · shop 店 · meet 见面"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/sixteenth/U09/chapter-1.mp3",
+        "seconds": 42.137,
+        "cues": [
+          {
+            "id": "opening",
+            "at": 1.35,
+            "caption": "第一次去山边的营地，朋友给你发了条路线留言。听听集合地点是怎么说的。",
+            "lines": [
+              "步行路线 · 集合点"
+            ]
+          },
+          {
+            "id": "wait",
+            "at": 8.226,
+            "caption": "",
+            "lines": [
+              "Wait where the path ends."
+            ]
+          },
+          {
+            "id": "where",
+            "at": 10.545,
+            "caption": "在小路尽头等。在哪里等？后面一整段直接给等待这个动作指定地点，这叫地点状语从句。",
+            "lines": [
+              "Wait *where the path ends*."
+            ]
+          },
+          {
+            "id": "replace",
+            "at": 20.441,
+            "caption": "如果朋友指着地图，换成在那儿等，也说得通。",
+            "lines": [
+              "Wait where the path ends."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 25.809,
+            "caption": "你刚过第二座桥。接下来的路线指令让你在哪儿停？",
+            "lines": [
+              "Stop where the two paths meet."
+            ]
+          },
+          {
+            "id": "paths",
+            "at": 31.923,
+            "caption": "",
+            "lines": [
+              "Stop where the two paths meet."
+            ]
+          },
+          {
+            "id": "pathsZh",
+            "at": 34.981,
+            "caption": "在两条小路交会处停下。这里直接说明在哪里停，没有说停在桥边。",
+            "lines": [
+              "Stop *where the two paths meet*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "选集合点",
+            "review": 10.545,
+            "openAt": 25.809,
+            "at": 30.523,
+            "resume": 31.773
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.226,
+          10.545,
+          20.441,
+          25.809,
+          31.923,
+          34.981
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/U09/chapter-2.mp3",
+        "seconds": 40.042,
+        "cues": [
+          {
+            "id": "shop",
+            "at": 0.75,
+            "caption": "",
+            "lines": [
+              "I remember the shop where we bought water."
+            ]
+          },
+          {
+            "id": "shopZh",
+            "at": 3.904,
+            "caption": "我记得我们买水的那家店。店这个名词已经出现了。后面说的是哪家店，给名词作定语。",
+            "lines": [
+              "I remember *the shop* where we bought water."
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 13.132,
+            "caption": "把后面一段暂时拿开，我记得那家店仍然说得通，只少了认店的线索。",
+            "lines": [
+              "I remember the shop ~where we bought water~."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 20.776,
+            "caption": "两句话里都有 where。哪一句用从句说明是哪家店？",
+            "lines": [
+              "A  Meet me where we bought lunch.",
+              "B  Please find the shop where we bought lunch."
+            ]
+          },
+          {
+            "id": "find",
+            "at": 27.034,
+            "caption": "",
+            "lines": [
+              "Please find the shop where we bought lunch."
+            ]
+          },
+          {
+            "id": "findZh",
+            "at": 30.668,
+            "caption": "找到我们买午饭的那家店。另一句要在买午饭的地方见面，直接给见面这个动作指定地点。",
+            "lines": [
+              "Please find *the shop* where we bought lunch.",
+              "Meet me *where we bought lunch*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "还原地点",
+            "review": 13.132,
+            "openAt": 20.776,
+            "at": 25.634,
+            "resume": 26.884
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          3.904,
+          13.132,
+          20.776,
+          27.034,
+          30.668
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/sixteenth/U09/explain-1.mp3",
+        "seconds": 7.87,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/U09/explain-2.mp3",
+        "seconds": 11.614,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.358
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/U09/explain-3.mp3",
+        "seconds": 10.666,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.69
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:where": [
+        3.06
+      ],
+      "1:shopZh": [
+        4.57
+      ],
+      "1:findZh": [
+        2.36
+      ]
+    },
+    "captions": {
+      "0:where": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:shopZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:findZh": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "U10": {
+    "phases": [
+      "根据声音和外表形成印象",
+      "用一个画面形容做法"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "你只听见门外有声音。要给老师发消息，下面哪一条最准确？",
+        "sentence": "It sounds as though Jo is singing outside.",
+        "pieces": [
+          "我亲眼看见乔在唱歌",
+          "听起来像是乔在外面唱歌",
+          "肯定不是乔在唱歌"
+        ],
+        "answer": "听起来像是乔在外面唱歌",
+        "hint": "只听到了声音，没有看清唱歌的人。哪项保留了原来的把握程度？",
+        "gloss": "sing 唱歌 · outside 外面"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/sixteenth/U10/chapter-1.mp3",
+        "seconds": 60.848,
+        "cues": [
+          {
+            "id": "intro",
+            "at": 1.35,
+            "caption": "你赶到排练室，门还关着。里面传来一阵琴声，我隔着门听了一会儿。",
+            "lines": [
+              "门外 · 听见琴声"
+            ]
+          },
+          {
+            "id": "piano",
+            "at": 8.466,
+            "caption": "",
+            "lines": [
+              "It sounds as if someone is playing the piano."
+            ]
+          },
+          {
+            "id": "pianoZh",
+            "at": 11.692,
+            "caption": "听起来像是有人在弹钢琴。声音是我听到的，有人在弹琴是我对声音的解释。",
+            "lines": [
+              "It sounds *as if someone is playing the piano*."
+            ]
+          },
+          {
+            "id": "speaker",
+            "at": 20.366,
+            "caption": "门打开，里面只有一个正在放音乐的音箱。原来我们可以听见琴声，却未必有人正在弹。",
+            "lines": [
+              "房间里只有音箱。"
+            ]
+          },
+          {
+            "id": "look",
+            "at": 30.232,
+            "caption": "",
+            "lines": [
+              "It looks as though the stage is empty."
+            ]
+          },
+          {
+            "id": "lookZh",
+            "at": 32.906,
+            "caption": "看起来舞台好像是空的。换成这一组词，也能表示好像。可能真的空着，也可能有人站在幕布后面。",
+            "lines": [
+              "It looks *as though* the stage is empty."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 42.812,
+            "caption": "你只听见门外有声音。要给老师发消息，下面哪一条最准确？",
+            "lines": [
+              "It sounds as though Jo is singing outside."
+            ]
+          },
+          {
+            "id": "jo",
+            "at": 49.406,
+            "caption": "",
+            "lines": [
+              "It sounds as though Jo is singing outside."
+            ]
+          },
+          {
+            "id": "joZh",
+            "at": 52.464,
+            "caption": "听起来像是乔在外面唱歌。保留听起来这层意思，既没有替她确认，也没有断言不是她。",
+            "lines": [
+              "*It sounds as though* Jo is singing outside."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "核实事实",
+            "review": 11.692,
+            "openAt": 42.812,
+            "at": 48.006,
+            "resume": 49.256
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.466,
+          11.692,
+          20.366,
+          30.232,
+          32.906,
+          42.812,
+          49.406,
+          52.464
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/U10/chapter-2.mp3",
+        "seconds": 30.198,
+        "cues": [
+          {
+            "id": "stage",
+            "at": 0.75,
+            "caption": "再看台上的小演员。我们知道他是第一次上台，走路却特别自信。",
+            "lines": [
+              "第一次登台"
+            ]
+          },
+          {
+            "id": "walk",
+            "at": 8.106,
+            "caption": "",
+            "lines": [
+              "He walked on stage as if he owned the place."
+            ]
+          },
+          {
+            "id": "walkZh",
+            "at": 11.26,
+            "caption": "他走上舞台，那架势就像这里是他的地盘。这里在描写他怎么走，没有说舞台真的属于他。",
+            "lines": [
+              "He walked on stage *as if he owned the place*."
+            ]
+          },
+          {
+            "id": "link",
+            "at": 20.664,
+            "caption": "读到好像，先看是在说给人的印象，还是拿一个画面来形容做法。要判断真假，还得另找证据。",
+            "lines": [
+              "眼前的动作　　用来打比方的画面"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          8.106,
+          11.26,
+          20.664
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/sixteenth/U10/explain-1.mp3",
+        "seconds": 9.766,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/U10/explain-2.mp3",
+        "seconds": 9.694,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.398
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/U10/explain-3.mp3",
+        "seconds": 11.23,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:speaker": [
+        4.64
+      ],
+      "0:lookZh": [
+        5.27
+      ],
+      "0:joZh": [
+        2.32
+      ],
+      "1:walkZh": [
+        4.26
+      ],
+      "1:link": [
+        5.61
+      ]
+    },
+    "captions": {
+      "0:speaker": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:lookZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:joZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:walkZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:link": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "U11": {
+    "phases": [
+      "将来的时间从句",
+      "将来安排中的条件",
+      "间接疑问可以直接问将来"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "明天老师一到，我们就开始。补好这条工作提醒。",
+        "sentence": "We'll start when the teacher ___.",
+        "pieces": [
+          "will arrive",
+          "arrives",
+          "arrive"
+        ],
+        "answer": "arrives",
+        "hint": "先判断老师到来是开始的时间，还是一个待回答的问题。老师是一个人。",
+        "gloss": "arrive 到 · start 开始"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "同事说还不知道演出什么时候结束。选出保留将来含义且语序正确的写法。",
+        "sentence": "We don't know ___.",
+        "pieces": [
+          "when will the show end",
+          "when the show will end",
+          "when did the show end"
+        ],
+        "answer": "when the show will end",
+        "hint": "这次要填进一个问题。外面已经有动词，里面主语要放在助动词前。",
+        "gloss": "show 演出 · end 结束"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/sixteenth/U11/chapter-1.mp3",
+        "seconds": 59.046,
+        "cues": [
+          {
+            "id": "open",
+            "at": 1.35,
+            "caption": "明天礼堂有场演出，负责人发了条工作安排。两个动作都还没发生。",
+            "lines": [
+              "明天 · 开门和进场"
+            ]
+          },
+          {
+            "id": "openLine",
+            "at": 7.986,
+            "caption": "",
+            "lines": [
+              "We'll go in when the doors open."
+            ]
+          },
+          {
+            "id": "go",
+            "at": 10.492,
+            "caption": "门开了，我们就进去。先看主句。我们会进去，明确说的是将来的安排。",
+            "lines": [
+              "*We'll go in* when the doors open."
+            ]
+          },
+          {
+            "id": "time",
+            "at": 19.438,
+            "caption": "开门也在明天，可它回答的是我们什么时候进去。表示将来时间的从句里，常用一般现在时。",
+            "lines": [
+              "We'll go in *when the doors open*."
+            ]
+          },
+          {
+            "id": "single",
+            "at": 29.292,
+            "caption": "",
+            "lines": [
+              "We'll go in when the gate opens."
+            ]
+          },
+          {
+            "id": "singleZh",
+            "at": 31.798,
+            "caption": "换成一扇大门，开门的动词就带上单数变化。虽然说的是将来，形式仍然遵守一般现在时的规则。",
+            "lines": [
+              "We'll go in when the gate open*s*."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 42.114,
+            "caption": "明天老师一到，我们就开始。补好这条工作提醒。",
+            "lines": [
+              "We'll start when the teacher ___."
+            ]
+          },
+          {
+            "id": "teacher",
+            "at": 47.988,
+            "caption": "",
+            "lines": [
+              "We'll start when the teacher arrives."
+            ]
+          },
+          {
+            "id": "teacherZh",
+            "at": 50.662,
+            "caption": "老师一到我们就开始。老师是单数，表示到达的动词也就带上相应变化。",
+            "lines": [
+              "We'll start when the teacher arrive*s*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "值班提醒",
+            "review": 19.438,
+            "openAt": 42.114,
+            "at": 46.588,
+            "resume": 47.838
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          7.986,
+          10.492,
+          19.438,
+          29.292,
+          31.798,
+          42.114,
+          47.988,
+          50.662
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/U11/chapter-2.mp3",
+        "seconds": 26.222,
+        "cues": [
+          {
+            "id": "rain",
+            "at": 0.75,
+            "caption": "",
+            "lines": [
+              "We'll move inside if it rains tomorrow."
+            ]
+          },
+          {
+            "id": "rainZh",
+            "at": 3.664,
+            "caption": "明天如果下雨，我们就移到室内。下雨是做出调整的条件，时间也在明天。这里同样用一般现在时。",
+            "lines": [
+              "We'll move inside *if it rains tomorrow*."
+            ]
+          },
+          {
+            "id": "later",
+            "at": 14.162,
+            "caption": "",
+            "lines": [
+              "If it rains tomorrow, we'll move inside."
+            ]
+          },
+          {
+            "id": "laterZh",
+            "at": 17.388,
+            "caption": "把条件放到开头，动词形式照旧。这里说的是可能发生的情况和已有的安排。",
+            "lines": [
+              "*If it rains tomorrow*, we'll move inside."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          3.664,
+          14.162,
+          17.388
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/U11/chapter-3.mp3",
+        "seconds": 51.332,
+        "cues": [
+          {
+            "id": "switch",
+            "at": 0.75,
+            "caption": "现在不发通知了。你在看天气预报，可还不知道明天会不会下雨。",
+            "lines": [
+              "天气预报 · 结果未知"
+            ]
+          },
+          {
+            "id": "ask",
+            "at": 7.146,
+            "caption": "",
+            "lines": [
+              "I wonder if it will rain tomorrow."
+            ]
+          },
+          {
+            "id": "askZh",
+            "at": 9.652,
+            "caption": "我想知道明天会不会下雨。后面表示是否，要问将来的情况，当然可以把将来的意思直接说出来。",
+            "lines": [
+              "I wonder if it *will rain* tomorrow."
+            ]
+          },
+          {
+            "id": "pair",
+            "at": 20.068,
+            "caption": "看清它在做什么。一句给出改场地的条件，一句把会不会下雨这个问题放在想知道后面。",
+            "lines": [
+              "We'll move inside if it *rains* tomorrow.",
+              "I wonder if it *will rain* tomorrow."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 28.812,
+            "caption": "同事说还不知道演出什么时候结束。选出保留将来含义且语序正确的写法。",
+            "lines": [
+              "We don't know ___."
+            ]
+          },
+          {
+            "id": "when",
+            "at": 37.638,
+            "caption": "",
+            "lines": [
+              "We don't know when the show will end."
+            ]
+          },
+          {
+            "id": "whenZh",
+            "at": 39.976,
+            "caption": "我们不知道演出什么时候结束。这里问将来的结束时间，用陈述语序。别只看连接词，就把表示将来的词删掉。",
+            "lines": [
+              "We don't know *when the show will end*."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "选择问法",
+            "review": 9.652,
+            "openAt": 28.812,
+            "at": 36.238,
+            "resume": 37.488
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.146,
+          9.652,
+          20.068,
+          28.812,
+          37.638,
+          39.976
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/sixteenth/U11/explain-1.mp3",
+        "seconds": 11.179,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.035
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/U11/explain-2.mp3",
+        "seconds": 10.654,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.326
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/U11/explain-3.mp3",
+        "seconds": 10.342,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/U11/explain-4.mp3",
+        "seconds": 9.55,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixteenth/U11/explain-5.mp3",
+        "seconds": 11.638,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:time": [
+        4.49
+      ],
+      "0:singleZh": [
+        4.27
+      ],
+      "1:rainZh": [
+        2.9
+      ],
+      "2:askZh": [
+        3.03
+      ],
+      "2:whenZh": [
+        6.6
+      ]
+    },
+    "captions": {
+      "0:time": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:singleZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:rainZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:askZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:whenZh": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  }
+}

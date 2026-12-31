@@ -1,0 +1,8 @@
+.scene {
+  display:block;
+  height:clamp(112px,18vh,146px);
+  max-width:100%;
+  margin-inline:auto;
+  pointer-events:none;
+  user-select:none;
+}

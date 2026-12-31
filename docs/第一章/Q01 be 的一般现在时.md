@@ -14,13 +14,13 @@
 |---|---|---|---|
 | S1 | “我喜欢茶。这里的‘喜欢’是动词。那介绍自己，也要用动词吗？听听米娅怎么说。”〈I am Mia.〉“我是米娅。这里的 am 就是动词。再听她说现在的感受。”〈I am tired.〉“我累了。中文里没说‘是’，这句英语里仍然要有 am。跟着我读一遍。”〈I am tired.〉 | 先看 I like tea. 中的 like，再听自我介绍，比较 like 和 am。说感受时只保留两句带 am 的例句 | 跟读 3 秒，不录音。保留 I am |
 | S2 | “现在我对米娅说，你累了。”〈You are tired.〉“直接跟她说话，you 用 are。如果我转头告诉别人，她累了呢？”〈She is tired.〉“说到她，she 用 is。am、is、are 都是 be 这个动词在一般现在时里的形式。” | 先切换对话对象，再加入 She is。最后出现小标题 be | 老师示范，留 4 秒看三行 |
-| S3 | “你也来试试。你要说，我准备好了。ready 就是准备好了。请给 I 选一个搭档。” | I ___ ready. 选 is／am／are | 选错“先想米娅介绍自己时，I 后面说的是什么？”答后〈I am ready.〉“说自己，用 am。” |
-| S4 | “现在你对面只有米娅一个人。告诉她，你准备好了。选一选。” | You ___ ready. 选 am／are／is | 错选 is 提醒“你是直接跟她说话，还是向别人说她？”答后〈You are ready.〉“即使只对一个人说，you 也用 are。对几个人说 you，一样用 are。” |
+| S3 | “你也来试试。你要说，我准备好了。ready 就是准备好了。请给 I 选一个搭档。” | I ___ ready. 选 am／is／are | 选错“先想米娅介绍自己时，I 后面说的是什么？”答后〈I am ready.〉“说自己，用 am。” |
+| S4 | “现在你对面只有米娅一个人。告诉她，你准备好了。选一选。” | You ___ ready. 选 am／is／are | 错选 is 提醒“你是直接跟她说话，还是向别人说她？”答后〈You are ready.〉“即使只对一个人说，you 也用 are。对几个人说 you，一样用 are。” |
 | S5 | “如果说他呢？”〈He is ready.〉“他准备好了。说到一只小狗也可以用 it。”〈It is ready.〉“它准备好了。看这三句，听听开头的三个词。”〈He, she, it.〉“这三个词后面都用 is。那介绍身份的时候呢？” | 三句分行对照，标出 is | 留 2 秒。 |
-| S6 | “a teacher 是一位老师。请给这句‘她是位老师’选一个词。” | She ___ a teacher. 选 are／is／am | 误选“说她，先想 She is tired.”答后〈She is a teacher.〉“说身份也一样。” |
-| S7 | “把自己和米娅放在一起，说我们。”〈We are ready.〉“我们准备好了。再听听，换成他们，后面还是用 are。”〈They are ready.〉“他们准备好了。we 和 they 都用 are。请选一个词，补全‘他们是老师’。” | They ___ teachers. 选 is／am／are。teachers 是老师们 | 误选“把 They are ready. 后面的 ready 换掉，前面要变吗？”答后〈They are teachers.〉 |
+| S6 | “a teacher 是一位老师。请给这句‘她是位老师’选一个词。” | She ___ a teacher. 选 am／is／are | 误选“说她，先想 She is tired.”答后〈She is a teacher.〉“说身份也一样。” |
+| S7 | 〈We are ready.〉〈They are ready.〉“他们准备好了。we 和 they 都用 are。”〈They are teachers.〉“他们是老师。前一句说状态，这一句说身份。说的都是他们，所以中间这个词没变。” | 先对比说我们和说他们。They are ready. 移到上行，教师读新句，再依次标状态、身份 | 不停答。先对照两句的 They，再看相同的 are。接下来换成名词判断 |
 | S8 | “句子没有 she 或 they，也有办法。”〈Mia is ready.〉“米娅准备好了。Mia 可以换成 she，所以用 is。”〈Mia and Leo are ready.〉“米娅和利奥都准备好了。两个人可以换成 they，所以用 are。” | 分读 Mia 和 is ready，让 is 听得清。再对照 Mia 与 she、两人和 they | 停 5 秒，读完再换画面 |
-| S9 | “先看一个男孩。他很开心。现在换成几个男孩。他们都很开心。happy 是开心。先给第一句选，再给第二句选。” | The boy ___ happy. / The boys ___ happy. 各选 am／is／are，分步显示，保留上一步 | 错时分别提示“一个男孩可以换成 he”“几个男孩可以换成 they”。答后〈The boy is happy.〉〈The boys are happy.〉“先想在说谁，再选词。” |
+| S9 | “先看一个男孩。他很开心。happy 是开心。”先给一个男孩选词，再把画面换成几个男孩 | The boy ___ happy. 和 The boys ___ happy. 各选 am／is／are | 错时分别提醒 he 和 they。答后各读一句，再并排比较 is 和 are |
 | S10 | “合上刚才的对照，在心里说一遍。说我，用哪一个？当面说你呢？说她呢？”〈I am ready.〉〈You are ready.〉〈She is ready.〉“再想想，如果说的是米娅和利奥呢？”〈Mia and Leo are ready.〉 | 前三问各留 2.5 秒，每问后读对应例句，暂不读下一句；最后一问留 4 秒，再给两人句 | 按组揭示。“第一组，说自己，I 用 am。”〈He, she, it.〉“第二组，后面都用 is。”〈You, we, they.〉“第三组，后面都用 are。遇到名字，先想想说的是谁。比如米娅和利奥，可以换成 they，所以用 are。”标出先换代词再选 be 的方法，停 6 秒进练习 |
 
 ## 三、独立练习
@@ -59,7 +59,7 @@
 
 按 S1–2、S3–6、S7–9、S10 分段。S2 画面先稳定说话对象再切换人称。S9 分两次作答，不同时弹两排。下划线不朗读。
 
-[逐句制作稿](../../scripts/first/Q01.txt) · 实际音轨 4 段，约 253 秒，不含等候答题。备课编号用于追溯，实际旁白和停点以制作稿为准。见[全章验收](../第一章语法课堂审稿.md#课堂审核与验收)。
+[逐句制作稿](../../scripts/first/Q01.txt) · 实际音轨 4 段，约 276 秒，5 次随堂互动，不含等候答题。备课编号用于追溯，实际旁白和停点以制作稿为准。见[全章验收](../第一章语法课堂审稿.md#课堂审核与验收)。
 
 ## 五、验收记录
 

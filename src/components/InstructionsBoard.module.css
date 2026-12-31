@@ -1,0 +1,11 @@
+.queue,.queue>div,.step {display:flex;align-items:center;justify-content:center}
+.queue {gap:23px;position:relative;left:-12px;color:var(--muted);margin-block:7px 12px}
+.queue>div {position:relative;flex-direction:column;width:66px;gap:4px}
+.queue>svg {color:var(--green);width:80px;margin-top:-22px}
+.step {font-weight:550;font-size:1.22em;gap:.5em;margin:.82em 0}
+.entry,.step svg {color:var(--green)}
+.friend {position:absolute;top:5px}
+@media(prefers-reduced-motion:no-preference){
+  .entry {animation:appear .5s var(--fade) both}
+  @keyframes appear {from{opacity:0;transform:translateX(-8px)}}
+}

@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verba · 长耳狐动作实验室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f6;color:#15221c;font:15px/1.5 "Segoe UI","Microsoft YaHei",sans-serif}button{cursor:pointer;color:inherit;background:none;font:inherit;border:0;border-radius:10px;transition:.2s}button:hover{background:#ebf1ed}button:focus-visible{outline:3px solid #61c391}button:active{transform:scale(.97)}
+header,main{width:min(1110px,94%);margin:auto}header,nav,footer,.row,button,.top{display:flex;align-items:center}header{height:88px;gap:20px}header img{width:104px}header span{border-left:1px solid #cbd3ce;padding-left:20px;font-size:14px;color:#54615c}
+main{display:grid;grid-template-columns:1fr 324px;background:white;box-shadow:0 10px 34px #19342306;border:1px solid #e2e8e4;border-radius:24px;margin-bottom:36px;overflow:hidden}
+#stage{position:relative;display:grid;place-items:center;min-width:0;padding:60px 0 68px;isolation:isolate;background:radial-gradient(ellipse at 52% 77%,#f3faf4,white 64%)}
+#fox{display:block;height:min(61vh,570px);max-width:97%;overflow:visible}aside{border-left:1px solid #edf0ee;padding:35px 28px;display:flex;flex-direction:column;justify-content:center}
+h1{font-size:27px;margin:0;letter-spacing:-1px}p{font-size:13px;color:#647169;margin:8px 0 24px}nav{flex-direction:column;gap:7px;align-items:stretch}
+.row{gap:14px;padding:14px 16px;font-weight:550;text-align:left;border-radius:13px}
+.row svg,footer svg,.switch svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.row b{font:12px ui-monospace,monospace;margin-left:auto;color:#839088}.row[aria-pressed=true]{background:#e5f7ed;color:#10633b}.row[aria-pressed=true] b{color:inherit}
+.switch{margin-top:26px;border-top:1px solid #e9eeeb;padding:22px 0 0;font-size:14px;justify-content:space-between;border-radius:0}.switch:hover{background:none}.switch i{width:38px;background:#c3ccc6;border-radius:18px;padding:3px;transition:.2s}.switch i:before{content:"";display:block;width:16px;height:16px;background:white;border-radius:50%;transition:.2s}.switch[aria-pressed=true] i{background:#167148}.switch[aria-pressed=true] i:before{transform:translateX(16px)}
+.top,footer{position:absolute;inset:20px 26px auto;justify-content:space-between;font-size:13px;color:#5d6c63;z-index:1}.top span{font:11px monospace;letter-spacing:1.5px;color:#286346}.top button{border:1px solid #e2e8e4;padding:7px 13px;background:white}.top button:hover{background:#f3faf6}
+footer{inset:auto 24px 18px;justify-content:flex-start;gap:6px}footer button{width:38px;height:38px;justify-content:center;border:1px solid #e3e9e5;border-radius:50%}#play{background:#183e2b;color:white}#play:hover{background:#287049}#play[data-playing=true] .play,#play[data-playing=false] .pause{display:none}#label{margin-left:8px}#line{margin-left:auto;color:#426b53}
+#ref{display:none;position:absolute;inset:0;background:white;align-items:center;justify-content:center}#ref div{width:min(85%,49vh,480px);aspect-ratio:450/510;background:url("REFERENCE") 0 0 / 341.33333% auto no-repeat}#ref.visible{display:flex}
+@media(max-width:780px){header{height:62px}main{display:block}aside{padding:20px;border-left:none;border-top:1px solid #edf0ee}#fox{height:min(43vh,95vw)}#ref div{width:min(78%,36vh)}nav{display:grid;grid-template-columns:1fr 1fr}.row{padding:10px;font-size:14px;gap:8px}.row b{display:none}h1{font-size:22px}p{margin-bottom:12px}.switch{margin-top:12px;padding-top:14px}.top,footer{left:15px;right:15px}.top{top:14px}footer{bottom:14px}}
+</style>
+<header><img src="WORDMARK" alt="Verba"><span>角色实验室</span></header>
+<main><section id="stage">
+<div class="top"><span>VERBA FOX　 /　 02</span><button id="compare" aria-pressed="false">对照原稿</button></div>
+FOXART
+<div id="ref" aria-hidden="true"><div></div></div>
+<footer><button id="play" aria-label="暂停动画"><svg viewBox="0 0 24 24"><path class="pause" d="M9 6v12m6-12v12" stroke-width="3"/><path class="play" d="M7 5v14l11-7Z" fill="currentColor"/></svg></button><button id="again" aria-label="重播当前动作"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></svg></button><span id="label"></span><span id="line"></span></footer>
+</section>
+<aside><h1>长耳狐</h1><p>移动鼠标，看看它的视线变化。<br>点选动作，观察耳朵、表情和尾巴。</p><nav aria-label="动作选择">
+<button class="row" data-pose="0"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13M5 10V5"/></svg>教学指引<b>01</b></button>
+<button class="row" data-pose="1"><svg viewBox="0 0 24 24"><path d="M5 10 8 15 5 8Q5 4 8 7L11 12 8 5Q8 2 11 4L14 10 12 4Q13 2 15 4L20 13Q21 19 15 21Q9 23 4 15L3 12Q3 10 5 10M18 2l3 3"/></svg>挥手欢迎<b>02</b></button>
+<button class="row" data-pose="2"><svg viewBox="0 0 24 24"><path d="M8 16a6 6 0 0 1-4-6 8 7 0 1 1 8 7H9M7 20h.2M3 22h.2M8 10h.2m3.6 0h.2m3.6 0h.2"/></svg>认真思考<b>03</b></button>
+<button class="row" data-pose="3"><svg viewBox="0 0 24 24"><path d="M10 3Q11 11 18 12Q11 13 10 21Q9 13 2 12Q9 11 10 3ZM19 2v5m-2.5-2.5h5m-3 12v4m-2-2h4"/></svg>答对庆祝<b>04</b></button>
+<button class="row" data-pose="4"><svg viewBox="0 0 24 24"><path d="M3 12Q12-2 21 12Q12 26 3 12ZM15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0"/></svg>自然待机<b>05</b></button>
+</nav><button id="cycle" class="switch" aria-pressed="true">自动轮播<i></i></button>
+<button id="slow" class="switch" style="margin-top:12px;padding-top:4px;border:0" aria-pressed="false">慢动作回放<i></i></button>
+</aside></main>
+<script>LIBRARY</script>
+<script>ANIMATION</script></html>

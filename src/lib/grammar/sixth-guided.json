@@ -1,0 +1,4896 @@
+{
+  "R05": {
+    "phases": [
+      "主格与宾格的分工",
+      "换说话人时的 I 和 me",
+      "介词后的宾格",
+      "按句中位置选代词"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "本帮米娅。用代词再说一遍，哪句对？",
+        "sentence": "Ben helps Mia.",
+        "pieces": [
+          "She helps him.",
+          "He helps she.",
+          "He helps her."
+        ],
+        "answer": "He helps her.",
+        "gloss": "help 帮助",
+        "hint": "先看现在谁帮忙，再看帮助落到了谁身上。",
+        "wordHints": {
+          "She helps him.": "这句里帮忙的还是米娅。现在轮到本了。",
+          "He helps she.": "开头的人对了。米娅现在作宾语，还用主格吗？"
+        }
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "米娅说，他帮我。选出最后一个词。",
+        "sentence": "He helps ___.",
+        "pieces": [
+          "I",
+          "me",
+          "him"
+        ],
+        "answer": "me",
+        "hint": "现在说话的是米娅。她自己在动词后面，作宾语。",
+        "wordHints": {
+          "I": "人找对了。这个形式适合放在主语的位置。",
+          "him": "米娅在说自己得到帮助。这里要表达的是我。"
+        }
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "试着写出他们的宾格。",
+        "sentence": "Can I go with ___?",
+        "pieces": [
+          "them",
+          "they",
+          "their"
+        ],
+        "answer": "them",
+        "hint": "想想表里最后一组。这里要填的是介词的宾语。",
+        "wordHints": {
+          "they": "你写出了主格。跟他们一起，需要换成宾格。",
+          "their": "这个词表示他们的。这里直接说跟谁一起。"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/sixth/R05/chapter-1.mp3",
+        "seconds": 64.412,
+        "cues": [
+          {
+            "id": "start",
+            "at": 1.35,
+            "caption": "舞台上要搬两把椅子。第一把有点重，米娅过来搭了把手。",
+            "lines": [
+              "谁在帮谁？"
+            ]
+          },
+          {
+            "id": "mia",
+            "at": 7.278,
+            "caption": "",
+            "lines": [
+              "Mia helps Ben."
+            ]
+          },
+          {
+            "id": "name",
+            "at": 9.374,
+            "caption": "米娅帮本。先看名字。谁在帮忙？谁得到了帮助？",
+            "lines": [
+              "Mia helps Ben."
+            ]
+          },
+          {
+            "id": "job",
+            "at": 16.228,
+            "caption": "米娅在这里作主语，本作宾语。试着把两个名字换成代词，听听这句话。",
+            "lines": [
+              "Mia helps Ben."
+            ]
+          },
+          {
+            "id": "she",
+            "at": 23.166,
+            "caption": "",
+            "lines": [
+              "Mia helps Ben.",
+              "She helps him."
+            ]
+          },
+          {
+            "id": "case",
+            "at": 25.67,
+            "caption": "她帮他。作主语，用主格。作宾语，换成宾格。先认出是哪个人，再看他在句子里做什么。",
+            "lines": [
+              "She helps him."
+            ]
+          },
+          {
+            "id": "turn",
+            "at": 36.146,
+            "caption": "现在换第二把椅子。这次，轮到本帮米娅了。注意，他们站的位置没变，帮忙的方向变了。",
+            "lines": [
+              "Ben helps Mia."
+            ]
+          },
+          {
+            "id": "ben",
+            "at": 45.89,
+            "caption": "",
+            "lines": [
+              "Ben helps Mia."
+            ]
+          },
+          {
+            "id": "reverse",
+            "at": 47.914,
+            "caption": "本帮米娅。用代词再说一遍，哪句对？",
+            "lines": [
+              "Ben helps Mia."
+            ]
+          },
+          {
+            "id": "he",
+            "at": 53.212,
+            "caption": "",
+            "lines": [
+              "Ben helps Mia.",
+              "He helps her."
+            ]
+          },
+          {
+            "id": "link",
+            "at": 55.068,
+            "caption": "他帮她。刚刚米娅还是主语，现在成了宾语。指的是同一个人，代词的形式却变了。",
+            "lines": [
+              "She helps him.",
+              "He helps her."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "换人以后选代词",
+            "review": 23.166,
+            "openAt": 47.914,
+            "at": 51.812,
+            "resume": 53.062
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          7.278,
+          9.374,
+          16.228,
+          23.166,
+          25.67,
+          36.146,
+          45.89,
+          47.914,
+          53.212,
+          55.068
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R05/chapter-2.mp3",
+        "seconds": 39.722,
+        "cues": [
+          {
+            "id": "keep",
+            "at": 0.75,
+            "caption": "还是本帮米娅。我们先听本怎么跟朋友说。",
+            "lines": [
+              "Ben helps Mia."
+            ]
+          },
+          {
+            "id": "first",
+            "at": 5.166,
+            "caption": "",
+            "lines": [
+              "I help her."
+            ]
+          },
+          {
+            "id": "firstZh",
+            "at": 6.854,
+            "caption": "我帮她。这句话是本说的。帮忙的人就是他自己，所以句首的我，要用主格。",
+            "lines": [
+              "Ben helps Mia.",
+              "I help her."
+            ]
+          },
+          {
+            "id": "flip",
+            "at": 14.97,
+            "caption": "事情没变。这回，米娅把同一件事告诉朋友。哪个词才是她说的我？",
+            "lines": [
+              "He helps ___."
+            ]
+          },
+          {
+            "id": "me",
+            "at": 23.138,
+            "caption": "米娅说，他帮我。选出最后一个词。",
+            "lines": [
+              "He helps ___."
+            ]
+          },
+          {
+            "id": "second",
+            "at": 27.476,
+            "caption": "",
+            "lines": [
+              "He helps me."
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 29.164,
+            "caption": "他帮我。两个人都能说我。一个在说自己帮忙，另一个在说自己得到帮助。看，箭头一直朝着同一个人。",
+            "lines": [
+              "I help her.",
+              "He helps me."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "从米娅的角度回答",
+            "review": 0.75,
+            "openAt": 23.138,
+            "at": 26.076,
+            "resume": 27.326
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.166,
+          6.854,
+          14.97,
+          23.138,
+          27.476,
+          29.164
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R05/chapter-3.mp3",
+        "seconds": 59.34,
+        "cues": [
+          {
+            "id": "home",
+            "at": 0.75,
+            "caption": "收工了，米娅问本，要不要一起走。听听她怎么说。",
+            "lines": [
+              "一起回去"
+            ]
+          },
+          {
+            "id": "with",
+            "at": 6.128,
+            "caption": "",
+            "lines": [
+              "Come with me."
+            ]
+          },
+          {
+            "id": "prep",
+            "at": 7.912,
+            "caption": "跟我来。这里表示和谁一起的词，是介词。代词作介词的宾语，也用宾格。",
+            "lines": [
+              "Come with me."
+            ]
+          },
+          {
+            "id": "us",
+            "at": 16.638,
+            "caption": "",
+            "lines": [
+              "Come with me.",
+              "Come with us."
+            ]
+          },
+          {
+            "id": "many",
+            "at": 18.494,
+            "caption": "跟我们来。一个人邀请你，换成一群人邀请你，都是介词后面的宾格。",
+            "lines": [
+              "Come with me.",
+              "Come with us."
+            ]
+          },
+          {
+            "id": "map",
+            "at": 25.598,
+            "caption": "把这几组放在一起看。先读左边的主格，再往右找宾格。表示你和它的这两组，写法没有变。",
+            "lines": [
+              "主格与宾格"
+            ]
+          },
+          {
+            "id": "friends",
+            "at": 37.922,
+            "caption": "现在同学们先出发了。你想说，我可以跟他们一起去吗？把表示他们的词换个位置。",
+            "lines": [
+              "they",
+              "Can I go with ___?"
+            ]
+          },
+          {
+            "id": "them",
+            "at": 46.616,
+            "caption": "试着写出他们的宾格。",
+            "lines": [
+              "Can I go with ___?"
+            ]
+          },
+          {
+            "id": "go",
+            "at": 49.994,
+            "caption": "",
+            "lines": [
+              "Can I go with them?"
+            ]
+          },
+          {
+            "id": "goZh",
+            "at": 52.162,
+            "caption": "我能跟他们一起去吗？你看，换了介词后面的人，选词的办法没有变。",
+            "lines": [
+              "Can I go with them?"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "自己写介词后的形式",
+            "review": 25.598,
+            "openAt": 46.616,
+            "at": 48.594,
+            "resume": 49.844
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.128,
+          7.912,
+          16.638,
+          18.494,
+          25.598,
+          37.922,
+          46.616,
+          49.994,
+          52.162
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R05/chapter-4.mp3",
+        "seconds": 30.452,
+        "cues": [
+          {
+            "id": "prompt",
+            "at": 0.75,
+            "caption": "换个小任务。第一句说我们帮本。第二句说本帮助我们。先在心里把两个空补上。",
+            "lines": [
+              "___ help Ben.",
+              "Ben helps ___."
+            ]
+          },
+          {
+            "id": "we",
+            "at": 13.046,
+            "caption": "",
+            "lines": [
+              "We help Ben.",
+              "Ben helps ___."
+            ]
+          },
+          {
+            "id": "end",
+            "at": 15.142,
+            "caption": "",
+            "lines": [
+              "We help Ben.",
+              "Ben helps us."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 16.998,
+            "caption": "两句说的都是我们。作主语，选主格。作动词或介词的宾语，选宾格。换了说话的人，还要重新认一认，这个代词指谁。",
+            "lines": [
+              "We help Ben.",
+              "Ben helps us."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          13.046,
+          15.142,
+          16.998
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/sixth/R05/explain-1.mp3",
+        "seconds": 7.222,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.198
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R05/explain-2.mp3",
+        "seconds": 7.15,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.054
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R05/explain-3.mp3",
+        "seconds": 7.774,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 1.886
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R05/explain-4.mp3",
+        "seconds": 7.702,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R05/explain-5.mp3",
+        "seconds": 7.63,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.126
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R05/explain-6.mp3",
+        "seconds": 8.182,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 1.814
+          }
+        ]
+      }
+    ]
+  },
+  "R06": {
+    "phases": [
+      "物主限定词和名词",
+      "用物主代词代替一整组",
+      "物主形式与说话人",
+      "用名词判断物主形式"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "他说，这是你的包。哪个词能放在包的前面？",
+        "sentence": "It’s ___ bag.",
+        "pieces": [
+          "you",
+          "your",
+          "yours"
+        ],
+        "answer": "your",
+        "hint": "物品的名字还在。找一个能放在名词前面、表示所属的词。",
+        "wordHints": {
+          "you": "这个词可以指你。现在要表示你的。",
+          "yours": "先留意后面的名词。这个形式已经能独立表示你的东西。"
+        }
+      },
+      "2": {
+        "kind": "span",
+        "prompt": "这是米娅的外套。要用刚才那个物主代词把话说短，圈出要一起换掉的部分。",
+        "sentence": "It’s her coat.",
+        "selection": {},
+        "answer": "@1-2",
+        "rangeFeedback": "bounds",
+        "gloss": "coat 外套",
+        "hint": "既要说出是谁的，也要把那件东西一起带上。",
+        "wordHints": {
+          "@1": "找到了是谁的。她的什么？",
+          "@2": "找到了外套。还要把谁的外套说清楚。",
+          "@0-2": "开头的 It’s 还要保留。只圈出表示她的东西的那一组。"
+        }
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "现在是我们队的伞。把我们的写成能单独使用的形式。",
+        "sentence": "This umbrella is ___.",
+        "pieces": [
+          "ours",
+          "our",
+          "us"
+        ],
+        "answer": "ours",
+        "hint": "先想想我们的伞，再想怎么用一个词表示这一整组。",
+        "wordHints": {
+          "our": "这个形式后面还要接名词。我们现在已经说过伞了。",
+          "us": "这个词表示我们，句子要说的是我们的。"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/sixth/R06/chapter-1.mp3",
+        "seconds": 50.716,
+        "cues": [
+          {
+            "id": "story",
+            "at": 1.35,
+            "caption": "排练结束，门口还放着一个包。你认出了米娅的名字，怎么告诉朋友这是谁的？",
+            "lines": [
+              "这是谁的包？"
+            ]
+          },
+          {
+            "id": "name",
+            "at": 9.478,
+            "caption": "",
+            "lines": [
+              "It’s Mia’s bag."
+            ]
+          },
+          {
+            "id": "known",
+            "at": 11.646,
+            "caption": "这是米娅的包。你们刚刚聊到米娅，不想再重复她的名字。听听能换成什么。",
+            "lines": [
+              "It’s Mia’s bag."
+            ]
+          },
+          {
+            "id": "bag",
+            "at": 20.122,
+            "caption": "",
+            "lines": [
+              "It’s Mia’s bag.",
+              "It’s her bag."
+            ]
+          },
+          {
+            "id": "det",
+            "at": 22.05,
+            "caption": "这是她的包。表示她的这个词，放在名词前，说明是谁的。我们把它叫作物主限定词。",
+            "lines": [
+              "It’s her bag."
+            ]
+          },
+          {
+            "id": "you",
+            "at": 31.816,
+            "caption": "如果包是你的，朋友把它递给你，会怎么说？",
+            "lines": [
+              "It’s ___ bag."
+            ]
+          },
+          {
+            "id": "your",
+            "at": 36.054,
+            "caption": "他说，这是你的包。哪个词能放在包的前面？",
+            "lines": [
+              "It’s ___ bag."
+            ]
+          },
+          {
+            "id": "yourBag",
+            "at": 41.928,
+            "caption": "",
+            "lines": [
+              "It’s your bag."
+            ]
+          },
+          {
+            "id": "withNoun",
+            "at": 43.952,
+            "caption": "这是你的包。后面还说出了包，所以选能跟名词搭配的形式。",
+            "lines": [
+              "It’s your bag."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "保留物品名称",
+            "review": 20.122,
+            "openAt": 36.054,
+            "at": 40.528,
+            "resume": 41.778
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.478,
+          11.646,
+          20.122,
+          22.05,
+          31.816,
+          36.054,
+          41.928,
+          43.952
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R06/chapter-2.mp3",
+        "seconds": 64.476,
+        "cues": [
+          {
+            "id": "return",
+            "at": 0.75,
+            "caption": "回到米娅的包。两个人都知道在说包。能把话说短一点吗？",
+            "lines": [
+              "It’s her bag."
+            ]
+          },
+          {
+            "id": "again",
+            "at": 7.084,
+            "caption": "",
+            "lines": [
+              "It’s her bag."
+            ]
+          },
+          {
+            "id": "whole",
+            "at": 9.012,
+            "caption": "注意，变短的是她的包这一整组。我们用一个词，把这一组接过来。",
+            "lines": [
+              "It’s her bag."
+            ]
+          },
+          {
+            "id": "hers",
+            "at": 15.74,
+            "caption": "",
+            "lines": [
+              "It’s her bag.",
+              "It’s hers."
+            ]
+          },
+          {
+            "id": "pronoun",
+            "at": 17.596,
+            "caption": "这是她的。刚刚这个词就能代表她的包。这样的词叫物主代词。后面不用再说一遍包。",
+            "lines": [
+              "It’s her bag.",
+              "It’s hers."
+            ]
+          },
+          {
+            "id": "object",
+            "at": 26.04,
+            "caption": "再听一句。这里读出来的她，能表示她的东西吗？",
+            "lines": [
+              "I called her."
+            ]
+          },
+          {
+            "id": "call",
+            "at": 30.728,
+            "caption": "",
+            "lines": [
+              "I called her."
+            ]
+          },
+          {
+            "id": "person",
+            "at": 32.584,
+            "caption": "我给她打了电话。这里说的是她这个人。放在包的前面，才是表示所属的用法。",
+            "lines": [
+              "I called her.",
+              "It’s her bag.",
+              "It’s hers."
+            ]
+          },
+          {
+            "id": "label",
+            "at": 40.42,
+            "caption": "",
+            "lines": [
+              "It’s her coat."
+            ]
+          },
+          {
+            "id": "alone",
+            "at": 42.318,
+            "caption": "这是米娅的外套。要用刚才那个物主代词把话说短，圈出要一起换掉的部分。",
+            "lines": [
+              "It’s her coat."
+            ]
+          },
+          {
+            "id": "replaceCoat",
+            "at": 50.736,
+            "caption": "她的外套，这两个词一起换。听听缩短以后怎么说。",
+            "lines": [
+              "It’s her coat.",
+              "It’s hers."
+            ]
+          },
+          {
+            "id": "coat",
+            "at": 55.872,
+            "caption": "",
+            "lines": [
+              "It’s hers."
+            ]
+          },
+          {
+            "id": "coatZh",
+            "at": 57.728,
+            "caption": "这是她的。同一个词，刚才代表她的包，现在代表她的外套。",
+            "lines": [
+              "her coat",
+              "It’s hers."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "圈出能一起换掉的词",
+            "review": 9.012,
+            "openAt": 42.318,
+            "at": 49.336,
+            "resume": 50.586
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.084,
+          9.012,
+          15.74,
+          17.596,
+          26.04,
+          30.728,
+          32.584,
+          40.42,
+          42.318,
+          50.736,
+          55.872,
+          57.728
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R06/chapter-3.mp3",
+        "seconds": 59.588,
+        "cues": [
+          {
+            "id": "desk",
+            "at": 0.75,
+            "caption": "现在轮到你在服务台找东西。工作人员指着一把伞，问你。",
+            "lines": [
+              "服务台"
+            ]
+          },
+          {
+            "id": "question",
+            "at": 6.586,
+            "caption": "",
+            "lines": [
+              "Is this your umbrella?"
+            ]
+          },
+          {
+            "id": "askZh",
+            "at": 8.754,
+            "caption": "这是你的伞吗？如果伞就是你的，回答时，你要从自己的角度说，这是我的。",
+            "lines": [
+              "Is this your umbrella?"
+            ]
+          },
+          {
+            "id": "mine",
+            "at": 16.598,
+            "caption": "",
+            "lines": [
+              "Is this your umbrella?",
+              "Yes, it’s mine."
+            ]
+          },
+          {
+            "id": "reply",
+            "at": 19.342,
+            "caption": "你可以说我的伞。也可以只说我的。这两个词要一起记，第二个可不是在第一个后面加个字母就行了。",
+            "lines": [
+              "my umbrella",
+              "mine"
+            ]
+          },
+          {
+            "id": "table",
+            "at": 28.91,
+            "caption": "顺着每一行读。左边后面还要接东西的名字。右边已经能单独使用。表示他的，左右两边写法一样。",
+            "lines": [
+              "后面接名词",
+              "独立使用"
+            ]
+          },
+          {
+            "id": "ours",
+            "at": 41.814,
+            "caption": "现在是我们队的伞。把我们的写成能单独使用的形式。",
+            "lines": [
+              "This umbrella is ___."
+            ]
+          },
+          {
+            "id": "oursLine",
+            "at": 49.608,
+            "caption": "",
+            "lines": [
+              "This umbrella is ours."
+            ]
+          },
+          {
+            "id": "last",
+            "at": 52.112,
+            "caption": "这把伞是我们的。开头已经说出了伞，后面的词可以独立表示我们的伞。",
+            "lines": [
+              "This umbrella is ours."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "自己写出物主代词",
+            "review": 28.91,
+            "openAt": 41.814,
+            "at": 48.208,
+            "resume": 49.458
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.586,
+          8.754,
+          16.598,
+          19.342,
+          28.91,
+          41.814,
+          49.608,
+          52.112
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R06/chapter-4.mp3",
+        "seconds": 30.194,
+        "cues": [
+          {
+            "id": "prompt",
+            "at": 0.75,
+            "caption": "看看这两句。都要说是他的。请你想一想，两处空格的写法会不同吗？",
+            "lines": [
+              "It’s ___ bike.",
+              "The bike is ___."
+            ]
+          },
+          {
+            "id": "his",
+            "at": 11.304,
+            "caption": "",
+            "lines": [
+              "It’s his bike.",
+              "The bike is ___."
+            ]
+          },
+          {
+            "id": "hisEnd",
+            "at": 13.088,
+            "caption": "",
+            "lines": [
+              "It’s his bike.",
+              "The bike is his."
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 15.256,
+            "caption": "这两句写法相同，用法不同。先想清楚是谁的。后面接名词，用物主限定词。要把整组一起说出来，就用能独立站住的物主代词。",
+            "lines": [
+              "It’s his bike.",
+              "The bike is his."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          11.304,
+          13.088,
+          15.256
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/sixth/R06/explain-1.mp3",
+        "seconds": 8.494,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 1.958
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R06/explain-2.mp3",
+        "seconds": 9.662,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.718
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R06/explain-3.mp3",
+        "seconds": 8.278,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.294
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R06/explain-4.mp3",
+        "seconds": 12.2,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 1.958
+          },
+          {
+            "at": 3.672
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R06/explain-5.mp3",
+        "seconds": 9.622,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R06/explain-6.mp3",
+        "seconds": 10.102,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.198
+          }
+        ]
+      }
+    ]
+  },
+  "R07": {
+    "phases": [
+      "this 和 that 的观察位置",
+      "指示词的单复数变化",
+      "指示词单独使用",
+      "用远近和数量确定所指"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "他现在指哪一个？",
+        "sentence": "This one is better.",
+        "pieces": [
+          "左边",
+          "右边"
+        ],
+        "answer": "右边",
+        "gloss": "one 代指盒子 · better 更好",
+        "hint": "先找到正在说话的人。开头的 This 表示离他近，还是离他远？",
+        "wordHints": {
+          "左边": "左边离米娅近。现在是谁在说 This？从他的位置再看一次。"
+        }
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "换成你手边的几本书。自己写出表示这些的词。",
+        "sentence": "___ books are new.",
+        "pieces": [
+          "these",
+          "this",
+          "those"
+        ],
+        "answer": "these",
+        "gloss": "book 书 · new 新的",
+        "hint": "在你手边，还是近处。从这本变成这几本，要换成复数。",
+        "wordHints": {
+          "this": "远近没错。手边有好几本，试试复数形式。",
+          "those": "复数选对了。书就在你手边，要说这些。"
+        }
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "还是本在说话。读这句话，他请你搬哪一堆？",
+        "sentence": "Can you carry those?",
+        "pieces": [
+          "近处的两个",
+          "远处的两个"
+        ],
+        "answer": "远处的两个",
+        "gloss": "carry 搬运",
+        "hint": "从本的位置看。最后一个词表示的是这些，还是那些？",
+        "wordHints": {
+          "近处的两个": "本自己要搬的是 these。请你帮忙时，他把最后一个词换成了什么？"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/sixth/R07/chapter-1.mp3",
+        "seconds": 51.396,
+        "cues": [
+          {
+            "id": "setup",
+            "at": 1.35,
+            "caption": "教室两头各放了一个盒子。米娅站在左边，本在右边。先听米娅怎么跟本说。",
+            "lines": [
+              "从米娅的位置看"
+            ]
+          },
+          {
+            "id": "near",
+            "at": 8.986,
+            "caption": "",
+            "lines": [
+              "This box is heavy."
+            ]
+          },
+          {
+            "id": "close",
+            "at": 10.914,
+            "caption": "这个盒子很重。她说的是手边的这一个。看看她指到的地方。",
+            "lines": [
+              "This box is heavy."
+            ]
+          },
+          {
+            "id": "far",
+            "at": 17.848,
+            "caption": "",
+            "lines": [
+              "This box is heavy.",
+              "That box is light."
+            ]
+          },
+          {
+            "id": "point",
+            "at": 20.352,
+            "caption": "那个盒子很轻。现在她指的是远处的那一个。像这样指明人或东西的词，叫指示词。",
+            "lines": [
+              "This box is heavy.",
+              "That box is light."
+            ]
+          },
+          {
+            "id": "shift",
+            "at": 29.728,
+            "caption": "盒子没有动。站在另一头的本开口了。",
+            "lines": [
+              "Ben · 右边"
+            ]
+          },
+          {
+            "id": "ben",
+            "at": 33.708,
+            "caption": "",
+            "lines": [
+              "This one is better."
+            ]
+          },
+          {
+            "id": "find",
+            "at": 35.892,
+            "caption": "他现在指哪一个？",
+            "lines": [
+              "This one is better."
+            ]
+          },
+          {
+            "id": "betterZh",
+            "at": 38.97,
+            "caption": "这个更好。",
+            "lines": [
+              "This one is better."
+            ]
+          },
+          {
+            "id": "stable",
+            "at": 40.54,
+            "caption": "就是右边这个。米娅说那个，而本就在它旁边，说的是这个。所以先找说话的人，再判断远近。",
+            "lines": [
+              "That box is light.",
+              "This one is better."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "按说话人的位置找盒子",
+            "review": 29.728,
+            "openAt": 35.892,
+            "at": 37.57,
+            "resume": 38.82
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.986,
+          10.914,
+          17.848,
+          20.352,
+          29.728,
+          33.708,
+          35.892,
+          38.97,
+          40.54
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R07/chapter-2.mp3",
+        "seconds": 48.008,
+        "cues": [
+          {
+            "id": "stay",
+            "at": 0.75,
+            "caption": "还是本说话。现在他手边又添了一个盒子。数量变了，开头的词也要换。",
+            "lines": [
+              "This box is light."
+            ]
+          },
+          {
+            "id": "many",
+            "at": 7.958,
+            "caption": "",
+            "lines": [
+              "These boxes are light."
+            ]
+          },
+          {
+            "id": "manyZh",
+            "at": 10.366,
+            "caption": "这些盒子很轻。从这一个到这几个，指示词、名词和后面的动词一起变。",
+            "lines": [
+              "This box is light.",
+              "These boxes are light."
+            ]
+          },
+          {
+            "id": "other",
+            "at": 18.464,
+            "caption": "远处也摆上了两个重盒子。这回，本指向教室另一头。",
+            "lines": [
+              "远处 · 两个"
+            ]
+          },
+          {
+            "id": "those",
+            "at": 24.648,
+            "caption": "",
+            "lines": [
+              "Those boxes are heavy."
+            ]
+          },
+          {
+            "id": "otherZh",
+            "at": 27.224,
+            "caption": "那些盒子很重。近处的几个说这些，远处的几个说那些。",
+            "lines": [
+              "These boxes are light.",
+              "Those boxes are heavy."
+            ]
+          },
+          {
+            "id": "write",
+            "at": 33.662,
+            "caption": "换成你手边的几本书。自己写出表示这些的词。",
+            "lines": [
+              "___ books are new."
+            ]
+          },
+          {
+            "id": "books",
+            "at": 39.368,
+            "caption": "",
+            "lines": [
+              "These books are new."
+            ]
+          },
+          {
+            "id": "booksZh",
+            "at": 41.392,
+            "caption": "这些书是新的。写在句子开头，别忘了把首字母大写。",
+            "lines": [
+              "These books are new."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "把近处的一个换成多个",
+            "review": 7.958,
+            "openAt": 33.662,
+            "at": 37.968,
+            "resume": 39.218
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.958,
+          10.366,
+          18.464,
+          24.648,
+          27.224,
+          33.662,
+          39.368,
+          41.392
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R07/chapter-3.mp3",
+        "seconds": 41.986,
+        "cues": [
+          {
+            "id": "carry",
+            "at": 0.75,
+            "caption": "你来帮忙。大家都看得见那两堆盒子，本把手搭在身边的两个上面。",
+            "lines": [
+              "Ben"
+            ]
+          },
+          {
+            "id": "long",
+            "at": 7.376,
+            "caption": "",
+            "lines": [
+              "I can carry these boxes."
+            ]
+          },
+          {
+            "id": "omit",
+            "at": 10.192,
+            "caption": "这些盒子我能搬。既然都看得见，盒子这个词还可以不说。听。",
+            "lines": [
+              "I can carry these boxes."
+            ]
+          },
+          {
+            "id": "short",
+            "at": 18.36,
+            "caption": "",
+            "lines": [
+              "I can carry these."
+            ]
+          },
+          {
+            "id": "shortZh",
+            "at": 20.624,
+            "caption": "这些我能搬。这里，表示这些的词单独使用，自己就能指出要搬的东西。",
+            "lines": [
+              "I can carry these boxes.",
+              "I can carry these."
+            ]
+          },
+          {
+            "id": "which",
+            "at": 28.758,
+            "caption": "还是本在说话。读这句话，他请你搬哪一堆？",
+            "lines": [
+              "Can you carry those?"
+            ]
+          },
+          {
+            "id": "help",
+            "at": 33.984,
+            "caption": "",
+            "lines": [
+              "Can you carry those?"
+            ]
+          },
+          {
+            "id": "helpZh",
+            "at": 36.248,
+            "caption": "你能搬那些吗？他请你搬的，是离他远的那两个盒子。",
+            "lines": [
+              "Can you carry those?"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "从一句话里找出所指",
+            "review": 18.36,
+            "openAt": 28.758,
+            "at": 32.584,
+            "resume": 33.834
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.376,
+          10.192,
+          18.36,
+          20.624,
+          28.758,
+          33.984,
+          36.248
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R07/chapter-4.mp3",
+        "seconds": 29.42,
+        "cues": [
+          {
+            "id": "prompt",
+            "at": 0.75,
+            "caption": "轮到你整理桌面。手边一支笔，远处几支笔。说说这支笔，那几支笔。",
+            "lines": [
+              "一支 · 近",
+              "几支 · 远"
+            ]
+          },
+          {
+            "id": "pen",
+            "at": 12.496,
+            "caption": "",
+            "lines": [
+              "this pen"
+            ]
+          },
+          {
+            "id": "pens",
+            "at": 14.424,
+            "caption": "",
+            "lines": [
+              "this pen",
+              "those pens"
+            ]
+          },
+          {
+            "id": "sum",
+            "at": 16.352,
+            "caption": "现场指东西，先站到说话人的位置看远近，再看指一个还是多个。指示词可以放在名词前。双方都知道指什么时，也可以单独用。",
+            "lines": [
+              "this · these",
+              "that · those"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          12.496,
+          14.424,
+          16.352
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/sixth/R07/explain-1.mp3",
+        "seconds": 8.518,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R07/explain-2.mp3",
+        "seconds": 8.662,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R07/explain-3.mp3",
+        "seconds": 11.206,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R07/explain-4.mp3",
+        "seconds": 9.142,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R07/explain-5.mp3",
+        "seconds": 9.238,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.054
+          }
+        ]
+      }
+    ]
+  },
+  "R08": {
+    "phases": [
+      "some 和 any 与说话意图",
+      "指人和指物的不定代词",
+      "肯定句里 any 的含义",
+      "按用意理解范围"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "朋友这样问，是准备做什么？",
+        "sentence": "Would you like some juice?",
+        "pieces": [
+          "查还有没有果汁",
+          "请你喝点果汁"
+        ],
+        "answer": "请你喝点果汁",
+        "gloss": "juice 果汁",
+        "hint": "他在问你想不想喝，还是在问柜子里有没有？"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "你到教室了。桌椅都在，却没见到一个同学。给朋友发消息，空格里填哪个词？",
+        "sentence": "I can’t see ___ in the room.",
+        "pieces": [
+          "anyone",
+          "anything"
+        ],
+        "answer": "anyone",
+        "gloss": "see 看见 · room 房间",
+        "hint": "桌椅是看得见的。你想告诉朋友，没看见的是什么？",
+        "wordHints": {
+          "anything": "这样说，连桌椅也看不见了。你原本在找谁？"
+        }
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "刚才的话允许你怎么挑？",
+        "sentence": "You can choose any cup.",
+        "pieces": [
+          "指定了一个杯子",
+          "三个里随便挑一个",
+          "必须把三个都拿走"
+        ],
+        "answer": "三个里随便挑一个",
+        "gloss": "choose 选择 · cup 杯子",
+        "hint": "前面说可以挑。看看后面有没有指定哪一只。"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/sixth/R08/chapter-1.mp3",
+        "seconds": 60.767,
+        "cues": [
+          {
+            "id": "tea",
+            "at": 1.35,
+            "caption": "搬完盒子，大家想歇一会儿。你走进茶水间，还不知道有没有茶。",
+            "lines": [
+              "茶水间"
+            ]
+          },
+          {
+            "id": "askTea",
+            "at": 7.474,
+            "caption": "",
+            "lines": [
+              "Do we have any tea?"
+            ]
+          },
+          {
+            "id": "check",
+            "at": 9.81,
+            "caption": "我们有茶吗？你只想确认有没有。这种问法里，常用这个词。",
+            "lines": [
+              "Do we have any tea?"
+            ]
+          },
+          {
+            "id": "yes",
+            "at": 16.986,
+            "caption": "",
+            "lines": [
+              "We have some tea."
+            ]
+          },
+          {
+            "id": "amount",
+            "at": 19.082,
+            "caption": "我们有些茶。有一些，没说具体多少。要是茶刚好喝完了呢？",
+            "lines": [
+              "We have some tea."
+            ]
+          },
+          {
+            "id": "no",
+            "at": 26.118,
+            "caption": "",
+            "lines": [
+              "We don’t have any tea."
+            ]
+          },
+          {
+            "id": "none",
+            "at": 28.286,
+            "caption": "我们一点茶也没有。这个词跟前面的否定搭配，才说出了连一点都没有。",
+            "lines": [
+              "We don’t have any tea."
+            ]
+          },
+          {
+            "id": "serve",
+            "at": 35.53,
+            "caption": "",
+            "lines": [
+              "Would you like some tea?"
+            ]
+          },
+          {
+            "id": "offer",
+            "at": 38.197,
+            "caption": "要喝点茶吗？这也是问句。可现在茶就在手里，你正招待客人。说话的用意不同，选词就可能不同。",
+            "lines": [
+              "Do we have any tea?",
+              "Would you like some tea?"
+            ]
+          },
+          {
+            "id": "intent",
+            "at": 48.721,
+            "caption": "朋友这样问，是准备做什么？",
+            "lines": [
+              "Would you like some juice?"
+            ]
+          },
+          {
+            "id": "juice",
+            "at": 52.915,
+            "caption": "",
+            "lines": [
+              "Would you like some juice?"
+            ]
+          },
+          {
+            "id": "juiceZh",
+            "at": 55.251,
+            "caption": "想喝点果汁吗？这里说一些，是主动问你要不要来点儿。",
+            "lines": [
+              "Would you like some juice?"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "从问话听出用意",
+            "review": 35.53,
+            "openAt": 48.721,
+            "at": 51.515,
+            "resume": 52.765
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          7.474,
+          9.81,
+          16.986,
+          19.082,
+          26.118,
+          28.286,
+          35.53,
+          38.197,
+          48.721,
+          52.915,
+          55.251
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R08/chapter-2.mp3",
+        "seconds": 62.16,
+        "cues": [
+          {
+            "id": "phone",
+            "at": 0.75,
+            "caption": "你刚才不在。朋友指了指你的手机。",
+            "lines": [
+              "谁来过电话？"
+            ]
+          },
+          {
+            "id": "someone",
+            "at": 5.114,
+            "caption": "",
+            "lines": [
+              "Someone called."
+            ]
+          },
+          {
+            "id": "who",
+            "at": 7.138,
+            "caption": "有人打过电话。知道有人，还不知道具体是谁。把这两部分合起来，就可以代指某个人。",
+            "lines": [
+              "some + one",
+              "Someone called."
+            ]
+          },
+          {
+            "id": "something",
+            "at": 16.706,
+            "caption": "",
+            "lines": [
+              "I brought something."
+            ]
+          },
+          {
+            "id": "what",
+            "at": 18.73,
+            "caption": "我带了点东西。后半截换成表示东西的词，就从指人变成了指物。像这样的词，叫不定代词。",
+            "lines": [
+              "someone",
+              "something"
+            ]
+          },
+          {
+            "id": "anyone",
+            "at": 28.254,
+            "caption": "",
+            "lines": [
+              "Did anyone call?"
+            ]
+          },
+          {
+            "id": "question",
+            "at": 30.422,
+            "caption": "有人来过电话吗？不确定有没有人打来，就可以这样问。再看看同一排里，哪个词指东西。",
+            "lines": [
+              "Did anyone call?",
+              "anyone",
+              "anything"
+            ]
+          },
+          {
+            "id": "room",
+            "at": 40.076,
+            "caption": "你到教室了。桌椅都在，却没见到一个同学。给朋友发消息，空格里填哪个词？",
+            "lines": [
+              "I can’t see ___ in the room."
+            ]
+          },
+          {
+            "id": "empty",
+            "at": 49.862,
+            "caption": "",
+            "lines": [
+              "I can’t see anyone in the room."
+            ]
+          },
+          {
+            "id": "emptyZh",
+            "at": 52.654,
+            "caption": "我在房间里一个人也没看见。换成下面这个词，意思就成了什么也看不见，连桌椅也看不见了。",
+            "lines": [
+              "I can’t see anyone in the room.",
+              "I can’t see anything in the room."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "分清人和物",
+            "review": 28.254,
+            "openAt": 40.076,
+            "at": 48.462,
+            "resume": 49.712
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.114,
+          7.138,
+          16.706,
+          18.73,
+          28.254,
+          30.422,
+          40.076,
+          49.862,
+          52.654
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R08/chapter-3.mp3",
+        "seconds": 29.042,
+        "cues": [
+          {
+            "id": "cups",
+            "at": 0.75,
+            "caption": "桌上摆着三个杯子。主人让你自己挑，听听看。",
+            "lines": [
+              "挑杯子"
+            ]
+          },
+          {
+            "id": "choose",
+            "at": 5.478,
+            "caption": "",
+            "lines": [
+              "You can choose any cup."
+            ]
+          },
+          {
+            "id": "freedom",
+            "at": 7.646,
+            "caption": "刚才的话允许你怎么挑？",
+            "lines": [
+              "You can choose any cup."
+            ]
+          },
+          {
+            "id": "free",
+            "at": 11.432,
+            "caption": "你随便挑一个杯子就行。这里没有提问，也没有否定。这个词说的是，不管选哪一个都可以。",
+            "lines": [
+              "You can choose any cup."
+            ]
+          },
+          {
+            "id": "join",
+            "at": 20.476,
+            "caption": "",
+            "lines": [
+              "Anyone can join."
+            ]
+          },
+          {
+            "id": "joinZh",
+            "at": 22.644,
+            "caption": "谁都能参加。把任选的范围换成人，就是不管谁来都行。",
+            "lines": [
+              "Anyone can join."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "听清允许的范围",
+            "review": 5.478,
+            "openAt": 7.646,
+            "at": 10.032,
+            "resume": 11.282
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          5.478,
+          7.646,
+          11.432,
+          20.476,
+          22.644
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R08/chapter-4.mp3",
+        "seconds": 18.286,
+        "cues": [
+          {
+            "id": "sum",
+            "at": 0.75,
+            "caption": "先听用意。说有一些，或者主动招待，常用第一组。问有没有，或在否定里说一点也没有，常用第二组。说可以任选，也用第二组。再看后半截，分清指人还是指物。",
+            "lines": [
+              "some",
+              "any"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/sixth/R08/explain-1.mp3",
+        "seconds": 10.99,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R08/explain-2.mp3",
+        "seconds": 8.662,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.198
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R08/explain-3.mp3",
+        "seconds": 9.142,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.126
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R08/explain-4.mp3",
+        "seconds": 9.934,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R08/explain-5.mp3",
+        "seconds": 9.31,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R08/explain-6.mp3",
+        "seconds": 8.014,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      }
+    ]
+  },
+  "R09": {
+    "phases": [
+      "each 和 every 后的名词形式",
+      "指定一群人中的每一位",
+      "all 和 both 的范围",
+      "按个体或整体选形式"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "换成每个孩子领一张票。选出合适的名词。",
+        "sentence": "Every ___ gets a ticket.",
+        "pieces": [
+          "children",
+          "child"
+        ],
+        "answer": "child",
+        "gloss": "child 孩子 · children 孩子们 · ticket 票",
+        "hint": "想想按一位一位说的时候，后面的名词用什么形式。"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "说我们当中的每一个人。空格只能放一个词。",
+        "sentence": "___ of us has a ticket.",
+        "pieces": [
+          "Every",
+          "Each"
+        ],
+        "answer": "Each",
+        "gloss": "us 我们 · ticket 票",
+        "hint": "如果选另一种说法，还得多补一个词才能接上后半段。"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "轮到你发地图了。按通知点选领取人，再确认。",
+        "sentence": "All three students need a map.",
+        "pieces": [
+          "选了一位",
+          "选了两位",
+          "三位都选"
+        ],
+        "answer": "三位都选",
+        "gloss": "need 需要 · map 地图",
+        "hint": "看看通知开头说的是这组里的几个人。",
+        "wordHints": {
+          "选了一位": "先保留这一位。还有人也包括在内吗？",
+          "选了两位": "你留下了一位。通知里把谁排除在外了吗？"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/sixth/R09/chapter-1.mp3",
+        "seconds": 61.25,
+        "cues": [
+          {
+            "id": "desk",
+            "at": 1.35,
+            "caption": "工作坊要开始了。三位同学来签到。你负责发入场卡，先听老师怎么交代。",
+            "lines": [
+              "谁领到了卡？"
+            ]
+          },
+          {
+            "id": "each",
+            "at": 8.914,
+            "caption": "",
+            "lines": [
+              "Each student gets a card."
+            ]
+          },
+          {
+            "id": "one",
+            "at": 11.418,
+            "caption": "每位同学领一张卡。先给米娅，再给本，还有里奥。一个一个看，每个人手里都有一张。",
+            "lines": [
+              "Each student gets a card."
+            ]
+          },
+          {
+            "id": "every",
+            "at": 21.406,
+            "caption": "",
+            "lines": [
+              "Every student gets a card."
+            ]
+          },
+          {
+            "id": "cover",
+            "at": 23.814,
+            "caption": "每位同学都有一张卡。换了开头的词，拿到卡的人没变。前一句把目光放到每个人身上，后一句更关心有没有漏掉谁。",
+            "lines": [
+              "Each student gets a card.",
+              "Every student gets a card."
+            ]
+          },
+          {
+            "id": "single",
+            "at": 35.942,
+            "caption": "这里两种说法都可以。虽然三个人都领到了卡，说每一位时，后面的名词用单数，动词也跟着用单数。",
+            "lines": [
+              "Each student gets a card.",
+              "Every student gets a card."
+            ]
+          },
+          {
+            "id": "noun",
+            "at": 46.018,
+            "caption": "换成每个孩子领一张票。选出合适的名词。",
+            "lines": [
+              "Every ___ gets a ticket."
+            ]
+          },
+          {
+            "id": "ticket",
+            "at": 51.412,
+            "caption": "",
+            "lines": [
+              "Every child gets a ticket."
+            ]
+          },
+          {
+            "id": "ticketZh",
+            "at": 53.916,
+            "caption": "每个孩子领一张票。孩子有好几个，紧跟在这个词后面的名词却是单数。",
+            "lines": [
+              "Every child gets a ticket."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "选择名词形式",
+            "review": 35.942,
+            "openAt": 46.018,
+            "at": 50.012,
+            "resume": 51.262
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.914,
+          11.418,
+          21.406,
+          23.814,
+          35.942,
+          46.018,
+          51.412,
+          53.916
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R09/chapter-2.mp3",
+        "seconds": 47.358,
+        "cues": [
+          {
+            "id": "group",
+            "at": 0.75,
+            "caption": "再看领到卡的三位同学。我们可以把他们当成一组，来说这组里的每一位。",
+            "lines": [
+              "the students",
+              "them"
+            ]
+          },
+          {
+            "id": "of",
+            "at": 7.374,
+            "caption": "",
+            "lines": [
+              "Each of them gets a card."
+            ]
+          },
+          {
+            "id": "inside",
+            "at": 9.878,
+            "caption": "他们每人领一张卡。后面说的是他们，指出是哪一组人。前面这个词，再从这组里一个一个看。",
+            "lines": [
+              "Each of them gets a card."
+            ]
+          },
+          {
+            "id": "everyOne",
+            "at": 19.804,
+            "caption": "",
+            "lines": [
+              "Every one of them gets a card."
+            ]
+          },
+          {
+            "id": "oneWord",
+            "at": 22.308,
+            "caption": "他们每个人都领一张卡。用第二种说法时，中间要加上表示一个的词。不能直接接上后面这一段。",
+            "lines": [
+              "Each of them",
+              "Every one of them"
+            ]
+          },
+          {
+            "id": "ofThem",
+            "at": 31.562,
+            "caption": "说我们当中的每一个人。空格只能放一个词。",
+            "lines": [
+              "___ of us has a ticket."
+            ]
+          },
+          {
+            "id": "us",
+            "at": 37.748,
+            "caption": "",
+            "lines": [
+              "Each of us has a ticket."
+            ]
+          },
+          {
+            "id": "usZh",
+            "at": 40.324,
+            "caption": "我们每人都有一张票。开头用这个词，可以直接接上表示我们当中的这一段。",
+            "lines": [
+              "Each of us has a ticket."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "接上指定的一组",
+            "review": 19.804,
+            "openAt": 31.562,
+            "at": 36.348,
+            "resume": 37.598
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.374,
+          9.878,
+          19.804,
+          22.308,
+          31.562,
+          37.748,
+          40.324
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R09/chapter-3.mp3",
+        "seconds": 47.976,
+        "cues": [
+          {
+            "id": "look",
+            "at": 0.75,
+            "caption": "现在老师只想确认一件事。大家的卡都发齐了吗？这回把三个人放在一起看。",
+            "lines": [
+              "三个人一起看"
+            ]
+          },
+          {
+            "id": "all",
+            "at": 8.146,
+            "caption": "",
+            "lines": [
+              "All three students have a card."
+            ]
+          },
+          {
+            "id": "allZh",
+            "at": 10.722,
+            "caption": "三位同学都有卡。开头这个词把三个人全部包括进来。说到三位同学，名词用复数，动词也跟着变。",
+            "lines": [
+              "All three students have a card."
+            ]
+          },
+          {
+            "id": "send",
+            "at": 21.106,
+            "caption": "轮到你发地图了。按通知点选领取人，再确认。",
+            "lines": [
+              "All three students need a map."
+            ]
+          },
+          {
+            "id": "map",
+            "at": 27.124,
+            "caption": "",
+            "lines": [
+              "All three students need a map."
+            ]
+          },
+          {
+            "id": "mapZh",
+            "at": 30.252,
+            "caption": "三位同学都需要地图。一个也不能漏。现在里奥先走了，桌边只剩两个人。",
+            "lines": [
+              "All three students need a map."
+            ]
+          },
+          {
+            "id": "both",
+            "at": 37.768,
+            "caption": "",
+            "lines": [
+              "Both students have a map."
+            ]
+          },
+          {
+            "id": "bothZh",
+            "at": 40.032,
+            "caption": "两位同学都有地图。说两个人都，用这个词，就把范围限定在这两位身上了。",
+            "lines": [
+              "Both students have a map."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "照通知找领取人",
+            "review": 8.146,
+            "openAt": 21.106,
+            "at": 25.724,
+            "resume": 26.974
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.146,
+          10.722,
+          21.106,
+          27.124,
+          30.252,
+          37.768,
+          40.032
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R09/chapter-4.mp3",
+        "seconds": 18.454,
+        "cues": [
+          {
+            "id": "sum",
+            "at": 0.75,
+            "caption": "说每一位，常用上面两个词，直接跟单数可数名词。指定一组人，留意中间要不要多加一个词。合起来说多人都怎样，下面接复数名词。说两个人都怎样，还有专门的说法。",
+            "lines": [
+              "each · every",
+              "all · both"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/sixth/R09/explain-1.mp3",
+        "seconds": 8.59,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.294
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R09/explain-2.mp3",
+        "seconds": 9.046,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R09/explain-3.mp3",
+        "seconds": 10.174,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R09/explain-4.mp3",
+        "seconds": 9.475,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.627
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R09/explain-5.mp3",
+        "seconds": 9.79,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R09/explain-6.mp3",
+        "seconds": 9.694,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.126
+          }
+        ]
+      }
+    ]
+  },
+  "R10": {
+    "phases": [
+      "指令中的 both",
+      "either 与选择范围",
+      "neither 的作用范围",
+      "两者之间的三种范围"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "现在笔放回了桌上。照这句指令，选好要装的笔，再确认。",
+        "sentence": "Take both pens.",
+        "pieces": [
+          "一支",
+          "两支",
+          "一支也不拿"
+        ],
+        "answer": "两支",
+        "gloss": "take 拿 · pen 笔",
+        "hint": "想想笔袋里刚才装了几支。",
+        "wordHints": {
+          "一支": "已经选了一支。指令里有没有把另一支也算上？",
+          "一支也不拿": "Take 是让你拿笔。再看 both，哪些笔要一起装进去？"
+        }
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "这次照新的指令装笔袋。你来挑。",
+        "sentence": "Take either pen.",
+        "pieces": [
+          "两支",
+          "一支也不拿",
+          "一支"
+        ],
+        "answer": "一支",
+        "gloss": "take 拿 · pen 笔",
+        "hint": "拿笔和挑笔袋一样，有几种选法？最后要放进去几支？",
+        "wordHints": {
+          "两支": "两支都装是 both。再想想，随你挑和全带上，意思一样吗？",
+          "一支也不拿": "Take 让你拿笔。两种颜色你都可以挑。"
+        }
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "照这句话，把能用的笔选出来。",
+        "sentence": "Neither pen works.",
+        "pieces": [
+          "一支",
+          "两支",
+          "都不能用"
+        ],
+        "answer": "都不能用",
+        "gloss": "work 能用",
+        "hint": "想想刚才的两把钥匙。换成笔，句首的词管哪几支？",
+        "wordHints": {
+          "一支": "你只排除了一支。Neither 有没有给另一支留例外？",
+          "两支": "你选了两支能用的。再看看句首，这句话有没有否定的意思？"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/sixth/R10/chapter-1.mp3",
+        "seconds": 32.64,
+        "cues": [
+          {
+            "id": "pair",
+            "at": 1.35,
+            "caption": "在工作坊里，你要挑笔画海报。桌上只有两支笔，一支蓝的，一支橙的。",
+            "lines": [
+              "画海报"
+            ]
+          },
+          {
+            "id": "both",
+            "at": 8.534,
+            "caption": "",
+            "lines": [
+              "Take both pens."
+            ]
+          },
+          {
+            "id": "bothZh",
+            "at": 10.798,
+            "caption": "把两支笔都拿上。看，蓝的和橙的一起放进了笔袋。这里说的是两支，后面跟复数名词。",
+            "lines": [
+              "Take both pens."
+            ]
+          },
+          {
+            "id": "pack",
+            "at": 22.054,
+            "caption": "现在笔放回了桌上。照这句指令，选好要装的笔，再确认。",
+            "lines": [
+              "Take both pens."
+            ]
+          },
+          {
+            "id": "packed",
+            "at": 29.2,
+            "caption": "这样两种颜色都带上了。",
+            "lines": [
+              "Take both pens."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "按指令装笔袋",
+            "review": 8.534,
+            "openAt": 22.054,
+            "at": 27.8,
+            "resume": 29.05
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.534,
+          10.798,
+          22.054,
+          29.2
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R10/chapter-2.mp3",
+        "seconds": 29.704,
+        "cues": [
+          {
+            "id": "either",
+            "at": 0.75,
+            "caption": "",
+            "lines": [
+              "两个笔袋，你想用哪个？",
+              "Either is fine."
+            ]
+          },
+          {
+            "id": "eitherZh",
+            "at": 3.076,
+            "caption": "这个词说的是，不管选哪一个都可以。",
+            "lines": [
+              "两个笔袋，你想用哪个？",
+              "Either is fine."
+            ]
+          },
+          {
+            "id": "take",
+            "at": 7.66,
+            "caption": "这次照新的指令装笔袋。你来挑。",
+            "lines": [
+              "Take either pen."
+            ]
+          },
+          {
+            "id": "pen",
+            "at": 12.166,
+            "caption": "",
+            "lines": [
+              "Take either pen."
+            ]
+          },
+          {
+            "id": "choice",
+            "at": 14.502,
+            "caption": "任选一支笔。选蓝的可以，选橙的也可以。你只需要拿一支，所以这里的名词用单数。",
+            "lines": [
+              "Take either pen."
+            ]
+          },
+          {
+            "id": "fine",
+            "at": 24.018,
+            "caption": "",
+            "lines": [
+              "Either is fine.",
+              "Either pen is fine."
+            ]
+          },
+          {
+            "id": "fineZh",
+            "at": 26.594,
+            "caption": "哪一支都行。",
+            "lines": [
+              "Either is fine.",
+              "Either pen is fine."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "按新指令选笔",
+            "review": 0.75,
+            "openAt": 7.66,
+            "at": 10.766,
+            "resume": 12.016
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          3.076,
+          7.66,
+          12.166,
+          14.502,
+          24.018,
+          26.594
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R10/chapter-3.mp3",
+        "seconds": 33.61,
+        "cues": [
+          {
+            "id": "keys",
+            "at": 0.75,
+            "caption": "",
+            "lines": [
+              "哪把钥匙能打开柜子？",
+              "Neither key fits."
+            ]
+          },
+          {
+            "id": "neitherZh",
+            "at": 3.384,
+            "caption": "两把钥匙都不合适。注意，这个词后面直接跟名词时，也用单数。",
+            "lines": [
+              "Neither key fits."
+            ]
+          },
+          {
+            "id": "works",
+            "at": 11.122,
+            "caption": "照这句话，把能用的笔选出来。",
+            "lines": [
+              "Neither pen works."
+            ]
+          },
+          {
+            "id": "neither",
+            "at": 15.562,
+            "caption": "",
+            "lines": [
+              "Neither pen works."
+            ]
+          },
+          {
+            "id": "test",
+            "at": 17.826,
+            "caption": "你先在纸上试了试。蓝笔没写出字，再试橙笔，也没写出来。",
+            "lines": [
+              "Neither pen works."
+            ]
+          },
+          {
+            "id": "zero",
+            "at": 24.536,
+            "caption": "能用的一支也没有。英文里，否定的意思已经在开头了，后面的动词不用再加否定。",
+            "lines": [
+              "Neither pen works."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "选出能用的笔",
+            "review": 0.75,
+            "openAt": 11.122,
+            "at": 14.162,
+            "resume": 15.412
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          3.384,
+          11.122,
+          15.562,
+          17.826,
+          24.536
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R10/chapter-4.mp3",
+        "seconds": 16.298,
+        "cues": [
+          {
+            "id": "sum",
+            "at": 0.75,
+            "caption": "范围是两个，先想清楚要表达什么。两个都包括，后面直接接复数名词。任选其一，或者两者都不，这两个词后面直接接可数名词，都用单数。",
+            "lines": [
+              "both pens",
+              "either pen",
+              "neither pen"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/sixth/R10/explain-1.mp3",
+        "seconds": 7.774,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.126
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R10/explain-2.mp3",
+        "seconds": 6.91,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.054
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R10/explain-3.mp3",
+        "seconds": 8.662,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R10/explain-4.mp3",
+        "seconds": 9.382,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R10/explain-5.mp3",
+        "seconds": 9.478,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      }
+    ]
+  },
+  "R11": {
+    "phases": [
+      "再来一个与剩下的那一个",
+      "the others 的指代范围",
+      "other 和 others 的用法",
+      "从范围和数量判断所指"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "一共两个袋子，我拿了一个。请你明确说出剩下的那个。",
+        "sentence": "Take ___ bag.",
+        "pieces": [
+          "another",
+          "the other",
+          "others"
+        ],
+        "answer": "the other",
+        "gloss": "bag 袋子",
+        "hint": "袋子一共几个？哪一个还没拿，是不是已经确定了？",
+        "wordHints": {
+          "another": "这能说再拿一个。这里要明确点出两者中剩下的那一个。",
+          "others": "这个形式能单独代替多个东西。这里后面还说出了袋子。"
+        }
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "轮到你了。照这句指令选好贴纸，再确认。",
+        "sentence": "Take the others.",
+        "pieces": [
+          "只选一枚",
+          "其余两枚"
+        ],
+        "answer": "其余两枚",
+        "gloss": "take 拿走",
+        "hint": "先找已经拿走的。剩下的里面，有哪一枚可以漏掉吗？",
+        "wordHints": {
+          "只选一枚": "这枚选对了。还有贴纸留在桌上吗？"
+        }
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "图书馆里，有人在读书，另一些人在画画。把第二句补完整。",
+        "sentence": "Some people read.\n___ people draw.",
+        "pieces": [
+          "Others",
+          "Another",
+          "Other"
+        ],
+        "answer": "Other",
+        "gloss": "read 阅读 · draw 画画",
+        "hint": "看看空格后面，表示人的名词还在吗？",
+        "wordHints": {
+          "Others": "这个词自己就能代表另一些人。再看空格后面还写了什么。",
+          "Another": "这里要说的是另一些人。看看后面的名词是单数还是复数。"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/sixth/R11/chapter-1.mp3",
+        "seconds": 54.498,
+        "cues": [
+          {
+            "id": "shop",
+            "at": 1.35,
+            "caption": "海报印好了。老师在分装信封，你手里已经有一枚贴纸，想再要一枚。",
+            "lines": [
+              "再要一枚"
+            ]
+          },
+          {
+            "id": "another",
+            "at": 8.818,
+            "caption": "",
+            "lines": [
+              "Can I have another sticker?"
+            ]
+          },
+          {
+            "id": "extra",
+            "at": 11.226,
+            "caption": "能再给我一枚贴纸吗？没指定哪一枚，再来一个就行。后面直接跟单数可数名词。",
+            "lines": [
+              "Can I have another sticker?"
+            ]
+          },
+          {
+            "id": "pair",
+            "at": 19.562,
+            "caption": "换一个条件。桌上总共两枚贴纸。你已经拿了一枚，现在只剩下哪一枚，大家都看得见。",
+            "lines": [
+              "桌上原来有两枚"
+            ]
+          },
+          {
+            "id": "other",
+            "at": 28.628,
+            "caption": "",
+            "lines": [
+              "Take the other sticker."
+            ]
+          },
+          {
+            "id": "lastOne",
+            "at": 30.724,
+            "caption": "把另一枚贴纸拿走。说的就是两枚里剩下的那一枚。前面多了一个表示特指的词。",
+            "lines": [
+              "Take the other sticker."
+            ]
+          },
+          {
+            "id": "bag",
+            "at": 39.86,
+            "caption": "一共两个袋子，我拿了一个。请你明确说出剩下的那个。",
+            "lines": [
+              "Take ___ bag."
+            ]
+          },
+          {
+            "id": "take",
+            "at": 46.046,
+            "caption": "",
+            "lines": [
+              "Take the other bag."
+            ]
+          },
+          {
+            "id": "takeZh",
+            "at": 47.902,
+            "caption": "拿另一个袋子。两者里剩哪一个已经确定，这就是这句话的用意。",
+            "lines": [
+              "Take the other bag."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "确认剩下哪一个",
+            "review": 28.628,
+            "openAt": 39.86,
+            "at": 44.646,
+            "resume": 45.896
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.818,
+          11.226,
+          19.562,
+          28.628,
+          30.724,
+          39.86,
+          46.046,
+          47.902
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R11/chapter-2.mp3",
+        "seconds": 54.256,
+        "cues": [
+          {
+            "id": "four",
+            "at": 0.75,
+            "caption": "换到另一张桌子。这一组有四枚贴纸。我拿走第一枚，留下来的就不止一枚了。",
+            "lines": [
+              "四枚贴纸"
+            ]
+          },
+          {
+            "id": "rest",
+            "at": 8.406,
+            "caption": "",
+            "lines": [
+              "Take the other stickers."
+            ]
+          },
+          {
+            "id": "restZh",
+            "at": 10.574,
+            "caption": "把其余的贴纸拿走。现在名词要用复数。大家都知道是贴纸，后面这个名词可以省下来。",
+            "lines": [
+              "Take the other stickers."
+            ]
+          },
+          {
+            "id": "short",
+            "at": 20.512,
+            "caption": "",
+            "lines": [
+              "Take the others."
+            ]
+          },
+          {
+            "id": "shortZh",
+            "at": 22.368,
+            "caption": "把其余的都拿走。听，替代这一组的词，末尾带上了复数的标记。前面表示特指的词保留着。",
+            "lines": [
+              "Take the other stickers.",
+              "Take the others."
+            ]
+          },
+          {
+            "id": "next",
+            "at": 31.732,
+            "caption": "还是这四枚贴纸。刚才拿走一枚，现在我又拿走了第三枚。",
+            "lines": [
+              "四枚贴纸"
+            ]
+          },
+          {
+            "id": "pick",
+            "at": 38.048,
+            "caption": "轮到你了。照这句指令选好贴纸，再确认。",
+            "lines": [
+              "Take the others."
+            ]
+          },
+          {
+            "id": "clear",
+            "at": 43.922,
+            "caption": "你拿的是第二枚和第四枚。拿走的变了，剩下的也跟着变。这句话始终指的是这一组里剩下的全部。",
+            "lines": [
+              "Take the others."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "按指令挑贴纸",
+            "review": 31.732,
+            "openAt": 38.048,
+            "at": 42.522,
+            "resume": 43.772
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.406,
+          10.574,
+          20.512,
+          22.368,
+          31.732,
+          38.048,
+          43.922
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R11/chapter-3.mp3",
+        "seconds": 57.854,
+        "cues": [
+          {
+            "id": "books",
+            "at": 0.75,
+            "caption": "你逛到书摊，只想问问有没有别的书。这里没有列出一个固定的总数。",
+            "lines": [
+              "还有别的书吗？"
+            ]
+          },
+          {
+            "id": "more",
+            "at": 6.978,
+            "caption": "",
+            "lines": [
+              "Do you have other books?"
+            ]
+          },
+          {
+            "id": "moreZh",
+            "at": 9.242,
+            "caption": "还有别的书吗？后面跟着书这个复数名词，前面表示别的那个词，不要再加复数词尾。",
+            "lines": [
+              "Do you have other books?"
+            ]
+          },
+          {
+            "id": "some",
+            "at": 19.088,
+            "caption": "",
+            "lines": [
+              "Some books are new."
+            ]
+          },
+          {
+            "id": "others",
+            "at": 20.912,
+            "caption": "",
+            "lines": [
+              "Some books are new.",
+              "Others are old."
+            ]
+          },
+          {
+            "id": "few",
+            "at": 23.322,
+            "caption": "有些书是新的，另一些是旧的。第二句没重复书，就用带复数词尾的形式。这里只说另一些，没有明确说剩下的全部。",
+            "lines": [
+              "Some books are new.",
+              "Others are old."
+            ]
+          },
+          {
+            "id": "people",
+            "at": 36.116,
+            "caption": "图书馆里，有人在读书，另一些人在画画。把第二句补完整。",
+            "lines": [
+              "Some people read.",
+              "___ people draw."
+            ]
+          },
+          {
+            "id": "draw",
+            "at": 43.262,
+            "caption": "",
+            "lines": [
+              "Some people read.",
+              "Other people draw."
+            ]
+          },
+          {
+            "id": "drawZh",
+            "at": 45.43,
+            "caption": "另一些人在画画。这里还保留着人这个名词，前面就不用加复数词尾。省掉名词，才用刚才那个能独立表示另一些人的词。",
+            "lines": [
+              "Other people draw.",
+              "Others draw."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "看名词是否保留",
+            "review": 6.978,
+            "openAt": 36.116,
+            "at": 41.862,
+            "resume": 43.112
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.978,
+          9.242,
+          19.088,
+          20.912,
+          23.322,
+          36.116,
+          43.262,
+          45.43
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R11/chapter-4.mp3",
+        "seconds": 20.828,
+        "cues": [
+          {
+            "id": "sum",
+            "at": 0.75,
+            "caption": "再要一个，和指定剩下的那一个，要分开。说别的几个，先看后面还接不接名词。不接名词，代指多个，词尾要有复数标记。明确指一组中剩下的全部，再把前面表示特指的词加回来。",
+            "lines": [
+              "another",
+              "the other",
+              "other books",
+              "others",
+              "the others"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/sixth/R11/explain-1.mp3",
+        "seconds": 9.454,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.126
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R11/explain-2.mp3",
+        "seconds": 10.03,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R11/explain-3.mp3",
+        "seconds": 11.984,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          },
+          {
+            "at": 5.208
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R11/explain-4.mp3",
+        "seconds": 10.342,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R11/explain-5.mp3",
+        "seconds": 12.368,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          },
+          {
+            "at": 4.632
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R11/explain-6.mp3",
+        "seconds": 10.342,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 1.886
+          }
+        ]
+      }
+    ]
+  },
+  "C09": {
+    "phases": [
+      "one 的替代作用",
+      "替代词的复数和新限定",
+      "替代名称与指回原物",
+      "还原名称再看数量"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "换到帽子店。你看中了窗边那顶。还原第二句里的那个。",
+        "sentence": "I like these hats.\nI want the one by the window.",
+        "pieces": [
+          "hat",
+          "hats",
+          "window"
+        ],
+        "answer": "hat",
+        "gloss": "hat 帽子 · window 窗户",
+        "hint": "挑的是帽子还是窗户？从一排里挑中几顶？",
+        "wordHints": {
+          "hats": "物品找对了。后一句只挑中其中的一顶。"
+        }
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "桌上有好几把椅子，你想要其中白色的那几把。用替代词把句子写短。",
+        "sentence": "I want the white ___.",
+        "pieces": [
+          "ones",
+          "one",
+          "it",
+          "chairs"
+        ],
+        "answer": "ones",
+        "hint": "你选的不止一把。想想替代词的复数形式。",
+        "wordHints": {
+          "one": "现在这个形式只代表一把。",
+          "chairs": "整句话意思对。这次请把椅子这个名词换成替代词。"
+        }
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "你找到自己那支笔了。告诉朋友，找到了刚才丢的那一支。",
+        "sentence": "I found ___!",
+        "pieces": [
+          "one",
+          "it"
+        ],
+        "answer": "it",
+        "gloss": "found 找到了",
+        "hint": "要强调找到了原来丢的那一支，还是随便找到了一支？",
+        "wordHints": {
+          "one": "这只说找到了一支。听的人能确定是你丢的那支吗？"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/sixth/C09/chapter-1.mp3",
+        "seconds": 53.468,
+        "cues": [
+          {
+            "id": "picnic",
+            "at": 1.35,
+            "caption": "准备去野餐。这里有两个绿包，一个在门边，一个在椅子上。朋友发来两句话。",
+            "lines": [
+              "两个包"
+            ]
+          },
+          {
+            "id": "door",
+            "at": 9.398,
+            "caption": "",
+            "lines": [
+              "Take the green bag by the door."
+            ]
+          },
+          {
+            "id": "doorZh",
+            "at": 11.974,
+            "caption": "拿门边那个绿包。那椅子上的呢？",
+            "lines": [
+              "Take the green bag by the door."
+            ]
+          },
+          {
+            "id": "chair",
+            "at": 15.87,
+            "caption": "",
+            "lines": [
+              "The one on the chair is Sam’s."
+            ]
+          },
+          {
+            "id": "chairZh",
+            "at": 18.206,
+            "caption": "椅子上那个是萨姆的。这里说的那个，到底是什么？我们把第一句里的名词借过来。",
+            "lines": [
+              "the green bag by the door",
+              "the one on the chair"
+            ]
+          },
+          {
+            "id": "back",
+            "at": 26.624,
+            "caption": "放回去读，就是椅子上的包。前面提过包，后面可以用这个短词替代它。说明位置的部分还得留下。",
+            "lines": [
+              "the bag on the chair",
+              "the one on the chair"
+            ]
+          },
+          {
+            "id": "fill",
+            "at": 36.548,
+            "caption": "换到帽子店。你看中了窗边那顶。还原第二句里的那个。",
+            "lines": [
+              "I like these hats.",
+              "I want the one by the window."
+            ]
+          },
+          {
+            "id": "hat",
+            "at": 43.046,
+            "caption": "",
+            "lines": [
+              "I want the one by the window."
+            ]
+          },
+          {
+            "id": "hatZh",
+            "at": 45.454,
+            "caption": "我想要窗边那顶。前面是一排帽子，挑中一顶，就按一顶来还原。",
+            "lines": [
+              "the one by the window",
+              "the hat by the window"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "还原被替代的名词",
+            "review": 26.624,
+            "openAt": 36.548,
+            "at": 41.646,
+            "resume": 42.896
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.398,
+          11.974,
+          15.87,
+          18.206,
+          26.624,
+          36.548,
+          43.046,
+          45.454
+        ]
+      },
+      {
+        "file": "/grammar/sixth/C09/chapter-2.mp3",
+        "seconds": 47.056,
+        "cues": [
+          {
+            "id": "row",
+            "at": 0.75,
+            "caption": "现在来挑杯子。桌上有一排蓝杯子，还有一排绿杯子。",
+            "lines": [
+              "blue cups",
+              "green cups"
+            ]
+          },
+          {
+            "id": "green",
+            "at": 6.364,
+            "caption": "",
+            "lines": [
+              "I like the green ones."
+            ]
+          },
+          {
+            "id": "greenZh",
+            "at": 8.628,
+            "caption": "我喜欢绿色的那些。先留下绿色，再想想，那些指的是什么？是杯子，而且有好几个。",
+            "lines": [
+              "the green ones",
+              "the green cups"
+            ]
+          },
+          {
+            "id": "change",
+            "at": 19.196,
+            "caption": "这种用法替代的是可数名词。一个用上面这个，多个就在词尾加上复数标记。颜色可以换，数量也可以换。",
+            "lines": [
+              "the blue one",
+              "the green ones"
+            ]
+          },
+          {
+            "id": "plural",
+            "at": 30.012,
+            "caption": "桌上有好几把椅子，你想要其中白色的那几把。用替代词把句子写短。",
+            "lines": [
+              "I want the white ___."
+            ]
+          },
+          {
+            "id": "white",
+            "at": 37.326,
+            "caption": "",
+            "lines": [
+              "I want the white ones."
+            ]
+          },
+          {
+            "id": "whiteZh",
+            "at": 39.662,
+            "caption": "我想要白色的那几把。原来的名词不用再说，白色和复数的意思都保住了。",
+            "lines": [
+              "the white chairs",
+              "the white ones"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "自己写出替代形式",
+            "review": 19.196,
+            "openAt": 30.012,
+            "at": 35.926,
+            "resume": 37.176
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.364,
+          8.628,
+          19.196,
+          30.012,
+          37.326,
+          39.662
+        ]
+      },
+      {
+        "file": "/grammar/sixth/C09/chapter-3.mp3",
+        "seconds": 42.742,
+        "cues": [
+          {
+            "id": "lost",
+            "at": 0.75,
+            "caption": "你刚买了一支笔，转身就找不到了。",
+            "lines": [
+              "一支刚买的笔"
+            ]
+          },
+          {
+            "id": "pen",
+            "at": 4.354,
+            "caption": "",
+            "lines": [
+              "I bought a pen."
+            ]
+          },
+          {
+            "id": "it",
+            "at": 6.378,
+            "caption": "",
+            "lines": [
+              "I bought a pen.",
+              "I lost it."
+            ]
+          },
+          {
+            "id": "lostZh",
+            "at": 8.306,
+            "caption": "我买了一支笔，结果把它弄丢了。丢的就是刚买的那支。这里直接指回原来那件东西。",
+            "lines": [
+              "I bought a pen.",
+              "I lost it."
+            ]
+          },
+          {
+            "id": "borrow",
+            "at": 16.862,
+            "caption": "",
+            "lines": [
+              "Can I borrow one?"
+            ]
+          },
+          {
+            "id": "oneZh",
+            "at": 18.958,
+            "caption": "能借我一支吗？你想借支笔来用，哪支都行。这里借来的是笔这个名称，不要求是丢掉的那支。",
+            "lines": [
+              "I lost it.",
+              "Can I borrow one?"
+            ]
+          },
+          {
+            "id": "same",
+            "at": 28.904,
+            "caption": "你找到自己那支笔了。告诉朋友，找到了刚才丢的那一支。",
+            "lines": [
+              "I found ___!"
+            ]
+          },
+          {
+            "id": "found",
+            "at": 35.09,
+            "caption": "",
+            "lines": [
+              "I found it!"
+            ]
+          },
+          {
+            "id": "foundZh",
+            "at": 36.778,
+            "caption": "我找到它了。要让对方知道就是刚才那支，直接指回去。",
+            "lines": [
+              "I found it!"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "指回刚提过的东西",
+            "review": 8.306,
+            "openAt": 28.904,
+            "at": 33.69,
+            "resume": 34.94
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          4.354,
+          6.378,
+          8.306,
+          16.862,
+          18.958,
+          28.904,
+          35.09,
+          36.778
+        ]
+      },
+      {
+        "file": "/grammar/sixth/C09/chapter-4.mp3",
+        "seconds": 22.198,
+        "cues": [
+          {
+            "id": "sum",
+            "at": 0.75,
+            "caption": "名称重复时，先把它放回去。替代单数可数名词，用第一种。替代复数名词，用第二种。颜色、位置这些能帮你认出物品的信息，按需要留下。要直接指回刚才那个东西，就用最后这个词。",
+            "lines": [
+              "the green one",
+              "the green ones",
+              "I found it!"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/sixth/C09/explain-1.mp3",
+        "seconds": 9.31,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.294
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/C09/explain-2.mp3",
+        "seconds": 9.382,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/C09/explain-3.mp3",
+        "seconds": 11.206,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/C09/explain-4.mp3",
+        "seconds": 10.174,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/C09/explain-5.mp3",
+        "seconds": 11.595,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.251
+          }
+        ]
+      }
+    ]
+  },
+  "C10": {
+    "phases": [
+      "反身代词与动作的方向",
+      "反身代词的人称和单复数",
+      "反身代词在句中的作用",
+      "动作对象与强调语"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "换安娜看镜子。这回她看着镜子里的米娅。要把米娅换成代词，选哪一个？",
+        "sentence": "Anna looked at ___.",
+        "pieces": [
+          "herself",
+          "her",
+          "she"
+        ],
+        "answer": "her",
+        "hint": "从安娜出发，目光落到了谁身上？",
+        "wordHints": {
+          "herself": "镜子里也可能有别人。安娜看的是自己，还是米娅？",
+          "she": "想一想，放在介词后面，代词用主格还是宾格？"
+        }
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "教练对全队说，好好照顾你们自己。把你自己的形式改成复数。",
+        "sentence": "Take care of ___.",
+        "pieces": [
+          "yourselves",
+          "yourself",
+          "yourselfs"
+        ],
+        "answer": "yourselves",
+        "hint": "教练在对几个人说？注意复数结尾有几个字母换了。",
+        "wordHints": {
+          "yourself": "这适合对一个人说。现在面对的是全队。",
+          "yourselfs": "已经想到要用复数了。单数末尾的字母也得换。"
+        }
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "这里最后一个词起什么作用？",
+        "sentence": "Ben made the cake himself.",
+        "pieces": [
+          "强调本亲自做的",
+          "表示蛋糕是给本的"
+        ],
+        "answer": "强调本亲自做的",
+        "gloss": "cake 蛋糕",
+        "hint": "先找本做出来的东西。拿掉最后一个词，还知道他做了什么吗？",
+        "wordHints": {
+          "表示蛋糕是给本的": "这里没有交代谁会吃到蛋糕。再想想，最后一个词给做蛋糕的人加了哪层意思？"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/sixth/C10/chapter-1.mp3",
+        "seconds": 74.223,
+        "cues": [
+          {
+            "id": "mirror",
+            "at": 1.35,
+            "caption": "演出快开始了。化妆间里，米娅先看了一眼安娜，接着转向镜子。",
+            "lines": [
+              "Mia · Anna"
+            ]
+          },
+          {
+            "id": "anna",
+            "at": 7.718,
+            "caption": "",
+            "lines": [
+              "Mia looked at Anna."
+            ]
+          },
+          {
+            "id": "herZh",
+            "at": 9.886,
+            "caption": "米娅看了看安娜。要是刚刚说过安娜，后面可以用我们熟悉的宾格。",
+            "lines": [
+              "Mia looked at Anna."
+            ]
+          },
+          {
+            "id": "her",
+            "at": 16.374,
+            "caption": "",
+            "lines": [
+              "Mia looked at her."
+            ]
+          },
+          {
+            "id": "self",
+            "at": 18.71,
+            "caption": "米娅看着她。现在米娅转向镜子。她看的是谁？看的人和被看的人，成了同一个人。",
+            "lines": [
+              "Mia looked at her."
+            ]
+          },
+          {
+            "id": "herself",
+            "at": 28.068,
+            "caption": "",
+            "lines": [
+              "Mia looked at herself."
+            ]
+          },
+          {
+            "id": "selfZh",
+            "at": 30.092,
+            "caption": "米娅看着自己。这里动作回到主语身上，后面要换成表示她自己的反身代词。",
+            "lines": [
+              "Mia looked at her.",
+              "Mia looked at herself."
+            ]
+          },
+          {
+            "id": "who",
+            "at": 38.258,
+            "caption": "换安娜看镜子。这回她看着镜子里的米娅。要把米娅换成代词，选哪一个？",
+            "lines": [
+              "Anna looked at ___."
+            ]
+          },
+          {
+            "id": "answer",
+            "at": 46.844,
+            "caption": "",
+            "lines": [
+              "Anna looked at her."
+            ]
+          },
+          {
+            "id": "answerZh",
+            "at": 49.033,
+            "caption": "安娜看着她。目光从安娜落到米娅身上，是两个人。就算有镜子，也不用反身代词。",
+            "lines": [
+              "Anna looked at her."
+            ]
+          },
+          {
+            "id": "turn",
+            "at": 57.647,
+            "caption": "现在，安娜把目光移回自己身上。这时才换成反身代词。",
+            "lines": [
+              "Anna looked at her.",
+              "Anna looked at herself."
+            ]
+          },
+          {
+            "id": "again",
+            "at": 63.801,
+            "caption": "",
+            "lines": [
+              "Anna looked at herself."
+            ]
+          },
+          {
+            "id": "againZh",
+            "at": 66.137,
+            "caption": "安娜看着自己。决定用哪个词的，是看的人和被看的人是不是同一个人。",
+            "lines": [
+              "Anna looked at herself."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "跟着动作找到人",
+            "review": 16.374,
+            "openAt": 38.258,
+            "at": 45.444,
+            "resume": 46.694
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          7.718,
+          9.886,
+          16.374,
+          18.71,
+          28.068,
+          30.092,
+          38.258,
+          46.844,
+          49.033,
+          57.647,
+          63.801,
+          66.137
+        ]
+      },
+      {
+        "file": "/grammar/sixth/C10/chapter-2.mp3",
+        "seconds": 63.156,
+        "cues": [
+          {
+            "id": "form",
+            "at": 0.75,
+            "caption": "说谁自己，先认清是哪个人。请看单数这一列。开头的形式有变化，后半截却都一样。",
+            "lines": [
+              "myself",
+              "yourself",
+              "himself",
+              "herself",
+              "itself"
+            ]
+          },
+          {
+            "id": "me",
+            "at": 10.716,
+            "caption": "",
+            "lines": [
+              "I saw myself in the mirror."
+            ]
+          },
+          {
+            "id": "meZh",
+            "at": 13.124,
+            "caption": "我在镜子里看到了自己。说我自己，用第一行的形式。再换成我们。",
+            "lines": [
+              "I saw myself in the mirror."
+            ]
+          },
+          {
+            "id": "we",
+            "at": 20.39,
+            "caption": "",
+            "lines": [
+              "We saw ourselves in the mirror."
+            ]
+          },
+          {
+            "id": "weZh",
+            "at": 22.798,
+            "caption": "我们在镜子里看到了自己。一个人变成几个人，词尾也要换。看清楚，原来最后的一个字母，换成了三个。",
+            "lines": [
+              "myself",
+              "ourselves"
+            ]
+          },
+          {
+            "id": "plural",
+            "at": 33.322,
+            "caption": "右边是复数。我们自己，你们自己，他们自己。特别留意表示你的那一行，英语里你和你们写法一样，后面却要分开。",
+            "lines": [
+              "yourself",
+              "yourselves"
+            ]
+          },
+          {
+            "id": "you",
+            "at": 46.466,
+            "caption": "教练对全队说，好好照顾你们自己。把你自己的形式改成复数。",
+            "lines": [
+              "Take care of ___."
+            ]
+          },
+          {
+            "id": "team",
+            "at": 53.924,
+            "caption": "",
+            "lines": [
+              "Take care of yourselves."
+            ]
+          },
+          {
+            "id": "teamZh",
+            "at": 56.188,
+            "caption": "照顾好你们自己。听的人不止一个，写的时候用复数。",
+            "lines": [
+              "Take care of yourselves."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "分清你和你们",
+            "review": 33.322,
+            "openAt": 46.466,
+            "at": 52.524,
+            "resume": 53.774
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          10.716,
+          13.124,
+          20.39,
+          22.798,
+          33.322,
+          46.466,
+          53.924,
+          56.188
+        ]
+      },
+      {
+        "file": "/grammar/sixth/C10/chapter-3.mp3",
+        "seconds": 42.997,
+        "cues": [
+          {
+            "id": "poster",
+            "at": 0.75,
+            "caption": "演出结束了。朋友问，门口那么漂亮的海报，是请谁做的？",
+            "lines": [
+              "谁做的海报？"
+            ]
+          },
+          {
+            "id": "made",
+            "at": 6.604,
+            "caption": "",
+            "lines": [
+              "Mia made the poster herself."
+            ]
+          },
+          {
+            "id": "madeZh",
+            "at": 9.145,
+            "caption": "是米娅亲手做的。她做出来的是海报。最后这个词只是在强调，动手的人就是她本人。",
+            "lines": [
+              "Mia made the poster herself."
+            ]
+          },
+          {
+            "id": "plain",
+            "at": 17.899,
+            "caption": "",
+            "lines": [
+              "Mia made the poster."
+            ]
+          },
+          {
+            "id": "less",
+            "at": 20.067,
+            "caption": "米娅做了海报。拿掉最后一个词，谁做了什么还是完整的，只少了亲自这层强调。",
+            "lines": [
+              "Mia made the poster herself.",
+              "Mia made the poster."
+            ]
+          },
+          {
+            "id": "job",
+            "at": 28.431,
+            "caption": "这里最后一个词起什么作用？",
+            "lines": [
+              "Ben made the cake himself."
+            ]
+          },
+          {
+            "id": "cake",
+            "at": 32.769,
+            "caption": "",
+            "lines": [
+              "Ben made the cake himself."
+            ]
+          },
+          {
+            "id": "cakeZh",
+            "at": 35.033,
+            "caption": "蛋糕是本亲手做的。想判断作用，先找动作的对象，再看这个词在补充什么。",
+            "lines": [
+              "Ben made the cake himself."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "判断句末代词的作用",
+            "review": 9.145,
+            "openAt": 28.431,
+            "at": 31.369,
+            "resume": 32.619
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.604,
+          9.145,
+          17.899,
+          20.067,
+          28.431,
+          32.769,
+          35.033
+        ]
+      },
+      {
+        "file": "/grammar/sixth/C10/chapter-4.mp3",
+        "seconds": 17.834,
+        "cues": [
+          {
+            "id": "sum",
+            "at": 0.75,
+            "caption": "同一个形式，先看它在做什么。表示动作回到自己身上，要和主语的人称、单复数配合。强调本人时，拿掉它，原来的事情仍然说得清楚，只少了那层强调。",
+            "lines": [
+              "She saw herself.",
+              "She made it herself."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/sixth/C10/explain-1.mp3",
+        "seconds": 9.31,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/C10/explain-2.mp3",
+        "seconds": 10.198,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/C10/explain-3.mp3",
+        "seconds": 8.566,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.438
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/C10/explain-4.mp3",
+        "seconds": 10.51,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.566
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/C10/explain-5.mp3",
+        "seconds": 11.302,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      }
+    ]
+  },
+  "R12": {
+    "phases": [
+      "从两次动作看彼此",
+      "彼此和自己的区别",
+      "两种相互代词的用法",
+      "看动作指向谁"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "换成画单人头像。看句子，选一幅符合意思的图。",
+        "sentence": "They drew each other.",
+        "pieces": [
+          "各自画自己",
+          "两人互画对方"
+        ],
+        "answer": "两人互画对方",
+        "gloss": "drew 画了",
+        "hint": "先把最后两个词想成两个方向。画笔指向自己还是对面的人？",
+        "wordHints": {
+          "各自画自己": "图里两支箭头都回到了原处。回忆一下拍照时，表示彼此的是哪种方向。"
+        }
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "几位队友互相帮助。选出能保留原意的一句。",
+        "sentence": "They help one another.",
+        "pieces": [
+          "They help us.",
+          "They help each other.",
+          "They help themselves."
+        ],
+        "answer": "They help each other.",
+        "gloss": "help 帮助",
+        "hint": "帮助发生在队友之间。新句子有没有把帮忙的对象换成别的人？",
+        "wordHints": {
+          "They help themselves.": "把箭头画回自己身上，就成了各自帮自己。原来是队友之间互相帮忙。"
+        }
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/sixth/R12/chapter-1.mp3",
+        "seconds": 41.618,
+        "cues": [
+          {
+            "id": "photo",
+            "at": 1.35,
+            "caption": "米娅和本，一人手里拿着一部相机。看看谁在拍照，镜头又对着谁。",
+            "lines": [
+              "Mia · Ben"
+            ]
+          },
+          {
+            "id": "first",
+            "at": 8.474,
+            "caption": "",
+            "lines": [
+              "Mia took a photo of Ben."
+            ]
+          },
+          {
+            "id": "firstZh",
+            "at": 11.218,
+            "caption": "米娅给本拍了张照片。箭头从拿相机的人出发，指向照片里的人。",
+            "lines": [
+              "Mia took a photo of Ben."
+            ]
+          },
+          {
+            "id": "second",
+            "at": 18.252,
+            "caption": "",
+            "lines": [
+              "Ben took a photo of Mia."
+            ]
+          },
+          {
+            "id": "secondZh",
+            "at": 20.996,
+            "caption": "本也给米娅拍了一张。这次箭头反过来了。把两个方向放在一起，听听怎么说。",
+            "lines": [
+              "Mia took a photo of Ben.",
+              "Ben took a photo of Mia."
+            ]
+          },
+          {
+            "id": "both",
+            "at": 28.814,
+            "caption": "",
+            "lines": [
+              "They took photos of each other."
+            ]
+          },
+          {
+            "id": "bothZh",
+            "at": 31.222,
+            "caption": "他们互相拍了照。句尾的两个词合起来，表示彼此。这种表示相互关系的说法，叫相互代词。",
+            "lines": [
+              "They took photos of each other."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          8.474,
+          11.218,
+          18.252,
+          20.996,
+          28.814,
+          31.222
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R12/chapter-2.mp3",
+        "seconds": 47.88,
+        "cues": [
+          {
+            "id": "turn",
+            "at": 0.75,
+            "caption": "现在改成自拍。米娅把镜头转向自己，本也一样。",
+            "lines": [
+              "Mia · Ben"
+            ]
+          },
+          {
+            "id": "selves",
+            "at": 6.526,
+            "caption": "",
+            "lines": [
+              "They took photos of themselves."
+            ]
+          },
+          {
+            "id": "selvesZh",
+            "at": 9.51,
+            "caption": "他们各自拍了自己的照片。这里表示他们自己的词，是反身代词。注意这两支箭头，都回到了出发的人身上。",
+            "lines": [
+              "They took photos of themselves."
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 20.758,
+            "caption": "人没有换，拍照这个动作也没换。只看动作指向谁。给自己拍，和给对方拍，意思就分开了。",
+            "lines": [
+              "themselves",
+              "each other"
+            ]
+          },
+          {
+            "id": "path",
+            "at": 30.442,
+            "caption": "换成画单人头像。看句子，选一幅符合意思的图。",
+            "lines": [
+              "They drew each other."
+            ]
+          },
+          {
+            "id": "drew",
+            "at": 37.18,
+            "caption": "",
+            "lines": [
+              "They drew each other."
+            ]
+          },
+          {
+            "id": "drewZh",
+            "at": 39.204,
+            "caption": "他们给彼此画了像。米娅画本，本画米娅。说互相，动作就要指向对方。",
+            "lines": [
+              "They drew each other."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "选出句子对应的方向",
+            "review": 6.526,
+            "openAt": 30.442,
+            "at": 35.78,
+            "resume": 37.03
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.526,
+          9.51,
+          20.758,
+          30.442,
+          37.18,
+          39.204
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R12/chapter-3.mp3",
+        "seconds": 35.802,
+        "cues": [
+          {
+            "id": "pair",
+            "at": 0.75,
+            "caption": "拍完照，他们互相道谢。下面这两句话，说的是同一件事。",
+            "lines": [
+              "两个人互相道谢"
+            ]
+          },
+          {
+            "id": "thanks",
+            "at": 6.926,
+            "caption": "",
+            "lines": [
+              "They thanked each other."
+            ]
+          },
+          {
+            "id": "also",
+            "at": 8.854,
+            "caption": "",
+            "lines": [
+              "They thanked each other.",
+              "They thanked one another."
+            ]
+          },
+          {
+            "id": "meaning",
+            "at": 10.95,
+            "caption": "他们彼此道谢。这两种说法在这里可以互换。别靠数人头来选，关键是有没有相互的关系。",
+            "lines": [
+              "They thanked each other.",
+              "They thanked one another."
+            ]
+          },
+          {
+            "id": "team",
+            "at": 20.834,
+            "caption": "几位队友互相帮助。选出能保留原意的一句。",
+            "lines": [
+              "They help one another."
+            ]
+          },
+          {
+            "id": "help",
+            "at": 26.78,
+            "caption": "",
+            "lines": [
+              "They help each other."
+            ]
+          },
+          {
+            "id": "helpZh",
+            "at": 28.708,
+            "caption": "他们互相帮助。换了说法，帮忙的人和得到帮助的人，仍然都在这个队里。",
+            "lines": [
+              "They help one another.",
+              "They help each other."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "把彼此换一种说法",
+            "review": 10.95,
+            "openAt": 20.834,
+            "at": 25.38,
+            "resume": 26.63
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.926,
+          8.854,
+          10.95,
+          20.834,
+          26.78,
+          28.708
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R12/chapter-4.mp3",
+        "seconds": 13.734,
+        "cues": [
+          {
+            "id": "sum",
+            "at": 0.75,
+            "caption": "先把动作拆开，看看从谁出发，又指向谁。回到本人，用反身代词。指向彼此，用相互代词。下面两组词都能表示彼此。",
+            "lines": [
+              "themselves",
+              "each other · one another"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/sixth/R12/explain-1.mp3",
+        "seconds": 9.718,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.054
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R12/explain-2.mp3",
+        "seconds": 9.382,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.294
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R12/explain-3.mp3",
+        "seconds": 8.734,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.126
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R12/explain-4.mp3",
+        "seconds": 9.454,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.126
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R12/explain-5.mp3",
+        "seconds": 9.214,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.366
+          }
+        ]
+      }
+    ]
+  },
+  "R13": {
+    "phases": [
+      "指回物品与说明时间",
+      "天气句里的主语",
+      "两地之间的距离",
+      "判断 it 有没有具体所指"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "再看两句话。哪句话开头没有指那只包？",
+        "sentence": "My bag is here.",
+        "pieces": [
+          "It’s on the chair.",
+          "It’s seven o’clock."
+        ],
+        "answer": "It’s seven o’clock.",
+        "gloss": "chair 椅子 · here 在这儿",
+        "hint": "试着换回我的包。哪一句说的内容跟包无关？"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "这次开头的词指什么？",
+        "sentence": "My bag is wet.\nIt’s still wet.",
+        "pieces": [
+          "刚才那只包",
+          "不指具体东西"
+        ],
+        "answer": "刚才那只包",
+        "gloss": "still wet 还是湿的",
+        "hint": "朋友现在说的是外面的天气，还是包的情况？"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/sixth/R13/chapter-1.mp3",
+        "seconds": 54.898,
+        "cues": [
+          {
+            "id": "bag",
+            "at": 1.35,
+            "caption": "你正要出门，忽然想起自己的包还在楼下。服务台的朋友告诉你两件事。",
+            "lines": [
+              "我的包呢？"
+            ]
+          },
+          {
+            "id": "place",
+            "at": 8.194,
+            "caption": "",
+            "lines": [
+              "It’s at the front desk."
+            ]
+          },
+          {
+            "id": "placeZh",
+            "at": 10.218,
+            "caption": "它在服务台。这个它，指的就是刚才说的包。把包放回句首，意思还是一样。",
+            "lines": [
+              "It’s at the front desk.",
+              "My bag is at the front desk."
+            ]
+          },
+          {
+            "id": "clock",
+            "at": 18.814,
+            "caption": "",
+            "lines": [
+              "It’s six o’clock."
+            ]
+          },
+          {
+            "id": "clockZh",
+            "at": 20.838,
+            "caption": "六点了。开头看上去一样。可这次，把包放回去就说不通了。我们说的是现在几点。",
+            "lines": [
+              "It’s six o’clock."
+            ]
+          },
+          {
+            "id": "subject",
+            "at": 30.166,
+            "caption": "说几点钟，不需要找一样东西来当它。英语的完整陈述句通常要有主语，这里由这个词来占位。我们叫它虚主语。",
+            "lines": [
+              "It’s six o’clock."
+            ]
+          },
+          {
+            "id": "time",
+            "at": 40.812,
+            "caption": "再看两句话。哪句话开头没有指那只包？",
+            "lines": [
+              "My bag is here."
+            ]
+          },
+          {
+            "id": "seven",
+            "at": 46.518,
+            "caption": "",
+            "lines": [
+              "It’s seven o’clock."
+            ]
+          },
+          {
+            "id": "timeZh",
+            "at": 48.542,
+            "caption": "七点了。这里报告的是时间，开头不指具体东西。",
+            "lines": [
+              "It’s seven o’clock."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "找出表示时间的句子",
+            "review": 18.814,
+            "openAt": 40.812,
+            "at": 45.118,
+            "resume": 46.368
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.194,
+          10.218,
+          18.814,
+          20.838,
+          30.166,
+          40.812,
+          46.518,
+          48.542
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R13/chapter-2.mp3",
+        "seconds": 38.238,
+        "cues": [
+          {
+            "id": "window",
+            "at": 0.75,
+            "caption": "你拿到包，走到门口。外面下雨了。中文里，直接说下雨了就很自然。",
+            "lines": [
+              "下雨了"
+            ]
+          },
+          {
+            "id": "rain",
+            "at": 7.258,
+            "caption": "",
+            "lines": [
+              "It’s raining."
+            ]
+          },
+          {
+            "id": "rainZh",
+            "at": 9.186,
+            "caption": "下雨了。英语里，开头还是有主语。把包从画面里拿走，雨照样在下。",
+            "lines": [
+              "It’s raining."
+            ]
+          },
+          {
+            "id": "wet",
+            "at": 17.12,
+            "caption": "",
+            "lines": [
+              "My bag is wet."
+            ]
+          },
+          {
+            "id": "wetZh",
+            "at": 19.696,
+            "caption": "我的包湿了。说过包以后，朋友接着指着这个包说。",
+            "lines": [
+              "My bag is wet."
+            ]
+          },
+          {
+            "id": "itWet",
+            "at": 24.83,
+            "caption": "",
+            "lines": [
+              "It’s still wet."
+            ]
+          },
+          {
+            "id": "ref",
+            "at": 26.854,
+            "caption": "这次开头的词指什么？",
+            "lines": [
+              "My bag is wet.",
+              "It’s still wet."
+            ]
+          },
+          {
+            "id": "wetAgain",
+            "at": 30.232,
+            "caption": "它还是湿的。这里说的是包。就算前面聊过天气，也要看眼前这句话在说什么。",
+            "lines": [
+              "My bag is wet.",
+              "It’s still wet."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "从上下文判断所指",
+            "review": 17.12,
+            "openAt": 26.854,
+            "at": 28.832,
+            "resume": 30.082
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.258,
+          9.186,
+          17.12,
+          19.696,
+          24.83,
+          26.854,
+          30.232
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R13/chapter-3.mp3",
+        "seconds": 38.878,
+        "cues": [
+          {
+            "id": "route",
+            "at": 0.75,
+            "caption": "雨停了，你准备去车站。朋友拿出地图，指给你看。",
+            "lines": [
+              "这里 · 车站"
+            ]
+          },
+          {
+            "id": "far",
+            "at": 6.248,
+            "caption": "",
+            "lines": [
+              "It’s two kilometers from here to the station."
+            ]
+          },
+          {
+            "id": "farZh",
+            "at": 9.472,
+            "caption": "从这里到车站有两公里。开头的词没有代替车站，也没有代替包。它在句首占位，后面说出两地的距离。",
+            "lines": [
+              "It’s two kilometers from here to the station."
+            ]
+          },
+          {
+            "id": "km",
+            "at": 19.33,
+            "caption": "再看近一点的公园。地图上这段路，只有一公里。听听这次句子是怎么开头的。",
+            "lines": [
+              "这里 · 公园"
+            ]
+          },
+          {
+            "id": "park",
+            "at": 26.944,
+            "caption": "",
+            "lines": [
+              "It is one kilometer to the park."
+            ]
+          },
+          {
+            "id": "kmZh",
+            "at": 29.76,
+            "caption": "到公园有一公里。这里把开头两个词分开写。前面听到的缩写，也是这两个词合在一起。",
+            "lines": [
+              "It is one kilometer to the park.",
+              "It’s one kilometer to the park."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          6.248,
+          9.472,
+          19.33,
+          26.944,
+          29.76
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R13/chapter-4.mp3",
+        "seconds": 18.204,
+        "cues": [
+          {
+            "id": "sum",
+            "at": 0.75,
+            "caption": "看到句首这个词，先读完整句话。说某件东西怎么样，可以试着把名称放回去。报告时间、天气或距离时，它常常只是占住主语的位置。翻成中文，就不用硬加一个它。",
+            "lines": [
+              "It’s still wet.",
+              "It’s six o’clock.",
+              "It’s raining.",
+              "It’s two kilometers to the station."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/sixth/R13/explain-1.mp3",
+        "seconds": 8.182,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 1.886
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R13/explain-2.mp3",
+        "seconds": 8.566,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.198
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R13/explain-3.mp3",
+        "seconds": 8.806,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 1.958
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R13/explain-4.mp3",
+        "seconds": 9.526,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/sixth/R13/explain-5.mp3",
+        "seconds": 10.198,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      }
+    ]
+  }
+}

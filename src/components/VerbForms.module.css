@@ -37,6 +37,21 @@
 }
 
 /* Q04: assemble the ending below its own place in the sentence. */
+.pass {display:grid;align-content:center;gap:3em}
+.pass .meaning {font:500 15px/1.5 var(--font-ui);transform:translateY(-1.75em)}
+.pass .meaning[aria-hidden=true] {opacity:0;transform:none}
+@media(prefers-reduced-motion:no-preference){
+  .pass .meaning[aria-hidden=false] {transition:opacity .36s ease .5s,transform .46s var(--ease-out-expo) .4s}
+}
+.addition {display:inline-block;position:relative}
+.addition[data-ready=false] {opacity:0;visibility:hidden}
+.addition[data-joined=false] {transform:translateX(.95em)}
+.addition::after {content:"+";position:absolute;left:-1.17em;top:50%;transform:translateY(-50%);font:400 .55em/1 var(--font-ui);color:var(--muted)}
+.addition[data-joined=true]::after {opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .example .addition[data-ending] {transition:transform .55s var(--ease-out-expo),opacity .28s,color .26s}
+  .addition::after {transition:opacity .22s}
+}
 .slot,.suffix {display:inline-grid;vertical-align:baseline}
 .slot>span,.suffix>span {grid-area:1/1;justify-self:center}
 .suffix>span {justify-self:start}
@@ -46,6 +61,13 @@
 .suffix>span[aria-hidden=true] {transform:translateY(-.24em)}
 .suffix>span:last-child[aria-hidden=true] {transform:translateY(.24em)}
 .meaning {font:500 .55em/1.5 var(--font-ui);color:var(--muted)}
+/* Two rows throughout. The second example moves up to anchor the new pair. */
+.plurals {display:grid;--space:clamp(14px,2.5vh,26px);gap:var(--space)}
+.plurals .example:first-child {grid-area:1/1}
+.plurals .example:not(:first-child) {grid-area:2/1}
+.plurals[data-pair=one] .example:first-child {transform:translateY(calc(50% + var(--space)/2))}
+.plurals[data-pair=description] .example:nth-child(2) {transform:translateY(calc(-100% - var(--space)))}
+.plurals .example:last-child[data-hidden=true] {transform:translateY(.5em)}
 .habit[data-ending=true] {color:var(--green)}
 .removed {display:inline-block}
 .removed[data-out=true] {opacity:.35;text-decoration:line-through;transform:translateX(.22em)}
@@ -59,6 +81,6 @@
 @media(prefers-reduced-motion:no-preference){
   .slot [aria-hidden] {transition:transform .6s var(--ease-out-expo),opacity .32s,visibility .32s}
   .slot .movingWord {transition-duration:.78s,.32s,.32s}
-  .removed,.spelling .example[data-hidden] {transition:transform .62s var(--ease-out-expo),opacity .4s}
+  .removed,.spelling .example[data-hidden],.plurals .example[data-hidden] {transition:transform .62s var(--ease-out-expo),opacity .4s}
   .clause {transition:padding-bottom .7s var(--ease-out-expo)}
 }

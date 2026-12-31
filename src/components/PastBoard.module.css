@@ -1,0 +1,64 @@
+.dates {
+  display:flex;
+  justify-content:space-between;
+  position:relative;
+  width:min(68%,310px);
+  color:var(--muted);
+  font:550 var(--cue)/1.65 var(--font-ui);
+  border-bottom:2px solid var(--rule);
+  padding-bottom:9px;
+  margin-bottom:1.1em;
+}
+.dates::before,.dates::after,.dates span::after {
+  content:"";position:absolute;bottom:-5px;width:8px;height:8px;border-radius:50%;background:var(--green)
+}
+.dates span::after {background:var(--muted);opacity:.42;inset-inline-start:calc(1em - 4px)}
+.dates span+span::after {inset-inline-start:auto;right:calc(1em - 4px)}
+.dates::before,.dates::after {left:calc(1em - 4px);z-index:1}
+.dates[data-recent=true]::before,.dates[data-recent=true]::after {left:calc(100% - 1em - 4px)}
+.dates::before {box-shadow:0 0 0 6px var(--accent-soft)}
+.dates[data-recent=true] span+span,.dates[data-recent=false] span:first-child {color:var(--green)}
+.table {
+  width:min(100%,445px);
+  table-layout:fixed;
+  border-collapse:collapse;
+  color:inherit;
+  text-align:center;
+}
+.table th {font:550 14px/1.7 var(--font-ui);color:var(--muted);padding:0 0 7px;border-bottom:1px solid color-mix(in srgb,var(--muted) 25%,transparent)}
+.table td {padding:.2em .08em;font:clamp(21px,2.1vw,28px)/1.5 var(--font-reading)}
+.table [data-on=true] {color:var(--green)}
+.table td[data-on=true] {background:linear-gradient(transparent 77%,var(--accent-soft) 77% 88%,transparent 88%) center/65% 100% no-repeat}
+.table td button {
+  color:inherit;font:inherit;border:1px solid color-mix(in srgb,var(--muted) 24%,transparent);
+  border-radius:11px;width:92%;min-height:48px;cursor:pointer;background:transparent;
+}
+.table td button:enabled:hover,.table td button[aria-pressed=true]:disabled {border-color:var(--green);color:var(--green);background:var(--accent-soft)}
+.table td button:enabled:active {transform:scale(.965)}
+.table td button[aria-pressed=true]:enabled {border-color:var(--muted)}
+.table td button:disabled {cursor:default}
+.mover {display:inline-block;color:var(--green)}
+.gap {display:inline-block;min-width:2em}
+@media (prefers-reduced-motion:no-preference){
+  .dates::after,.dates::before {transition:left .94s var(--fade)}
+  .table :is(th,td,button),.dates span {transition:color .32s,background-color .3s,border-color .28s,transform .18s}
+  .table tr {animation:rowIn .45s ease both}
+  @keyframes rowIn {from{opacity:0}}
+}
+
+.swap {display:flex;align-items:baseline;font:var(--size)/1.36 var(--font-reading)}
+.swap>span {display:inline-block;width:2.12em;flex:none}
+.swap>span:last-child {width:auto;margin-left:.04em}
+.reserve {display:inline-grid;position:relative;text-align:center}
+.reserve>span[data-hold=true] {opacity:0}
+.reserve:has(>[data-hold=true])::after {content:"";position:absolute;bottom:.1em;left:0;right:0;height:2px;background:var(--rule)}
+.cut,.add {display:inline-block;vertical-align:bottom;position:relative;max-width:3em;white-space:pre}
+.cut::after {content:"";position:absolute;inset:50% -.03em auto;height:2px;background:var(--green);transform:scaleX(0) rotate(-11deg)}
+.cut[data-cross=true] {color:var(--muted)}
+.cut[data-cross=true]::after {transform:scaleX(1) rotate(-11deg)}
+.cut[data-shut=true],.add[data-in=false] {max-width:0;opacity:0;overflow:clip}
+.add[data-in=false] {transform:translateY(-.35em)}
+@media (prefers-reduced-motion:no-preference){
+  .cut,.add {transition:max-width .56s var(--fade),opacity .32s,transform .47s var(--fade)}
+  .cut::after {transition:transform .36s var(--fade)}
+}

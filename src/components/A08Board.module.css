@@ -1,0 +1,55 @@
+.scene {
+  display:grid;justify-items:center;align-content:center;min-width:0;
+  gap:clamp(10px,1.8vh,20px);--size:clamp(24px,2.7vw,36px);
+}
+.rows,.lead {
+  display:grid;gap:.44em;align-content:start;text-align:left;
+  font:var(--size)/1.4 var(--font-reading);letter-spacing:-.015em;
+  min-height:3.24em;
+}
+.lead {text-align:center;justify-items:center;align-content:center;min-height:calc(3.24 * var(--size));font:550 clamp(18px,1.8vw,24px)/1.5 var(--font-ui)}
+.lead svg {color:var(--green)}
+.rows[data-phase="0"] {width:8.4em}
+.rows[data-phase="1"] {width:9.1em}
+.rows[data-phase="3"] {width:10.8em}
+.rows[data-phase="4"] {width:11.2em}
+.scene[data-single=true] :is(.rows,.lead) {min-height:calc(1.4 * var(--size))}
+.sentence {white-space:nowrap}
+.subject {display:inline-block;min-width:2.28em;text-align:right}
+.scene[data-single=true] .subject {min-width:0}
+.subject>span,.group,.verb,.action {isolation:isolate;position:relative}
+.sentence[data-focus=subject] .subject>span,.sentence[data-focus=verb] .verb,
+.sentence[data-focus=action] .action,.sentence[data-focus=group] .group {color:var(--green)}
+.sentence[data-focus=subject] .subject>span::before,.sentence[data-focus=verb] .verb::before,
+.sentence[data-focus=action] .action::before,.sentence[data-focus=group] .group::before {
+  content:"";position:absolute;inset:59% -.06em .02em;z-index:-1;
+  background:url("/brand/word-brush.svg") center/100% 100% no-repeat;
+}
+.note {font:500 clamp(14px,1.15vw,16px)/1.5 var(--font-ui);min-height:1.5em;color:var(--muted)}
+.track {height:clamp(60px,10vh,96px);max-width:100%}
+.friend {opacity:0;transform:translateX(-20px)}
+.track[data-two=true] .friend {opacity:1;transform:translateX(0)}
+.track[data-two=true] .mia {transform:translateX(36px)}
+.timeline {width:min(57%,300px);padding:12px 0 39px}
+.timeline .past {left:0}
+.timeline .present {right:0;transform:translateX(50%)}
+.past::before,.present::before {content:"";position:absolute;left:50%;top:-14px;transform:translate(-50%,-50%);background:#b6c8bf;border-radius:50%;width:9px;height:9px}
+.timeline .pin {
+  display:block;position:absolute;top:50%;left:0;width:14px;height:14px;border-radius:50%;
+  transform:translate(-50%,-50%);box-shadow:0 0 0 5px #16845420,inset 0 0 0 2px white;
+  background:#158456;border:1px solid #158456;
+}
+.timeline .pin[data-now=true] {left:100%}
+.timeline[data-compare=true] .pin {opacity:0}
+@media(max-width:480px){
+  .scene {--size:clamp(19px,6.5vw,24px)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .scene,.lead,.sentence,.note span,.verb,.subject>span {animation:show .42s ease-out both}
+  .subject>span,.verb,.action,.group {transition:color .34s}
+  .subject>span::before,.verb::before,.action::before,.group::before {animation:brush .52s cubic-bezier(.22,.66,.2,1) both}
+  .track .friend,.track .mia {transition:transform .82s cubic-bezier(.26,.68,.23,1),opacity .54s}
+  .timeline .pin {transition:left 1.05s cubic-bezier(.26,.68,.23,1),opacity .28s}
+  @keyframes show {from{opacity:0}}
+  @keyframes brush {from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+}

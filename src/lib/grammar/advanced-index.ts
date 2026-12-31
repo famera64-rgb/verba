@@ -1,0 +1,32 @@
+// Keep IDs lightweight. T07 and the combined F01–F04 lesson already have players.
+export const advancedChapters=[
+  {chapter:11,name:"eleventh",core:["D03","T07","D04","T08","T10","T11","T13","T17"],
+    units:["D03","D04","T08","T09","D05","T10","T11","T12","T13","T14","T15","T16","T17"]},
+  {chapter:12,name:"twelfth",core:["L01","U01","U02","L02","K07","L03","D07","D08","U04","K08","K10"],
+    units:["L01","U01","U02","L02","K07","L03","L04","D07","D08","U03","U04","K08","K09","K10"]},
+  {chapter:13,name:"thirteenth",core:["A09","A10","E01","E02","E03","E04","E05","E08","E09"],
+    units:["A09","A10","E01","E02","E03","E04","E05","E06","E07","E08","E09","E10","K03","K05","U05","U06"]},
+  {chapter:14,name:"fourteenth",core:["F01","F02","F03","F04","F05","F06","F08","U07"],
+    units:["F05","F06","F07","F08","F09","F10","U07"]},
+  {chapter:15,name:"fifteenth",core:["I01","I02","I03","I04","I06","I07","I08","I09","I10"],
+    units:["I01","I02","I03","I04","I05","I06","I07","I08","I09","I10","U08"]},
+  {chapter:16,name:"sixteenth",core:["J01","J02","J03","J04","J05","J08","U11"],
+    units:["J01","J02","J03","J04","J05","J06","J07","J08","J09","U09","U10","U11"]},
+  {chapter:17,name:"seventeenth",core:["G01","G02","G03","G04","G05","G06","G09","U14"],
+    units:["G01","G02","G03","G04","G05","G06","G07","G08","U16","G09","G10","U12","U13","U14"]},
+  {chapter:18,name:"eighteenth",core:["H01","H02","H03","H04","H06","H07","H10"],
+    units:["H01","H02","H03","H04","H05","H06","H07","H08","H09","H10","J10","U15"]},
+  {chapter:19,name:"nineteenth",core:["V01","V02","V03","V04"],
+    units:["V01","V02","V03","V04"]},
+  {chapter:20,name:"twentieth",core:["V05","L05","L06","L09","L10","L08"],
+    units:["V05","L05","L06","L09","L10","L08","L07","V06","V07"]},
+  {chapter:21,name:"twentyfirst",core:["M09","M03","M04","M06","M07"],
+    units:["M09","M03","M04","M06","M07","M05","M08","M10","V08","V09"]},
+  {chapter:22,name:"twentysecond",core:["N01","N02","N03","N04","N05","N10"],
+    units:["N01","N02","N03","N04","N05","N10","N06","N07","N08","N09"]},
+  {chapter:23,name:"twentythird",core:["O01","O02","O05","O06","O07","O08"],
+    units:["O01","O02","O05","O06","O07","O08","O03","O04","O09","O10"]},
+  {chapter:24,name:"twentyfourth",core:["P01","P02","P03","P04","P05","P06","P09","P10"],
+    units:["P01","P02","P03","P04","P05","P06","P09","P10","P07","P08"]}
+] as const;
+export type AdvancedName=typeof advancedChapters[number]["name"];

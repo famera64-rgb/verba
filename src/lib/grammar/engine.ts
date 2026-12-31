@@ -3,8 +3,8 @@ import { randomUUID } from "node:crypto";
 import { nextOpen, respond } from "./practice";
 import { unitId } from "./relative";
 import { priorFirst } from "./first-lessons";
-import { priorSecond } from "./second-lessons";
-import { legacyBasics, legacyClass, legacyQuestions, legacySubject, legacyTense, priorTense, lessons, type Lesson } from "./content";
+import { priorSecond, priorVerbForms } from "./second-lessons";
+import { legacyBasics, legacyClass, legacyQuestions, legacySubject, legacyTense, priorTense, priorPractice, lessons, type Lesson } from "./content";
 
 type Progress = {point:string; version:number; step:number; stage:number; due:number|null; revision:string; updated:number};
 type Attempt = {id:string; point:string; version:number; step:number; hint:number; first_choice:number|null; final_choice:number|null; answered:number|null};
@@ -49,19 +49,35 @@ function carryOver(lesson:Lesson,old:Progress|undefined,rows:Attempt[]){
 }
 
 // Preserve old answer keys. Carry over only the exercises unchanged in each lesson.
-const singleReplacements=[...priorFirst,...priorSecond];
-const oldEditions=[legacyTense,priorTense,legacySubject,...singleReplacements.map(entry=>entry.lesson)];
+const singleReplacements=[...priorFirst,...priorSecond,...priorPractice];
+const replacementIndex=(id:string,version:number)=>singleReplacements.find(r=>r.lesson.id===id&&r.lesson.version===version)?.changed;
+const oldEditions=[priorVerbForms,legacyTense,priorTense,legacySubject,...singleReplacements.map(entry=>entry.lesson)];
 const previousEdition=(id:string,version?:number)=>oldEditions.find(t=>t.id===id&&t.version===version);
 const archiveId=(id:string,version:number)=>id+"-v"+version;
 function upgradeEdition(lesson:Lesson,old:Progress|undefined,rows:Attempt[]){
-  if(!old||!previousEdition(lesson.id,old.version))return;
-  const replaced=singleReplacements.find(entry=>entry.lesson.id===lesson.id&&entry.lesson.version===old.version)?.changed;
+  if(!old||lesson.version===old.version||!previousEdition(lesson.id,old.version))return;
+  if(lesson.id===priorVerbForms.id&&old.version===priorVerbForms.version){
+    // Keep the same question number, including sparse answers. An old summary
+    // points to the first new task. Existing demo scenes keep their identity.
+    const intro=priorVerbForms.intro!;
+    const shift=lesson.intro!-intro;
+    const items=rows.filter(a=>a.point===old.point&&a.version===old.version&&
+      a.step>=intro&&a.step<intro+priorVerbForms.practice!)
+      .map(a=>({...a,version:lesson.version,step:a.step+shift}));
+    const step=old.step===0?0:Math.min(old.step,intro+priorVerbForms.practice!)+shift;
+    return {progress:{...old,version:lesson.version,step,stage:0,due:null},items};
+  }
+  const replaced=replacementIndex(lesson.id,old.version);
   const changed=replaced!==undefined?[replaced]:lesson.id===legacySubject.id?[4]:[2,4];
-  const intro=lesson.intro!;
-  const items=rows.filter(a=>a.point===old.point&&a.version===old.version&&a.step>=intro&&a.step<intro+lesson.practice!&&!changed.includes(a.step-intro))
+  const intro=lesson.intro??0;
+  const practice=lesson.practice??practiceCount;
+  const items=rows.filter(a=>a.point===old.point&&a.version===old.version&&a.step>=intro&&a.step<intro+practice&&!changed.includes(a.step-intro))
     .map(a=>({...a,version:lesson.version}));
-  const step=old.step>=intro+lesson.practice!?intro+changed[0]:old.step;
-  return {progress:{...old,version:lesson.version,step},items};
+  // Text lessons have no question picker. Reopen the missing exercise even
+  // from a later question or a historical spaced review. Keep that schedule
+  // on the archived edition only.
+  const step=!intro||old.step>=intro+practice?intro+changed[0]:old.step;
+  return {progress:{...old,version:lesson.version,step,stage:0,due:null},items};
 }
 
 export function course(db:DatabaseSync) {
@@ -112,7 +128,9 @@ export function view(db: DatabaseSync, lesson:Lesson, asReview=false) {
   const question=displayStep>=intro&&displayStep<total?questionAt(displayStep-intro):null;
   // Only expose the complete set of solutions once all answers have been graded.
   const review=complete&&displayStep===total?items.map((_,i)=>({...questionAt(i),hint:questions[i][4]})):[];
+  const changed=prior&&current?replacementIndex(id,current.version):undefined;
   return {id,version,rule,examples,step:displayStep,updatedEdition:!!prior,question,practiceCount:practice,items,complete,review,
+    ...(changed===undefined?{}:{replacedQuestion:changed+1}),
     helpedSteps:items.flatMap((a,i)=>a.done&&a.helped?[i]:[]),
     revision:p?.revision??"new",generation:generation(db),active:!!p,total};
 }
@@ -136,7 +154,8 @@ export function changeGrammar(db:DatabaseSync, lesson:Lesson, input:Record<strin
       const prior=upgradeEdition(lesson,old,attempts(db,previous))!;
       db.prepare("INSERT INTO grammar_progress VALUES(?,?,?,?,?,?,?)").run(archiveId(id,old.version),old.version,old.step,old.stage,old.due,old.revision,old.updated);
       db.prepare("UPDATE grammar_attempts SET point=? WHERE point=? AND version=?").run(archiveId(id,old.version),id,old.version);
-      db.prepare("UPDATE grammar_progress SET version=?,step=? WHERE point=?").run(version,step,id);
+      db.prepare("UPDATE grammar_progress SET version=?,step=?,stage=?,due=? WHERE point=?")
+        .run(version,step,prior.progress.stage,prior.progress.due,id);
       const insert=db.prepare("INSERT INTO grammar_attempts VALUES(?,?,?,?,?,?,?,?)");
       for(const a of prior.items)insert.run(randomUUID(),id,version,a.step,a.hint,a.first_choice,a.final_choice,a.answered);
     }else if(!progress(db,id)){

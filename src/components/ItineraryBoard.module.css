@@ -1,0 +1,10 @@
+.hours {display:flex;width:min(82%,365px);align-items:center;justify-content:space-between;position:relative}
+.hours::before {content:"";height:1.6px;position:absolute;inset:50% 2.5em auto;background:var(--rule)}
+.hours[data-simple=true]::before {opacity:0}
+.hours>div {display:grid;justify-items:center;gap:18px;font-size:var(--cue);color:var(--muted);position:relative;width:5em}
+.hours>div::after {content:"";position:absolute;top:calc(50% - 2px);height:6px;width:6px;background:currentColor;border-radius:50%}
+.hours time {font-size:1.25em;font-weight:620;line-height:1.24;font-variant-numeric:tabular-nums}
+.hours[data-simple=true]>div::after {visibility:hidden}
+@media (prefers-reduced-motion:no-preference){
+  .hours::before {transition:opacity .5s}
+}

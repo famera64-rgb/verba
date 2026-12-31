@@ -1,0 +1,2742 @@
+{
+  "F05": {
+    "phases": [
+      "从物品找到对应的人",
+      "事物也有所属关系",
+      "关系词和名词一起进从句"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "失物招领处又多了一部手机。谁捡到了它？",
+        "sentence": "I helped a woman whose son found a phone.",
+        "pieces": [
+          "女士本人",
+          "她的儿子",
+          "我"
+        ],
+        "answer": "她的儿子",
+        "hint": "谁是谁的儿子？看找到手机这个动作前，哪一组才是它的主语。",
+        "gloss": "son 儿子 · found 找到了 · phone 手机"
+      },
+      "2": {
+        "kind": "span",
+        "prompt": "隔壁的房子刚换过门。圈出从句里表示这栋房子某个部分的完整主语。",
+        "sentence": "We passed a house whose front door was red.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@4-6",
+        "hint": "先找红色说的是什么，再带上表示所属的词。",
+        "gloss": "pass 经过 · front door 前门 · red 红色的"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fourteenth/F05/chapter-1.mp3",
+        "seconds": 74.4,
+        "cues": [
+          {
+            "id": "desk",
+            "at": 1.35,
+            "caption": "失物招领处来了一位男孩。你不记得他的名字，只知道他丢了包。怎么告诉同事你说的是谁？",
+            "lines": [
+              "失物招领处 · 两条信息"
+            ]
+          },
+          {
+            "id": "boy",
+            "at": 10.146,
+            "caption": "",
+            "lines": [
+              "I spoke to a boy."
+            ]
+          },
+          {
+            "id": "lost",
+            "at": 12.484,
+            "caption": "",
+            "lines": [
+              "I spoke to a boy.",
+              "His bag was missing."
+            ]
+          },
+          {
+            "id": "start",
+            "at": 14.582,
+            "caption": "我和一个男孩说过话。他的包不见了。第二句说的是包，可这个包属于前面的男孩。",
+            "lines": [
+              "I spoke to a boy.",
+              "*His bag* was missing."
+            ]
+          },
+          {
+            "id": "two",
+            "at": 23.386,
+            "caption": "",
+            "lines": [
+              "I spoke to a boy whose bag was missing."
+            ]
+          },
+          {
+            "id": "which",
+            "at": 27.02,
+            "caption": "我和一个丢了包的男孩说过话。看第二行，原来说包属于他的那个词，换成了表示所属的关系词。",
+            "lines": [
+              "I spoke to a boy whose bag was missing."
+            ]
+          },
+          {
+            "id": "name",
+            "at": 36.424,
+            "caption": "这个关系词要带上后面的名词一起读，相当于这个男孩的包。整段描述的对象仍然是男孩。",
+            "lines": [
+              "I spoke to a boy *whose bag* was missing."
+            ]
+          },
+          {
+            "id": "inside",
+            "at": 45.988,
+            "caption": "再问一句，到底什么不见了？是包。这里从句里的主语是他的包这一整组。",
+            "lines": [
+              "I spoke to a boy whose *bag* was missing."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 56.406,
+            "caption": "失物招领处又多了一部手机。谁捡到了它？",
+            "lines": [
+              "I helped a woman whose son found a phone."
+            ]
+          },
+          {
+            "id": "woman",
+            "at": 61.8,
+            "caption": "",
+            "lines": [
+              "I helped a woman whose son found a phone."
+            ]
+          },
+          {
+            "id": "womanZh",
+            "at": 65.506,
+            "caption": "我帮了一位女士，她儿子捡到了一部手机。我帮的是这位女士，捡到手机的是她儿子。",
+            "lines": [
+              "I helped a woman *whose son* found a phone."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "找回物品",
+            "review": 36.424,
+            "openAt": 56.406,
+            "at": 60.4,
+            "resume": 61.65
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          10.146,
+          12.484,
+          14.582,
+          23.386,
+          27.02,
+          36.424,
+          45.988,
+          56.406,
+          61.8,
+          65.506
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/F05/chapter-2.mp3",
+        "seconds": 55.808,
+        "cues": [
+          {
+            "id": "roof",
+            "at": 0.75,
+            "caption": "找东西时，我们也会用一个部分去说明整个事物。比如，在一排房子里找屋顶破了的那一栋。",
+            "lines": [
+              "街边 · 一排房子"
+            ]
+          },
+          {
+            "id": "base",
+            "at": 9.546,
+            "caption": "",
+            "lines": [
+              "We saw a house. Its roof was damaged."
+            ]
+          },
+          {
+            "id": "part",
+            "at": 13.252,
+            "caption": "我们看见一栋房子。它的屋顶坏了。这次，把表示所属的那个词也换成同一个关系词。",
+            "lines": [
+              "We saw a house. Its roof was damaged."
+            ]
+          },
+          {
+            "id": "home",
+            "at": 22.556,
+            "caption": "",
+            "lines": [
+              "We saw a house whose roof was damaged."
+            ]
+          },
+          {
+            "id": "word",
+            "at": 25.614,
+            "caption": "我们看见一栋屋顶破损的房子。这个关系词也能把房子和它的一部分联系起来。",
+            "lines": [
+              "We saw a house *whose roof* was damaged."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 34.1,
+            "caption": "隔壁的房子刚换过门。圈出从句里表示这栋房子某个部分的完整主语。",
+            "lines": [
+              "We passed a house whose front door was red."
+            ]
+          },
+          {
+            "id": "red",
+            "at": 41.966,
+            "caption": "",
+            "lines": [
+              "We passed a house whose front door was red."
+            ]
+          },
+          {
+            "id": "color",
+            "at": 45.024,
+            "caption": "我们经过一栋前门是红色的房子。从句说的是它的前门是什么颜色，整段又帮我们认出是哪栋房子。",
+            "lines": [
+              "We passed a house *whose front door* was red."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "辨明所属",
+            "review": 25.614,
+            "openAt": 34.1,
+            "at": 40.566,
+            "resume": 41.816
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          9.546,
+          13.252,
+          22.556,
+          25.614,
+          34.1,
+          41.966,
+          45.024
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/F05/chapter-3.mp3",
+        "seconds": 32.768,
+        "cues": [
+          {
+            "id": "check",
+            "at": 0.75,
+            "caption": "刚才，表示所属的这一组在从句里当主语。如果东西是被找到的对象呢？",
+            "lines": [
+              "回到失物招领处"
+            ]
+          },
+          {
+            "id": "found",
+            "at": 8.346,
+            "caption": "",
+            "lines": [
+              "This is the boy whose bag we found."
+            ]
+          },
+          {
+            "id": "foundZh",
+            "at": 11.164,
+            "caption": "就是这个男孩，我们找到了他的包。谁找到了东西？我们。找到的是他的包，所以这一组在从句里作宾语。",
+            "lines": [
+              "This is the boy *whose bag* we found."
+            ]
+          },
+          {
+            "id": "end",
+            "at": 22.82,
+            "caption": "把从句还原成普通短句。看名词前面能不能补出他的、她的，或者它的，再看这一组在句里做什么。",
+            "lines": [
+              "whose bag we found",
+              "We found *his bag*."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          8.346,
+          11.164,
+          22.82
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fourteenth/F05/explain-1.mp3",
+        "seconds": 11.206,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/F05/explain-2.mp3",
+        "seconds": 9.214,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/F05/explain-3.mp3",
+        "seconds": 12.814,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.638
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/F05/explain-4.mp3",
+        "seconds": 12.776,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          },
+          {
+            "at": 5.04
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/F05/explain-5.mp3",
+        "seconds": 12.022,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.566
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:desk": [
+        2.67
+      ],
+      "0:start": [
+        3.38
+      ],
+      "0:which": [
+        2.72
+      ],
+      "0:name": [
+        5.36
+      ],
+      "0:womanZh": [
+        3.82
+      ],
+      "1:roof": [
+        4.21
+      ],
+      "1:part": [
+        3.55
+      ],
+      "1:word": [
+        2.95
+      ],
+      "1:color": [
+        3.22
+      ],
+      "2:foundZh": [
+        4.87
+      ],
+      "2:end": [
+        2.78
+      ]
+    },
+    "captions": {
+      "0:desk": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:start": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:which": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:name": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:womanZh": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:roof": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:part": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:word": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:color": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:foundZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:end": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "F06": {
+    "phases": [
+      "地点和动作对象",
+      "时间和动作对象",
+      "原因和理由"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "两位同学讨论图书馆。哪一句要把「在图书馆里」放回去才符合原意？",
+        "sentence": "A  the library we designed\nB  the library where we studied together",
+        "pieces": [
+          "A",
+          "B"
+        ],
+        "answer": "B",
+        "hint": "先问设计的是哪座建筑，再问学习发生在哪里。",
+        "gloss": "library 图书馆 · design 设计 · study 学习"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "同样说一个日子，哪一处横线要表达「在那一天」？",
+        "sentence": "A  the day … we arrived\nB  the day … we chose for the show",
+        "pieces": [
+          "A",
+          "B"
+        ],
+        "answer": "A",
+        "hint": "到达是在哪天？为演出选的又是哪天？分别把日期放回去读。",
+        "gloss": "chose 选择了 · arrive 到达 · show 演出"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fourteenth/F06/chapter-1.mp3",
+        "seconds": 67.726,
+        "cues": [
+          {
+            "id": "hello",
+            "at": 1.35,
+            "caption": "朋友带你走到一个公园门口。两句话说的都是这座公园，可它在后面做的工作不一样。",
+            "lines": [
+              "老朋友 · 公园门口"
+            ]
+          },
+          {
+            "id": "visit",
+            "at": 8.946,
+            "caption": "",
+            "lines": [
+              "This is the park we visited."
+            ]
+          },
+          {
+            "id": "visitZh",
+            "at": 11.284,
+            "caption": "这是我们参观过的公园。我们参观了什么？公园直接接在参观这个动作后面，作宾语。",
+            "lines": [
+              "This is the park *we visited*."
+            ]
+          },
+          {
+            "id": "word",
+            "at": 19.658,
+            "caption": "按前面综合课的方法，可以补一个作宾语的关系代词，也可以把它省去。",
+            "lines": [
+              "the park *that* we visited",
+              "the park we visited"
+            ]
+          },
+          {
+            "id": "meet",
+            "at": 26.746,
+            "caption": "",
+            "lines": [
+              "This is the park where we met."
+            ]
+          },
+          {
+            "id": "meetZh",
+            "at": 29.012,
+            "caption": "这是我们见面的公园。现在没有人去见公园。我们在公园里见面，公园提供的是地点。",
+            "lines": [
+              "This is the park *where* we met."
+            ]
+          },
+          {
+            "id": "where",
+            "at": 37.688,
+            "caption": "所以，看见地点名词，先把它放回去。缺在哪里的时候，可以用这个表示地点的关系副词。",
+            "lines": [
+              "We visited *the park*.",
+              "We met *in the park*."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 46.372,
+            "caption": "两位同学讨论图书馆。哪一句要把「在图书馆里」放回去才符合原意？",
+            "lines": [
+              "A  the library we designed",
+              "B  the library where we studied together"
+            ]
+          },
+          {
+            "id": "library",
+            "at": 53.686,
+            "caption": "",
+            "lines": [
+              "This is the library where we studied together."
+            ]
+          },
+          {
+            "id": "libraryZh",
+            "at": 57.08,
+            "caption": "这是我们一起学习过的图书馆。在图书馆里学习，地点能放回来。而设计图书馆，图书馆本身就是对象。",
+            "lines": [
+              "This is the library *where* we studied together."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "选择关系",
+            "review": 37.688,
+            "openAt": 46.372,
+            "at": 52.286,
+            "resume": 53.536
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          8.946,
+          11.284,
+          19.658,
+          26.746,
+          29.012,
+          37.688,
+          46.372,
+          53.686,
+          57.08
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/F06/chapter-2.mp3",
+        "seconds": 45.632,
+        "cues": [
+          {
+            "id": "time",
+            "at": 0.75,
+            "caption": "换成日期也一样。先把某一天放回后面，看看它做什么。",
+            "lines": [
+              "纪念日 · 两种说法"
+            ]
+          },
+          {
+            "id": "day",
+            "at": 6.978,
+            "caption": "",
+            "lines": [
+              "I remember the day when we met."
+            ]
+          },
+          {
+            "id": "then",
+            "at": 9.076,
+            "caption": "我记得我们见面的那一天。我们在那天见面，缺的是时间关系，可以用表示时间的关系副词。",
+            "lines": [
+              "I remember the day *when* we met."
+            ]
+          },
+          {
+            "id": "choose",
+            "at": 17.774,
+            "caption": "",
+            "lines": [
+              "I remember the day we chose."
+            ]
+          },
+          {
+            "id": "chosen",
+            "at": 20.592,
+            "caption": "我记得我们选的那一天。选了什么？选的是那个日子。现在它是选择的对象。",
+            "lines": [
+              "I remember the day *we chose*."
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 28.408,
+            "caption": "同样说一个日子，哪一处横线要表达「在那一天」？",
+            "lines": [
+              "A  the day … we arrived",
+              "B  the day … we chose for the show"
+            ]
+          },
+          {
+            "id": "arrived",
+            "at": 34.282,
+            "caption": "",
+            "lines": [
+              "The day when we arrived."
+            ]
+          },
+          {
+            "id": "arriveZh",
+            "at": 36.548,
+            "caption": "我们到的那天。到达发生在那一天，而另一组里，日子本身就是选定的对象。",
+            "lines": [
+              "the day *when* we arrived"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "订活动日",
+            "review": 20.592,
+            "openAt": 28.408,
+            "at": 32.882,
+            "resume": 34.132
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.978,
+          9.076,
+          17.774,
+          20.592,
+          28.408,
+          34.282,
+          36.548
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/F06/chapter-3.mp3",
+        "seconds": 34.922,
+        "cues": [
+          {
+            "id": "why",
+            "at": 0.75,
+            "caption": "地点、时间以外，还有一种常见关系。听听朋友解释为什么迟到。",
+            "lines": [
+              "约见 · 迟到的原因"
+            ]
+          },
+          {
+            "id": "reason",
+            "at": 7.218,
+            "caption": "",
+            "lines": [
+              "Do you know the reason why he was late?"
+            ]
+          },
+          {
+            "id": "reasonZh",
+            "at": 10.204,
+            "caption": "你知道他迟到的原因吗？后面说他迟到，缺的是为什么。这个关系副词常跟在表示原因的名词后面。",
+            "lines": [
+              "Do you know the reason *why* he was late?"
+            ]
+          },
+          {
+            "id": "cite",
+            "at": 20.52,
+            "caption": "",
+            "lines": [
+              "I heard the reason he gave."
+            ]
+          },
+          {
+            "id": "end",
+            "at": 22.858,
+            "caption": "我听到了他给出的理由。给出了什么？理由是给出的对象。判断前先还原，别只看前面是地点、时间还是原因。",
+            "lines": [
+              "I heard the reason *he gave*."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          7.218,
+          10.204,
+          20.52,
+          22.858
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fourteenth/F06/explain-1.mp3",
+        "seconds": 9.382,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/F06/explain-2.mp3",
+        "seconds": 10.03,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.254
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/F06/explain-3.mp3",
+        "seconds": 9.214,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.326
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/F06/explain-4.mp3",
+        "seconds": 8.182,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/F06/explain-5.mp3",
+        "seconds": 7.534,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:hello": [
+        2.33
+      ],
+      "0:visitZh": [
+        3.35
+      ],
+      "0:meetZh": [
+        4.06
+      ],
+      "0:where": [
+        3.5
+      ],
+      "0:libraryZh": [
+        6.17
+      ],
+      "1:then": [
+        2.28
+      ],
+      "2:reasonZh": [
+        5.31
+      ],
+      "2:end": [
+        5.83
+      ]
+    },
+    "captions": {
+      "0:hello": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:visitZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:meetZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:where": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:libraryZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:then": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:reasonZh": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:end": [
+        [
+          1,
+          3
+        ]
+      ]
+    }
+  },
+  "F07": {
+    "phases": [
+      "保留动词的搭配",
+      "介词和关系代词一起前移",
+      "前面指物的情况"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "回信里要说曾经一起工作的同事。按介词前置的写法，空里填哪一组？",
+        "sentence": "The colleague ___ I worked has retired.",
+        "pieces": [
+          "to whom",
+          "with that",
+          "with whom"
+        ],
+        "answer": "with whom",
+        "hint": "先还原成和这位同事一起工作。看看搭配中的介词，再看后面指人。",
+        "gloss": "work with 和…共事 · colleague 同事 · retire 退休"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fourteenth/F07/chapter-1.mp3",
+        "seconds": 44.154,
+        "cues": [
+          {
+            "id": "intro",
+            "at": 1.35,
+            "caption": "图书馆请你把口头留言写成邮件。先把刚才谈话的对象找回来。",
+            "lines": [
+              "志愿者 · 给馆员回信"
+            ]
+          },
+          {
+            "id": "base",
+            "at": 8.634,
+            "caption": "",
+            "lines": [
+              "I spoke to a librarian."
+            ]
+          },
+          {
+            "id": "to",
+            "at": 11.452,
+            "caption": "我和一位图书管理员说过话。表示跟谁说话，动词后面还有一个很轻的小词。",
+            "lines": [
+              "I spoke *to* a librarian."
+            ]
+          },
+          {
+            "id": "person",
+            "at": 18.926,
+            "caption": "",
+            "lines": [
+              "The librarian I spoke to was helpful."
+            ]
+          },
+          {
+            "id": "short",
+            "at": 21.744,
+            "caption": "跟我谈过话的那位管理员很热心。把管理员放到前面，后面那个介词仍留在原地。",
+            "lines": [
+              "The librarian I spoke *to* was helpful."
+            ]
+          },
+          {
+            "id": "who",
+            "at": 29.99,
+            "caption": "",
+            "lines": [
+              "The librarian who I spoke to was helpful."
+            ]
+          },
+          {
+            "id": "basic",
+            "at": 32.808,
+            "caption": "在这种用来确定是哪位管理员的说法中，关系词是介词的宾语。介词留在后面时，口语里能加上这个关系词，也可以省去。",
+            "lines": [
+              "the librarian *who* I spoke to",
+              "the librarian I spoke to"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          8.634,
+          11.452,
+          18.926,
+          21.744,
+          29.99,
+          32.808
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/F07/chapter-2.mp3",
+        "seconds": 49.192,
+        "cues": [
+          {
+            "id": "letter",
+            "at": 0.75,
+            "caption": "现在试试另一种更正式的写法。把刚才那个介词带到从句开头，紧接着把人补出来。",
+            "lines": [
+              "the librarian I spoke *to*"
+            ]
+          },
+          {
+            "id": "formal",
+            "at": 9.724,
+            "caption": "",
+            "lines": [
+              "The librarian to whom I spoke was helpful."
+            ]
+          },
+          {
+            "id": "front",
+            "at": 13.19,
+            "caption": "意思没变。介词放在前面，指人时，正式写法用后面这个宾格，不能让介词自己站在这里。",
+            "lines": [
+              "the librarian *to whom* I spoke"
+            ]
+          },
+          {
+            "id": "change",
+            "at": 24.244,
+            "caption": "两种都能用。决定介词用哪一个的，还是原来的说法。",
+            "lines": [
+              "the librarian I spoke *to*",
+              "the librarian *to whom* I spoke"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 30.012,
+            "caption": "回信里要说曾经一起工作的同事。按介词前置的写法，空里填哪一组？",
+            "lines": [
+              "The colleague ___ I worked has retired."
+            ]
+          },
+          {
+            "id": "reply",
+            "at": 37.326,
+            "caption": "",
+            "lines": [
+              "The colleague with whom I worked has retired."
+            ]
+          },
+          {
+            "id": "worked",
+            "at": 40.384,
+            "caption": "和我共事的那位同事已经退休了。这回搭配换了，介词跟着换，后面还是指人的宾格。",
+            "lines": [
+              "The colleague *with whom* I worked has retired."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "写成回信",
+            "review": 13.19,
+            "openAt": 30.012,
+            "at": 35.926,
+            "resume": 37.176
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          9.724,
+          13.19,
+          24.244,
+          30.012,
+          37.326,
+          40.384
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/F07/chapter-3.mp3",
+        "seconds": 30.8,
+        "cues": [
+          {
+            "id": "seat",
+            "at": 0.75,
+            "caption": "如果谈的对象是一把椅子呢？先读椅子和动作的关系。",
+            "lines": [
+              "阅览室 · 一把椅子"
+            ]
+          },
+          {
+            "id": "sat",
+            "at": 6.498,
+            "caption": "",
+            "lines": [
+              "I sat on the chair."
+            ]
+          },
+          {
+            "id": "chair",
+            "at": 8.596,
+            "caption": "我坐在椅子上。和刚才一样，保留表示在上面的介词。指物时，介词后面换用指物的关系代词。",
+            "lines": [
+              "I sat *on* the chair."
+            ]
+          },
+          {
+            "id": "thing",
+            "at": 18.61,
+            "caption": "",
+            "lines": [
+              "The chair on which I sat was broken."
+            ]
+          },
+          {
+            "id": "read",
+            "at": 21.836,
+            "caption": "我坐的那把椅子坏了。也可以把介词留到后面。两种顺序里，坐在上面的关系都还在。",
+            "lines": [
+              "the chair *on which* I sat",
+              "the chair I sat *on*"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          6.498,
+          8.596,
+          18.61,
+          21.836
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fourteenth/F07/explain-1.mp3",
+        "seconds": 10.822,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/F07/explain-2.mp3",
+        "seconds": 11.158,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.974
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/F07/explain-3.mp3",
+        "seconds": 10.966,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.918
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/F07/explain-4.mp3",
+        "seconds": 9.934,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.126
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:short": [
+        2.7
+      ],
+      "0:basic": [
+        5.17
+      ],
+      "1:letter": [
+        3.39
+      ],
+      "1:worked": [
+        2.79
+      ],
+      "2:chair": [
+        4.76
+      ],
+      "2:read": [
+        4.19
+      ]
+    },
+    "captions": {
+      "0:short": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:basic": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:letter": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:worked": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:chair": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:read": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "F08": {
+    "phases": [
+      "限定范围的定语从句",
+      "对象已确定后的补充",
+      "标点和关系词的选择"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "这里的读者指本组六人。哪条通知把报名当作全组的共同情况，要求所有人都来？",
+        "sentence": "A  Our readers who signed up must come.\nB  Our readers, who signed up, must come.",
+        "pieces": [
+          "A",
+          "B"
+        ],
+        "answer": "B",
+        "hint": "留意哪一句先说我们组的读者，再补充他们做过的事。",
+        "gloss": "reader 读者 · sign up 报名 · must 必须"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "谈的是我唯一的哥哥，后面补充昨天见过他。哪一项能填进去？",
+        "sentence": "My brother, ___ you met yesterday, is here.",
+        "pieces": [
+          "that",
+          "不填",
+          "who"
+        ],
+        "answer": "who",
+        "hint": "先看人还是物，再看这段是不是给已经确定的人补充背景。",
+        "gloss": "met 见过 · brother 哥哥"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fourteenth/F08/chapter-1.mp3",
+        "seconds": 41.342,
+        "cues": [
+          {
+            "id": "intro",
+            "at": 1.35,
+            "caption": "读书会有四位成员，只有第一位和第三位预约了座位。你要按通知分发入场券。",
+            "lines": [
+              "四位成员 · 两位已预约"
+            ]
+          },
+          {
+            "id": "which",
+            "at": 9.426,
+            "caption": "",
+            "lines": [
+              "Members who booked seats will get tickets."
+            ]
+          },
+          {
+            "id": "translate",
+            "at": 12.964,
+            "caption": "订了座的成员能拿到票。这里不是先叫来全部四人，再告诉大家有人订了座。要先挑出订了座的成员。",
+            "lines": [
+              "Members *who booked seats* will get tickets."
+            ]
+          },
+          {
+            "id": "scope",
+            "at": 22.952,
+            "caption": "这段描述帮我们缩小范围，叫限定性定语从句。按照刚才的预约记录，发给第一位和第三位。",
+            "lines": [
+              "Members who booked seats will get tickets."
+            ]
+          },
+          {
+            "id": "warning",
+            "at": 33.096,
+            "caption": "注意，是预约记录告诉我们有几个人。这句话本身没告诉你，究竟有几位约了座。",
+            "lines": [
+              "Members *who booked seats* will get tickets.::条件来自通知，人数来自记录"
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          9.426,
+          12.964,
+          22.952,
+          33.096
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/F08/chapter-2.mp3",
+        "seconds": 55.442,
+        "cues": [
+          {
+            "id": "new",
+            "at": 0.75,
+            "caption": "再看另一个读书会。这次名册上就是这四个人，而且大家都约好了座位。",
+            "lines": [
+              "另一场读书会 · 名册上的四人"
+            ]
+          },
+          {
+            "id": "add",
+            "at": 8.458,
+            "caption": "",
+            "lines": [
+              "Our four members, who booked seats, will get tickets."
+            ]
+          },
+          {
+            "id": "more",
+            "at": 12.644,
+            "caption": "我们的四位成员都能拿票，他们都预订过座位。一开头四个人就确定了，中间这段补充说说他们做过的事。",
+            "lines": [
+              "Our four members, *who booked seats*, will get tickets."
+            ]
+          },
+          {
+            "id": "drop",
+            "at": 23.812,
+            "caption": "这叫非限定性定语从句。把两个逗号间的说明放轻，四位成员仍然都能拿票。",
+            "lines": [
+              "Our four members, ~who booked seats,~ will get tickets."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 32.36,
+            "caption": "这里的读者指本组六人。哪条通知把报名当作全组的共同情况，要求所有人都来？",
+            "lines": [
+              "A  Our readers who signed up must come.",
+              "B  Our readers, who signed up, must come."
+            ]
+          },
+          {
+            "id": "signed",
+            "at": 41.978,
+            "caption": "",
+            "lines": [
+              "Our readers, who signed up, must come."
+            ]
+          },
+          {
+            "id": "confirm",
+            "at": 45.036,
+            "caption": "我们组的六位读者都要来，他们都报了名。另一句只给出了报名这个条件，还得核对报名名单才知道有几人。",
+            "lines": [
+              "*Our readers*, ~who signed up,~ must come."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "通知送达范围",
+            "review": 23.812,
+            "openAt": 32.36,
+            "at": 40.578,
+            "resume": 41.828
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.458,
+          12.644,
+          23.812,
+          32.36,
+          41.978,
+          45.036
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/F08/chapter-3.mp3",
+        "seconds": 53.66,
+        "cues": [
+          {
+            "id": "shelf",
+            "at": 0.75,
+            "caption": "补充说明在句中常用一对逗号隔开。放在句末，就从一个逗号开始。听这条借书消息。",
+            "lines": [
+              "借阅台 · 已知是哪一本书"
+            ]
+          },
+          {
+            "id": "book",
+            "at": 10.266,
+            "caption": "",
+            "lines": [
+              "I returned this book, which I borrowed on Monday."
+            ]
+          },
+          {
+            "id": "meaning",
+            "at": 13.564,
+            "caption": "我还了这本书，书是周一借的。哪一本，手指着就知道。后面的借书日期只是补充。",
+            "lines": [
+              "I returned this book*, which* I borrowed on Monday."
+            ]
+          },
+          {
+            "id": "rule",
+            "at": 22.48,
+            "caption": "注意板书上逗号后面的词。补充这本书的情况，要用绿色这个关系词。这里它作宾语，也要写出来。",
+            "lines": [
+              "this book, *which* I borrowed on Monday::保留 which，不用 that"
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 32.244,
+            "caption": "谈的是我唯一的哥哥，后面补充昨天见过他。哪一项能填进去？",
+            "lines": [
+              "My brother, ___ you met yesterday, is here."
+            ]
+          },
+          {
+            "id": "brother",
+            "at": 39.39,
+            "caption": "",
+            "lines": [
+              "My brother, who you met yesterday, is here."
+            ]
+          },
+          {
+            "id": "last",
+            "at": 43.096,
+            "caption": "我哥哥来了，你昨天见过他。指人用这个关系词。虽然是你见的对象，在补充说明里也不能直接省掉。",
+            "lines": [
+              "My brother, *who* you met yesterday, is here."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "核对用法",
+            "review": 22.48,
+            "openAt": 32.244,
+            "at": 37.99,
+            "resume": 39.24
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          10.266,
+          13.564,
+          22.48,
+          32.244,
+          39.39,
+          43.096
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fourteenth/F08/explain-1.mp3",
+        "seconds": 9.622,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/F08/explain-2.mp3",
+        "seconds": 9.382,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.678
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/F08/explain-3.mp3",
+        "seconds": 10.654,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.638
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/F08/explain-4.mp3",
+        "seconds": 13.87,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.046
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/F08/explain-5.mp3",
+        "seconds": 10.822,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:intro": [
+        4.98
+      ],
+      "0:translate": [
+        2.51
+      ],
+      "0:scope": [
+        4.74
+      ],
+      "0:warning": [
+        3.36
+      ],
+      "1:more": [
+        4.79
+      ],
+      "1:check1": [
+        2.67
+      ],
+      "1:confirm": [
+        3.44
+      ],
+      "2:shelf": [
+        3.97
+      ],
+      "2:meaning": [
+        2.87
+      ],
+      "2:rule": [
+        5.96
+      ],
+      "2:last": [
+        4.53
+      ]
+    },
+    "captions": {
+      "0:intro": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:translate": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:scope": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:warning": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:more": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:check1": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:confirm": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:shelf": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:meaning": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:rule": [
+        [
+          1,
+          2
+        ]
+      ],
+      "2:last": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "F09": {
+    "phases": [
+      "补充一个东西的特点",
+      "补充前面发生的事",
+      "可能有不止一种理解"
+    ],
+    "checks": {
+      "1": {
+        "kind": "span",
+        "prompt": "通知说火车平常很准时。请圈出这次让大家吃惊的完整情况。",
+        "sentence": "The train arrived late, which surprised us.",
+        "selection": {},
+        "rangeFeedback": "bounds",
+        "answer": "@0-3",
+        "hint": "让大家意外的是车本身，还是它今天发生的事？把表示晚点的词也算进去。",
+        "gloss": "arrive 到达 · late 迟 · surprise 使惊讶"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fourteenth/F09/chapter-1.mp3",
+        "seconds": 34.246,
+        "cues": [
+          {
+            "id": "begin",
+            "at": 1.35,
+            "caption": "上一课，逗号可以带出补充说明。现在试着听一句，想一想，下面说的是物品，还是发生的事情。",
+            "lines": [
+              "旅行前 · 临时换票"
+            ]
+          },
+          {
+            "id": "ticket",
+            "at": 11.658,
+            "caption": "",
+            "lines": [
+              "I found my ticket, which was in my bag."
+            ]
+          },
+          {
+            "id": "explain",
+            "at": 15.364,
+            "caption": "我找到了票，票就在我的包里。能放在包里的是什么？是票。把票放回去，看这句能不能说通。",
+            "lines": [
+              "I found my ticket, which was in my bag."
+            ]
+          },
+          {
+            "id": "put",
+            "at": 25.412,
+            "caption": "",
+            "lines": [
+              "My ticket was in my bag."
+            ]
+          },
+          {
+            "id": "yes",
+            "at": 27.918,
+            "caption": "我的票在包里。这一句里，关系词就是用来代替前面的票。",
+            "lines": [
+              "*My ticket* was in my bag."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          11.658,
+          15.364,
+          25.412,
+          27.918
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/F09/chapter-2.mp3",
+        "seconds": 43.476,
+        "cues": [
+          {
+            "id": "second",
+            "at": 0.75,
+            "caption": "",
+            "lines": [
+              "I found my ticket, which meant I could travel."
+            ]
+          },
+          {
+            "id": "whole",
+            "at": 4.624,
+            "caption": "我找到了票，这意味着我可以出发了。能出发，是因为终于找到了票。这里要把前面整件事读回来。",
+            "lines": [
+              "I found my ticket, which meant I could travel."
+            ]
+          },
+          {
+            "id": "test",
+            "at": 15.102,
+            "caption": "两句都有逗号，前面最后一个名词也都一样。判断时，得拿后面说的位置或者结果，回去试。",
+            "lines": [
+              "which was in my bag::票在包里",
+              "which meant I could travel::找回票意味着能出发"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 24.546,
+            "caption": "通知说火车平常很准时。请圈出这次让大家吃惊的完整情况。",
+            "lines": [
+              "The train arrived late, which surprised us."
+            ]
+          },
+          {
+            "id": "train",
+            "at": 31.452,
+            "caption": "",
+            "lines": [
+              "The train arrived late, which surprised us."
+            ]
+          },
+          {
+            "id": "reason",
+            "at": 34.438,
+            "caption": "火车晚点了，这让我们很意外。根据平时很准时这个背景，这次让人意外的是晚到这件事。",
+            "lines": [
+              "The train arrived late, which surprised us."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "找出意外",
+            "review": 4.624,
+            "openAt": 24.546,
+            "at": 30.052,
+            "resume": 31.302
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          4.624,
+          15.102,
+          24.546,
+          31.452,
+          34.438
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/F09/chapter-3.mp3",
+        "seconds": 35.836,
+        "cues": [
+          {
+            "id": "unsure",
+            "at": 0.75,
+            "caption": "再换一个例子。这次我先不告诉你，朋友到底喜欢什么。",
+            "lines": [
+              "朋友的反应"
+            ]
+          },
+          {
+            "id": "cake",
+            "at": 6.594,
+            "caption": "",
+            "lines": [
+              "I baked a cake, which delighted Jo."
+            ]
+          },
+          {
+            "id": "amb",
+            "at": 9.748,
+            "caption": "我烤了个蛋糕，乔很高兴。可能是蛋糕让她高兴，也可能是我特意烤了蛋糕这件事。",
+            "lines": [
+              "I baked a cake, which delighted Jo."
+            ]
+          },
+          {
+            "id": "give",
+            "at": 18.964,
+            "caption": "如果确认她是因为你亲手烤蛋糕而高兴，可以把原因说在明处。",
+            "lines": [
+              "Jo was happy because …"
+            ]
+          },
+          {
+            "id": "kindness",
+            "at": 25.298,
+            "caption": "",
+            "lines": [
+              "Jo was happy because I baked her a cake."
+            ]
+          },
+          {
+            "id": "last",
+            "at": 28.452,
+            "caption": "乔很高兴，因为我给她烤了个蛋糕。把原因写出来，读者就不用猜了。",
+            "lines": [
+              "Jo was happy *because I baked her a cake*."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          0.75,
+          6.594,
+          9.748,
+          18.964,
+          25.298,
+          28.452
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fourteenth/F09/explain-1.mp3",
+        "seconds": 10.03,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.014
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/F09/explain-2.mp3",
+        "seconds": 10.654,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.158
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/F09/explain-3.mp3",
+        "seconds": 12.094,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.638
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/F09/explain-4.mp3",
+        "seconds": 10.342,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:begin": [
+        3.63
+      ],
+      "0:explain": [
+        4.58
+      ],
+      "1:whole": [
+        3.7
+      ],
+      "1:test": [
+        3.86
+      ],
+      "1:reason": [
+        3.07
+      ],
+      "2:amb": [
+        2.9
+      ]
+    },
+    "captions": {
+      "0:begin": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:explain": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:whole": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:test": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:reason": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:amb": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "F10": {
+    "phases": [
+      "跨过地点找合适的名词",
+      "两个候选都指人"
+    ],
+    "checks": {
+      "1": {
+        "kind": "word",
+        "prompt": "核对下一张照片。这次拿旗的是谁？请点出原文中对应的名词。",
+        "sentence": "I saw two players beside a coach who were holding flags.",
+        "selection": {},
+        "answer": "@3",
+        "hint": "看关系词后面的动词形式。前面哪一组人能和它配合？",
+        "gloss": "player 队员 · coach 教练 · hold 拿 · flag 旗子"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fourteenth/F10/chapter-1.mp3",
+        "seconds": 40.102,
+        "cues": [
+          {
+            "id": "story",
+            "at": 1.35,
+            "caption": "你在门口等人，工作人员刚看见几名学生。听一听，哪一组词能帮你认出他们？",
+            "lines": [
+              "入口 · 等参加比赛的人"
+            ]
+          },
+          {
+            "id": "door",
+            "at": 8.946,
+            "caption": "",
+            "lines": [
+              "I saw two students near the gate who were wearing red hats."
+            ]
+          },
+          {
+            "id": "tell",
+            "at": 13.132,
+            "caption": "我看见两个戴红帽子的学生，他们在门口附近。紧贴着关系词的是门，可门不会戴帽子。",
+            "lines": [
+              "I saw two students ~near the gate~ who were wearing red hats."
+            ]
+          },
+          {
+            "id": "agree",
+            "at": 21.96,
+            "caption": "再看从句里表示过去的动词，它用的是复数。意思和形式，都把我们带回那两名学生。",
+            "lines": [
+              "I saw two students near the gate who *were* wearing red hats."
+            ]
+          },
+          {
+            "id": "fix",
+            "at": 30.896,
+            "caption": "阅读时可以先放轻中间的地点，回到被描述的人。写作时，也可以把描述放近一些。",
+            "lines": [
+              "Near the gate, I saw two students *who were wearing red hats*."
+            ]
+          }
+        ],
+        "checkpoints": [],
+        "beats": [
+          0,
+          1.35,
+          8.946,
+          13.132,
+          21.96,
+          30.896
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/F10/chapter-2.mp3",
+        "seconds": 50.376,
+        "cues": [
+          {
+            "id": "people",
+            "at": 0.75,
+            "caption": "如果前后都是人呢？这时不能只靠人和物来判断了。",
+            "lines": [
+              "球场旁 · 教练和队员"
+            ]
+          },
+          {
+            "id": "group",
+            "at": 6.594,
+            "caption": "",
+            "lines": [
+              "I saw two players beside a coach who was holding a flag."
+            ]
+          },
+          {
+            "id": "one",
+            "at": 10.132,
+            "caption": "我看见两名队员站在一位拿旗的教练身旁。拿旗用的是单数，所以说的是教练。",
+            "lines": [
+              "I saw two players beside a coach who *was* holding a flag."
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 18.66,
+            "caption": "核对下一张照片。这次拿旗的是谁？请点出原文中对应的名词。",
+            "lines": [
+              "I saw two players beside a coach who were holding flags."
+            ]
+          },
+          {
+            "id": "flags",
+            "at": 26.286,
+            "caption": "",
+            "lines": [
+              "I saw two players beside a coach who were holding flags."
+            ]
+          },
+          {
+            "id": "compare",
+            "at": 30.304,
+            "caption": "这回，拿着旗子的是两名队员，他们在教练身边。最近的名词没换，动词形式却让指向变了。",
+            "lines": [
+              "I saw two players beside a coach who *were* holding flags."
+            ]
+          },
+          {
+            "id": "unclear",
+            "at": 41.868,
+            "caption": "两边如果都是一个人，都能拿旗，单复数就帮不上忙了。还得找别的线索，或者直接追问。",
+            "lines": [
+              "a player beside a coach who was holding a flag::还要结合语境"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "核对人物",
+            "review": 10.132,
+            "openAt": 18.66,
+            "at": 24.886,
+            "resume": 26.136
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          6.594,
+          10.132,
+          18.66,
+          26.286,
+          30.304,
+          41.868
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fourteenth/F10/explain-1.mp3",
+        "seconds": 12.406,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.838
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/F10/explain-2.mp3",
+        "seconds": 10.75,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 4.286
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/F10/explain-3.mp3",
+        "seconds": 13.222,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.878
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/F10/explain-4.mp3",
+        "seconds": 14.014,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.326
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:story": [
+        3.74
+      ],
+      "0:tell": [
+        3.91
+      ],
+      "0:agree": [
+        4.2
+      ],
+      "0:fix": [
+        4.72
+      ],
+      "1:one": [
+        4.04
+      ],
+      "1:compare": [
+        5.33
+      ],
+      "1:unclear": [
+        4.28
+      ]
+    },
+    "captions": {
+      "0:story": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:tell": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:agree": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:fix": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:one": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:compare": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1:unclear": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "U07": {
+    "phases": [
+      "从句缺主语还是缺宾语",
+      "补充说明中的宾语",
+      "把前面的词放回去"
+    ],
+    "checks": {
+      "1": {
+        "kind": "choice",
+        "prompt": "接待名单上有两种描述。哪一处可以省去关系词，仍然表达原来的意思？",
+        "sentence": "A  the guest who sent the email\nB  the guest who we invited",
+        "pieces": [
+          "A",
+          "B"
+        ],
+        "answer": "B",
+        "hint": "一个是发邮件的人，一个是我们邀请的对象。哪一边另有做动作的人？",
+        "gloss": "guest 客人 · send 发送 · invite 邀请"
+      },
+      "2": {
+        "kind": "choice",
+        "prompt": "已明确是哪本书，逗号内补充购买时间。空里怎样写？",
+        "sentence": "This book, ___ I bought last week, is hers.",
+        "pieces": [
+          "which",
+          "that",
+          "不填"
+        ],
+        "answer": "which",
+        "hint": "先看人还是物。再想想，这一段的作用是挑出一本书，还是补充它的来历？",
+        "gloss": "bought 买了 · hers 她的"
+      },
+      "3": {
+        "kind": "choice",
+        "prompt": "门卫带你来到一个校门前。按门锁损坏这条信息，把描述接完整。",
+        "sentence": "This is the gate ___ lock was broken.",
+        "pieces": [
+          "which",
+          "whose",
+          "where"
+        ],
+        "answer": "whose",
+        "hint": "还原成这扇门的锁坏了。空位后面紧跟一个名词，它和门是什么关系？",
+        "gloss": "gate 大门 · lock 锁 · broken 坏的"
+      }
+    },
+    "tracks": [
+      {
+        "file": "/grammar/fourteenth/U07/chapter-1.mp3",
+        "seconds": 73.932,
+        "cues": [
+          {
+            "id": "opening",
+            "at": 1.35,
+            "caption": "活动快开始了。两封邮件都说起同一位作家。先别背词表，看看她在每句话里做什么。",
+            "lines": [
+              "邀请函 · 一位作家"
+            ]
+          },
+          {
+            "id": "first",
+            "at": 9.498,
+            "caption": "",
+            "lines": [
+              "The writer who called us is here."
+            ]
+          },
+          {
+            "id": "caller",
+            "at": 12.172,
+            "caption": "给我们打电话的作家到了。还原一下，作家打电话给我们。后面缺打电话的人，关系词自己当主语。",
+            "lines": [
+              "The writer *who* called us is here."
+            ]
+          },
+          {
+            "id": "must",
+            "at": 21.236,
+            "caption": "这种限定用法里，指人作主语，可以选板书上的两种说法。选哪一个都不能直接省掉。",
+            "lines": [
+              "the writer *who* called us",
+              "the writer *that* called us"
+            ]
+          },
+          {
+            "id": "opposite",
+            "at": 30.872,
+            "caption": "",
+            "lines": [
+              "The writer we called is here."
+            ]
+          },
+          {
+            "id": "we",
+            "at": 33.786,
+            "caption": "我们打过电话的那位作家到了。现在，做动作的是我们，作家是被联系的人。",
+            "lines": [
+              "The writer *we* called is here."
+            ]
+          },
+          {
+            "id": "can",
+            "at": 42.274,
+            "caption": "作宾语时，在这种限定用法里可以不写关系词。也可以按语气选一个合适的，正式一些还有宾格形式。",
+            "lines": [
+              "the writer we called",
+              "the writer *who* we called",
+              "the writer that we called::正式写法还可用 whom"
+            ]
+          },
+          {
+            "id": "check1",
+            "at": 53.302,
+            "caption": "接待名单上有两种描述。哪一处可以省去关系词，仍然表达原来的意思？",
+            "lines": [
+              "A  the guest who sent the email",
+              "B  the guest who we invited"
+            ]
+          },
+          {
+            "id": "invited",
+            "at": 61.24,
+            "caption": "",
+            "lines": [
+              "The guest we invited has arrived."
+            ]
+          },
+          {
+            "id": "arrival",
+            "at": 63.818,
+            "caption": "我们邀请的客人到了。我们这个主语已经在了，后面缺的是被邀请的对象。另一句缺发邮件的人，不能直接省。",
+            "lines": [
+              "the guest *we invited*",
+              "the guest *who sent* the email"
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 1,
+            "label": "核对联系人",
+            "review": 33.786,
+            "openAt": 53.302,
+            "at": 59.84,
+            "resume": 61.09
+          }
+        ],
+        "beats": [
+          0,
+          1.35,
+          9.498,
+          12.172,
+          21.236,
+          30.872,
+          33.786,
+          42.274,
+          53.302,
+          61.24,
+          63.818
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/U07/chapter-2.mp3",
+        "seconds": 50.686,
+        "cues": [
+          {
+            "id": "name",
+            "at": 0.75,
+            "caption": "现在知道作家叫安娜。只想顺便提一句，我们昨天见过她。",
+            "lines": [
+              "Anna · 昨天见过"
+            ]
+          },
+          {
+            "id": "anna",
+            "at": 7.218,
+            "caption": "",
+            "lines": [
+              "Anna, who we met yesterday, is here."
+            ]
+          },
+          {
+            "id": "met",
+            "at": 10.996,
+            "caption": "安娜来了，我们昨天见过她。这里人已经确定，逗号里的内容只是补充。虽然是宾语，关系词也得保留。",
+            "lines": [
+              "Anna, *who* we met yesterday, is here."
+            ]
+          },
+          {
+            "id": "formal",
+            "at": 21.34,
+            "caption": "更正式一点，可以换成宾格形式。这两个都行。别把前面限定用法里能省的办法，直接搬过来。",
+            "lines": [
+              "Anna, *who* we met yesterday, …",
+              "Anna, *whom* we met yesterday, …"
+            ]
+          },
+          {
+            "id": "check2",
+            "at": 31.338,
+            "caption": "已明确是哪本书，逗号内补充购买时间。空里怎样写？",
+            "lines": [
+              "This book, ___ I bought last week, is hers."
+            ]
+          },
+          {
+            "id": "thisbook",
+            "at": 38.796,
+            "caption": "",
+            "lines": [
+              "This book, which I bought last week, is hers."
+            ]
+          },
+          {
+            "id": "answer",
+            "at": 41.782,
+            "caption": "这本书是她的，是我上周买的。这里指物，又是补充说明，要保留这个关系代词。",
+            "lines": [
+              "This book, *which* I bought last week, is hers."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 2,
+            "label": "修改邀请函",
+            "review": 10.996,
+            "openAt": 31.338,
+            "at": 37.396,
+            "resume": 38.646
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          7.218,
+          10.996,
+          21.34,
+          31.338,
+          38.796,
+          41.782
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/U07/chapter-3.mp3",
+        "seconds": 50.176,
+        "cues": [
+          {
+            "id": "last",
+            "at": 0.75,
+            "caption": "再看两种常见的空位。都在描述剧场，可不能只凭剧场是个地方来选。",
+            "lines": [
+              "the theater … we visited",
+              "the theater … we met"
+            ]
+          },
+          {
+            "id": "place",
+            "at": 8.818,
+            "caption": "第一个，我们参观剧场，剧场是对象。第二个，我们在剧场见面，剧场交代地点。",
+            "lines": [
+              "We visited *the theater*.",
+              "We met *in the theater*."
+            ]
+          },
+          {
+            "id": "try",
+            "at": 17.922,
+            "caption": "所以，要先看描述的作用，再把名词放回去。除了动作和地点，也别忘了，空位有时还表示谁的。",
+            "lines": [
+              "the theater *which* we visited",
+              "the theater *where* we met"
+            ]
+          },
+          {
+            "id": "check3",
+            "at": 28.026,
+            "caption": "门卫带你来到一个校门前。按门锁损坏这条信息，把描述接完整。",
+            "lines": [
+              "This is the gate ___ lock was broken."
+            ]
+          },
+          {
+            "id": "gate",
+            "at": 35.724,
+            "caption": "",
+            "lines": [
+              "This is the gate whose lock was broken."
+            ]
+          },
+          {
+            "id": "final",
+            "at": 38.95,
+            "caption": "这就是门锁坏了的那扇大门。门可以是个地点，可这次说的是它的锁。把意思还原，才能看出这里缺的是所属关系。",
+            "lines": [
+              "This is the gate *whose lock* was broken."
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "step": 3,
+            "label": "核对所指",
+            "review": 17.922,
+            "openAt": 28.026,
+            "at": 34.324,
+            "resume": 35.574
+          }
+        ],
+        "beats": [
+          0,
+          0.75,
+          8.818,
+          17.922,
+          28.026,
+          35.724,
+          38.95
+        ]
+      }
+    ],
+    "explanations": [
+      {
+        "file": "/grammar/fourteenth/U07/explain-1.mp3",
+        "seconds": 10.414,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.606
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/U07/explain-2.mp3",
+        "seconds": 12.67,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.774
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/U07/explain-3.mp3",
+        "seconds": 10.99,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.534
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/U07/explain-4.mp3",
+        "seconds": 10.654,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 2.846
+          }
+        ]
+      },
+      {
+        "file": "/grammar/fourteenth/U07/explain-5.mp3",
+        "seconds": 9.79,
+        "cues": [
+          {
+            "at": 0.2
+          },
+          {
+            "at": 3.086
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "0:opening": [
+        3.91
+      ],
+      "0:caller": [
+        4.32
+      ],
+      "0:must": [
+        5.7
+      ],
+      "0:can": [
+        4.69
+      ],
+      "0:arrival": [
+        5.64
+      ],
+      "1:met": [
+        6.19
+      ],
+      "1:formal": [
+        4.99
+      ],
+      "1:answer": [
+        3.04
+      ],
+      "2:place": [
+        3.98
+      ],
+      "2:try": [
+        4.01
+      ],
+      "2:final": [
+        6.26
+      ]
+    },
+    "captions": {
+      "0:opening": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:caller": [
+        [
+          1,
+          2
+        ]
+      ],
+      "0:must": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:can": [
+        [
+          1,
+          1
+        ]
+      ],
+      "0:arrival": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:met": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:formal": [
+        [
+          1,
+          2
+        ]
+      ],
+      "1:answer": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:place": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:try": [
+        [
+          1,
+          1
+        ]
+      ],
+      "2:final": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  }
+}
